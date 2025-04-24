@@ -17,7 +17,7 @@
  * under the License.
  */
 
- import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.base.util.UtilValidate
 import org.apache.ofbiz.entity.condition.EntityConditionBuilder
@@ -31,71 +31,23 @@ import org.apache.ofbiz.entity.*
 import java.sql.Timestamp
 import java.util.List
 
-def createparty(){
-    try {
-     List<Map<String, Object>> femaDetails = parameters.femaDetails
-    
-    logInfo('Uploaded file found; processing sub-content'+femaDetails)
-     
-        String femaId = femaDetails[0].dfema
-        String drawing = femaDetails[0].drawing
-        String part = femaDetails[0].part
-        String rev = femaDetails[0].rev
-        String comp =femaDetails[0].comp
-        String design = femaDetails[0].design
-        String prepare = femaDetails[0].prepare
-        String team = femaDetails[0].team
-        String date= femaDetails[0].date
-        Map<String, Object> newReport = [
-                femaId : femaId,
-                drawing : drawing,
-                part : part,
-                rev : rev,
-                comp : comp,
-                design : design,
-                prepareField : prepare,
-                team : team,
-                femaDate : date,
-             
-            ]
-            delegator.create("FemaTitleDetail", newReport)
-    if (femaDetails.size() > 1) {
-            (1..<femaDetails.size()).each { i ->
-                def fematable = femaDetails[i]
-                if (fematable != null && fematable instanceof Map) {
-                    def genId = delegator.getNextSeqId("FemaTableDetail")
-                    Map<String, Object> newTable = [
-                        genId: genId,
-                        femaId: femaId,
-                        item: fematable.item,
-                        functionPart: fematable.function,
-                        feverity: fematable.achieve,
-                        failureMode: fematable.FailureMode,
-                        potentialEffects: fematable.PotentialEffects,
-                        severity: fematable.Severity,
-                        potentialCause: fematable.PotentialCause,
-                        occurrence: fematable.Occurrence,
-                        designControl: fematable.DesignControl,
-                        detectionControl  :fematable.DetectionControl,
-                        detection: fematable.Detection,
-                        rPN: fematable.RPN,
-                        action: fematable.Action,
-                        responsibility: fematable.Responsibility,
-                        actionTaken: fematable.ActionTaken,
-                        severity1: fematable.Severity1,
-                        occurrence1: fematable.Occurrence1,
-                        detection1: fematable.Detection1,
-                        rPN1: fematable.RPN1
-                    ]
 
-                    delegator.create("FemaTableDetail", newTable)
-                }
-            }
-        }
-    return success("Report details stored successfully.")
-    } catch (Exception e) {
-        logError("Error storing report details: ${e.message}")
-        return error("Failed to store report details: ${e.message}")
-    }
-
+if(parameters.contactPerson){
+    Map result = ServiceUtil.returnSuccess()
+    def genId = delegator.getNextSeqId("FarmerParty") 
+    Map<String, Object> newReport = [
+                    partyId : genId,
+                    partyType : parameters.partyType,
+                    name : parameters.contactPerson,
+                    phoneNo : parameters.phone,
+                    email :parameters. email,
+                    address : parameters.address,
+                    company : parameters.partyName,
+                ]
+                delegator.create("FarmerParty", newReport)
+     logInfo("Creating new FarmerParty entry: ${newReport}")
+    result.successMessage = "Party details saved successfully."
+    return result
 }
+partyDetail=from('FarmerParty').queryList()
+context.partyList=partyDetail
