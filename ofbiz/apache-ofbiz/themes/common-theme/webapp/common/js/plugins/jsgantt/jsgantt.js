@@ -573,13 +573,13 @@ JSGantt.GanttChart =  function(pGanttVar, pDiv, pFormat)
 * @type String 
 * @default "mm/dd/yy"
 * @private
-*/var vDateDisplayFormat = "mm/dd/yy";
+*/var vDateDisplayFormat = "dd/mm/yy";
 
 	  var vNumUnits  = 0;
       var vCaptionType;
       var vDepId = 1;
       var vTaskList     = new Array();	
-	  var vFormatArr	= new Array("day","week","month","quarter");
+	  var vFormatArr	= new Array("hour","day","week","month","quarter");
       var vQuarterArr   = new Array(1,1,1,2,2,2,3,3,3,4,4,4);
       var vMonthDaysArr = new Array(31,28,31,30,31,30,31,31,30,31,30,31);
       var vMonthArr     = new Array("January","February","March","April","May","June","July","August","September","October","November","December");
