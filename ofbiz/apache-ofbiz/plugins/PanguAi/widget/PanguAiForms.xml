@@ -54,15 +54,84 @@ under the License.
                 </field>
         </form>
         <form name="newRams" target="rams"  default-map-name="content"
-        header-row-style="header-row" default-table-style="basic-table">
-        <field name="submitButton" title="Create RAMS">
-                <submit button-type="button"/>
-        </field>
+                header-row-style="header-row" default-table-style="basic-table">
+                <field name="submitButton" title="Create RAMS">
+                        <submit button-type="button"/>
+                </field>
         </form>
         <form name="newDoc" target="fema"  default-map-name="content"
-        header-row-style="header-row" default-table-style="basic-table">
-        <field name="submitButton" title="Create FEMA">
+                header-row-style="header-row" default-table-style="basic-table">
+                <field name="submitButton" title="Create FEMA">
                 <submit button-type="button"/>
-        </field>
-</form>
+                </field>
+        
+        </form>
+        <form name="newDoc" target="fema"  default-map-name="content"
+                header-row-style="header-row" default-table-style="basic-table">
+                <field name="submitButton" title="Create FEMA">
+                <submit button-type="button"/>
+                </field>
+        </form>
+    <form name="ListSearchRams" type="list" use-row-submit="true" target="delete"  title="" list-name="ramsList"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="">
+        <auto-fields-entity entity-name="ramsheader" />
+        
+            <field name="ramsNo" widget-style="buttontext">
+                <hyperlink description="${ramsNo}" target="view">
+                    <parameter param-name="ramsNo"/>
+                </hyperlink>  
+            </field>
+            <field name="system"><display/>
+            </field>
+            <field name="approver"><hidden/></field>
+            <field name="team"><hidden/></field>
+            <field name="productCode"><hidden/></field>
+            <field name="rams"><hidden/></field>
+            <field name="subsystem"><display/></field>
+            <field name="subsubsystem"><display/></field>
+            <field name="revision" ><display/></field>
+            <field name="date"><display/></field> 
+            <field name="updateLink" title="Create" widget-style="buttontext">
+                <hyperlink description="create" target="rams" >
+                        <parameter param-name="ramsNo"/>
+                </hyperlink>
+            </field>
+            <field name="delete" title="Delete " widget-style="buttontext">
+                <hyperlink description="Delete" target="delete">
+                    <parameter param-name="ramsNo"/>
+                </hyperlink>  
+           </field>
+           <field  name="print" >
+                <check><option key=" " /></check>
+           </field>
+    
+    </form>
+    <form name="FindRams" target="ramsfinder" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="system"  position="1" ><text/></field>
+        <field name="subSystem" position="2"><text></text></field>
+        <field name="subSubSystem" position="3"><text></text></field>
+        <field name="ramsno" title="RAMS Number" position="1"><text></text></field>
+        <field name="date" position="2"><date-find  type="date"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="approver" ><hidden value="update"/></field>
+
+    </form>
+    <form name="PrintRams" target="MasterReport" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="system"  position="1" ><text/></field>
+        <field name="subSystem" position="2"><text></text></field>
+        <field name="subSubSystem" position="3"><text></text></field>
+        <field name="ramsno" title="RAMS Number" position="1"><text></text></field>
+        <field name="date" position="2"><date-find  type="date"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="approver" ><hidden value="update"/></field>
+
+    </form>
+        <form name="selectrams"   default-map-name="content"
+                        header-row-style="header-row" default-table-style="basic-table">
+                <field name="submitButton" title="Print Doc">
+                <submit button-type="button"/>
+                </field>
+        </form>
 </forms>

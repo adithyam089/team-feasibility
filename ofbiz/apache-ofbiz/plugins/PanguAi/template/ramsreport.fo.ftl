@@ -195,7 +195,7 @@ under the License.
                 </fo:table-row>
                 <fo:table-row>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">Failure rate</fo:block></fo:table-cell>
-                    <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">${ramsOut.int1}</fo:block></fo:table-cell>
+                    <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">${ramsOut.int2}</fo:block></fo:table-cell>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">Probability of r failures</fo:block></fo:table-cell>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">${ramsOut.out1} %</fo:block></fo:table-cell>
                 </fo:table-row>
@@ -207,7 +207,7 @@ under the License.
                 </fo:table-row>
                 <fo:table-row>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">Number of failures of interest r</fo:block></fo:table-cell>
-                    <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">${ramsOut.int1}</fo:block></fo:table-cell>
+                    <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt">${ramsOut.int3}</fo:block></fo:table-cell>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt"></fo:block></fo:table-cell>
                     <fo:table-cell border="1pt solid black" font-weight="bold" padding="3.4pt"><fo:block padding="3.4pt"></fo:block></fo:table-cell>
                 </fo:table-row>

@@ -69,4 +69,17 @@ under the License.
    <attribute name="proof" type="java.nio.ByteBuffer" mode="IN"/> -->
     <attribute name="ramsDetail" type="java.util.List" mode="IN"/>   
 </service>
+
+<service name="findRams"
+    engine="groovy"
+    location="component://PanguAi/groovyScripts/ramsService.groovy"
+    invoke="findRams"
+    auth="true">
+   <attribute name="system" type="String" mode="IN" optional="true"/>
+   <attribute name="subSystem" type="String" mode="IN" optional="true"/>
+   <attribute name="subSubSystem" type="String" mode="IN" optional="true"/>
+   <attribute name="ramsNo" type="String" mode="IN" optional="true"/>
+   <attribute name="date_fld0_value" type="Timestamp" mode="IN" optional="true"/>
+   <attribute name="date_fld1_value" type="Timestamp" mode="IN" optional="true"/>
+</service>
 </services>

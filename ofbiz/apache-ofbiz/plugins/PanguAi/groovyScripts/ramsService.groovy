@@ -20,7 +20,8 @@
 import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.base.util.UtilValidate
-import org.apache.ofbiz.entity.condition.EntityConditionBuilder
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.entity.serialize.XmlSerializer
 import org.apache.ofbiz.product.product.KeywordIndex
@@ -30,13 +31,17 @@ import org.apache.ofbiz.base.util.*
 import org.apache.ofbiz.entity.*
 import java.sql.Timestamp
 import java.util.List
+import java.text.SimpleDateFormat
+import java.sql.Date
 def createRam(){
     List<Map<String, Object>> ramsDetails = parameters.ramsDetail
+        
         
     logInfo('Uploaded file found; processing sub-content'+ramsDetails)
     def ramsNo=ramsDetails[-1].ramsNumber
     Map<String,Object> newHeader =[
         ramsNo:ramsDetails[-1].ramsNumber,
+        revision:ramsDetails[-1].revision,
         productCode:ramsDetails[-1].productCode,
         system:ramsDetails[-1].system ,
         subsystem:ramsDetails[-1].subSystem ,
@@ -69,4 +74,64 @@ def createRam(){
     }
     
         
+}
+
+if(parameters.approver == 'update'){
+    logInfo('Date' + parameters.date_fld0_value)
+if(parameters.system || parameters.subSystem||parameters.subSubSystem||parameters.ramsno||parameters.date_fld0_value){
+    def conditions = []
+
+        if (parameters.system) {
+            conditions << EntityCondition.makeCondition("system", EntityOperator.LIKE,"%" + parameters.system+ "%")
+        }
+        if (parameters.subSystem) {
+            conditions << EntityCondition.makeCondition("subsystem", EntityOperator.LIKE,"%" + parameters.subSystem+ "%")
+        }
+        if (parameters.subSubSystem) {
+            conditions << EntityCondition.makeCondition("subsubsystem", EntityOperator.LIKE,"%" + parameters.subSubSystem+ "%")
+        }
+        if (parameters.ramsno) {
+            conditions << EntityCondition.makeCondition("ramsNo", EntityOperator.LIKE, "%" + parameters.ramsno + "%")
+        }
+        if (parameters.date_fld0_value) {
+            def sdf = new SimpleDateFormat("yyyy-MM-dd")
+            def utilDate = sdf.parse(parameters.date_fld0_value)
+            def sqlDate = new java.sql.Date(utilDate.getTime())
+            logInfo('Date for converter' + sqlDate)
+            conditions << EntityCondition.makeCondition("date", EntityOperator.EQUALS,sqlDate)
+        }
+
+        if (conditions) {
+            condition = EntityCondition.makeCondition(conditions, EntityOperator.AND)
+    }
+
+// Now query only with .where(condition) if condition is not null:
+    def query = from("ramsheader")
+    if (condition != null) {
+        query = query.where(condition)
+    }
+    def ramsList = query.queryList()
+    context.ramsList = ramsList
+    logInfo("It will run on the condition" +ramsList )
+}
+else{
+    def query = from("ramsheader")
+    def ramsList = query.queryList()
+    context.ramsList = ramsList
+    logInfo("It will run out of condition")
+}
+}
+
+def findRams(){
+    Map result = success()
+    ramsNo=parameters.ramsNo
+    ramsHeader=from('ramsheader').where('ramsNo',ramsNo).queryOne()
+    ramsDetails=from('ramsDataNew').where('ramsNo',ramsNo).queryList()
+    logInfo('header' + ramsHeader)
+    logInfo('details' + ramsDetails)
+    context.ramsNO=ramsNo
+    result.successMessage = UtilProperties.getMessage("PanguAiUiLabels", "delete", parameters.locale)
+    ramsDetails.each { it.remove() }
+    ramsHeader.remove()
+    return result
 }

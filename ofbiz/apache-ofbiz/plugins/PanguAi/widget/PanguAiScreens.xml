@@ -60,7 +60,7 @@ under the License.
             <actions>
                 <set field="layoutSettings.javaScripts[]" value="/PanguAi/static/ram.js" global="true"/>
                 <set field="layoutSettings.styleSheets[]" value="/PanguAi/static/rams.css" global="true"/>
-                <script location="component://PanguAi/groovyScripts/femaReport.groovy"/>
+                <script location="component://PanguAi/groovyScripts/ramsReport.groovy"/>
                 <set field="headerItem" value="rams"/><!-- this highlights the selected menu-item with name "main" -->
             </actions>
             <widgets>
@@ -68,6 +68,25 @@ under the License.
                     <decorator-section name="body">
                             <platform-specific>
                                 <html><html-template location="component://PanguAi/template/rams.ftl"/></html>
+                            </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="viewrams">
+        <section>
+            <actions>
+                <set field="layoutSettings.javaScripts[]" value="/PanguAi/static/ram.js" global="true"/>
+                <set field="layoutSettings.styleSheets[]" value="/PanguAi/static/rams.css" global="true"/>
+                <script location="component://PanguAi/groovyScripts/ramsReport.groovy"/>
+                <set field="headerItem" value="rams"/><!-- this highlights the selected menu-item with name "main" -->
+            </actions>
+            <widgets>
+                <decorator-screen name="PanguAiCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                            <platform-specific>
+                                <html><html-template location="component://PanguAi/template/viewRams.ftl"/></html>
                             </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -82,6 +101,7 @@ under the License.
             <widgets>
                 <decorator-screen name="PanguAiCommonDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
+                        
                         <screenlet title="D-FEMA Intelligence">
                            
                             <include-form name="newDoc" location="component://PanguAi/widget/PanguAiForms.xml"/>
@@ -93,7 +113,7 @@ under the License.
                             
                         </screenlet>
                         
-                    
+                       
                     </decorator-section>
                 </decorator-screen>
             </widgets>
@@ -102,27 +122,67 @@ under the License.
     <screen name="selectorRams">
         <section>
             <actions>
+                <set field="layoutSettings.javaScripts[]" value="/PanguAi/static/selector.js" global="true"/>
+                <script location="component://PanguAi/groovyScripts/ramsService.groovy"/>
+                <set field="titleProperty" value="Find RAMS"/>
                 <set field="headerItem" value="rams"/><!-- this highlights the selected menu-item with name "main" -->
             </actions>
             <widgets>
                 <decorator-screen name="PanguAiCommonDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
-                        <screenlet title="RAMS Intelligence">
-                           
-                            <include-form name="newRams" location="component://PanguAi/widget/PanguAiForms.xml"/>
+                        <section>
+                            <widgets>
+                                
+                                <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                                    <decorator-section name="menu-bar">
+                                        <container style="button-bar">
+                                            <link target="rams" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+                                        </container>
+                                    </decorator-section>
+                                    <decorator-section name="search-options">
+                                        <include-form name="FindRams" location="component://PanguAi/widget/PanguAiForms.xml"/>
+                                    </decorator-section>
+                                    <decorator-section name="search-results">
+                                        <include-form name="ListSearchRams" location="component://PanguAi/widget/PanguAiForms.xml"/>
+                                    </decorator-section>
+                                </decorator-screen>
+                                <container>
+                                                <platform-specific>
+                                            <html><html-template location="component://PanguAi/template/selector.ftl"/></html>
+                                        </platform-specific>
+                                            </container> 
+                            </widgets>
                             
-                        </screenlet>
-                        <screenlet title="">
-                           
-                            <include-form name="selectorrams" location="component://PanguAi/widget/PanguAiForms.xml"/>
+                        </section>
                             
-                        </screenlet>
-                        
-                    
                     </decorator-section>
                 </decorator-screen>
             </widgets>
         </section>
+    </screen>
+    <screen name="MasterReport">
+        <section>
+                <actions>
+                    <set field="pageLayoutName" value="simple-landscape"/>
+                    <set field="ender" value="ender"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                    <script location="component://PanguAi/groovyScripts/masterrams.groovy"/>
+                    <set field="viewSize" value="99999"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                        <decorator-section name="body">
+                            <container>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://PanguAi/template/masterReport.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                            </container>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
     </screen>
     <screen name="ReportPdf">
         <section>

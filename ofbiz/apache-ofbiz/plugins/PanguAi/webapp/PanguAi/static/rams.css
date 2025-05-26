@@ -156,3 +156,10 @@ table{
     background: white;
     color: black;
 }
+.header_ram td input:disabled{
+    background: white;
+    color: black;
+}
+.remover{
+    display: none;
+}

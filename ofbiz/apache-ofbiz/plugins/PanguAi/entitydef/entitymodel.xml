@@ -66,12 +66,13 @@ under the License.
     </entity>
     <entity entity-name="ramsheader"  package-name="org.apache.ofbiz.PanguAi" title="Rams Entity">
         <field name="ramsNo" type="id"></field>
+        <field name="revision" type="id"></field>
         <field name="productCode" type="id"></field>
         <field name="system" type="name"></field>
         <field name="subsystem" type="name"></field>
         <field name="subsubsystem" type="name"></field>
         <field name="rams" type="url"></field>
-        <field name="date" type="name"></field>
+        <field name="date" type="date"></field>
         <field name="team" type="name"></field>
         <field name="approver" type="name"></field>
         <prim-key field="ramsNo" />

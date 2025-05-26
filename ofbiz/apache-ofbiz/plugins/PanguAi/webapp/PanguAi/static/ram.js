@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   console.log("hello")
   let failureRate=0;
+  var saveCounter=0;
   const but=document.getElementById('calrms')
   const calreliab=document.getElementById('calreliab')
   const calavail=document.getElementById('calavail')
@@ -300,11 +301,12 @@ document.addEventListener("DOMContentLoaded", () => {
               name:"dependpro",
               int1:rtimePeriod,
               int2:rfailureRate,
-              in3:rinterest,
+              int3:rinterest,
               out1:result.toFixed(5)*100,
               out2:result1.toFixed(5)*100,
             }
             store.push(resultData)
+            console.log(resultData)
             document.getElementById("output4").innerHTML = `
             
               <table>
@@ -445,8 +447,13 @@ if(calfinal){
     })
     console.log(store)
     document.getElementById('save').addEventListener("click", async (event) => {
+      const savebutton=document.getElementById('save')
+      savebutton.classList.add('remover')
+      const ramsno=document.getElementById('rams').value.trim();
+      const rev=document.getElementById('revision').value;
       const ramsInfo = {
-        ramsNumber: document.getElementById('rams').value.trim(),
+        ramsNumber: ramsno + "_R" + rev,
+        revision:document.getElementById('revision').value,
         productCode: document.getElementById('product').value.trim(),
         system: document.getElementById('system').value.trim(),
         subSystem: document.getElementById('SubSystem').value.trim(),

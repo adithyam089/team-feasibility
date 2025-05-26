@@ -33,11 +33,19 @@ import java.util.List
 
 
 rams=parameters.rams
+ramsno=parameters.ramsNo
+if(ramsno){
+    rams=ramsno
+}
+
 if(rams){
     fematitle=from( 'ramsheader').where('ramsNo',rams).queryOne()
+    context.date=UtilDateTime.toDateString(fematitle.date, "yyyy-MM-dd")
+    logInfo("dt"+ context.date)
     context.ramsOutputTitle=fematitle
     femaDetail=from('ramsDataNew').where('ramsNo',rams).queryList()
     context.ramsOutputDetails=femaDetail
     logInfo('It is working Fine' + fematitle)
     logInfo('It is working Fine' + femaDetail)
 }
+logInfo('it is working ramsreport')
