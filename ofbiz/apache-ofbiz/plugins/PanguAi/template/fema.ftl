@@ -241,8 +241,9 @@ under the License.
             <td></td>
             
         </tr>
-        <#if femaOutputDetail ?has_content >
-        <#list femaOutputDetail as taskDetail>
+        <#if femaOutputDetails ?has_content >
+        <#list femaOutputDetails as taskDetail>
+        
         <tr class="HeightSetter">
             <td rowspan="6">
             <#if taskDetail?has_content >
