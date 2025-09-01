@@ -76,16 +76,13 @@ under the License.
                             <#assign adjustmentType = quoteItemAdjustment.getRelatedOne("OrderAdjustmentType", false)>
                             <fo:table-row>
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
-                                <fo:block></fo:block>
+                                    <fo:block></fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
-                                <fo:block></fo:block>
+                                    <fo:block></fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
-                                <fo:block></fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
-                                <fo:block></fo:block>
+                                    <fo:block></fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
                                     <fo:block font-size="7pt" text-align="right">${adjustmentType.get("description",locale)!}</fo:block>
@@ -93,8 +90,7 @@ under the License.
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
                                     <fo:block font-size="7pt" text-align="right"><@ofbizCurrency amount=quoteItemAdjustment.amount isoCode=quote.currencyUomId/></fo:block>
                                 </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
-                                </fo:table-cell>
+                                
                             </fo:table-row>
                         </#list>
 
