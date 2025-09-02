@@ -284,7 +284,9 @@ under the License.
         </field>
         <field name="custRequestTypeId">
             <drop-down allow-empty="false">
-                <entity-options entity-name="CustRequestType"/>
+                <entity-options entity-name="CustRequestType">
+                    <entity-constraint name="hasTable" value="Y"/>
+                </entity-options>
             </drop-down>
         </field>
         <field name="custRequestName" encode-output="false"><text default-value="${communicationEvent.subject}"/></field>
