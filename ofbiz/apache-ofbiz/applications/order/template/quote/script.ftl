@@ -29,7 +29,7 @@
 
               <h3 style="margin:0 0 10px;font-size:16px;line-height:22px;">Quoted Items:</h3>
             
-               <h3>Quote Items</h3>
+    
                 <#include "component://order/template/quote/emailViewQuote.ftl"/>
              
                 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 16px;">
@@ -49,9 +49,9 @@
 
               <p style="margin:0 0 4px;font-size:14px;line-height:22px;">Regards,</p>
               <p style="margin:0;font-size:14px;line-height:22px;">
-                IEIPL<br/>
-                Test,ambattur<br/>
-                chennai
+                Marketting Team,<br/>
+                IEIPL,<br/>
+                chennai.
               </p>
 
             </td>

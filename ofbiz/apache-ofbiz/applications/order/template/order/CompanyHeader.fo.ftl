@@ -18,9 +18,9 @@ under the License.
 -->
 <#escape x as x?xml>
 
-<fo:table table-layout="fixed" width="96%" border="1pt solid black" padding="7pt">
+<fo:table table-layout="fixed" width="96%" border="1pt solid black"  padding="7pt">
     <fo:table-body>
-        <fo:table-row>
+        <fo:table-row height="30pt">
             <!-- First Column (Company Info) -->
             <fo:table-cell padding="4pt">
                 <fo:block text-align="left">

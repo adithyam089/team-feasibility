@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-        <fo:block space-after="0.3in">
+<fo:block space-after="0.3in">
             <fo:table table-layout="fixed" font-size="9pt" >
                 <fo:table-column column-width="40pt"/>
                 <fo:table-column column-width="230pt"/>
@@ -72,7 +72,7 @@ under the License.
                             </fo:table-cell>
 
                         </fo:table-row>
-                        <#list quoteItemAdjustments as quoteItemAdjustment>
+                        <#--  <#list quoteItemAdjustments as quoteItemAdjustment>
                             <#assign adjustmentType = quoteItemAdjustment.getRelatedOne("OrderAdjustmentType", false)>
                             <fo:table-row>
                                 <fo:table-cell padding="2pt" background-color="${rowColor}">
@@ -92,13 +92,13 @@ under the License.
                                 </fo:table-cell>
                                 
                             </fo:table-row>
-                        </#list>
+                        </#list>  -->
 
-                        <#if "white" == rowColor>
+                        <#--  <#if "white" == rowColor>
                             <#assign rowColor = "#D4D0C8">
                         <#else>
                             <#assign rowColor = "white">
-                        </#if>
+                        </#if>  -->
                     </#list>
                     <#else>
                       <fo:table-row>
@@ -155,7 +155,7 @@ under the License.
                                 </fo:table-row>
                             </#if>
                         </#list>
-                        <#assign grandTotalQuoteAmount = totalQuoteAmount + totalQuoteHeaderAdjustmentAmount>
+                        <#assign grandTotalQuoteAmount = totalQuoteAmount - totalQuoteHeaderAdjustmentAmount>
                         <fo:table-row >
                         <fo:table-cell padding="6pt" >
                                 <fo:block font-weight="bold" text-align="right"></fo:block>

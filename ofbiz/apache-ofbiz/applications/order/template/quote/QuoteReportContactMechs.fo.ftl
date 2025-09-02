@@ -17,14 +17,14 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-        <fo:block font-weight="bold" font-size="15pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
+        <fo:block font-family="Arial Black" font-size="17pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
         <fo:block font-weight="bold"  font-size="12pt" space-before="0.1in"  text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>
             <fo:table-body>
                 <fo:table-row>
-                    <fo:table-cell  padding="10pt">
+                    <fo:table-cell >
                         <fo:block >
                             <fo:block > </fo:block>
                             <#if quote.partyId??>
@@ -47,17 +47,17 @@ under the License.
         </fo:table>
 
 
-        <fo:table table-layout="fixed"  space-before="0.1in"  font-size="9pt">
-            <fo:table-column column-width="1.5in"/>
+        <fo:table table-layout="fixed"  space-before="0.1in" space-after="0.1in"  font-size="9pt">
             <fo:table-column column-width="2.3in"/>
+            
             
             <fo:table-body>
                 
                 
                 <fo:table-row>
                     
-                    <fo:table-cell  padding="6.8pt"><fo:block>Due Date :</fo:block></fo:table-cell>
-                    <fo:table-cell  padding="6.8pt"><fo:block>${(quote.validThruDate?string("dd/MM/yyyy"))!}</fo:block></fo:table-cell>
+                    <fo:table-cell  ><fo:block>Due Date :  ${(quote.validThruDate?string("dd/MM/yyyy"))!}</fo:block></fo:table-cell>
+                    
                 </fo:table-row>
                 
                 <#--  <fo:table-row>
@@ -82,7 +82,7 @@ under the License.
             <fo:table-body>
                 <fo:table-row >
                    
-                    <fo:table-cell  padding="6.8pt"><fo:block>${quote.description!}</fo:block></fo:table-cell>
+                    <fo:table-cell  ><fo:block>${quote.description!}</fo:block></fo:table-cell>
                 </fo:table-row>
             </fo:table-body>
         </fo:table>
