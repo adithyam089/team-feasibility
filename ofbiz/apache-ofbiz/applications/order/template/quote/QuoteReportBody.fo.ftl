@@ -56,7 +56,7 @@ under the License.
                                 <fo:block>${quoteItem.quoteItemSeqId}</fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="6pt" background-color="${rowColor}" border="1pt solid black" >
-                                <fo:block>${(product.internalName)!} [${quoteItem.productId!}] Drawing No: ${(product.brandName)!} Description: ${(product.description)!} </fo:block>
+                                <fo:block>${(product.internalName)!} [${quoteItem.productId!}] Drawing No: ${(product.productName)!} Description: ${(product.partDescription)!} </fo:block>
                                
                             </fo:table-cell>
                             <fo:table-cell padding="6pt" background-color="${rowColor}" border="1pt solid black">
@@ -218,7 +218,7 @@ under the License.
                                     <fo:block font-weight="bold" text-align="right" font-size="10pt">${quoteLevelTerm.getRelatedOne("TermType", false).get("description",locale)} :</fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="6pt" >
-                                    <fo:block ><#if quoteLevelTerm.termDays?has_content>  Days:  ${quoteLevelTerm.termDays?default("")}</#if> ${quoteLevelTerm.textValue?default("")}</fo:block>
+                                    <fo:block ><#if quoteLevelTerm.termDays?has_content>  Days:  ${quoteLevelTerm.termDays?default("")}</#if>${quoteLevelTerm.description?default("")} ${quoteLevelTerm.description?default("")}</fo:block>
                                 </fo:table-cell>
                             </fo:table-row>
                         </#list>

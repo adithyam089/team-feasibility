@@ -153,6 +153,9 @@ under the License.
     <!-- Global decorator for General Screens/Pages -->
     <screen name="GlobalDecorator">
         <section>
+            <actions>
+                <script location="component://order/groovyScripts/GetPendingOrders.groovy"/>
+            </actions>
             <widgets>
                 <include-screen name="GlobalActions" />
                 <include-screen name="GlobalDecorator" location="${groovy:commonScreenLocations.GlobalDecorator?commonScreenLocations.GlobalDecorator:commonDecoratorLocation}"/>

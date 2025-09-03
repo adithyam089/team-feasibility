@@ -297,6 +297,7 @@ under the License.
         </div>
         </div>
             <div id="main-nav-bar-right">
+                <#include "component://helveticus/template/includes/Notification.ftl"/>
                 <#include "component://helveticus/template/includes/Avatar.ftl"/>
             </div>
         </div> <!-- main navigation bar -->

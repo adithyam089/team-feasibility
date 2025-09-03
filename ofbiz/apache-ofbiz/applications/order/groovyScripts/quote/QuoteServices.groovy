@@ -568,13 +568,11 @@ def createQuoteFromCustRequest() {
     if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteFromCustRequest', locale))
     }
-
+    logInfo('parameters.custRequestId')
     GenericValue custRequest = from('CustRequest').where('custRequestId', parameters.custRequestId).queryOne()
 
     // Error if request type not equals to RF_QUOTE or RF_PUR_QUOTE
-    if (custRequest.custRequestTypeId != 'RF_QUOTE' && custRequest.custRequestTypeId != 'RF_PUR_QUOTE') {
-        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderQuoteNotARequest', locale))
-    }
+    
 
     Map createQuoteInMap = [
         partyId: custRequest.fromPartyId,

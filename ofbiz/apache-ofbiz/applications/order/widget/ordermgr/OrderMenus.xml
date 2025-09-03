@@ -470,6 +470,9 @@ under the License.
                    <or>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PROPOSAL"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_SERVICES"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_CUSTOMER_ENQUIRY"/>
                     </or>
                 </and>
             </condition>
@@ -484,6 +487,9 @@ under the License.
                     <or>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PROPOSAL"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_SERVICES"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_CUSTOMER_ENQUIRY"/>
                     </or>
                 </and>
             </condition>
