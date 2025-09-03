@@ -15,8 +15,15 @@
                     </#if></strong>,</p>
 
               <p style="margin:0 0 6px;font-size:14px;line-height:22px;">
-                <strong>Ref:</strong> ${quote.referenceId!}
-                &nbsp;&nbsp; <strong>Date:</strong> <span style="white-space:nowrap;"> ${quote.referenceDate!}</span>
+                <#if  quote.referenceId?has_content>
+                  <strong>Ref:</strong>
+                  ${quote.referenceId!}
+                </#if>
+                &nbsp;&nbsp;
+                <#if  quote.referenceDate?has_content>
+                  <strong>Date:</strong> <span style="white-space:nowrap;"> 
+                  ${(quote.referenceDate?string("dd/MM/yyyy"))!}</span>
+                </#if>
               </p>
 
               <p style="margin:12px 0 12px;font-size:14px;line-height:22px;">

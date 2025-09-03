@@ -34,7 +34,7 @@ under the License.
             <fo:block border="1pt solid black" padding="6.3pt" border-bottom="0pt">${uiLabelMap.OrderOrderQuoteIssueDate}</fo:block>
         </fo:list-item-label>
         <fo:list-item-body start-indent="body-start()">
-            <fo:block border="1pt solid black" padding="6.3pt" border-bottom="0pt">${(quote.issueDate?string("dd/MM/yyyy"))!}</fo:block>
+            <fo:block border="1pt solid black" <#if quote.issueDate?has_content>padding="6.3pt" border-bottom="0pt"<#else>padding="6.3pt" padding-bottom="16.3pt" border-bottom="0pt"</#if>>${(quote.issueDate?string("dd/MM/yyyy"))!}</fo:block>
         </fo:list-item-body>
     </fo:list-item>
     <fo:list-item>

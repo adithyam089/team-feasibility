@@ -37,7 +37,7 @@ under the License.
 
             <tr valign="bottom" class="header-row">
                 <td align="center" style="border:1px solid black">${uiLabelMap.ProductItem}</td>
-                <td align="center" style="border:1px solid black">${uiLabelMap.ProductProduct}</td>
+                <td align="center" style="border:1px solid black">Item Description</td>
                 <td align="center" style="border:1px solid black">${uiLabelMap.ProductQuantity}</td>
                 <td align="center" style="border:1px solid black">${uiLabelMap.OrderOrderQuoteUnitPrice}</td>
                 <td align="center" style="border:1px solid black">Amount</td>
@@ -63,7 +63,7 @@ under the License.
                     <td style="border:1px solid black">
                         <div>
                         <#if showQuoteManagementLinks?? && "N" == quoteItem.isPromo?default("N") && "QUO_CREATED" == quote.statusId>
-                            <a href="<@ofbizUrl>EditQuoteItem?quoteId=${quoteItem.quoteId}&amp;quoteItemSeqId=${quoteItem.quoteItemSeqId}</@ofbizUrl>" class="buttontext">${quoteItem.quoteItemSeqId}</a>
+                           ${quoteItem.quoteItemSeqId}
                         <#else>
                             ${quoteItem.quoteItemSeqId}
                         </#if>
@@ -76,13 +76,14 @@ under the License.
                                 ${(product.internalName)!}&nbsp;
                             </#if>
                             <#if showQuoteManagementLinks??>
-                                <a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${quoteItem.productId!}</@ofbizUrl>" class="buttontext">
+                                
                                     <#if quoteItem.productId??>
-                                        ${quoteItem.productId}
+                                     ${(product.internalName)!} [${quoteItem.productId!}] Drawing No: ${(product.productName)!} Description: ${(product.partDescription)!} 
+
                                     <#else>
                                         ${uiLabelMap.ProductCreateProduct}
                                     </#if>
-                                </a>
+                               
                             <#else>
                                 <a href="<@ofbizUrl>product?product_id=${quoteItem.productId!}</@ofbizUrl>" class="buttontext">${quoteItem.productId!}</a>
                             </#if>

@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
         <fo:block font-family="Arial Black" font-size="17pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
-        <fo:block font-weight="bold"  font-size="12pt" space-before="0.1in"  text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
+        <fo:block font-weight="bold"  font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>
@@ -47,7 +47,7 @@ under the License.
         </fo:table>
 
 
-        <fo:table table-layout="fixed"  space-before="0.1in" space-after="0.1in"  font-size="9pt">
+        <#--  <fo:table table-layout="fixed"  space-before="0.1in" space-after="0.1in"  font-size="9pt">
             <fo:table-column column-width="2.3in"/>
             
             
@@ -60,7 +60,7 @@ under the License.
                     
                 </fo:table-row>
                 
-                <#--  <fo:table-row>
+                  <fo:table-row>
                     <fo:table-cell border="1pt solid black" padding="6.8pt"><fo:block>${uiLabelMap.CommonQuoteTerms}:</fo:block></fo:table-cell>
                     <#assign quoteLevelTerms = Static["org.apache.ofbiz.entity.util.EntityUtil"].filterByAnd(quoteTerms, {"quoteItemSeqId": "_NA_"})!>
                     <#if quoteLevelTerms?has_content && quoteLevelTerms.size() gt 0>
@@ -72,9 +72,9 @@ under the License.
                             </#list>
                         </fo:table-cell>
                     </#if>
-                </fo:table-row>  -->
+                </fo:table-row> 
             </fo:table-body>
-        </fo:table>
+        </fo:table>  -->
         <fo:table table-layout="fixed"   space-after="0.3in" font-size="9pt">
             
             <fo:table-column column-width="7.10in"/>
