@@ -2041,13 +2041,24 @@ under the License.
         </response>
         <response name="error" type="view" value="EditQuote"/>
     </request-map>
-
+    <request-map uri="requestPDF">
+        <security https="true" auth="true"/>
+        
+        <response name="success" type="view" value="requestPDF"/>
+    </request-map>
+    <request-map uri="storeAcknowledgement">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="acknowdgement"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
+    <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
+
     <view-map name="LookupProductCategory" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProductCategory"/>
 
     <view-map name="main" type="screen" page="component://order/widget/ordermgr/OrderViewScreens.xml#Main"/>
+    <view-map name="acknowdgement" type="screen" page="component://order/widget/ordermgr/OrderViewScreens.xml#acknowdgement"/>
 
     <view-map name="orderstats" type="screen" page="component://order/widget/ordermgr/OrderViewScreens.xml#OrderStats"/>
     <view-map name="findorders" type="screen" page="component://order/widget/ordermgr/OrderViewScreens.xml#OrderFindOrder"/>

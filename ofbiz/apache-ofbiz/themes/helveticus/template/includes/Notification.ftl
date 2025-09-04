@@ -1,8 +1,7 @@
-
-<div id="user-avatar" onclick="showHideUserPref()">
+<div id="user-avatar">
 
   <!-- Notification Bell with Badge -->
-  <div style="position: relative; display: inline-block; cursor: pointer;">
+  <div class="notification-bell" onclick="toggleNotification()">
     <svg class="appbar-btn-img" fill="none" stroke="currentColor" viewBox="0 0 24 24"
          xmlns="http://www.w3.org/2000/svg" width="32" height="50" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round"
@@ -13,36 +12,182 @@
                a3 3 0 11-6 0h6z" />
     </svg>
 
-    <!-- Dynamic Badge (red circle with order count) -->
     <#if pendingOrderCount?? && pendingOrderCount gt 0>
-      <span style="
-        position: absolute;
-        top: -2px;
-        right: -2px;
-        background-color: #e02424;
-        color: white;
-        font-size: 12px;
-        font-weight: bold;
-        padding: 3px 6px;
-        border-radius: 50%;
-        line-height: 1;
-      ">
-        ${pendingOrderCount}
-      </span>
+      <span class="badge">${pendingOrderCount}</span>
     </#if>
   </div>
 
-  <!-- Dropdown with Order List -->
-  <div id="user-details" style="display:none;">
+  <!-- Notification Dropdown -->
+  <div id="notification" class="notification-dropdown">
     <#if pendingOrders?? && pendingOrders?size gt 0>
-      <#list pendingOrders as order>
-        <a href="<@ofbizUrl>orderview?orderId=${order.orderId}</@ofbizUrl>">
-          Approval required for Order #${order.orderId}
-        </a>
-      </#list>
+      <ul id="order-list">
+        <#list pendingOrders as order>
+          <li>
+            <a href="<@ofbizUrl controlPath='/ordermgr/control'>orderview?orderId=${order.orderId}</@ofbizUrl>">
+              
+              <div class="order-info">
+                <strong>Order - ${order.orderId}</strong>
+                <span class="order-text">Approval required</span>
+              </div>
+            </a>
+          </li>
+        </#list>
+        <#list pendingQuote as quote>
+          <li>
+            <a href="<@ofbizUrl controlPath='/ordermgr/control'>ViewQuote?quoteId=${quote.quoteId}</@ofbizUrl>">
+              
+              <div class="order-info">
+                <strong>Quote - ${quote.quoteId}</strong>
+                <span class="order-text">Approval required</span>
+              </div>
+            </a>
+          </li>
+        </#list>
+      </ul>
+      <button id="toggleBtn" onclick="toggleOrders()">Show More</button>
     <#else>
-      <span>No pending approvals</span>
+      <span class="no-orders">No pending approvals</span>
     </#if>
   </div>
 
 </div>
+
+<style>
+  /* Notification Bell */
+  .notification-bell {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #e02424;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  }
+
+  /* Dropdown */
+  .notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 320px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-family: 'Arial', sans-serif;
+    z-index: 100;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  #order-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 180px;
+    overflow-y: auto;
+    transition: max-height 0.4s ease;
+  }
+
+  #order-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  #order-list::-webkit-scrollbar-thumb {
+    background-color: rgba(0,123,255,0.6);
+    border-radius: 3px;
+  }
+
+  #order-list li {
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  #order-list li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  #order-list li a:hover {
+    background: linear-gradient(90deg, #f0f8ff, #e6f2ff);
+    transform: translateX(2px);
+  }
+
+  .order-icon {
+    font-size: 20px;
+    margin-right: 10px;
+  }
+
+  .order-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .order-text {
+    font-size: 12px;
+    color: #666;
+  }
+
+  #toggleBtn {
+    width: 100%;
+    background: #f7f9fc;
+    border: none;
+    cursor: pointer;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #007bff;
+    transition: background 0.2s;
+  }
+
+  #toggleBtn:hover {
+    background: #e6f2ff;
+  }
+
+  .no-orders {
+    display: block;
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  function toggleNotification() {
+    const dropdown = document.getElementById("notification");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  function toggleOrders() {
+    const list = document.getElementById("order-list");
+    const btn = document.getElementById("toggleBtn");
+
+    if (list.style.maxHeight === "400px") {
+      list.style.maxHeight = "180px";
+      btn.textContent = "Show More";
+    } else {
+      list.style.maxHeight = "400px";
+      btn.textContent = "Show Less";
+    }
+  }
+
+  document.addEventListener("click", function(event) {
+    const dropdown = document.getElementById("notification");
+    const bell = document.querySelector(".notification-bell");
+    if (!dropdown.contains(event.target) && !bell.contains(event.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>

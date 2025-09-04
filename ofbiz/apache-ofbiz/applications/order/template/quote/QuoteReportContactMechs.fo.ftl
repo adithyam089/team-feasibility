@@ -17,8 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-        <fo:block font-family="Arial Black" font-size="17pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
-        <fo:block font-weight="bold"  font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
+        <fo:block font-family="Arial Black" text-decoration="underline" font-size="17pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
+        <fo:block font-weight="bold" text-decoration="underline" font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>

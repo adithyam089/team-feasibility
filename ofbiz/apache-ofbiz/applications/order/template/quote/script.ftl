@@ -58,7 +58,7 @@
               <p style="margin:0;font-size:14px;line-height:22px;">
                 Marketting Team,<br/>
                 IEIPL,<br/>
-                chennai.
+                Chennai.
               </p>
 
             </td>

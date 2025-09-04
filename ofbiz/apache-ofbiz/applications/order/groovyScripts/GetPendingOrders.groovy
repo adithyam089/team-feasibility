@@ -6,7 +6,8 @@ def cond = EntityCondition.makeCondition([
 ], EntityOperator.AND)
 
 def orders = delegator.findList("OrderHeader", cond, null, ["orderDate DESC"], null, false)
-
+quotePending=from('Quote').where('statusId','QUO_CREATED').queryList()
+numberOfpending=orders.size() + quotePending.size()
 context.pendingOrders = orders
-context.pendingOrderCount = orders.size()
-logInfo("Pending orders"+orders)
+context.pendingQuote=quotePending
+context.pendingOrderCount = numberOfpending

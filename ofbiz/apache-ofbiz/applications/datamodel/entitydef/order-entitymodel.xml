@@ -1772,10 +1772,14 @@ under the License.
       <field name="fromPartyId" type="id"></field>
       <field name="priority" type="numeric"></field>
       <field name="custRequestDate" type="date-time">
+      
         <description>
           When the customer (or whoever) submitted the request, maybe out of OFBiz : comming by mail, email, etc.
         </description>
       </field>
+      <field name="referenceId" type="id"></field>
+      <field name="referenceDate" type="date-time"></field>
+      <field name="custRequestId" type="id"></field>
       <field name="responseRequiredDate" type="date-time">
         <description>
           responseRequiredDate is the time the customer needs a response.
@@ -3120,4 +3124,54 @@ under the License.
         <field name="orderStatus" type="name"/>
         <prim-key field="statusId"/>
     </entity>
+
+
+    <!-- Main Order Form Entity -->
+    <entity entity-name="OrderForm" package-name="com.example.orderform" title="Order Form" table-name="ORDER_FORM">
+        <field name="orderFormId" type="id"  />
+        <field name="ponumber" type="url"/>
+        <field name="quotationnumber" type="url"/>
+        <field name="taxesQuote" type="url"/>
+        <field name="taxesOrder" type="url"/>
+        <field name="taxesRemarks" type="url"/>
+        <field name="paymentQuote" type="url"/>
+        <field name="paymentOrder" type="url"/>
+        <field name="paymentRemarks" type="url"/>
+        <field name="despatchQuote" type="url"/>
+        <field name="despatchOrder" type="url"/>
+        <field name="despatchRemarks" type="url"/>
+        <field name="freightQuote" type="url"/>
+        <field name="freightOrder" type="url"/>
+        <field name="freightRemarks" type="url"/>
+        <field name="orderNotes" type="url"/>
+        <field name="createdStamp" type="date-time"/>
+        <field name="lastUpdatedStamp" type="date-time"/>
+        <prim-key field="orderFormId"/>
+    </entity>
+
+    <!-- Order Form Item Entity -->
+    <entity entity-name="OrderFormItem" package-name="com.example.orderform" title="Order Form Item" table-name="ORDER_FORM_ITEM">
+        <field name="orderFormItemId" type="id" />
+        <field name="orderFormId" type="id" />
+        <field name="poItemNo" type="url"/>
+        <field name="itemDescQuote" type="url"/>
+        <field name="itemDescOrder" type="url"/>
+        <field name="itemDescRemarks" type="url"/>
+        <field name="itemPriceQuote" type="url"/>
+        <field name="itemPriceOrder" type="url"/>
+        <field name="itemPriceRemarks" type="url"/>
+        <field name="itemQtyQuote" type="url"/>
+        <field name="itemQtyOrder" type="url"/>
+        <field name="itemQtyRemarks" type="url"/>
+        <field name="itemDeliveryQuote" type="url"/>
+        <field name="itemDeliveryOrder" type="url"/>
+        <field name="itemDeliveryRemarks" type="url"/>
+        <field name="itemNotes" type="url"/>
+        <field name="createdStamp" type="date-time"/>
+        <field name="lastUpdatedStamp" type="date-time"/>
+        <prim-key field="orderFormItemId"/>
+    </entity>
+
+
+
 </entitymodel>

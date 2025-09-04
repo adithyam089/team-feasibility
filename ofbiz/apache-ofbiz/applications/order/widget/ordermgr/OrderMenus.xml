@@ -371,27 +371,43 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
+        <menu-item name="approveOrder" title="Approve Quote">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <if-compare operator="equals" value="admin" field="userLogin.userLoginId"/>
+                </and>
+            </condition>
+            <link target="updateQuote">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="statusId" value="QUO_APPROVED"/>
+            </link>
+        </menu-item>
         <menu-item name="editQuoteReportMail" title="${uiLabelMap.CommonSendReportByMail}">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                </and>
+            </condition>
             <link target="EditQuoteReportMail">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
         </menu-item>
         <menu-item name="createSaleFromQuote" title="Create SO from Quotation">
-            <!-- <condition>
+            <condition disabled-style="disabled">
                 <and>
-                    <not><if-empty field="custRequest"/></not>
-                   <or>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
-                    </or>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
                 </and>
-            </condition> -->
+            </condition>
             <link target="quickcheckout">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="createOrder" title="${uiLabelMap.OrderCreateOrder}">
+        <menu-item name="createOrder" title="Create PO">
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>
@@ -505,6 +521,11 @@ under the License.
                         shipBeforeDate= &amp;
                         cancelBackOrderDate_i18n=&amp; 
                         cancelBackOrderDate="/>
+             </menu-item>
+             <menu-item name="requestpdf" title="PDF">
+                <link target="requestPDF">
+                    <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                </link>
              </menu-item>
     </menu>
     

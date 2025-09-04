@@ -609,6 +609,8 @@ under the License.
             </hyperlink>
         </field>
         <field name="custRequestName" title="${uiLabelMap.CommonName}" encode-output="false"><display/></field>
+        <field name="referenceId" title="Reference ID"><display/></field>
+        <field name="referenceDate" title="Reference Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(referenceDate)}"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}"><display-entity entity-name="ProductStore" description="${storeName}"/></field>
         <field name="internalComment" title="${uiLabelMap.CommonInternalComment}"><display/></field>

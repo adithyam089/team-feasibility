@@ -581,6 +581,8 @@ def createQuoteFromCustRequest() {
         quoteName: custRequest.custRequestName,
         description: custRequest.description,
         currencyUomId: custRequest.maximumAmountUomId,
+        referenceDate:custRequest.referenceDate,
+        referenceId:custRequest.referenceId,
         statusId: 'QUO_CREATED'
     ]
 

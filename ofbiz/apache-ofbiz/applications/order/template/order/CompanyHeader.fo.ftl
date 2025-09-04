@@ -31,8 +31,10 @@ under the License.
                 </fo:block>
 
                 <fo:block font-size="9pt">
-                    <fo:block font-weight="bold">${companyName}</fo:block>
-                    <#if postalAddress??>
+                    <fo:block font-weight="bold" font-size="10pt">IEIPL</fo:block>
+                    <fo:block font-weight="bold">107A, 5th Street,Sector 1 Sidco Industrial Estate,Ambattur</fo:block>
+                    <fo:block font-weight="bold">chennai, IN-TN 600028</fo:block>
+                    <#--  <#if postalAddress??>
                         <#if postalAddress?has_content>
                             ${setContextField("postalAddress", postalAddress)}
                             ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressPdfFormatter")}
@@ -40,17 +42,19 @@ under the License.
                     <#else>
                         <fo:block>${uiLabelMap.CommonNoPostalAddress}</fo:block>
                         <fo:block>${uiLabelMap.CommonFor}: ${companyName}</fo:block>
-                    </#if>
+                    </#if>  -->
 
-                    <#if sendingPartyTaxId?? || phone?? || email?? || website?? || eftAccount??>
+                   <#--  <#if sendingPartyTaxId?? || phone?? || email?? || website?? || eftAccount??>
                         <#if sendingPartyTaxId??>
                             <fo:block>GSTIN: ${sendingPartyTaxId}</fo:block>
+                            <fo:block>GSTIN: 27AAACT2727Q1ZW</fo:block>
                         </#if>
                         <#if phone??>
                             <fo:block>${uiLabelMap.CommonTelephoneAbbr}: 
                                 <#if phone.countryCode??>${phone.countryCode}-</#if>
                                 <#if phone.areaCode??>${phone.areaCode}-</#if>
                                 ${phone.contactNumber!}
+                                044 2625 2073
                             </fo:block>
                         </#if>
                         <#if email??>
@@ -59,7 +63,26 @@ under the License.
                         <#if website??>
                             <fo:block>${uiLabelMap.CommonWebsite}: ${website.infoString!}</fo:block>
                         </#if>
-                    </#if>
+                    </#if>    -->
+                   
+                       
+                            <#--  <fo:block>GSTIN: ${sendingPartyTaxId}</fo:block>  -->
+                            <fo:block>GSTIN: 27AAACT2727Q1ZW</fo:block>
+                      
+                       
+                            <fo:block>${uiLabelMap.CommonTelephoneAbbr}: 
+                                <#--  <#if phone.countryCode??>${phone.countryCode}-</#if>
+                                <#if phone.areaCode??>${phone.areaCode}-</#if>
+                                ${phone.contactNumber!}  -->
+                                044-2625-2073
+                            </fo:block>
+                       
+                        
+                            <fo:block>${uiLabelMap.CommonEmail}: uma@iyappanengg.com</fo:block>
+                      
+                     
+                    
+                    
                 </fo:block>
             </fo:table-cell>
 
