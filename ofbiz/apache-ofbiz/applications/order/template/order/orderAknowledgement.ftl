@@ -82,6 +82,7 @@
         z-index: 2;
     }
 </style>
+<a href="<@ofbizUrl>orderview?orderId=${orderId}</@ofbizUrl>" class="buttontext">Back</a> 
 
 <form id="test" method="post" action="<@ofbizUrl>storeAcknowledgement?done=Itiswork</@ofbizUrl>">
 <#if formheaderDetails?has_content>
@@ -100,12 +101,12 @@
  <table>
         <tr>
             <td>Customer PO Number</td>
-            <td><input type="text" name="ponumber" value=""/></td>
+            <td><input type="text" name="ponumber" value="${orderItemQuote.correspondingPoId}"/></td>
            
         </tr>
         <tr>
             <th>Quotataion NO</th>
-            <td><input type="text" name="quotationnumber" value=""/></td>
+            <td><input type="text" name="quotationnumber" value="${orderItemQuote.quoteId}"/></td>
         </tr>
     </table>
 </#if>

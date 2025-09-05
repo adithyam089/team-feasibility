@@ -732,7 +732,7 @@ public class ShoppingCartServices {
             cart.setOrderType("PURCHASE_ORDER");
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
         } else {
-            cart.setOrderType("SALE_ORDER");
+            cart.setOrderType("SALES_ORDER");
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
         }
         try {

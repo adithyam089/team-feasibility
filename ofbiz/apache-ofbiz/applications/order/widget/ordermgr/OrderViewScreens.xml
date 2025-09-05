@@ -430,6 +430,28 @@ under the License.
             </widgets>
         </section>
     </screen>
+    
+        <screen name="SendOrderAcknowldgeMentScreen">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderSendConfirmationEmail"/>
+                <set field="headerItem" value="findorders"/>
+                <script location="component://order/groovyScripts/order/orderAcknowldgement.groovy"/>
+            </actions>
+            <widgets>
+                <include-screen name="mainBodyScreen"/>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="mainBodyScreen">
+        <section>
+            <widgets>
+                <platform-specific>
+                    <html><html-template location="component://order/template/order/orderConfirmationMail.ftl"/></html>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
     <screen name="SendOrderCompletion">
         <section>
             <actions>

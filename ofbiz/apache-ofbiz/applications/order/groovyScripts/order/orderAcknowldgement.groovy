@@ -7,11 +7,17 @@ import groovy.json.JsonSlurper
 
 if(parameters.orderId){
     context.orderItems=from('OrderItem').where('orderId',parameters.orderId).queryList()
+    context.orderItemQuote=from('OrderItem').where('orderId',parameters.orderId).queryFirst()
     context.orderDetails=from('OrderItem').where('orderId',parameters.orderId).queryList()
     context.orderId=parameters.orderId
     formHeader=from('OrderForm').where('orderFormId',parameters.orderId).queryOne()
     context.formheaderDetails=formHeader
     context.formItem=from('OrderFormItem').where('orderFormId',parameters.orderId).queryList()
+    if(formHeader){
+    context.quoteIdDate=from('customerPoRecord').where("quoteId",context.orderItemQuote.quoteId).queryOne()
+    context.quoteDate=from('Quote').where("quoteId",context.orderItemQuote.quoteId).queryOne()
+
+    }
     logInfo('Items' +  context.orderId)
 }
 if (parameters.done) {
@@ -79,8 +85,11 @@ if (allItemsJson) {
     }
 
     }
-
-    return ["responseMessage": "Order Form saved successfully!", "orderFormId": orderFormId]
     context.disable="Done"
+    formHeader=from('OrderForm').where('orderFormId',orderFormId).queryOne()
+    context.formheaderDetails=formHeader
+    context.formItem=from('OrderFormItem').where('orderFormId',orderFormId).queryList()
+    context.orderId=orderFormId
+    return ["responseMessage": "Order Form saved successfully!", "orderFormId": orderFormId]
     
 }

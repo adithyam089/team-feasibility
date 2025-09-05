@@ -18,6 +18,7 @@ under the License.
 -->
 
 <#if security.hasEntityPermission("ORDERMGR", "_SEND_CONFIRMATION", session)>
+
 <div class="screenlet">
     <div class="screenlet-title-bar">
       <ul>
@@ -41,7 +42,7 @@ under the License.
                 <td width="2%" align="right" class="label">${uiLabelMap.OrderSendConfirmationEmailSubject}&nbsp;</td>
                 <td width="54%">
                     <#--  <input type="text" size="40" name="subject" value="${productStoreEmailSetting.subject?default(uiLabelMap.OrderOrderConfirmation + " " + uiLabelMap.OrderNbr + orderId)?replace("\\$\\{orderId\\}",orderId,"r")}" />  -->
-                    <input type="text" size="40" name="subject" value="ORDER ACKNOWLEDGEMENT – IEIPL, CHENNAI" />
+                    <input type="text" size="40" name="subject" value="${productStoreEmailSetting.subject?default("")}" />
                 </td>
             </tr>
             </tr>
@@ -78,12 +79,12 @@ under the License.
                 <td width="26%" align="right" class="label">${uiLabelMap.OrderSendConfirmationEmailContentType}&nbsp;</td>
                 <td width="54%">${productStoreEmailSetting.contentType?default("text/html")}</td>
             </tr>
-            <tr>
-                <td width="26%" align="right" class="label">${uiLabelMap.OrderSendConfirmationEmailBody}&nbsp;</td>
-                <td width="54%">
-                    <textarea name="body" rows="30" cols="80">${screens.render(productStoreEmailSetting.bodyScreenLocation?default(""))}</textarea>
+                <td>
+                    <textarea name="body"  rows="30" style="display: none;" cols="80">${screens.render(productStoreEmailSetting.bodyScreenLocation?default(""))}
+                   </textarea>
                 </td>
             </tr>
+               <#include "component://order/template/order/orderConfirmationMail.ftl"/>
         </table>
       </form>
       <br />
