@@ -714,7 +714,13 @@ public class ShoppingCartServices {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
-
+        GenericValue customerPo = null;
+        try {
+            customerPo = EntityQuery.use(delegator).from("customerPoRecord").where("quoteId",quoteId).queryOne();
+        } catch (GenericEntityException e) {
+            Debug.logError(e, MODULE);
+            return ServiceUtil.returnError(e.getMessage());
+        }
         // initial require cart info
         String productStoreId = quote.getString("productStoreId");
         String currency = quote.getString("currencyUomId");
@@ -724,6 +730,9 @@ public class ShoppingCartServices {
         // set shopping cart type
         if ("PURCHASE_QUOTE".equals(quote.getString("quoteTypeId"))) {
             cart.setOrderType("PURCHASE_ORDER");
+            cart.setBillFromVendorPartyId(quote.getString("partyId"));
+        } else {
+            cart.setOrderType("SALE_ORDER");
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
         }
         try {
@@ -736,7 +745,7 @@ public class ShoppingCartServices {
         cart.setQuoteId(quoteId);
         cart.setOrderName(quote.getString("quoteName"));
         cart.setChannelType(quote.getString("salesChannelEnumId"));
-
+        cart.setPoNumber(customerPo.getString("customerPONumber"));
         List<GenericValue> quoteItems = null;
         List<GenericValue> quoteAdjs = null;
         List<GenericValue> quoteRoles = null;

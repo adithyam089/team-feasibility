@@ -396,18 +396,7 @@ under the License.
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
         </menu-item>
-        <menu-item name="createSaleFromQuote" title="Create SO from Quotation">
-            <condition disabled-style="disabled">
-                <and>
-                    <not><if-empty field="quote"/></not>
-                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
-                </and>
-            </condition>
-            <link target="quickcheckout">
-                <parameter param-name="quoteId" from-field="quote.quoteId"/>
-            </link>
-        </menu-item>
-        <menu-item name="createOrder" title="Create PO">
+        <menu-item name="createOrder" title="Create Order">
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>

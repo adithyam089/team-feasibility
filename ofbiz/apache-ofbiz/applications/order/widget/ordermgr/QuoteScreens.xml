@@ -744,6 +744,9 @@ under the License.
                     <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
                     <order-by field-name="-noteDateTime"/>
                 </entity-and>
+                 <entity-and entity-name="customerPoRecord" list="PoList">
+                    <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
+                </entity-and>
             </actions>
             <widgets>
                 <container style="lefthalf">
@@ -752,6 +755,8 @@ under the License.
                 <container style="righthalf">
                     <include-screen name="quoteDate"/>
                     <include-screen name="quoteRoles"/>
+                    <include-screen name="EditquoteCustomer" />
+                    <include-screen name="ShowquoteCustomer" />
                     <include-screen name="ListQuoteInfo"/>
                     <include-screen name="ListQuoteNoteInfo"/>
                 </container>
@@ -780,6 +785,31 @@ under the License.
             <widgets>
                 <screenlet title="${uiLabelMap.OrderOrderQuoteTermList}">
                     <include-form name="ListQuoteInfo" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                </screenlet>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditquoteCustomer">
+        <section>
+             <condition>
+                    <if-empty field="PoList"/>
+                    
+            </condition>
+            <widgets>
+                <screenlet title="Customer PO">
+                    <include-form name="EditPoNumber" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                </screenlet>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ShowquoteCustomer">
+        <section>
+             <condition>
+                <not><if-empty field="PoList"/></not>
+            </condition>
+            <widgets>
+                 <screenlet title="Customer PO">
+                    <include-form name="ListPoNumber" location="component://order/widget/ordermgr/QuoteForms.xml"/>
                 </screenlet>
             </widgets>
         </section>
