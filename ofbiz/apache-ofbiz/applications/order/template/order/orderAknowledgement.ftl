@@ -324,8 +324,12 @@
     <input type="hidden" name="allItems" id="allItems"/>
     <input type="hidden" name="orderId" value=${orderId}/>
 
+   <#if formheaderDetails?has_content>
+    
+   <#else>
+        <button type="submit">Submit</button>
+   </#if>
    
-    <button type="submit">Submit</button>
 
 
 </form>

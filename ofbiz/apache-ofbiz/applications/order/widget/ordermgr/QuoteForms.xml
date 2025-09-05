@@ -128,7 +128,7 @@ under the License.
         </field>
         <field name="partyId" title="${uiLabelMap.PartyPartyId}"><lookup target-form-name="LookupPartyName"/></field>
         <field name="referenceId" title="Reference Number"></field> 
-        <field name="refernceFromDate" title="Reference Date"><date-time type="date"/></field>
+        
         <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}"></field>
         <field name="statusId" use-when="quote==null" title="${uiLabelMap.CommonStatus}">
             <drop-down allow-empty="false">

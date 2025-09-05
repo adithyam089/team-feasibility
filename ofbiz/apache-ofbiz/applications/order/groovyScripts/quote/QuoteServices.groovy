@@ -136,7 +136,8 @@ def createQuote() {
     }
     if (productStore?.payToPartyId) {
         Map serviceResult = run service: 'getNextQuoteId', with: [partyId: productStore.payToPartyId]
-        newEntity.quoteId = serviceResult.quoteId
+        
+        newEntity.quoteId = "IEIPL/QTN/" + serviceResult.quoteId
     } else {
         newEntity.quoteId = delegator.getNextSeqId("Quote")
     }
