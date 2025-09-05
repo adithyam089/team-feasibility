@@ -469,7 +469,7 @@ under the License.
         <field name="entryDate" type="date-time"></field>
         <field name="amount" type="currency-amount"></field>
         <field name="paymentId" type="id"></field>
-        <field name="orderId" type="id"></field>
+        <field name="orderId" type="id-long"></field>
         <field name="orderItemSeqId" type="id"><description>To be used along with orderId to point to an OrderItem that represents the purchase of a product to add money to the account.</description></field>
         <field name="performedByPartyId" type="id"></field>
         <field name="reasonEnumId" type="id"></field>
@@ -1061,7 +1061,7 @@ under the License.
     <entity entity-name="FixedAssetMaintOrder" package-name="org.apache.ofbiz.accounting.fixedasset" title="Fixed Asset Maintance And Order">
         <field name="fixedAssetId" type="id"></field>
         <field name="maintHistSeqId" type="id"></field>
-        <field name="orderId" type="id"></field>
+        <field name="orderId" type="id-long"></field>
         <field name="orderItemSeqId" type="id"></field>
         <prim-key field="fixedAssetId"/>
         <prim-key field="maintHistSeqId"/>
@@ -2914,7 +2914,7 @@ under the License.
       <field name="typeEnumId" type="id"></field>
       <field name="merchantId" type="id-vlong"></field>
       <field name="partyId" type="id"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="surveyResponseId" type="id"></field>
       <field name="cardNumber" type="long-varchar" encrypt="true"></field>

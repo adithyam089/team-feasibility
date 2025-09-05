@@ -45,7 +45,7 @@ under the License.
             package-name="org.apache.ofbiz.shipment.issuance"
             title="Item Issuance">
       <field name="itemIssuanceId" type="id"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="shipGroupSeqId" type="id"></field>
       <field name="inventoryItemId" type="id"></field>
@@ -229,7 +229,7 @@ under the License.
             package-name="org.apache.ofbiz.shipment.picklist"
             title="Picklist">
       <field name="picklistBinId" type="id"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="shipGroupSeqId" type="id"></field>
       <field name="inventoryItemId" type="id"></field>
@@ -397,7 +397,7 @@ under the License.
       <field name="shipmentId" type="id"></field>
       <field name="shipmentItemSeqId" type="id"></field>
       <field name="shipmentPackageSeqId" type="id"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="returnId" type="id"></field>
       <field name="returnItemSeqId" type="id"></field>
@@ -1564,4 +1564,3 @@ under the License.
       </relation>
     </view-entity>
 </entitymodel>
-

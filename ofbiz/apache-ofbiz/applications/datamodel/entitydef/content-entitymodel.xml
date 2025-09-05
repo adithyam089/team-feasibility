@@ -1317,7 +1317,7 @@ under the License.
       <field name="lastModifiedDate" type="date-time"></field>
       <field name="referenceId" type="id-vlong"></field>
       <field name="generalFeedback" type="very-long"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="statusId" type="id"></field>
       <prim-key field="surveyResponseId"/>

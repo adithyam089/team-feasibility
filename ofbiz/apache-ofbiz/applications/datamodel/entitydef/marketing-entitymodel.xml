@@ -476,7 +476,7 @@ under the License.
     <entity entity-name="TrackingCodeOrder"
             package-name="org.apache.ofbiz.marketing.tracking"
             title="Tracking Code Visit">
-        <field name="orderId" type="id"/>
+        <field name="orderId" type="id-long"/>
         <field name="trackingCodeTypeId" type="id"/>
         <field name="trackingCodeId" type="id"/>
         <field name="isBillable" type="indicator"/>
@@ -499,7 +499,7 @@ under the License.
             package-name="org.apache.ofbiz.marketing.tracking"
             title="Tracking Code And Order Return">
         <field name="returnId" type="id"/>
-        <field name="orderId" type="id"/>
+        <field name="orderId" type="id-long"/>
         <field name="orderItemSeqId" type="id"/>
         <field name="trackingCodeTypeId" type="id"/>
         <field name="trackingCodeId" type="id"/>
@@ -793,7 +793,7 @@ under the License.
             package-name="org.apache.ofbiz.marketing.opportunity"
             title="Relates sales opportunities to their quotes.">
         <field name="salesOpportunityId" type="id"/>
-        <field name="quoteId" type="id"/>
+        <field name="quoteId" type="short-varchar"/>
         <prim-key field="salesOpportunityId"/>
         <prim-key field="quoteId"/>
         <relation type="one" fk-name="SOPPQTE_SOPP" rel-entity-name="SalesOpportunity">

@@ -2137,7 +2137,7 @@ under the License.
       <field name="availableToPromiseDiff" type="fixed-point"></field>
       <field name="accountingQuantityDiff" type="fixed-point"></field>
       <field name="unitCost" type="fixed-point"></field>
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="orderItemSeqId" type="id"></field>
       <field name="shipGroupSeqId" type="id"></field>
       <field name="shipmentId" type="id"></field>
@@ -3779,7 +3779,7 @@ under the License.
     <entity entity-name="ProductPromoUse"
             package-name="org.apache.ofbiz.product.promo"
             title="Product Promotion Use">
-      <field name="orderId" type="id"></field>
+      <field name="orderId" type="id-long"></field>
       <field name="promoSequenceId" type="id"></field>
       <field name="productPromoId" type="id"></field>
       <field name="productPromoCodeId" type="id"></field>
@@ -4575,7 +4575,7 @@ under the License.
         <field name="roleTypeId" type="id"></field>
         <field name="partyNeedId" type="id"></field>
         <field name="needTypeId" type="id"></field>
-        <field name="orderId" type="id"></field>
+        <field name="orderId" type="id-long"></field>
         <field name="orderItemSeqId" type="id"></field>
         <field name="productId" type="id"></field>
         <field name="productCategoryId" type="id"></field>
