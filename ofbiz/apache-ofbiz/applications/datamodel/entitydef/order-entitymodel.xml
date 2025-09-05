@@ -3128,8 +3128,9 @@ under the License.
             package-name="org.apache.ofbiz.order.order"
             title="PO Order Entity">
         <field name="quoteId" type="short-varchar"/>
-        <field name="customerPONumber" type="id-long"/>
-        <prim-key field="statusId"/>
+        <field name="customerPONumber" type="short-varchar"/>
+        <field name="poReceiveDate" type="date-time"/>
+        <prim-key field="customerPONumber"/>
     </entity>
 
     <!-- Main Order Form Entity -->
