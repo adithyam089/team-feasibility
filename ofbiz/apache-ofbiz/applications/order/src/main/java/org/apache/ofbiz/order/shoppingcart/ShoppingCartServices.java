@@ -716,7 +716,7 @@ public class ShoppingCartServices {
         }
         GenericValue customerPo = null;
         try {
-            customerPo = EntityQuery.use(delegator).from("customerPoRecord").where("quoteId",quoteId).queryOne();
+            customerPo = EntityQuery.use(delegator).from("customerPoRecord").where("quoteId", quoteId).queryOne();
         } catch (GenericEntityException e) {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
