@@ -27,8 +27,25 @@
                     <td style="padding:6px 0;font-size:14px;"><strong>Sales Order Number:</strong>${(orderId)!}</td>
                     <td style="padding:6px 0;font-size:14px;"><strong>Sales Order Date:</strong>${(orderList.entryDate?string("dd/MM/yyyy"))!}</td>
                     </tr>
-                    <tr>
-                    <td style="padding:6px 0;font-size:14px;"><strong>Customer Name & Address:</strong> </td>
+                    <tr> 
+                   
+                    <td style="padding:6px 0;font-size:14px;"><strong>Customer Name & Address:</strong> 
+                     <#list orderContactMechValueMaps as orderContactMechValueMap>
+                            <#assign contactMech = orderContactMechValueMap.contactMech>
+                            <#assign contactMechPurpose = orderContactMechValueMap.contactMechPurposeType>
+                        <#if "POSTAL_ADDRESS" == contactMech.contactMechTypeId>
+                            <#assign postalAddress = orderContactMechValueMap.postalAddress>
+                            <#if postalAddress?has_content>
+                            <div>
+                                ${setContextField("postalAddress", postalAddress)}
+                                ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressHtmlFormatter")}
+                            </div>
+                            
+                        </#if>
+                        </#if>
+                        </#list>
+                    </td>
+                    
                     </tr>
                 </table>
                 

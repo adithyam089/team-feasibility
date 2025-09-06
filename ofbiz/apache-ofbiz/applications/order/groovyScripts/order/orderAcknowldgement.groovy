@@ -2,10 +2,12 @@ import org.apache.ofbiz.entity.Delegator
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.base.util.UtilMisc
 import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.party.contact.ContactMechWorker
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper  
-
+logInfo("It is working")
 if(parameters.orderId){
+    logInfo("It is working")
     context.orderItems=from('OrderItem').where('orderId',parameters.orderId).queryList()
     context.orderItemQuote=from('OrderItem').where('orderId',parameters.orderId).queryFirst()
     context.orderDetails=from('OrderItem').where('orderId',parameters.orderId).queryList()
@@ -16,7 +18,10 @@ if(parameters.orderId){
     if(formHeader){
     context.quoteIdDate=from('customerPoRecord').where("quoteId",context.orderItemQuote.quoteId).queryOne()
     context.quoteDate=from('Quote').where("quoteId",context.orderItemQuote.quoteId).queryOne()
-
+    orderId=parameters.orderId
+    cmvm = ContactMechWorker.getOrderContactMechValueMaps(delegator, orderId)
+    logInfo("contactMech" + cmvm)
+    context.orderContactMechValueMaps = cmvm
     }
     logInfo('Items' +  context.orderId)
 }

@@ -417,6 +417,7 @@ under the License.
                 <set field="titleProperty" value="OrderSendConfirmationEmail"/>
                 <set field="headerItem" value="findorders"/>
                 <set field="emailType" value="PRDS_ODR_CONFIRM"/>
+                <script location="component://order/groovyScripts/order/orderAcknowldgement.groovy"/>
                 <script location="component://order/groovyScripts/order/SendConfirmationEmail.groovy"/>
             </actions>
             <widgets>

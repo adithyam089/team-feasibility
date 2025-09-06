@@ -78,10 +78,22 @@ under the License.
         <field name="lastModifiedByUserLogin">
             <ignored/>
         </field>
-        <field name="closedDateTime" position="2">
+         <field name="custEstimatedMilliSeconds">
+            <ignored/>
+        </field>
+        <field name="internalComment">
+            <ignored/>
+        </field>
+        <field name="reason">
+            <ignored/>
+        </field>
+        <field name="custEstimatedMilliSeconds">
+            <ignored/>
+        </field>
+        <field name="closedDateTime" >
             <date-find/>
         </field>
-        <field name="responseRequiredDate" position="2">
+        <field name="responseRequiredDate" >
             <date-find/>
         </field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}">
@@ -91,9 +103,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="reason" position="2">
-            <text/>
-        </field>
+       
         <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
@@ -155,7 +165,7 @@ under the License.
     <form name="ListRequestItems" type="list" use-row-submit="true"  title="" list-name="custRequestItems"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="RequestItems">
         <auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>
-        <field name="sequenceNum"></field>
+        <field name="sequenceNum" required-field="true"></field>
         <field name="custRequestId"><hidden/></field>
         <field name="custRequestItemSeqId" widget-style="buttontext">
             <hyperlink description="${custRequestItemSeqId}" target="requestitem">
@@ -282,14 +292,16 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="custRequestTypeId">
+        <field name="custRequestTypeId" required-field="true">
             <drop-down allow-empty="false">
                 <entity-options entity-name="CustRequestType">
                     <entity-constraint name="hasTable" value="Y"/>
                 </entity-options>
             </drop-down>
         </field>
-        <field name="custRequestName" encode-output="false"><text default-value="${communicationEvent.subject}"/></field>
+        <field name="custRequestName" encode-output="false" required-field="true"><text default-value="${communicationEvent.subject}"/></field>
+        <field name="description" encode-output="false" required-field="true"><text/></field>
+
         <field name="salesChannelEnumId" title="${uiLabelMap.OrderSalesChannel}">
             <drop-down allow-empty="true">
                 <entity-options entity-name="Enumeration" key-field-name="enumId">
@@ -298,7 +310,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="custRequestCategoryId">
+        <field name="custRequestCategoryId" required-field="true">
             <drop-down allow-empty="true">
                 <entity-options entity-name="CustRequestCategory"/>
             </drop-down>
@@ -327,29 +339,30 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" use-when="custRequest==null"><textarea cols="60" rows="12" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="60" rows="12" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
-            <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
+            <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
                     <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
                     <entity-order-by field-name="description"/>
                 </entity-options>
-            </drop-down>
+            </drop-down> -->
+            <hidden />
         </field>
-        <field name="productStoreId" title="${uiLabelMap.ProductProductStore}">
+        <field name="productStoreId"  title="${uiLabelMap.ProductProductStore}" required-field="true">
             <drop-down allow-empty="false">
                 <entity-options description="${storeName}" entity-name="ProductStore" key-field-name="productStoreId"/>
             </drop-down>
         </field>
-        <field name="custRequestDate" title="${uiLabelMap.OrderRequestDate}"><date-time type="timestamp"/></field>
-        <field name="responseRequiredDate"><date-time type="timestamp"/></field>
-        <field name="fromPartyId" title="${uiLabelMap.OrderRequestingParty}">
+        <field name="custRequestDate" title="${uiLabelMap.OrderRequestDate}" required-field="true"><date-time type="timestamp"/></field>
+        <field name="responseRequiredDate" required-field="true"><date-time type="timestamp" /></field>
+        <field name="fromPartyId" title="${uiLabelMap.OrderRequestingParty}" required-field="true">
             <lookup target-form-name="LookupPartyName" default-value="${communicationEvent.partyIdFrom}"/>
         </field>
         <field name="fulfillContactMechId">
             <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/>
         </field>
-        <field name="currencyUomId" title="${uiLabelMap.CommonCurrency}">
+        <field name="currencyUomId" required-field="true" title="${uiLabelMap.CommonCurrency}">
             <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
                     <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
@@ -357,6 +370,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+
         <field name="parentCustRequestId"><lookup target-form-name="LookupCustRequest"/></field>
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
@@ -399,8 +413,8 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field use-when="custRequestItem==null" name="sequenceNum" entry-name="nextSequenceNum"><text/></field>
-        <field use-when="custRequestItem!=null" name="sequenceNum"><text/></field>
+        <field use-when="custRequestItem==null" name="sequenceNum" entry-name="nextSequenceNum" required-field="true"><text/></field>
+        <field use-when="custRequestItem!=null" name="sequenceNum" required-field="true"><text/></field>
         <field name="priority">
             <drop-down allow-empty="false">
                 <option key="9"/>
@@ -415,6 +429,9 @@ under the License.
             </drop-down>
         </field>
         <field name="productId"><lookup target-form-name="LookupProduct"/></field>
+        <field name="quantity" required-field="true"><text/></field>
+        <field name="description" required-field="true"><text/></field>
+        <field name="story" required-field="true" ><textarea cols="40" rows="6"/></field>
         <field name="configId" title="${uiLabelMap.OrderSelectSupplier}" >
             <drop-down allow-empty="false">
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
