@@ -1779,7 +1779,6 @@ under the License.
       </field>
       <field name="referenceId" type="id"></field>
       <field name="referenceDate" type="date-time"></field>
-      <field name="custRequestId" type="id"></field>
       <field name="responseRequiredDate" type="date-time">
         <description>
           responseRequiredDate is the time the customer needs a response.
@@ -3178,7 +3177,16 @@ under the License.
         <field name="lastUpdatedStamp" type="date-time"/>
         <prim-key field="orderFormItemId"/>
     </entity>
-
+    <entity entity-name="QuoteDefaultTerm"
+                package-name="org.apache.ofbiz.order.quote"
+                default-resource-name="OrderEntityLabels"
+                title="Quote Term Type">
+          <field name="quoteTermId" type="id"></field>
+          <field name="termTypeId" type="id"></field>
+          <field name="hasTable" type="indicator"></field>
+          <field name="description" type="description"></field>
+          <prim-key field="quoteTermId"/>
+      </entity>
 
 
 </entitymodel>

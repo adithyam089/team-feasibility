@@ -306,5 +306,59 @@ under the License.
             </div>
         </div> <!-- main navigation bar -->
     </#if>
+    
 </#if>
+
+<!-- Loader in common menu -->
+<div id="loadingOverlay" style="
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.8);
+    z-index: 9999;
+    text-align: center;
+    padding-top: 20%;
+">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+</div>
+
+<style>
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 0.15s linear infinite;
+    margin: auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const loader = document.getElementById("loadingOverlay");
+
+    document.body.addEventListener("click", function (e) {
+        let target = e.target.closest("a, button, input[type=submit]");
+        if (!target) return;
+        
+        if (target.tagName === "A" && target.href && !target.href.startsWith("#") && !target.target) {
+            loader.style.display = "block";
+        }
+        if ((target.tagName === "BUTTON" || target.type === "submit")) {
+            loader.style.display = "block";
+        }
+    });
+
+    window.addEventListener("load", function () {
+        loader.style.display = "none";
+    });
+});
+</script>
 
