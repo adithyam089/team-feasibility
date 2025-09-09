@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: lDvEFVkVyVpHuCOK9To3
       
     ports:
-      - 5433:5432
+      - 5434:5432
     volumes:
       - ./dbdumps:/opt/dbdumps
       - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
