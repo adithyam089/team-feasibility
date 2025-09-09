@@ -27,7 +27,7 @@ services:
     ports:
       - 9443:8443
       - 127.0.0.1:15007:5005
-      - 127.0.0.1:8010:8009
+      - 127.0.0.1:8011:8009
     # command: ["ofbiz", "--debug-jvm"]
     # command: ["loadAll"]
     # command: ["/ofbiz/gradlew", "ofbiz"]
