@@ -90,13 +90,7 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="OrderHistory"/>
     </request-map>
-    <!-- Work Order -->
-    <request-map uri="createWorkOrder">
-        <security https="true" auth="true"/>
-        <event type="service" path="" invoke="createWorkOrder"/>
-        <response name="success" type="view" value="WorkOrder"/>
-        <response name="error" type="view" value="WorkOrder"/>
-    </request-map>
+
     
     <request-map uri="LookupPoNumber">
         <security auth="true" https="true"/>
@@ -2061,6 +2055,86 @@ under the License.
             <redirect-parameter name="quoteId"/>
         </response>
     </request-map>
+    <!--start request map for work Order -->
+    <request-map uri="FindWorkOrder"><security https="true" auth="true"/><response name="success" type="view" value="FindWorkOrder"/></request-map>
+    <request-map uri="EditWorkOrder"><security https="true" auth="true"/><response name="success" type="view" value="EditWorkOrder"/></request-map>
+    <request-map uri="ViewWorkOrder"><security https="true" auth="true"/><response name="success" type="view" value="ViewWorkOrder"/></request-map>
+    <request-map uri="ListWorkOrderItems"><security https="true" auth="true"/><response name="success" type="view" value="ListWorkOrderItems"/></request-map>
+    <request-map uri="EditWorkOrderItem"><security https="true" auth="true"/><response name="success" type="view" value="EditWorkOrderItem"/></request-map>
+    <request-map uri="EditWorkOrderTerm">
+        <security auth="true" https="true"/>
+        <response name="success" type="view" value="EditWorkOrderTerm" save-last-view="true"/>
+    </request-map>
+    <request-map uri="ListWorkOrderTerms">
+        <security auth="true" https="true"/>
+        <response name="success" type="view" value="ListWorkOrderTerms" save-last-view="true"/>
+    </request-map>
+    <request-map uri="createWorkOrderItem">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createWorkOrderItem"/>
+        <response name="success" type="view" value="ListWorkOrderItems"/>
+        <response name="error" type="view" value="EditWorkOrderItem"/>
+    </request-map>
+    <request-map uri="updateQuoteItem">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateQuoteItem"/>
+        <response name="success" type="view" value="ListWorkOrderItems"/>
+        <response name="error" type="view" value="EditWorkOrderItem"/>
+    </request-map>
+    <request-map uri="removeWorkOrderItem">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="removeWorkOrderItem"/>
+        <response name="success" type="view" value="ListWorkOrderItems"/>
+    </request-map>
+    <request-map uri="updateWorkOrder">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateWorkOrder"/>
+        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="error" type="view" value="EditWorkOrder"/>
+    </request-map>
+        <request-map uri="createWorkOrder">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createWorkOrder"/>
+        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="error" type="view" value="EditWorkOrder"/>
+    </request-map>
+    <request-map uri="createWorkOrderTerm">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createWorkOrderTerm"/>
+        <response name="success" type="request-redirect" value="ListWorkOrderTerms">
+            <redirect-parameter name="workOrderId"/>
+        </response>
+        <response name="error" type="request-redirect" value="EditWorkOrderTerm">
+            <redirect-parameter name="workOrderId"/>
+        </response>
+    </request-map>
+    <request-map uri="updateWorkOrderTerm">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateWorkOrderTerm"/>
+        <response name="success" type="request-redirect" value="ListWorkOrderTerms">
+            <redirect-parameter name="workOrderId"/>
+            <redirect-parameter name="workorderItemSeqId"/>
+        </response>
+        <response name="error" type="request-redirect" value="EditWorkOrderTerm">
+            <redirect-parameter name="workOrderId"/>
+            <redirect-parameter name="workorderItemSeqId"/>
+            <redirect-parameter name="termTypeId"/>
+            <redirect-parameter name="termDays"/>
+            <redirect-parameter name="textValue"/>
+            <redirect-parameter name="description"/>
+            <redirect-parameter name="termValue"/>
+        </response>
+    </request-map>
+    <request-map uri="deleteWorkOrderTerm">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="deleteWorkOrderTerm"/>
+        <response name="success" type="request-redirect" value="ListWorkOrderTerms">
+            <redirect-parameter name="workOrderId"/>
+            <redirect-parameter name="workorderItemSeqId"/>
+        </response>
+        <response name="error" type="view" value="ListWorkOrderTerms"/>
+    </request-map>
+    <!-- end of request mappings for work Order-->
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2250,4 +2324,15 @@ under the License.
     <view-map name="WorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#WorkOrder"/>
     <view-map name="FindWorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#FindWorkOrder"/>
     <!-- end of view mappings -->
+
+    <!-- View mapping for workorder start-->
+    <view-map name="FindWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#FindWorkOrder"/>
+    <view-map name="EditWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrder"/>
+    <view-map name="ViewWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ViewWorkOrder"/>
+    <view-map name="ListWorkOrderItems" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ListWorkOrderItems"/>
+    <view-map name="EditWorkOrderItem" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderItem"/>
+    <view-map name="EditWorkOrderTerm" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderTerm"/>
+    <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ListWorkOrderTerms"/>
+
+    <!-- View mapping for workorder end-->
 </site-conf>

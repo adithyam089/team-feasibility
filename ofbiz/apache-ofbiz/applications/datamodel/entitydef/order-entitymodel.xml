@@ -3187,6 +3187,120 @@ under the License.
           <field name="description" type="description"></field>
           <prim-key field="quoteTermId"/>
       </entity>
+  <!-- ========================================================= -->
+  <!-- org.apache.ofbiz.order.workorder -->
+  <!-- ========================================================= -->
 
+    <entity entity-name="WorkOrderHeader"
+            package-name="org.apache.ofbiz.order.workorder"
+            title="Work Order">
+      <field name="workOrderId" type="short-varchar"></field>
+      <field name="quoteId" type="short-varchar"></field>
+      <field name="workOrderTypeId" type="id"></field>
+      <field name="partyId" type="id"></field>
+      <field name="customerPo" type="id"></field>
+      <field name="customerPoDate" type="date-time"></field>
+      <field name="issueDate" type="date-time"></field>
+      <field name="statusId" type="id"></field>
+      <field name="workOrderDate" type="date-time"></field>
+      <field name="workOrderName" type="name"></field>
+      <field name="project" type="name"></field>
+      <field name="description" type="description"></field>
+      <prim-key field="workOrderId"/>
+      <relation type="one" fk-name="WORKORDER_WOTYP" rel-entity-name="WorkOrderType">
+        <key-map field-name="workOrderTypeId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_PRTY" rel-entity-name="Party">
+        <key-map field-name="partyId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_CUOM" rel-entity-name="Uom">
+        <key-map field-name="currencyUomId" rel-field-name="uomId"/>
+      </relation>
+    </entity>
+    <entity entity-name="WorkOrderType"
+            package-name="org.apache.ofbiz.order.workorder"
+            default-resource-name="OrderEntityLabels"
+            title="Work Order Type">
+      <field name="workOrderTypeId" type="id"></field>
+      <field name="parentTypeId" type="id"></field>
+      <field name="hasTable" type="indicator"></field>
+      <field name="description" type="description"></field>
+      <prim-key field="workOrderTypeId"/>
+      <relation type="one" fk-name="QUOTE_TYPE_PAR" title="Parent" rel-entity-name="WorkOrderType">
+        <key-map field-name="parentTypeId" rel-field-name="workOrderTypeId"/>
+      </relation>
+    </entity>
+    <entity entity-name="WorkOrderItem"
+            package-name="org.apache.ofbiz.order.workorder"
+            title="Work Order Item">
+      <field name="workOrderId" type="short-varchar"></field>
+      <field name="workorderItemSeqId" type="id"></field>
+      <field name="productId" type="id"></field>
+      <field name="uomId" type="id"></field>
+      <field name="quoteId" type="short-varchar"></field>
+      <field name="quoteItemSeqId" type="id"></field>
+      <field name="quantity" type="fixed-point"></field>
+      <field name="reservStart" type="date-time"></field>
+      <field name="reservLength" type="fixed-point"></field>
+      <field name="estimatedDeliveryDate" type="date-time"></field>
+      <field name="comments" type="comment"></field>
+      <prim-key field="workOrderId"/>
+      <prim-key field="workorderItemSeqId"/>
+      <relation type="one" fk-name="WORKORDER_ITM_WOE" rel-entity-name="WorkOrderHeader">
+        <key-map field-name="workOrderId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_ITM_PROD" rel-entity-name="Product">
+        <key-map field-name="productId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_ITM_UOM" rel-entity-name="Uom">
+        <key-map field-name="uomId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_ITM_CSRQ" rel-entity-name="Quote">
+        <key-map field-name="quoteId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_ITM_CSRITM" rel-entity-name="QuoteItem">
+        <key-map field-name="quoteId"/>
+        <key-map field-name="quoteItemSeqId"/>
+      </relation>
+    </entity>
+     <entity entity-name="WorkOrderNote"
+            package-name="org.apache.ofbiz.order.workorder"
+            never-cache="true"
+            title="work order Note">
+      <field name="workOrderId" type="short-varchar"></field>
+      <field name="noteId" type="id"></field>
+      <prim-key field="workOrderId"/>
+      <prim-key field="noteId"/>
+      <relation type="one" fk-name="WORKORDER_NT_WOE" rel-entity-name="WorkOrderHeader">
+        <key-map field-name="workOrderId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_NT_NOTE" rel-entity-name="NoteData">
+        <key-map field-name="noteId"/>
+      </relation>
+    </entity>
+    <entity entity-name="WorkOrderTerm"
+            package-name="org.apache.ofbiz.order.workorder"
+            title="work order Term">
+      <field name="termTypeId" type="id"></field>
+      <field name="workOrderId" type="short-varchar"></field>
+      <field name="workorderItemSeqId" type="id"></field>
+      <field name="termValue" type="numeric"></field>
+      <field name="termDays" type="numeric"></field>
+      <field name="textValue" type="description"></field>
+      <field name="description" type="description"></field>
+      <prim-key field="termTypeId"/>
+      <prim-key field="workOrderId"/>
+      <prim-key field="workorderItemSeqId"/>
+      <relation type="one" fk-name="WORKORDER_TERM_WOE" rel-entity-name="WorkOrderHeader">
+        <key-map field-name="workOrderId"/>
+      </relation>
+      <relation type="one-nofk" rel-entity-name="WorkOrderItem">
+        <key-map field-name="workOrderId"/>
+        <key-map field-name="workorderItemSeqId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_TERM_TTYPE" rel-entity-name="TermType">
+        <key-map field-name="termTypeId"/>
+      </relation>
+    </entity>
 
 </entitymodel>

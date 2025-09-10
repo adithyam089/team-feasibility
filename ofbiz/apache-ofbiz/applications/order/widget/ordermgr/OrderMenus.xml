@@ -37,6 +37,9 @@ under the License.
             </condition>
             <link target="FindQuote"/>
         </menu-item>
+        <menu-item name="workOrder" title="Work Order">
+            <link target="FindWorkOrder"/>
+        </menu-item>
         <menu-item name="orderlist" title="${uiLabelMap.OrderOrderList}">
             <condition>
                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
@@ -82,9 +85,6 @@ under the License.
         <menu-item name="allocationPlan" title="${uiLabelMap.OrderAllocationPlan}">
             <link target="FindAllocationPlan"/>
         </menu-item>
-        <menu-item name="workOrder" title="Work Order">
-            <link target="WorkOrder"/>
-        </menu-item>
     </menu>
     <menu name="MainActionMenu" menu-container-style="button-bar button-style-2" default-selected-style="selected">
         <menu-item name="NewOrder" title="${uiLabelMap.CommonNew} ${uiLabelMap.CommonOrder}">
@@ -112,6 +112,14 @@ under the License.
             </condition>
             <link target="request"/>
         </menu-item>
+        <menu-item name="NewWorkOrder" title="${uiLabelMap.CommonNew} Work Order">
+            <condition>
+                <or>
+                    <if-has-permission permission="ORDERMGR" action="_CREATE"/>
+                </or>
+            </condition>
+            <link target="EditWorkOrder"/>
+        </menu-item>
         <menu-item name="NewRequirement" title="${uiLabelMap.CommonNew} ${uiLabelMap.OrderRequirement}">
             <condition>
                 <or>
@@ -135,14 +143,6 @@ under the License.
                 </or>
             </condition>
             <link target="CreateAllocationPlan"/>
-        </menu-item>
-        <menu-item name="workOrder" title="${uiLabelMap.CommonNew} Work Order">
-            <condition>
-                <or>
-                   <if-has-permission permission="ORDERMGR" action="_CREATE"/>
-                </or>
-            </condition>
-            <link target="WorkOrder"/>
         </menu-item>
     </menu>
 
@@ -586,5 +586,52 @@ under the License.
             </link>
         </menu-item>
     </menu>
-
+    <menu name="WorkOrderTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
+        <menu-item name="ViewWorkOrder" title="${uiLabelMap.CommonWorkOrder}">
+            <link target="ViewWorkOrder">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+        <menu-item name="ListWorkOrderItems" title="${uiLabelMap.CommonItems}">
+            <!-- <condition>
+                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+            </condition> -->
+            <link target="ListWorkOrderItems">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+        <!-- <menu-item name="ListWorkOrderNotes" title="${uiLabelMap.CommonNotes}">
+            <condition>
+                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+            </condition>
+            <link target="ListWorkOrderNotes">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item> -->
+        <menu-item name="WorkOrderTerms" title="${uiLabelMap.PartyTerms}">
+            <!-- <condition>
+                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+            </condition> -->
+            <link target="ListWorkOrderTerms">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="WorkOrderItemSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+        menu-container-style="button-bar button-style-2">
+        <menu-item name="EditQuoteTerm" title="Create New Work Order Item" >
+            <link target="EditWorkOrderItem" text="Create New Work Order Item" style="buttontext">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="WorkOrderTermSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+        menu-container-style="button-bar button-style-2">
+        <menu-item name="EditWorkOrderTerm" title="Create New Work Order Term" >
+            
+            <link target="EditWorkOrderTerm" text="" style="buttontext">
+                <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
+            </link>
+        </menu-item>
+    </menu>
 </menus>
