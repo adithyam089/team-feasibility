@@ -53,7 +53,7 @@ under the License.
                             </fo:table-cell>
                             
                             <fo:table-cell padding="6pt"  border="1pt solid black">
-                                <fo:block text-align="right">${workOrderItem.uomId!}</fo:block>
+                                <fo:block text-align="right">NOS</fo:block>
                             </fo:table-cell>
                            
                             <fo:table-cell padding="6pt"  border="1pt solid black">
