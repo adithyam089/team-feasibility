@@ -123,6 +123,22 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="CompanyLogoNew">
+        <section>
+            <actions>
+                <script location="component://order/groovyScripts/order/CompanyHeader.groovy"/>
+            </actions>
+            <widgets>
+                <platform-specific>
+                    <xsl-fo>
+                        
+                            <html-template location="component://order/template/order/CompanyHeaderNew.fo.ftl"/>
+                           
+                    </xsl-fo>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
     <screen name="ReturnPDF">
         <section>
             <actions>

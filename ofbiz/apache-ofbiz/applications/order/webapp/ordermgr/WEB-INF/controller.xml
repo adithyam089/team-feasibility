@@ -2336,14 +2336,14 @@ under the License.
     <!-- end of view mappings -->
 
     <!-- View mapping for workorder start-->
-    <view-map name="FindWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#FindWorkOrder"/>
-    <view-map name="EditWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrder"/>
-    <view-map name="ViewWorkOrder" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ViewWorkOrder"/>
-    <view-map name="ListWorkOrderItems" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ListWorkOrderItems"/>
-    <view-map name="EditWorkOrderItem" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderItem"/>
-    <view-map name="EditWorkOrderTerm" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderTerm"/>
-    <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ListWorkOrderTerms"/>
-    <view-map name="WorkOrderReport" type="screenfop" page="component://order/widget/ordermgr/WorkOrderScreens.xml#WorkOrderReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="FindWorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#FindWorkOrder"/>
+    <view-map name="EditWorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrder"/>
+    <view-map name="ViewWorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ViewWorkOrder"/>
+    <view-map name="ListWorkOrderItems" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ListWorkOrderItems"/>
+    <view-map name="EditWorkOrderItem" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderItem"/>
+    <view-map name="EditWorkOrderTerm" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderTerm"/>
+    <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ListWorkOrderTerms"/>
+    <view-map name="WorkOrderReport" type="screenfop" page="component://order/widget/ordermgr/workorderScreens.xml#WorkOrderReport" content-type="application/pdf" encoding="none"/>
 
     <!-- View mapping for workorder end-->
 </site-conf>

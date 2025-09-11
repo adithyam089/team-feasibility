@@ -1,0 +1,74 @@
+<#--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+<#escape x as x?xml>
+
+<fo:table  table-layout="fixed" width="100%" border="1pt solid grey">
+    <fo:table-column column-width="0.7in"/>
+    <fo:table-column column-width="6in"/>
+    <fo:table-column column-width="1in"/>
+    
+    <fo:table-body>
+        <fo:table-row height="60pt">
+            
+            <!-- Left Column (Company Logo) -->
+            <fo:table-cell padding="4pt" display-align="center">
+                <fo:block text-align="left">
+                    <fo:external-graphic 
+                        src="<@ofbizContentUrl>/helveticus/images/companyLogo.png</@ofbizContentUrl>" 
+                        content-width="0.6in" 
+                        content-height="scale-to-fit" 
+                        scaling="uniform"/>
+                </fo:block>
+            </fo:table-cell>
+            
+            <!-- Middle Column (Company Info) -->
+            <fo:table-cell padding="4pt" display-align="center">
+                <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
+                    IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt" >
+                    DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL ESTATE, AMBATTUR, CHENNAI, Tamil Nadu - 600 098
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt" >
+                    GSTIN : 33AAACI0926J1ZV. Phone : +91-44-26252073 / 26252173.
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt">
+                    Email : sales-comm@iyappanengg.com 
+                </fo:block>
+                 <fo:block text-align="center" font-size="9pt" line-height="10pt">
+                    Url : www.iyappanengg.com 
+                </fo:block>
+            </fo:table-cell>
+            
+            <!-- Right Column (ISO Certification Logo) -->
+            <fo:table-cell padding="4pt" display-align="center">
+                <fo:block text-align="right">
+                    <fo:external-graphic 
+                        src="<@ofbizContentUrl>/helveticus/images/isoCertification.png</@ofbizContentUrl>" 
+                        content-width="0.9in" 
+                        content-height="scale-to-fit" 
+                        scaling="uniform"/>
+                </fo:block>
+            </fo:table-cell>
+            
+        </fo:table-row>
+    </fo:table-body>
+</fo:table>
+
+</#escape>

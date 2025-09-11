@@ -254,7 +254,7 @@ under the License.
                     <decorator-section name="topLeft">
                         <section>
                             <widgets>
-                                <include-screen name="CompanyLogo" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
+                                <include-screen name="CompanyLogoNew" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
                             </widgets>
                         </section>
                     </decorator-section>
@@ -911,6 +911,7 @@ under the License.
             <actions>
                 <set field="titleProperty" from-field="uiLabelMap.OrderOrderQuoteEditTerm"/>
                 <set field="tabButtonItem" value="QuoteTerms"/>
+                <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
                 <set field="quoteId" from-field="parameters.quoteId"/>
                 <set field="termTypeId" from-field="parameters.termTypeId"/>
                 <set field="quoteItemSeqId" from-field="parameters.quoteItemSeqId"/>
@@ -923,6 +924,12 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
+                        <container style="button-bar button-style-1">
+                            <link target="ListQuoteTerms" text="Add Default Terms">
+                                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                                <parameter param-name="sender" value="it is work"/>
+                            </link>
+                        </container>
                         <include-menu name="QuoteTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteTermList}">
                             <include-form name="ListQuoteTerms" location="component://order/widget/ordermgr/QuoteForms.xml"/>

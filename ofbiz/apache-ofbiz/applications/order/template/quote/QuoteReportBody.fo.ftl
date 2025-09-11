@@ -178,9 +178,9 @@ under the License.
         <fo:block font-weight="bold" space-after="0.1in">Terms and Conditions :</fo:block>
         
         <fo:block > 
-            <fo:table font-size="10pt">
-                    <fo:table-column column-width="172pt"/>
-                    <fo:table-column column-width="377pt"/>
+            <fo:table >
+                    <fo:table-column column-width="100%"/>
+                   
                    
                     <fo:table-body>
                     <#assign quoteLevelTerms = Static["org.apache.ofbiz.entity.util.EntityUtil"].filterByAnd(quoteTerms, {"quoteItemSeqId": "_NA_"})!>
@@ -188,10 +188,15 @@ under the License.
                             <#list quoteLevelTerms as quoteLevelTerm>
                             <fo:table-row>
                                 <fo:table-cell padding="6pt" >
-                                    <fo:block font-weight="bold" text-align="right" font-size="10pt">${quoteLevelTerm.getRelatedOne("TermType", false).get("description",locale)} :</fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell padding="6pt" >
-                                    <fo:block ><#if quoteLevelTerm.termDays?has_content>  Days:  ${quoteLevelTerm.termDays?default("")}</#if>${quoteLevelTerm.description?default("")} ${quoteLevelTerm.description?default("")}</fo:block>
+                                    <fo:block >
+                                        <fo:inline font-weight="bold" font-size="10pt">
+                                            ${quoteLevelTerm.getRelatedOne("TermType", false).get("description", locale)} :
+                                        </fo:inline>
+                                        <#if quoteLevelTerm.termDays?has_content>
+                                            <fo:inline font-size="9.5pt" > Days: ${quoteLevelTerm.termDays?default("")}</fo:inline>
+                                        </#if>
+                                        <fo:inline font-size="9.5pt"> ${quoteLevelTerm.description?default("")}</fo:inline>
+                                    </fo:block>
                                 </fo:table-cell>
                             </fo:table-row>
                         </#list>

@@ -49,7 +49,7 @@ under the License.
 </fo:list-block>
  <fo:block font-size="10pt" space-after="0.12in" font-weight="bold">Dear Sir/Mam,</fo:block>
 
-  <fo:block  font-size="10pt" space-after="0.12in">Ref: Customer Reference: ${quote.referenceId!""} DT. ${(quote.referenceDate?string("dd/MM/yyyy"))!}</fo:block>
+  <fo:block  font-size="10pt" space-after="0.12in">Ref: Customer Reference:<fo:inline font-weight="bold" font-size="10pt"> ${quote.referenceId!""}</fo:inline> DT.<fo:inline font-weight="bold" font-size="10pt"> ${(quote.referenceDate?string("dd/MM/yyyy"))!}</fo:inline></fo:block>
     <fo:block  font-size="10pt" space-after="0.12in">We thank you very much for your above referred enquiry and are glad to submit our quotation as follows:
 </fo:block>
 

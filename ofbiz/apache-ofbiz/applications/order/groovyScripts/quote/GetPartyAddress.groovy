@@ -22,9 +22,15 @@ import org.apache.ofbiz.party.contact.ContactHelper
 
 if (party) {
     address = EntityUtil.getFirst(ContactHelper.getContactMech(party, "GENERAL_LOCATION", "POSTAL_ADDRESS", false))
+    addressConsignee = EntityUtil.getFirst(ContactHelper.getContactMech(party, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false))
     if (address) {
         toPostalAddress = address.getRelatedOne("PostalAddress", false)
         context.toPostalAddress = toPostalAddress
+    }
+    if(addressConsignee){
+        toConsignee = addressConsignee.getRelatedOne("PostalAddress", false)
+        logInfo("Address" + toConsignee)
+        context.toConsignee = toConsignee
     }
 }
 

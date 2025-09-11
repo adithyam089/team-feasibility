@@ -36,6 +36,7 @@ under the License.
                                 ${setContextField("postalAddress", toPostalAddress)}
                                 ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressPdfFormatter")}
                             </#if>
+                           
                         </fo:block>
                             <#else>
                                 <fo:block>[${uiLabelMap.OrderPartyNameNotFound}]</fo:block>
@@ -76,7 +77,7 @@ under the License.
                 </fo:table-row> 
             </fo:table-body>
         </fo:table>  -->
-        <fo:table table-layout="fixed"   space-after="0.1in" font-size="9pt">
+        <fo:table table-layout="fixed" space-before="0.1in" font-weight="bold"   space-after="0.1in" font-size="10pt">
             
             <fo:table-column column-width="7.10in"/>
             

@@ -98,7 +98,7 @@ under the License.
                   <input type="hidden" name="contactMechId" value="${contactMechId!}" />
                   <td class="button-col">
                     <select name="contactMechPurposeTypeId">
-                      <option></option>
+                      <option value="CONSIGNEE_LOCATION">Consignee Address</option>
                       <#list mechMap.purposeTypes as contactMechPurposeType>
                         <option value="${contactMechPurposeType.contactMechPurposeTypeId}">${contactMechPurposeType.get("description",locale)}</option>
                       </#list>
@@ -168,7 +168,7 @@ under the License.
           <#if (mechMap.postalAddress??) && (mechMap.postalAddress.countryGeoId??)>
             <#assign defaultCountryGeoId = mechMap.postalAddress.countryGeoId>
           <#else>
-           <#assign defaultCountryGeoId = Static["org.apache.ofbiz.entity.util.EntityUtilProperties"].getPropertyValue("general", "country.geo.id.default", delegator)>
+           <#assign defaultCountryGeoId = "IND">
           </#if>
           <@ofbizScreen>countries</@ofbizScreen>
           <option selected="selected" value="${defaultCountryGeoId}">

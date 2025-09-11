@@ -25,21 +25,43 @@ under the License.
                 <fo:table-row>
                     <fo:table-cell >
                         <fo:block-container>
-                            
+                            <fo:block font-weight="bold" space-after="0.1in">Bill to Address:</fo:block>
                             <#if workorder.partyId??>
                                 <#assign quotePartyNameResult = dispatcher.runSync("getPartyNameForDate", Static["org.apache.ofbiz.base.util.UtilMisc"].toMap("partyId", workorder.partyId, "compareDate", workorder.issueDate, "userLogin", userLogin))/>
-                                <fo:block font-weight="bold">${quotePartyNameResult.fullName?default("[${uiLabelMap.OrderPartyNameNotFound}]")}</fo:block>
+                                <fo:block >${quotePartyNameResult.fullName?default("[${uiLabelMap.OrderPartyNameNotFound}]")}</fo:block>
                                 <fo:block font-size="10pt">
                             <#if toPostalAddress??>
                                 ${setContextField("postalAddress", toPostalAddress)}
                                 ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressPdfFormatter")}
                             </#if>
+                                 
+                            
                         </fo:block>
                             <#else>
                                 <fo:block>[${uiLabelMap.OrderPartyNameNotFound}]</fo:block>
                             </#if>
                         </fo:block-container>
                     </fo:table-cell>
+                    <fo:table-cell >
+                        <fo:block-container>
+                            <fo:block font-weight="bold" space-after="0.1in">Consignee:</fo:block>
+                            <#if toConsignee??>
+                                  <fo:block  >${toConsignee.toName}</fo:block>
+                                <fo:block font-size="10pt">      
+                             <#if toConsignee??>
+                               
+                                ${setContextField("postalAddress", toConsignee)}
+                                ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressPdfFormatter")}
+                             <#else>
+                                <fo:block>Need to Config in Party</fo:block> 
+                            </#if>
+                            </fo:block>
+                            <#else>
+                                <fo:block>[${uiLabelMap.OrderPartyNameNotFound}]</fo:block>
+                            </#if>
+                        </fo:block-container>
+                    </fo:table-cell>
+                    
                 </fo:table-row>
                 
             </fo:table-body>
