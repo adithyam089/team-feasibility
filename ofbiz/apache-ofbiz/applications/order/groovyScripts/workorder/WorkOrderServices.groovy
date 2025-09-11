@@ -16,6 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+import java.sql.Timestamp
 
 import org.apache.ofbiz.base.util.UtilValidate
 import org.apache.ofbiz.base.util.UtilProperties
@@ -201,15 +202,17 @@ def createWorkOrderFromQuote() {
     GenericValue customerPO =from('customerPoRecord').where('quoteId', parameters.quoteId).queryOne()
     // Error if request type not equals to RF_QUOTE or RF_PUR_QUOTE
     
-
+    Timestamp nowTimestamp = UtilDateTime.nowTimestamp()
     Map createWorkOrderInMap = [
         partyId: quote.partyId,
+        quoteId:quote.quoteId,
         workOrderName: quote.quoteName,
         description: quote.description,
         customerPo:customerPO.customerPONumber,
         customerPoDate:customerPO.poReceiveDate,
         workOrderTypeId : "REGULAR",
-        statusId: 'QUO_CREATED'
+        workOrderDate : nowTimestamp,
+        statusId: 'WO_CREATED',
     ]
 
     Map serviceResult = run service: 'createWorkOrder', with: createWorkOrderInMap
@@ -221,7 +224,7 @@ def createWorkOrderFromQuote() {
     List quoteItems = from('QuoteItem').where(exprdCond).queryList()
 
     quoteItems.each { GenericValue quoteItem ->
-        Map serviceWQResult = run service: 'createQuoteItem', with: [*:quoteItem, workOrderId: workOrderId]
+        Map serviceWQResult = run service: 'createWorkOrderItem', with: [*:quoteItem, workOrderId: workOrderId]
     }
 
     return [successMessage: null, workOrderId: workOrderId]

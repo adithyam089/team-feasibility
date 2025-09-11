@@ -19,14 +19,14 @@ under the License.
 <#escape x as x?xml>
   <fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format"
       <#-- inheritance -->
-      <#if defaultFontFamily?has_content>font-family="${defaultFontFamily}"</#if>>
+      <#if defaultFontFamily?has_content>font-family="Helvetica"</#if>>
     <fo:layout-master-set>
       <fo:simple-page-master master-name="main-page"
           page-width="8.5in" page-height="11in"
           margin-top="0.4in" margin-bottom="0.4in"
-          margin-left="0.6in" margin-right="0.4in">
+          margin-left="0.4in" margin-right="0.4in">
         <#-- main body -->
-        <fo:region-body margin-top="1.5in" margin-bottom="0.4in"/>
+        <fo:region-body margin-top="1.2in" margin-bottom="0.4in" margin-left="0.07in"/>
         <#-- the header -->
         <fo:region-before extent="1.2in"/>
         <#-- the footer -->

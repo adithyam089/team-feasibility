@@ -174,34 +174,7 @@ under the License.
                 </fo:table>
             </fo:block>
         </fo:block>
-        <fo:table table-layout="fixed"  space-before="0.1in" space-after="0.1in"  font-size="9pt">
-            <fo:table-column column-width="2.3in"/>
-            
-            
-            <fo:table-body>
-                
-                
-                <fo:table-row>
-                    
-                    <fo:table-cell  ><fo:block font-size="11pt">Due Date :  ${(quote.validThruDate?string("dd/MM/yyyy"))!}</fo:block></fo:table-cell>
-                    
-                </fo:table-row>
-                
-                <#--  <fo:table-row>
-                    <fo:table-cell border="1pt solid black" padding="6.8pt"><fo:block>${uiLabelMap.CommonQuoteTerms}:</fo:block></fo:table-cell>
-                    <#assign quoteLevelTerms = Static["org.apache.ofbiz.entity.util.EntityUtil"].filterByAnd(quoteTerms, {"quoteItemSeqId": "_NA_"})!>
-                    <#if quoteLevelTerms?has_content && quoteLevelTerms.size() gt 0>
-                        <fo:table-cell border="1pt solid black" padding="6.8pt">
-                            <#list quoteLevelTerms as quoteLevelTerm>
-                                <fo:block>
-                                    ${quoteLevelTerm.getRelatedOne("TermType", false).get("description",locale)} ${quoteLevelTerm.termValue?default("")} ${quoteLevelTerm.termDays?default("")} ${quoteLevelTerm.textValue?default("")}
-                                </fo:block>
-                            </#list>
-                        </fo:table-cell>
-                    </#if>
-                </fo:table-row>  -->
-            </fo:table-body>
-        </fo:table>
+       
         <fo:block font-weight="bold" space-after="0.1in">Terms and Conditions :</fo:block>
         
         <fo:block > 

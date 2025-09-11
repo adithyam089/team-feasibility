@@ -27,12 +27,30 @@ under the License.
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
-                    
                     <decorator-section name="body">
-                        <section>
+                         <section>
+                            <!-- do check for ORDERMGR, _VIEW permission -->
+                            <condition>
+                                <if-has-permission permission="ORDERMGR" action="_VIEW"/>
+                            </condition>
                             <widgets>
+                                <section>
+                                    <condition>
+                                        <not><if-empty field="workorder"/></not>
+                                    </condition>
+                                    <widgets>
+                                        <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                                        <container style="page-title">
+                                            <!-- <label>${uiLabelMap[titleProperty]} [${uiLabelMap.CommonId}:${quote.quoteId}] ${quote.description}</label> -->
+                                              <label>${uiLabelMap[titleProperty]}  : ${workorder.workOrderId} </label>
+                                        </container>
+                                    </widgets>
+                                </section>
                                 <decorator-section-include name="body"/>
                             </widgets>
+                            <fail-widgets>
+                                <label style="h3">${uiLabelMap.OrderViewPermissionError}</label>
+                            </fail-widgets>
                         </section>
                     </decorator-section>
                 </decorator-screen>
@@ -69,27 +87,6 @@ under the License.
         </widgets>
     </section>
 </screen>
-<screen name="WorkOrder">
-        <section>
-            <actions>
-                <set field="titleProperty" value="OrderOrderQuoteListRoles"/>
-                <set field="tabButtonItem" value="ListQuoteRoles"/>
-                <script location="component://order/groovyScripts/workorder/workorder.groovy"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="CommonWorkOrderDecorator" >
-                    <decorator-section name="body">
-                        <screenlet title="Create Work order">
-                            <include-form name="createWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>                        </screenlet>
-                        <screenlet title="List Of Work order">
-                            <include-form name="ListWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
-                        </screenlet>
-                    </decorator-section>      
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>
-
     <screen name="FindWorkOrder">
         <section>
             <actions>
@@ -124,7 +121,8 @@ under the License.
                 <set field="titleProperty" value="Create Work Order"/>
                 <set field="headerItem" value="workOrder"/>
                 <set field="tabButtonItem" value="EditWorkOrder"/>
-
+                <set field="OrderOrderWorkEdit" value="Edit Work Order"/>
+                <set field="OrderNewWorkOrder" value="New Work Order"/>
                 <set field="workorderId" from-field="parameters.workorderId"/>
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
 
@@ -135,7 +133,7 @@ under the License.
                    
                     <decorator-section name="body">
                         
-                        <screenlet title="${groovy: parameters.workorderId ? uiLabelMap.OrderOrderQuoteEdit : uiLabelMap.OrderNewQuote}">
+                        <screenlet title="${groovy: parameters.workorderId ? OrderOrderWorkEdit : OrderNewWorkOrder}">
                             <include-form name="EditWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
                         </screenlet>
                     </decorator-section>
@@ -162,7 +160,7 @@ under the License.
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
                         <container>
-                            <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                            <include-menu name="WorkOrderSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         </container>
                         <include-screen name="ViewWorkOrderTemplate"/>
                     </decorator-section>
@@ -182,7 +180,7 @@ under the License.
                    
             </widgets>
             <fail-widgets>
-                <label style="h3">${uiLabelMap.OrderNoQuoteFound}</label>
+                <label style="h3">NO Work Order Found</label>
             </fail-widgets>
         </section>
     </screen>
@@ -250,7 +248,7 @@ under the License.
         <section>
             <actions>
                 <set field="titleProperty" from-field="Edit Work Order Terms"/>
-                <set field="tabButtonItem" value="QuoteTerms"/>
+                <set field="tabButtonItem" value="WorkOrderTerms"/>
                 <set field="workOrderId" from-field="parameters.workOrderId"/>
                 <set field="termTypeId" from-field="parameters.termTypeId"/>
                 <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
@@ -262,7 +260,7 @@ under the License.
                 <decorator-screen name="CommonWorkOrderDecorator">
                     
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.OrderOrderQuoteEditTerm}">
+                        <screenlet title="Edit Work Order Term">
                             <include-form name="EditWorkOrderTerm" location="component://order/widget/ordermgr/workorderForms.xml"/>
                         </screenlet>
                     </decorator-section>
@@ -287,11 +285,11 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
-                         <container>
+                         <!-- <container>
                             <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        </container>
+                        </container> -->
                         <include-menu name="WorkOrderTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        <screenlet title="${uiLabelMap.OrderOrderQuoteTermList}">
+                        <screenlet title="Edit Work Order Term List">
                             <include-form name="ListWorkOrderTerms" location="component://order/widget/ordermgr/workorderForms.xml"/>
                         </screenlet>
                     </decorator-section>
@@ -314,11 +312,11 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
-                        <container>
+                        <!-- <container>
                             <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        </container>
+                        </container> -->
                         <container >
-                            <screenlet title="${uiLabelMap.OrderOrderQuoteEditItems}" >
+                            <screenlet title="Edit Work Order Item" >
                                 <include-form name="EditWorkOrderItem" location="component://order/widget/ordermgr/workorderForms.xml"/>
                             </screenlet>
                         </container>
@@ -331,7 +329,7 @@ under the License.
         <section>
             <actions>
                 <set field="titleProperty" value="Work Order Items"/>
-                <set field="tabButtonItem" value="ListQuoteItems"/>
+                <set field="tabButtonItem" value="ListWorkOrderItems"/>
 
                 <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
                 <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
@@ -346,13 +344,91 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
-                         <container>
+                         <!-- <container>
                             <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        </container>
+                        </container> -->
                         <include-menu name="WorkOrderItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="Work Order Items List">
                             <include-form name="ListWorkOrderItems" location="component://order/widget/ordermgr/workorderForms.xml"/>
                         </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="WorkOrderReport">
+          <section>
+             <actions>
+                <set field="defaultTemplateLocation" value="component://order/widget/ordermgr/QuoteScreens.xml"/>
+                <set field="defaultTemplateName" value="DefaultQuotePDF"/>
+                <script location="component://commonext/groovyScripts/template/DocTypeTemplate.groovy"/>
+            </actions>
+            <widgets>
+                <include-screen name="DefaultWorkOrderPDF" />
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="DefaultWorkOrderPDF">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Work Order PDF"/>
+
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="workorderType"/>
+                <get-related-one value-field="workorder" relation-name="Party" to-value-field="party"/>
+                <get-related value-field="workorder" relation-name="WorkOrderTerm" list="workorderTerms"/>
+                 <entity-one entity-name="PartyNameView" value-field="toParty">
+                    <field-map field-name="partyId"  from-field="workorder.partyId"/>
+                </entity-one>
+                <set field="listOrderBy[]" value="workorderItemSeqId"/>
+                <get-related value-field="workorder" relation-name="WorkOrderItem" list="workorderItems" order-by-list="listOrderBy"/>
+
+                <script location="component://order/groovyScripts/quote/GetPartyAddress.groovy"/>
+                <!--
+                <get-related value-name="quote" relation-name="QuoteRole" list-name="quoteRoles"/>
+                <get-related value-name="quote" relation-name="QuoteAttribute" list-name="quoteAttributes"/>
+                <get-related value-name="quote" relation-name="QuoteCoefficient" list-name="quoteCoefficients"/>
+                -->
+            </actions>
+            <widgets>
+                <decorator-screen name="FoReportDecorator" location="component://common/widget/CommonScreens.xml">
+                    <!-- at the top left of every page we put the logo and company information -->
+                    <decorator-section name="topLeft">
+                        <section>
+                            <widgets>
+                                <include-screen name="CompanyLogo" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                    <!-- at the top right of every page we put the order information -->
+                   
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrderReportHeaderInfo.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                               
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrdeReportBody.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+
+                                 <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrdeReportContactMechs.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrderTerm.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                            </widgets>
+                        </section>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

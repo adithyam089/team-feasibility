@@ -367,7 +367,7 @@ under the License.
             </link>
         </menu-item>
         <menu-item name="quoteReport" title="${uiLabelMap.CommonPdf}">
-            <link target="QuoteReport" target-window="_BLANK">
+            <link target="SelectReport" >
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
@@ -406,6 +406,18 @@ under the License.
             <link target="loadCartFromQuote">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="finalizeMode" value="init"/>
+            </link>
+        </menu-item>
+        <menu-item name="createWorkOrder" title="Create Work Order">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                </and>
+            </condition>
+            <link target="createWorkOrderFromQuote">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="workOrderTypeId" value="REGULAR"/>
             </link>
         </menu-item>
     </menu>
@@ -631,6 +643,31 @@ under the License.
             
             <link target="EditWorkOrderTerm" text="" style="buttontext">
                 <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
+            </link>
+        </menu-item>
+    </menu>
+     <menu name="WorkOrderSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+        menu-container-style="button-bar button-style-2">
+        <menu-item name="EditWorkOrder" title="Edit Work Order">
+            <link target="EditWorkOrder">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+        <menu-item name="WorkOrderReport" title="${uiLabelMap.CommonPdf}">
+            <link target="WorkOrderReport" target-window="_BLANK">
+                 <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+        <menu-item name="editQuoteReportMail" title="${uiLabelMap.CommonSendReportByMail}">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                </and>
+            </condition>
+            <link target="EditQuoteReportMail">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
         </menu-item>
     </menu>

@@ -1507,6 +1507,7 @@ under the License.
     <!-- =============== Quote mapping =================-->
     <request-map uri="FindQuote"><security https="true" auth="true"/><response name="success" type="view" value="FindQuote"/></request-map>
     <request-map uri="ViewQuote"><security https="true" auth="true"/><response name="success" type="view" value="ViewQuote"/></request-map>
+    <request-map uri="SelectReport"><security https="true" auth="true"/><response name="success" type="view" value="SelectReport"/></request-map>
     <request-map uri="QuoteReport"><security https="true" auth="true"/><response name="success" type="view" value="QuoteReport"/></request-map>
     <request-map uri="ViewQuoteProfit"><security https="true" auth="true"/><response name="success" type="view" value="ViewQuoteProfit"/></request-map>
     <request-map uri="EditQuoteReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditQuoteReportMail"/></request-map>
@@ -2061,6 +2062,8 @@ under the License.
     <request-map uri="ViewWorkOrder"><security https="true" auth="true"/><response name="success" type="view" value="ViewWorkOrder"/></request-map>
     <request-map uri="ListWorkOrderItems"><security https="true" auth="true"/><response name="success" type="view" value="ListWorkOrderItems"/></request-map>
     <request-map uri="EditWorkOrderItem"><security https="true" auth="true"/><response name="success" type="view" value="EditWorkOrderItem"/></request-map>
+    <request-map uri="WorkOrderReport"><security https="true" auth="true"/><response name="success" type="view" value="WorkOrderReport"/></request-map>
+
     <request-map uri="EditWorkOrderTerm">
         <security auth="true" https="true"/>
         <response name="success" type="view" value="EditWorkOrderTerm" save-last-view="true"/>
@@ -2133,6 +2136,12 @@ under the License.
             <redirect-parameter name="workorderItemSeqId"/>
         </response>
         <response name="error" type="view" value="ListWorkOrderTerms"/>
+    </request-map>
+    <request-map uri="createWorkOrderFromQuote">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createWorkOrderFromQuote"/>
+        <response name="success" type="request" value="ViewWorkOrder"/>
+        <response name="error" type="request" value="ViewQuote"/>
     </request-map>
     <!-- end of request mappings for work Order-->
     <!-- end of request mappings -->
@@ -2231,6 +2240,7 @@ under the License.
 
     <view-map name="FindQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#FindQuote"/>
     <view-map name="ViewQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ViewQuote"/>
+    <view-map name="SelectReport" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#SelectReportType"/>
     <view-map name="QuoteReport" type="screenfop" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteReport" content-type="application/pdf" encoding="none"/>
     <view-map name="EditQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuote"/>
     <view-map name="ListQuoteRoles" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteRoles"/>
@@ -2333,6 +2343,7 @@ under the License.
     <view-map name="EditWorkOrderItem" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderItem"/>
     <view-map name="EditWorkOrderTerm" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#EditWorkOrderTerm"/>
     <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/WorkOrderScreens.xml#ListWorkOrderTerms"/>
+    <view-map name="WorkOrderReport" type="screenfop" page="component://order/widget/ordermgr/WorkOrderScreens.xml#WorkOrderReport" content-type="application/pdf" encoding="none"/>
 
     <!-- View mapping for workorder end-->
 </site-conf>

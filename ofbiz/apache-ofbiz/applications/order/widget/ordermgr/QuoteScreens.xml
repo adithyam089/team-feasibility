@@ -222,7 +222,7 @@ under the License.
         <section>
             <actions>
                 <set field="titleProperty" value="OrderOrderQuoteReport"/>
-
+                <set field="reportType" from-field="parameters.ReportType"/>
                 <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
@@ -258,22 +258,17 @@ under the License.
                             </widgets>
                         </section>
                     </decorator-section>
-                    <!-- at the top right of every page we put the order information -->
-                    <decorator-section name="topRight">
-                        <section>
-                            <widgets>
-                                <platform-specific>
-                                    <xsl-fo><html-template location="component://order/template/quote/QuoteReportHeaderInfo.fo.ftl"/></xsl-fo>
-                                </platform-specific>
-                            </widgets>
-                        </section>
-                    </decorator-section>
                     <decorator-section name="body">
                         <section>
                             <widgets>
                                 <!-- the contach mechanisms, terms, payment and shipping methods are shown in the first page -->
+                                 
                                 <platform-specific>
                                     <xsl-fo><html-template location="component://order/template/quote/QuoteReportContactMechs.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/quote/QuoteReportHeaderInfo.fo.ftl"/></xsl-fo>
                                 </platform-specific>
                                 <!-- quote items and totals -->
                                 <platform-specific>
@@ -1017,5 +1012,31 @@ under the License.
             </fail-widgets>
         </section>
     </screen>
+    <screen name="SelectReportType">
+            <section>
+                <condition>
+                    <and>
+                        <not><if-empty field="parameters.quoteId"/></not>
+                    </and>
+                </condition>
+                <actions>
+                    <set field="titleProperty" value="Select Report"/>
+                    
+                    <set field="quoteId" from-field="parameters.quoteId"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="CommonQuoteDecorator">
+                        <decorator-section name="body">
+                            <screenlet title="Report Selector">
+                            <include-form name="SelectReportType" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                            </screenlet>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+                <fail-widgets>
+                    <label style="h3">${uiLabelMap.OrderViewPermissionError}</label>
+                </fail-widgets>
+            </section>
+        </screen>
 
 </screens>

@@ -6,7 +6,7 @@
                 <a href="javascript:document.addCommonToCartForm.add_all.value='true';document.addCommonToCartForm.submit()" class="buttontext">${uiLabelMap.OrderAddAllToCart}</a>
             </#if>
         </div>
-        <div class="h3">${uiLabelMap.OrderOrderQuoteItems}</div>
+        <div class="h3">Work Order Items</div>
     </div>
     <div class="screenlet-body">
         <table cellspacing="0" class="basic-table">
@@ -23,7 +23,7 @@
                     <td >
                         <div>
                         
-                            <a href="<@ofbizUrl>EditWorkOrderItem?workOrderId=${workorderItem.workOrderId}&amp;workorderItemSeqId=${workorderItem.workorderItemSeqId}</@ofbizUrl>" class="buttontext">${workorderItem.workorderItemSeqId}</a>
+                            <a href="<@ofbizUrl>EditWorkOrderItem?workOrderId=${workorderItem.workOrderId}&amp;workorderItemSeqId=${workorderItem.workorderItemSeqId}</@ofbizUrl>" class="buttontext">${workorderItem.workorderItemSeqId!}</a>
                       
                         </div>
                     </td>
@@ -45,7 +45,7 @@
                         </div>
                     </td>
                     <td align="center" valign="top">${workorderItem.quantity!}</td>
-                    <td align="center" valign="top">${(workorderItem.estimatedDeliveryDate?string("dd/MM/yyyy"))}</td>
+                    <td align="center" valign="top">${(workorderItem.estimatedDeliveryDate?string("dd/MM/yyyy"))!}</td>
                 </tr>
             </#list>
         </table>

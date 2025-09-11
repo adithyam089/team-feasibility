@@ -17,8 +17,9 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-        <fo:block font-family="Arial Black" text-decoration="underline" font-size="17pt" space-before="0.2in" text-align="center">QUOTATION </fo:block>
-        <fo:block font-weight="bold" text-decoration="underline" font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${(quoteType.get("description",locale))?default(quote.quoteTypeId!)}</fo:block>
+<fo:block >
+        <fo:block  font-weight="bold"  font-size="17pt"  text-align="center">QUOTATION </fo:block>
+        <fo:block  font-weight="bold"  font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${reportType}</fo:block>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>
@@ -29,7 +30,7 @@ under the License.
                             <fo:block > </fo:block>
                             <#if quote.partyId??>
                                 <#assign quotePartyNameResult = dispatcher.runSync("getPartyNameForDate", Static["org.apache.ofbiz.base.util.UtilMisc"].toMap("partyId", quote.partyId, "compareDate", quote.issueDate, "userLogin", userLogin))/>
-                                <fo:block font-weight="bold">${quotePartyNameResult.fullName?default("[${uiLabelMap.OrderPartyNameNotFound}]")}</fo:block>
+                                <fo:block font-weight="bold" font-size="11pt" >${quotePartyNameResult.fullName?default("[${uiLabelMap.OrderPartyNameNotFound}]")}</fo:block>
                                 <fo:block font-size="10pt">
                             <#if toPostalAddress??>
                                 ${setContextField("postalAddress", toPostalAddress)}
@@ -75,7 +76,7 @@ under the License.
                 </fo:table-row> 
             </fo:table-body>
         </fo:table>  -->
-        <fo:table table-layout="fixed"   space-after="0.3in" font-size="9pt">
+        <fo:table table-layout="fixed"   space-after="0.1in" font-size="9pt">
             
             <fo:table-column column-width="7.10in"/>
             
@@ -86,4 +87,5 @@ under the License.
                 </fo:table-row>
             </fo:table-body>
         </fo:table>
+</fo:block>
 </#escape>

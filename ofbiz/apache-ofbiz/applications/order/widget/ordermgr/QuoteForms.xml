@@ -601,5 +601,18 @@ under the License.
         <auto-fields-entity entity-name="customerPoRecord" default-field-type="display"/>
         
     </form>
-    
+   
+    <form name="SelectReportType" target="QuoteReport" type="single" header-row-style="header-row" default-table-style="basic-table">
+        <field name="quoteId"><hidden/></field>
+        <field name="ReportType" title="Select Report Type">
+            <drop-down allow-empty="true" no-current-selected-key="QUOTATION">
+            <option key="PART II - PRICE BID" description="Part II - Price Bid"/>
+            <option key="PART I - TECHNICAL COMMERCIAL BID" description="Part-I Technical and Commercial Bid"/>
+            <option key="MARKETING QUOTATION" description="Marketing Quotation"/>
+            <option key="BUDGETARY QUOTATION" description="Budgetary Quotation"/>
+            <option key="QUOTATION" description="Quotation"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
 </forms>

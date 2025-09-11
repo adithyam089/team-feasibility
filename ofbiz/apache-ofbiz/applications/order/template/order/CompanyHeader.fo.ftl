@@ -18,78 +18,59 @@ under the License.
 -->
 <#escape x as x?xml>
 
-<fo:table table-layout="fixed" width="96%" border="1pt solid black"  padding="7pt">
+<fo:table  table-layout="fixed" width="100%" border="1pt solid grey">
+    <fo:table-column column-width="0.7in"/>
+    <fo:table-column column-width="6in"/>
+    <fo:table-column column-width="1in"/>
+    
     <fo:table-body>
-        <fo:table-row height="30pt">
-            <!-- First Column (Company Info) -->
-            <fo:table-cell padding="4pt">
+        <fo:table-row height="60pt">
+            
+            <!-- Left Column (Company Logo) -->
+            <fo:table-cell padding="4pt" display-align="center">
                 <fo:block text-align="left">
-                    <#if logoImageUrl?has_content>
-                        <fo:external-graphic src="<@ofbizContentUrl>${logoImageUrl}</@ofbizContentUrl>" 
-                            overflow="hidden" height="20px" content-height="scale-to-fit" content-width="2.00in"/>
-                    </#if>
-                </fo:block>
-
-                <fo:block font-size="9pt">
-                    <fo:block font-weight="bold" font-size="10pt">IEIPL</fo:block>
-                    <fo:block font-weight="bold">107A, 5th Street,Sector 1 Sidco Industrial Estate,Ambattur</fo:block>
-                    <fo:block font-weight="bold">chennai, IN-TN 600028</fo:block>
-                    <#--  <#if postalAddress??>
-                        <#if postalAddress?has_content>
-                            ${setContextField("postalAddress", postalAddress)}
-                            ${screens.render("component://party/widget/partymgr/PartyScreens.xml#postalAddressPdfFormatter")}
-                        </#if>
-                    <#else>
-                        <fo:block>${uiLabelMap.CommonNoPostalAddress}</fo:block>
-                        <fo:block>${uiLabelMap.CommonFor}: ${companyName}</fo:block>
-                    </#if>  -->
-
-                   <#--  <#if sendingPartyTaxId?? || phone?? || email?? || website?? || eftAccount??>
-                        <#if sendingPartyTaxId??>
-                            <fo:block>GSTIN: ${sendingPartyTaxId}</fo:block>
-                            <fo:block>GSTIN: 27AAACT2727Q1ZW</fo:block>
-                        </#if>
-                        <#if phone??>
-                            <fo:block>${uiLabelMap.CommonTelephoneAbbr}: 
-                                <#if phone.countryCode??>${phone.countryCode}-</#if>
-                                <#if phone.areaCode??>${phone.areaCode}-</#if>
-                                ${phone.contactNumber!}
-                                044 2625 2073
-                            </fo:block>
-                        </#if>
-                        <#if email??>
-                            <fo:block>${uiLabelMap.CommonEmail}: ${email.infoString!}</fo:block>
-                        </#if>
-                        <#if website??>
-                            <fo:block>${uiLabelMap.CommonWebsite}: ${website.infoString!}</fo:block>
-                        </#if>
-                    </#if>    -->
-                   
-                       
-                            <#--  <fo:block>GSTIN: ${sendingPartyTaxId}</fo:block>  -->
-                            <fo:block>GSTIN: 27AAACT2727Q1ZW</fo:block>
-                      
-                       
-                            <fo:block>${uiLabelMap.CommonTelephoneAbbr}: 
-                                <#--  <#if phone.countryCode??>${phone.countryCode}-</#if>
-                                <#if phone.areaCode??>${phone.areaCode}-</#if>
-                                ${phone.contactNumber!}  -->
-                                044-2625-2073
-                            </fo:block>
-                       
-                        
-                            <fo:block>${uiLabelMap.CommonEmail}: uma@iyappanengg.com</fo:block>
-                      
-                     
-                    
-                    
+                    <fo:external-graphic 
+                        src="<@ofbizContentUrl>/helveticus/images/companyLogo.png</@ofbizContentUrl>" 
+                        content-width="0.6in" 
+                        content-height="scale-to-fit" 
+                        scaling="uniform"/>
                 </fo:block>
             </fo:table-cell>
-
-            <!-- Second Column (Order Details) -->
+            
+            <!-- Middle Column (Company Info) -->
+            <fo:table-cell padding="4pt" display-align="center">
+                <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
+                    IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt" >
+                    DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL ESTATE, AMBATTUR, CHENNAI, Tamil Nadu - 600 098
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt" >
+                    GSTIN : 33AAACI0926J1ZV. Phone : +91-44-26252073 / 26252173.
+                </fo:block>
+                <fo:block text-align="center" font-size="9pt" line-height="10pt">
+                    Email : sales-comm@iyappanengg.com 
+                </fo:block>
+                 <fo:block text-align="center" font-size="9pt" line-height="10pt">
+                    Url : www.iyappanengg.com 
+                </fo:block>
+            </fo:table-cell>
+            
+            <!-- Right Column (ISO Certification Logo) -->
+            <fo:table-cell padding="4pt" display-align="center">
+                <fo:block text-align="right">
+                    <fo:external-graphic 
+                        src="<@ofbizContentUrl>/helveticus/images/isoCertification.png</@ofbizContentUrl>" 
+                        content-width="0.9in" 
+                        content-height="scale-to-fit" 
+                        scaling="uniform"/>
+                </fo:block>
+            </fo:table-cell>
             
         </fo:table-row>
     </fo:table-body>
 </fo:table>
 
 </#escape>
+
+                      
