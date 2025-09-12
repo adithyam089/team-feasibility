@@ -180,8 +180,6 @@ under the License.
         <fo:block > 
             <fo:table >
                     <fo:table-column column-width="100%"/>
-                   
-                   
                     <fo:table-body>
                     <#assign quoteLevelTerms = Static["org.apache.ofbiz.entity.util.EntityUtil"].filterByAnd(quoteTerms, {"quoteItemSeqId": "_NA_"})!>
                     <#if quoteLevelTerms?has_content && quoteLevelTerms.size() gt 0>
@@ -202,7 +200,7 @@ under the License.
                         </#list>
                     <#else>
                          <fo:table-row>
-                         <fo:table-cell number-columns-spanned="2" padding="2pt" background-color="${rowColor}">
+                         <fo:table-cell  padding="2pt" >
                              <fo:block></fo:block>
                          </fo:table-cell>
                       </fo:table-row>

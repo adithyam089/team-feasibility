@@ -17,11 +17,11 @@ specific language governing permissions and limitations
 under the License. 
 -->
 <#escape x as x?xml>
-<fo:block  visibility="hidden" font-size="8pt">I am ocuping space</fo:block>
+<fo:block  visibility="hidden" font-size="8pt" space-before="1in">I am ocuping space</fo:block>
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
     <#if supplierGeneralContactMechValueMap??>
         <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
-        <fo:block font-weight="bold" border="0.5pt solid black" padding="2pt" width="19cm">${uiLabelMap.OrderPurchasedFrom}:</fo:block>
+        <fo:block font-weight="bold" space-before="0.7in" border="0.5pt solid black" padding="2pt" width="19cm">${uiLabelMap.OrderPurchasedFrom}:</fo:block>
         <#assign postalAddress = supplierGeneralContactMechValueMap.postalAddress>
         <#if postalAddress?has_content>
             <fo:block text-indent="0.2in" border="0.5pt solid black" padding="2pt">
@@ -41,7 +41,7 @@ under the License.
         </#if>
     <#else>
         <#assign vendorParty = orderReadHelper.getBillFromParty()>
-        <fo:block border="0.5pt solid black" padding="2pt">
+        <fo:block border="0.5pt solid black" padding="2pt" space-before="0.7in">
             <fo:inline font-weight="bold">${uiLabelMap.OrderPurchasedFrom}:</fo:inline> ${Static['org.apache.ofbiz.party.party.PartyHelper'].getPartyName(vendorParty)}
         </fo:block>
     </#if>
@@ -53,7 +53,7 @@ under the License.
     <#assign contactMechPurpose = orderContactMechValueMap.contactMechPurposeType>
     <#if "POSTAL_ADDRESS" == contactMech.contactMechTypeId>
         <#assign postalAddress = orderContactMechValueMap.postalAddress>
-        <fo:block font-weight="bold" border="0.5pt solid black" padding="2pt">${contactMechPurpose.get("description",locale)}:</fo:block>
+        <fo:block font-weight="bold" space-before="0.3in" border="0.5pt solid black" padding="2pt">${contactMechPurpose.get("description",locale)}:</fo:block>
         <fo:block text-indent="0.2in" border="0.5pt solid black" padding="2pt">
             <#if postalAddress?has_content>
                 <#if postalAddress.toName?has_content><fo:block>${postalAddress.toName!}</fo:block></#if>
