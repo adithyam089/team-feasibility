@@ -222,7 +222,7 @@ under the License.
         <section>
             <actions>
                 <set field="titleProperty" value="OrderOrderQuoteReport"/>
-                <set field="reportType" from-field="parameters.ReportType"/>
+                <set field="reportType" from-field="parameters.reportType"/>
                 <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
@@ -787,8 +787,12 @@ under the License.
     <screen name="EditquoteCustomer">
         <section>
              <condition>
-                    <if-empty field="PoList"/>
                     
+                    <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-empty field="PoList"/>
+                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                </and>
             </condition>
             <widgets>
                 <screenlet title="Customer PO">
@@ -1034,6 +1038,11 @@ under the License.
                 <widgets>
                     <decorator-screen name="CommonQuoteDecorator">
                         <decorator-section name="body">
+                             <container>
+                                <link target="ViewQuote" text="Back" style="buttontext">
+                                    <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                                </link>
+                            </container>
                             <screenlet title="Report Selector">
                             <include-form name="SelectReportType" location="component://order/widget/ordermgr/QuoteForms.xml"/>
                             </screenlet>
