@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License. 
 -->
 <#escape x as x?xml>
-<fo:block  visibility="hidden" font-size="8pt" space-before="1in">I am ocuping space</fo:block>
+
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
  <fo:block  font-weight="bold"  font-size="17pt"  text-align="center">PURCHASE ORDER</fo:block>
 <#else>
@@ -26,10 +26,10 @@ under the License.
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
     <#if supplierGeneralContactMechValueMap??>
         <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
-        <fo:block font-weight="bold" space-before="0.7in" border="0.5pt solid black" padding="2pt" width="19cm">${uiLabelMap.OrderPurchasedFrom}:</fo:block>
+        <fo:block font-weight="bold"  padding="2pt" width="19cm">${uiLabelMap.OrderPurchasedFrom}:</fo:block>
         <#assign postalAddress = supplierGeneralContactMechValueMap.postalAddress>
         <#if postalAddress?has_content>
-            <fo:block text-indent="0.2in" border="0.5pt solid black" padding="2pt">
+            <fo:block text-indent="0.2in" padding="2pt">
                 <#if postalAddress.toName?has_content><fo:block>${postalAddress.toName}</fo:block></#if>
                 <#if postalAddress.attnName?has_content><fo:block>${postalAddress.attnName!}</fo:block></#if>
                 <fo:block>${postalAddress.address1!}</fo:block>
@@ -46,7 +46,7 @@ under the License.
         </#if>
     <#else>
         <#assign vendorParty = orderReadHelper.getBillFromParty()>
-        <fo:block border="0.5pt solid black" padding="2pt" space-before="0.7in">
+        <fo:block padding="2pt" >
             <fo:inline font-weight="bold">${uiLabelMap.OrderPurchasedFrom}:</fo:inline> ${Static['org.apache.ofbiz.party.party.PartyHelper'].getPartyName(vendorParty)}
         </fo:block>
     </#if>
