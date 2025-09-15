@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
     <#if orderHeader?has_content>
-        <fo:table table-layout="fixed" border-spacing="3pt" border="0.5pt solid black" width="19cm">
+        <fo:table table-layout="fixed" border-spacing="3pt"  width="19cm" space-after="0.1in">
             <fo:table-column column-width="20.2%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-column column-width="20%"/>
@@ -29,7 +29,7 @@ under the License.
                     <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderProduct}</fo:block>
                     </fo:table-cell>
-                    <fo:table-cell padding="5pt" border="0.5pt solid black">
+                    <fo:table-cell padding="5pt" >
                         <fo:block></fo:block>
                     </fo:table-cell>
                     <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-weight="bold">
@@ -51,7 +51,7 @@ under the License.
                     <#assign itemAdjustment = Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false)>
                     <#assign internalImageUrl = Static["org.apache.ofbiz.product.imagemanagement.ImageManagementHelper"].getInternalImageUrl(request, productId!)!>
                     <fo:table-row border="0.5pt solid black">
-                        <fo:table-cell padding="5pt" border="0.5pt solid black">
+                        <fo:table-cell padding="5pt" border="0.5pt solid black" number-columns-spanned="2">
                             <fo:block>
                                 <#if orderItem.supplierProductId?has_content>
                                     ${orderItem.supplierProductId} - ${orderItem.itemDescription!}
@@ -61,15 +61,6 @@ under the License.
                                     ${orderItemType.get("description",locale)} - ${orderItem.itemDescription!}
                                 <#else>
                                     ${orderItem.itemDescription!}
-                                </#if>
-                            </fo:block>
-                        </fo:table-cell>
-                        <fo:table-cell padding="5pt" border="0.5pt solid black">
-                            <fo:block>
-                                <#if "PURCHASE_ORDER" == orderHeader.orderTypeId>
-                                    <#if internalImageUrl?has_content>
-                                        <fo:external-graphic src="${internalImageUrl}" overflow="hidden" content-width="100"/>
-                                    </#if>
                                 </#if>
                             </fo:block>
                         </fo:table-cell>
@@ -89,22 +80,22 @@ under the License.
                             </fo:block>
                         </fo:table-cell>
                     </fo:table-row >
-                    <#if itemAdjustment != 0>
+                    <#--  <#if itemAdjustment != 0>
                         <fo:table-row border="0.5pt solid black">
-                            <fo:table-cell number-columns-spanned="2" padding="5pt" border="0.5pt solid black">
-                                <fo:block text-indent="0.2in">
+                            <fo:table-cell number-columns-spanned="5" padding="5pt" >
+                                <fo:block text-indent="0.2in" text-align="left">
                                     <fo:inline font-style="italic">${uiLabelMap.OrderAdjustments}</fo:inline>
                                     : <@ofbizCurrency amount=itemAdjustment isoCode=currencyUomId/>
                                 </fo:block>
                             </fo:table-cell>
                         </fo:table-row>
-                    </#if>
+                    </#if>  -->
                 </#list>
                 <#list orderHeaderAdjustments as orderHeaderAdjustment>
                     <#assign adjustmentType = orderHeaderAdjustment.getRelatedOne("OrderAdjustmentType", false)>
                     <#assign adjustmentAmount = Static["org.apache.ofbiz.order.order.OrderReadHelper"].calcOrderAdjustment(orderHeaderAdjustment, orderSubTotal)>
                     <#if adjustmentAmount != 0>
-                        <fo:table-row border="0.5pt solid black">
+                        <fo:table-row >
                             <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                             <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                             <fo:table-cell number-columns-spanned="2" padding="5pt">
@@ -122,13 +113,13 @@ under the License.
                     </#if>
                 </#list>
                 <#-- summary of order amounts -->
-                <fo:table-row border="0.5pt solid black">
-                    <fo:table-cell padding="5pt" border="0.5pt solid black"><fo:block></fo:block></fo:table-cell>
-                    <fo:table-cell padding="5pt" border="0.5pt solid black"><fo:block></fo:block></fo:table-cell>
-                    <fo:table-cell number-columns-spanned="2" padding="5pt" border="0.5pt solid black">
+                <fo:table-row >
+                    <fo:table-cell padding="5pt" ><fo:block></fo:block></fo:table-cell>
+                    <fo:table-cell padding="5pt" ><fo:block></fo:block></fo:table-cell>
+                    <fo:table-cell number-columns-spanned="2" padding="5pt" >
                         <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal}</fo:block>
                     </fo:table-cell>
-                    <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
+                    <fo:table-cell padding="5pt" text-align="right" >
                         <fo:block><@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/></fo:block>
                     </fo:table-cell>
                 </fo:table-row>
@@ -172,7 +163,7 @@ under the License.
                     <fo:table-row>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell number-columns-spanned="2" padding="5pt" background-color="#EEEEEE">
+                        <fo:table-cell number-columns-spanned="2" padding="5pt" >
                             <fo:block font-weight="bold">${uiLabelMap.OrderTotalDue}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">

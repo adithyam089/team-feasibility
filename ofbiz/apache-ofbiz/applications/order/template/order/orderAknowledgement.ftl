@@ -101,12 +101,12 @@
  <table>
         <tr>
             <td>Customer PO Number</td>
-            <td><input type="text" name="ponumber" value="${orderItemQuote.correspondingPoId}"/></td>
+            <td><input type="text" name="ponumber" value="${orderItemQuote.correspondingPoId!""}"/></td>
            
         </tr>
         <tr>
             <th>Quotataion NO</th>
-            <td><input type="text" name="quotationnumber" value="${orderItemQuote.quoteId}"/></td>
+            <td><input type="text" name="quotationnumber" value="${orderItemQuote.quoteId!""}"/></td>
         </tr>
     </table>
 </#if>

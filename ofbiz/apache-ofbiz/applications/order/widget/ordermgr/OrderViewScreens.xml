@@ -67,6 +67,7 @@ under the License.
                 <set field="layoutSettings.javaScripts[]" value="/ordermgr-js/OrderShippingInfo.js" global="true"/>
                 <set field="layoutSettings.javaScripts[]" value="/ordermgr-js/geoAutoCompleter.js" global="true"/>
                 <script location="component://order/groovyScripts/order/OrderView.groovy"/>
+                <script location="component://order/groovyScripts/order/orderAcknowldgement.groovy"/>
                 <script location="component://order/groovyScripts/order/OrderViewWebSecure.groovy"/>
             </actions>
             <widgets>

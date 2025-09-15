@@ -17,8 +17,58 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
+<#--  <#if orderPaymentPreferences?has_content>
+<fo:block space-after="0.1in">
+    <fo:block font-weight="bold"  padding="2pt">${uiLabelMap.AccountingPaymentInformation}:</fo:block>
+    <#list orderPaymentPreferences as orderPaymentPreference>
+        <fo:block text-indent="0.2in"  padding="2pt">
+            <#assign paymentMethodType = orderPaymentPreference.getRelatedOne("PaymentMethodType", false)!>
+            <#if (orderPaymentPreference?? && ("CREDIT_CARD" == orderPaymentPreference.getString("paymentMethodTypeId")) && (orderPaymentPreference.getString("paymentMethodId")?has_content))>
+                <#assign creditCard = orderPaymentPreference.getRelatedOne("PaymentMethod", false).getRelatedOne("CreditCard", false)>
+                ${Static["org.apache.ofbiz.party.contact.ContactHelper"].formatCreditCard(creditCard)}
+            <#else>
+                ${paymentMethodType.get("description",locale)!}
+            </#if>
+        </fo:block>
+    </#list>
+</fo:block>
+</#if>  -->
 
-<#if shipGroups?? && shipGroups.size() gt 1>
+<#--  <#if "SALES_ORDER" == orderHeader.getString("orderTypeId") && shipGroups?has_content>
+    <fo:block font-weight="bold"  padding="2pt" width="19cm">${uiLabelMap.OrderShipmentInformation}:</fo:block>
+    <#list shipGroups as shipGroup>
+        <fo:block text-indent="0.2in"  padding="2pt">
+            <#if shipGroups.size() gt 1>${shipGroup.shipGroupSeqId} - </#if>
+            <#if (shipGroup.shipmentMethodTypeId)??>
+                ${(shipGroup.getRelatedOne("ShipmentMethodType", false).get("description", locale))?default(shipGroup.shipmentMethodTypeId)}
+            </#if>
+            <#if (shipGroup.shipAfterDate)?? || (shipGroup.shipByDate)??>
+                <#if (shipGroup.shipAfterDate)??> - ${uiLabelMap.OrderShipAfterDate}: ${Static["org.apache.ofbiz.base.util.UtilDateTime"].toDateString(shipGroup.shipAfterDate)}</#if>
+                <#if (shipGroup.shipByDate)??> - ${uiLabelMap.OrderShipBeforeDate}: ${Static["org.apache.ofbiz.base.util.UtilDateTime"].toDateString(shipGroup.shipByDate)}</#if>
+            </#if>
+        </fo:block>
+    </#list>
+</#if>  -->
+<#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
+<#if quoteIdDate?has_content>
+  <fo:block  font-weight="bold" space-after="0.09in">Ref QTN no:<fo:inline >${quoteDate.quoteId!""}</fo:inline></fo:block>
+  <fo:block  font-weight="bold">QTN Date:<fo:inline>${quoteDate.createDate!""}</fo:inline>
+  </fo:block>
+</#if>
+<#elseif "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
+  <fo:block font-size="8pt">
+    <#-- Here is a good place to put boilerplate terms and conditions for a purchase order. -->
+  </fo:block>
+</#if>
+<#if orderTerms?has_content && orderTerms.size() gt 0>
+    <fo:block font-weight="bold"  padding="2pt">TERMS AND CONDITIONS:</fo:block>
+    <#list orderTerms as orderTerm>
+        <fo:block text-indent="0.2in" border="0.5pt solid black" padding="2pt">
+            ${orderTerm.getRelatedOne("TermType", false).get("description",locale)} : ${orderTerm.termValue?default("")} ${orderTerm.termDays?default("")} ${orderTerm.textValue?default("")}
+        </fo:block>
+    </#list>
+</#if>
+<#--  <#if shipGroups?? && shipGroups.size() gt 1>
     <fo:table table-layout="fixed" border-spacing="3pt" space-before="0.3in" font-size="9pt">
         <fo:table-column column-width="1in"/>
         <fo:table-column column-width="1in"/>
@@ -47,7 +97,10 @@ under the License.
         </fo:table-body>
     </fo:table>
 </#if>
-
+  -->
+<#if orderHeader.createdBy?has_content>
+    <fo:block  font-weight="bold" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
+ </#if>
 
 <fo:block space-after="40pt"/>
 <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>

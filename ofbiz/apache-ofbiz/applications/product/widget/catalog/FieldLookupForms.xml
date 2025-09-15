@@ -157,18 +157,18 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="productPriceTypeId" title="${uiLabelMap.ProductPriceType}">
+        <!-- <field name="productPriceTypeId" title="${uiLabelMap.ProductPriceType}">
             <drop-down allow-empty="false" no-current-selected-key="DEFAULT_PRICE">
                 <entity-options entity-name="ProductPriceType" key-field-name="productPriceTypeId">
                 </entity-options>
             </drop-down>
-        </field>
-        <field name="productPricePurposeId">
+        </field> -->
+        <!-- <field name="productPricePurposeId">
             <drop-down allow-empty="false" no-current-selected-key="PURCHASE">
                 <entity-options entity-name="ProductPricePurpose" key-field-name="productPricePurposeId">
                 </entity-options>
             </drop-down>
-        </field>
+        </field> -->
         <field name="price" title="${uiLabelMap.ProductPrice}"><range-find/></field>
 
         <field name="noConditionFind"><hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done --></field>

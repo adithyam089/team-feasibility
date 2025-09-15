@@ -148,7 +148,9 @@ under the License.
                 <div>
                   ${contactMech.infoString}
                   <#if security.hasEntityPermission("ORDERMGR", "_SEND_CONFIRMATION", session)>
+                  <#if formheaderDetails?has_content>
                     <a href="<@ofbizUrl>confirmationmailedit?orderId=${orderId}&amp;partyId=${partyId}&amp;sendTo=${contactMech.infoString}</@ofbizUrl>" class="buttontext">${uiLabelMap.OrderSendConfirmationEmail}</a> 
+                    </#if>
                      <a href="<@ofbizUrl>storeAcknowledgement?orderId=${orderId}</@ofbizUrl>" class="buttontext">Config Order Acknowldgement</a>
                   <#else>
                      <a href="mailto:${contactMech.infoString}" class="buttontext">(${uiLabelMap.OrderSendEmail})</a>
