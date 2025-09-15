@@ -471,6 +471,15 @@ under the License.
         <field name="emailType"><hidden/></field>
         <field name="sendTo"><text/></field>
         <field name="sendCc"><text/></field>
+         <field name="reportType" title="Select Report Type" required-field="true">
+            <drop-down allow-empty="true" no-current-selected-key="QUOTATION">
+            <option key="PART II - PRICE BID" description="Part II - Price Bid"/>
+            <option key="PART I - TECHNICAL COMMERCIAL BID" description="Part-I Technical and Commercial Bid"/>
+            <option key="MARKETING QUOTATION" description="Marketing Quotation"/>
+            <option key="BUDGETARY QUOTATION" description="Budgetary Quotation"/>
+            <option key="QUOTATION" description="Quotation"/>
+            </drop-down>
+        </field>
         <field name="note"><textarea default-value="${defaultBody}"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
@@ -547,7 +556,10 @@ under the License.
         <field name="quoteItemSeqId" use-when="quoteItemSeqId!=null"><display/></field>
         <field name="termTypeId" required-field="true">
             <drop-down current-description="">
-                <entity-options entity-name="TermType" key-field-name="termTypeId"/>
+                <!-- <entity-options entity-name="TermType" key-field-name="termTypeId"/> -->
+                 <entity-options entity-name="TermType">
+                    <entity-constraint name="hasTable" value="Y"/>
+                </entity-options>
             </drop-down>
         </field>
         <field name="termTypeId" use-when="termTypeId!=null">
@@ -556,9 +568,10 @@ under the License.
         <field name="quoteId"><hidden/></field>
         
         <field name="uomId">
-            <drop-down current-description="">
+            <!-- <drop-down current-description="">
                 <entity-options entity-name="Uom" key-field-name="uomId"/>
-            </drop-down>
+            </drop-down> -->
+            <hidden />
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
@@ -604,7 +617,7 @@ under the License.
    
     <form name="SelectReportType" target="QuoteReport" type="single" header-row-style="header-row" default-table-style="basic-table">
         <field name="quoteId"><hidden/></field>
-        <field name="ReportType" title="Select Report Type">
+        <field name="reportType" title="Select Report Type">
             <drop-down allow-empty="true" no-current-selected-key="QUOTATION">
             <option key="PART II - PRICE BID" description="Part II - Price Bid"/>
             <option key="PART I - TECHNICAL COMMERCIAL BID" description="Part-I Technical and Commercial Bid"/>

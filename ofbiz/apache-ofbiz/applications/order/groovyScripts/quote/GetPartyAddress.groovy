@@ -21,6 +21,7 @@ import org.apache.ofbiz.entity.util.EntityUtil
 import org.apache.ofbiz.party.contact.ContactHelper
 
 if (party) {
+    logInfo('Quote Number' + parameters.reportType)
     address = EntityUtil.getFirst(ContactHelper.getContactMech(party, "GENERAL_LOCATION", "POSTAL_ADDRESS", false))
     addressConsignee = EntityUtil.getFirst(ContactHelper.getContactMech(party, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false))
     if (address) {

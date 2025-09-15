@@ -107,8 +107,8 @@ under the License.
                             <platform-specific>
                                 <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
                             </platform-specific>
-                            <include-form name="FindWorkOrder" location="component://order/widget/ordermgr/WorkorderForms.xml"/>
-                            <include-form name="ListWorkOrder" location="component://order/widget/ordermgr/WorkorderForms.xml"/>
+                            <include-form name="FindWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                            <include-form name="ListWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
                         </screenlet>
                     </decorator-section>
                 </decorator-screen>

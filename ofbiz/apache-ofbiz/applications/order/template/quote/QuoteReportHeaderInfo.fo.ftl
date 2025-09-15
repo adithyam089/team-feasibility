@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
 
-<fo:list-block provisional-distance-between-starts="35mm" font-size="9.7pt" space-after="0.1in">
+<fo:list-block provisional-distance-between-starts="35mm" font-size="9.7pt" space-after="0.1in" >
     <fo:list-item >
         <fo:list-item-label>
             <fo:block font-weight="bold"  padding="6.3pt"  border-bottom="0pt">Quote Number :</fo:block>
