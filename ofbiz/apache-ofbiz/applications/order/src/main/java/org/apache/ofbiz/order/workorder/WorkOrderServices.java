@@ -18,17 +18,13 @@
  *******************************************************************************/
 package org.apache.ofbiz.order.workorder;
 
-import java.sql.Timestamp;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 import org.apache.ofbiz.base.util.Debug;
-import org.apache.ofbiz.base.util.UtilGenerics;
 import org.apache.ofbiz.base.util.UtilMisc;
 import org.apache.ofbiz.base.util.UtilProperties;
-import org.apache.ofbiz.base.util.UtilValidate;
 import org.apache.ofbiz.entity.Delegator;
 import org.apache.ofbiz.entity.GenericEntityException;
 import org.apache.ofbiz.entity.GenericValue;
@@ -74,14 +70,10 @@ public class WorkOrderServices {
                     UtilMisc.toMap("workOrderId", workOrderId), locale));
         }
 
-        GenericValue productStoreEmail = null;
-        
         String bodyScreenLocation = "component://order/widget/ordermgr/workorderScreens.xml#ViewWorkOrderEmail";
-        
         sendMap.put("bodyScreenUri", bodyScreenLocation);
         String xslfoAttachScreenLocation = "component://order/widget/ordermgr/workorderScreens.xml#WorkOrderReport";
         sendMap.put("xslfoAttachScreenLocation", xslfoAttachScreenLocation);
-
 
         Map<String, Object> bodyParameters = UtilMisc.<String, Object>toMap("workOrderId", workOrderId, "userLogin", userLogin, "locale", locale);
         bodyParameters.put("note", note);
@@ -116,7 +108,5 @@ public class WorkOrderServices {
             sendResp.put("emailType", emailType);
         }
         return sendResp;
-    }
-
-    
+    } 
 }

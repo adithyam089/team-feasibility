@@ -5,29 +5,18 @@
           <tr>
             <td style="padding:24px 28px;">
 
-              <p style="margin:0 0 12px;font-size:16px;line-height:24px;">Dear <strong>
-              <#if toParty?has_content>
-                        <#if toParty.groupName?has_content>
-                            ${toParty.groupName}
-                        <#elseif toParty.firstName?has_content && toParty.lastName?has_content>
-                            ${toParty.firstName} ${toParty.lastName}
-                        </#if>
-                    </#if></strong>,</p>
+              <p style="margin:0 0 12px;font-size:16px;line-height:24px;">Dear Internal Teams,</p>
 
 
 
               <p style="margin:0 0 16px;font-size:14px;line-height:22px;">
-                Please find attached <strong>Work Order No.${workorder.workOrderId!}</strong> dated <strong> ${(workorder.workOrderDate?string("dd/MM/yyyy"))!}</strong> for the customer ${toParty.firstName!""} ${toParty.lastName!""} for your reference and records.
+                Please find attached <strong>Work Order No.${workorder.workOrderId!}</strong> dated <strong> ${(workorder.workOrderDate?string("dd/MM/yyyy"))!}</strong>  for your reference and records.
               </p>
 
                 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 16px;">
                    
                     <tr>
                     <td style="padding:6px 0;font-size:14px;">Ref PO no: ${workorder.customerPo!""}</td>
-                    <td style="padding:6px 0;font-size:14px;">Date:${(workorder.customerPoDate?string("dd/MM/yyyy"))!}</td>
-                    </tr>
-                    <tr>
-                    <td style="padding:6px 0;font-size:14px;">Ref SO no: </td>
                     <td style="padding:6px 0;font-size:14px;">Date:${(workorder.customerPoDate?string("dd/MM/yyyy"))!}</td>
                     </tr>
                 </table>              
@@ -45,7 +34,9 @@
               </p>
 
               <p style="margin:0 0 4px;font-size:14px;line-height:22px;">Regards,</p>
-
+              <p>Marketting Team,</p>
+              <p>IEIPL,</p>
+              <p>Chennai.</p>
             </td>
           </tr>
         </table>
