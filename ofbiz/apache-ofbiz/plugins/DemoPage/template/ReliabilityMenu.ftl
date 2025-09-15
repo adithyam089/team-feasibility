@@ -155,15 +155,13 @@ img{
   <div class="tile-grid">
   <a href="<@ofbizUrl controlPath="/PanguAi/control">findfracas</@ofbizUrl>" class="tile-link blue"><img src="/DemoPage/images/manufacturing.jpg"> <div >FRACAS</div></a>
    <a href="<@ofbizUrl controlPath="/PanguAi/control">main</@ofbizUrl>" class="tile-link purple"><img src="/DemoPage/images/manufacturing.jpg"> <div >Root Case Analysis-8D</div></a>
-    <a href="<@ofbizUrl controlPath="/PanguAi/control">ramsSelector</@ofbizUrl>" class="tile-link red"><img src="/DemoPage/images/manufacturing.jpg"> <div >RAMS</div></a>
     <a href="<@ofbizUrl controlPath="/PanguAi/control">selector</@ofbizUrl>" class="tile-link orange"> <img src="/DemoPage/images/manufacturing.jpg"><div >FMEA</div></a>
   
-   <a href="<@ofbizUrl controlPath="/PanguAi/control">main</@ofbizUrl>" class="tile-link magenta"> <img src="/DemoPage/images/manufacturing.jpg"><div >Life Cycle Cost</div></a>
 
     <!-- Add more tiles -->
   </div>
 
 </div>
-  <a style="margin-top:4rem;" href="<@ofbizUrl controlPath="/DemoPage/control">main</@ofbizUrl>" class="link blue"> <div > Back To Menu</div></a>
+  <a style="margin-top:15rem;" href="<@ofbizUrl controlPath="/DemoPage/control">main</@ofbizUrl>" class="link blue"> <div > Back To Menu</div></a>
 
 </div>
