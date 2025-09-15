@@ -71,7 +71,7 @@ under the License.
                             <fo:block><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
-                            <fo:block>
+                            <fo:block font-family="NotoSans">
                                 <#if orderItem.statusId != "ITEM_CANCELLED">
                                     <@ofbizCurrency amount=Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemSubTotal(orderItem, orderAdjustments) isoCode=currencyUomId/>
                                 <#else>
@@ -107,7 +107,7 @@ under the License.
                                 </fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="5pt" text-align="right">
-                                <fo:block><@ofbizCurrency amount=adjustmentAmount isoCode=currencyUomId/></fo:block>
+                                <fo:block font-family="NotoSans"><@ofbizCurrency amount=adjustmentAmount isoCode=currencyUomId/></fo:block>
                             </fo:table-cell>
                         </fo:table-row>
                     </#if>
@@ -120,7 +120,7 @@ under the License.
                         <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal}</fo:block>
                     </fo:table-cell>
                     <fo:table-cell padding="5pt" text-align="right" >
-                        <fo:block><@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/></fo:block>
+                        <fo:block font-family="NotoSans"><@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/></fo:block>
                     </fo:table-cell>
                 </fo:table-row>
                 <#if otherAdjAmount != 0>
@@ -131,7 +131,7 @@ under the License.
                             <fo:block font-weight="bold">${uiLabelMap.OrderTotalOtherOrderAdjustments}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block><@ofbizCurrency amount=otherAdjAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"> <@ofbizCurrency amount=otherAdjAmount isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
@@ -143,7 +143,7 @@ under the License.
                             <fo:block font-weight="bold">${uiLabelMap.OrderTotalShippingAndHandling}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block><@ofbizCurrency amount=shippingAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=shippingAmount isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
@@ -155,7 +155,7 @@ under the License.
                             <fo:block font-weight="bold">${uiLabelMap.OrderTotalSalesTax}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block><@ofbizCurrency amount=taxAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=taxAmount isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
@@ -167,7 +167,7 @@ under the License.
                             <fo:block font-weight="bold">${uiLabelMap.OrderTotalDue}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block><@ofbizCurrency amount=grandTotal isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=grandTotal isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>

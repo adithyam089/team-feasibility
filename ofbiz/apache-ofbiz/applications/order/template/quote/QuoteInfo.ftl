@@ -140,6 +140,32 @@ under the License.
                     <#if store??>${(quote.referenceDate?string("dd/MM/yyyy"))!}</#if>
                 </td>
             </tr>
+            <#if custRequestId?has_content>
+             <tr><td colspan="3"><hr /></td></tr>
+            <tr>
+                <td align="right" valign="top" width="15%" class="label">
+                    &nbsp;Request Id:
+                </td>
+                <td width="5%">&nbsp;</td>
+                <td valign="top" width="80%">
+                <a href="<@ofbizUrl>ViewRequest?custRequestId=${custRequestId.custRequestId!""}</@ofbizUrl>" class="buttontext">${custRequestId.custRequestId!""}</a>
+                    
+                </td>
+            </tr>
+            </#if>
+            <#if workorder?has_content>
+             <tr><td colspan="3"><hr /></td></tr>
+            <tr>
+                <td align="right" valign="top" width="15%" class="label">
+                    &nbsp;Work Order Number:
+                </td>
+                <td width="5%">&nbsp;</td>
+                <td valign="top" width="80%">
+                <a href="<@ofbizUrl>ViewWorkOrder?workOrderId=${workorder.workOrderId!""}</@ofbizUrl>" class="buttontext">${workorder.workOrderId!""}</a>
+                    
+                </td>
+            </tr>
+            </#if>
         </table>
     </div>
 </div>

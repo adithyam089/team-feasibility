@@ -139,7 +139,7 @@ under the License.
             </hyperlink>
         </field>
     </form>
-    <form name="EditWorkOrderItem" type="single" target="updateWorkOrder" title="" default-map-name="workorderItem"
+    <form name="EditWorkOrderItem" type="single" target="updateWorkOrderItem" title="" default-map-name="workorderItem"
         header-row-style="header-row" default-table-style="basic-table">
         <alt-target use-when="workorderItem==null" target="createWorkOrderItem"/>
         <auto-fields-entity entity-name="WorkOrderItem" default-field-type="edit"/>

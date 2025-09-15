@@ -155,6 +155,9 @@ under the License.
                 <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+              
+
+               
             </actions>
             <widgets>
                 <include-screen name="ViewQuoteTemplate"/>
@@ -739,9 +742,11 @@ under the License.
                     <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
                     <order-by field-name="-noteDateTime"/>
                 </entity-and>
-                 <entity-and entity-name="customerPoRecord" list="PoList">
+                <entity-and entity-name="customerPoRecord" list="PoList">
                     <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
                 </entity-and>
+               
+                 <script location="component://order/groovyScripts/quote/workorderInfo.groovy"/>
             </actions>
             <widgets>
                 <container style="lefthalf">

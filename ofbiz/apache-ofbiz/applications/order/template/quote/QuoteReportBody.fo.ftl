@@ -64,11 +64,11 @@ under the License.
                             </fo:table-cell>
                             
                             <fo:table-cell padding="6pt" background-color="${rowColor}" border="1pt solid black">
-                                <fo:block text-align="right"><@ofbizCurrency amount=quoteItem.quoteUnitPrice isoCode=quote.currencyUomId/></fo:block>
+                                <fo:block text-align="right" font-family="NotoSans"><@ofbizCurrency amount=quoteItem.quoteUnitPrice isoCode=quote.currencyUomId/></fo:block>
                             </fo:table-cell>
                            
                             <fo:table-cell padding="6pt" background-color="${rowColor}" border="1pt solid black">
-                                <fo:block text-align="right"><@ofbizCurrency amount=totalQuoteItemAmount isoCode=quote.currencyUomId/></fo:block>
+                                <fo:block text-align="right" font-family="NotoSans"><@ofbizCurrency amount=totalQuoteItemAmount isoCode=quote.currencyUomId/></fo:block>
                             </fo:table-cell>
 
                         </fo:table-row>
@@ -131,7 +131,7 @@ under the License.
                                 <fo:block font-weight="bold" text-align="right">${uiLabelMap.CommonSubtotal}</fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="6pt" >
-                                <fo:block text-align="right"><@ofbizCurrency amount=totalQuoteAmount isoCode=quote.currencyUomId/></fo:block>
+                                <fo:block text-align="right" font-family="NotoSans"><@ofbizCurrency amount=totalQuoteAmount isoCode=quote.currencyUomId/></fo:block>
                             </fo:table-cell>
                         </fo:table-row>
                         <#assign totalQuoteHeaderAdjustmentAmount = 0.0>
@@ -150,7 +150,7 @@ under the License.
                                         <fo:block font-weight="bold" text-align="right">${adjustmentType.get("description", locale)!}</fo:block>
                                     </fo:table-cell>
                                     <fo:table-cell padding="2pt" >
-                                        <fo:block text-align="right"><@ofbizCurrency amount=quoteAdjustment.amount isoCode=quote.currencyUomId/></fo:block>
+                                        <fo:block text-align="right" font-family="NotoSans"><@ofbizCurrency amount=quoteAdjustment.amount isoCode=quote.currencyUomId/></fo:block>
                                     </fo:table-cell>
                                 </fo:table-row>
                             </#if>
@@ -167,7 +167,7 @@ under the License.
                                 <fo:block font-weight="bold"  text-align="right">${uiLabelMap.OrderGrandTotal}</fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="6pt" >
-                                <fo:block text-align="right"><@ofbizCurrency amount=grandTotalQuoteAmount isoCode=quote.currencyUomId/></fo:block>
+                                <fo:block text-align="right" font-family="NotoSans"><@ofbizCurrency amount=grandTotalQuoteAmount isoCode=quote.currencyUomId/></fo:block>
                             </fo:table-cell>
                         </fo:table-row>
                     </fo:table-body>

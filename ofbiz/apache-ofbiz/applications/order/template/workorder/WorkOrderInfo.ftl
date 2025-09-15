@@ -24,7 +24,7 @@
                 </td>
                 <td width="5%">&nbsp;</td>
                 <td valign="top" width="80%">
-                    ${workorder.statusId}
+                    <#if workorder.statusId == "WO_CREATED">Created -- Need To Approval<#else>Approved<#if workorder.approver?has_content> -- By ${workorder.approver}</#if></#if> 
                 </td>
             </tr>
             <#-- party -->
@@ -90,7 +90,16 @@
                 </td>
             </tr>
             <#-- quote currency -->
-            
+             <tr><td colspan="3"><hr /></td></tr>
+             <tr>
+                <td align="right" valign="top" width="15%" class="label">
+                    &nbsp;Quotation NO
+                </td>
+                <td width="5%">&nbsp;</td>
+                <td valign="top" width="80%">
+                    <a href="<@ofbizUrl>ViewQuote?quoteId=${workorder.quoteId!""}</@ofbizUrl>" class="buttontext">${workorder.quoteId!""}</a>
+                </td>
+            </tr>
 
         </table>
     </div>

@@ -3205,6 +3205,7 @@ under the License.
       <field name="workOrderDate" type="date-time"></field>
       <field name="workOrderName" type="name"></field>
       <field name="project" type="name"></field>
+      <field name="approver" type="name"></field>
       <field name="description" type="description"></field>
       <prim-key field="workOrderId"/>
       <relation type="one" fk-name="WORKORDER_WOTYP" rel-entity-name="WorkOrderType">

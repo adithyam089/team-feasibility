@@ -659,15 +659,29 @@ under the License.
             </link>
         </menu-item>
         <menu-item name="EditWorkOrderReportMail" title="${uiLabelMap.CommonSendReportByMail}">
-            <!-- <condition disabled-style="disabled">
+            <condition disabled-style="disabled">
                 <and>
-                    <not><if-empty field="quote"/></not>
-                    <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                    <not><if-empty field="workorder"/></not>
+                    <if-compare operator="equals" value="WO_APPROVED" field="workorder.statusId"/>
                 </and>
-            </condition> -->
+            </condition>
             <link target="EditWorkOrderReportMail">
                 <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
+            </link>
+        </menu-item>
+        <menu-item name="ApproveWorkOrder" title="Approve WO">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="workorder"/></not>
+                    <if-compare operator="equals" value="WO_CREATED" field="workorder.statusId"/>
+                    <if-compare operator="equals" value="admin" field="userLogin.userLoginId"/>
+                </and>
+            </condition>
+            <link target="updateWorkOrder">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+                <parameter param-name="statusId" value="WO_APPROVED"/>
+                <parameter param-name="approver" value="userLogin.userLoginId"/>
             </link>
         </menu-item>
     </menu>
