@@ -2143,6 +2143,14 @@ under the License.
         <response name="success" type="request" value="ViewWorkOrder"/>
         <response name="error" type="request" value="ViewQuote"/>
     </request-map>
+    <request-map uri="EditWorkOrderReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditWorkOrderReportMail"/></request-map>
+    <request-map uri="sendWorkOrderReportMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendWorkOrderReportMail"/>
+        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="error" type="view" value="EditWorkOrderReportMail"/>
+    </request-map>
+
     <!-- end of request mappings for work Order-->
     <!-- end of request mappings -->
 
@@ -2344,6 +2352,7 @@ under the License.
     <view-map name="EditWorkOrderTerm" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderTerm"/>
     <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ListWorkOrderTerms"/>
     <view-map name="WorkOrderReport" type="screenfop" page="component://order/widget/ordermgr/workorderScreens.xml#WorkOrderReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="EditWorkOrderReportMail" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderReportMail"/>
 
     <!-- View mapping for workorder end-->
 </site-conf>

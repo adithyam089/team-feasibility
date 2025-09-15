@@ -370,6 +370,44 @@ under the License.
         </section>
     </screen>
 
+    <!-- Generate email for workorder -->
+    <screen name="ViewWorkOrderEmail">
+        <section>
+            <actions>
+                <set field="showQuoteManagementLinks" value="N"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                 <entity-and entity-name="WorkOrderItem" list="workorderItems">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-and>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-one>
+                <entity-one entity-name="PartyNameView" value-field="toParty">
+                    <field-map field-name="partyId"  from-field="workorder.partyId"/>
+                </entity-one>
+                <set field="workOrderStatusId" from-field="workOrder.statusId"/>
+                <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="WorkOrderType"/>
+                
+                <get-related value-field="workorder" relation-name="WorkOrderItem" list="workorderItems"/>
+                
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+            </actions>
+            <widgets>
+                <section>
+                            <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/scriptworkorder.ftl"/></html>
+                                </platform-specific>
+                            </widgets>
+                        </section>
+            </widgets>
+        </section>
+    </screen>
+
     <screen name="DefaultWorkOrderPDF">
         <section>
             <actions>
@@ -429,6 +467,29 @@ under the License.
                                 </platform-specific>
                             </widgets>
                         </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+        <screen name="EditWorkOrderReportMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <get-related-one value-field="workorder" relation-name="Party" to-value-field="party"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                            <include-form name="EditWorkOrderReportMail" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

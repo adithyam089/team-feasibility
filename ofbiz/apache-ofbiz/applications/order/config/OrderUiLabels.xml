@@ -16356,4 +16356,22 @@
         <value xml:lang="en">Work Order</value>
         <value xml:lang="nl">Retouren zoeken/vinden</value>
     </property>
+    <property key="OrderWorkOrderEditReportMail">
+        <value xml:lang="ar">تعديل البريد التقريري لأمر العمل</value>
+        <value xml:lang="de">Arbeitsauftragbericht E-Mail bearbeiten</value>
+        <value xml:lang="de-CH">Arbeitsauftragbericht E-Mail bearbeiten</value>
+        <value xml:lang="en">Edit Work Order Report Mail</value>
+        <value xml:lang="es">Editar correo de informe de la orden de trabajo</value>
+        <value xml:lang="fr">Modifier le courriel du rapport de l'ordre de travail</value>
+        <value xml:lang="it">Aggiorna Mail Stampa Ordine di Lavoro</value>
+        <value xml:lang="ja">作業指示帳票メールを編集</value>
+        <value xml:lang="nl">E-mail werkorder rapport aanpassen</value>
+        <value xml:lang="pt-BR">Alterar email para relatório da ordem de serviço</value>
+        <value xml:lang="ro">Actualizeaza Mail Raport Ordin de Lucru</value>
+        <value xml:lang="ru">Изменить отчёт о рабочем заказе для отправки по почте</value>
+        <value xml:lang="th">แก้ไขจดหมายรายงานใบสั่งงาน</value>
+        <value xml:lang="vi">Cập nhật thư điện tử báo cáo lệnh công việc</value>
+        <value xml:lang="zh">编辑工单报告邮件</value>
+        <value xml:lang="zh-TW">修改工單報告郵件</value>
+    </property>
 </resource>
