@@ -658,15 +658,15 @@ under the License.
                  <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
             </link>
         </menu-item>
-        <menu-item name="editQuoteReportMail" title="${uiLabelMap.CommonSendReportByMail}">
-            <condition disabled-style="disabled">
+        <menu-item name="EditWorkOrderReportMail" title="${uiLabelMap.CommonSendReportByMail}">
+            <!-- <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>
                     <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
                 </and>
-            </condition>
-            <link target="EditQuoteReportMail">
-                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+            </condition> -->
+            <link target="EditWorkOrderReportMail">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
         </menu-item>
