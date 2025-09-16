@@ -11,12 +11,14 @@ if(parameters.orderId){
     context.orderItems=from('OrderItem').where('orderId',parameters.orderId).queryList()
     context.orderItemQuote=from('OrderItem').where('orderId',parameters.orderId).queryFirst()
     context.orderDetails=from('OrderItem').where('orderId',parameters.orderId).queryList()
+    context.orderHeader=from('OrderHeader').where('orderId',parameters.orderId).queryFirst()
     context.orderId=parameters.orderId
     formHeader=from('OrderForm').where('orderFormId',parameters.orderId).queryOne()
     context.formheaderDetails=formHeader
     context.formItem=from('OrderFormItem').where('orderFormId',parameters.orderId).queryList()
     if(formHeader){
     context.quoteIdDate=from('customerPoRecord').where("quoteId",context.orderItemQuote.quoteId).queryOne()
+    logInfo("tested" + context.quoteIdDate)
     context.quoteDate=from('Quote').where("quoteId",context.orderItemQuote.quoteId).queryOne()
     orderId=parameters.orderId
     cmvm = ContactMechWorker.getOrderContactMechValueMaps(delegator, orderId)

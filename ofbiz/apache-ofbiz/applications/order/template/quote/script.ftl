@@ -44,9 +44,7 @@
                     <tr>
                     <td style="padding:6px 0;font-size:14px;"><strong>Validity of Quotation:</strong>${(quote.validThruDate?string("dd/MM/yyyy"))!}</td>
                     </tr>
-                    <tr>
-                    <td style="padding:6px 0;font-size:14px;"><strong>Expected Delivery / Lead Time:</strong> </td>
-                    </tr>
+                    
                 </table>
                 
 

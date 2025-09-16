@@ -25,7 +25,7 @@
                    
                     <tr>
                     <td style="padding:6px 0;font-size:14px;"><strong>Sales Order Number:</strong>${(orderId)!}</td>
-                    <td style="padding:6px 0;font-size:14px;"><strong>Sales Order Date:</strong>${(orderList.entryDate?string("dd/MM/yyyy"))!}</td>
+                    <td style="padding:6px 0;font-size:14px;"><strong>Sales Order Date:</strong>${(orderHeader.orderDate?string("dd/MM/yyyy"))!}</td>
                     </tr>
                     <tr> 
                    
