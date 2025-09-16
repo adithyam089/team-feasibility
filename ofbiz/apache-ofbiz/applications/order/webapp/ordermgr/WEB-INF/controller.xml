@@ -2078,9 +2078,9 @@ under the License.
         <response name="success" type="view" value="ListWorkOrderItems"/>
         <response name="error" type="view" value="EditWorkOrderItem"/>
     </request-map>
-    <request-map uri="updateQuoteItem">
+    <request-map uri="updateWorkOrderItem">
         <security https="true" auth="true"/>
-        <event type="service" path="" invoke="updateQuoteItem"/>
+        <event type="service" path="" invoke="updateWorkOrderItem"/>
         <response name="success" type="view" value="ListWorkOrderItems"/>
         <response name="error" type="view" value="EditWorkOrderItem"/>
     </request-map>
@@ -2101,6 +2101,7 @@ under the License.
         <response name="success" type="view" value="ViewWorkOrder"/>
         <response name="error" type="view" value="EditWorkOrder"/>
     </request-map>
+
     <request-map uri="createWorkOrderTerm">
         <security https="true" auth="true"/>
         <event type="service" invoke="createWorkOrderTerm"/>
