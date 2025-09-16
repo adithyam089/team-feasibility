@@ -675,7 +675,6 @@ under the License.
                 <and>
                     <not><if-empty field="workorder"/></not>
                     <if-compare operator="equals" value="WO_CREATED" field="workorder.statusId"/>
-                    <if-compare operator="equals" value="admin" field="userLogin.userLoginId"/>
                 </and>
             </condition>
             <link target="updateWorkOrder">

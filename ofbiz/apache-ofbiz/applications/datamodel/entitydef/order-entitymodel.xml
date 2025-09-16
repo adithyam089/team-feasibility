@@ -3303,5 +3303,28 @@ under the License.
         <key-map field-name="termTypeId"/>
       </relation>
     </entity>
+    <entity entity-name="WorkOrderTermNew"
+            package-name="org.apache.ofbiz.order.workorder"
+            title="work order Term">
+      <field name="termTypeId" type="id"></field>
+      <field name="workOrderId" type="short-varchar"></field>
+      <field name="workorderItemSeqId" type="id"></field>
+      <field name="termValue" type="numeric"></field>
+      <field name="termDays" type="numeric"></field>
+      <field name="textValue" type="description"></field>
+      <field name="description" type="description"></field>
+      <prim-key field="termTypeId"/>
+      <prim-key field="workOrderId"/>
+      <relation type="one" fk-name="WORKORDER_TERM_WOE" rel-entity-name="WorkOrderHeader">
+        <key-map field-name="workOrderId"/>
+      </relation>
+      <relation type="one-nofk" rel-entity-name="WorkOrderItem">
+        <key-map field-name="workOrderId"/>
+        <key-map field-name="workorderItemSeqId"/>
+      </relation>
+      <relation type="one" fk-name="WORKORDER_TERM_TTYPE" rel-entity-name="TermType">
+        <key-map field-name="termTypeId"/>
+      </relation>
+    </entity>
 
 </entitymodel>

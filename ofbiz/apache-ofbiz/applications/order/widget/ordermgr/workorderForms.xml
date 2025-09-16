@@ -70,6 +70,7 @@ under the License.
                 <parameter param-name="workOrderId"/>
             </hyperlink>
         </field>
+        <field name="approver" ><hidden/></field>
         <field name="workOrderTypeId" title="Work Order Type"><display-entity entity-name="WorkOrderType"/></field>
         <field name="partyId" title="${uiLabelMap.PartyPartyId}"></field>
         <field name="workOrderName" title="Work Order Name"></field>
@@ -94,6 +95,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+        <field name="approver" ><hidden/></field>
         <field name="statusId" ><hidden/></field>
         <field name="partyId" title="${uiLabelMap.PartyPartyId}" required-field="true"><lookup target-form-name="LookupPartyName"/></field>
         <field name="customerPo" title="Customer Po Number" required-field="true"></field> 
@@ -177,20 +179,17 @@ under the License.
     </form>    
      <form name="ListWorkOrderTerms" type="list" list-name="workorderTerms"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListWorkOrderTerms">
-        <auto-fields-entity entity-name="WorkOrderTerm" default-field-type="display"/>
+        <auto-fields-entity entity-name="WorkOrderTermNew" default-field-type="display"/>
         <field name="termTypeId" >
             <display-entity entity-name="TermType" key-field-name="termTypeId"/>
         </field>
         <!-- <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <display-entity entity-name="Uom" key-field-name="uomId"/>
         </field> -->
-        
-        <field name="workorderItemSeqId"><hidden/></field>
         <field name="workOrderId"><hidden/></field>
         <field name="editLink" title=" " widget-style="buttontext">
             <hyperlink description="${uiLabelMap.CommonEdit}" target="EditWorkOrderTerm" also-hidden="false">
                 <parameter param-name="termTypeId"/>
-                <parameter param-name="workorderItemSeqId"/>
                 <parameter param-name="workOrderId"/>
                 <parameter param-name="target" value="updateWorkOrderTerm"/>
                 <parameter param-name="tabButtonItems" value="WorkOrderTerms"/>
@@ -204,13 +203,13 @@ under the License.
             </hyperlink>
         </field>
     </form>
-    <form name="EditWorkOrderTerm" type="single" target="updateWorkOrderTerm" title="" default-map-name="workorderTerm"
+    <form name="EditWorkOrderTerm" type="single" target="updateWorkOrderTerm" title="" default-map-name="WorkOrderTermNew"
         header-row-style="header-row" default-table-style="basic-table">
         <actions>
             <set field="tabButtonItem" from-field="parameters.tabButtonItems"/>
         </actions>
         <alt-target use-when="workorderTerm==null" target="createWorkOrderTerm"/>
-        <auto-fields-entity entity-name="WorkOrderTerm" default-field-type="edit"/>
+        <auto-fields-entity entity-name="WorkOrderTermNew" default-field-type="edit"/>
         <field name="tabButtonItems"><hidden value="${tabButtonItem}"/></field>
         <field name="workorderItemSeqId" tooltip="${uiLabelMap.OrderQuoteEmpty}">
             <drop-down allow-empty="true">

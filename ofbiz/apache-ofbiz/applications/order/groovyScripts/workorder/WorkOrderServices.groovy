@@ -90,8 +90,10 @@ def updateWorkOrder() {
     }
     workOrderId = parameters.workOrderId
     GenericValue workOrder = from('WorkOrderHeader').where('workOrderId', workOrderId).queryOne()
-    
+   
     workOrder.setNonPKFields(parameters)
+    workOrder.approver=userLogin.userLoginId
+    logInfo("Approver"+workOrder)
     workOrder.store()
 
     return success(UtilProperties.getMessage('OrderUiLabels', 'Work Order Updated Successfully', locale))
@@ -126,7 +128,7 @@ def updateWorkOrderItem() {
     }
 
     Map pksWorkOrderItem = [workOrderId: parameters.workOrderId, workorderItemSeqId: parameters.workorderItemSeqId]
-    GenericValue workOrderItem = from('WorkOrderItem').where(pksQuoteItem).queryOne()
+    GenericValue workOrderItem = from('WorkOrderItem').where(pksWorkOrderItem).queryOne()
     if (!workOrderItem) {
         return error(UtilProperties.getMessage('Work Order Item Does Not Exists', locale))
     }

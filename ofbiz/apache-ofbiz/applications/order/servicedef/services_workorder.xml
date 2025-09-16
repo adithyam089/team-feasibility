@@ -54,7 +54,7 @@ under the License.
         <auto-attributes include="pk" mode="INOUT" optional="true"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service>
-    <service name="createWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTerm" invoke="create">
+    <service name="createWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTermNew" invoke="create">
         <description>
             Create a new Work order term.
         </description>
@@ -62,14 +62,14 @@ under the License.
         <auto-attributes mode="IN" include="nonpk" optional="true"/>
         <override name="workOrderItemSeqId" type="String" mode="IN" default-value="_NA_"/>
     </service>
-    <service name="updateWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTerm" invoke="update">
+    <service name="updateWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTermNew" invoke="update">
         <description>
             Edit the Work order term.
         </description>
         <auto-attributes mode="IN" include="pk" optional="false"/>
         <auto-attributes mode="IN" include="nonpk" optional="true"/>
     </service>
-    <service name="deleteWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTerm" invoke="delete">
+    <service name="deleteWorkOrderTerm" engine="entity-auto" default-entity-name="WorkOrderTermNew" invoke="delete">
         <description>
             delete the Work order term.
         </description>

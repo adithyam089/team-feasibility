@@ -30,3 +30,21 @@ if (parameters.quoteId) {
         }
     }
 }
+
+if (parameters.workOrderId) {
+    logInfo("quoteId: ${parameters.workOrderId}")
+
+    if (parameters.sender) {   // ✅ fixed here
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                workOrderId: parameters.workOrderId,
+                workOrderItemSeqId: term.get("quoteTermId"), // will be "111"
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createWorkOrderTerm", serviceCtx)
+        }
+    }
+}

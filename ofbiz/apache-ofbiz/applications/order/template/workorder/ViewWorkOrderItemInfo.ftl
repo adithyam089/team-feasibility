@@ -19,6 +19,7 @@
             
             <#assign alt_row = false/>
             <#list workorderItems as workorderItem>
+            <#if workorderItem.productId?has_content>
                 <tr <#if alt_row>class="alternate-row" </#if>>
                     <td >
                         <div>
@@ -47,6 +48,7 @@
                     <td align="center" valign="top">${workorderItem.quantity!}</td>
                     <td align="center" valign="top">${(workorderItem.estimatedDeliveryDate?string("dd/MM/yyyy"))!}</td>
                 </tr>
+            </#if>
             </#list>
         </table>
     </div>

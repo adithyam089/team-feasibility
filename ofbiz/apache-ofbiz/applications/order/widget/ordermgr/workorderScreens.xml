@@ -252,7 +252,7 @@ under the License.
                 <set field="workOrderId" from-field="parameters.workOrderId"/>
                 <set field="termTypeId" from-field="parameters.termTypeId"/>
                 <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
-                <entity-one entity-name="WorkOrderTerm" value-field="workorderTerm"/>
+                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
                 <set field="target" from-field="parameters.target"/>
             </actions>
@@ -276,18 +276,22 @@ under the License.
                 <set field="workOrderId" from-field="parameters.workOrderId"/>
                 <set field="termTypeId" from-field="parameters.termTypeId"/>
                 <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
-                <entity-one entity-name="WorkOrderTerm" value-field="workorderTerm"/>
+                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
-                <entity-and entity-name="WorkOrderTerm" list="workorderTerms">
+                <entity-and entity-name="WorkOrderTermNew" list="workorderTerms">
                     <field-map field-name="workOrderId"  from-field="parameters.workOrderId"/>
                 </entity-and>
+                <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
-                         <!-- <container>
-                            <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        </container> -->
+                         <container style="button-bar button-style-1">
+                            <link target="ListWorkOrderTerms" text="Add Default Terms">
+                                <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
+                                <parameter param-name="sender" value="it is work"/>
+                            </link>
+                        </container>
                         <include-menu name="WorkOrderTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="Edit Work Order Term List">
                             <include-form name="ListWorkOrderTerms" location="component://order/widget/ordermgr/workorderForms.xml"/>
@@ -422,7 +426,7 @@ under the License.
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
                 <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="workorderType"/>
                 <get-related-one value-field="workorder" relation-name="Party" to-value-field="party"/>
-                <get-related value-field="workorder" relation-name="WorkOrderTerm" list="workorderTerms"/>
+                <get-related value-field="workorder" relation-name="WorkOrderTermNew" list="workorderTerms"/>
                  <entity-one entity-name="PartyNameView" value-field="toParty">
                     <field-map field-name="partyId"  from-field="workorder.partyId"/>
                 </entity-one>
