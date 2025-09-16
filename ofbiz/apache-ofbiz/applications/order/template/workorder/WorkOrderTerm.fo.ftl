@@ -11,7 +11,7 @@
                             <#list workorderTerms as workorderTerm>
                             <fo:table-row>
                                 <fo:table-cell padding="6pt" >
-                                    <fo:block font-weight="bold" text-align="right" font-size="10pt">${workorderTerm.getRelatedOne("TermType", false).get("description",locale)} :</fo:block>
+                                    <fo:block font-weight="bold" text-align="center" font-size="10pt">${workorderTerm.getRelatedOne("TermType", false).get("description",locale)} :</fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="6pt" >
                                     <fo:block ><#if workorderTerm.termDays?has_content>  Days:  ${workorderTerm.termDays?default("")}</#if>${workorderTerm.description?default("")} ${workorderTerm.description?default("")}</fo:block>
@@ -27,5 +27,7 @@
                     </#if>
                 </fo:table-body>
                 </fo:table>
+                <#if workorder.approver?has_content> <fo:block >  Approved By ${workorder.approver!""}</fo:block></#if>
+
         </fo:block>     
 </#escape>

@@ -67,7 +67,7 @@ under the License.
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
                             <fo:block>${remainingQuantity}</fo:block>
                         </fo:table-cell>
-                        <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
+                        <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
                             <fo:block><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">

@@ -64,7 +64,7 @@ under the License.
     <fo:block font-weight="bold"  padding="2pt">TERMS AND CONDITIONS:</fo:block>
     <#list orderTerms as orderTerm>
         <fo:block text-indent="0.2in"  padding="2pt">
-            ${orderTerm.getRelatedOne("TermType", false).get("description",locale)} : ${orderTerm.termValue?default("")} ${orderTerm.termDays?default("")} ${orderTerm.textValue?default("")}
+            ${orderTerm.getRelatedOne("TermType", false).get("description",locale)} : ${orderTerm.description?default("")} 
         </fo:block>
     </#list>
 </#if>
