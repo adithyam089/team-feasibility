@@ -173,6 +173,7 @@ under the License.
                 <parameter param-name="custRequestItemSeqId"/>
             </hyperlink>
         </field>
+          <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field>
         <field name="story"><textarea read-only="true"/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}">
             <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
@@ -432,8 +433,8 @@ under the License.
         <field name="quantity" required-field="true"><text/></field>
         <field name="description" required-field="true"><text/></field>
         <field name="story" required-field="true" ><textarea cols="40" rows="6"/></field>
-        <field name="configId" title="${uiLabelMap.OrderSelectSupplier}" >
-            <drop-down allow-empty="false">
+        <field name="supplierId"  title="${uiLabelMap.OrderSelectSupplier}" >
+            <drop-down allow-empty="false" allow-multiple="true">
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
                 <entity-options entity-name="PartyRoleAndPartyDetail" key-field-name="partyId" description="${partyId}">
                     <entity-constraint name="roleTypeId" value="SUPPLIER"/>
@@ -446,6 +447,7 @@ under the License.
             <submit button-type="button"/>
         </field>
     </form>
+
     <form name="EditQuoteItemForRequest" type="single" target="updateQuoteItemForRequest" title="" default-map-name="quoteItem"
         header-row-style="header-row" default-table-style="basic-table">
         <alt-target use-when="quoteItem==null" target="createQuoteItemForRequest"/>

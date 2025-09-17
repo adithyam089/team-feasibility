@@ -52,7 +52,7 @@ under the License.
 <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
 <#if quoteIdDate?has_content>
   <fo:block  font-weight="bold" space-after="0.09in">Ref QTN no:<fo:inline >${quoteDate.quoteId!""}</fo:inline></fo:block>
-  <fo:block  font-weight="bold">QTN Date:<fo:inline>${quoteDate.createDate!""}</fo:inline>
+  <fo:block  font-weight="bold">QTN Date:<fo:inline>${quoteDate.createdStamp!""}</fo:inline>
   </fo:block>
 </#if>
 <#elseif "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>

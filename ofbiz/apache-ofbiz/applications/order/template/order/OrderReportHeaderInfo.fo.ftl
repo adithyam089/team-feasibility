@@ -32,11 +32,13 @@ under the License.
                     </fo:table-cell>
                 </fo:table-row>
                 <fo:table-row>
+                <#assign dateFormat = Static["java.text.DateFormat"].LONG>
+                <#assign customerDate = Static["java.text.DateFormat"].getDateInstance(dateFormat,locale).format(quoteIdDate.poReceiveDate)>
                     <fo:table-cell  padding="3.6pt">
                         <fo:block font-weight="bold" text-align="right">Customer PO Date:</fo:block>
                     </fo:table-cell>
                     <fo:table-cell  padding="3.6pt">
-                        <fo:block font-weight="bold">${quoteIdDate.poReceiveDate!""}</fo:block>
+                        <fo:block font-weight="bold">${customerDate!""}</fo:block>
                     </fo:table-cell>
                 </fo:table-row>
                 <#else>

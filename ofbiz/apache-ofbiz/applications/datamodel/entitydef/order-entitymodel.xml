@@ -1928,6 +1928,7 @@ under the License.
       <field name="reservLength" type="fixed-point"></field>
       <field name="reservPersons" type="fixed-point"></field>
       <field name="configId" type="id"></field>
+      <field name="supplierId" type="url"></field>
       <field name="description" type="description"></field>
       <field name="story" type="very-long"></field>
       <prim-key field="custRequestId"/>
