@@ -2041,6 +2041,13 @@ under the License.
         
         <response name="success" type="view" value="requestPDF"/>
     </request-map>
+     <request-map uri="EditRequestReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditRequestReportMail"/></request-map>
+    <request-map uri="sendRequestReportMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendRequestReportMail"/>
+        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="error" type="view" value="EditRequestReportMail"/>
+    </request-map>   
     <request-map uri="storeAcknowledgement">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="acknowdgement"/>
@@ -2148,7 +2155,7 @@ under the License.
     <request-map uri="sendWorkOrderReportMail">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="sendWorkOrderReportMail"/>
-        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="success" type="view" value="EditRequestReportMail"/>
         <response name="error" type="view" value="EditWorkOrderReportMail"/>
     </request-map>
 
@@ -2157,6 +2164,8 @@ under the License.
 
     <!-- View Mappings -->
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
+    <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>
+
 
     <view-map name="LookupProductCategory" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProductCategory"/>
 
