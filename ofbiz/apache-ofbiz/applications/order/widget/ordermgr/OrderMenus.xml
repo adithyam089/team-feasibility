@@ -574,6 +574,12 @@ under the License.
                     <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
                 </link>
              </menu-item>
+        <menu-item name="EditRequestReportMail" title="${uiLabelMap.CommonSendReportByMail}">
+            <link target="EditRequestReportMail">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
+            </link>
+        </menu-item>             
     </menu>
     
 

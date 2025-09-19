@@ -323,10 +323,7 @@ under the License.
                                                        location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/>
                                     </html>
                                 </platform-specific>
-                        </screenlet>
-                        
-                               
-                            
+                        </screenlet>                            
                     </decorator-section>
                     
                 </decorator-screen>
@@ -835,4 +832,60 @@ under the License.
             </widgets>
         </section>
     </screen>
+        <screen name="EditRequestReportMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+                <set field="custRequestId" from-field="parameters.custRequestId"/>
+                <entity-one entity-name="CustRequest" value-field="custRequest"/>
+                <!-- <get-related-one value-field="custRequest" relation-name="Party" to-value-field="party"/> -->
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                <!-- <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/> -->
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                            <include-form name="EditRequestReportMail" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>   
+    <!-- Generate email for Customer Request -->
+    <screen name="ViewRequestEmail">
+        <section>
+            <actions>
+                <set field="showQuoteManagementLinks" value="N"/>
+                <set field="custRequestId" from-field="parameters.custRequestId"/>
+                <entity-one entity-name="CustRequest" value-field="custRequest"/>
+                <entity-one entity-name="CustRequestItem" value-field="custRequestItem">
+                    <field-map field-name="custRequestId" from-field="parameters.custRequestId"/>
+                </entity-one>
+                <entity-one entity-name="CustRequest" value-field="custRequest">
+                    <field-map field-name="custRequestId" from-field="parameters.custRequestId"/>
+                </entity-one>
+              
+                <get-related value-field="custRequestItem" relation-name="CustRequestItem" list="custRequestItem"/>
+                
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+            </actions>
+            <widgets>
+                <section>
+                            <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/request/scriptrequest.ftl"/></html>
+                                </platform-specific>
+                            </widgets>
+                        </section>
+            </widgets>
+        </section>
+    </screen>
+   
 </screens>
