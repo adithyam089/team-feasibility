@@ -1335,7 +1335,7 @@ under the License.
     </request-map>
     <request-map uri="updateAllocationPlanItems">
         <security https="true" auth="true"/>
-        <event type="service" invoke="updateAllocationPlanItems"/>
+        <event type="groovy" path="component://order/groovyScripts/allocationplan/updateAllocationPlan.groovy" invoke="updateAllocation"/>
         <response name="success" type="request-redirect" value="ViewAllocationPlan">
             <redirect-parameter name="planId"/>
         </response>
@@ -2054,7 +2054,7 @@ under the License.
         
         <response name="success" type="view" value="requestPDF"/>
     </request-map>
-     <request-map uri="EditRequestReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditRequestReportMail"/></request-map>
+    <request-map uri="EditRequestReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditRequestReportMail"/></request-map>
     <request-map uri="sendRequestReportMail">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="sendRequestReportMail"/>
@@ -2063,7 +2063,7 @@ under the License.
             <redirect-parameter name="custRequestId"/>
         </response>
         <response name="error" type="view" value="EditRequestReportMail"/>
-    </request-map>   
+    </request-map>    
     <request-map uri="storeAcknowledgement">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="acknowdgement"/>

@@ -26,15 +26,15 @@
                             <#if quoteItem.productId??>
                                 <#assign product = quoteItem.getRelatedOne("Product", false)>  
                             <tr>
-                                <td padding="6pt" style="border:1pt solid black">
-                                    <fo:block>${quoteItem.custRequestItemSeqId}</fo:block>
+                                <td style="padding:6pt;border:1pt solid black">
+                                    ${quoteItem.custRequestItemSeqId}
                                 </td>
                                                                
-                                <td padding="6pt"  style="border:1pt solid black" >
+                                <td style="padding:6pt;border:1pt solid black" >
                                     ${(product.internalName)!} [${quoteItem.productId!}] Drawing No: ${(product.productName)!} Description: ${(product.partDescription)!}
                                 
                                 </td>
-                                <td padding="6pt" style="border:1pt solid black">
+                                <td style="padding:6pt;border:1pt solid black">
                                     ${quoteItem.quantity!}
                                 </td>                      
                             <tr>

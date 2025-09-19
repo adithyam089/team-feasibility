@@ -72,7 +72,7 @@ public class RequestServices {
         String subjectString = "REQUEST FOR QUOTATION";
         sendMap.put("subject", subjectString);
         sendMap.put("contentType", null);
-        sendMap.put("sendFrom", "bhavanibala227@gmail.com");
+        sendMap.put("sendFrom", "contact@pangun.tech");
         sendMap.put("sendCc", null);
         sendMap.put("sendBcc", null);
         sendMap.put("sendTo", sendTo);
