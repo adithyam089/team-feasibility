@@ -25,6 +25,43 @@ under the License.
         </div>
         <div class="h3">${uiLabelMap.OrderOrderQuoteItems}</div>
     </div>
+    <#if quoteCompareList?has_content>
+    <div class="screenlet-body">
+        <table cellspacing="0" class="basic-table">
+            <tr valign="bottom" class="header-row">
+                <td width="10%">${uiLabelMap.ProductProduct}</td>
+                <td width="10%" align="right">${uiLabelMap.ProductQuantity}</td>
+                <td width="10%" align="right">${uiLabelMap.OrderSelAmount}</td>
+                <td width="7%" align="right">Supplier</td>
+                <td width="10%" align="right">Expected Delivery Date</td>
+            </tr>
+          
+            <#list quoteCompareList as quoteItem>
+                <tr >
+                    <td valign="top">
+                    <#assign product = delegator.findOne("Product", {"productId": quoteItem.productId}, false)>
+                          ${(product.internalName)!}&nbsp;
+                          <a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${quoteItem.productId!}</@ofbizUrl>" class="buttontext">
+                           <#if quoteItem.productId??>
+                                    ${quoteItem.productId}
+                                  <#else>
+                                    ${uiLabelMap.ProductCreateProduct}
+                                  </#if>
+                                </a>
+                    </td>
+                    <td align="right" valign="top">${quoteItem.quantity!}</td>
+                    <td align="right" valign="top"><@ofbizCurrency amount=quoteItem.selectedAmount isoCode="INR"/></td>
+                    <td align="right" valign="top">${quoteItem.supplierId!}</td>
+                    <td align="right" valign="top">
+                    <#assign dateFormat = Static["java.text.DateFormat"].LONG/>
+                    <#assign postedDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((quoteItem.estimatedDeliveryDate)!)/>
+                    ${postedDate!""}</td>
+                </tr> 
+            </#list>
+            
+        </table>
+    </div>
+    <#else>
     <div class="screenlet-body">
         <table cellspacing="0" class="basic-table">
             <tr valign="bottom" class="header-row">
@@ -37,17 +74,6 @@ under the License.
                 <td width="10%" align="right">${uiLabelMap.CommonComments}</td>
                 <td width="10%" align="right">${uiLabelMap.OrderAdjustments}</td>
                 <td width="10%" align="right">${uiLabelMap.CommonSubtotal}</td>
-            </tr>
-            <tr valign="bottom" class="header-row">
-                <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${uiLabelMap.OrderOrderTermType}</td>
-                <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${uiLabelMap.OrderOrderTermValue}</td>
-                <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${uiLabelMap.OrderOrderTermDays}</td>
-                <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${uiLabelMap.OrderQuoteTermDescription}</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td align="right">&nbsp;</td>
             </tr>
             <#assign totalQuoteAmount = 0.0>
             <#assign alt_row = false/>
@@ -160,4 +186,5 @@ under the License.
             </tr>
         </table>
     </div>
+    <</#if>
 </div>

@@ -3328,4 +3328,30 @@ under the License.
       </relation>
     </entity>
 
+    <entity entity-name="QuoteComparisionItemNew"
+            package-name="org.apache.ofbiz.order.quote"
+            title="Quote Item">
+      <field name="compItemId" type="short-varchar"></field>
+      <field name="quoteId" type="short-varchar"></field>
+      <field name="productId" type="id"></field>
+      <field name="uomId" type="id"></field>
+      <field name="custRequestId" type="id"></field>
+      <field name="custRequestItemSeqId" type="id"></field>
+      <field name="quantity" type="fixed-point"></field>
+      <field name="selectedAmount" type="fixed-point"></field>
+      <field name="quoteUnitPrice" type="currency-amount"></field>   
+      <field name="quoteReceiveDateDate" type="date-time"></field>
+      <field name="estimatedDeliveryDate" type="date-time"></field>
+      <field name="comments" type="comment"></field>
+      <field name="supplierId" type="short-varchar"></field>
+      <prim-key field="compItemId"/>
+    </entity>
+    <entity entity-name="FinalPriceCollector"
+            package-name="org.apache.ofbiz.order.quote"
+            title="Quote Item">
+      <field name="compItemId" type="short-varchar"></field>
+      <field name="finalId" type="short-varchar"></field>
+      <field name="supplierId" type="short-varchar"></field>
+      <prim-key field="finalId"/>
+    </entity>
 </entitymodel>

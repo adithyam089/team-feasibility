@@ -167,13 +167,19 @@ under the License.
         <auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>
         <field name="sequenceNum" required-field="true"></field>
         <field name="custRequestId"><hidden/></field>
+        <field name="reservLength"><hidden/></field>
+        <field name="reservStart"><hidden/></field>
+        <field name="reservPersons"><hidden/></field>
+        <field name="configId"><hidden/></field>
+        <field name="maximumAmount"><hidden/></field>
         <field name="custRequestItemSeqId" widget-style="buttontext">
             <hyperlink description="${custRequestItemSeqId}" target="requestitem">
                 <parameter param-name="custRequestId"/>
                 <parameter param-name="custRequestItemSeqId"/>
             </hyperlink>
         </field>
-          <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field>
+          <!-- <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field> -->
+           <field name="supplierId"><hidden/></field>
         <field name="story"><textarea read-only="true"/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}">
             <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
@@ -182,6 +188,7 @@ under the License.
         <field name="statusId">
             <display-entity also-hidden="false" entity-name="StatusItem"/>
         </field>
+         <field name="story"><textarea cols="30" rows="4" /></field>
         <field name="addNote" use-when="!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_CANCELLED&quot;)&amp;&amp;!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_COMPLETED&quot;)">
             <hyperlink description="${uiLabelMap.FormFieldTitle_addNote}" target="requestitemnotes">
                 <parameter param-name="custRequestId"/>
@@ -398,6 +405,7 @@ under the License.
         <field name="custRequestId"><hidden/></field>
         <field name="custRequestItemSeqId"><hidden/></field>
         <field name="custRequestResolutionId"><hidden/></field>
+        <field name="supplierId"><hidden/></field>
         <field use-when="custRequestItem==null" name="statusId">
             <drop-down allow-empty="false" current="first-in-list">
                 <entity-options entity-name="StatusItem">
@@ -433,8 +441,8 @@ under the License.
         <field name="quantity" required-field="true"><text/></field>
         <field name="description" required-field="true"><text/></field>
         <field name="story" required-field="true" ><textarea cols="40" rows="6"/></field>
-        <field name="supplierId"  title="${uiLabelMap.OrderSelectSupplier}" >
-            <drop-down allow-empty="false" allow-multiple="true">
+        <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
+            <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
                 <entity-options entity-name="PartyRoleAndPartyDetail" key-field-name="partyId" description="${partyId}">
                     <entity-constraint name="roleTypeId" value="SUPPLIER"/>

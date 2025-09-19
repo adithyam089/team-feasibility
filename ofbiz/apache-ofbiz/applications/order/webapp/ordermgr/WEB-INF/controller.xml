@@ -568,6 +568,12 @@ under the License.
         <response name="success" type="request" value="ViewQuote"/>
         <response name="error" type="request" value="request"/>
     </request-map>
+    <request-map uri="createQuoteComparsionFromCustRequest">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createQuoteComparsionFromCustRequest"/>
+        <response name="success" type="request" value="ViewQuote"/>
+        <response name="error" type="request" value="request"/>
+    </request-map>
     <request-map uri="createCustRequestFromShoppingList">
         <security https="true" auth="true"/>
         <event type="service" invoke="createCustRequestFromShoppingList"/>
@@ -1503,6 +1509,12 @@ under the License.
         <response name="success" type="view" value="RequestItemQuotes"/>
         <response name="error" type="view" value="RequestItemQuotes"/>
     </request-map>
+    <request-map uri="updateQuoteComparsionItem">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateQuoteComparsionItem"/>
+        <response name="success" type="request-redirect" value="ListQuoteItems"><redirect-parameter name="quoteId"/></response>
+        <response name="error" type="view" value="ListQuoteItems"/>
+    </request-map>
 
     <!-- =============== Quote mapping =================-->
     <request-map uri="FindQuote"><security https="true" auth="true"/><response name="success" type="view" value="FindQuote"/></request-map>
@@ -1545,6 +1557,7 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="EditQuoteRole"/>
     </request-map>
+     
     <request-map uri="createQuoteRole">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="createQuoteRole"/>
@@ -2151,7 +2164,36 @@ under the License.
         <response name="success" type="view" value="ViewWorkOrder"/>
         <response name="error" type="view" value="EditWorkOrderReportMail"/>
     </request-map>
-
+    <request-map uri="sendWorkOrderReportMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendWorkOrderReportMail"/>
+        <response name="success" type="view" value="ViewWorkOrder"/>
+        <response name="error" type="view" value="EditWorkOrderReportMail"/>
+    </request-map>
+    <request-map uri="QuoteItemEntry">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="QuoteItemEntry"/>
+    </request-map>
+    <request-map uri="QuoteCompareItemList">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="QuoteCompareItemList"/>
+    </request-map>
+    <request-map uri="QuoteItemLoader">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="extractQuoteData"/>
+        <response name="success" type="view" value="QuoteItemEntry">
+             <redirect-parameter name="quoteId"/>
+        </response>
+        <response name="error" type="view" value="QuoteItemEntry"/>
+    </request-map>
+    <request-map uri="QuoteFinalService">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="QuoteFinalService"/>
+        <response name="success" type="view" value="ViewQuote">
+             <redirect-parameter name="quoteId"/>
+        </response>
+        <response name="error" type="view" value="ViewQuote"/>
+    </request-map>
     <!-- end of request mappings for work Order-->
     <!-- end of request mappings -->
 
@@ -2252,6 +2294,8 @@ under the License.
     <view-map name="SelectReport" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#SelectReportType"/>
     <view-map name="QuoteReport" type="screenfop" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteReport" content-type="application/pdf" encoding="none"/>
     <view-map name="EditQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuote"/>
+    <view-map name="QuoteItemEntry" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteItemEntry"/>
+    <view-map name="QuoteCompareItemList" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteCompareItemList"/>
     <view-map name="ListQuoteRoles" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteRoles"/>
     <view-map name="EditQuoteRole" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteRole"/>
     <view-map name="ListQuoteItems" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteItems"/>
