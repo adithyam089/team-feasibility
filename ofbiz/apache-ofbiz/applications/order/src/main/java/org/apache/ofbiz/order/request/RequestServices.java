@@ -65,7 +65,7 @@ public class RequestServices {
         String xslfoAttachScreenLocation = "component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF";
         sendMap.put("xslfoAttachScreenLocation", xslfoAttachScreenLocation);
         Map<String, Object> bodyParameters = UtilMisc.<String, Object>toMap("custRequestId", custRequestId, "userLogin", userLogin, "locale", locale);
-        bodyParameters.put("supplierName",supplierName);
+        bodyParameters.put("supplierName", supplierName);
         bodyParameters.put("partyId", custRequest.getString("fromPartyId")); // This is set to trigger the "storeEmailAsCommunication" seca
         sendMap.put("bodyParameters", bodyParameters);
         sendMap.put("userLogin", userLogin);
