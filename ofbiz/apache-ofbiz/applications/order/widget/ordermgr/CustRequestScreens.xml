@@ -838,10 +838,14 @@ under the License.
                 <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
                 <set field="tabButtonItem" value="ViewWorkOrder"/>
 
+               
                 <set field="custRequestId" from-field="parameters.custRequestId"/>
+                <set field="custRequestItemSeqId" from-field="parameters.custRequestItemSeqId"/>
                 <entity-one entity-name="CustRequest" value-field="custRequest"/>
+                <entity-one entity-name="CustRequestItem" value-field="custRequestItem"/>
                 <!-- <get-related-one value-field="custRequest" relation-name="Party" to-value-field="party"/> -->
                 <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                
                 <!-- <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/> -->
             </actions>
             <widgets>
@@ -862,15 +866,13 @@ under the License.
                 <set field="showQuoteManagementLinks" value="N"/>
                 <set field="custRequestId" from-field="parameters.custRequestId"/>
                 <entity-one entity-name="CustRequest" value-field="custRequest"/>
-                <entity-one entity-name="CustRequestItem" value-field="custRequestItem">
-                    <field-map field-name="custRequestId" from-field="parameters.custRequestId"/>
-                </entity-one>
+               
                 <entity-one entity-name="CustRequest" value-field="custRequest">
                     <field-map field-name="custRequestId" from-field="parameters.custRequestId"/>
                 </entity-one>
               
                 <get-related value-field="custRequestItem" relation-name="CustRequestItem" list="custRequestItem"/>
-                
+                <script location="component://order/groovyScripts/request.groovy"/>
                 <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>

@@ -11,7 +11,9 @@
 
 
               <p style="margin:0 0 16px;font-size:14px;line-height:22px;">
-                Please find attached <strong>Purchase Request No.</strong> dated <strong> </strong> for your reference and action.
+               <#assign dateFormat = Static["java.text.DateFormat"].LONG/>
+               <#assign transactionDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((custRequest.createdDate)!)/>
+                Please find attached <strong>Purchase Request No.${custRequestId}</strong> Dated <strong> ${transactionDate!""}</strong> for your reference and action.
               </p>             
 
               <h3 style="margin:0 0 10px;font-size:16px;line-height:22px;">Items:</h3>
@@ -29,7 +31,7 @@
               </p>
 
               <p style="margin:0 0 4px;font-size:14px;line-height:22px;">Regards,</p>
-              <p>Marketting Team,</p>
+              <p>Purchase Team,</p>
               <p>IEIPL,</p>
               <p>Chennai.</p>
             </td>

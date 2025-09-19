@@ -2059,6 +2059,9 @@ under the License.
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="sendRequestReportMail"/>
         <response name="success" type="view" value="ViewWorkOrder"/>
+         <response name="success" type="request-redirect" value="ViewRequest">
+            <redirect-parameter name="custRequestId"/>
+        </response>
         <response name="error" type="view" value="EditRequestReportMail"/>
     </request-map>   
     <request-map uri="storeAcknowledgement">
