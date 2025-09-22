@@ -1206,6 +1206,27 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="EditRequirement"/>
     </request-map>
+    <request-map uri="createRequirementProduct">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://order/groovyScripts/requirement/createProductRequirement.groovy" invoke="createRequirementProductSingle"/>
+        <response name="success" type="view" value="ListRequirementProduct">
+            <redirect-parameter name="requirementId"/>
+        </response>
+    </request-map>
+    <request-map uri="updateRequirementProduct">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateRequirementProduct"/>
+        <response name="success" type="view" value="EditRequirementProduct"/>
+    </request-map>
+
+    <request-map uri="EditRequirementProduct">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditRequirementProduct"/>
+    </request-map>
+    <request-map uri="ListRequirementProduct">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ListRequirementProduct"/>
+    </request-map>
     <request-map uri="ListRequirementCustRequests">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="ListRequirementCustRequests"/>
@@ -2284,6 +2305,8 @@ under the License.
 
     <view-map name="FindRequirements" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#FindRequirements"/>
     <view-map name="EditRequirement" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#EditRequirement"/>
+    <view-map name="ListRequirementProduct" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#ListRequirementProduct"/>
+    <view-map name="EditRequirementProduct" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#EditRequirementProduct"/>
     <view-map name="ListRequirementCustRequests" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#ListRequirementCustRequests"/>
     <view-map name="ListRequirementOrders" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#ListRequirementOrders"/>
     <view-map name="ListRequirementRoles" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#ListRequirementRoles"/>
