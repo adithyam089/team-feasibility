@@ -414,7 +414,6 @@ public class RequirementServices {
         String deliveryDate = (String) context.get("deliveryDate");
         // prepare the order information
         Map<String, Object> sendMap = new HashMap<>();
-        
         // get the workorder and store
         GenericValue workorder = null;
         try {
