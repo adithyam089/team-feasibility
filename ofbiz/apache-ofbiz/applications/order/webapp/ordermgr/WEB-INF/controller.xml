@@ -2084,6 +2084,15 @@ under the License.
             <redirect-parameter name="custRequestId"/>
         </response>
         <response name="error" type="view" value="EditRequestReportMail"/>
+    </request-map>
+    <request-map uri="EditRequirementReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditRequirementReportMail"/></request-map>
+    <request-map uri="sendRequirementReportMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendRequirementReportMail"/>
+         <response name="success" type="request-redirect" value="EditRequirement">
+            <redirect-parameter name="requirementId"/>
+        </response>
+        <response name="error" type="view" value="EditRequirement"/>
     </request-map>    
     <request-map uri="storeAcknowledgement">
         <security https="true" auth="true"/>
@@ -2232,6 +2241,7 @@ under the License.
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>
 
+    <view-map name="EditRequirementReportMail" type="screen" page="component://order/widget/ordermgr/RequirementScreens.xml#EditRequirementReportMail"/>
 
     <view-map name="LookupProductCategory" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProductCategory"/>
 

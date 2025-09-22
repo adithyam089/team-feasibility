@@ -435,4 +435,52 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="EditRequirementReportMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+               
+                  <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <script location="component://order/groovyScripts/request.groovy"/>
+              
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                            <include-form name="EditRequirementReportMail" location="component://order/widget/ordermgr/RequirementForms.xml"/>
+
+                            <!-- <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/EmailBodyRequirement.ftl"/></html>
+                                </platform-specific> -->
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+     <screen name="ViewRequirementEmail">
+        <section>
+            <actions>
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-and entity-name="RequirementProduct" list="ProductReqList">
+                    <field-map field-name="requirementId"  from-field="parameters.requirementId"/>
+                </entity-and>
+                <script location="component://order/groovyScripts/request.groovy"/>
+            </actions>
+            <widgets>
+                <section>
+                        <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/EmailBodyRequirement.ftl"/></html>
+                                </platform-specific>
+                        </widgets>
+                </section>
+            </widgets>
+        </section>
+    </screen>
 </screens>

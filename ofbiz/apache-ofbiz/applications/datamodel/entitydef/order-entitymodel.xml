@@ -1777,6 +1777,8 @@ under the License.
           When the customer (or whoever) submitted the request, maybe out of OFBiz : comming by mail, email, etc.
         </description>
       </field>
+      <field name="requirementId" type="short-varchar"></field>
+       <field name="requirementDate" type="date-time"></field>
       <field name="referenceId" type="id"></field>
       <field name="referenceDate" type="date-time"></field>
       <field name="responseRequiredDate" type="date-time">
