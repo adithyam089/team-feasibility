@@ -1928,7 +1928,6 @@ under the License.
       <field name="reservLength" type="fixed-point"></field>
       <field name="reservPersons" type="fixed-point"></field>
       <field name="configId" type="id"></field>
-      <field name="supplierId" type="url"></field>
       <field name="description" type="description"></field>
       <field name="story" type="very-long"></field>
       <prim-key field="custRequestId"/>
@@ -2218,6 +2217,20 @@ under the License.
       <relation type="one" fk-name="REQ_STTS" rel-entity-name="StatusItem">
         <key-map field-name="statusId"/>
       </relation>
+    </entity>
+    <entity entity-name="RequirementProduct"
+            package-name="org.apache.ofbiz.order.requirement"
+            title="Requirement">
+      <field name="requirementId" type="id"></field>
+      <field name="requirementTypeId" type="id"></field>
+      <field name="RequireProductId" type="id"></field>
+      <field name="productId" type="id"></field>
+      <field name="statusId" type="id"></field>
+      <field name="description" type="description"></field>
+      <field name="requiredByDate" type="date-time"></field>
+      <field name="quantity" type="fixed-point"></field>
+      <field name="reason" type="long-varchar"></field>
+      <prim-key field="RequireProductId"/>
     </entity>
     <entity entity-name="RequirementAttribute"
             package-name="org.apache.ofbiz.order.requirement"
@@ -3206,7 +3219,6 @@ under the License.
       <field name="workOrderDate" type="date-time"></field>
       <field name="workOrderName" type="name"></field>
       <field name="project" type="name"></field>
-      <field name="approver" type="name"></field>
       <field name="description" type="description"></field>
       <prim-key field="workOrderId"/>
       <relation type="one" fk-name="WORKORDER_WOTYP" rel-entity-name="WorkOrderType">
@@ -3304,54 +3316,5 @@ under the License.
         <key-map field-name="termTypeId"/>
       </relation>
     </entity>
-    <entity entity-name="WorkOrderTermNew"
-            package-name="org.apache.ofbiz.order.workorder"
-            title="work order Term">
-      <field name="termTypeId" type="id"></field>
-      <field name="workOrderId" type="short-varchar"></field>
-      <field name="workorderItemSeqId" type="id"></field>
-      <field name="termValue" type="numeric"></field>
-      <field name="termDays" type="numeric"></field>
-      <field name="textValue" type="description"></field>
-      <field name="description" type="description"></field>
-      <prim-key field="termTypeId"/>
-      <prim-key field="workOrderId"/>
-      <relation type="one" fk-name="WORKORDER_TERM_WOE" rel-entity-name="WorkOrderHeader">
-        <key-map field-name="workOrderId"/>
-      </relation>
-      <relation type="one-nofk" rel-entity-name="WorkOrderItem">
-        <key-map field-name="workOrderId"/>
-        <key-map field-name="workorderItemSeqId"/>
-      </relation>
-      <relation type="one" fk-name="WORKORDER_TERM_TTYPE" rel-entity-name="TermType">
-        <key-map field-name="termTypeId"/>
-      </relation>
-    </entity>
 
-    <entity entity-name="QuoteComparisionItemNew"
-            package-name="org.apache.ofbiz.order.quote"
-            title="Quote Item">
-      <field name="compItemId" type="short-varchar"></field>
-      <field name="quoteId" type="short-varchar"></field>
-      <field name="productId" type="id"></field>
-      <field name="uomId" type="id"></field>
-      <field name="custRequestId" type="id"></field>
-      <field name="custRequestItemSeqId" type="id"></field>
-      <field name="quantity" type="fixed-point"></field>
-      <field name="selectedAmount" type="fixed-point"></field>
-      <field name="quoteUnitPrice" type="currency-amount"></field>   
-      <field name="quoteReceiveDateDate" type="date-time"></field>
-      <field name="estimatedDeliveryDate" type="date-time"></field>
-      <field name="comments" type="comment"></field>
-      <field name="supplierId" type="short-varchar"></field>
-      <prim-key field="compItemId"/>
-    </entity>
-    <entity entity-name="FinalPriceCollector"
-            package-name="org.apache.ofbiz.order.quote"
-            title="Quote Item">
-      <field name="compItemId" type="short-varchar"></field>
-      <field name="finalId" type="short-varchar"></field>
-      <field name="supplierId" type="short-varchar"></field>
-      <prim-key field="finalId"/>
-    </entity>
 </entitymodel>

@@ -411,4 +411,32 @@ under the License.
             <submit button-type="button"/>
         </field>
     </form>
+    <form name="EditRequirementProduct" type="single" target="createRequirementProduct" title="" default-map-name="requirement"
+        header-row-style="header-row" default-table-style="basic-table">
+        <alt-target use-when="requirement==null" target="createRequirementProduct"/>
+        <auto-fields-entity entity-name="RequirementProduct" default-field-type="edit"/>     
+        <field name="requirementId"><hidden/></field>
+        <field name="RequireProductId"><hidden/></field>
+        <field name="requirementTypeId">
+            <hidden />
+        </field>
+        <field name="statusId" ><hidden /></field>
+        <field name="productId"><lookup target-form-name="LookupProduct"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">
+            <submit button-type="button"/>
+        </field>
+    </form>
+    <form name="ListRequirementProduct" type="list" title="" list-name="ProductReqList"
+        header-row-style="header-row" default-table-style="basic-table">
+        <alt-target use-when="requirement==null" target="createRequirementProduct"/>
+                <auto-fields-entity entity-name="RequirementProduct" default-field-type="display"/>
+        <field name="requirementId"><hidden/></field>
+         <field name="RequireProductId"><hidden/></field>
+        <field name="requirementTypeId">
+            <hidden />
+        </field>
+         <field name="statusId" ><hidden /></field>
+        <field name="productId"></field>
+       <field name="requiredByDate"><display type="date" format="yyyy-MM-dd"/></field>
+    </form>
 </forms>

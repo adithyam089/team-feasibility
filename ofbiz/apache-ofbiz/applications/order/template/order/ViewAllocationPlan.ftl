@@ -89,8 +89,7 @@ xhr.onreadystatechange = function () {
     if (xhr.readyState === 4) {
         if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
-            alert("Data submitted successfully.");
-            // Optionally clear the table or reset the form
+            window.location.href = "/ordermgr/control/ViewAllocationPlan?planId=" + planId;
         } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
