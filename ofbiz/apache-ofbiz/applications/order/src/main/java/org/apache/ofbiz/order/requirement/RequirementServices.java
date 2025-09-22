@@ -428,7 +428,6 @@ public class RequirementServices {
                     "OrderOrderQuoteCannotBeFound",
                     UtilMisc.toMap("requirementId", requirementId), locale));
         }
-        
         String bodyScreenLocation = "component://order/widget/ordermgr/RequirementScreens.xml#ViewRequirementEmail";
         sendMap.put("bodyScreenUri", bodyScreenLocation);
 
@@ -469,4 +468,3 @@ public class RequirementServices {
         return sendResp;
     }
 }
-
