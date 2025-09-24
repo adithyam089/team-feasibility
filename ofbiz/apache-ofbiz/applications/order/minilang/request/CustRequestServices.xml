@@ -102,6 +102,27 @@ under the License.
                 <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
             </then>
         </if>
+        <if>
+            <condition>
+                <or>
+                    <not><if-empty field="parameters.requirementId"/></not>
+                </or>
+            </condition>
+            <then>
+                <set from-field="parameters.requirementId" field="findMap.requirementId"/>
+                <find-by-and entity-name="RequirementProduct" list="productList" map="findMap"/>
+                <iterate list="productList" entry="product">
+   
+                    <set-service-fields service-name="createCustRequestItem" map="product" to-map="createItem"/>
+                    
+                
+                    <set field="createItem.custRequestId" from-field="newEntity.custRequestId"/>
+                    
+                
+                    <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
+                </iterate>
+            </then>
+        </if>
         
     </simple-method>
 
