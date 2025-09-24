@@ -445,7 +445,7 @@ under the License.
         <field name="emailType"><hidden/></field>
         <field name="sendTo"><text/></field>
         <field name="sendCc"><text/></field>
-        <field name="supplierName"><text/></field>
+        <field name="supplierName" title="Responser Name"><text/></field>
         <field name="deliverydate"><date-time/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>  
