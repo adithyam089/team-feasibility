@@ -87,7 +87,7 @@ def updateAllocation() {
             serviceCtx.put("lastModifiedByUserLogin", userLoginId)
             serviceCtx.put("userLogin", userLogin)
 
-            serviceResult = dispatcher.runSync("updateAllocationPlanItems", serviceCtx)
+            serviceResult = dispatcher.runSync("updateAllocationPlanItem", serviceCtx)
             if (ServiceUtil.isError(serviceResult)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult))
             }

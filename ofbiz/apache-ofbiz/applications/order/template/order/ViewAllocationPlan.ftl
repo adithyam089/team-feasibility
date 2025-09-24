@@ -89,6 +89,7 @@ xhr.onreadystatechange = function () {
     if (xhr.readyState === 4) {
         if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
+            alert("submited");
             window.location.href = "/ordermgr/control/ViewAllocationPlan?planId=" + planId;
         } else {
             console.error("Error:", xhr.status, xhr.statusText);
