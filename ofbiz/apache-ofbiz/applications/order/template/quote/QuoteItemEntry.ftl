@@ -26,12 +26,14 @@
           <div class="form-group "><label>Quantity</label><input  type="hidden" ></div>
           <div class="form-group"><label>Price</label><input  type="hidden"></div>
            <div class="form-group"><label>Discount(%)</label><input  type="hidden"></div>
+           <div class="form-group"><label>Final Amount</label><input  type="hidden"></div>
         </div>
         <input id="quoteId" type="hidden" value="${quote.quoteId}">
         <#list Itemlist as item>
         <div class="grid item-list">
           <div class="form-group "><input  type="text"  value="${item.productId!""}" readonly></div>
           <div class="form-group "><input  type="text"  value="${item.quantity!""}"></div>
+          <div class="form-group"><input  type="text" ></div>
           <div class="form-group"><input  type="text" ></div>
           <div class="form-group"><input  type="text" ></div>
         </div>

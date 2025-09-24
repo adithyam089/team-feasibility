@@ -97,7 +97,7 @@
             <span style="color: green; font-weight: bold;">
               <@ofbizCurrency amount=cell.amount isoCode="INR"/>
               <#if cell.discount?? && cell.discount != 0>
-                (discount: ${cell.discount}%)
+                (discount: ${cell.discount}<@ofbizCurrency amount=cell.discount isoCode="INR"/>)
               </#if>
               / ${cell.date}
             </span>
