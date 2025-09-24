@@ -699,9 +699,10 @@ def extractQuoteData(){
         quoteId            : quoteItemData.quoteId,
         quoteReceiveDateDate: quoteItemData.quotationDate,
         supplierId         : quoteItemData.supplierId,
-        comments           : quoteItemData.quotationNo,
+        customerQuote           : quoteItemData.quotationNo,
         productId          : item.productId,
         quantity           : item.quantity,
+        discount            :item.discount,
         estimatedDeliveryDate:quoteItemData.deliveryDate,
         selectedAmount              : item.price
     ]
@@ -724,11 +725,31 @@ def QuoteFinalService(){
                       .where("compItemId", data)
                       .queryFirst()
     quoteCompareList.custRequestItemSeqId="Y"  
+
     quoteCompareList.store()         
     logInfo('Supplier: working')
     GenericValue quoteItemGV = delegator.makeValidValue('FinalPriceCollector', quoteItemParams)
     delegator.setNextSubSeqId(quoteItemGV, 'finalId', 3, 1)
     quoteItemGV.create()
+    def serviceContext = [
+                productId            : quoteCompareList.productId,
+                partyId              : quoteCompareList.supplierId,
+                currencyUomId        : "INR", // default if null
+                lastPrice            : quoteCompareList.selectedAmount ?: 0,
+                minimumOrderQuantity : quoteCompareList.quantity ?: 1,
+                 userLogin: userLogin,
+                 availableFromDate:UtilDateTime.nowTimestamp(),
+                 supplierProductId:quoteCompareList.productId,
+            ]
+    logInfo("It is working" + serviceContext)
+            // Call the createSupplierProduct service
+            Map serviceResult = dispatcher.runSync("createSupplierProduct", serviceContext)
+
+            if (ServiceUtil.isError(serviceResult)) {
+                logError("Failed to create SupplierProduct for compItemId  ${serviceResult}")
+            } else {
+                logInfo("SupplierProduct created successfully for compItemId ")
+            }
     }
     context.quoteId=listOfItemIds[-1]
 }

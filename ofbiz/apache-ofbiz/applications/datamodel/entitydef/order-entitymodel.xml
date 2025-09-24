@@ -3353,10 +3353,11 @@ under the License.
       <field name="custRequestItemSeqId" type="id"></field>
       <field name="quantity" type="fixed-point"></field>
       <field name="selectedAmount" type="fixed-point"></field>
-      <field name="quoteUnitPrice" type="currency-amount"></field>   
+      <field name="quoteUnitPrice" type="currency-amount"></field>
       <field name="quoteReceiveDateDate" type="date-time"></field>
       <field name="estimatedDeliveryDate" type="date-time"></field>
-      <field name="comments" type="comment"></field>
+      <field name="customerQuote" type="short-varchar"></field>
+      <field name="discount" type="numeric"></field>
       <field name="supplierId" type="short-varchar"></field>
       <prim-key field="compItemId"/>
     </entity>

@@ -19,7 +19,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 10px;
-    min-width: max-content; /* important: keeps columns intact for scroll */
+    min-width: max-content;
   }
 
   .item-list {
@@ -55,6 +55,16 @@
   #freezeBtn:hover {
     background: #0056b3;
   }
+
+  .lowest-price {
+    color: blue;
+    font-weight: bold;
+  }
+
+  .lowest-cell {
+    color: green;
+    font-weight: bold;
+  }
 </style>
 
 <section class="card">
@@ -65,44 +75,63 @@
     <div class="form-group"><label>Quantity</label></div>
     <#list suppliers as sup>
       <div class="form-group"><label>${sup}</label></div>
-    </#list> 
+    </#list>
+    <div class="form-group"><label>Lowest Price</label></div>
   </div>
 
   <input id="quoteId" type="hidden" value="${quote.quoteId}">
 
   <#list tableData as row>
-  <div class="grid item-list">
-    <div class="form-group">${row.productId}</div>
-    <div class="form-group">${row.quantity}</div>
+    <div class="grid item-list" data-productid="${row.productId}">
+      <div class="form-group">${row.productId}</div>
+      <div class="form-group">${row.quantity}</div>
 
-    <#list suppliers as sup>
-      <#assign cell = row[sup]>
-      <div class="form-group">
-        <#if cell.frozen?? && cell.frozen>
-          <!-- Already frozen → show in green -->
-          <span style="color: green; font-weight: bold;">
-            <@ofbizCurrency amount=cell.amount isoCode="INR"/> / ${cell.date}
-          </span>
+      <#list suppliers as sup>
+        <#assign cell = row[sup]>
+        <#-- Determine if this supplier has the lowest price -->
+        <#assign isLowest = (cell.amount?? && row.lowestPrice?? && cell.amount == row.lowestPrice)>
+
+        <div class="form-group <#if isLowest>lowest-cell</#if>">
+          <#if cell.frozen?? && cell.frozen>
+            <!-- Already frozen → show in green -->
+            <span style="color: green; font-weight: bold;">
+              <@ofbizCurrency amount=cell.amount isoCode="INR"/>
+              <#if cell.discount?? && cell.discount != 0>
+                (discount: ${cell.discount}%)
+              </#if>
+              / ${cell.date}
+            </span>
+          <#else>
+            <!-- Not frozen → show radio -->
+            <label>
+              <input type="radio" 
+                     class="price-radio"
+                     name="priceOption_${row.productId}" 
+                     value="${cell.compItemId}" 
+                     data-productid="${row.productId}"
+                     data-compitemid="${cell.compItemId}" />
+              <#if cell.amount??>
+                <@ofbizCurrency amount=cell.amount isoCode="INR"/>
+                <#if cell.discount?? && cell.discount != 0>
+                  (discount: ${cell.discount}%)
+                </#if>
+                / ${cell.date}
+              </#if>
+            </label>
+          </#if>
+        </div>
+      </#list>
+
+      <!-- Lowest price column -->
+      <div class="form-group lowest-price">
+        <#if row.lowestPrice??>
+          <@ofbizCurrency amount=row.lowestPrice isoCode="INR"/>
         <#else>
-          <!-- Not frozen → show radio -->
-          <label>
-            <input type="radio" 
-                   class="price-radio"
-                   name="priceOption_${row.productId}" 
-                   value="${cell.compItemId}" 
-                   data-productid="${row.productId}"
-                   data-compitemid="${cell.compItemId}" />
-                   <#if cell.amount?has_content>
-                    <@ofbizCurrency amount=cell.amount isoCode="INR"/> / ${cell.date}
-                   
-                   </#if>
-            
-          </label>
+          N/A
         </#if>
       </div>
-    </#list>
-  </div>
-</#list>
+    </div>
+  </#list>
 </section>
 
 <button id="freezeBtn">Freeze</button>

@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     items.push({
                     productId: inputs[0].value,
                     quantity: inputs[1].value,
-                    price: inputs[2].value
+                    price: inputs[2].value,
+                    discount:inputs[3].value,
                     });
                 });
 
