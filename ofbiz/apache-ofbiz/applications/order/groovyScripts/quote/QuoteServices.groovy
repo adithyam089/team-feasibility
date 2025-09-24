@@ -731,11 +731,16 @@ def QuoteFinalService(){
     GenericValue quoteItemGV = delegator.makeValidValue('FinalPriceCollector', quoteItemParams)
     delegator.setNextSubSeqId(quoteItemGV, 'finalId', 3, 1)
     quoteItemGV.create()
+    def discountPct = (quoteCompareList.discount ? new BigDecimal(quoteCompareList.discount) : BigDecimal.ZERO)
+            def discountAmount = quoteCompareList.selectedAmount * discountPct / 100
+            def finalAmount = quoteCompareList.selectedAmount ? (
+                quoteCompareList.selectedAmount - discountAmount
+            ) : null
     def serviceContext = [
                 productId            : quoteCompareList.productId,
                 partyId              : quoteCompareList.supplierId,
                 currencyUomId        : "INR", // default if null
-                lastPrice            : quoteCompareList.selectedAmount ?: 0,
+                lastPrice            : finalAmount ?: 0,
                 minimumOrderQuantity : quoteCompareList.quantity ?: 1,
                  userLogin: userLogin,
                  availableFromDate:UtilDateTime.nowTimestamp(),
