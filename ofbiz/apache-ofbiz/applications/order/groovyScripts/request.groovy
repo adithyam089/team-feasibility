@@ -6,5 +6,5 @@ context.custRequestItem=from('CustRequestItem').where('custRequestId',parameters
 if(parameters.requirementId){
     context.productReqList=from('RequirementProduct').where('requirementId',parameters.requirementId).queryList()
     logInfo("items" + context.productReqList)
-    logInfo("Deleiverydate" + parameters.deliverydate)
+    logInfo("Deleiverydate" + parameters.deliverydate_i18n)
 }
