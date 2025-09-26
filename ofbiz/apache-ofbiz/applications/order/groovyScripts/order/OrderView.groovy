@@ -553,3 +553,45 @@ orderAdjustments.each { orderAdjustment ->
     }
 }
 context.orderAdjustmentId = orderAdjustmentId
+
+// ==== Number to Words Converter ====
+def convertNumberToWords = { long number ->
+    def units = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+    def tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+    def convertLessThanThousand = { int num ->
+        def str = ""
+        if (num % 100 < 20) {
+            str = units[num % 100]
+            num /= 100
+        } else {
+            str = units[num % 10]
+            num /= 10
+            str = tens[num % 10] + (str ? " " + str : "")
+            num /= 10
+        }
+        if (num > 0) {
+            str = units[num] + " Hundred" + (str ? " " + str : "")
+        }
+        return str
+    }
+
+    if (number == 0) return "Zero"
+
+    def billions = (number / 1_000_000_000) as int
+    def millions = ((number % 1_000_000_000) / 1_000_000) as int
+    def thousands = ((number % 1_000_000) / 1_000) as int
+    def remainder = (number % 1_000) as int
+
+    def words = []
+    if (billions > 0) words << convertLessThanThousand(billions) + " Billion"
+    if (millions > 0) words << convertLessThanThousand(millions) + " Million"
+    if (thousands > 0) words << convertLessThanThousand(thousands) + " Thousand"
+    if (remainder > 0) words << convertLessThanThousand(remainder)
+
+    return words.join(" ")
+}
+
+def poAmountLong = grandTotal as long
+
+context.amountInWords = convertNumberToWords(poAmountLong)
