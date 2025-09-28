@@ -388,5 +388,22 @@ under the License.
         <description>Delete a QuoteTypeAttr record</description>
         <auto-attributes include="pk" mode="IN"/>
     </service>
-
+    <service name="createQuoteComparsionFromCustRequest" engine="groovy" auth="true"
+            location="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="createQuoteComparsionFromCustRequest">
+        <description>Creates a new quote from a customer request</description>
+        <attribute name="custRequestId" type="String" mode="IN" optional="false"/>
+        <attribute name="quoteTypeId" type="String" mode="IN" optional="true"/>
+        <attribute name="quoteId" type="String" mode="OUT" optional="false"/>
+    </service>
+    <service name="createQuoteComparsionItem" default-entity-name="QuoteComparisionItemNew" engine="groovy"
+                location="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="createQuoteComparsionItem" auth="true">
+        <description>Create a QuoteItem</description>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="updateQuoteComparsionItem" default-entity-name="QuoteComparisionItemNew" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a QuoteAttribute</description>
+        <auto-attributes include="pk" mode="IN" optional="true"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
 </services>

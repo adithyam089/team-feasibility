@@ -397,6 +397,68 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="QuoteItemEntry">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderOrderQuoteListItems"/>
+                <set field="tabButtonItem" value="QuoteComparsionItem"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/quotecompare.js" global="true"/>
+                
+                <set field="layoutSettings.styleSheets[]" value="/ordermgr/static/order.css" global="true"/>
+                <entity-one entity-name="Quote" value-field="quote" auto-field-map="true"/>
+                <entity-condition entity-name="PartyRoleAndPartyDetail" list="supplierList" >
+                    <condition-list>
+                        <condition-expr field-name="roleTypeId" operator="equals" value="SUPPLIER"/>
+                    </condition-list>
+                </entity-condition>
+                <entity-condition entity-name="QuoteItem" list="Itemlist" >
+                    <condition-list>
+                        <condition-expr field-name="quoteId" operator="equals" from-field="parameters.quoteId"/>
+                    </condition-list>
+                </entity-condition>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonQuoteDecorator">
+                    <decorator-section name="body">
+                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
+                            <platform-specific>
+                                <html><html-template location="component://order/template/quote/QuoteItemEntry.ftl"/></html>
+                            </platform-specific>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="QuoteCompareItemList">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderOrderQuoteListItems"/>
+                <set field="tabButtonItem" value="QuoteComparsionItemList"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/compareQuote.js" global="true"/>
+                <entity-one entity-name="Quote" value-field="quote" auto-field-map="true"/>
+                <entity-condition entity-name="QuoteComparisionItemNew" list="CompareItemlist" >
+                    <condition-list>
+                        <condition-expr field-name="quoteId" operator="equals" from-field="parameters.quoteId"/>
+                    </condition-list>
+                </entity-condition>
+                <script location="component://order/groovyScripts/quote/compareQuote.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonQuoteDecorator">
+                    <decorator-section name="body">
+                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
+                            <platform-specific>
+                                <html><html-template location="component://order/template/quote/CompareItemList.ftl"/></html>
+                            </platform-specific>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
     <screen name="EditQuoteItem">
         <section>
             <actions>
@@ -861,6 +923,7 @@ under the License.
                     <field-map field-name="quoteId" from-field="parameters.quoteId"/>
                 </entity-one>
                 <set field="quoteStatusId" from-field="quote.statusId"/>
+                <script location="component://order/groovyScripts/quote/itemList.groovy"/>
             </actions>
             <widgets>
                 <platform-specific>

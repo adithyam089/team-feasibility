@@ -876,7 +876,7 @@ under the License.
                 <set field="labelTitleProperty" value="ProductSuppliers"/>
 
                 <!-- default currency in framework/common/config/general.properties -->
-                <property-to-field field="defaultCurrencyUomId" resource="general" property="currency.uom.id.default" default="USD"/>
+                <property-to-field field="defaultCurrencyUomId" resource="general" property="currency.uom.id.default" default="INR"/>
                 <set field="orderBy" from-field="parameters.sortField" default-value="partyId"/>
                 <entity-and entity-name="SupplierProduct" list="productSuppliers">
                     <field-map field-name="productId" from-field="parameters.productId"/>

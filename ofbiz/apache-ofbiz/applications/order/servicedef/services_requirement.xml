@@ -294,5 +294,14 @@ under the License.
         <description>Delete a WorkReqFulfType record</description>
         <auto-attributes mode="IN" include="pk"/>
     </service>
+    <service name="createRequirementProduct" default-entity-name="RequirementProduct" engine="entity-auto" invoke="create" auth="true">
+        <description>Update a RequirementBudgetAllocation record</description>
+        <auto-attributes mode="IN" include="pk"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+     <service name="updateRequirementProduct" default-entity-name="RequirementProduct" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a WorkReqFulfType record</description>
+        <auto-attributes mode="IN" include="pk"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
 </services>
-

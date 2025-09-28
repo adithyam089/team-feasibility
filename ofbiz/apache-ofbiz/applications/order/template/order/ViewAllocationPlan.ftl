@@ -35,9 +35,75 @@ under the License.
     }
 
     function runAction() {
-        var form = document.updateAllocationPlanItems;
-        form.submit();
+    // Get the planId value correctly
+    var planId = document.querySelector('input[name="planId"]').value;
+
+    // Initialize maps to match OFBiz service attributes
+    var orderIdMap = {};
+    var orderItemSeqIdMap = {};
+    var productIdMap = {};
+    var prioritySeqIdMap = {};
+    var allocatedQuantityMap = {};
+    var rowSubmitMap = {};
+
+    // Iterate through table rows
+    $('#allocatioPlanItemsTable tr').each(function () {
+        var psimInput = $(this).find('input[name^="psim_"]');
+        if (!psimInput.length) return; // skip rows without psim_
+
+        var planItemSeqId = psimInput.attr('name').split('_')[1];
+
+        // Fill the maps
+        orderIdMap['oim_' + planItemSeqId] = $(this).find('input[name="oim_' + planItemSeqId + '"]').val();
+        orderItemSeqIdMap['oisim_' + planItemSeqId] = $(this).find('input[name="oisim_' + planItemSeqId + '"]').val();
+        productIdMap['pim_' + planItemSeqId] = $(this).find('input[name="pim_' + planItemSeqId + '"]').val();
+        prioritySeqIdMap['psim_' + planItemSeqId] = psimInput.val();
+        allocatedQuantityMap['aqm_' + planItemSeqId] = $(this).find('input[name="aqm_' + planItemSeqId + '"]').val();
+        rowSubmitMap['rsm_' + planItemSeqId] = $(this).find('input[name="rsm_' + planItemSeqId + '"]').is(':checked') ? 'Y' : 'N';
+    });
+
+    // Log to verify
+    console.log("planId:", planId);
+    console.log("orderIdMap:", orderIdMap);
+    console.log("orderItemSeqIdMap:", orderItemSeqIdMap);
+    console.log("productIdMap:", productIdMap);
+    console.log("prioritySeqIdMap:", prioritySeqIdMap);
+    console.log("allocatedQuantityMap:", allocatedQuantityMap);
+    console.log("rowSubmitMap:", rowSubmitMap);
+
+    // Prepare payload in OFBiz service format
+    var payload = {
+        planId: planId,
+        orderIdMap: orderIdMap,
+        orderItemSeqIdMap: orderItemSeqIdMap,
+        productIdMap: productIdMap,
+        prioritySeqIdMap: prioritySeqIdMap,
+        allocatedQuantityMap: allocatedQuantityMap,
+        rowSubmitMap: rowSubmitMap
+    };
+   const xhr = new XMLHttpRequest();
+xhr.open("POST", "/ordermgr/control/updateAllocationPlanItems", true);
+xhr.setRequestHeader("Content-Type", "application/json");
+
+xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+            console.log("Success:", xhr.responseText);
+            alert("submited");
+            window.location.href = "/ordermgr/control/ViewAllocationPlan?planId=" + planId;
+        } else {
+            console.error("Error:", xhr.status, xhr.statusText);
+            alert("Failed to submit data.");
+        }
     }
+};
+
+xhr.send(JSON.stringify(payload));
+
+}
+
+
+
 
     function toggleItem() {
         var form = document.updateAllocationPlanItems;
@@ -196,8 +262,8 @@ under the License.
       <div class="screenlet-body">
         <#assign rowCount = 0>
         <table id="allocatioPlanItemsTable" class="basic-table hover-bar" cellspacing='0'>
-          <form class="basic-form" name="updateAllocationPlanItems" id="updateAllocationPlanItems" method="post" action="<@ofbizUrl>updateAllocationPlanItems</@ofbizUrl>">
-            <input type="hidden" name="planId" value="${allocationPlanInfo.planId!}"/>
+          <form class="basic-form" name="updateAllocationPlanItems" id="updateAllocationPlanItems" method="post" action="<@ofbizUrl>updateAllocationPlanItems?planId=${allocationPlanInfo.planId!}</@ofbizUrl>">
+            <input type="hidden" name="planId" id="planId" value="${allocationPlanInfo.planId!}"/>
             <tr class="header-row">
               <#if editMode>
                 <td width="5%"><input type="checkbox" id="checkAllItems" name="checkAllItems" onchange="javascript:toggleAllItems(this);"></td>

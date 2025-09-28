@@ -136,8 +136,11 @@ def createQuote() {
     }
     if (productStore?.payToPartyId) {
         Map serviceResult = run service: 'getNextQuoteId', with: [partyId: productStore.payToPartyId]
-        
+        if(parameters.quoteTypeId == "QUOTE_COMPARSION"){
+            newEntity.quoteId = "IEIPL/QCN/" + serviceResult.quoteId
+        }else{
         newEntity.quoteId = "IEIPL/QTN/" + serviceResult.quoteId
+        }
     } else {
         newEntity.quoteId = delegator.getNextSeqId("Quote")
     }
@@ -622,6 +625,155 @@ def createQuoteFromCustRequest() {
     return [successMessage: null, quoteId: quoteId]
 }
 
+
+/** Create a Quote Comparsion from request */
+
+def createQuoteComparsionFromCustRequest() {
+    if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteFromCustRequest', locale))
+    }
+    logInfo('parameters.custRequestId')
+    GenericValue custRequest = from('CustRequest').where('custRequestId', parameters.custRequestId).queryOne()
+
+    // Error if request type not equals to RF_QUOTE or RF_PUR_QUOTE
+    
+
+    Map createQuoteInMap = [
+        partyId: custRequest.fromPartyId,
+        productStoreId: custRequest.productStoreId,
+        salesChannelEnumId: custRequest.salesChannelEnumId,
+        quoteName: custRequest.custRequestName,
+        description: custRequest.description,
+        currencyUomId: "INR",
+        referenceDate:custRequest.referenceDate,
+        referenceId:custRequest.referenceId,
+        statusId: 'QUO_CREATED'
+    ]
+
+    // Set the quoteType (product or purchase)
+    if (parameters.quoteTypeId) {
+        createQuoteInMap.quoteTypeId = parameters.quoteTypeId
+    } else if (custRequest.custRequestTypeId == 'RF_QUOTE') {
+        createQuoteInMap.quoteTypeId = 'PRODUCT_QUOTE'
+    } else {
+        createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
+    }
+
+    Map serviceResult = run service: 'createQuote', with: createQuoteInMap
+    String quoteId = serviceResult.quoteId
+
+    exprdCond = [
+            EntityCondition.makeCondition('custRequestId', custRequest.custRequestId),
+            EntityCondition.makeCondition('statusId', EntityOperator.NOT_EQUAL, 'CRQ_CANCELLED'),
+            EntityCondition.makeCondition('statusId', EntityOperator.NOT_EQUAL, 'CRQ_REJECTED')
+    ]
+    
+
+    List custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
+
+    custRequestItems.each { GenericValue custRequestItem ->
+        if(custRequestItem.productId != null){
+            Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
+        }
+    }
+
+    // Roles
+    custRequest.getRelated('CustRequestParty', null, null, false)?.each { GenericValue custRequestParty ->
+        run service: 'createQuoteRole', with: [
+                quoteId: quoteId,
+                partyId: custRequestParty.partyId,
+                roleTypeId: custRequestParty.roleTypeId
+        ]
+    }
+   
+    return [successMessage: null, quoteId: quoteId]
+}
+def extractQuoteData(){
+    quoteItemData=parameters.supplierQuoteData
+    
+    quoteitem=quoteItemData.items
+    logInfo('Supplier items' + quoteitem)
+  quoteitem.each { item ->
+    logInfo('list: ' + item)
+    def quoteItemParams = [
+        quoteId            : quoteItemData.quoteId,
+        quoteReceiveDateDate: quoteItemData.quotationDate,
+        supplierId         : quoteItemData.supplierId,
+        customerQuote           : quoteItemData.quotationNo,
+        productId          : item.productId,
+        quantity           : item.quantity,
+        discount            :item.discount,
+        estimatedDeliveryDate:quoteItemData.deliveryDate,
+        selectedAmount              : item.price
+    ]
+
+    GenericValue quoteItemGV = delegator.makeValidValue('QuoteComparisionItemNew', quoteItemParams)
+    delegator.setNextSubSeqId(quoteItemGV, 'compItemId', 3, 1)
+    quoteItemGV.create()
+
+    logInfo('Supplier: ' + quoteItemParams)
+}
+}
+def QuoteFinalService(){
+    listOfItemIds=parameters.finalPriceListIds
+    (0..<listOfItemIds.size()-1).each{ i ->
+    def data = listOfItemIds[i]
+         def quoteItemParams = [
+        compItemId: data
+    ]
+    quoteCompareList = from("QuoteComparisionItemNew")
+                      .where("compItemId", data)
+                      .queryFirst()
+    quoteCompareList.custRequestItemSeqId="Y"  
+
+    quoteCompareList.store()         
+    logInfo('Supplier: working')
+    GenericValue quoteItemGV = delegator.makeValidValue('FinalPriceCollector', quoteItemParams)
+    delegator.setNextSubSeqId(quoteItemGV, 'finalId', 3, 1)
+    quoteItemGV.create()
+    def discountPct = (quoteCompareList.discount ? new BigDecimal(quoteCompareList.discount) : BigDecimal.ZERO)
+            def discountAmount = quoteCompareList.selectedAmount * discountPct / 100
+            def finalAmount = quoteCompareList.selectedAmount ? (
+                quoteCompareList.selectedAmount - discountAmount
+            ) : null
+    def serviceContext = [
+                productId            : quoteCompareList.productId,
+                partyId              : quoteCompareList.supplierId,
+                currencyUomId        : "INR", // default if null
+                lastPrice            : finalAmount ?: 0,
+                minimumOrderQuantity : quoteCompareList.quantity ?: 1,
+                 userLogin: userLogin,
+                 availableFromDate:UtilDateTime.nowTimestamp(),
+                 supplierProductId:quoteCompareList.productId,
+            ]
+    logInfo("It is working" + serviceContext)
+            // Call the createSupplierProduct service
+            Map serviceResult = dispatcher.runSync("createSupplierProduct", serviceContext)
+
+            if (ServiceUtil.isError(serviceResult)) {
+                logError("Failed to create SupplierProduct for compItemId  ${serviceResult}")
+            } else {
+                logInfo("SupplierProduct created successfully for compItemId ")
+            }
+    }
+    context.quoteId=listOfItemIds[-1]
+}
+def createQuoteComparsionItem() {
+
+    GenericValue quote = from('Quote').where(parameters).queryOne()
+    if (!quote) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderQuoteDoesNotExists', locale))
+    }
+    if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
+    }
+    GenericValue quoteItem = delegator.makeValidValue('QuoteComparisionItemNew', parameters)
+
+    logInfo("supplier Id" + quoteItem.supplierId)
+    delegator.setNextSubSeqId(quoteItem, 'compItemId', 3, 1)
+    quoteItem.create()
+    return [successMessage: null, quoteId: quoteItem.quoteId, quoteCompItem: quoteItem.compItemId]
+}
 /**
  * Auto create QuoteAdjustments.
  */

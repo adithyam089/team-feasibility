@@ -257,6 +257,22 @@ under the License.
                 <parameter param-name="requirementId" from-field="requirement.requirementId"/>
             </link>
         </menu-item>
+        <menu-item name="ListRequirementProduct" title="Items">
+             <condition>
+                <if-compare operator="equals" value="PRODUCT_REQUIREMENT" field="requirement.requirementTypeId"/>
+            </condition>
+            <link target="ListRequirementProduct">
+                <parameter param-name="requirementId" from-field="requirement.requirementId"/>
+            </link>
+        </menu-item>
+        <menu-item name="EmailTheRequirement" title="Email The Requirement">
+            <condition>
+                <if-compare operator="equals" value="PRODUCT_REQUIREMENT" field="requirement.requirementTypeId"/>
+            </condition>
+            <link target="EditRequirementReportMail">
+                <parameter param-name="requirementId" from-field="requirement.requirementId"/>
+            </link>
+        </menu-item>
     </menu>
 
     <menu name="QuoteTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
@@ -267,7 +283,10 @@ under the License.
         </menu-item>
         <menu-item name="ListQuoteItems" title="${uiLabelMap.CommonItems}">
             <condition>
-                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                <and>
+                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
             </condition>
             <link target="ListQuoteItems">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
@@ -275,7 +294,10 @@ under the License.
         </menu-item>
         <menu-item name="ListQuoteAttributes" title="${uiLabelMap.CommonAttributes}">
             <condition>
-                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+               <and>
+                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
             </condition>
             <link target="ListQuoteAttributes">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
@@ -286,6 +308,7 @@ under the License.
                 <and>
                     <if-has-permission permission="ORDERMGR" action="_QUOTE_PRICE"/>
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
                 </and>
             </condition>
             <link target="ListQuoteCoefficients">
@@ -297,6 +320,7 @@ under the License.
                 <and>
                     <if-has-permission permission="ORDERMGR" action="_QUOTE_PRICE"/>
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
                 </and>
             </condition>
             <link target="ManageQuotePrices">
@@ -316,7 +340,10 @@ under the License.
         </menu-item>
         <menu-item name="ViewQuoteProfit" title="${uiLabelMap.CommonProfit}">
             <condition>
-                <if-has-permission permission="ORDERMGR" action="_QUOTE_PRICE"/>
+                <and>
+                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
             </condition>
             <link target="ViewQuoteProfit">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
@@ -324,9 +351,28 @@ under the License.
         </menu-item>
         <menu-item name="QuoteWorkEfforts" title="${uiLabelMap.CommonWorkEfforts}">
             <condition>
+                <and>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
             </condition>
             <link target="ListQuoteWorkEfforts">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+            </link>
+        </menu-item>
+         <menu-item name="QuoteComparsionItem" title="Quote Compare Item Entry">
+            <condition>
+                <if-compare operator="equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+            </condition>
+            <link target="QuoteItemEntry">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+            </link>
+        </menu-item>
+        <menu-item name="QuoteComparsionItemList" title="Compare Quote Items">
+            <condition>
+                <if-compare operator="equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+            </condition>
+            <link target="QuoteCompareItemList">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
@@ -348,7 +394,10 @@ under the License.
         </menu-item>
         <menu-item name="QuoteTerms" title="${uiLabelMap.PartyTerms}">
             <condition>
+                <and>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
             </condition>
             <link target="ListQuoteTerms">
                 <parameter param-name="quoteId" from-field="parameters.quoteId"/>
@@ -486,7 +535,6 @@ under the License.
                     <not><if-empty field="custRequest"/></not>
                    <or>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PROPOSAL"/>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_SERVICES"/>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_CUSTOMER_ENQUIRY"/>
@@ -495,6 +543,20 @@ under the License.
             </condition>
             <link target="createQuoteFromCustRequest">
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+            </link>
+        </menu-item>
+        <menu-item name="createQuoteComparsionFromRequest" title="Create Quote Camparsion from Request">
+            <condition>
+                <and>
+                    <not><if-empty field="custRequest"/></not>
+                   <or>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
+                    </or>
+                </and>
+            </condition>
+            <link target="createQuoteComparsionFromCustRequest">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                <parameter param-name="quoteTypeId" value="QUOTE_COMPARSION"/>
             </link>
         </menu-item>
         <menu-item name="createPoFromRequest" title="${uiLabelMap.createPoFromRequest}">

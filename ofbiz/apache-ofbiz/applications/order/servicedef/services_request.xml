@@ -316,5 +316,18 @@ under the License.
         <description>Delete a RespondingParty record</description>
         <auto-attributes include="pk" mode="IN"/>
     </service>
+    <service name="sendRequirementReportMail" engine="java" require-new-transaction="true" max-retry="3"
+            location="org.apache.ofbiz.order.requirement.RequirementServices" invoke="sendRequirementReportMail">
+        <description>Send a Request Report mail</description>
+        <attribute name="emailType" type="String" mode="INOUT" optional="true"/>
+        <attribute name="requirementId" type="String" mode="IN" optional="false"/>
+        <attribute name="sendTo" type="String" mode="IN" optional="false"/>
+        <attribute name="sendCc" type="String" mode="IN" optional="true"/>
+        <attribute name="supplierName" type="String" mode="IN" optional="true"/>
+        <attribute name="body" type="String" mode="OUT" optional="true"/>
+        <attribute name="deliveryDate" type="Date" mode="IN" optional="true"/>
+        <attribute name="subject" type="String" mode="OUT" optional="true"/>
+        <attribute name="messageWrapper" type="org.apache.ofbiz.service.mail.MimeMessageWrapper" mode="OUT" optional="true"/>
+        <attribute name="communicationEventId" type="String" mode="OUT" optional="true"/>
+    </service>   
 </services>
-

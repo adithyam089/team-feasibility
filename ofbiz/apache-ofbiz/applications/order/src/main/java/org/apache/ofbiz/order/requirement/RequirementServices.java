@@ -57,6 +57,7 @@ public class RequirementServices {
 
     private static final String MODULE = RequirementServices.class.getName();
     private static final String RES_ERROR = "OrderErrorUiLabels";
+    private static final String RESOURCE = "OrderUiLabels";
 
     public static Map<String, Object> getRequirementsForSupplier(DispatchContext ctx, Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
@@ -398,5 +399,71 @@ public class RequirementServices {
         }
         return ServiceUtil.returnSuccess();
     }
-}
 
+    public static Map<String, Object> sendRequirementReportMail(DispatchContext dctx, Map<String, ? extends Object> context) {
+        LocalDispatcher dispatcher = dctx.getDispatcher();
+        Delegator delegator = dctx.getDelegator();
+        GenericValue userLogin = (GenericValue) context.get("userLogin");
+        Locale locale = (Locale) context.get("locale");
+        String emailType = (String) context.get("emailType");
+        String requirementId = (String) context.get("requirementId");
+        String sendTo = (String) context.get("sendTo");
+        String sendCc = (String) context.get("sendCc");
+        String note = (String) context.get("note");
+        String supplierName = (String) context.get("supplierName");
+        String deliveryDate = (String) context.get("deliveryDate");
+        // prepare the order information
+        Map<String, Object> sendMap = new HashMap<>();
+        // get the workorder and store
+        GenericValue workorder = null;
+        try {
+            workorder = EntityQuery.use(delegator).from("Requirement").where("requirementId", requirementId).queryOne();
+        } catch (GenericEntityException e) {
+            Debug.logError(e, "Problem getting Work Order", MODULE);
+        }
+
+        if (workorder == null) {
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "OrderOrderQuoteCannotBeFound",
+                    UtilMisc.toMap("requirementId", requirementId), locale));
+        }
+        String bodyScreenLocation = "component://order/widget/ordermgr/RequirementScreens.xml#ViewRequirementEmail";
+        sendMap.put("bodyScreenUri", bodyScreenLocation);
+
+        Map<String, Object> bodyParameters = UtilMisc.<String, Object>toMap("requirementId", requirementId, "userLogin", userLogin, "locale", locale);
+        bodyParameters.put("note", note);
+        bodyParameters.put("supplierName", supplierName);
+        bodyParameters.put("deliveryDate", deliveryDate);
+        bodyParameters.put("partyId", "EuroCustomer"); // This is set to trigger the "storeEmailAsCommunication" seca
+        sendMap.put("bodyParameters", bodyParameters);
+        sendMap.put("userLogin", userLogin);
+
+        String subjectString = "MATERIAL REQUIREMENT - ${requirementId} -Dated -${workorder.createdDate}";
+        sendMap.put("subject", subjectString);
+
+        sendMap.put("contentType", null);
+        sendMap.put("sendFrom", "contact@pangun.tech");
+        sendMap.put("sendCc", null);
+        sendMap.put("sendBcc", null);
+        sendMap.put("sendTo", sendTo);
+
+
+        // send the notification
+        Map<String, Object> sendResp = null;
+        try {
+            sendResp = dispatcher.runSync("sendMailFromScreen", sendMap);
+            if (ServiceUtil.isError(sendResp)) {
+                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(sendResp));
+            }
+        } catch (GenericServiceException e) {
+            Debug.logError(e, MODULE);
+            return ServiceUtil.returnError(UtilProperties.getMessage(RES_ERROR, "OrderServiceExceptionSeeLogs", locale));
+        }
+
+        // check for errors
+        if (sendResp != null && ServiceUtil.isSuccess(sendResp)) {
+            sendResp.put("emailType", emailType);
+        }
+        return sendResp;
+    }
+}
