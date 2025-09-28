@@ -74,13 +74,17 @@ under the License.
         },
         null,
         false
-    ) />
+    ) /> 
 
-    <#if taxsDetils?has_content>
-        <#list taxsDetils as tax>
-            ${tax.taxAuthorityRateSeqId} : ${tax.taxPercentage!""}%
-        </#list>
+       <#if taxsDetils?has_content>
+        <#assign tax = taxsDetils[0]>
+        ${tax.taxAuthorityRateSeqId} : ${tax.taxPercentage!""}%
+    <#else>
+        (No Sales Tax Found)
     </#if>
+<#else>
+    (No Category Found)
+</#if>
 
         <#assign lineNo = lineNo + 1>
         <fo:table-row keep-together="auto">
@@ -102,7 +106,11 @@ under the License.
 
                 </fo:block>
             </fo:table-cell>
-            <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block><#if tax.taxAuthorityRateSeqId?has_content><fo:inline>IGST @ ${tax.taxAuthorityRateSeqId}%</fo:inline></#if></fo:block></fo:table-cell>
+            <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
+                <fo:block>
+                     Input IGST @ ${tax.taxPercentage!""}%
+                </fo:block>
+            </fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>NOS</fo:block></fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""}</fo:block></fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
@@ -164,7 +172,7 @@ under the License.
     <fo:table-column column-width="20%"/>      
     <fo:table-body>        
       <fo:table-row>   
-        <fo:table-cell padding="3pt"><fo:block>Input IGST @ 18% :</fo:block></fo:table-cell>
+        <fo:table-cell padding="3pt"><fo:block>Input GST @ ${tax.taxPercentage!""}% :</fo:block></fo:table-cell>
         <fo:table-cell padding-right="7pt"><fo:block><fo:block font-family="NotoSans" text-align="right"><@ofbizCurrency amount=taxAmount isoCode=currencyUomId/></fo:block></fo:block></fo:table-cell>
       </fo:table-row>
       <fo:table-row>           
