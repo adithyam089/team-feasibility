@@ -101,6 +101,14 @@ under the License.
                 <parameter param-name="shipmentId"/>
             </link>
         </menu-item>
+        <menu-item name="ShipmentDetails" title="Shipment Details">
+            <condition>
+                <if-compare field="shipment.shipmentTypeId" operator="equals" value="SALES_SHIPMENT"/>
+            </condition>
+            <link target="EditShipmentDetails">
+                <parameter param-name="shipmentId"/>
+            </link>
+        </menu-item>
     </menu>
     <menu name="ShipmentActionBar" menu-container-style="button-bar button-style-2" default-selected-style="selected">
         <menu-item name="ReceiveInventory" title="${uiLabelMap.ProductReceiveInventory}">

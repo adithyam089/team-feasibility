@@ -519,7 +519,7 @@ under the License.
                 <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
-
+                 <set field="delivery" from-field="parameters.shipmentId"/>
                 <set field="shipmentId" from-field="parameters.shipmentId"/>
                 <script location="component://product/groovyScripts/facility/shipment/ViewShipment.groovy"/>
                 <script location="component://product/groovyScripts/facility/shipment/ShipmentManifest.groovy"/>
@@ -530,12 +530,12 @@ under the License.
                     <decorator-section name="topLeft">
                         <section>
                             <widgets>
-                                <include-screen name="CompanyLogo" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
+                                <include-screen name="CompanyLogoNew" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
                             </widgets>
                         </section>
                     </decorator-section>
                     <!-- at the top right of every page we put the order information -->
-                    <decorator-section name="topRight">
+                    <!-- <decorator-section name="topRight">
                         <section>
                             <widgets>
                                 <platform-specific>
@@ -543,7 +543,7 @@ under the License.
                                 </platform-specific>
                             </widgets>
                         </section>
-                    </decorator-section>
+                    </decorator-section> -->
                     <decorator-section name="body">
                         <section>
                             <widgets>

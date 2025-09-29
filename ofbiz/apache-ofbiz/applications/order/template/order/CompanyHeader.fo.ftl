@@ -45,10 +45,6 @@ under the License.
                         
                             <fo:block>${uiLabelMap.CommonEmail}: : sales-comm@iyappanengg.com</fo:block>
                             <fo:block>${uiLabelMap.CommonWebsite}:  www.iyappanengg.com</fo:block>
-                       
-                     
-        
-     
                 </fo:block>
             </fo:table-cell>
 

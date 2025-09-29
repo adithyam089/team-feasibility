@@ -19,112 +19,287 @@ under the License.
 <#escape x as x?xml>
     <#if hasPermission>
         <#list shipmentPackageDatas as shipmentPackageData>
+        
             <#assign shipmentRouteSegment = shipmentPackageData.get("shipmentRouteSegment")>
             <#assign shipmentPackage = shipmentPackageData.get("shipmentPackage")>
             <#assign shipmentItemsDatas = shipmentPackageData.get("shipmentItemsDatas")>
                     <fo:block><fo:leader/></fo:block>
-                    <fo:block font-size="14pt" padding="2pt" margin-left="0.1pt" border="1pt solid black" border-bottom="0pt">Gate Challan for Shipment #${shipmentId}</fo:block>
+                    <#--  Header Section  -->
                     <fo:table>
-                        <fo:table-column column-width="190pt"/>
-                        <fo:table-column column-width="172pt"/>
-                        <fo:table-column column-width="180pt"/>
-                        <fo:table-header>
-                            <fo:table-row border="1pt solid black" font-weight="bold">
-                                <fo:table-cell padding="2pt"  background-color="#D4D0C8">
-                                    <fo:block>${uiLabelMap.ProductRouteSegment}: ${shipmentRouteSegment.shipmentRouteSegmentId}</fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                                     <#assign carrierParty = shipmentRouteSegment.getRelatedOne("CarrierParty", false)!>
-                                    <fo:block text-align="center">${uiLabelMap.ProductCarrier}: <#if carrierParty.description?has_content>${carrierParty.description}<#else>${carrierParty.partyId}</#if></fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                                    <#assign shipmentMethodType = shipmentRouteSegment.getRelatedOne("ShipmentMethodType", false)!>
-                                    <fo:block text-align="right">${uiLabelMap.ProductShipmentMethod}: <#if shipmentMethodType?has_content>${shipmentMethodType.description}<#else>${uiLabelMap.CommonNA}</#if></fo:block>
-                                </fo:table-cell>
-                            </fo:table-row>
-                        </fo:table-header>
+                        <fo:table-column column-width="60%"/>
+                        <fo:table-column column-width="40%"/>
                         <fo:table-body>
                             <fo:table-row border="1pt solid black">
                                 <fo:table-cell  padding="2pt" border-right="1pt solid black">
-                                    <fo:block >
-                                        <#if originPostalAddress?has_content>
-                                          <fo:block>${uiLabelMap.CommonFrom}: ${originPostalAddress.toName!}</fo:block>
-                                          <#if originPostalAddress.attnName?has_content>
-                                            <fo:block>${uiLabelMap.CommonAttn}: ${originPostalAddress.attnName!}</fo:block>
-                                          </#if>
-                                          <fo:block>${originPostalAddress.address1!}</fo:block>
-                                          <fo:block>${originPostalAddress.address2!}</fo:block>
-                                          <fo:block>
-                                            ${originPostalAddress.city!}<#if originPostalAddress.stateProvinceGeoId?has_content>, ${originPostalAddress.stateProvinceGeoId}</#if>
-                                            ${originPostalAddress.postalCode!} ${originPostalAddress.countryGeoId!}
-                                          </fo:block>
-                                        </#if>
+                                    <fo:block>
+                                        <fo:table>
+                                            <fo:table-column column-width="55%"/>
+                                            <fo:table-column column-width="45%"/>
+                                             <fo:table-body>
+                                                <fo:table-row border="1pt solid black" number-rows-spanned="4">
+                                                    <fo:table-cell  padding="2pt"  border-right="1pt solid black">
+                                                        <fo:block font-size="9pt"> 
+                                                            <fo:block font-weight="bold" line-height="12pt">IYAPPAN ENGINEERING INDUSTRIES</fo:block>
+                                                            <fo:block font-weight="bold" line-height="12pt">PRIVATE LIMITED</fo:block>
+                                                            <fo:block font-size="8pt" line-height="12pt">DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL</fo:block>
+                                                            <fo:block font-size="8pt" line-height="19pt"> ESTATE, AMBATTUR, CHENNAI - 600 098</fo:block>
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell   border-right="1pt solid black">
+                                                        <fo:block>
+                                                        <fo:table text-align="center" font-size="9pt">
+                                                                <fo:table-column column-width="100%"/>
+                                                                <fo:table-body>
+                                                                    <fo:table-row >
+                                                                        <fo:table-cell  padding="2pt"  border-bottom="1pt solid black">
+                                                                                <fo:block font-weight="bold" line-height="12pt">DC No:</fo:block>
+                                                                                <fo:block font-weight="bold" line-height="12pt"> ${shipmentId}</fo:block>
+                                                                        </fo:table-cell>
+                                                                    </fo:table-row>
+                                                                    <fo:table-row >
+                                                                            <fo:table-cell  padding="2pt" >
+                                                                            <#assign dateFormat = Static["java.text.DateFormat"].LONG/>
+                                                                            <#assign postedDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((shipment.createdDate)!)/>
+                                                                      
+                                                                                <fo:block font-weight="bold" line-height="12pt">Dc Date:</fo:block>
+                                                                                <fo:block font-weight="bold" line-height="12pt">${postedDate}</fo:block>
+                                                                            </fo:table-cell>
+                                                                    </fo:table-row>          
+                                                                </fo:table-body>
+                                                            </fo:table>
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                            </fo:table-body>
+                                            </fo:table>
                                     </fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" border-right="1pt solid black">
-                                    <fo:block text-align="center">
-                                        <#if destinationPostalAddress?has_content>
-                                          <fo:block>${uiLabelMap.CommonTo}: ${destinationPostalAddress.toName!}</fo:block>
-                                          <#if destinationPostalAddress.attnName?has_content>
-                                            <fo:block>${uiLabelMap.CommonAttn}: ${destinationPostalAddress.attnName!}</fo:block>
+                                    <fo:block>
+                                        <fo:table text-align="center" font-size="9pt">
+                                            <fo:table-column column-width="100%"/>
+                                            <fo:table-body>
+                                                <fo:table-row >
+                                                    <fo:table-cell  padding="2pt"  border="1pt solid black">
+                                                        <fo:block font-weight="bold" space-after="0.09in" >DELIVERY CHALLAN</fo:block>
+                                                            <fo:block font-weight="bold"  visibility="hidden">ink</fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  padding="2pt" border="1pt solid black">
+                                                        <fo:block  line-height="12pt">Issue Date:</fo:block>
+                                                        <fo:block  line-height="12pt">${shipment.createdDate}</fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>          
+                                            </fo:table-body>
+                                        </fo:table>                   
+                                    </fo:block>
+                                </fo:table-cell>
+                            </fo:table-row>
+                        </fo:table-body>
+                    </fo:table>
+                    <#--  Customer Address Details  -->
+                    <fo:table font-size="9pt">
+                        <fo:table-column column-width="60%"/>
+                        <fo:table-column column-width="40%"/>
+                        <fo:table-body>
+                            <fo:table-row border="1pt solid black">
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                    <fo:block >
+                                        <#if postalAddress?has_content>
+                                          <fo:block font-size="10pt"  font-weight="bold" space-after="0.03in">Consignee</fo:block>
+                                          <#if postalAddress.attnName?has_content>
+                                            <fo:block font-weight="bold"> ${postalAddress.attnName!}</fo:block>
                                           </#if>
-                                          <fo:block>${destinationPostalAddress.address1!}</fo:block>
-                                          <fo:block>${destinationPostalAddress.address2!}</fo:block>
+                                           <fo:block> ${postalAddress.toName!}</fo:block>
+                                          <fo:block>${postalAddress.address1!}</fo:block>
+                                          <fo:block>${postalAddress.address2!}</fo:block>
                                           <fo:block>
-                                            ${destinationPostalAddress.city!}<#if destinationPostalAddress.stateProvinceGeoId?has_content>, ${destinationPostalAddress.stateProvinceGeoId}</#if>
-                                            ${destinationPostalAddress.postalCode!} ${destinationPostalAddress.countryGeoId!}
+                                            ${postalAddress.city!}<#if postalAddress.stateProvinceGeoId?has_content>, ${postalAddress.stateProvinceGeoId}</#if>
+                                            ${postalAddress.postalCode!} ${postalAddress.countryGeoId!}
                                           </fo:block>
                                         </#if>
                                     </fo:block>
                                 </fo:table-cell>
-                            </fo:table-row>
-                        </fo:table-body>
-                    </fo:table>
-                    
-                      
-                    <fo:table>
-                        <fo:table-column column-width="300pt"/>
-                        <fo:table-column column-width="242pt"/>
-                        <fo:table-body>
-                            <fo:table-row font-weight="bold" border="1pt solid black">
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                                    <fo:block>${uiLabelMap.FormFieldTitle_shipmentPackageSeqId}: ${shipmentPackage.shipmentPackageSeqId}</fo:block>
+                                <fo:table-cell  border-right="1pt solid black">
+                                     <fo:block>
+                                        <fo:table text-align="center" font-size="9pt">
+                                            <fo:table-column column-width="100%"/>
+                                            <fo:table-body>
+                                                <fo:table-row >
+                                                    <fo:table-cell  padding="4pt"  border-bottom="1pt solid black">
+                                                        <fo:block   >Vendor Code :</fo:block>   
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  padding="2pt" >
+                                                        <fo:block  line-height="12pt" font-weight="bold" space-after="0.09in">PRE AUTHENTICATION</fo:block>
+                                                        <fo:block font-weight="bold"  visibility="hidden">ink</fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>          
+                                            </fo:table-body>
+                                        </fo:table>                   
+                                    </fo:block>
                                 </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                                    <fo:block text-align="center">
-                                    <#if shipmentPackage.weight?has_content && shipmentPackage.weightUomId?has_content>
-                                        <#assign weightUom = shipmentPackage.getRelatedOne("WeightUom", false)>
-                                        ${uiLabelMap.ProductWeight}: ${shipmentPackage.weight} ${weightUom.get("description",locale)}
-                                    </#if>
+                            </fo:table-row>
+                            <fo:table-row border="1pt solid black">
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                    <fo:block >
+                                        <fo:table>
+                                            <fo:table-column column-width="50%"/>
+                                            <fo:table-column column-width="50%"/>
+                                             <fo:table-body>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            PURCHASE ORDER NO
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block>
+                                                            : <#if customerPo?has_content> ${customerPo.customerPONumber!""}</#if>
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            PURCHASE DATE
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block><#if customerPo?has_content> 
+                                                        <#assign poReceiveDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((customerPo.poReceiveDate)!)/>
+                                                        :  ${poReceiveDate!""}
+                                                        </#if>
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            INVOICE NO
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block>
+                                                        : ${invoice.invoiceId!""}
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            INVOICE DATE
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block>
+                                                        <#assign invoiceDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((invoice.invoiceDate)!)/>
+                                                        : ${invoiceDate!""}
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                            </fo:table-body>
+                                        </fo:table>
+                                    </fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                     <fo:block>
+                                      <fo:table>
+                                            <fo:table-column column-width="50%"/>
+                                            <fo:table-column column-width="50%"/>
+                                             <fo:table-body>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            Customer CST No
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block>
+                                                            :
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                                <fo:table-row >
+                                                    <fo:table-cell  >
+                                                        <fo:block font-size="9pt"> 
+                                                            Customer GSTIN No
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                    <fo:table-cell >
+                                                        <fo:block>
+                                                            :
+                                                        </fo:block>
+                                                    </fo:table-cell>
+                                                </fo:table-row>
+                                            </fo:table-body>
+                                        </fo:table>
+                                    </fo:block>
+                                </fo:table-cell>
+                            </fo:table-row>
+                            <#--  shipment detail  -->
+                            <fo:table-row border="1pt solid black">
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                    <fo:block >
+                                    Dispatch Through : IV B
+                                    </fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                     <fo:block>
+                                        Vehicle No  : IV    
+                                    </fo:block>
+                                </fo:table-cell>
+                            </fo:table-row>
+                            <#--  sale order details  -->
+                            <fo:table-row border="1pt solid black">
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                    <fo:block >
+                                    <#if primaryOrderHeader.orderTypeId == "SALES_ORDER">
+                                      Sales Order No : ${primaryOrderHeader.orderId!""}
+                                      <#else>
+                                      Purchase Order No: ${primaryOrderHeader.orderId!""}
+                                      </#if>
+                                      
+                                    </fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                     <fo:block>
+                                        <#if primaryOrderHeader.orderTypeId == "SALES_ORDER">
+                                        Sales Order Date  : 
+                                        <#assign ordersaleDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((primaryOrderHeader.orderDate)!)/>
+                                        ${ordersaleDate!""}
+                                        <#else>
+                                        Purchase Order Date :
+                                        <#assign ordersaleDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((primaryOrderHeader.orderDate)!)/>
+                                        ${ordersaleDate!""}
+                                        </#if>    
                                     </fo:block>
                                 </fo:table-cell>
                             </fo:table-row>
                         </fo:table-body>
                     </fo:table>
-                    
-                    <fo:table>
-                        <fo:table-column column-width="180pt"/>
-                        <fo:table-column column-width="80pt"/>
-                        <fo:table-column column-width="80pt"/>
-                        <fo:table-column column-width="80pt"/>
-                        <fo:table-column column-width="122pt"/>
+                    <#--  List of Items  -->
+                    <fo:table border="1pt solid black" font-size="9pt" >
+                        <fo:table-column column-width="10%"/>
+                        <fo:table-column column-width="50%"/>
+                        <fo:table-column column-width="20%"/>
+                        <fo:table-column column-width="20%"/>
                         <fo:table-header>
-                            <fo:table-row font-weight="bold" border="1pt solid black">
+                            <fo:table-row font-weight="bold" border="1pt solid black" text-align="center">
                                 <fo:table-cell padding="2pt" background-color="#D4D0C8" border-right="1pt solid black">
-                                    <fo:block>${uiLabelMap.ProductProductId}</fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8" border-right="1pt solid black">
-                                    <fo:block>${uiLabelMap.ProductQuantityShipped}</fo:block>
+                                    <fo:block>S.No</fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" background-color="#D4D0C8" border-right="1pt solid black">
-                                    <fo:block>${uiLabelMap.ProductPackedQty}</fo:block>
+                                    <fo:block>Item Description</fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" background-color="#D4D0C8" border-right="1pt solid black">
-                                    <fo:block>${uiLabelMap.ProductIssuedQuantity}</fo:block>
+                                    <fo:block>UOM</fo:block>
                                 </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                                    <fo:block>${uiLabelMap.FormFieldTitle_orderItemSeqId}</fo:block>
-                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" background-color="#D4D0C8" border-right="1pt solid black">
+                                    <fo:block>Quantity</fo:block>
+                                </fo:table-cell> 
                             </fo:table-row>
                         </fo:table-header>
                         <fo:table-body>
@@ -135,41 +310,63 @@ under the License.
                                 <#assign product = shipmentItem.getRelatedOne("Product", false)>
                                 <#assign itemIssuances = shipmentItem.getRelated("ItemIssuance", null, null, false)>
                                 <fo:table-row border="1pt solid black" border-bottom="0pt">
+                                     <fo:table-cell padding="2pt" border-right="1pt solid black" text-align="center">
+                                        <fo:block >${shipmentItemsData_index + 1}</fo:block>
+                                        </fo:table-cell>
                                        <fo:table-cell padding="2pt" border-right="1pt solid black" border-bottom="1pt solid black">
                                         <fo:block>${product.internalName} [${shipmentItem.productId}]</fo:block>
                                     </fo:table-cell>
-                                    <fo:table-cell padding="2pt" border-right="1pt solid black" border-bottom="1pt solid black">
-                                        <fo:block text-align="center">${shippedQuantity}</fo:block>
+                                    <fo:table-cell padding="2pt" border-right="1pt solid black" text-align="center" border-bottom="1pt solid black">
+                                        <fo:block text-align="center"></fo:block>
                                     </fo:table-cell>
-                                    <fo:table-cell padding="2pt" border-right="1pt solid black" border-bottom="1pt solid black">
-                                        <fo:block text-align="center">${packageQuantity}</fo:block>
-                                    </fo:table-cell>
-                                    <fo:table-cell padding="2pt" border-right="1pt solid black">
-                                        <fo:block ></fo:block>
+                                    <fo:table-cell padding="2pt" border-right="1pt solid black" text-align="center">
+                                        <fo:block >${shippedQuantity}</fo:block>
                                     </fo:table-cell>
                                 </fo:table-row>
-                                <#list itemIssuances as itemIssuance>
-                                       <fo:table-row>
-                                           <fo:table-cell padding="2pt" >
-                                            <fo:block> </fo:block>
-                                        </fo:table-cell>
-                                        <fo:table-cell padding="2pt">
-                                            <fo:block> </fo:block>
-                                        </fo:table-cell>
-                                        <fo:table-cell padding="2pt">
-                                            <fo:block> </fo:block>
-                                        </fo:table-cell>
-                                           <fo:table-cell padding="2pt" border="1pt solid black" border-top="0pt">
-                                            <fo:block text-align="center">${itemIssuance.quantity}</fo:block>
-                                        </fo:table-cell>
-                                        <fo:table-cell padding="2pt" border="1pt solid black" border-top="0pt">
-                                            <fo:block>${itemIssuance.orderId}:${itemIssuance.orderItemSeqId}</fo:block>
-                                        </fo:table-cell>
-                                       </fo:table-row>
-                                </#list>
                             </#list>
                         </fo:table-body>
-                    </fo:table>
+                    </fo:table> 
+                    <#--  Footer Items List  -->
+                    <fo:table font-size="9pt">
+                        <fo:table-column column-width="50%"/>
+                        <fo:table-column column-width="50%"/>
+                        <fo:table-body>
+                            <fo:table-row>
+                                <fo:table-cell  padding="8pt" border="1pt solid black">
+                                    <fo:block font-weight="bold">
+                                        REMARKS: MOUNTING PLATE SENT ALONG WITH FEEDER UNIT
+                                    </fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" border-right="1pt solid black">
+                                    <fo:block>
+                                                          
+                                    </fo:block>
+                                </fo:table-cell>
+                            </fo:table-row>
+                            <fo:table-row >
+                                <fo:table-cell  padding="8pt" border="1pt solid black">
+                                    <fo:block >
+                                        CERTIFIED THAT THE PARTICULARS GIVEN ABOVE ARE TRUE AND CORRECT
+                                    </fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="2pt" border-top="0pt" border="1pt solid black" text-align="center">
+                                   
+                                             <fo:block space-before="1in">
+                                        <fo:block font-weight="bold"  visibility="hidden">ink</fo:block>
+                                        Signature of Registered Person or His Authorised Agent             
+                                    </fo:block>             
+                                    
+                                </fo:table-cell>
+                            </fo:table-row>
+                            <fo:table-row >
+                                <fo:table-cell  padding="8pt" border="1pt solid black" number-columns-spanned="2">
+                                    <fo:block font-weight="bold">
+                                        GST NO: 33AAACI0926J1ZV
+                                    </fo:block>
+                                </fo:table-cell>
+                            </fo:table-row>
+                        </fo:table-body>
+                    </fo:table>                   
         </#list>
     <#else>
         <fo:block font-size="14pt">

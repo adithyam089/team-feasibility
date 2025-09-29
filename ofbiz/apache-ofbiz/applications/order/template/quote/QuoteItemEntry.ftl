@@ -20,29 +20,48 @@
 
       <!-- Section: Failure Analysis -->
       <section class="card">
-        <h2 class="card-title">Quote Item Details</h2>
-        <div class="grid">
-          <div class="form-group "><label>Part Number</label><input  type="hidden" ></div>
-          <div class="form-group "><label>Quantity</label><input  type="hidden" ></div>
-          <div class="form-group"><label>Price</label><input  type="hidden"></div>
-           <div class="form-group"><label>Discount(%)</label><input  type="hidden"></div>
-           <div class="form-group"><label>Final Amount</label><input  type="hidden"></div>
-        </div>
-        <input id="quoteId" type="hidden" value="${quote.quoteId}">
-        <#list Itemlist as item>
-        <div class="grid item-list">
-          <div class="form-group "><input  type="text"  value="${item.productId!""}" readonly></div>
-          <div class="form-group "><input  type="text"  value="${item.quantity!""}"></div>
-          <div class="form-group"><input  type="text" ></div>
-          <div class="form-group"><input  type="text" ></div>
-          <div class="form-group"><input  type="text" ></div>
-        </div>
-        </#list>
-      </section>
-      <div class="form-actions">
-        <input class="btn btn-primary" id="quoteCompareBtn" type="submit"/>
-      </div>
+  <h2 class="card-title">Quote Item Details</h2>
+  <div class="grid">
+    <div class="form-group"><label>Part Number</label><input type="hidden"></div>
+    <div class="form-group"><label>Quantity</label><input type="hidden"></div>
+    <div class="form-group"><label>Price</label><input type="hidden"></div>
+    <div class="form-group"><label>Discount(%)</label><input type="hidden"></div>
+    <div class="form-group"><label>Final Amount</label><input type="hidden"></div>
+  </div>
+
+  <input id="quoteId" type="hidden" value="${quote.quoteId}">
+
+  <#list Itemlist as item>
+  <div class="grid item-list">
+    <div class="form-group"><input type="text" value="${item.productId!""}" readonly></div>
+    <div class="form-group"><input type="text" value="${item.quantity!""}" class="quantity"></div>
+    <div class="form-group"><input type="text" class="price"></div>
+    <div class="form-group"><input type="text" class="discount"></div>
+    <div class="form-group"><input type="text" class="final-amount" readonly></div>
+  </div>
+  </#list>
+</section>
+
+<div class="form-actions">
+  <input class="btn btn-primary" id="quoteCompareBtn" type="submit"/>
+</div>
+
+
     </main>
-   
+   <script>
+document.addEventListener("input", function (e) {
+  if (e.target.classList.contains("price") || e.target.classList.contains("discount") || e.target.classList.contains("quantity")) {
+    const row = e.target.closest(".item-list");
+
+    const price = parseFloat(row.querySelector(".price")?.value) || 0;
+    const discount = parseFloat(row.querySelector(".discount")?.value) || 0;
+
+  
+    const finalAmount = price - (price * discount / 100);
+
+    row.querySelector(".final-amount").value = finalAmount.toFixed(2);
+  }
+});
+</script>
 
 

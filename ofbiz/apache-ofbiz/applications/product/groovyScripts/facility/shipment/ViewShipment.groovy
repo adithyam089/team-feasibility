@@ -18,6 +18,8 @@
  */
 
 import org.apache.ofbiz.entity.condition.*
+import org.apache.ofbiz.entity.util.EntityUtil
+import org.apache.ofbiz.party.contact.ContactHelper
 
 shipmentId = parameters.shipmentId
 if (!shipmentId) {
@@ -42,6 +44,28 @@ if (shipment) {
     context.destinationPostalAddress = shipment.getRelatedOne("DestinationPostalAddress", false)
     context.originTelecomNumber = shipment.getRelatedOne("OriginTelecomNumber", false)
     context.destinationTelecomNumber = shipment.getRelatedOne("DestinationTelecomNumber", false)
+}
+order=from('OrderItemBilling').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
+orderItem=from('OrderItem').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
+context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
+context.invoice=from('Invoice').where("invoiceId",order.invoiceId).queryFirst()
+
+logInfo("test" + context.customerPo)
+// Load the Party GenericValue first
+
+def partyTo = delegator.findOne("Party", [partyId: shipment.partyIdTo], false)
+
+def addressConsignee = null
+def contactMechs = ContactHelper.getContactMech(partyTo, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false)
+
+if (contactMechs) {   // ensures not null and not empty
+    addressConsignee = EntityUtil.getFirst(contactMechs)
+}
+
+if (addressConsignee) {
+    def toConsignee = addressConsignee.getRelatedOne("PostalAddress", false)
+    logInfo("Address: " + toConsignee)
+    context.postalAddress = toConsignee
 }
 
 // check permission

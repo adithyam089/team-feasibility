@@ -26,7 +26,8 @@ under the License.
           margin-top="0.4in" margin-bottom="0.4in"
           margin-left="0.4in" margin-right="0.4in">
         <#-- main body -->
-        <fo:region-body margin-top="1.2in" margin-bottom="0.4in" margin-left="0.07in"/>
+        <fo:region-body margin-top="<#if delivery?has_content>0.9in
+            <#else>1.2in</#if>" margin-bottom="0.4in" margin-left="0.07in"/>
         <#-- the header -->
         <fo:region-before extent="1.2in"/>
         <#-- the footer -->
