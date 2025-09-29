@@ -128,7 +128,7 @@ under the License.
                                             <fo:table-body>
                                                 <fo:table-row >
                                                     <fo:table-cell  padding="4pt"  border-bottom="1pt solid black">
-                                                        <fo:block   >Vendor Code :</fo:block>   
+                                                        <fo:block  font-weight="bold" >Vendor Code : <#if vendorCode?has_content> ${vendorCode.idValue!""}</#if> </fo:block>   
                                                     </fo:table-cell>
                                                 </fo:table-row>
                                                 <fo:table-row >
@@ -218,7 +218,7 @@ under the License.
                                                     </fo:table-cell>
                                                     <fo:table-cell >
                                                         <fo:block>
-                                                            :
+                                                            : 
                                                         </fo:block>
                                                     </fo:table-cell>
                                                 </fo:table-row>
@@ -230,7 +230,7 @@ under the License.
                                                     </fo:table-cell>
                                                     <fo:table-cell >
                                                         <fo:block>
-                                                            :
+                                                            :<#if customerTaxCode?has_content> ${customerTaxCode.partyTaxId!""}</#if> 
                                                         </fo:block>
                                                     </fo:table-cell>
                                                 </fo:table-row>
@@ -243,12 +243,12 @@ under the License.
                             <fo:table-row border="1pt solid black">
                                 <fo:table-cell padding="2pt" border-right="1pt solid black">
                                     <fo:block >
-                                    Dispatch Through : IV B
+                                    Dispatch Through :<#if shipmentDetailsDispatch?has_content> ${shipmentDetailsDispatch.attrDescription!""}</#if>
                                     </fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" border-right="1pt solid black">
                                      <fo:block>
-                                        Vehicle No  : IV    
+                                        Vehicle No  :<#if shipmentDetailsVehicle?has_content> ${shipmentDetailsVehicle.attrDescription!""} </#if>
                                     </fo:block>
                                 </fo:table-cell>
                             </fo:table-row>
@@ -334,7 +334,7 @@ under the License.
                             <fo:table-row>
                                 <fo:table-cell  padding="8pt" border="1pt solid black">
                                     <fo:block font-weight="bold">
-                                        REMARKS: MOUNTING PLATE SENT ALONG WITH FEEDER UNIT
+                                        REMARKS: <#if shipmentDetailsRemarks?has_content> ${shipmentDetailsRemarks.attrDescription!""} </#if>
                                     </fo:block>
                                 </fo:table-cell>
                                 <fo:table-cell padding="2pt" border-right="1pt solid black">

@@ -48,26 +48,35 @@ if (shipment) {
 order=from('OrderItemBilling').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
 orderItem=from('OrderItem').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
 context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
-context.invoice=from('Invoice').where("invoiceId",order.invoiceId).queryFirst()
+if (order && order.invoiceId) {
+    context.invoice = from('Invoice')
+                        .where("invoiceId", order.invoiceId)
+                        .queryFirst()
+}
 
-logInfo("test" + context.customerPo)
 // Load the Party GenericValue first
-
+context.shipmentDetailsVehicle=from('ShipmentAttribute').where(['shipmentId':shipmentId,'attrName':'Vehicle No']).queryFirst()
+context.shipmentDetailsRemarks=from('ShipmentAttribute').where(['shipmentId':shipmentId,'attrName':'Remarks']).queryFirst()
+context.shipmentDetailsDispatch=from('ShipmentAttribute').where(['shipmentId':shipmentId,'attrName':'Dispatch Through']).queryFirst()
 def partyTo = delegator.findOne("Party", [partyId: shipment.partyIdTo], false)
+if(partyTo){
+    context.vendorCode=from('PartyIdentification').where(['partyId':partyTo.partyId,'partyIdentificationTypeId':"VENDOR_CODE"]).queryFirst()
+    context.customerTaxCode=from('PartyTaxAuthInfo').where('partyId',partyTo.partyId).queryFirst()
+    def addressConsignee = null
+    def contactMechs = ContactHelper.getContactMech(partyTo, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false)
 
-def addressConsignee = null
-def contactMechs = ContactHelper.getContactMech(partyTo, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false)
+    if (contactMechs) {   // ensures not null and not empty
+        addressConsignee = EntityUtil.getFirst(contactMechs)
 
-if (contactMechs) {   // ensures not null and not empty
-    addressConsignee = EntityUtil.getFirst(contactMechs)
+    }
+
+    if (addressConsignee) {
+        def toConsignee = addressConsignee.getRelatedOne("PostalAddress", false)
+        logInfo("Address: " + toConsignee)
+        context.postalAddress = toConsignee
+    }
+
 }
-
-if (addressConsignee) {
-    def toConsignee = addressConsignee.getRelatedOne("PostalAddress", false)
-    logInfo("Address: " + toConsignee)
-    context.postalAddress = toConsignee
-}
-
 // check permission
 hasPermission = false
 if (security.hasEntityPermission("FACILITY", "_VIEW", userLogin)) {

@@ -293,4 +293,50 @@ under the License.
             </hyperlink>
         </field>
     </grid>
+    <form name="EditShipmentDetails" type="single" target="createShipmentDetails"
+         header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-service service-name="createShipmentAttribute"/>
+        <field name="shipmentId"><hidden/></field>
+        <field name="attrName" title="Title">
+            <drop-down allow-empty="false">
+                <option key="Remarks" description="Remarks"/>
+                <option key="Vehicle No" description="Vehicle No"/>
+                <option key="Dispatch Through" description="Dispatch Through"/>
+            </drop-down>
+        </field>
+        <field name="attrValue"><hidden/></field>
+        <field name="attrDescription" title="Descritption"></field>
+        <!-- <field name="taxAuthPartyId" required-field="true"><lookup target-form-name="LookupPartyName"/></field>
+        <field name="isExempt">
+            <drop-down allow-empty="false" no-current-selected-key="Y"><option key="Y" description="${uiLabelMap.CommonY}"/><option key="N" description="${uiLabelMap.CommonN}"/></drop-down>
+        </field>
+        <field name="isNexus">
+            <drop-down allow-empty="false" no-current-selected-key="Y"><option key="Y" description="${uiLabelMap.CommonY}"/><option key="N" description="${uiLabelMap.CommonN}"/></drop-down>
+        </field> -->
+        <field name="submitButton" title="${uiLabelMap.CommonCreate}"><submit button-type="button"/></field>
+    </form>
+
+    <form name="ListShipmentDetails" type="list" list-name="shipAttrList" target="updateShipmentDetails"
+        odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <auto-fields-service service-name="updateShipmentAttribute"/>
+        <field name="shipmentId"><hidden/></field>
+        <!-- <field name="taxAuthGeoId"><display-entity entity-name="Geo" key-field-name="geoId" description="[${geoId}] ${geoName}" also-hidden="true"/></field>
+        <field name="taxAuthPartyId">
+            <display-entity entity-name="PartyNameView" key-field-name="partyId" description="${firstName} ${middleName} ${lastName} ${groupName}" also-hidden="true">
+                <sub-hyperlink target="viewprofile" description="${taxAuthPartyId}" link-style="smallSubmit">
+                    <parameter param-name="partyId" from-field="taxAuthPartyId"/>
+                </sub-hyperlink>
+            </display-entity>
+        </field> -->
+         <field name="attrName" title="Title" ><display></display></field>
+        <field name="attrValue"><hidden/></field>
+        <field name="attrDescription" title="Descritption"></field>
+        <field name="submitButton" title="${uiLabelMap.CommonUpdate}"><submit button-type="button"/></field>
+        <field name="deleteLink" title=" " widget-style="smallSubmit">
+            <hyperlink description="${uiLabelMap.CommonDelete}" target="deleteShipmentDetails" also-hidden="false">
+                <parameter param-name="shipmentId"/>
+                <parameter param-name="attrValue"/>
+            </hyperlink>
+        </field>
+    </form>
 </forms>

@@ -601,4 +601,38 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="EditShipmentDetails">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleViewShipment"/>
+                <set field="headerItem" value="shipment"/>
+                <set field="tabButtonItem" value="ShipmentDetails"/>
+                <set field="shipmentId" from-field="parameters.shipmentId"/>
+                <entity-and entity-name="ShipmentAttribute" list="shipAttrList">
+                    <field-map field-name="shipmentId"/>
+                </entity-and>
+            </actions>
+            <widgets>
+                <section>
+                    
+                    <widgets>
+                        <decorator-screen name="CommonShipmentDecorator" location="${parameters.commonShipmentDecoratorLocation}">
+                            <decorator-section name="body">
+                               
+                                <screenlet id="shipmentItemPanel" title="Add Shipment Details" initially-collapsed="true">
+                                     <include-form name="EditShipmentDetails" location="component://product/widget/facility/ShipmentForms.xml"/>
+                                </screenlet>
+                                <screenlet id="shipmentPackagePanel" title="List Of Shipment Details" initially-collapsed="true">
+                                     <include-form name="ListShipmentDetails" location="component://product/widget/facility/ShipmentForms.xml"/>
+                                </screenlet>
+                            </decorator-section>
+                        </decorator-screen>
+                    </widgets>
+                    <fail-widgets>
+                        <include-screen name="ViewShipment"/>
+                    </fail-widgets>
+                </section>
+            </widgets>
+        </section>
+    </screen>
 </screens>

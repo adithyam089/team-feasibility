@@ -825,6 +825,11 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="ShipmentManifest.pdf"/>
     </request-map>
+    <request-map uri="EditShipmentDetails">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditShipmentDetails"/>
+    </request-map>
+
 
     <!-- Facility Content -->
     <request-map uri="EditFacilityContent">
@@ -1348,6 +1353,25 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="GetPartyGeoLocation"/>
     </request-map>
+
+    <request-map uri="createShipmentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createShipmentAttribute"/>
+        <response name="success" type="view" value="EditShipmentDetails"/>
+        <response name="error" type="view" value="EditShipmentDetails"/>
+    </request-map>
+    <request-map uri="updateShipmentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateShipmentAttribute"/>
+        <response name="success" type="view" value="EditShipmentDetails"/>
+        <response name="error" type="view" value="EditShipmentDetails"/>
+    </request-map>
+    <request-map uri="deleteShipmentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="deleteShipmentAttribute"/>
+        <response name="success" type="view" value="EditShipmentDetails"/>
+        <response name="error" type="view" value="EditShipmentDetails"/>
+    </request-map>
     
     <!-- ================ Lookup Requests ================= -->
     <request-map uri="LookupOrderHeaderAndShipInfo"><security https="true" auth="true"/><response name="success" type="view" value="LookupOrderHeaderAndShipInfo"/></request-map>
@@ -1483,5 +1507,7 @@ under the License.
     <view-map name="EditShipmentGatewayConfigType" type="screen" page="component://product//widget/facility/ShipmentGatewayConfigScreens.xml#EditShipmentGatewayConfigType"/>
 
     <view-map name="EditFacilityAgreements" type="screen" page="component://product/widget/facility/FacilityScreens.xml#EditFacilityAgreements"/>
+    <view-map name="EditShipmentDetails" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentDetails" />
+
     <!-- end of view mappings -->
 </site-conf>
