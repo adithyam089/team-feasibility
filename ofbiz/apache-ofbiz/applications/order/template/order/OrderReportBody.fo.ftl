@@ -93,12 +93,13 @@ under the License.
             <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${orderItem.productId!""}</fo:block></fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                 <fo:block>
+
                     <#assign productId = orderItem.productId>
                     <#if productCategoryMemberList?has_content>
                         <#list productCategoryMemberList as pcm>
                             <#-- take productCategoryId like "HSN_89011111" -->
                             <#assign parts = pcm.productCategoryId?split("_")>
-                            ${parts[1]}
+                            ${parts[1]!""}
                         </#list>
                     <#else>
                         (No HSN Found)
@@ -108,7 +109,7 @@ under the License.
             </fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                 <fo:block>
-                     Input IGST @ ${tax.taxPercentage!""}%
+                     Input IGST <#if tax?has_content>${tax.taxPercentage!""}%</#if>
                 </fo:block>
             </fo:table-cell>
             <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>NOS</fo:block></fo:table-cell>
@@ -172,7 +173,7 @@ under the License.
     <fo:table-column column-width="20%"/>      
     <fo:table-body>        
       <fo:table-row>   
-        <fo:table-cell padding="3pt"><fo:block>Input GST @ ${tax.taxPercentage!""}% :</fo:block></fo:table-cell>
+        <fo:table-cell padding="3pt"><fo:block>Input GST @ <#if tax?has_content>${tax.taxPercentage!""}%</#if> :</fo:block></fo:table-cell>
         <fo:table-cell padding-right="7pt"><fo:block><fo:block font-family="NotoSans" text-align="right"><@ofbizCurrency amount=taxAmount isoCode=currencyUomId/></fo:block></fo:block></fo:table-cell>
       </fo:table-row>
       <fo:table-row>           
