@@ -17,6 +17,46 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
+<#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
+ <!-- Terms, conditions, signature and footer -->
+<fo:block space-before="10pt">
+  <fo:block font-weight="bold" font-size="9pt">Terms and Conditions:</fo:block>
+  <fo:block font-size="8pt" space-before="4pt">
+    <fo:block>1. DELIVERY: 10 - 12 Days.</fo:block>
+    <fo:block>2. PAYMENT TERMS: 100% payment against Proforma Invoice.</fo:block>
+    <fo:block>3. MODE OF DESPATCH: To be dispatched through courier to our Stores, courier charges will be paid extra at actual.</fo:block>
+  </fo:block>
+
+  <fo:block space-before="15pt">
+    <fo:table table-layout="fixed" width="100%" font-size="9pt">
+      <fo:table-column column-width="50%"/>
+      <fo:table-column column-width="50%"/>
+      <fo:table-body>
+        <fo:table-row>
+           <fo:table-cell padding="6pt" vertical-align="top" font-weight="bold">
+           <fo:block space-before="40pt"/>
+    <fo:block space-before="40pt">1.Materials will be accepted only upto 4.00 p.m.</fo:block>
+    <fo:block>Customer/Accounts/Purchase/Stores</fo:block>
+          </fo:table-cell>         
+
+          <fo:table-cell padding="6pt" vertical-align="bottom" text-align="left">
+            <fo:block>For <fo:inline font-weight="bold">IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED</fo:inline></fo:block>
+            <fo:block space-before="40pt" text-align="right">Authorized Signatory</fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+
+      </fo:table-body>
+    </fo:table>
+  </fo:block>
+
+  <fo:block space-before="5pt" font-size="8pt" text-align="center" border-top="0.1pt solid black">
+
+                <fo:block font-size="8pt" padding-top="2pt">Special Instruction : PLEASE MENTION OUR PURCHASE ORDER NUMBER IN ALL YOUR CORRESPONDENCE</fo:block>
+            <fo:block font-size="8pt" space-before="4pt">Kindly send your order acceptance on receipt of this P.O</fo:block>
+            
+  </fo:block>
+</fo:block>
+<#else>
 <#--  <#if orderPaymentPreferences?has_content>
 <fo:block space-after="0.1in">
     <fo:block font-weight="bold"  padding="2pt">${uiLabelMap.AccountingPaymentInformation}:</fo:block>
@@ -112,5 +152,6 @@ under the License.
   <fo:block font-size="8pt">
     <#-- Here is a good place to put boilerplate terms and conditions for a purchase order. -->
   </fo:block>
+</#if>
 </#if>
 </#escape>

@@ -19,10 +19,65 @@ under the License.
 <#escape x as x?xml>
 
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
- <fo:block  font-weight="bold"  font-size="17pt"  text-align="center">PURCHASE ORDER</fo:block>
+<fo:block>
+ <fo:table table-layout="fixed" width="100%" border="0.7pt solid lightgrey">
+    <fo:table-column column-width="100%"/>
+  <fo:table-body>
+
+    <!-- Title row -->
+    <fo:table-row>
+      <fo:table-cell padding="4pt">
+        <fo:block text-align="center" font-weight="bold" font-size="10pt">
+          PURCHASE ORDER
+        </fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+
+    <!-- Details row in single line -->
+<fo:table-row> 
+  <fo:table-cell padding="4pt" border-top="0.7pt solid lightgrey">
+    <!-- Nested table for PO details -->
+    <fo:table table-layout="fixed" width="100%">
+      <fo:table-column column-width="25%"/>
+      <fo:table-column column-width="25%"/>
+      <fo:table-column column-width="23%"/>
+      <fo:table-column column-width="27%"/>
+      <fo:table-body>
+        <fo:table-row>
+          <!-- PO Number -->
+          <fo:table-cell padding="6pt">
+            <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Number:</fo:inline>
+            <fo:inline font-size="9pt">${orderId!""}</fo:inline>
+            </fo:block>
+          </fo:table-cell>
+
+          <!-- PO Date -->
+          <fo:table-cell padding="6pt">
+            <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Date:</fo:inline>
+            <fo:inline font-size="9pt">${(orderHeader.get("orderDate")?string("dd/MM/yyyy"))!" "}</fo:inline></fo:block>
+          </fo:table-cell>
+
+          <!-- PO Status -->
+          <fo:table-cell padding="6pt">
+            <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Status:</fo:inline>
+            <fo:inline font-size="9pt">${currentStatus.get("description",locale)}</fo:inline></fo:block>
+          </fo:table-cell>
+
+          <!-- GSTIN No -->
+          <fo:table-cell padding="6pt">
+            <fo:block font-weight="bold" font-size="9pt">GSTIN No:
+            <fo:inline font-size="9pt">33AAACI0926J1ZV</fo:inline></fo:block>
+          </fo:table-cell>
+        </fo:table-row>
+      </fo:table-body>
+    </fo:table>
+  </fo:table-cell>
+</fo:table-row>
+  </fo:table-body>
+</fo:table>
+</fo:block>
 <#else>
  <fo:block  font-weight="bold"  font-size="17pt"  text-align="center">SALES ORDER</fo:block>
-</#if>
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
     <#if supplierGeneralContactMechValueMap??>
         <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
@@ -77,8 +132,9 @@ under the License.
         </fo:block>
     </#if>
 </#list>
-
 <fo:block space-after="0.2in"/>
+</#if>
+
 
 <#include "component://order/template/order/OrderReportHeaderInfo.fo.ftl"/>
 
