@@ -25,33 +25,101 @@ under the License.
             <#if packages?has_content>
             <#list packages as package>
 
-            <fo:block><fo:leader/></fo:block>
+            <!-- <fo:block><fo:leader/></fo:block>
 
-            <fo:block font-size="14pt">${uiLabelMap.ProductShipmentId} #${shipmentId} / ${uiLabelMap.ProductPackage} ${package_index + 1}<#if (packages?size > 1)> of ${packages?size}</#if></fo:block>
-            <fo:block font-size="12pt">${uiLabelMap.ProductOrderId} #${shipment.primaryOrderId?default("N/A")} / ${shipment.primaryShipGroupSeqId?default("N/A")}</fo:block>
-            <fo:block><fo:leader/></fo:block>
+            <fo:block font-size="14pt">${uiLabelMap.ProductShipmentId}: ${shipmentId}</fo:block>  
+            <fo:block font-size="14pt">${uiLabelMap.ProductPackage}: ${package_index + 1}/${packages?size}</fo:block>
+            <fo:block font-size="12pt">${uiLabelMap.ProductOrderId}: ${shipment.primaryOrderId?default("N/A")}</fo:block>
+            <fo:block font-size="12pt">Serial No.: ${shipment.primaryShipGroupSeqId?default("N/A")}</fo:block>
+            <fo:block font-size="12pt">Purchase Order No.: <#if customerPo?has_content> ${customerPo.customerPONumber!""}</#if></fo:block>
+            <fo:block font-size="12pt">DC No: ${shipmentId}</fo:block>
+            <fo:block><fo:leader/></fo:block> -->
+
+            <!-- Separator Line -->
+<fo:block border-bottom="1pt solid black" space-after="8pt"/>
+
+<!-- Shipment & Package Info -->
+<fo:table table-layout="fixed" width="100%">
+  <fo:table-column column-width="25%"/>
+  <fo:table-column column-width="25%"/>
+  <fo:table-column column-width="25%"/>
+  <fo:table-column column-width="25%"/>
+  <fo:table-body>
+
+    <fo:table-row>
+      <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">${uiLabelMap.ProductShipmentId}:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">${shipmentId}</fo:block>
+      </fo:table-cell>
+       <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">Serial No.:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">${shipment.primaryShipGroupSeqId?default("N/A")}</fo:block>
+      </fo:table-cell>     
+    </fo:table-row>
+
+    <fo:table-row>
+      <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">${uiLabelMap.ProductPackage}:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">${package_index + 1}/${packages?size}</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">Purchase Order No.:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">
+          <#if customerPo?has_content>${customerPo.customerPONumber!""}</#if>
+        </fo:block>
+      </fo:table-cell> 
+    </fo:table-row>
+
+    <fo:table-row>
+      <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">${uiLabelMap.ProductOrderId}:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">${shipment.primaryOrderId?default("N/A")}</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-weight="bold" font-size="12pt">DC No.:</fo:block>
+      </fo:table-cell>
+      <fo:table-cell>
+        <fo:block font-size="12pt">${shipmentId}</fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+
+  </fo:table-body>
+</fo:table>
+
+<!-- Separator Line -->
+<fo:block border-bottom="1pt solid black" space-before="8pt" space-after="8pt"/>
 
             <fo:block space-after.optimum="10pt" font-size="10pt">
             <fo:table>
-                <fo:table-column column-width="150pt"/>
-                <fo:table-column column-width="150pt"/>
-                <fo:table-column column-width="150pt"/>
+                <fo:table-column column-width="33.5%"/>
+                <fo:table-column column-width="33%"/>
+                <fo:table-column column-width="33.5%"/>
                 <fo:table-header>
                     <fo:table-row font-weight="bold">
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8">
+                        <fo:table-cell padding="4pt" border="1pt solid black">
                             <fo:block>${uiLabelMap.ProductShippingAddress}</fo:block>
                         </fo:table-cell>
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8">
+                        <fo:table-cell padding="4pt" border="1pt solid black">
                             <fo:block text-align="center">${uiLabelMap.ProductShipmentMethod}</fo:block>
                         </fo:table-cell>
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8">
-                            <fo:block text-align="right">${uiLabelMap.ProductHandlingInstructions}</fo:block>
+                        <fo:table-cell padding="4pt" border="1pt solid black">
+                            <fo:block text-align="center">${uiLabelMap.ProductHandlingInstructions}</fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </fo:table-header>
                 <fo:table-body>
                     <fo:table-row>
-                        <fo:table-cell padding="2pt">
+                        <fo:table-cell padding="4pt" border="1pt solid black">
                             <fo:block>
                                 <#if destinationPostalAddress?has_content>
                                   <fo:block>${uiLabelMap.CommonTo}: ${destinationPostalAddress.toName!}</fo:block>
@@ -67,7 +135,7 @@ under the License.
                                 </#if>
                             </fo:block>
                         </fo:table-cell>
-                        <fo:table-cell padding="2pt">
+                        <fo:table-cell padding="4pt" border="1pt solid black">
                             <fo:block text-align="center">
                                 <#if carrier != "_NA_">
                                    ${carrier}
@@ -77,7 +145,7 @@ under the License.
                                 </#if>
                             </fo:block>
                         </fo:table-cell>
-                        <fo:table-cell padding="2pt">
+                        <fo:table-cell padding="4pt" border="1pt solid black">
                             <fo:block text-align="right">${shipment.handlingInstructions!}</fo:block>
                         </fo:table-cell>
                     </fo:table-row>
@@ -87,54 +155,56 @@ under the License.
 
             <fo:block space-after.optimum="10pt" font-size="10pt">
             <fo:table>
-                <fo:table-column column-width="250pt"/>
+                <fo:table-column column-width="10%"/>
+                <fo:table-column column-width="38%"/>
                 <#if (packages?size > 1)>
-                    <fo:table-column column-width="58pt"/>
-                    <fo:table-column column-width="45pt"/>
-                    <fo:table-column column-width="50pt"/>
-                    <fo:table-column column-width="47pt"/>
+                    <fo:table-column column-width="13%"/>
+                    <fo:table-column column-width="13%"/>
+                    <fo:table-column column-width="13%"/>
+                    <fo:table-column column-width="13%"/>
                 <#else>
-                    <fo:table-column column-width="67pt"/>
-                    <fo:table-column column-width="67pt"/>
-                    <fo:table-column column-width="67pt"/>
+                    <fo:table-column column-width="17%"/>
+                    <fo:table-column column-width="17%"/>
+                    <fo:table-column column-width="18%"/>
                 </#if>
                 <fo:table-header>
                     <fo:table-row font-weight="bold">
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8"><fo:block>${uiLabelMap.ProductProduct}</fo:block></fo:table-cell>
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8"><fo:block>${uiLabelMap.ProductQuantityRequested}</fo:block></fo:table-cell>
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8"><fo:block>${uiLabelMap.ProductQuantityOfPackage}</fo:block></fo:table-cell>
-                        <#if (packages?size > 1)><fo:table-cell padding="2pt" background-color="#D4D0C8"><fo:block>${uiLabelMap.ProductQuantityShippedOfPackage}</fo:block></fo:table-cell></#if>
-                        <fo:table-cell padding="2pt" background-color="#D4D0C8"><fo:block>${uiLabelMap.ProductQuantityShipped}</fo:block></fo:table-cell>
+                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductProduct}</fo:block></fo:table-cell>
+                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductProductDescription}</fo:block></fo:table-cell>
+                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityRequested}</fo:block></fo:table-cell>
+                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityOfPackage}</fo:block></fo:table-cell>
+                        <#if (packages?size > 1)><fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityShippedOfPackage}</fo:block></fo:table-cell></#if>
+                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityShipped}</fo:block></fo:table-cell>
                     </fo:table-row>
                 </fo:table-header>
                 <fo:table-body>
                     <#list package as line>
-                            <#if ((line_index % 2) == 0)>
+                            <!-- <#if ((line_index % 2) == 0)>
                                 <#assign rowColor = "white">
                             <#else>
-                                <#assign rowColor = "#CCCCCC">
-                            </#if>
+                                <#assign rowColor = "#fcf8f8ff">
+                            </#if> -->
 
                             <fo:table-row>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
+                                <fo:table-cell padding="4pt" border="1pt solid black">
                                     <#if line.product?has_content>
                                         <fo:block>${line.product.internalName?default("Internal Name Not Set!")} [${line.product.productId}]</fo:block>
                                     <#else>
                                         <fo:block>${line.getClass().getName()}&nbsp;</fo:block>
                                     </#if>
                                 </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
+                                <fo:table-cell padding="4pt" border="1pt solid black">
                                     <fo:block>${line.quantityRequested?default(0)}</fo:block>
                                 </fo:table-cell>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
+                                <fo:table-cell padding="4pt" border="1pt solid black">
                                     <fo:block>${line.quantityInPackage?default(0)}</fo:block>
                                 </fo:table-cell>
                                 <#if (packages?size > 1)>
-                                    <fo:table-cell padding="2pt" background-color="${rowColor}">
+                                    <fo:table-cell padding="4pt" border="1pt solid black">
                                         <fo:block>${line.quantityInShipment?default(0)}</fo:block>
                                     </fo:table-cell>
                                 </#if>
-                                <fo:table-cell padding="2pt" background-color="${rowColor}">
+                                <fo:table-cell padding="4pt" border="1pt solid black">
                                     <fo:block>${line.quantityShipped?default(0)}</fo:block>
                                 </fo:table-cell>
                             </fo:table-row>

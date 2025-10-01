@@ -151,10 +151,15 @@ under the License.
                 <parameter param-name="shipmentId"/>
             </link>
         </menu-item>
-        <menu-item name="CreateManifest" title="${uiLabelMap.ProductGenerateShipmentManifestReport}">
+        <menu-item name="CreateManifest" title="${uiLabelMap.ProductDeliveryChallan}">
             <link target="ShipmentManifest.pdf" target-window="_BLANK">
                 <parameter param-name="shipmentId"/>
             </link>
         </menu-item>
+        <menu-item name="CreatePackingSlip" title="${uiLabelMap.ProductPackingSlip}">
+            <link target="PackingSlip.pdf" target-window="_BLANK">
+                <parameter param-name="shipmentId"/>
+            </link>
+        </menu-item>        
     </menu>
 </menus>

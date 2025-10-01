@@ -468,12 +468,12 @@ under the License.
                     <decorator-section name="topLeft">
                         <section>
                             <widgets>
-                                <include-screen name="CompanyLogo" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
+                                <include-screen name="CompanyLogoNew" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
                             </widgets>
                         </section>
                     </decorator-section>
                     <!-- at the top right of every page we put the order information -->
-                    <decorator-section name="topRight">
+                    <!--<decorator-section name="topRight">
                         <section>
                             <widgets>
                                 <platform-specific>
@@ -481,7 +481,7 @@ under the License.
                                 </platform-specific>
                             </widgets>
                         </section>
-                    </decorator-section>
+                    </decorator-section>-->
                     <decorator-section name="body">
                         <section>
                             <widgets>
