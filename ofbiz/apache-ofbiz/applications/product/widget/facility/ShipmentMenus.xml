@@ -151,7 +151,7 @@ under the License.
                 <parameter param-name="shipmentId"/>
             </link>
         </menu-item>
-        <menu-item name="CreateManifest" title="${uiLabelMap.ProductDeliveryChallan}">
+        <menu-item name="CreateManifest" title="Delivery Challan">
             <link target="ShipmentManifest.pdf" target-window="_BLANK">
                 <parameter param-name="shipmentId"/>
             </link>
