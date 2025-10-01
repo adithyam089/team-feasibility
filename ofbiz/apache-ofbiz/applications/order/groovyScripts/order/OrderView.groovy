@@ -357,6 +357,34 @@ if (orderHeader) {
         facilitiesForShipGroup = [:]
         if (orderReadHelper.getBillToParty()) {
             ownerPartyId = orderReadHelper.getBillToParty().partyId
+            postParty=orderReadHelper.getBillFromParty().partyId
+            context.taxDetails=from('PartyTaxAuthInfo').where('partyId',postParty).queryFirst()
+             
+           def postParty = delegator.findOne("Party", [partyId: postParty], false)
+             def phoneNumbers = []
+            def emailAddresses = []
+
+            // Phones
+            def phoneList = ContactHelper.getContactMechByType(postParty, "TELECOM_NUMBER", false)
+            phoneList.each { phoneContact ->
+                def phoneNumber = phoneContact.getRelatedOne("TelecomNumber", false)
+                if (phoneNumber) {
+                    phoneNumbers.add(phoneNumber)
+                }
+            }
+
+            // Emails
+            def emailList = ContactHelper.getContactMechByType(postParty, "EMAIL_ADDRESS", false)
+            emailList.each { emailContact ->
+                if (emailContact.infoString) {
+                    emailAddresses.add(emailContact.infoString)
+                }
+            }
+            logInfo("phone"+ phoneNumbers)
+            // Pass to screen
+            context.phoneNumbers = phoneNumbers
+            context.emailAddresses = emailAddresses
+
             Map ownedFacilities = [:]
             shipGroups.each { shipGroup ->
                 lookupMap = [ownerPartyId : ownerPartyId]
