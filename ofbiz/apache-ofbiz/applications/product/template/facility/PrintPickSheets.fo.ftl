@@ -30,7 +30,7 @@ under the License.
         <#list orderHeaderList as order>
             <fo:page-sequence master-reference="main">
                 <fo:flow flow-name="xsl-region-body" font-family="Helvetica">
-                    <#include "component://order/template/order/CompanyHeader.fo.ftl"/>
+                    <#include "component://order/template/order/CompanyHeaderNew.fo.ftl"/>
                     <#assign orderId = order.orderId>
                     <#assign orderDate = order.orderDate>
                     <#assign currencyUomId = order.currencyUom!>
@@ -46,7 +46,7 @@ under the License.
                             <#assign carrierPartyId = orderDetail.carrierPartyId>
                             <#assign shipGroupSeqId = orderDetail.shipGroupSeqId>
 
-                            <fo:block text-align="right">
+                            <!-- <fo:block text-align="right">
                                 <fo:instream-foreign-object>
                                     <barcode:barcode xmlns:barcode="http://barcode4j.krysalis.org/ns"
                                             message="${orderId}/${shipGroupSeqId}">
@@ -55,7 +55,7 @@ under the License.
                                         </barcode:code128>
                                     </barcode:barcode>
                                 </fo:instream-foreign-object>
-                            </fo:block>
+                            </fo:block> -->
 
                             <fo:table>
                                 <fo:table-column column-width="200pt"/>
@@ -150,15 +150,14 @@ under the License.
                              <fo:table-column column-width="70pt"/>
                              <fo:table-body>
                                  <fo:table-row>
-                                     <fo:table-cell><fo:block>${uiLabelMap.ProductLocation}</fo:block></fo:table-cell>
-                                     <fo:table-cell><fo:block>${uiLabelMap.ProductItemId}</fo:block></fo:table-cell>
-                                     <fo:table-cell><fo:block>${uiLabelMap.ProductProductName}</fo:block></fo:table-cell>
-                                     <fo:table-cell><fo:block>${uiLabelMap.FormFieldTitle_supplierProductId}</fo:block></fo:table-cell>
-                                     <fo:table-cell><fo:block>${uiLabelMap.OrderQty}</fo:block></fo:table-cell>
-                                     <fo:table-cell><fo:block>${uiLabelMap.OrderUnitPrice}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductLocation}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductItemId}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductProductName}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.FormFieldTitle_supplierProductId}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderQty}</fo:block></fo:table-cell>
+                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderUnitPrice}</fo:block></fo:table-cell>
                                 </fo:table-row >
                                 <#assign totalQty = 0>
-                                <#assign rowColor = "#D4D0C8"/>
                                 <#list itemInfoList as itemInfo>
                                     <#if itemInfo.get("${orderId}")?? >
                                         <#assign infoItems = itemInfo.get("${orderId}")>
@@ -173,28 +172,28 @@ under the License.
                                                 <#assign supplierProduct = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(product.getRelated("SupplierProduct", null, null, false))!>
                                                 <#assign inventoryItem = infoItem.inventoryItem>
                                             <#if (quantityToPick > 0)>
-                                            <fo:table-row background-color="${rowColor}">
+                                            <fo:table-row>
                                                 <#if infoItem.facilityLocation?has_content>
                                                     <#assign facilityLocation = infoItem.facilityLocation>
-                                                    <fo:table-cell><fo:block font-size="10pt">${facilityLocation.locationSeqId?default("_NA_")}</fo:block></fo:table-cell>
+                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${facilityLocation.locationSeqId?default("_NA_")}</fo:block></fo:table-cell>
                                                 <#else>
-                                                    <fo:table-cell><fo:block font-size="10pt">_NA_</fo:block></fo:table-cell>
+                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">_NA_</fo:block></fo:table-cell>
                                                 </#if>
-                                                <fo:table-cell><fo:block font-size="10pt">${product.productId} </fo:block></fo:table-cell>
-                                                <fo:table-cell><fo:block font-size="10pt">${product.internalName!} </fo:block></fo:table-cell>
+                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productId} </fo:block></fo:table-cell>
+                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.internalName!} </fo:block></fo:table-cell>
                                                 <#if supplierProduct?has_content >
-                                                    <fo:table-cell><fo:block font-size="10pt">${supplierProduct.supplierProductId!} </fo:block></fo:table-cell>
+                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${supplierProduct.supplierProductId!} </fo:block></fo:table-cell>
                                                 <#else>
-                                                    <fo:table-cell><fo:block font-size="10pt">  </fo:block></fo:table-cell>
+                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">  </fo:block></fo:table-cell>
                                                 </#if>
                                                 <#assign totalQty = totalQty + quantityToPick>
-                                                <fo:table-cell><fo:block font-size="10pt">${quantityToPick!} </fo:block></fo:table-cell>
-                                                <fo:table-cell><fo:block font-size="10pt"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
+                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${quantityToPick!} </fo:block></fo:table-cell>
+                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
                                             </fo:table-row>
                                             </#if>
                                             <#if "MARKETING_PKG_AUTO" == product.productTypeId>
-                                                <fo:table-row background-color="${rowColor}">
-                                                    <fo:table-cell  number-columns-spanned="6">
+                                                <fo:table-row>
+                                                    <fo:table-cell  number-columns-spanned="6" padding="4pt" border="1pt solid black">
                                                         <fo:block text-align="left" font-weight="bold">
                                                             ${uiLabelMap.OrderMarketingPackageComposedBy}
                                                         </fo:block>
@@ -213,36 +212,36 @@ under the License.
                                                                     <#list workEffortInventoryAssigns as workEffortInventoryAssign>
                                                                         <#assign inventoryItem = workEffortInventoryAssign.getRelatedOne("InventoryItem", false)/>
                                                                         <#assign product = inventoryItem.getRelatedOne("Product", false)/>
-                                                                        <fo:table-row background-color="${rowColor}">
+                                                                        <fo:table-row>
                                                                             <#-- bin location -->
-                                                                            <fo:table-cell ><fo:block font-size="10pt"><#if inventoryItem??>${inventoryItem.locationSeqId?default("_NA_")}</#if></fo:block></fo:table-cell>
+                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><#if inventoryItem??>${inventoryItem.locationSeqId?default("_NA_")}</#if></fo:block></fo:table-cell>
 
                                                                             <#-- product ID -->
                                                                             <#if product?has_content>
-                                                                                <fo:table-cell ><fo:block font-size="10pt">${product.productId}</fo:block></fo:table-cell>
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productId}</fo:block></fo:table-cell>
                                                                             <#else>
-                                                                                <fo:table-cell ><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
                                                                             </#if>
 
                                                                             <#-- product name -->
                                                                             <#if product?has_content>
-                                                                                <fo:table-cell ><fo:block font-size="10pt">${product.productName?default(product.internalName?default("[Not Internal Name Set!]"))?xml}</fo:block></fo:table-cell>
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productName?default(product.internalName?default("[Not Internal Name Set!]"))?xml}</fo:block></fo:table-cell>
                                                                             <#else>
-                                                                                <fo:table-cell ><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
                                                                             </#if>
 
                                                                             <#-- supplier -->
                                                                             <#if vendor?has_content > 
-                                                                                <fo:table-cell><fo:block font-size="10pt">${vendor.supplierProductId!}</fo:block></fo:table-cell> 
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${vendor.supplierProductId!}</fo:block></fo:table-cell> 
                                                                             <#else>
-                                                                                <fo:table-cell><fo:block font-size="10pt"> </fo:block></fo:table-cell>
+                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"> </fo:block></fo:table-cell>
                                                                             </#if>
 
                                                                             <#-- quantity -->
-                                                                            <fo:table-cell><fo:block font-size="10pt">${workEffortInventoryAssign.quantity!}</fo:block></fo:table-cell>
+                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${workEffortInventoryAssign.quantity!}</fo:block></fo:table-cell>
 
                                                                             <#-- unit price -->
-                                                                            <fo:table-cell ><fo:block></fo:block></fo:table-cell>
+                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block></fo:block></fo:table-cell>
                                                                         </fo:table-row>
                                                                     </#list>
                                                                 </#if>
@@ -250,11 +249,6 @@ under the License.
                                                         </#if>
                                                     </#if>
                                                 </#if>
-                                            </#if>
-                                            <#if "#D4D0C8" == rowColor>
-                                                 <#assign rowColor = "white"/>
-                                            <#else>
-                                                <#assign rowColor = "#D4D0C8"/>  
                                             </#if>
                                         </#list>
                                     </#if>
