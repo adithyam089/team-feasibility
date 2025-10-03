@@ -1845,4 +1845,34 @@ under the License.
         <implements service="permissionInterface"/>
         <attribute name="productId" mode="IN" type="String" optional="true"/>
     </service>
+    <service name="createGoodsScheduleNote"
+         engine="java"
+         location="org.apache.ofbiz.shipment.shipment.GoodsScheduleNoteServices"
+         invoke="createGoodsScheduleNote"
+         auth="true">
+    <description>Create or Update Goods Schedule Note</description>
+
+    <!-- Required -->
+    <attribute name="orderId" type="String" mode="IN" optional="false"/>
+    <attribute name="userLogin" type="GenericValue" mode="IN" optional="false"/>
+
+    <!-- Optional -->
+    <attribute name="orderItemSeqId" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="productId" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="requirementId" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="quantity" type="String" mode="IN" optional="true" allow-multiple="true"/> <!-- Auto-filled from requirement -->
+    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="requiredByDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
+    <attribute name="requirementStartDate" type="String" mode="IN" optional="true" allow-multiple="true"/> <!-- NEW -->
+    <attribute name="statusId" type="String" mode="IN" optional="true"/> <!-- NEW dropdown -->
+    <attribute name="partyId" type="String" mode="IN" optional="true"/>
+
+    <!-- Request/Response -->
+    <attribute name="request" type="Object" mode="IN" optional="true"/>
+    <attribute name="response" type="Object" mode="IN" optional="true"/>
+
+    <!-- Output -->
+    <attribute name="responseMessage" type="String" mode="OUT"/>
+</service>
 </services>
