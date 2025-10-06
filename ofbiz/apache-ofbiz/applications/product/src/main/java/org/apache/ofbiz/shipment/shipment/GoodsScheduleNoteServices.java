@@ -46,12 +46,12 @@ public class GoodsScheduleNoteServices {
         // Requirement fields
         String requirementId = (String) context.get("requirementId");
         String requiredByDateStr = (String) context.get("requiredByDate");
-        String requirementStartDateStr = (String) context.get("requirementStartDate"); // NEW
-        String statusId = (String) context.get("statusId"); // NEW
+        String requirementStartDateStr = (String) context.get("requirementStartDate");
+        String statusId = (String) context.get("statusId");
 
         Timestamp requiredByDate = parseTimestamp(requiredByDateStr, "requiredByDate");
         Timestamp requirementStartDate = parseTimestamp(requirementStartDateStr, "requirementStartDate");
-        
+
         try {
             if (UtilValidate.isNotEmpty(orderItemSeqIds) || UtilValidate.isNotEmpty(requirementId)) {
                 String seqId = orderItemSeqIds;
@@ -71,16 +71,26 @@ public class GoodsScheduleNoteServices {
                 if (existing != null) {
                     Debug.logInfo("🔄 Updating existing GSNote for orderItemSeqId: " + seqId, MODULE);
                     existing.set("productId", prodId);
-                    existing.set("quantity", qty);  // qty comes from Requirement
+                    existing.set("quantity", qty);
                     existing.set("expectedDeliveryDate", expDate);
                     existing.set("actualDeliveryDate", actDate);
-                    if (partyId != null) existing.set("partyId", partyId);
+                    if (partyId != null) {
+                        existing.set("partyId", partyId);
+                    }
 
                     // Requirement fields
-                    if (requirementId != null) existing.set("requirementId", requirementId);
-                    if (requiredByDate != null) existing.set("requiredByDate", requiredByDate);
-                    if (requirementStartDate != null) existing.set("requirementStartDate", requirementStartDate); // NEW
-                    if (statusId != null) existing.set("statusId", statusId); // NEW
+                    if (requirementId != null) {
+                        existing.set("requirementId", requirementId);
+                    }
+                    if (requiredByDate != null) {
+                        existing.set("requiredByDate", requiredByDate);
+                    }
+                    if (requirementStartDate != null) {
+                        existing.set("requirementStartDate", requirementStartDate);
+                    }
+                    if (statusId != null) {
+                        existing.set("statusId", statusId);
+                    }
 
                     delegator.store(existing);
                 } else {
@@ -92,17 +102,28 @@ public class GoodsScheduleNoteServices {
                     note.set("quantity", qty);
                     note.set("expectedDeliveryDate", expDate);
                     note.set("actualDeliveryDate", actDate);
-                    if (partyId != null) note.set("partyId", partyId);
+                    if (partyId != null) {
+                        note.set("partyId", partyId);
+                    }
 
                     // Requirement fields
-                    if (requirementId != null) note.set("requirementId", requirementId);
-                    if (requiredByDate != null) note.set("requiredByDate", requiredByDate);
-                    if (requirementStartDate != null) note.set("requirementStartDate", requirementStartDate); // NEW
-                    if (statusId != null) note.set("statusId", statusId); // NEW
+                    if (requirementId != null) {
+                        note.set("requirementId", requirementId);
+                    }
+                    if (requiredByDate != null) {
+                        note.set("requiredByDate", requiredByDate);
+                    }
+                    if (requirementStartDate != null) {
+                        note.set("requirementStartDate", requirementStartDate);
+                    }
+                    if (statusId != null) {
+                        note.set("statusId", statusId);
+                    }
 
                     delegator.create(note);
                 }
             }
+
             if (request != null) {
                 request.setAttribute("responseMessage", "Saved Successfully for Order: " + orderId);
             }
@@ -113,12 +134,13 @@ public class GoodsScheduleNoteServices {
             Debug.logError(e, "Error saving Goods Schedule Notes", MODULE);
 
             if (request != null) {
-                request.setAttribute("responseMessage","Error while saving Goods Schedule Note: " + e.getMessage());
+                request.setAttribute("responseMessage", "Error while saving Goods Schedule Note: " + e.getMessage());
             }
 
             return ServiceUtil.returnError("Not saved: " + e.getMessage());
         }
     }
+
     /**
      * Utility: Parse date strings into Timestamp.
      */
