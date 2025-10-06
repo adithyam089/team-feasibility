@@ -656,14 +656,18 @@ under the License.
 
         <entity-condition entity-name="GSNote" list="allGSNotes"/>
             <!-- Party info -->
+            
             <entity-condition entity-name="OrderHeaderAndRoles" list="supplierInfo">
-                <condition-expr field-name="orderId" from-field="orderId"/>
-                <condition-expr field-name="roleTypeId" value="SUPPLIER_AGENT"/>
-            </entity-condition>
-
+                    <condition-list combine="and">
+                        <condition-expr field-name="orderId" operator="equals" from-field="orderId"/>
+                        <condition-expr field-name="roleTypeId" operator="equals" value="SUPPLIER_AGENT"/>   
+                    </condition-list>  
+                </entity-condition>
             <entity-condition entity-name="OrderHeaderAndRoles" list="customerInfo">
-                <condition-expr field-name="orderId" from-field="orderId"/>
-                <condition-expr field-name="roleTypeId" value="PLACING_CUSTOMER"/>
+                 <condition-list combine="and">
+                        <condition-expr field-name="orderId" operator="equals" from-field="orderId"/>
+                        <condition-expr field-name="roleTypeId" operator="equals" value="PLACING_CUSTOMER"/>   
+                    </condition-list> 
             </entity-condition>
 
             <set field="partyId" from-field="supplierInfo[0].partyId"/>

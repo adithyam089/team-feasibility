@@ -117,6 +117,10 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="LookupRouting"/>
     </request-map>
+    <request-map uri="lookupWorkOrderTask">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="lookupWorkOrderTask"/>
+    </request-map>
     <request-map uri="LookupRoutingTask">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="LookupRoutingTask"/>
@@ -915,6 +919,7 @@ under the License.
     <view-map name="LookupVariantProduct" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupVariantProduct"/>
     <view-map name="LookupVirtualProduct" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupVirtualProduct"/>
     <view-map name="LookupRouting" type="screen" page="component://manufacturing/widget/manufacturing/LookupScreens.xml#LookupRouting"/>
+    <view-map name="lookupWorkOrderTask" type="screen" page="component://manufacturing/widget/manufacturing/LookupScreens.xml#lookupWorkOrder"/>
     <view-map name="LookupRoutingTask" type="screen" page="component://manufacturing/widget/manufacturing/LookupScreens.xml#LookupRoutingTask"/>
     <view-map name="LookupProductFeature" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProductFeature"/>
     <view-map name="LookupFacilityLocation" type="screen" page="component://product/widget/facility/LookupScreens.xml#LookupFacilityLocation"/>

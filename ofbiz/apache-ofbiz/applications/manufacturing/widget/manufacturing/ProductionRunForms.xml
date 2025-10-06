@@ -57,13 +57,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="workOrderNumber" >
-            <drop-down allow-empty="true">
-                <entity-options entity-name="WorkOrder" key-field-name="workOrderNumber" description="${productName} [${workOrderNumber}]">
-                    <!--<entity-constraint name="facilityTypeId" value="WAREHOUSE"/>-->
-                </entity-options>
-             </drop-down>
-        </field>
+        <field name="workOrderNumber" title="Work Order Number"><lookup target-form-name="lookupWorkOrderTask" size="16"/></field>
         <field name="routingId" title="${uiLabelMap.ManufacturingRoutingId}"><lookup target-form-name="LookupRouting" size="16"/></field>
         <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><text size="30"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><text size="50"/></field>

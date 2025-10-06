@@ -19,7 +19,7 @@ import org.apache.ofbiz.service.ServiceUtil;
  */
 public class GoodsScheduleNoteServices {
 
-    public static final String module = GoodsScheduleNoteServices.class.getName();
+    public static final String MODULE = GoodsScheduleNoteServices.class.getName();
 
     /**
      * Create or update a Goods Schedule Note.
@@ -51,9 +51,7 @@ public class GoodsScheduleNoteServices {
 
         Timestamp requiredByDate = parseTimestamp(requiredByDateStr, "requiredByDate");
         Timestamp requirementStartDate = parseTimestamp(requirementStartDateStr, "requirementStartDate");
-
-        Debug.logInfo(" Starting createGoodsScheduleNote service for orderId: " + orderId, module);
-
+        
         try {
             if (UtilValidate.isNotEmpty(orderItemSeqIds) || UtilValidate.isNotEmpty(requirementId)) {
                 String seqId = orderItemSeqIds;
@@ -71,7 +69,7 @@ public class GoodsScheduleNoteServices {
                 }
 
                 if (existing != null) {
-                    Debug.logInfo("🔄 Updating existing GSNote for orderItemSeqId: " + seqId, module);
+                    Debug.logInfo("🔄 Updating existing GSNote for orderItemSeqId: " + seqId, MODULE);
                     existing.set("productId", prodId);
                     existing.set("quantity", qty);  // qty comes from Requirement
                     existing.set("expectedDeliveryDate", expDate);
@@ -86,7 +84,7 @@ public class GoodsScheduleNoteServices {
 
                     delegator.store(existing);
                 } else {
-                    Debug.logInfo("➕ Creating new GSNote", module);
+                    Debug.logInfo("➕ Creating new GSNote", MODULE);
                     GenericValue note = delegator.makeValue("GSNote");
                     note.set("orderId", orderId);
                     note.set("orderItemSeqId", seqId);
@@ -112,7 +110,7 @@ public class GoodsScheduleNoteServices {
             return ServiceUtil.returnSuccess("Saved successfully!");
 
         } catch (Exception e) {
-            Debug.logError(e, "Error saving Goods Schedule Notes", module);
+            Debug.logError(e, "Error saving Goods Schedule Notes", MODULE);
 
             if (request != null) {
                 request.setAttribute("responseMessage","Error while saving Goods Schedule Note: " + e.getMessage());
@@ -133,7 +131,7 @@ public class GoodsScheduleNoteServices {
                 }
                 return Timestamp.valueOf(formatted);
             } catch (Exception e) {
-                Debug.logWarning("⚠️ Failed to parse " + fieldName + ": " + dateStr, module);
+                Debug.logWarning("⚠️ Failed to parse " + fieldName + ": " + dateStr, MODULE);
             }
         }
         return null;
