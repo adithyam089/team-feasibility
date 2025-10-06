@@ -89,26 +89,24 @@ under the License.
             </hyperlink>
         </field>
     </grid>
-    <form name="ListWorkOrder" type="list" use-row-submit="true" target="ViewWorkOrder"  title="" list-name="ListWorkOrder"
+    <form name="ListWorkOrder" type="list" use-row-submit="true" target="ViewWorkOrder"  title="" list-name="listWorkOrder"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="">
-        <auto-fields-entity entity-name="WorkOrder" default-field-type="display"/>
-            <field name="workOrderNumber" widget-style="buttontext">
-                <hyperlink description="${workOrderNumber}" >
-                    <parameter param-name="workOrderNumber"/>
+         <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="display"/>
+            <field name="workOrderId" widget-style="buttontext">
+                <hyperlink description="${workOrderId}" >
+                    <parameter param-name="workOrderId"/>
                 </hyperlink>
                 
             </field>
-            <field name="productId">
-            </field>
-            <field name="listActivate"><hidden value="activate"/></field>
-            <field name="customerName"></field>
-            <field name="productName"></field>
-            <field name="productDescription"></field>
-            <field name="deliveryDate" title="Planned Delivery Date"></field>
-            <field name="orderNumber" />
-            <field name="status"></field>
-            <field name="orderDate"></field>
-            <field name="submitButton" title="View"><submit/></field>
+            <field name="workOrderTypeId" title="Work Order Type"><display-entity entity-name="WorkOrderType"/></field>
+            <field name="workOrderDate"><hidden value="activate"/></field>
+            <field name="workOrderName" title="Work Order Name"></field>
+            <field name="project"></field>
+            <field name="approver"></field>
+          
+            <field name="description" />
+            <field name="statusId"></field>
+            
     </form>
     <form name="UpdateWorkOrder" type="single" target="ViewWorkOrder" title="" default-map-name="workOrder"
         header-row-style="header-row" default-table-style="basic-table">
