@@ -99,6 +99,57 @@ public class TechDataServices {
         result.put("lookupResult", listRoutingTask);
         return result;
     }
+     /**
+     * Used to retrieve some RoutingTasks (WorkEffort) selected by Name or MachineGroup ordered by Name
+     * @param ctx the dispatch context
+     * @param context a map containing workEffortName (routingTaskName) and fixedAssetId (MachineGroup or ANY)
+     * @return result a map containing lookupResult (list of RoutingTask &lt;=&gt; workEffortId with currentStatusId =
+     * "ROU_ACTIVE" and workEffortTypeId = "ROU_TASK"
+     */
+    public static Map<String, Object> lookupWorkOrderTask(DispatchContext ctx, Map<String, ? extends Object> context) {
+        Delegator delegator = ctx.getDelegator();
+        Map<String, Object> result = new HashMap<>();
+        Locale locale = (Locale) context.get("locale");
+        String workOrderName = (String) context.get("workOrderName");
+        Timestamp workOrderDate = (Timestamp) context.get("workOrderDate");
+        String workOrderTypeId = (String) context.get("workOrderTypeId");
+        String quoteId = (String) context.get("quoteId");
+
+        List<GenericValue> listWorkOrderTask = null;
+        List<EntityExpr> constraints = new LinkedList<>();
+
+        if (UtilValidate.isNotEmpty(workOrderName)) {
+            constraints.add(EntityCondition.makeCondition("workOrderName", EntityOperator.EQUALS, workOrderName));
+        }
+        if (UtilValidate.isNotEmpty(workOrderTypeId)) {
+            constraints.add(EntityCondition.makeCondition("workOrderTypeId", EntityOperator.EQUALS, workOrderTypeId));
+        }
+        if (UtilValidate.isNotEmpty(workOrderDate)) {
+            constraints.add(EntityCondition.makeCondition("workOrderDate", EntityOperator.GREATER_THAN_EQUAL_TO, workOrderDate));
+        }
+        if (UtilValidate.isNotEmpty(quoteId)) {
+            constraints.add(EntityCondition.makeCondition("quoteId", EntityOperator.EQUALS, quoteId));
+        }
+        try {
+            listWorkOrderTask = EntityQuery.use(delegator).from("WorkOrderHeader")
+                    .where(constraints)
+                    .orderBy("workOrderName")
+                    .queryList();
+        } catch (GenericEntityException e) {
+            Debug.logWarning(e, MODULE);
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingTechDataWorkEffortNotExist",
+                    UtilMisc.toMap("errorString", e.toString()), locale));
+        }
+        if (listWorkOrderTask == null) {
+            listWorkOrderTask = new LinkedList<>();
+        }
+        //if (listRoutingTask.size() == 0) {
+            //FIXME is it correct ?
+            // listRoutingTask.add(UtilMisc.toMap("label", "no Match", "value", "NO_MATCH"));
+        //}
+        result.put("lookupResult", listWorkOrderTask);
+        return result;
+    }
     /**
      * Used to check if there is not two routing task with the same SeqId valid at the same period
      * @param ctx            The DispatchContext that this service is operating in.

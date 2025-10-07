@@ -47,6 +47,7 @@ def createWorkOrder(){
             delegator.create("WorkOrder", workorderDetail)
             logInfo('Uploaded file found; processing sub-content'+ workorderDetail)
 }
-
-context.ListWorkOrder=from('WorkOrder').queryList()
+logInfo('Uploaded file found; processing sub-content')
+context.listWorkOrder=from('WorkOrderHeader').queryList()
+logInfo("tetx" + context.listWorkOrder)
 

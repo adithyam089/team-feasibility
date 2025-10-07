@@ -64,18 +64,20 @@ if(productionRunId){
             logInfo('Uploaded file found; processing sub-content'+ partyAndOrderdetail)
     }
     logInfo('Uploaded file found; processing sub-content'+ productionRunId)
-    partyDetail=from("WorkOrder").where('workOrderNumber',workOrderNumber).queryOne()
+    partyDetail=from("WorkOrderHeader").where('workOrderId',workOrderNumber).queryOne()
     logInfo('Uploaded file found; processing sub-content'+ partyDetail)
     context.partyDetail=partyDetail
 }
 
 if(parameters.productionRunId){
     logInfo("here2")
-    logInfo('Uploaded file found; processing sub-content'+ productionRunId)
-    workorder=from("partyOrder").where('productionRunId',productionRunId).queryOne()
+    logInfo('Uploaded file found; processing sub-content'+ parameters.productionRunId)
+    workorder = from("partyOrder").where("productionRunId", parameters.productionRunId).queryList()
+
+   
     if(workorder){
         logInfo("here3")
-        partyDetail=from("WorkOrder").where('workOrderNumber',workorder.poNumber).queryOne()
+        partyDetail=from("WorkOrderHeader").where('workOrderId',workorder.poNumber).queryOne()
         logInfo('Uploaded file found; processing sub-content'+ partyDetail)
         context.partyDetail=partyDetail
     }

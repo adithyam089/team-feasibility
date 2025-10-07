@@ -41,6 +41,7 @@ under the License.
             </link>
         </menu-item>
         <menu-item name="dashboard" title="${uiLabelMap.Dashboard}"><link target="FaciltyDashboard"/></menu-item>
+        <menu-item name="GoodScheduleNote" title="Good Schedule Note"><link target="createGoodScheduleNote"/></menu-item>
     </menu>
 
     <menu name="FacilityShortcutAppBar" title="${uiLabelMap.ProductFacilityManager}">

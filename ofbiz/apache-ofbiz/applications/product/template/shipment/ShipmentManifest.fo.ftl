@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
     <#if hasPermission>
-        <#list shipmentPackageDatas as shipmentPackageData>
+       <#assign shipmentPackageData = shipmentPackageDatas?first>
         
             <#assign shipmentRouteSegment = shipmentPackageData.get("shipmentRouteSegment")>
             <#assign shipmentPackage = shipmentPackageData.get("shipmentPackage")>
@@ -367,7 +367,7 @@ under the License.
                             </fo:table-row>
                         </fo:table-body>
                     </fo:table>                   
-        </#list>
+       
     <#else>
         <fo:block font-size="14pt">
             ${uiLabelMap.ProductFacilityViewPermissionError}

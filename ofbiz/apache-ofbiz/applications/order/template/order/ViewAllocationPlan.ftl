@@ -228,18 +228,18 @@ xhr.send(JSON.stringify(payload));
               <tr>
                 <td>${summary.salesChannel!}</td>
                 <td align="right">${summary.orderedQuantity!}</td>
-                <td align="right"><@ofbizCurrency amount=summary.orderedValue?default(0.00) isoCode=currencyUomId/></td>
+                <td align="right"><@ofbizCurrency amount=summary.orderedValue?default(0.00) isoCode="INR"/></td>
                 <td align="right">${summary.allocatedQuantity!}</td>
-                <td align="right"><@ofbizCurrency amount=summary.allocatedValue?default(0.00) isoCode=currencyUomId/></td>
+                <td align="right"><@ofbizCurrency amount=summary.allocatedValue?default(0.00) isoCode="INR"/></td>
                 <td align="right">${summary.allocationPercentage!?string("0.####")}</td>
               </tr>
             </#list>
             <tr>
               <td ><b>${uiLabelMap.CommonTotal}</b></td>
               <td align="right"><b>${allocationPlanInfo.orderedQuantityTotal!}</b></td>
-              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.orderedValueTotal?default(0.00) isoCode=currencyUomId/></td>
+              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.orderedValueTotal?default(0.00) isoCode="INR"/></td>
               <td align="right"><b>${allocationPlanInfo.allocatedQuantityTotal!}</b></td>
-              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.allocatedValueTotal?default(0.00) isoCode=currencyUomId/></b></td>
+              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.allocatedValueTotal?default(0.00) isoCode="INR"/></b></td>
               <td align="right"><b>${allocationPlanInfo.allocationPercentageTotal!?string("0.####")}</b></td>
             </tr>
           </table>
@@ -303,7 +303,7 @@ xhr.send(JSON.stringify(payload));
                 <td>${item.estimatedShipDate!}</td>
                 <td align="right">${item.orderedQuantity!}</td>
                 <td align="right">${item.reservedQuantity!}</td>
-                <td align="right"><@ofbizCurrency amount=item.orderedValue!?default(0.00) isoCode=currencyUomId/></td>
+                <td align="right"><@ofbizCurrency amount=item.orderedValue!?default(0.00) isoCode="INR"/></td>
                 <#if editMode>
                   <td><input type="text" name="aqm_${item.planItemSeqId}" value="${item.allocatedQuantity!}"/></td>
                   <td align="right">${item.allocationPercentage!?string("0.####")}</td>
@@ -325,7 +325,7 @@ xhr.send(JSON.stringify(payload));
               <td colspan="6"><b>${uiLabelMap.CommonTotal}</b></td>
               <td align="right"><b>${allocationPlanInfo.orderedQuantityTotal!}</b></td>
               <td align="right"><b>${allocationPlanInfo.reservedQuantityTotal!}</b></td>
-              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.orderedValueTotal?default(0.00) isoCode=currencyUomId/>
+              <td align="right"><b><@ofbizCurrency amount=allocationPlanInfo.orderedValueTotal?default(0.00) isoCode="INR"/>
               <td align="right"><b>${allocationPlanInfo.allocatedQuantityTotal!}</b></td>
               <td align="right"><b>${allocationPlanInfo.allocationPercentageTotal!?string("0.####")}</b></td>
               <#if editMode>
