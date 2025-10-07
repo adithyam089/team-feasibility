@@ -57,212 +57,195 @@ under the License.
                                 </fo:instream-foreign-object>
                             </fo:block> -->
 
-                            <fo:table>
-                                <fo:table-column column-width="200pt"/>
-                                <fo:table-column column-width="200pt"/>
-                                <fo:table-body>
+        <fo:table space-before="10pt">
+            <fo:table-column column-width="50%"/>
+            <fo:table-column column-width="50%"/>
+            <fo:table-body>
+                <fo:table-row>
+                <fo:table-cell padding="4pt">                           
+                    <fo:block><fo:inline font-weight="bold">${uiLabelMap.OrderOrderId}:</fo:inline>
+                    <fo:inline> ${orderId} (${shipGroupSeqId})</fo:inline></fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="4pt"> 
+                    <fo:block><fo:inline font-weight="bold">${uiLabelMap.OrderOrderDate}:</fo:inline>
+                    <fo:inline> ${(orderDate?string("dd/MM/yyyy"))!}</fo:inline></fo:block>
+                </fo:table-cell>
+                </fo:table-row>
+                <fo:table-row >
+                <fo:table-cell padding="4pt">                           
+                    <fo:block><fo:inline font-weight="bold">Purchase Order No.:</fo:inline>
+                    <fo:inline> <#if customerPoNumber?has_content>${customerPONumber!""}</#if></fo:inline></fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="4pt"> 
+                    <fo:block><fo:inline font-weight="bold">Purchase Order Date :</fo:inline>
+                    <fo:inline> <#if poReceiveDate?has_content>${(poReceiveDate?string("dd/MM/yyyy"))!}</#if></fo:inline></fo:block>
+                </fo:table-cell>
+                </fo:table-row>                
+            </fo:table-body>
+        </fo:table>                                        
+        <fo:table space-before="10pt">
+            <fo:table-column column-width="50%"/>
+            <fo:table-column column-width="50%"/>
+            <fo:table-body>
+                <fo:table-row>
+                    <fo:table-cell>
+                         <fo:block font-weight="bold">${uiLabelMap.OrderShipToParty}:</fo:block>
+                         <fo:block>${shipAddress.toName!}</fo:block>
+                         <fo:block> ${shipAddress.address1!}</fo:block>
+                         <fo:block> ${shipAddress.city!}</fo:block>
+                         <fo:block> ${shipAddress.countryGeoId!}</fo:block>
+                         <fo:block> ${shipAddress.postalCode!}</fo:block>
+                         <fo:block> ${shipAddress.stateProvinceGeoId!}</fo:block>
+                    </fo:table-cell>
+                    <fo:table-cell>
+                    <fo:table>
+                        <fo:table-column column-width="200pt"/>
+                        <fo:table-body>
+                        <fo:table-row>
+                        <fo:table-cell>
+                            <#if billAddress?has_content>
+                                <fo:block font-weight="bold">${uiLabelMap.OrderOrderBillToParty}:</fo:block>
+                                <fo:block> ${billAddress.toName!}</fo:block>
+                                <fo:block> ${billAddress.address1!}</fo:block>
+                                <fo:block> ${billAddress.city!}</fo:block>
+                                <fo:block> ${billAddress.countryGeoId!}</fo:block>
+                                <fo:block> ${billAddress.postalCode!}</fo:block>
+                                <fo:block> ${billAddress.stateProvinceGeoId!}</fo:block>
+                            <#else>
+                                <fo:block></fo:block>
+                            </#if>
+                        </fo:table-cell>
+                        </fo:table-row>
+                        </fo:table-body>
+                    </fo:table> 
+                    </fo:table-cell>
+                </fo:table-row>
+            </fo:table-body>
+        </fo:table>
+
+        <fo:block space-before.optimum="10pt">
+                <fo:inline>${uiLabelMap.ProductShipmentMethod}:</fo:inline>
+                <fo:inline>${carrierPartyId!}-${shipmentMethodType!}</fo:inline>
+        </fo:block>
+    </#if>
+    </#list>
+
+    <fo:table table-layout="fixed" border-width="1pt" border-style="solid" space-before.optimum="10pt">
+        <fo:table-column column-width="20%"/>
+        <fo:table-column column-width="30%"/>
+        <fo:table-column column-width="25%"/>
+        <fo:table-column column-width="25%"/>
+        <fo:table-body>
+            <fo:table-row>
+                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductLocation}</fo:block></fo:table-cell>
+                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductItem}</fo:block></fo:table-cell>
+                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderQty}</fo:block></fo:table-cell>
+                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderUnitPrice}</fo:block></fo:table-cell>
+            </fo:table-row >
+                    <#assign totalQty = 0>
+                    <#list itemInfoList as itemInfo>
+                        <#if itemInfo.get("${orderId}")?? >
+                            <#assign infoItems = itemInfo.get("${orderId}")>
+                            <#list infoItems as infoItem>
+                                <#assign orderItemShipGrpInvRes = infoItem.orderItemShipGrpInvRes>
+                                <#assign quantityToPick = Static["java.lang.Integer"].parseInt("${orderItemShipGrpInvRes.quantity}") >
+                                <#if orderItemShipGrpInvRes.quantityNotAvailable?? >
+                                    <#assign quantityToPick = quantityToPick - Static["java.lang.Integer"].parseInt("${orderItemShipGrpInvRes.quantityNotAvailable}")>
+                                </#if>
+                                    <#assign orderItem = orderItemShipGrpInvRes.getRelatedOne("OrderItem", false)>
+                                    <#assign product = orderItem.getRelatedOne("Product", false)>
+                                    <#assign supplierProduct = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(product.getRelated("SupplierProduct", null, null, false))!>
+                                    <#assign inventoryItem = infoItem.inventoryItem>
+                                <#if (quantityToPick > 0)>
                                     <fo:table-row>
-                                         <fo:table-cell>
-                                             <fo:block font-weight="bold">${uiLabelMap.OrderOrderId}:</fo:block><fo:block> ${orderId} (${shipGroupSeqId})</fo:block>
-                                             <fo:block font-weight="bold">${uiLabelMap.OrderOrderDate}:</fo:block><fo:block> ${orderDate}</fo:block>
-                                         </fo:table-cell>
-                                         <fo:table-cell>
-                                             <fo:table>
-                                                 <fo:table-column column-width="200pt"/>
-                                                 <fo:table-column column-width="200pt"/>
-                                                 <fo:table-body>
-                                                     <fo:table-row>
-                                                         <fo:table-cell>
-                                                             <fo:block font-weight="bold">${uiLabelMap.OrderShipToParty}:</fo:block>
-                                                             <fo:block>${shipAddress.toName!}</fo:block>
-                                                             <fo:block> ${shipAddress.address1!}</fo:block>
-                                                             <fo:block> ${shipAddress.city!}</fo:block>
-                                                             <fo:block> ${shipAddress.countryGeoId!}</fo:block>
-                                                             <fo:block> ${shipAddress.postalCode!}</fo:block>
-                                                             <fo:block> ${shipAddress.stateProvinceGeoId!}</fo:block>
-                                                         </fo:table-cell>
-                                                         <fo:table-cell>
-                                                             <fo:table>
-                                                                 <fo:table-column column-width="200pt"/>
-                                                                 <fo:table-body>
-                                                                     <fo:table-row>
-                                                                         <fo:table-cell>
-                                                                             <#if billAddress?has_content>
-                                                                                 <fo:block font-weight="bold">${uiLabelMap.OrderOrderBillToParty}:</fo:block>
-                                                                                 <fo:block> ${billAddress.toName!}</fo:block>
-                                                                                 <fo:block> ${billAddress.address1!}</fo:block>
-                                                                                 <fo:block> ${billAddress.city!}</fo:block>
-                                                                                 <fo:block> ${billAddress.countryGeoId!}</fo:block>
-                                                                                 <fo:block> ${billAddress.postalCode!}</fo:block>
-                                                                                 <fo:block> ${billAddress.stateProvinceGeoId!}</fo:block>
-                                                                             <#else>
-                                                                                <fo:block></fo:block>
-                                                                             </#if>
-                                                                         </fo:table-cell>
-                                                                     </fo:table-row>
-                                                                 </fo:table-body>
-                                                             </fo:table> 
-                                                         </fo:table-cell>
-                                                     </fo:table-row>
-                                                 </fo:table-body>
-                                             </fo:table>
-                                         </fo:table-cell>
-                                     </fo:table-row>
-                                 </fo:table-body>
-                             </fo:table>
-                             <fo:block space-after.optimum="10pt" font-size="14pt">
-                                 <fo:table>
-                                     <fo:table-column column-width="50pt"/>
-                                     <fo:table-column column-width="400pt"/>
-                                     <fo:table-column column-width="50pt"/>
-                                     <fo:table-body>
-                                          <fo:table-row>
-                                             <fo:table-cell><fo:block></fo:block></fo:table-cell>
-                                             <fo:table-cell padding="2pt">
-                                                 <fo:table table-layout="fixed" border-width="1pt" border-style="solid">
-                                                     <fo:table-column column-width="150pt"/>
-                                                     <fo:table-column column-width="250pt"/>
-                                                     <fo:table-body>
-                                                         <fo:table-row>
-                                                             <fo:table-cell>
-                                                                  <fo:block>${uiLabelMap.ProductShipmentMethod}:</fo:block>
-                                                             </fo:table-cell>
-                                                             <fo:table-cell>
-                                                                 <fo:block font-weight="bold">${carrierPartyId!}-${shipmentMethodType!}</fo:block>
-                                                             </fo:table-cell>
-                                                         </fo:table-row>
-                                                     </fo:table-body>
-                                                 </fo:table>
-                                             </fo:table-cell>
-                                         </fo:table-row>
-                                     </fo:table-body>
-                                 </fo:table>
-                             </fo:block>
-                         </#if>
-                     </#list>
-                     <fo:block space-after.optimum="10pt" font-size="12pt">
-                         <fo:table table-layout="fixed" border-width="1pt" border-style="solid">
-                             <fo:table-column column-width="90pt"/>
-                             <fo:table-column column-width="90pt"/>
-                             <fo:table-column column-width="110pt"/>
-                             <fo:table-column column-width="140pt"/>
-                             <fo:table-column column-width="40pt"/>
-                             <fo:table-column column-width="70pt"/>
-                             <fo:table-body>
-                                 <fo:table-row>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductLocation}</fo:block></fo:table-cell>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductItemId}</fo:block></fo:table-cell>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductProductName}</fo:block></fo:table-cell>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.FormFieldTitle_supplierProductId}</fo:block></fo:table-cell>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderQty}</fo:block></fo:table-cell>
-                                     <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.OrderUnitPrice}</fo:block></fo:table-cell>
-                                </fo:table-row >
-                                <#assign totalQty = 0>
-                                <#list itemInfoList as itemInfo>
-                                    <#if itemInfo.get("${orderId}")?? >
-                                        <#assign infoItems = itemInfo.get("${orderId}")>
-                                        <#list infoItems as infoItem>
-                                                <#assign orderItemShipGrpInvRes = infoItem.orderItemShipGrpInvRes>
-                                                <#assign quantityToPick = Static["java.lang.Integer"].parseInt("${orderItemShipGrpInvRes.quantity}") >
-                                                <#if orderItemShipGrpInvRes.quantityNotAvailable?? >
-                                                        <#assign quantityToPick = quantityToPick - Static["java.lang.Integer"].parseInt("${orderItemShipGrpInvRes.quantityNotAvailable}")>
-                                                </#if>
-                                                <#assign orderItem = orderItemShipGrpInvRes.getRelatedOne("OrderItem", false)>
-                                                <#assign product = orderItem.getRelatedOne("Product", false)>
-                                                <#assign supplierProduct = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(product.getRelated("SupplierProduct", null, null, false))!>
-                                                <#assign inventoryItem = infoItem.inventoryItem>
-                                            <#if (quantityToPick > 0)>
-                                            <fo:table-row>
-                                                <#if infoItem.facilityLocation?has_content>
-                                                    <#assign facilityLocation = infoItem.facilityLocation>
-                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${facilityLocation.locationSeqId?default("_NA_")}</fo:block></fo:table-cell>
-                                                <#else>
-                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">_NA_</fo:block></fo:table-cell>
-                                                </#if>
-                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productId} </fo:block></fo:table-cell>
-                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.internalName!} </fo:block></fo:table-cell>
-                                                <#if supplierProduct?has_content >
-                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${supplierProduct.supplierProductId!} </fo:block></fo:table-cell>
-                                                <#else>
-                                                    <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">  </fo:block></fo:table-cell>
-                                                </#if>
-                                                <#assign totalQty = totalQty + quantityToPick>
-                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${quantityToPick!} </fo:block></fo:table-cell>
-                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
-                                            </fo:table-row>
-                                            </#if>
-                                            <#if "MARKETING_PKG_AUTO" == product.productTypeId>
-                                                <fo:table-row>
-                                                    <fo:table-cell  number-columns-spanned="6" padding="4pt" border="1pt solid black">
-                                                        <fo:block text-align="left" font-weight="bold">
-                                                            ${uiLabelMap.OrderMarketingPackageComposedBy}
-                                                        </fo:block>
-                                                    </fo:table-cell>
-                                                </fo:table-row>
-                                                <#assign workOrderItemFulfillments = orderItem.getRelated("WorkOrderItemFulfillment", null, null, false)>
-                                                <#if workOrderItemFulfillments?has_content>
-                                                    <#assign workOrderItemFulfillment = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(workOrderItemFulfillments)/>
-                                                    <#if workOrderItemFulfillment?has_content>
-                                                        <#assign workEffort = workOrderItemFulfillment.getRelatedOne("WorkEffort", false)/>
-                                                        <#if workEffort?has_content>
-                                                            <#assign workEffortTask = EntityQuery.use(delegator).from("WorkEffort").where("workEffortParentId", workEffort.workEffortId!).queryFirst()!/>
-                                                            <#if workEffortTask?has_content>
-                                                                <#assign workEffortInventoryAssigns = workEffortTask.getRelated("WorkEffortInventoryAssign", null, null, false)/>
-                                                                <#if workEffortInventoryAssigns?has_content>
-                                                                    <#list workEffortInventoryAssigns as workEffortInventoryAssign>
-                                                                        <#assign inventoryItem = workEffortInventoryAssign.getRelatedOne("InventoryItem", false)/>
-                                                                        <#assign product = inventoryItem.getRelatedOne("Product", false)/>
-                                                                        <fo:table-row>
-                                                                            <#-- bin location -->
-                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><#if inventoryItem??>${inventoryItem.locationSeqId?default("_NA_")}</#if></fo:block></fo:table-cell>
+                                        <#if infoItem.facilityLocation?has_content>
+                                            <#assign facilityLocation = infoItem.facilityLocation>
+                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${facilityLocation.locationSeqId?default("_NA_")}</fo:block></fo:table-cell>
+                                        <#else>
+                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">_NA_</fo:block></fo:table-cell>
+                                        </#if>
+                                        <fo:table-cell padding="4pt" border="1pt solid black">
+                                            <fo:block font-size="10pt">${product.productId} </fo:block>
+                                            <fo:block font-size="10pt">${product.internalName!} </fo:block>
+                                            <fo:block font-size="10pt">${product.partDescription!} </fo:block>
+                                        </fo:table-cell>
+                                        <#assign totalQty = totalQty + quantityToPick>
+                                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${quantityToPick!} </fo:block></fo:table-cell>
+                                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
+                                    </fo:table-row>
+                                </#if>
+                                <#if "MARKETING_PKG_AUTO" == product.productTypeId>
+                                    <fo:table-row>
+                                        <fo:table-cell  number-columns-spanned="6" padding="4pt" border="1pt solid black">
+                                            <fo:block text-align="left" font-weight="bold">
+                                                ${uiLabelMap.OrderMarketingPackageComposedBy}
+                                            </fo:block>
+                                        </fo:table-cell>
+                                    </fo:table-row>
+                                    <#assign workOrderItemFulfillments = orderItem.getRelated("WorkOrderItemFulfillment", null, null, false)>
+                                    <#if workOrderItemFulfillments?has_content>
+                                        <#assign workOrderItemFulfillment = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(workOrderItemFulfillments)/>
+                                        <#if workOrderItemFulfillment?has_content>
+                                            <#assign workEffort = workOrderItemFulfillment.getRelatedOne("WorkEffort", false)/>
+                                            <#if workEffort?has_content>
+                                                <#assign workEffortTask = EntityQuery.use(delegator).from("WorkEffort").where("workEffortParentId", workEffort.workEffortId!).queryFirst()!/>
+                                                <#if workEffortTask?has_content>
+                                                    <#assign workEffortInventoryAssigns = workEffortTask.getRelated("WorkEffortInventoryAssign", null, null, false)/>
+                                                    <#if workEffortInventoryAssigns?has_content>
+                                                        <#list workEffortInventoryAssigns as workEffortInventoryAssign>
+                                                        <#assign inventoryItem = workEffortInventoryAssign.getRelatedOne("InventoryItem", false)/>
+                                                        <#assign product = inventoryItem.getRelatedOne("Product", false)/>
+                                                        <fo:table-row>
+                                                            <#-- bin location -->
+                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"><#if inventoryItem??>${inventoryItem.locationSeqId?default("_NA_")}</#if></fo:block></fo:table-cell>
 
-                                                                            <#-- product ID -->
-                                                                            <#if product?has_content>
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productId}</fo:block></fo:table-cell>
-                                                                            <#else>
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
-                                                                            </#if>
-
-                                                                            <#-- product name -->
-                                                                            <#if product?has_content>
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productName?default(product.internalName?default("[Not Internal Name Set!]"))?xml}</fo:block></fo:table-cell>
-                                                                            <#else>
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
-                                                                            </#if>
-
-                                                                            <#-- supplier -->
-                                                                            <#if vendor?has_content > 
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${vendor.supplierProductId!}</fo:block></fo:table-cell> 
-                                                                            <#else>
-                                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"> </fo:block></fo:table-cell>
-                                                                            </#if>
-
-                                                                            <#-- quantity -->
-                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${workEffortInventoryAssign.quantity!}</fo:block></fo:table-cell>
-
-                                                                            <#-- unit price -->
-                                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block></fo:block></fo:table-cell>
-                                                                        </fo:table-row>
-                                                                    </#list>
-                                                                </#if>
+                                                            <#-- product ID -->
+                                                            <#if product?has_content>
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productId}</fo:block></fo:table-cell>
+                                                            <#else>
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
                                                             </#if>
-                                                        </#if>
+
+                                                            <#-- product name -->
+                                                            <#if product?has_content>
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${product.productName?default(product.internalName?default("[Not Internal Name Set!]"))?xml}</fo:block></fo:table-cell>
+                                                            <#else>
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">[N/A]</fo:block></fo:table-cell>
+                                                            </#if>
+
+                                                            <#-- supplier -->
+                                                            <#if vendor?has_content > 
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${vendor.supplierProductId!}</fo:block></fo:table-cell> 
+                                                            <#else>
+                                                                <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt"> </fo:block></fo:table-cell>
+                                                            </#if>
+
+                                                            <#-- quantity -->
+                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block font-size="10pt">${workEffortInventoryAssign.quantity!}</fo:block></fo:table-cell>
+
+                                                            <#-- unit price -->
+                                                            <fo:table-cell padding="4pt" border="1pt solid black"><fo:block></fo:block></fo:table-cell>
+                                                        </fo:table-row>
+                                                        </#list>
                                                     </#if>
                                                 </#if>
                                             </#if>
-                                        </#list>
+                                        </#if>
                                     </#if>
-                                </#list>
-                            </fo:table-body>
-                        </fo:table>
-                    </fo:block>
+                                </#if>
+                            </#list>
+                        </#if>
+                    </#list>
+        </fo:table-body>
+    </fo:table>
 
-                     <fo:block text-align="right">
+
+                     <!--  <fo:block text-align="right" space-before.optimum="10pt">
                          <fo:table>
                              <fo:table-column column-width="425pt"/>
                              <fo:table-column column-width="100pt"/>
                              <fo:table-body>
-                                 <#list orderHeaderAdjustments as orderHeaderAdjustment>
+                                <#list orderHeaderAdjustments as orderHeaderAdjustment>
                                      <#assign adjustmentType = orderHeaderAdjustment.getRelatedOne("OrderAdjustmentType", false)>
                                      <#assign adjustmentAmount = Static["org.apache.ofbiz.order.order.OrderReadHelper"].calcOrderAdjustment(orderHeaderAdjustment, orderSubTotal)>
                                      <#if adjustmentAmount != 0>
@@ -271,11 +254,11 @@ under the License.
                                              <fo:table-cell><fo:block><@ofbizCurrency amount=adjustmentAmount isoCode=currencyUomId/></fo:block></fo:table-cell>
                                          </fo:table-row>
                                      </#if>
-                                 </#list>
+                                 </#list> -->
                                  <#list orderChargeList as orderCharge>
                                      <#if orderCharge.get("${orderId}")?? >
                                          <#assign charges = orderCharge.get("${orderId}")>
-                                         <fo:table-row>
+                                         <!-- <fo:table-row>
                                              <fo:table-cell><fo:block>${uiLabelMap.OrderSubTotal}:</fo:block></fo:table-cell>
                                              <fo:table-cell><fo:block><@ofbizCurrency amount=charges.orderSubTotal isoCode=currencyUomId/></fo:block></fo:table-cell>
                                          </fo:table-row>
@@ -294,18 +277,18 @@ under the License.
                                          <fo:table-row>
                                              <fo:table-cell><fo:block>${uiLabelMap.OrderGrandTotal}:</fo:block></fo:table-cell>
                                              <fo:table-cell><fo:block><@ofbizCurrency amount=charges.grandTotal isoCode=currencyUomId/></fo:block></fo:table-cell>
-                                         </fo:table-row>
-                                         <fo:table-row>
-                                              <fo:table-cell><fo:block text-align="left"> ${uiLabelMap.OrderPickedBy}: ______________</fo:block></fo:table-cell>
-                                          </fo:table-row>
-                                          <fo:table-row>
-                                              <fo:table-cell><fo:block text-align="center"> ${uiLabelMap.OrderTotalNoOfItems}: ${totalQty}</fo:block></fo:table-cell>
-                                          </fo:table-row>
+                                         </fo:table-row>                                         
                                      </#if>
                                  </#list>
                              </fo:table-body>
                          </fo:table>
-                     </fo:block>
+                     </fo:block>-->
+
+            <fo:block space-before.optimum="20pt">
+            <fo:block text-align="left"> ${uiLabelMap.OrderTotalNoOfItems}: ${totalQty}</fo:block>
+            <fo:block text-align="right"> ${uiLabelMap.OrderPickedBy}: ______________</fo:block>
+            </fo:block>
+
                  </fo:flow>
              </fo:page-sequence>
          </#list>

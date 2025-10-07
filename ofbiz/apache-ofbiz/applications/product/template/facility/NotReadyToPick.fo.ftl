@@ -29,8 +29,8 @@ under the License.
         
         <fo:page-sequence master-reference="main">
             <fo:flow flow-name="xsl-region-body" font-family="Helvetica">
-                <#include "component://order/template/order/CompanyHeader.fo.ftl"/>
-                <fo:table table-layout="fixed" border-width="1pt" border-style="solid">
+                <#include "component://order/template/order/CompanyHeaderNew.fo.ftl"/>
+                <fo:table table-layout="fixed" border-width="1pt" border-style="solid" space-before="10pt">
                     <fo:table-column column-width="250pt"/>
                     <fo:table-body>
                         <fo:table-row>
