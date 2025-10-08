@@ -959,8 +959,7 @@ public class ProductionRunServices {
                 workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
                         .where(
                                 EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
-                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
-                        )
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
                         .queryOne();
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
@@ -2369,7 +2368,6 @@ public class ProductionRunServices {
         if (comments == null) {
             comments = "";
         }
-         
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
@@ -2411,10 +2409,8 @@ public class ProductionRunServices {
                 GenericValue workEffortPrevoius;
                 try {
                     workEffortPrevoius = EntityQuery.use(delegator).from("WorkEffort")
-                            .where(
-                                    EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
-                                    EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
-                            )
+                            .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
                             .queryOne();
                 } catch (GenericEntityException ex) {
                     return ServiceUtil.returnError(ex.getMessage());
