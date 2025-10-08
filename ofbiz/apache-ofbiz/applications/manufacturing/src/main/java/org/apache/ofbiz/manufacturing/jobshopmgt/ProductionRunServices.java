@@ -953,25 +953,31 @@ public class ProductionRunServices {
             serviceContext.put("workEffortId", taskId);
             serviceContext.put("currentStatusId", "PRUN_COMPLETED");
             serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
+            
             String newTaskId = String.valueOf(Long.parseLong(taskId) + 1);
-            GenericValue workEffortPrevoius;
+
+            GenericValue workEffortPrevious;
             try {
-                workEffortPrevoius =EntityQuery.use(delegator).from("WorkEffort")
-                            .where(
+                workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
+                        .where(
                                 EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
                                 EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
-                                ).queryOne();
+                        )
+                        .queryOne();
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
-            } 
+            }
+
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
             }
+
             BigDecimal quantityProduced = theTask.getBigDecimal("quantityProduced");
             if (quantityProduced == null) {
                 quantityProduced = BigDecimal.ZERO;
             }
+
             BigDecimal quantityRejected = theTask.getBigDecimal("quantityRejected");
             if (quantityRejected == null) {
                 quantityRejected = BigDecimal.ZERO;
@@ -979,22 +985,23 @@ public class ProductionRunServices {
 
             BigDecimal totalQuantity = quantityProduced.add(quantityRejected);
             BigDecimal diffQuantity = quantityToProduce.subtract(totalQuantity);
-             Debug.logInfo("task one: " + totalQuantity, MODULE);
-              Debug.logInfo("task one: " + diffQuantity, MODULE);
+
+            Debug.logInfo("task one total: " + totalQuantity, MODULE);
+            Debug.logInfo("task one difference: " + diffQuantity, MODULE);
+
             if (diffQuantity.compareTo(BigDecimal.ZERO) > 0) {
                 quantityProduced = quantityProduced.add(diffQuantity);
-                if(workEffortPrevoius != null){
-                    Debug.logInfo("quantityProduced" + workEffortPrevoius, MODULE);
-                    workEffortPrevoius.set("quantityToProduce",quantityProduced);
-                     try {
-                        workEffortPrevoius.store();
-                        } catch (GenericEntityException e) {
-                            return ServiceUtil.returnError(e.getMessage());
-                        }
+                if (workEffortPrevious != null) {
+                    Debug.logInfo("Previous task found: " + workEffortPrevious, MODULE);
+                    workEffortPrevious.set("quantityToProduce", quantityProduced);
+                    try {
+                        workEffortPrevious.store();
+                    } catch (GenericEntityException e) {
+                        return ServiceUtil.returnError(e.getMessage());
+                    }
                 }
-                Debug.logInfo("quantityProduced" + quantityProduced, MODULE);
+                Debug.logInfo("Updated quantityProduced: " + quantityProduced, MODULE);
             }
-            
             serviceContext.put("quantityProduced", quantityProduced);
             if (theTask.get("actualSetupMillis") == null) {
                 serviceContext.put("actualSetupMillis", theTask.get("estimatedSetupMillis"));
@@ -2415,27 +2422,27 @@ public class ProductionRunServices {
                 String newTaskId = String.valueOf(Long.parseLong(workEffortId) + 1);
                 GenericValue workEffortPrevoius;
                 try {
-                    workEffortPrevoius =EntityQuery.use(delegator).from("WorkEffort")
-                                .where(
+                    workEffortPrevoius = EntityQuery.use(delegator).from("WorkEffort")
+                            .where(
                                     EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
                                     EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
-                                    ).queryOne();
+                            )
+                            .queryOne();
                 } catch (GenericEntityException ex) {
                     return ServiceUtil.returnError(ex.getMessage());
-                } 
-
-                    if(workEffortPrevoius != null){
-                        Debug.logInfo("quantityProduced" + workEffortPrevoius, MODULE);
-                        workEffortPrevoius.set("quantityToProduce",quantityToProduce);
-                        try {
-                            workEffortPrevoius.store();
-                            } catch (GenericEntityException e) {
-                                return ServiceUtil.returnError(e.getMessage());
-                            }
+                }
+                if (workEffortPrevoius != null) {
+                    Debug.logInfo("Previous task found: " + workEffortPrevoius, MODULE);
+                    workEffortPrevoius.set("quantityToProduce", quantityToProduce);
+                    try {
+                        workEffortPrevoius.store();
+                    } catch (GenericEntityException e) {
+                        return ServiceUtil.returnError(e.getMessage());
                     }
-                    Debug.logInfo("quantityProduced" + quantityProduced, MODULE);
-                
-                
+                } else {
+                    Debug.logInfo("No previous task found for ID: " + newTaskId, MODULE);
+                }
+                Debug.logInfo("Current task quantityProduced: " + quantityProduced, MODULE);
                 try {
                     List<GenericValue> components = theTask.getRelated("WorkEffortGoodStandard", null, null, false);
                     for (GenericValue component : components) {
