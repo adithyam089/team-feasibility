@@ -288,6 +288,15 @@ under the License.
                 <parameter param-name="invoiceId" from-field="invoice.invoiceId"/>
             </link>
         </menu-item>
+         <menu-item name="profama" title="Proforma Invoice">
+            <condition>
+                    <not><if-empty field="invoice.invoiceId"/></not>
+            </condition>
+            <link target="invoice.pdf" target-window="_BLANK">
+                <parameter param-name="invoiceId" from-field="invoice.invoiceId"/>
+                <parameter param-name="title" value="Proforma Invoice"/>
+            </link>
+        </menu-item>
         <menu-item name="pdfDfltCur" title="${uiLabelMap.AccountingInvoicePDFDefaultCur}(${defaultOrganizationPartyCurrencyUomId})">
             <condition>
                 <and>

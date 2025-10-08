@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
     <#-- list of orders -->
-    <#if orders?has_content>
+    <#--  <#if orders?has_content>
     <fo:table table-layout="fixed" width="100%" border="1px solid black">
         <fo:table-column column-width="1in"/>
         <fo:table-column column-width="5.5in"/>
@@ -34,10 +34,10 @@ under the License.
           </fo:table-row>
         </fo:table-body>
     </fo:table>
-    </#if>
+    </#if>  -->
 
     <#-- list of terms -->
-    <#if terms?has_content>
+    <#--  <#if terms?has_content>
     <fo:table table-layout="fixed" width="100%" space-before="0.1in">
         <fo:table-column column-width="6.5in"/>
 
@@ -60,9 +60,9 @@ under the License.
           </#list>
         </fo:table-body>
     </fo:table>
-    </#if>
+    </#if>  -->
 
-    <fo:table table-layout="fixed" border-spacing="3pt" border="0.5pt solid black" width="19.6cm">
+    <fo:table table-layout="fixed" border-spacing="3pt" border="0.5pt solid black" width="19.6cm" font-size="9pt">
     <fo:table-column column-width="20.2%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-column column-width="20%"/>
@@ -72,7 +72,7 @@ under the License.
     <fo:table-header height="14px">
       <fo:table-row border="0.5pt solid black" background-color="#D3D3D3">
         <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
-          <fo:block font-weight="bold">${uiLabelMap.AccountingProduct}</fo:block>
+          <fo:block font-weight="bold">S.No</fo:block>
         </fo:table-cell>
         <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
           <fo:block font-weight="bold">${uiLabelMap.CommonDescription}</fo:block>
@@ -98,7 +98,7 @@ under the License.
             <#assign itemType = invoiceItem.getRelatedOne("InvoiceItemType", false)>
             <#assign isItemAdjustment = Static["org.apache.ofbiz.entity.util.EntityTypeUtil"].hasParentType(delegator, "InvoiceItemType", "invoiceItemTypeId", itemType.getString("invoiceItemTypeId"), "parentTypeId", "INVOICE_ADJ")/>
 
-            <#assign taxRate = invoiceItem.getRelatedOne("TaxAuthorityRateProduct", false)!>
+            <#--  <#assign taxRate = invoiceItem.getRelatedOne("TaxAuthorityRateProduct", false)!>  -->
             <#assign itemBillings = invoiceItem.getRelated("OrderItemBilling", null, null, false)!>
             <#if itemBillings?has_content>
                 <#assign itemBilling = Static["org.apache.ofbiz.entity.util.EntityUtil"].getFirst(itemBillings)>
@@ -131,10 +131,10 @@ under the License.
             <#if !isItemAdjustment>
                 <fo:table-row height="14px" space-start=".15in">
                     <fo:table-cell padding="5pt" border="0.5pt solid black">
-                        <fo:block text-align="left">${invoiceItem.productId!} </fo:block>
+                        <fo:block text-align="left">${invoiceItem_index + 1} </fo:block>
                     </fo:table-cell>
                     <fo:table-cell padding="5pt" border="0.5pt solid black">
-                        <fo:block text-align="left">${description!}</fo:block>
+                        <fo:block text-align="left">${invoiceItem.productId!}${description!}</fo:block>
                     </fo:table-cell>
                       <fo:table-cell padding="5pt" border="0.5pt solid black">
                         <fo:block text-align="right"> <#if invoiceItem.quantity??>${invoiceItem.quantity?string.number}</#if> </fo:block>
@@ -203,7 +203,7 @@ under the License.
     </fo:table-body>
  </fo:table>
 
-<#if vatTaxIds?has_content>
+<#--  <#if vatTaxIds?has_content>
  <fo:table>
     <fo:table-column column-width="105mm"/>
     <fo:table-column column-width="40mm"/>
@@ -241,7 +241,7 @@ under the License.
     </#list>
     </fo:table-body>
  </fo:table>
-</#if>
+</#if>  -->
 
  <#-- a block with the invoice message-->
  <#if invoice.invoiceMessage?has_content><fo:block>${invoice.invoiceMessage}</fo:block></#if>

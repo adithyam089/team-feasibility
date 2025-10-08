@@ -20,10 +20,17 @@
 
 import org.apache.ofbiz.accounting.invoice.InvoiceWorker
 import org.apache.ofbiz.base.util.UtilNumber
-
+import org.apache.ofbiz.party.contact.ContactHelper
+import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.base.util.UtilFormatOut
+import org.apache.ofbiz.base.util.UtilMisc
+import org.apache.ofbiz.base.util.UtilProperties
+import org.apache.ofbiz.entity.condition.*
+import org.apache.ofbiz.entity.util.EntityUtil
 import java.text.DateFormat
 
 invoiceId = parameters.get("invoiceId")
+context.title=parameters.title
 
 invoice = from('Invoice').where('invoiceId', invoiceId).queryOne()
 context.invoice = invoice
@@ -43,6 +50,8 @@ if (invoice) {
         billingAddress = InvoiceWorker.getBillToAddress(invoice)
     }
     if (billingAddress) {
+        context.customerTaxCode=from('PartyTaxAuthInfo').where('partyId',invoice.partyId).queryFirst()
+        logInfo("billing address" +context.customerTaxCode)
         context.billingAddress = billingAddress
     }
     billToParty = InvoiceWorker.getBillToParty(invoice)
@@ -51,7 +60,23 @@ if (invoice) {
     context.sendingParty = sendingParty
     shippingAddress = InvoiceWorker.getShippingAddress(invoice)
     context.shippingAddress = shippingAddress
+    def partyTo = delegator.findOne("Party", [partyId: invoice.partyId], false)
+    if(partyTo){
+        def addressConsignee = null
+        def contactMechs = ContactHelper.getContactMech(partyTo, "CONSIGNEE_LOCATION", "POSTAL_ADDRESS", false)
 
+        if (contactMechs) {   // ensures not null and not empty
+            addressConsignee = EntityUtil.getFirst(contactMechs)
+
+        }
+
+        if (addressConsignee) {
+            def toConsignee = addressConsignee.getRelatedOne("PostalAddress", false)
+            logInfo("Address: " + toConsignee)
+            context.postalAddress = toConsignee
+        }
+
+    }
     if (currency && !invoice.getString("currencyUomId").equals(currency)) {
         conversionRate = InvoiceWorker.getInvoiceCurrencyConversionRate(invoice)
         invoice.currencyUomId = currency
@@ -134,6 +159,31 @@ if (invoice) {
     context.payments = paymentAppls
 
     orderItemBillings = from("OrderItemBilling").where('invoiceId', invoiceId).orderBy('orderId').queryList()
+    logInfo('test')
+    orderItemBilling = from("OrderItemBilling").where('invoiceId', invoiceId).orderBy('orderId').queryFirst()
+    logInfo('test')
+    if(orderItemBilling){
+        orderItem=from('OrderItem').where("orderId",orderItemBilling.orderId).queryFirst()
+        context.orderHeader=from('OrderHeader').where("orderId",orderItemBilling.orderId).queryFirst()
+        context.shipment=from("Shipment").where("primaryOrderId", orderItemBilling.orderId).queryFirst()
+        context.customerPo=null
+        if(orderItem.quoteId){
+        context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
+        }
+        
+
+        invoiceTerm = from("InvoiceTerm")
+                .where("invoiceId", invoice.invoiceId,
+                    "termTypeId", "FIN_PAYMENT_TERM")
+                .queryFirst()
+
+        if (invoiceTerm) {
+            context.termTypeId = invoiceTerm.termTypeId
+            context.dueDate = UtilDateTime.getDayEnd(invoice.invoiceDate, invoiceTerm.termDays)
+        } else {
+            context.dueDate = UtilDateTime.getDayEnd(invoice.invoiceDate)
+        }
+    }
     orders = new LinkedHashSet()
     orderItemBillings.each { orderIb ->
         orders.add(orderIb.orderId)
@@ -157,4 +207,40 @@ if (invoice) {
     } else {
         context.invoiceDate = "N/A"
     }
+}
+def convertNumberToWords = { long number ->
+    def units = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+    def tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+    def convertLessThanThousand = { int num ->
+        def str = ""
+        if (num % 100 < 20) {
+            str = units[num % 100]
+            num /= 100
+        } else {
+            str = units[num % 10]
+            num /= 10
+            str = tens[num % 10] + (str ? " " + str : "")
+            num /= 10
+        }
+        if (num > 0) {
+            str = units[num] + " Hundred" + (str ? " " + str : "")
+        }
+        return str
+    }
+
+    if (number == 0) return "Zero"
+
+    def billions = (number / 1_000_000_000) as int
+    def millions = ((number % 1_000_000_000) / 1_000_000) as int
+    def thousands = ((number % 1_000_000) / 1_000) as int
+    def remainder = (number % 1_000) as int
+
+    def words = []
+    if (billions > 0) words << convertLessThanThousand(billions) + " Billion"
+    if (millions > 0) words << convertLessThanThousand(millions) + " Million"
+    if (thousands > 0) words << convertLessThanThousand(thousands) + " Thousand"
+    if (remainder > 0) words << convertLessThanThousand(remainder)
+
+    return words.join(" ")
 }
