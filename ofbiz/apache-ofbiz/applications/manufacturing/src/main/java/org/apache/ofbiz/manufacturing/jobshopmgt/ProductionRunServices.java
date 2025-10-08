@@ -953,9 +953,7 @@ public class ProductionRunServices {
             serviceContext.put("workEffortId", taskId);
             serviceContext.put("currentStatusId", "PRUN_COMPLETED");
             serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
-            
             String newTaskId = String.valueOf(Long.parseLong(taskId) + 1);
-
             GenericValue workEffortPrevious;
             try {
                 workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
@@ -967,28 +965,22 @@ public class ProductionRunServices {
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
             }
-
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
             }
-
             BigDecimal quantityProduced = theTask.getBigDecimal("quantityProduced");
             if (quantityProduced == null) {
                 quantityProduced = BigDecimal.ZERO;
             }
-
             BigDecimal quantityRejected = theTask.getBigDecimal("quantityRejected");
             if (quantityRejected == null) {
                 quantityRejected = BigDecimal.ZERO;
             }
-
             BigDecimal totalQuantity = quantityProduced.add(quantityRejected);
             BigDecimal diffQuantity = quantityToProduce.subtract(totalQuantity);
-
             Debug.logInfo("task one total: " + totalQuantity, MODULE);
             Debug.logInfo("task one difference: " + diffQuantity, MODULE);
-
             if (diffQuantity.compareTo(BigDecimal.ZERO) > 0) {
                 quantityProduced = quantityProduced.add(diffQuantity);
                 if (workEffortPrevious != null) {
@@ -2395,13 +2387,10 @@ public class ProductionRunServices {
         if (theTask == null) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
-
         String currentStatusId = theTask.getString("currentStatusId");
-
         if (!"PRUN_RUNNING".equals(currentStatusId)) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotRunning", locale));
         }
-
         BigDecimal quantityProduced = theTask.getBigDecimal("quantityProduced");
         if (quantityProduced == null) {
             quantityProduced = BigDecimal.ZERO;
@@ -2412,7 +2401,6 @@ public class ProductionRunServices {
         }
         BigDecimal totalQuantityProduced = quantityProduced.add(addQuantityProduced);
         BigDecimal totalQuantityRejected = quantityRejected.add(addQuantityRejected);
-
         if (issueRequiredComponents && addQuantityProduced.compareTo(ZERO) > 0) {
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
