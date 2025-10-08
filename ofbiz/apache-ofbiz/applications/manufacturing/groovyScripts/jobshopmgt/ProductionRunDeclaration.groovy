@@ -110,9 +110,9 @@ if (productionRunId) {
             if(beforeroutingTask){
             routingTask.quantityToProduce=beforeroutingTask.quantityProduced
             routingTask.store()
-            logInfo('prevoius job' + routingTask)
+            logInfo('prevoiu' + routingTask)
             }
-            logInfo('prevoius job' + beforeroutingTask)
+            logInfo('prevoiuy' + beforeroutingTask)
             }
         }
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
@@ -150,6 +150,7 @@ if (productionRunId) {
             if (templateTask) {
                 delivProducts = EntityUtil.filterByDate(templateTask.getRelated("WorkEffortGoodStandard", [workEffortGoodStdTypeId : "PRUNT_PROD_DELIV"], null, false))
             }
+            if
             context.delivProducts = delivProducts
             // Get the list of delivered products, i.e. inventory items
             prunInventoryProduced = from("WorkEffortAndInventoryProduced").where("workEffortId", routingTaskId).queryList()
