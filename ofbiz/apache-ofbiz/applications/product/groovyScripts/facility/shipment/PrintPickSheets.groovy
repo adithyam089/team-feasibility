@@ -124,9 +124,23 @@ if (toPrintOrders) {
                     context.orderInfoList = orderInfoList
                     context.itemInfoList = itemInfoList
                     context.orderChargeList = orderChargeList
+    logInfo("orderItemList "+ orderItems)
+    customerPoNumber = null
+    orderItems.each { orderItem ->
+        customerPoNumber = orderItem.correspondingPoId
+    }
+    context.customerPoNumber = customerPoNumber  
+    logInfo("customerPoNumber "+ customerPoNumber)
+    customerPoRecord = null  
+    customerPoRecord=from('customerPoRecord').where("customerPONumber",customerPoNumber).queryOne()
+    if(customerPoRecord){
+    context.poReceiveDate = customerPoRecord.poReceiveDate
+    logInfo("tested" + context.poReceiveDate)
+    }
                 }
             }
         }
     }
+
     UtilHttp.setContentDisposition(response, "orderPickSheet.pdf")
 }
