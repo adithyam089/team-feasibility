@@ -839,19 +839,23 @@ public class ProductionRunServices {
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         GenericValue theTask = null;
         GenericValue oneTask = null;
+        Debug.logInfo("task list: " + tasks, MODULE);
         boolean allTaskCompleted = true;
         boolean allPrecTaskCompletedOrRunning = true;
         for (GenericValue task : tasks) {
             oneTask = task;
             if (oneTask.getString("workEffortId").equals(taskId)) {
                 theTask = oneTask;
+                Debug.logInfo("task one: " + theTask, MODULE);
             } else {
                 if (theTask == null && allPrecTaskCompletedOrRunning && (!"PRUN_COMPLETED".equals(oneTask.getString("currentStatusId"))
                         && !"PRUN_RUNNING".equals(oneTask.getString("currentStatusId")))) {
                     allPrecTaskCompletedOrRunning = false;
+                    Debug.logInfo("task one: " + allPrecTaskCompletedOrRunning, MODULE);
                 }
                 if (allTaskCompleted && !"PRUN_COMPLETED".equals(oneTask.getString("currentStatusId"))) {
                     allTaskCompleted = false;
+                    Debug.logInfo("task one: " + allTaskCompleted, MODULE);
                 }
             }
         }
@@ -949,6 +953,17 @@ public class ProductionRunServices {
             serviceContext.put("workEffortId", taskId);
             serviceContext.put("currentStatusId", "PRUN_COMPLETED");
             serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
+            String newTaskId = String.valueOf(Long.parseLong(taskId) + 1);
+            GenericValue workEffortPrevoius;
+            try {
+                workEffortPrevoius =EntityQuery.use(delegator).from("WorkEffort")
+                            .where(
+                                EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
+                                ).queryOne();
+            } catch (GenericEntityException ex) {
+                return ServiceUtil.returnError(ex.getMessage());
+            } 
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
@@ -961,11 +976,25 @@ public class ProductionRunServices {
             if (quantityRejected == null) {
                 quantityRejected = BigDecimal.ZERO;
             }
+
             BigDecimal totalQuantity = quantityProduced.add(quantityRejected);
             BigDecimal diffQuantity = quantityToProduce.subtract(totalQuantity);
+             Debug.logInfo("task one: " + totalQuantity, MODULE);
+              Debug.logInfo("task one: " + diffQuantity, MODULE);
             if (diffQuantity.compareTo(BigDecimal.ZERO) > 0) {
                 quantityProduced = quantityProduced.add(diffQuantity);
+                if(workEffortPrevoius != null){
+                    Debug.logInfo("quantityProduced" + workEffortPrevoius, MODULE);
+                    workEffortPrevoius.set("quantityToProduce",quantityProduced);
+                     try {
+                        workEffortPrevoius.store();
+                        } catch (GenericEntityException e) {
+                            return ServiceUtil.returnError(e.getMessage());
+                        }
+                }
+                Debug.logInfo("quantityProduced" + quantityProduced, MODULE);
             }
+            
             serviceContext.put("quantityProduced", quantityProduced);
             if (theTask.get("actualSetupMillis") == null) {
                 serviceContext.put("actualSetupMillis", theTask.get("estimatedSetupMillis"));
@@ -2341,7 +2370,7 @@ public class ProductionRunServices {
         if (comments == null) {
             comments = "";
         }
-
+         
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
@@ -2383,6 +2412,30 @@ public class ProductionRunServices {
                 quantityToProduce = BigDecimal.ZERO;
             }
             if (quantityToProduce.compareTo(ZERO) > 0) {
+                String newTaskId = String.valueOf(Long.parseLong(workEffortId) + 1);
+                GenericValue workEffortPrevoius;
+                try {
+                    workEffortPrevoius =EntityQuery.use(delegator).from("WorkEffort")
+                                .where(
+                                    EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
+                                    EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK")
+                                    ).queryOne();
+                } catch (GenericEntityException ex) {
+                    return ServiceUtil.returnError(ex.getMessage());
+                } 
+
+                    if(workEffortPrevoius != null){
+                        Debug.logInfo("quantityProduced" + workEffortPrevoius, MODULE);
+                        workEffortPrevoius.set("quantityToProduce",quantityToProduce);
+                        try {
+                            workEffortPrevoius.store();
+                            } catch (GenericEntityException e) {
+                                return ServiceUtil.returnError(e.getMessage());
+                            }
+                    }
+                    Debug.logInfo("quantityProduced" + quantityProduced, MODULE);
+                
+                
                 try {
                     List<GenericValue> components = theTask.getRelated("WorkEffortGoodStandard", null, null, false);
                     for (GenericValue component : components) {
