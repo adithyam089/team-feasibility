@@ -160,9 +160,9 @@
       </#if>
       </span>            
     </li>
-    <li>
     <#if linkedQuotes?has_content>
-    <#list linkedQuotes as quote>
+    <#list linkedQuotes as quote>    
+    <li>
       <span class="status">Quote</span>
       <span class="id">
       <#if quote.quoteId??>
@@ -179,9 +179,53 @@
            ${quote.statusDescription}
       </#if>
       </span>
+    </li>
        </#list>
        </#if>
+    <#if workOrders?has_content>
+    <#list workOrders as workorder>    
+    <li>
+      <span class="status">Work Order</span>
+      <span class="id">
+      <#if workorder.workOrderId??>
+           ${workorder.workOrderId}
+      </#if>
+      </span>
+      <span class="date">
+      <#if workorder.workOrderDate??>
+           ${(workorder.workOrderDate)?string("dd/MM/yyyy")}
+      </#if>
+      </span> 
+      <span class="status">
+      <#if workorder.statusDescription??>
+           ${workorder.statusDescription}
+      </#if>
+      </span>
     </li>
+       </#list>
+       </#if>
+    <#if orderDetails?has_content>
+    <#list orderDetails as orderdetail>    
+    <li>
+      <span class="status">${orderdetail.orderTypeDesc}</span>
+      <span class="id">
+      <#if orderdetail.orderId??>
+           ${orderdetail.orderId}
+      </#if>
+      </span>
+      <span class="date">
+      <#if orderdetail.orderDate??>
+           ${(orderdetail.orderDate)?string("dd/MM/yyyy")}
+      </#if>
+      </span> 
+      <span class="status">
+      <#if orderdetail.statusDescription??>
+           ${orderdetail.statusDescription}
+      </#if>
+      </span>
+    </li>
+       </#list>
+       </#if>             
     <li>
       <span class="id">ORD3001</span>
       <span class="status">Order</span>
