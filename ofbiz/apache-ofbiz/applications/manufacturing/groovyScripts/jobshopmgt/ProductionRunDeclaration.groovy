@@ -100,40 +100,12 @@ if (productionRunId) {
         // routingTask update sub-screen
 
         routingTaskId = parameters.routingTaskId
-        change=parameters.change
-        if(change){
-            routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
-            beforeRoutingTaskId = ((routingTaskId as Long) - 1).toString()
-            if(beforeRoutingTaskId){
-            beforeroutingTask=from('WorkEffort').where(["workEffortId": beforeRoutingTaskId ,"workEffortTypeId":"PROD_ORDER_TASK "]).queryFirst()
-
-            if(beforeroutingTask){
-            routingTask.quantityToProduce=beforeroutingTask.quantityProduced
-            routingTask.store()
-            logInfo('prevoiu' + routingTask)
-            }
-            logInfo('prevoiuy' + beforeroutingTask)
-            }
-        }
+        
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
-            beforeRoutingTaskId = ((routingTaskId as Long) - 1).toString()
-            
-            
             Map routingTaskData = routingTask.getAllFields()
             routingTaskData.estimatedSetupMillis = routingTask.getDouble("estimatedSetupMillis")
             routingTaskData.estimatedMilliSeconds = routingTask.getDouble("estimatedMilliSeconds")
-            if(beforeRoutingTaskId){
-            beforeroutingTask=from('WorkEffort').where(["workEffortId": beforeRoutingTaskId ,"workEffortTypeId":"PROD_ORDER_TASK "]).queryFirst()
-
-            if(beforeroutingTask){
-            routingTaskData.quantityToProduce=beforeroutingTask.quantityProduced
-            routingTask.quantityToProduce=beforeroutingTask.quantityProduced
-            routingTask.store()
-            logInfo('prevoius job' + routingTask)
-            }
-            logInfo('prevoius job' + beforeroutingTask)
-            }
             context.routingTaskData = routingTaskData
             routingTaskData.partyId = userLogin.partyId
             context.routingTaskId = routingTaskId

@@ -522,12 +522,13 @@ under the License.
         header-row-style="header-row" default-table-style="basic-table">
         <field name="productionRunId"><hidden/></field>
         <field name="workEffortId"><hidden value="${routingTaskId}"/></field>
-        <field name="productId" title="${uiLabelMap.ProductProductId}" use-when="${groovy:delivProducts.size()>0}">
+        <field name="productId" title="${uiLabelMap.ProductProductId}" use-when="${groovy:(binding.hasVariable('delivProducts') &amp;&amp; delivProducts != null &amp;&amp; delivProducts.size() > 0)}"
+>
             <drop-down allow-empty="false">
                 <list-options list-name="delivProducts" key-name="productId" description="${productId}"/>
             </drop-down>
         </field>
-        <field name="productId" title="${uiLabelMap.ProductProductId}" use-when="${groovy:delivProducts.size()==0}"><lookup target-form-name="LookupProduct"/></field>
+        <field name="productId" title="${uiLabelMap.ProductProductId}" use-when="${groovy:(binding.hasVariable('delivProducts') &amp;&amp; delivProducts != null &amp;&amp; delivProducts.size()==0)}"><lookup target-form-name="LookupProduct"/></field>
         <field name="quantity" title="${uiLabelMap.ManufacturingAddQuantityProduced}"><text/></field>
         <field name="lotId" title="${uiLabelMap.ProductLotId}"><text /></field>
         <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit button-type="button"/></field>
