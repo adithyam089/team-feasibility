@@ -18,21 +18,41 @@ under the License.
 -->
 
  <style>
-        table { width: 100%; border-collapse: collapse; }
+        table { width: 100%;height:100%; border-collapse: collapse; }
         th, td { border: 1px solid black; padding: 5px; text-align: left; }
+        .screenlet{
+            overflow:hidden !important;
+            height:100% !important;
+        }
         th { background-color: #f2f2f2; text-align:center; height:3rem; }
         .bolder{
             font-weight:bold;
 
         }
         .printButton{
-            margin-top:4rem;
+            margin-top:2rem;
             height:2rem;
-            width:7rem;
+            width:10rem;
             padding:1rem;
             border-radius:16px;
+            margin-bottom:2rem;
+        }
+        .app-container {
+            border-radius:10px;
+            background-color:white;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .header{
+            text-align:center;
+            font-size:2rem;
+            font-weight:bold;
+            margin-bottom:2rem;
         }
     </style>
+<div class="app-container">
+    <div class="header">Production Job Card</div>
     <table id="mytable">
  <table class="mytable">    
 
@@ -136,7 +156,7 @@ under the License.
     <h1></h1>
     <table class="mytable">
         <tr>
-            <th colspan="10">ROUTING TASKS</th>
+            <th colspan="12">ROUTING TASKS</th>
         </tr>
         <tr>
             <th>Seq No</th>
@@ -146,9 +166,11 @@ under the License.
             <th>DATE</th>
             <th>ESTIMATED SETUP TIME </th>
             <th>ESTIMATD RUN TIME</th>
-            <th>ACTUAL SETUP TIME</th>
-            <th>ACTUAL RUN TIME</th>
-            <th>QC Remarks</th>
+            <th>ACTUAL START TIME</th>
+            <th>ACTUAL COMPLETION TIME</th>
+            <th>PRODUCE QUANTITY</th>
+            <th>REJECT QUANTITY</th>
+            <th>QC REMARKS</th>
         </tr>
         <#list productionRunRoutingTasks as taskDetail>
             <tr>
@@ -168,8 +190,11 @@ under the License.
                 <td>${taskDetail.estimatedStartDate!0}</td>
                 <td>${taskDetail.estimatedSetupMillis!0}</td>
                 <td> ${(taskDetail.estimatedMilliSeconds!0) * quantity}</td>
-                <td></td>
-                <td></td>
+                <td>${taskDetail.actualStartDate!0}</td>
+                <td>${taskDetail.actualCompletionDate!0}</td>
+                
+                <td>${taskDetail.quantityProduced!0}</td>
+                <td>${taskDetail.quantityRejected!0}</td>
                 <td><input style="height: 3rem;border:none;"/></td>
             </tr>
         </#list>
@@ -276,4 +301,5 @@ under the License.
 </table>
 <div class="printButton">
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
+</div>
 </div>

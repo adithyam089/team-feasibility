@@ -152,7 +152,7 @@ under the License.
     <fo:table border="1pt solid black" padding="5pt" table-layout="fixed">
         <fo:table-header>
             <fo:table-row font-weight="bold">
-                <fo:table-cell border="1pt solid black" padding="7pt" text-align="center" background-color="#808080" number-columns-spanned="9"><fo:block>ROUTING TASKS</fo:block></fo:table-cell>
+                <fo:table-cell border="1pt solid black" padding="7pt" text-align="center" background-color="#808080" number-columns-spanned="11"><fo:block>ROUTING TASKS</fo:block></fo:table-cell>
             </fo:table-row>
         </fo:table-header>
         <fo:table-body>
@@ -165,7 +165,9 @@ under the License.
                 <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>ESTIMATD RUN TIME</fo:block></fo:table-cell>
                 <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>ACTUAL SETUP TIME</fo:block></fo:table-cell>
                 <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>ACTUAL RUN TIME</fo:block></fo:table-cell>
-                <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>QC Remarks</fo:block></fo:table-cell>
+                <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>PRODUCE QUANTITY</fo:block></fo:table-cell>
+                <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>REJECT QUANTITY</fo:block></fo:table-cell>
+                <fo:table-cell font-weight="bold" border="1pt solid black" padding="3.4pt" text-align="center"><fo:block>QC REMARKS</fo:block></fo:table-cell>
             </fo:table-row>
             <#list productionRunRoutingTasks as taskDetail>
                 <fo:table-row>
@@ -210,6 +212,20 @@ under the License.
                     <fo:table-cell border="1pt solid black" padding="3.4pt" text-align="center">
                         <#if taskDetail.estimatedSetupMillis?has_content>
                             <fo:block >${taskDetail.estimatedSetupMillis * quantity}</fo:block>
+                        <#else>
+                            <fo:block></fo:block>
+                        </#if>
+                    </fo:table-cell>
+                    <fo:table-cell border="1pt solid black" padding="3.4pt" text-align="center">
+                        <#if taskDetail.quantityProduced?has_content>
+                            <fo:block >${taskDetail.quantityProduced}</fo:block>
+                        <#else>
+                            <fo:block></fo:block>
+                        </#if>
+                    </fo:table-cell>
+                    <fo:table-cell border="1pt solid black" padding="3.4pt" text-align="center">
+                        <#if taskDetail.quantityRejected?has_content>
+                            <fo:block >${taskDetail.quantityRejected}</fo:block>
                         <#else>
                             <fo:block></fo:block>
                         </#if>
@@ -286,12 +302,20 @@ under the License.
                         <#else>
                             <fo:block></fo:block>
                         </#if></fo:table-cell>
-                <fo:table-cell border="1pt solid black" font-weight="bold" number-columns-spanned="2" text-align="center" padding="3pt" number-rows-spanned="3"><fo:block>REMARKS/SPECIAL INSTRUCTIONS:</fo:block></fo:table-cell>
-                <fo:table-cell border="1pt solid black" number-columns-spanned="2" number-rows-spanned="3"><fo:block></fo:block></fo:table-cell>
+                <fo:table-cell border="1pt solid black" font-weight="bold" number-columns-spanned="2" text-align="center" padding="3pt" number-rows-spanned="5"><fo:block>REMARKS/SPECIAL INSTRUCTIONS:</fo:block></fo:table-cell>
+                <fo:table-cell border="1pt solid black" number-columns-spanned="2" number-rows-spanned="5"><fo:block></fo:block></fo:table-cell>
             </fo:table-row>
                     <fo:table-row>
                         <fo:table-cell border="1pt solid black" padding="3.4pt" font-weight="bold"><fo:block>Date of Final Inspection:</fo:block></fo:table-cell>
                         <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" ><fo:block></fo:block></fo:table-cell> 
+                    </fo:table-row>
+                    <fo:table-row>
+                        <fo:table-cell border="1pt solid black" padding="3.4pt" font-weight="bold"><fo:block>Quantity Produced:</fo:block></fo:table-cell>
+                        <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" ><fo:block>${productionRunData.quantityProduced!}</fo:block></fo:table-cell> 
+                    </fo:table-row>
+                    <fo:table-row>
+                        <fo:table-cell border="1pt solid black" padding="3.4pt" font-weight="bold"><fo:block>Quantity Rejected:</fo:block></fo:table-cell>
+                        <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" ><fo:block>${productionRunData.quantityRejected!}</fo:block></fo:table-cell> 
                     </fo:table-row>
            <fo:table-row>
                         <fo:table-cell border="1pt solid black" padding="3.4pt" font-weight="bold"><fo:block>Inventory No and Date:</fo:block></fo:table-cell>
@@ -310,6 +334,7 @@ under the License.
                 <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" height="1cm"><fo:block></fo:block></fo:table-cell>
                 <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" height="1cm"><fo:block></fo:block></fo:table-cell>
                 <fo:table-cell padding="3.4pt" text-align="center" border="1pt solid black" height="1cm"><fo:block></fo:block></fo:table-cell>
+                
             </fo:table-row>
              <fo:table-row>
                 <fo:table-cell border="1pt solid black" padding="3.4pt" font-weight="bold" text-align="center"><fo:block>ISSUED BY</fo:block></fo:table-cell>

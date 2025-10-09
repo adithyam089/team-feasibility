@@ -150,4 +150,62 @@ under the License.
             <field name="orderDate"></field>
             <field name="submitButton" title="View"><submit/></field>
     </form>
+    <form name="FindProductionJobCard" target="productionSelection" title="" type="single" default-map-name="parameters"
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="workEffortTypeId"><hidden value="PROD_ORDER_HEADER"/></field>
+        <field name="workEffortId" title="${uiLabelMap.ManufacturingProductionRunId}"><text-find/></field>
+        <!-- <field name="currentStatusId" title="${uiLabelMap.CommonStatus}">
+            <drop-down allow-multiple="true">
+                <entity-options entity-name="StatusItem" key-field-name="statusId">
+                    <entity-constraint name="statusTypeId" value="PRODUCTION_RUN"/>
+                </entity-options>
+            </drop-down>
+        </field> -->
+        <field name="productId" title="${uiLabelMap.ProductProductId}"><lookup target-form-name="LookupProduct"/></field>
+        <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><text-find/></field>
+        <field name="estimatedStartDate" title="${uiLabelMap.ManufacturingStartDate}"><date-find/></field>
+        <field name="facilityId" title="${uiLabelMap.ProductFacilityId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Facility" key-field-name="facilityId" description="${facilityName} [${facilityId}]">
+                    <!--<entity-constraint name="facilityTypeId" value="WAREHOUSE"/>-->
+                </entity-options>
+             </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+    </form>
+
+    <form name="ListFindProductionJobCard" list-name="listIt" title="" type="list" paginate-target="productionSelection"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="WorkEffortAndGoods"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+                <field-map field-name="orderBy" value="-createdDate"/>
+            </service>
+        </actions>
+        <row-actions>
+            <entity-one entity-name="Product" value-field="product"/>
+            <entity-one entity-name="Uom" value-field="uom">
+                <field-map field-name="uomId" from-field="product.quantityUomId"/>
+            </entity-one>
+        </row-actions>
+        <field name="workEffortId" title=" " widget-style="buttontext">
+            <hyperlink description="${workEffortId}" target="productionCard" also-hidden="false">
+                <parameter param-name="workEffort" from-field="workEffortId"/>
+            </hyperlink>
+        </field>
+        <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><display/></field>
+        <field name="productId" title="${uiLabelMap.ProductProductId}"><display/></field>
+        <field name="estimatedQuantity" title="${uiLabelMap.ManufacturingQuantity}"><display /></field>
+        <field name="QuantityUom" title="${uiLabelMap.ProductQuantityUom}"><display description="${uom.abbreviation}"></display></field>
+        <field name="currentStatusId" title="${uiLabelMap.CommonStatus}">
+            <display-entity entity-name="StatusItem" key-field-name="statusId"/>
+        </field>
+        <field name="estimatedStartDate" title="${uiLabelMap.ManufacturingStartDate}"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(estimatedStartDate)}"/></field>
+        <field name="createdDate" title="Create Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(createdDate)}"/></field>
+        <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
+        <field name="facilityId" title="${uiLabelMap.ProductFacilityId}"><display/></field>
+    </form>
 </forms>
