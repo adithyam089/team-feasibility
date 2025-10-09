@@ -2433,11 +2433,11 @@ public class ProductionRunServices {
                 }
                 Debug.logInfo("Previous task found: " + workEffortParent, MODULE);
                 if (workEffortParent != null) {
-                    BigDecimal ParrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
-                    if (ParrentquantityRejected == null) {
-                        ParrentquantityRejected = BigDecimal.ZERO;
+                    BigDecimal parrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
+                    if (parrentquantityRejected == null) {
+                        parrentquantityRejected = BigDecimal.ZERO;
                     }
-                    BigDecimal totalQuantityReject = ParrentquantityRejected.add(addQuantityRejected);
+                    BigDecimal totalQuantityReject = parrentquantityRejected.add(addQuantityRejected);
                     workEffortParent.set("quantityRejected", totalQuantityReject);
                 }
                 try {
@@ -2547,11 +2547,11 @@ public class ProductionRunServices {
             }
             Debug.logInfo("Previous task found: " + workEffortParent, MODULE);
             if (workEffortParent != null) {
-                BigDecimal ParrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
-                if (ParrentquantityRejected == null) {
-                    ParrentquantityRejected = BigDecimal.ZERO;
+                BigDecimal parrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
+                if (parrentquantityRejected == null) {
+                    parrentquantityRejected = BigDecimal.ZERO;
                 }
-                BigDecimal totalQuantityReject = ParrentquantityRejected.add(addQuantityRejected);
+                BigDecimal totalQuantityReject = parrentquantityRejected.add(addQuantityRejected);
                 workEffortParent.set("quantityRejected", totalQuantityReject);
             }
             try {
