@@ -21,6 +21,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: 80%;
+  height: 35rem;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
@@ -28,6 +29,7 @@
   z-index: 9999;
   font-family: Arial, sans-serif;
   animation: popupFade 0.3s ease;
+  border:2px solid #0c2d7c;
 }
 
 /* Popup fade-in animation */
@@ -53,15 +55,18 @@
   gap: 20px; /* space between cards */
   overflow-x: auto;
 }
-
+.steps ul::-webkit-scrollbar {          /* Chrome, Safari, Opera */
+  display: none;
+}
 /* Each card step */
 .steps li {
   background: #fff;
+  border:2px solid #0c2d7c;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  padding: 20px;
-  min-width: 120px;
-  text-align: center;
+  padding: 10px;
+  min-width: 23rem;
+  height: 9rem;
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -91,17 +96,7 @@
 }
 
 /* Arrow using CSS */
-.steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  right: -15px;
-  top: 50%;
-  transform: translateY(-50%);
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-left: 15px solid #999;
-  transition: border-left-color 0.3s ease, transform 0.3s ease;
-}
+
 
 /* Arrow hover effect */
 .steps li:hover::after {
@@ -111,8 +106,8 @@
 
 /* Close button */
 .close-btn {
-  text-align: right;
-  margin-top: 20px;
+  text-align: left;
+  margin-top: 8rem;
 }
 
 .close-btn button {
@@ -128,6 +123,22 @@
 .close-btn button:hover {
   background: #c0392b;
 }
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid black;
+  border-bottom: 1.5px solid black;
+  transform: rotate(-45deg);
+  margin-left: -9px; /* overlaps the arrows slightly to remove space */
+}
+.arrow:first-child {
+  margin-left: 0; /* don’t shift the first arrow */
+}
 </style>
 
 <!-- ===== OVERLAY ===== -->
@@ -136,56 +147,69 @@
 <div id="tracePopup">
   <h3 style="text-align:left">Document Trace</h3>
   <ul class="steps">
-    <li>
-      <span class="status">Request</span>    
-      <span class="id">
-      <#if custRequestId??>
-           ${custRequestId}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>
-      <span class="date">
-      <#if custRequestDate??>
-           ${custRequestDate?string("dd/MM/yyyy")}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>
-      <span class="status">
-      <#if statusDescription??>
-           ${statusDescription}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>            
-    </li>
-    <li>
-    <#if linkedQuotes?has_content>
-    <#list linkedQuotes as quote>
-      <span class="status">Quote</span>
-      <span class="id">
-      <#if quote.quoteId??>
-           ${quote.quoteId}
-      </#if>
-      </span>
-      <span class="date">
-      <#if quote.issueDate??>
-           ${(quote.issueDate)?string("dd/MM/yyyy")}
-      </#if>
-      </span> 
-      <span class="status">
-      <#if quote.statusDescription??>
-           ${quote.statusDescription}
-      </#if>
-      </span>
-       </#list>
-       </#if>
-    </li>
+   <#if custRequestId??>
+      <li>
+        <span class="status">Request</span>    
+        <span class="id">
+            ${custRequestId}
+        </span>
+        <span class="date">
+        <#if custRequestDate??>
+            ${custRequestDate?string("dd/MM/yyyy")}
+        <#else>
+          RequestId is not available in this context</p>
+        </#if>
+        </span>
+        <span class="status">
+        <#if statusDescription??>
+            ${statusDescription}
+        <#else>
+          RequestId is not available in this context</p>
+        </#if>
+        </span> 
+                
+      </li>
+      <div class="container">
+      <div class="arrow"></div>
+      <div class="arrow"></div>
+    </div>
+    </#if>
+    
+     <#if linkedQuotes?has_content>
+      <li>
+        <#list linkedQuotes as quote>
+            <span class="status">Quote</span>
+            <span class="id">
+            <#if quote.quoteId??>
+                ${quote.quoteId}
+            </#if>
+            </span>
+            <span class="date">
+            <#if quote.issueDate??>
+                ${(quote.issueDate)?string("dd/MM/yyyy")}
+            </#if>
+            </span> 
+            <span class="status">
+            <#if quote.statusDescription??>
+                ${quote.statusDescription}
+            </#if>
+            </span>
+          </#list>
+        </li>
+        <div class="container">
+          <div class="arrow"></div>
+          <div class="arrow"></div>
+        </div>
+     </#if>
+    
     <li>
       <span class="id">ORD3001</span>
       <span class="status">Order</span>
     </li>
+    <div class="container">
+          <div class="arrow"></div>
+          <div class="arrow"></div>
+        </div>
     <li>
       <span class="id">SHP4001</span>
       <span class="status">Shipment</span>
