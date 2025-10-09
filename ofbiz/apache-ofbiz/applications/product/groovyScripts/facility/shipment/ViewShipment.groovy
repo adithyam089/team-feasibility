@@ -47,7 +47,10 @@ if (shipment) {
 }
 order=from('OrderItemBilling').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
 orderItem=from('OrderItem').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
+context.customerPo=null
+if(orderItem.quoteId){
 context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
+}
 if (order && order.invoiceId) {
     context.invoice = from('Invoice')
                         .where("invoiceId", order.invoiceId)

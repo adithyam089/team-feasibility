@@ -85,10 +85,29 @@ if (invoice) {
 
     invoiceItems = invoice.getRelated("InvoiceItem", null, ["invoiceItemSeqId"], false)
     invoiceItemsConv = []
+    taxdetails=[]
+    itemDetails=[:]
     vatTaxesByType = [:]
     invoiceItems.each { invoiceItem ->
         invoiceItem.amount = invoiceItem.getBigDecimal("amount").multiply(conversionRate).setScale(decimals, rounding)
         invoiceItemsConv.add(invoiceItem)
+        productCategoryMemberList=from('ProductCategoryMember').where('productId',invoiceItem.productId).queryFirst()
+        
+        if(productCategoryMemberList){
+            context.taxautority=from('TaxAuthorityRateProduct').where(['productCategoryId':productCategoryMemberList.productCategoryId,taxAuthorityRateTypeId:"SALES_TAX"]).queryFirst()
+            logInfo('tax' + context.taxautority)
+            def categoryId = productCategoryMemberList.productCategoryId
+            if (categoryId) {
+                def parts = categoryId.split("_")
+                hsnCode = parts.size() > 1 ? parts[1] : categoryId
+            } else {
+                hsnCode = ""
+            }
+        itemDetails.put("hsnCode", hsnCode)
+        itemDetails.put("productId", invoiceItem.productId)
+        taxdetails.add(itemDetails)
+        }
+        
         // get party tax id for VAT taxes: they are required in invoices by EU
         // also create a map with tax grand total amount by VAT tax: it is also required in invoices by UE
         taxRate = invoiceItem.getRelatedOne("TaxAuthorityRateProduct", false)
@@ -113,6 +132,11 @@ if (invoice) {
             }
             vatTaxesByType.put(taxRate.taxAuthorityRateSeqId, vatTaxesByTypeAmount + invoiceItem.amount)
         }
+    }
+    if(taxdetails){
+        context.taxdetails=taxdetails
+    }else{
+        context.taxdetails=null
     }
     context.vatTaxesByType = vatTaxesByType
     context.vatTaxIds = vatTaxesByType.keySet().asList()
@@ -244,3 +268,8 @@ def convertNumberToWords = { long number ->
 
     return words.join(" ")
 }
+
+
+def poAmountLong = invoiceTotal as long
+
+context.amountInWords = convertNumberToWords(poAmountLong)
