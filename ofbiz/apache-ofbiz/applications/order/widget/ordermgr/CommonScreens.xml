@@ -62,6 +62,7 @@ under the License.
             <actions>
                 <set field="custRequestId" from-field="parameters.custRequestId"/>
                 <entity-one entity-name="CustRequest" value-field="custRequest"/>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
@@ -84,6 +85,9 @@ under the License.
                                 </condition>
                                 <widgets>
                                     <label style="h1">${custRequest.custRequestName} [${uiLabelMap.CommonId}:${custRequest.custRequestId}] </label>
+                                                        <platform-specific>
+                            <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                        </platform-specific>
                                 </widgets>
                             </section>
                         </container>
