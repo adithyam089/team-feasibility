@@ -114,22 +114,6 @@
             </#if>
             <#assign description = Static["org.apache.ofbiz.accounting.invoice.InvoiceWorker"].getInvoiceItemDescription(dispatcher, invoiceItem, locale)>
 
-            <#if newShipmentId?? & newShipmentId != currentShipmentId>
-                <#-- the shipment id is printed at the beginning for each
-                     group of invoice items created for the same shipment
-                -->
-                <fo:table-row height="14px">
-                    <fo:table-cell number-columns-spanned="5">
-                            <fo:block></fo:block>
-                       </fo:table-cell>
-                </fo:table-row>
-                <fo:table-row height="14px">
-                   <fo:table-cell number-columns-spanned="5">
-                        <fo:block font-weight="bold"> ${uiLabelMap.ProductShipmentId}: ${newShipmentId}<#if issuedDateTime??> ${uiLabelMap.CommonDate}: ${Static["org.apache.ofbiz.base.util.UtilDateTime"].toDateString(issuedDateTime)}</#if></fo:block>
-                   </fo:table-cell>
-                </fo:table-row>
-                <#assign currentShipmentId = newShipmentId>
-            </#if>
             <#if !isItemAdjustment>
                 <fo:table-row height="14px" space-start=".15in">
                     <fo:table-cell padding="5pt" border-right="0.5pt solid black">
@@ -374,7 +358,7 @@
         
     </fo:table-body>
  </fo:table>
- <fo:block break-after="page"/>
+
  <fo:table table-layout="fixed" border-spacing="3pt" border="0.5pt solid black"  font-size="9pt">
     <fo:table-column column-width="50%"/>
     <fo:table-column column-width="50%"/>

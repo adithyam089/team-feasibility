@@ -219,22 +219,7 @@ under the License.
             </#if>
             <#assign description = Static["org.apache.ofbiz.accounting.invoice.InvoiceWorker"].getInvoiceItemDescription(dispatcher, invoiceItem, locale)>
 
-            <#if newShipmentId?? & newShipmentId != currentShipmentId>
-                <#-- the shipment id is printed at the beginning for each
-                     group of invoice items created for the same shipment
-                -->
-                <fo:table-row height="14px">
-                    <fo:table-cell number-columns-spanned="5">
-                            <fo:block></fo:block>
-                       </fo:table-cell>
-                </fo:table-row>
-                <fo:table-row height="14px">
-                   <fo:table-cell number-columns-spanned="5">
-                        <fo:block font-weight="bold"> ${uiLabelMap.ProductShipmentId}: ${newShipmentId}<#if issuedDateTime??> ${uiLabelMap.CommonDate}: ${Static["org.apache.ofbiz.base.util.UtilDateTime"].toDateString(issuedDateTime)}</#if></fo:block>
-                   </fo:table-cell>
-                </fo:table-row>
-                <#assign currentShipmentId = newShipmentId>
-            </#if>
+            
             <#if !isItemAdjustment>
                 <fo:table-row height="14px" space-start=".15in">
                     <fo:table-cell padding="5pt" border="0.5pt solid black">
@@ -255,9 +240,9 @@ under the License.
                      </#if> 
                     </fo:table-cell>
                      <fo:table-cell padding="5pt" border="0.5pt solid black">
-                     <#if taxautority?has_content>
-                       <fo:block text-align="center">${taxautority.taxPercentage!""} %</fo:block>
-                      </#if> 
+                    
+                       <fo:block text-align="center"> <#if taxautority?has_content>${taxautority.taxPercentage!""} %</#if> </fo:block>
+                      
                     </fo:table-cell>
                       <fo:table-cell padding="5pt" border="0.5pt solid black">
                         <fo:block text-align="center"> <#if invoiceItem.quantity??>${invoiceItem.quantity?string.number}</#if> </fo:block>
