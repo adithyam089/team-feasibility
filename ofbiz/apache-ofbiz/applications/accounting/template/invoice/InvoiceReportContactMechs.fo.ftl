@@ -237,12 +237,12 @@ under the License.
                           <fo:block text-align="center">${hascode.hsnCode!""}</fo:block>
                       </#if>
                      </#list>
+                     <#else>
+                      <fo:block text-align="center"> </fo:block>
                      </#if> 
                     </fo:table-cell>
                      <fo:table-cell padding="5pt" border="0.5pt solid black">
-                    
-                       <fo:block text-align="center"> <#if taxautority?has_content>${taxautority.taxPercentage!""} %</#if> </fo:block>
-                      
+                      <fo:block text-align="center"> <#if taxautority?has_content>${taxautority.taxPercentage!""} %</#if> </fo:block>
                     </fo:table-cell>
                       <fo:table-cell padding="5pt" border="0.5pt solid black">
                         <fo:block text-align="center"> <#if invoiceItem.quantity??>${invoiceItem.quantity?string.number}</#if> </fo:block>
