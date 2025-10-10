@@ -580,6 +580,7 @@ under the License.
                 <set field="titleProperty" value="PageTitleInvoiceAttributes"/>
                 <set field="tabButtonItem" value="invoiceAttributes"/>
                 <set field="invoiceId" from-field="parameters.invoiceId"/>
+                <script location="component://accounting/groovyScripts/invoice/saveDetails.groovy"/>
                 <entity-one entity-name="Invoice" value-field="invoice"/>
                 <entity-and entity-name="InvoiceAttribute" list="invoiceAttributes">
                     <field-map field-name="invoiceId" from-field="invoiceId"/>
@@ -591,9 +592,15 @@ under the License.
                     <decorator-section name="body">
                     <section>
                         <widgets>
+                            <screenlet title="Bank Details">
+                                 <include-form name="BankDetailsDetails" location="component://accounting/widget/InvoiceForms.xml"/>
+                            </screenlet >
+                           <screenlet title="Additional Details">
+                                 <include-form name="EditInvoiceDetails" location="component://accounting/widget/InvoiceForms.xml"/>
+                            </screenlet >
                             <screenlet title="${uiLabelMap.CommonAttributes}">
-                                <include-grid name="InvoiceAttributes" location="component://accounting/widget/InvoiceForms.xml"/>
-                            </screenlet>
+                                 <include-form name="ListInvoiceDetails" location="component://accounting/widget/InvoiceForms.xml"/>
+                            </screenlet >
                         </widgets>
                     </section>
                     </decorator-section>

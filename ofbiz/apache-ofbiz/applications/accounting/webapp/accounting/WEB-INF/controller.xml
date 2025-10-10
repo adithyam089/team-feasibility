@@ -237,6 +237,24 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="invoiceAttributes"/>
     </request-map>
+   <request-map uri="createinvoiceAttributes">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createInvoiceAttribute"/>
+        <response name="success" type="view" value="invoiceAttributes"/>
+        <response name="error" type="view" value="invoiceAttributes"/>
+    </request-map>
+    <request-map uri="updateinvoiceAttributes">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateInvoiceAttribute"/>
+        <response name="success" type="view" value="invoiceAttributes"/>
+        <response name="error" type="view" value="invoiceAttributes"/>
+    </request-map>
+    <request-map uri="deleteinvoiceAttributes">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="deleteInvoiceAttribute"/>
+        <response name="success" type="view" value="invoiceAttributes"/>
+        <response name="error" type="view" value="invoiceAttributes"/>
+    </request-map>
     <request-map uri="invoiceContactMech">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="invoiceContactMech"/>
@@ -2282,6 +2300,10 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="InvoicePDF"/>
     </request-map>
+    <request-map uri="invoiceprofama.pdf">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ProfomaInvoicePDF"/>
+    </request-map>
 
     <request-map uri="printCheck.pdf">
         <!-- security https="true" auth="true"/ -->
@@ -2866,6 +2888,8 @@ under the License.
     <view-map name="InvoicePDF" type="screenfop" page="component://accounting/widget/AccountingPrintScreens.xml#InvoicePDF" content-type="application/pdf" encoding="none"/>
     <view-map name="PrintCheckPDF" type="screenfop" page="component://accounting/widget/AccountingPrintScreens.xml#PrintCheckPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="PrintInvoices" type="screenfop" page="component://accounting/widget/AccountingPrintScreens.xml#PrintInvoices" content-type="application/pdf" encoding="none"/>
+    <view-map name="ProfomaInvoicePDF" type="screenfop" page="component://accounting/widget/AccountingPrintScreens.xml#ProfomaInvoicePDF" content-type="application/pdf" encoding="none"/>
+
 
     <!-- Financial Summary Reports -->
     <view-map name="FinancialSummaryReportOptions" type="screen" page="component://accounting/widget/ReportFinancialSummaryScreens.xml#FinancialSummaryReportOptions"/>

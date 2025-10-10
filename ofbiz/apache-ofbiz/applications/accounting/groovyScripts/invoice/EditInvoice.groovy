@@ -41,6 +41,18 @@ decimals = UtilNumber.getBigDecimalScale("invoice.decimals")
 rounding = UtilNumber.getBigDecimalRoundingMode("invoice.rounding")
 
 if (invoice) {
+    workorder=invoice.referenceNumber
+    if(workorder){
+        context.workorderdetails=from('WorkOrderHeader').where('workOrderId',workorder).queryFirst()
+        logInfo("workOrder" + context.workorderdetails)
+    }
+    attributes=from('InvoiceAttribute').where('invoiceId',invoiceId).queryList()  
+    bankDetails=[:]
+    attributes.each { attribute ->
+        bankDetails.put(attribute.attrName, attribute.attrDescription)
+    }
+    context.bankDetail=bankDetails
+    logInfo('bankDetail' +bankDetails)
     // each invoice of course has two billing addresses, but the one that is relevant for purchase invoices is the PAYMENT_LOCATION of the invoice
     // (ie Accounts Payable address for the supplier), while the right one for sales invoices is the BILLING_LOCATION (ie Accounts Receivable or
     // home of the customer.)
