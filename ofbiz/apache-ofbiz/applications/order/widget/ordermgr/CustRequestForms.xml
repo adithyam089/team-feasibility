@@ -423,6 +423,7 @@ under the License.
         <field name="custRequestItemSeqId"><hidden/></field>
         <field name="custRequestResolutionId"><hidden/></field>
         <field name="supplierId"><hidden/></field>
+        <field name="maximumAmount"><hidden/></field>
         <field use-when="custRequestItem==null" name="statusId">
             <drop-down allow-empty="false" current="first-in-list">
                 <entity-options entity-name="StatusItem">
