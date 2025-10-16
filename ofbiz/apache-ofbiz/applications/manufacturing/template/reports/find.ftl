@@ -195,7 +195,7 @@ under the License.
                 
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
-                <td><input style="height: 3rem;border:none;"/></td>
+                <td>${taskDetail.infoUrl!0}</td>
             </tr>
         </#list>
     </table>

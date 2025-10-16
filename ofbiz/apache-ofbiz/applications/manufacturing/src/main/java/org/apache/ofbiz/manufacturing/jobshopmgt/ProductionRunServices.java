@@ -2357,6 +2357,7 @@ public class ProductionRunServices {
         String comments = (String) context.get("comments");
         String qualityInspect = (String) context.get("inspection");
         String worker = (String) context.get("worker");
+        String rework = (String) context.get("rework");
         Boolean issueRequiredComponents = (Boolean) context.get("issueRequiredComponents");
         Map<GenericPK, Object> componentsLocationMap = UtilGenerics.cast(context.get("componentsLocationMap"));
 
@@ -2377,6 +2378,9 @@ public class ProductionRunServices {
         }
         if (worker == null) {
             worker = "";
+        }
+        if (rework == null) {
+            rework = BigDecimal.ZERO;
         }
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
@@ -2586,6 +2590,7 @@ public class ProductionRunServices {
             serviceContext.put("inspection", qualityInspect);
             serviceContext.put("worker", worker);
             serviceContext.put("infoUrl", comments);
+            serviceContext.put("rework", rework);
             Map<String, Object> serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
