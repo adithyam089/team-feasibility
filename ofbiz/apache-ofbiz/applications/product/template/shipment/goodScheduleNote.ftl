@@ -93,7 +93,7 @@
                     <tr>
                         <td>${req.requirementId!}</td>
                         <td>${req.productId!}</td>
-                        <td><#if req.requirementStartDate??>${req.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
+                        <td><#if req.createdStamp??>${req.createdStamp?string("yyyy-MM-dd HH:mm")}</#if></td>
                           <td><#if req.requiredByDate??>${req.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${req.quantity!}</td> 
                     </tr>
@@ -115,13 +115,14 @@
     <h3><i class="fas fa-boxes"></i> Order Items</h3>
     <table class="table">
         <thead>
-            <tr><th>Item Seq</th><th>Order ID</th><th>Estimated Delivery</th></tr>
+            <tr><th>Item Seq</th><th>Order ID</th><th>Product Id</th><th>Estimated Delivery</th></tr>
         </thead>
         <tbody>
             <#list orderItems as it>
                 <tr>
                     <td>${it.orderItemSeqId!}</td>
                     <td>${it.orderId!}</td>
+                    <td>${it.productId!}</td>
                     <td>${it.estimatedDeliveryDate!}</td>
                 </tr>
             </#list>
@@ -146,7 +147,6 @@
                     <input type="hidden" name="requirementId" value="${req.requirementId!}"/>
                     <input type="hidden" name="productId" value="${req.productId!}"/>
                     <input type="hidden" name="requiredByDate" value="<#if req.requiredByDate??>${req.requiredByDate?string('yyyy-MM-dd\'T\'HH:mm')}</#if>"/>
-                    <input type="hidden" name="requirementStartDate" value="<#if req.requirementStartDate??>${req.requirementStartDate?string('yyyy-MM-dd\'T\'HH:mm')}</#if>"/>
                     <input type="hidden" name="quantity" value="${req.quantity!}"/>
                 </#if>
 
@@ -209,7 +209,6 @@
                     <tr>
                         <td>${note.requirementId!}</td>
                         <td>${note.productId!}</td>
-                        <td><#if note.requirementStartDate??>${note.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td><#if note.requiredByDate??>${note.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${note.orderItemSeqId!}</td>
                         <td>${note.quantity!}</td>
@@ -245,7 +244,6 @@
                     <th>Requirement ID</th>
                     <th>Product ID</th>
                     <th>Requirement Start Date</th>
-                     <th>Required By Date</th>
                     <th>Item Seq</th>
                     <th>Quantity</th>
                     <th>Expected</th>
@@ -259,7 +257,6 @@
                         <td>${note.orderId!}</td>
                         <td>${note.requirementId!}</td>
                         <td>${note.productId!}</td>
-                        <td><#if note.requirementStartDate??>${note.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td><#if note.requiredByDate??>${note.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${note.orderItemSeqId!}</td>
                         <td>${note.quantity!}</td>

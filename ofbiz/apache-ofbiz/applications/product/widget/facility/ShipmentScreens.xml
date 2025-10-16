@@ -638,8 +638,9 @@ under the License.
     <screen name="GoodScheduleNoteScreen">
             <section>
                 <actions>
+                     <script location="component://product/groovyScripts/shipment/goodscheduleNote.groovy"/>
                     <!-- OrderId from URL -->
-            <set field="orderId" from-field="parameters.orderId"/>
+            
 
             <!-- Order header -->
             <entity-one entity-name="OrderHeader" value-field="orderHeader" />
@@ -678,9 +679,10 @@ under the License.
             <set field="requirementId" from-field="parameters.requirementId"/>
 
             <!-- Search Requirement entity -->
-            <entity-condition entity-name="Requirement" list="requirements" >
+            <entity-condition entity-name="RequirementProduct" list="requirements" >
                 <condition-expr field-name="requirementId" from-field="requirementId"/>
             </entity-condition>
+            
 
                 </actions>
 

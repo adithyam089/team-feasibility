@@ -275,6 +275,7 @@ under the License.
                                     <include-form name="ProductionRunTaskInventoryProducedList" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                                   </widgets>
                                 </section>
+                                <include-form name="AddWorkEffortContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                               </container>
                             </widgets>
                           </section>

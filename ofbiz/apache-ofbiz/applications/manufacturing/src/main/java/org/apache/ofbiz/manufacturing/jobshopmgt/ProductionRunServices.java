@@ -2355,6 +2355,8 @@ public class ProductionRunServices {
         BigDecimal addSetupTime = (BigDecimal) context.get("addSetupTime");
         BigDecimal addTaskTime = (BigDecimal) context.get("addTaskTime");
         String comments = (String) context.get("comments");
+        String qualityInspect = (String) context.get("inspection");
+        String worker = (String) context.get("worker");
         Boolean issueRequiredComponents = (Boolean) context.get("issueRequiredComponents");
         Map<GenericPK, Object> componentsLocationMap = UtilGenerics.cast(context.get("componentsLocationMap"));
 
@@ -2369,6 +2371,12 @@ public class ProductionRunServices {
         }
         if (comments == null) {
             comments = "";
+        }
+        if (qualityInspect == null) {
+            qualityInspect = "";
+        }
+        if (worker == null) {
+            worker = "";
         }
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
@@ -2575,6 +2583,9 @@ public class ProductionRunServices {
             serviceContext.put("quantityProduced", totalQuantityProduced);
             serviceContext.put("quantityRejected", totalQuantityRejected);
             serviceContext.put("userLogin", userLogin);
+            serviceContext.put("inspection", qualityInspect);
+            serviceContext.put("worker", worker);
+            serviceContext.put("infoUrl", comments);
             Map<String, Object> serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
