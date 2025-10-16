@@ -190,27 +190,7 @@
             </if-empty>
         </if-not-empty>
         
-        <if-empty field="formInput.formInput.workEffortId">
-            <!-- Get the WorkEffortId from the related CustRequest -->
-            <entity-one entity-name="CustRequest" value-field="custRequest">
-                <field-map field-name="custRequestId" from-field="formInput.formInput.custRequestId"/>
-            </entity-one>
-            <if-not-empty field="custRequest.workEffortId">
-                <set field="context.workEffortId" from-field="custRequest.workEffortId"/>
-            </if-not-empty>
-        </if-empty>
-
-        <!-- If still empty, add error -->
-        <if-empty field="context.workEffortId">
-            <add-error>
-                <fail-message message="Missing Work Effort ID — cannot attach content without linked WorkEffort."/>
-            </add-error>
-        </if-empty>
-
-        <!-- Default WorkEffortContentTypeId if not passed -->
-        <if-empty field="formInput.formInput.workEffortContentTypeId">
-            <set field="context.workEffortContentTypeId" value="TASK_SUB_INFO"/>
-        </if-empty>
+        <set field="context.workEffortId" from-field="formInput.formInput.workEffortId"/>
         <call-map-processor in-map-name="context" out-map-name="custRequestContext">
             <simple-map-processor name="newWorkEffortContent">
                 <process field="contentId">
