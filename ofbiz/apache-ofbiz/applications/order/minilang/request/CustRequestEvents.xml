@@ -226,7 +226,7 @@
         </call-map-processor>
 
         <!-- Create CustRequestContent -->
-        <call-service service-name="createWorkEffortContent" in-map-name="custRequestContext">
+        <call-service service-name="createWorkEffortNewContent" in-map-name="custRequestContext">
             <result-to-field result-name="contentId" field="contentId"/>
         </call-service>
     </simple-method>

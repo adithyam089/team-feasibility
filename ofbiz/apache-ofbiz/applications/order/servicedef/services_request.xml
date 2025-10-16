@@ -245,6 +245,16 @@ under the License.
         <description>Delete a Customer Request Content</description>
         <auto-attributes include="pk" mode="IN" optional="false"/>
     </service>
+    <service name="createWorkEffortNewContent" engine="entity-auto" invoke="create" default-entity-name="WorkEffortContentMange" auth="true">
+        <description>Create a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <override name="fromDate" optional="true" default-value="${date:nowTimestamp()}"/>
+    </service>
+    <service name="deleteWorkEffortNewContent" engine="entity-auto" invoke="delete" default-entity-name="WorkEffortContentMange" auth="true">
+        <description>Delete a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
     <service name="expireCustRequestContent" engine="entity-auto" invoke="expire" default-entity-name="CustRequestContent" auth="true">
         <description>Expire a Customer Request Content</description>
         <auto-attributes include="pk" mode="IN" optional="false"/>

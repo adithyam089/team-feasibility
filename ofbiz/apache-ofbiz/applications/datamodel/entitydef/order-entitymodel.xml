@@ -1912,6 +1912,21 @@ under the License.
         <key-map field-name="contentId"/>
       </relation>
     </entity>
+    <entity entity-name="WorkEffortContentMange" package-name="org.apache.ofbiz.order.request" title="WorkEffor Content">
+      <field name="workEffortId" type="id"></field>
+      <field name="contentId" type="id"></field>
+      <field name="fromDate" type="date-time"></field>
+      <field name="thruDate" type="date-time"></field>
+      <prim-key field="workEffortId"/>
+      <prim-key field="contentId"/>
+      <prim-key field="fromDate"/>
+      <relation type="one" fk-name="CUSTREQ_CNT_CUSTRQ" rel-entity-name="WorkEffort">
+        <key-map field-name="workEffortId"/>
+      </relation>
+      <relation type="one" fk-name="CUSTREQ_CNT_CNT" rel-entity-name="Content">
+        <key-map field-name="contentId"/>
+      </relation>
+    </entity>
     <entity entity-name="CustRequestItem"
             package-name="org.apache.ofbiz.order.request"
             title="Customer Request Item">
