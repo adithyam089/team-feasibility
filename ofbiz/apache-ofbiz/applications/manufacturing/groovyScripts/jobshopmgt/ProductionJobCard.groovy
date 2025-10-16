@@ -19,6 +19,14 @@
  
 import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
 import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.entity.util.EntityUtilProperties
+import java.sql.Timestamp
+import java.util.Calendar
+import org.apache.ofbiz.entity.util.EntityQuery
+import org.apache.ofbiz.service.ServiceUtil
+
 productionRunId = parameters.workEffort
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
@@ -85,6 +93,32 @@ if (productionRunId) {
     logInfo('party changes'+ partyDetail)
     context.partyDetail=partyDetail
     }
+    String masterProductionId = productionRunId
+    logInfo("sub production " + masterProductionId)
+    Set<String> collectedIds = new HashSet<>()
+    collectedIds.add(masterProductionId)
+
+    def findSubProductions
+    findSubProductions = { String parentId ->
+        def assocList = EntityQuery.use(delegator)
+            .from("WorkEffortAssoc")
+            .where([workEffortIdTo: parentId, workEffortAssocTypeId: "WORK_EFF_PRECEDENCY"])
+            .queryList()
+
+        assocList.each { assoc ->
+            def childId = assoc.workEffortIdFrom
+            if (!collectedIds.contains(childId)) {
+                collectedIds.add(childId)
+                findSubProductions(childId)
+            }
+        }
+    }
+
+    // Start recursion
+    findSubProductions(masterProductionId)
+    logInfo("sub production " + collectedIds)
+    context.listProduction=collectedIds
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
+

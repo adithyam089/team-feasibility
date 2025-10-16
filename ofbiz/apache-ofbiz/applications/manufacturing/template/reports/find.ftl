@@ -302,4 +302,10 @@ under the License.
 <div class="printButton">
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
 </div>
+<div style="margin-top:5rem;">
+    <h2>List Of Associate Production</h2>
+    <#list listProduction as production>
+         <a href="productionCard?workEffort=${production}" ><button >Open - ${production}</button></a>
+    </#list>
+</div>
 </div>
