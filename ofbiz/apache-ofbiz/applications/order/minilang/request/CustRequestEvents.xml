@@ -190,14 +190,15 @@
             </if-empty>
         </if-not-empty>
         
-        <set field="context.custRequestId" from-field="formInput.formInput.custRequestId"/>
+        <set field="context.workEffortId" from-field="formInput.formInput.workEffortId"/>
+        <set field="context.workEffortContentTypeId" from-field="formInput.formInput.workEffortContentTypeId"/>
         <call-map-processor in-map-name="context" out-map-name="custRequestContext">
-            <simple-map-processor name="newCustRequestContent">
+            <simple-map-processor name="newWorkEffortContent">
                 <process field="contentId">
                     <copy to-field="contentId"/>
                 </process>
-                <process field="custRequestId">
-                    <copy to-field="custRequestId"/>
+                <process field="workEffortId">
+                    <copy to-field="workEffortId"/>
                 </process>
                 <process field="fromDate">
                     <copy to-field="fromDate"/>
