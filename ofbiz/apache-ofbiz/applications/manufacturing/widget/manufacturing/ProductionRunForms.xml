@@ -1042,7 +1042,7 @@ under the License.
         <field name="submitButton" title="${uiLabelMap.CommonAdd}" widget-style="smallSubmit"><submit/></field>
     </form>
     <form name="AddWorkEffortContent" type="upload" default-map-name="content"
-        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkEffortContent?workEffortId=${parameters.workEffortId}">
+        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkEffortContentTask?productionRunId=${productionRunId}">
         <actions>
             <set field="workEffortId" from-field="parameters.workEffortId"/>
             <entity-one entity-name="StatusItem" value-field="currentStatus" auto-field-map="false">
