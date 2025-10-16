@@ -733,12 +733,13 @@ public class ShoppingCartServices {
         String currency = quote.getString("currencyUomId");
         GenericValue custRequest = null;
         try {
-            custRequest = EntityQuery.use(delegator).from("CustRequest").where("custRequestId", quoteItemRequirement.getString("custRequestId")).queryOne();
+            custRequest = EntityQuery.use(delegator).from("CustRequest").where("custRequestId", 
+                    quoteItemRequirement.getString("custRequestId")).queryOne();
         } catch (GenericEntityException e) {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
-        String requirementId=custRequest.getString("requirementId");
+        String requirementId = custRequest.getString("requirementId");
         // create the cart
         ShoppingCart cart = new ShoppingCart(delegator, productStoreId, locale, currency);
         // set shopping cart type
@@ -942,7 +943,7 @@ public class ShoppingCartServices {
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
                 // attach additional item information
-                if(!requirementId.isEmpty()){
+                if(!requirementId.isEmpty()) {
                     cartItem.setRequirementId(requirementId);
                 }
                 cartItem.setItemComment(quoteItem.getString("comments"));
