@@ -1045,7 +1045,6 @@ under the License.
         focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkEffortContentTask?productionRunId=${productionRunId}">
         <actions>
             <set field="workEffortId" from-field="parameters.workEffortId"/>
-            <set field="workEffortContentTypeId" value="TASK_SUB_INFO"/>
             <entity-one entity-name="StatusItem" value-field="currentStatus" auto-field-map="false">
                 <field-map field-name="statusId" from-field="content.statusId"/>
             </entity-one>
@@ -1053,7 +1052,7 @@ under the License.
                 <field-map field-name="dataResourceId" from-field="content.dataResourceId"/>
             </entity-one>
         </actions>
-        <field name="workEffortId" map-name="parameters"><hidden/></field>
+        <field name="workEffortId"><hidden value="${routingTaskId}"/></field>
         <field name="contentId" title="Existing Content Id">
             <hidden/>
         </field>
