@@ -733,7 +733,7 @@ public class ShoppingCartServices {
         String currency = quote.getString("currencyUomId");
         GenericValue custRequest = null;
         try {
-            custRequest = EntityQuery.use(delegator).from("CustRequest").where("custRequestId", 
+            custRequest = EntityQuery.use(delegator).from("CustRequest").where("custRequestId",
                     quoteItemRequirement.getString("custRequestId")).queryOne();
         } catch (GenericEntityException e) {
             Debug.logError(e, MODULE);
@@ -943,7 +943,7 @@ public class ShoppingCartServices {
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
                 // attach additional item information
-                if(!requirementId.isEmpty()) {
+                if (!requirementId.isEmpty()) {
                     cartItem.setRequirementId(requirementId);
                 }
                 cartItem.setItemComment(quoteItem.getString("comments"));
