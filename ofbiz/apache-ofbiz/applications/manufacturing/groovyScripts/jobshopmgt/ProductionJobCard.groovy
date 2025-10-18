@@ -94,30 +94,37 @@ if (productionRunId) {
     context.partyDetail=partyDetail
     }
     String masterProductionId = productionRunId
-    logInfo("sub production " + masterProductionId)
-    Set<String> collectedIds = new HashSet<>()
-    collectedIds.add(masterProductionId)
+logInfo("Master production: " + masterProductionId)
 
-    def findSubProductions
-    findSubProductions = { String parentId ->
-        def assocList = EntityQuery.use(delegator)
-            .from("WorkEffortAssoc")
-            .where([workEffortIdTo: parentId, workEffortAssocTypeId: "WORK_EFF_PRECEDENCY"])
-            .queryList()
+Set<String> collectedIds = new HashSet<>()
+collectedIds.add(masterProductionId)
 
-        assocList.each { assoc ->
-            def childId = assoc.workEffortIdFrom
-            if (!collectedIds.contains(childId)) {
-                collectedIds.add(childId)
-                findSubProductions(childId)
-            }
+def findRelatedProductions
+findRelatedProductions = { String parentId ->
+    // Find both parent → child and child → parent relationships
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where(EntityCondition.makeCondition([
+            EntityCondition.makeCondition("workEffortIdTo", EntityOperator.EQUALS, parentId),
+            EntityCondition.makeCondition("workEffortIdFrom", EntityOperator.EQUALS, parentId)
+        ], EntityOperator.OR))
+        .queryList()
+
+    assocList.each { assoc ->
+        // Include both directions
+        def relatedId = assoc.workEffortIdFrom == parentId ? assoc.workEffortIdTo : assoc.workEffortIdFrom
+        if (!collectedIds.contains(relatedId)) {
+            collectedIds.add(relatedId)
+            findRelatedProductions(relatedId)
         }
     }
+}
 
-    // Start recursion
-    findSubProductions(masterProductionId)
-    logInfo("sub production " + collectedIds)
-    context.listProduction=collectedIds
+// Start recursion
+findRelatedProductions(masterProductionId)
+
+logInfo("All related productions: " + collectedIds)
+context.listProduction = collectedIds
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)

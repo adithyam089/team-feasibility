@@ -391,7 +391,9 @@ under the License.
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>
         <field name="actualSetupMillis" title="${uiLabelMap.ManufacturingTaskActualSetupMillis}" ><display/></field>
         <field name="actualMilliSeconds" title="${uiLabelMap.ManufacturingTaskActualMilliSeconds}" ><display/></field>
+        <field name="quantityToProduced" title="Quantity To Product" ><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}" ><display/></field>
+        <field name="rework" title="Rework" ><display/></field>
         <field name="startLink" title=" " widget-style="smallSubmit" use-when="&quot;${startTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
             <hyperlink description="${uiLabelMap.ManufacturingStartProductionRunTask}" target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
@@ -413,14 +415,14 @@ under the License.
             </hyperlink>
         </field>
         <field name="declareLink" title=" " widget-style="smallSubmit" use-when="&quot;PRUN_RUNNING&quot;.equals(&quot;${currentStatusId}&quot;)">
-            <hyperlink description="${uiLabelMap.ManufacturingDeclareProductionRunTask}" target="ProductionRunDeclaration" also-hidden="false">
+            <hyperlink description="${groovy:(rework != null &amp;&amp; rework > 0) ? 'Rework' : uiLabelMap.ManufacturingDeclareProductionRunTask}"  target="ProductionRunDeclaration" also-hidden="false">
                 <parameter param-name="actionForm" value="EditRoutingTask"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>
         </field>
         <field name="completeLink" title=" " widget-style="smallSubmit" use-when="&quot;${completeTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
-            <hyperlink description="${uiLabelMap.ManufacturingCompleteProductionRunTask}" target="changeProductionRunTaskStatus" also-hidden="false">
+            <hyperlink  description="${groovy:(rework != null &amp;&amp; rework > 0 ) ? 'Proceed without Rework' : uiLabelMap.ManufacturingCompleteProductionRunTask}"  target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
                 <parameter param-name="change" value="it"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
@@ -513,6 +515,13 @@ under the License.
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}"><display/></field>
         <field name="addQuantityProduced" title="${uiLabelMap.ManufacturingAddQuantityProduced}"><text/></field>
         <field name="rework" title="Rework Quantity"><text/></field>
+        <field name="reworkStatus" title="Rework Status">
+            <drop-down allow-empty="false">
+                <option key="N" description="Not Yet Started"/>
+                <option key="Y" description="Pending"/>
+                <option key="N" description="Completed"/>
+            </drop-down>
+        </field>
         <field name="quantityRejected" title="${uiLabelMap.ManufacturingQuantityRejected}"><display/></field>
         <field name="addQuantityRejected" title="${uiLabelMap.ManufacturingAddQuantityRejected}"><text/></field>
         <field name="comments" title="${uiLabelMap.ManufacturingComments}"><textarea cols="60" rows="6"/></field>

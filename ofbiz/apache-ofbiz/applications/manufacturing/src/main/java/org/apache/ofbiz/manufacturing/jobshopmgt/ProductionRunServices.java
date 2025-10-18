@@ -976,10 +976,18 @@ public class ProductionRunServices {
             if (quantityRejected == null) {
                 quantityRejected = BigDecimal.ZERO;
             }
+            BigDecimal rework = theTask.getBigDecimal("rework");
+            if (rework == null) {
+                rework = BigDecimal.ZERO;
+            }
             BigDecimal totalQuantity = quantityProduced.add(quantityRejected);
             BigDecimal diffQuantity = quantityToProduce.subtract(totalQuantity);
             Debug.logInfo("task one total: " + totalQuantity, MODULE);
             Debug.logInfo("task one difference: " + diffQuantity, MODULE);
+            if (rework.compareTo(BigDecimal.ZERO) > 0) {
+                quantityProduced = quantityProduced.subtract(rework);
+                Debug.logInfo("Rework found, adjusted quantityProduced: " + quantityProduced, MODULE);
+            }
             if (diffQuantity.compareTo(BigDecimal.ZERO) > 0) {
                 quantityProduced = quantityProduced.add(diffQuantity);
                 if (workEffortPrevious != null) {
@@ -2357,7 +2365,8 @@ public class ProductionRunServices {
         String comments = (String) context.get("comments");
         String qualityInspect = (String) context.get("inspection");
         String worker = (String) context.get("worker");
-        String rework = (String) context.get("rework");
+        BigDecimal rework = (BigDecimal) context.get("rework");
+        Debug.logInfo(" rework: " + rework, MODULE);
         Boolean issueRequiredComponents = (Boolean) context.get("issueRequiredComponents");
         Map<GenericPK, Object> componentsLocationMap = UtilGenerics.cast(context.get("componentsLocationMap"));
 
@@ -2382,6 +2391,7 @@ public class ProductionRunServices {
         if (rework == null) {
             rework = BigDecimal.ZERO;
         }
+        Debug.logInfo(" rework: " + rework, MODULE);
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));

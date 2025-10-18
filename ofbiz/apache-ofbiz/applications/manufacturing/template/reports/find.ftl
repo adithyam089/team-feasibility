@@ -156,7 +156,7 @@ under the License.
     <h1></h1>
     <table class="mytable">
         <tr>
-            <th colspan="12">ROUTING TASKS</th>
+            <th colspan="13">ROUTING TASKS</th>
         </tr>
         <tr>
             <th>Seq No</th>
@@ -170,6 +170,7 @@ under the License.
             <th>ACTUAL COMPLETION TIME</th>
             <th>PRODUCE QUANTITY</th>
             <th>REJECT QUANTITY</th>
+            <th>REWORK</th>
             <th>QC REMARKS</th>
         </tr>
         <#list productionRunRoutingTasks as taskDetail>
@@ -195,6 +196,7 @@ under the License.
                 
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
+                <td>${taskDetail.rework!0}</td>
                 <td>${taskDetail.infoUrl!0}</td>
             </tr>
         </#list>
