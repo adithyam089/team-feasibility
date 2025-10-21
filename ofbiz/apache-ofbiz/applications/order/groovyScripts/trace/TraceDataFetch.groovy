@@ -1,143 +1,380 @@
-import org.apache.ofbiz.entity.Delegator
-import org.apache.ofbiz.entity.GenericValue
-import org.apache.ofbiz.base.util.UtilValidate
+import org.apache.ofbiz.entity.*
+import org.apache.ofbiz.entity.condition.*
+import org.apache.ofbiz.base.util.*
 import org.apache.ofbiz.base.util.Debug
 
-// Debug log prefix
 def module = "TraceDataFetch"
 
-// Input parameters
+// Input parameters — user can provide any one
 def custRequestId = parameters.custRequestId ?: context.custRequestId
-def quotes = []
-def quoteItemList = []
-def workOrders = []
-def orderDetails = [:]
+def quoteId       = parameters.quoteId ?: context.quoteId
+def workOrderId   = parameters.workOrderId ?: context.workOrderId
+def orderId       = parameters.orderId ?: context.orderId
+def shipmentId    = parameters.shipmentId ?: context.shipmentId
 
-// Validate input
-if (UtilValidate.isNotEmpty(custRequestId)) {
-    def custRequest = delegator.findOne("CustRequest", [custRequestId: custRequestId], false)
+// Output container
+def traceResult = [
+    custRequest : null,
+    quotes      : [],
+    orders      : [],
+    shipments   : [],
+    workOrders  : []
+]
 
-    if (custRequest) {
-        // Basic CustRequest fields
-        def statusId = custRequest.get("statusId")
-        def custRequestDate = custRequest.get("custRequestDate")
+// ---------- Helper Methods ----------
+def fetchCustRequest(id) { id ? delegator.findOne("CustRequest", [custRequestId: id], false) : null }
+def fetchQuote(id)       { id ? delegator.findOne("Quote", [quoteId: id], false) : null }
+def fetchOrder(id)       { id ? delegator.findOne("OrderHeader", [orderId: id], false) : null }
+def fetchShipment(id)    { id ? delegator.findOne("Shipment", [shipmentId: id], false) : null }
+def fetchWorkOrder(id)   { id ? delegator.findOne("WorkOrderHeader", [workOrderId: id], false) : null }
 
-        // Related StatusItem
-        def statusItem = custRequest.getRelatedOne("StatusItem", false)
-        def statusDescription = statusItem ? statusItem.get("description") : "Unknown"
+def getStatusDesc(entity) {
+    if (!entity) return "Unknown"
+    def statusItem = entity.getRelatedOne("StatusItem", false)
+    return statusItem ? statusItem.description : "Unknown"
+}
 
-        // Add to context
-        context.statusId = statusId
-        context.custRequestDate = custRequestDate
-        context.statusDescription = statusDescription
+def getStatusDescfromDb(entity) {
+        def statusDesc = ""
+        if (entity.statusId) {
+            statusDesc = from("StatusItem")
+                .where("statusId", entity.statusId)
+                .queryOne()
+        }
+    return statusDesc ? statusDesc.description : "Unknown"
+}
 
-        logInfo("CustRequest [${custRequestId}] -> Status: ${statusId} (${statusDescription}), Date: ${custRequestDate}")
+def fetchWorkOrdersForQuotes(quoteIds) {
+    if (UtilValidate.isEmpty(quoteIds)) return []
+    def workOrders = from("WorkOrderHeader")
+        .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+        .queryList()
 
-        // Find related QuoteItem records
-        quoteItemList = delegator.findByAnd("QuoteItem", [custRequestId: custRequestId], null, false)
-
-        if (UtilValidate.isNotEmpty(quoteItemList)) {
-            quoteItemList.each { item ->
-                def quote = item.getRelatedOne("Quote", false)
-
-                if (quote) {
-                    def quoteData = [
-                        quoteId   : quote.quoteId,
-                        issueDate : quote.issueDate,
-                        statusId  : quote.statusId
-                    ]
-
-                    // Quote Status
-                    def tempStatusItem = quote.getRelatedOne("StatusItem", false)
-                    quoteData.statusDescription = tempStatusItem ? tempStatusItem.get("description") : "Unknown"
-
-                    // Linked OrderItem
-                    def orderItem = from("OrderItem")
-                        .where("quoteId", quote.quoteId)
-                        .queryFirst()
-
-                    logInfo("OrderItem for Quote [${quote.quoteId}]: ${orderItem}")
-
-                    if (orderItem) {
-                        quoteData.correspondingPoId = orderItem.correspondingPoId
-                        quoteData.orderId = orderItem.orderId
-                    }
-
-                    // Linked OrderHeader (if present)
-                    if (orderItem && orderItem.orderId) {
-                        def orderHeader = from("OrderHeader")
-                            .where("orderId", orderItem.orderId)
-                            .queryOne()
-
-                        if (orderHeader) {
-                            def orderType = orderHeader.getRelatedOne("OrderType", false)
-                            def orderTypeDesc = orderType ? orderType.get("description") : "Unknown"
-
-                            def orderStatusItem = orderHeader.getRelatedOne("StatusItem", false)
-                            def statusDesc = orderStatusItem ? orderStatusItem.get("description") : "Unknown"
-
-                            orderDetails = [
-                                orderId          : orderHeader.orderId,
-                                orderTypeId      : orderHeader.orderTypeId,
-                                orderTypeDesc    : orderTypeDesc,
-                                orderDate        : orderHeader.orderDate,
-                                statusId         : orderHeader.statusId,
-                                statusDescription: statusDesc
-                            ]
-
-                            context.orderDetails = orderDetails
-                            logInfo("Order [${orderHeader.orderId}] -> ${orderDetails}")
-                        } else {
-                            logWarning("No OrderHeader found for orderId: ${orderItem.orderId}")
-                        }
-                    }
-
-                    // Linked WorkOrderHeader(s)
-                    workOrders = []
-                    def workOrderHeaders = from("WorkOrderHeader")
-                        .where("quoteId", quote.quoteId)
-                        .queryList()
-
-                    if (UtilValidate.isNotEmpty(workOrderHeaders)) {
-                        workOrderHeaders.each { workOrderHeader ->
-                            def workOrderStatusItem = from("StatusItem")
-                                .where("statusId", workOrderHeader.statusId)
-                                .queryOne()
-
-                            def workOrderData = [
-                                workOrderId       : workOrderHeader.workOrderId,
-                                workOrderDate     : workOrderHeader.workOrderDate ?: workOrderHeader.issueDate,
-                                statusId          : workOrderHeader.statusId,
-                                statusDescription : workOrderStatusItem ? workOrderStatusItem.description : "Unknown"
-                            ]
-
-                            workOrders.add(workOrderData)
-                        }
-
-                        context.workOrders = workOrders
-                        logInfo("WorkOrders for Quote [${quote.quoteId}]: ${workOrders}")
-                    } else {
-                        logInfo("No WorkOrderHeader found for Quote [${quote.quoteId}]")
-                    }
-
-                    // Add complete quote data to list
-                    quotes.add(quoteData)
-                } else {
-                    logWarning("No Quote found for QuoteItem [${item.quoteItemSeqId}]")
-                }
-            }
-
-            context.linkedQuotes = quotes
-            logInfo("CustRequest [${custRequestId}] linked to Quotes: ${quotes*.quoteId} -> ${quotes}")
-        } else {
-            logInfo("No QuoteItems found for CustRequest [${custRequestId}]")
+    return workOrders.collect { wo ->
+        def statusDesc = ""
+        if (wo.statusId) {
+            statusDesc = from("StatusItem")
+                .where("statusId", wo.statusId)
+                .queryOne()
         }
 
-    } else {
-        logWarning("No CustRequest found for ID: ${custRequestId}")
+        return [
+            workOrderId       : wo.workOrderId,
+            quoteId           : wo.quoteId,
+            workOrderDate     : wo.workOrderDate ?: wo.issueDate,
+            statusId          : wo.statusId,
+            statusDesc : statusDesc? statusDesc.description : "Unknown"
+        ]
+    }
+}
+
+// ---------- Determine Entry Point ----------
+
+// 🟢 CASE 1: Start from CustRequest
+if (UtilValidate.isNotEmpty(custRequestId)) {
+    def cr = fetchCustRequest(custRequestId)
+    if (cr) {
+        traceResult.custRequest = [
+            custRequestId   : cr.custRequestId,
+            custRequestDate : cr.custRequestDate,
+            statusId        : cr.statusId,
+            statusDesc      : getStatusDesc(cr)
+        ]
+
+        // CustRequest → QuoteItem → Quote
+        def quoteItems = from("QuoteItem").where("custRequestId", custRequestId).queryList()
+        def quoteIds = quoteItems.collect { it.quoteId }.unique()
+        traceResult.quotes = quoteIds.collect { qid ->
+            def q = fetchQuote(qid)
+            q ? [
+                quoteId   : q.quoteId,
+                issueDate : q.issueDate,
+                statusId  : q.statusId,
+                statusDesc: getStatusDesc(q)
+            ] : null
+        }.findAll { it }
+
+        // Quotes → Orders
+        def orderItems = from("OrderItem")
+            .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+            .queryList()
+        def orderIds = orderItems.collect { it.orderId }.unique()
+        traceResult.orders = orderIds.collect { oid ->
+            def o = fetchOrder(oid)
+            o ? [
+                orderId   : o.orderId,
+                orderType : o.orderTypeId,
+                orderDate : o.orderDate,
+                statusId  : o.statusId,
+                statusDesc: getStatusDesc(o)
+            ] : null
+        }.findAll { it }
+
+        // Orders → Shipments
+        def shipments = from("Shipment")
+    .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, orderIds))
+    .queryList()
+        traceResult.shipments = shipments.collect {
+            [
+                shipmentId           : it.shipmentId,
+                estimatedShipDate    : it.estimatedShipDate,
+                estimatedArrivalDate : it.estimatedArrivalDate,
+                shipmentTypeId       : it.shipmentTypeId,
+                statusId             : it.statusId,
+                statusDesc           : getStatusDescfromDb(it)
+            ]
+        }
+
+order=from('OrderItemBilling').where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds)).queryFirst()
+context.customerPo=from('customerPoRecord').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
+if (order && order.invoiceId) {
+    context.invoice = from('Invoice')
+                        .where("invoiceId", order.invoiceId)
+                        .queryFirst()
+}        
+    logInfo("Invoice ${context.invoice} ${context.customerPo}")
+
+        // Quotes → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+    }
+
+// 🟡 CASE 2: Start from Quote
+} else if (UtilValidate.isNotEmpty(quoteId)) {
+    def q = fetchQuote(quoteId)
+    if (q) {
+        traceResult.quotes << [
+            quoteId   : q.quoteId,
+            issueDate : q.issueDate,
+            statusId  : q.statusId,
+            statusDesc: getStatusDesc(q)
+        ]
+
+        // Quote → CustRequest via QuoteItem
+        def qi = from("QuoteItem").where("quoteId", quoteId).queryFirst()
+        if (qi?.custRequestId) {
+            def cr = fetchCustRequest(qi.custRequestId)
+            if (cr) traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+        }
+
+        // Quote → Orders
+        def orderItems = from("OrderItem").where("quoteId", quoteId).queryList()
+        def orderIds = orderItems.collect { it.orderId }.unique()
+        traceResult.orders = orderIds.collect { oid ->
+            def o = fetchOrder(oid)
+            o ? [
+                orderId   : o.orderId,
+                orderType : o.orderTypeId,
+                orderDate : o.orderDate,
+                statusId  : o.statusId,
+                statusDesc: getStatusDesc(o)
+            ] : null
+        }.findAll { it }
+
+        // Orders → Shipments
+        def shipments = from("Shipment")
+    .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, orderIds))
+    .queryList()
+        traceResult.shipments = shipments.collect {
+            [
+                shipmentId           : it.shipmentId,
+                estimatedShipDate    : it.estimatedShipDate,
+                estimatedArrivalDate : it.estimatedArrivalDate,
+                shipmentTypeId       : it.shipmentTypeId,
+                statusId             : it.statusId,
+                statusDesc           : getStatusDescfromDb(it)
+            ]
+        }
+
+        // Quote → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes([quoteId])
+    }
+
+// 🟠 CASE 3: Start from WorkOrder
+} else if (UtilValidate.isNotEmpty(workOrderId)) {
+    def wo = fetchWorkOrder(workOrderId)
+    if (wo) {
+        traceResult.workOrders << [
+            workOrderId       : wo.workOrderId,
+            quoteId           : wo.quoteId,
+            workOrderDate     : wo.workOrderDate ?: wo.issueDate,
+            statusId          : wo.statusId,
+            statusDesc        : getStatusDescfromDb(wo)
+        ]
+
+        // WorkOrder → Quote
+        if (wo.quoteId) {
+            def q = fetchQuote(wo.quoteId)
+            if (q) traceResult.quotes << [
+                quoteId   : q.quoteId,
+                issueDate : q.issueDate,
+                statusId  : q.statusId,
+                statusDesc: getStatusDesc(q)
+            ]
+
+            // Quote → CustRequest
+            def qi = from("QuoteItem").where("quoteId", wo.quoteId).queryFirst()
+            if (qi?.custRequestId) {
+                def cr = fetchCustRequest(qi.custRequestId)
+                if (cr) traceResult.custRequest = [
+                    custRequestId   : cr.custRequestId,
+                    custRequestDate : cr.custRequestDate,
+                    statusId        : cr.statusId,
+                    statusDesc      : getStatusDesc(cr)
+                ]
+            }
+
+            // Quote → Orders
+            def orderItems = from("OrderItem").where("quoteId", wo.quoteId).queryList()
+            def orderIds = orderItems.collect { it.orderId }.unique()
+            traceResult.orders = orderIds.collect { oid ->
+                def o = fetchOrder(oid)
+                o ? [
+                    orderId   : o.orderId,
+                    orderType : o.orderTypeId,
+                    orderDate : o.orderDate,
+                    statusId  : o.statusId,
+                    statusDesc: getStatusDesc(o)
+                ] : null
+            }.findAll { it }
+
+            // Orders → Shipments
+            def shipments = from("Shipment")
+                .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, orderIds))
+                .queryList()
+            traceResult.shipments = shipments.collect {
+                [
+                    shipmentId           : it.shipmentId,
+                    estimatedShipDate    : it.estimatedShipDate,
+                    estimatedArrivalDate : it.estimatedArrivalDate,
+                    shipmentTypeId       : it.shipmentTypeId,
+                    statusId             : it.statusId,
+                    statusDesc           : getStatusDescfromDb(it)
+                ]
+            }
+        }
+    }
+
+// 🔵 CASE 4: Start from Order
+} else if (UtilValidate.isNotEmpty(orderId)) {
+    def o = fetchOrder(orderId)
+    if (o) {
+        traceResult.orders << [
+            orderId   : o.orderId,
+            orderType : o.orderTypeId,
+            orderDate : o.orderDate,
+            statusId  : o.statusId,
+            statusDesc: getStatusDesc(o)
+        ]
+
+        // Order → Quote
+        def orderItems = from("OrderItem").where("orderId", orderId).queryList()
+        def quoteIds = orderItems.collect { it.quoteId }.unique()
+        traceResult.quotes = quoteIds.collect { qid ->
+            def q = fetchQuote(qid)
+            q ? [
+                quoteId   : q.quoteId,
+                issueDate : q.issueDate,
+                statusId  : q.statusId,
+                statusDesc: getStatusDesc(q)
+            ] : null
+        }.findAll { it }
+
+        // Quote → CustRequest
+        def qi = from("QuoteItem")
+    .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+    .queryFirst()
+        if (qi?.custRequestId) {
+            def cr = fetchCustRequest(qi.custRequestId)
+            if (cr) traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+        }
+
+        // Order → Shipment
+        def shipments = from("Shipment")
+    .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, [orderId]))
+    .queryList()
+        traceResult.shipments = shipments.collect {
+            [
+                shipmentId           : it.shipmentId,
+                estimatedShipDate    : it.estimatedShipDate,
+                estimatedArrivalDate : it.estimatedArrivalDate,
+                shipmentTypeId       : it.shipmentTypeId,
+                statusId             : it.statusId,
+                statusDesc           : getStatusDescfromDb(it)
+            ]
+        }
+
+        // Quote → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+    }
+
+// 🔵 CASE 4: Start from Shipment
+} else if (UtilValidate.isNotEmpty(shipmentId)) {
+    def s = fetchShipment(shipmentId)
+    if (s) {
+        traceResult.shipments << [
+            shipmentId           : s.shipmentId,
+            estimatedShipDate    : s.estimatedShipDate,
+            estimatedArrivalDate : s.estimatedArrivalDate,
+            shipmentTypeId       : s.shipmentTypeId,
+            statusId             : s.statusId,
+            statusDesc           : getStatusDescfromDb(s)
+        ]
+
+        // Shipment → Order
+        def o = fetchOrder(s.primaryOrderId)
+        if (o) traceResult.orders << [
+            orderId   : o.orderId,
+            orderType : o.orderTypeId,
+            orderDate : o.orderDate,
+            statusId  : o.statusId,
+            statusDesc: getStatusDesc(o)
+        ]
+
+        // Order → Quote
+        def orderItems = from("OrderItem").where("orderId", s.primaryOrderId).queryList()
+        def quoteIds = orderItems.collect { it.quoteId }.unique()
+        traceResult.quotes = quoteIds.collect { qid ->
+            def q = fetchQuote(qid)
+            q ? [
+                quoteId   : q.quoteId,
+                issueDate : q.issueDate,
+                statusId  : q.statusId,
+                statusDesc: getStatusDesc(q)
+            ] : null
+        }.findAll { it }
+
+        // Quote → CustRequest
+        def qi = from("QuoteItem")
+    .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+    .queryFirst()
+        if (qi?.custRequestId) {
+            def cr = fetchCustRequest(qi.custRequestId)
+            if (cr) traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+        }
+
+        // Quote → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
     }
 
 } else {
-    logWarning("Missing custRequestId parameter!")
+    logWarning("No valid parameter! Expected one of: custRequestId, quoteId, orderId, shipmentId")
 }
 
+// ---------- Final Output ----------
+context.traceResult = traceResult
+logInfo("TraceResult => ${traceResult}")

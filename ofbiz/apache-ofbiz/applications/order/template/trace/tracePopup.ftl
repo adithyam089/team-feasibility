@@ -1,7 +1,32 @@
+<!-- <a href="javascript:void(0);" onclick="openTracePopup();" class="trace-link">View Trace</a> -->
 
-<a href="javascript:void(0);" onclick="openTracePopup();" class="trace-link">View Trace</a>
 <style>
-/* ===== BACKDROP OVERLAY ===== */
+  /* Container to ensure proper alignment */
+  .trace-container {
+      text-align: right; /* Aligns button to the right */
+      margin-bottom: 10px; /* Optional spacing */
+  }
+
+  .trace-link {
+      display: inline-flex;        
+      align-items: center;         /* Vertically center */
+      padding: 6px 12px;
+      background-color: lightgrey;  /* Button color */
+      color: black;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+  }
+
+  .trace-link:hover {
+      border: 2px solid #ffffff; 
+      background-color: #0c2d7c;; 
+      color: white;              
+  }
+
+/* ===== OVERLAY ===== */
 #traceOverlay {
   display: none;
   position: fixed;
@@ -9,105 +34,145 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+  background: rgba(0, 0, 0, 0.5);
   z-index: 9998;
 }
 
-/* ===== POPUP CARD ===== */
+/* ===== POPUP CONTAINER ===== */
 #tracePopup {
   display: none;
   position: fixed;
-  top: 20%;
+  top: 5%;
   left: 50%;
   transform: translateX(-50%);
-  width: 80%;
-  height: 35rem;
+  width: 90%;
+  max-width: 1200px;
+  max-height: 90vh;        /* Limit popup height to viewport */
+  overflow-y: auto;        /* Enable vertical scrolling */
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  padding: 20px;
+  padding: 25px;
   z-index: 9999;
   font-family: Arial, sans-serif;
   animation: popupFade 0.3s ease;
-  border:2px solid #0c2d7c;
+  border: 2px solid #0c2d7c;
 }
 
-/* Popup fade-in animation */
 @keyframes popupFade {
-  from { opacity: 0; transform: translate(-50%, -30%); }
+  from { opacity: 0; transform: translate(-50%, -20%); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
-/* Title */
+/* ===== HEADING ===== */
 #tracePopup h3 {
-  text-align: center;
   margin-bottom: 20px;
-  color: #333;
+  color: #0c2d7c;
+  font-weight: 600;
 }
 
-/* Horizontal step container */
+/* ===== HORIZONTAL STEPS CONTAINER ===== */
 .steps {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  list-style: none;
-  padding: 0;
-  gap: 20px; /* space between cards */
+  gap: 20px;
   overflow-x: auto;
+  scroll-behavior: smooth;
 }
-.steps ul::-webkit-scrollbar {          /* Chrome, Safari, Opera */
-  display: none;
+
+.steps::-webkit-scrollbar {
+  height: 8px;
 }
-/* Each card step */
-.steps li {
+.steps::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+/* ===== CARD (each step) ===== */
+.step-card {
   background: #fff;
-  border:2px solid #0c2d7c;
+  border: 2px solid #0c2d7c;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  padding: 10px;
-  min-width: 23rem;
-  height: 9rem;
+  padding: 12px;
+  min-width: 200px;
+  max-height: 18rem;
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-right: 5px;
 }
 
-/* Step ID */
-.steps li span.id {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 5px;
-  font-size: 16px;
-  color: #333;
-}
-
-/* Step status */
-.steps li span.status {
-  display: block;
-  font-size: 14px;
-  color: #777;
-}
-
-/* Hover effect for cards */
-.steps li:hover {
-  transform: translateY(-5px);
+.step-card:hover {
+  transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.2);
   background: #f4fdf6;
 }
 
-/* Arrow using CSS */
-
-
-/* Arrow hover effect */
-.steps li:hover::after {
-  color: #4CAF50;
-  transform: translateY(-50%) scale(1.2);
+.step-card.active {
+  border-color: #4CAF50;
+  background: #e9f9ee;
 }
 
-/* Close button */
+/* ===== CONTENT INSIDE STEP ===== */
+.step-card .title {
+  font-weight: bold;
+  font-size: 16px;
+  color: #0c2d7c;
+  margin-bottom: 5px;
+}
+
+.step-card .sub-item {
+  border-top: 1px solid #e6e6e6;
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+.step-card .sub-item span {
+  display: block;
+  font-size: 13px;
+  color: #444;
+}
+
+.quotes-container {
+  display: flex;               /* Makes items horizontal */
+  gap: 20px;                   /* Space between cards */
+  flex-wrap: wrap;             /* Wrap to next line if needed */
+  margin: 10px 0;
+}
+
+.pdf-link {
+  margin-top: 5px;
+}
+.pdf-btn {
+  color: #007bff;
+  font-size: 13px;
+  text-decoration: none;
+}
+.pdf-btn:hover {
+  text-decoration: underline;
+}
+
+/* ===== ARROWS BETWEEN CARDS ===== */
+.arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #0c2d7c;
+  border-bottom: 2px solid #0c2d7c;
+  transform: rotate(-45deg);
+  align-self: center;
+  margin: 0 -5px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.arrow.flipped {
+  transform: rotate(135deg);
+}
+
+/* ===== CLOSE BUTTON ===== */
 .close-btn {
-  text-align: left;
-  margin-top: 8rem;
+  text-align: center;
+  margin-top: 25px;
 }
 
 .close-btn button {
@@ -123,196 +188,244 @@
 .close-btn button:hover {
   background: #c0392b;
 }
-.container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.arrow {
-  width: 20px;
-  height: 20px;
-  border-right: 1.5px solid black;
-  border-bottom: 1.5px solid black;
-  transform: rotate(-45deg);
-  margin-left: -9px; /* overlaps the arrows slightly to remove space */
-}
-.arrow:first-child {
-  margin-left: 0; /* don’t shift the first arrow */
-}
 </style>
 
-<!-- ===== OVERLAY ===== -->
-<div id="traceOverlay"></div>
+<div class="trace-container">
+    <a href="javascript:void(0);" onclick="openTracePopup();" class="trace-link">
+        Trace
+    </a>
+</div>
 
+<!-- ===== POPUP ===== -->
+<div id="traceOverlay"></div>
 <div id="tracePopup">
-  <h3 style="text-align:left">Document Trace</h3>
-  <ul class="steps">
-<<<<<<< HEAD
-    <li>
-      <span class="status">Request</span>    
-      <span class="id">
-      <#if custRequestId??>
-           ${custRequestId}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>
-      <span class="date">
-      <#if custRequestDate??>
-           ${custRequestDate?string("dd/MM/yyyy")}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>
-      <span class="status">
-      <#if statusDescription??>
-           ${statusDescription}
-      <#else>
-         RequestId is not available in this context</p>
-      </#if>
-      </span>            
-    </li>
-    <#if linkedQuotes?has_content>
-    <#list linkedQuotes as quote>    
-    <li>
-      <span class="status">Quote</span>
-      <span class="id">
-      <#if quote.quoteId??>
-           ${quote.quoteId}
-      </#if>
-      </span>
-      <span class="date">
-      <#if quote.issueDate??>
-           ${(quote.issueDate)?string("dd/MM/yyyy")}
-      </#if>
-      </span> 
-      <span class="status">
-      <#if quote.statusDescription??>
-           ${quote.statusDescription}
-      </#if>
-      </span>
-    </li>
-       </#list>
-       </#if>
-    <#if workOrders?has_content>
-    <#list workOrders as workorder>    
-    <li>
-      <span class="status">Work Order</span>
-      <span class="id">
-      <#if workorder.workOrderId??>
-           ${workorder.workOrderId}
-      </#if>
-      </span>
-      <span class="date">
-      <#if workorder.workOrderDate??>
-           ${(workorder.workOrderDate)?string("dd/MM/yyyy")}
-      </#if>
-      </span> 
-      <span class="status">
-      <#if workorder.statusDescription??>
-           ${workorder.statusDescription}
-      </#if>
-      </span>
-    </li>
-       </#list>
-       </#if>
-    <#if orderDetails?has_content>
-    <#list orderDetails as orderdetail>    
-    <li>
-      <span class="status">${orderdetail.orderTypeDesc}</span>
-      <span class="id">
-      <#if orderdetail.orderId??>
-           ${orderdetail.orderId}
-      </#if>
-      </span>
-      <span class="date">
-      <#if orderdetail.orderDate??>
-           ${(orderdetail.orderDate)?string("dd/MM/yyyy")}
-      </#if>
-      </span> 
-      <span class="status">
-      <#if orderdetail.statusDescription??>
-           ${orderdetail.statusDescription}
-      </#if>
-      </span>
-    </li>
-       </#list>
-       </#if>             
-=======
-   <#if custRequestId??>
-      <li>
-        <span class="status">Request</span>    
-        <span class="id">
-            ${custRequestId}
-        </span>
-        <span class="date">
-        <#if custRequestDate??>
-            ${custRequestDate?string("dd/MM/yyyy")}
-        <#else>
-          RequestId is not available in this context</p>
-        </#if>
-        </span>
-        <span class="status">
-        <#if statusDescription??>
-            ${statusDescription}
-        <#else>
-          RequestId is not available in this context</p>
-        </#if>
-        </span> 
-                
-      </li>
-      <div class="container">
-      <div class="arrow"></div>
-      <div class="arrow"></div>
-    </div>
+  <h3>Document Trace</h3>
+  <div class="steps">
+
+    <!-- REQUEST -->
+    <#if traceResult.custRequest??>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Request</div>
+        <div class="sub-item">
+          <#if traceResult.custRequest.custRequestId??>
+            <span>${traceResult.custRequest.custRequestId}</span>
+          </#if>
+          <#if traceResult.custRequest.custRequestDate??>
+            <span>${traceResult.custRequest.custRequestDate?string("dd/MM/yyyy")}</span>
+          </#if>
+          <#if traceResult.custRequest.statusDesc??>
+            <span>${traceResult.custRequest.statusDesc}</span>
+          </#if>
+        </div>
+          <a href="<@ofbizUrl>ViewRequest?custRequestId=${traceResult.custRequest.custRequestId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>
+      </div>
     </#if>
-    
-     <#if linkedQuotes?has_content>
-      <li>
-        <#list linkedQuotes as quote>
-            <span class="status">Quote</span>
-            <span class="id">
+
+    <!-- QUOTES -->
+    <#if traceResult.quotes?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list traceResult.quotes as quote>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Quotes</div>
+          <div class="sub-item">
             <#if quote.quoteId??>
-                ${quote.quoteId}
+              <span>${quote.quoteId}</span>
             </#if>
-            </span>
-            <span class="date">
             <#if quote.issueDate??>
-                ${(quote.issueDate)?string("dd/MM/yyyy")}
+              <span>${quote.issueDate?string("dd/MM/yyyy")}</span>
             </#if>
-            </span> 
-            <span class="status">
-            <#if quote.statusDescription??>
-                ${quote.statusDescription}
+            <#if quote.statusDesc??>
+              <span>${quote.statusDesc}</span>
             </#if>
-            </span>
-          </#list>
-        </li>
-        <div class="container">
-          <div class="arrow"></div>
-          <div class="arrow"></div>
+             <#if quote.correspondingPoId??>
+              <span>${quote.correspondingPoId}</span>
+            </#if> 
+             <#if traceResult.orders.correspondingPoId??>
+              <span>${traceResult.orders.correspondingPoId}</span>
+            </#if>                      
+          </div>
+          <a href="<@ofbizUrl>ViewQuote?quoteId=${quote.quoteId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>
+      </div>
+       </#list>
+      </div>
+    </#if>
+
+    <!-- WORK ORDERS -->
+    <#if traceResult.workOrders?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list traceResult.workOrders as workorder>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Work Orders</div>
+          <div class="sub-item">
+            <#if workorder.workOrderId??>
+              <span>${workorder.workOrderId}</span>
+            </#if>
+            <#if workorder.workOrderDate??>
+              <span>${workorder.workOrderDate?string("dd/MM/yyyy")}</span>
+            </#if>
+            <#if workorder.statusDesc??>
+              <span>${workorder.statusDesc}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl>ViewWorkOrder?workOrderId=${workorder.workOrderId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>          
+      </div>
+        </#list>
+          </div>
+    </#if>
+
+    <!-- ORDERS -->
+    <#if traceResult.orders?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list traceResult.orders as orderdetail>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Orders</div>
+          <div class="sub-item">
+            <#if orderdetail.orderId??>
+              <span>${orderdetail.orderId}</span>
+            </#if>
+            <#if orderdetail.orderDate??>
+              <span>${orderdetail.orderDate?string("dd/MM/yyyy")}</span>
+            </#if>
+            <#if orderdetail.statusDesc??>
+              <span>${orderdetail.statusDesc}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl>orderview?orderId=${orderdetail.orderId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>            
+     </div>
+        </#list>
+                      </div>
+    </#if>
+
+     <!-- Add PDF Print Link for approved sales orders -->
+    <#if traceResult.orders?has_content>
+        <#list traceResult.orders as orderdetail>
+        <#if (orderdetail.statusId?? && orderdetail.statusId == "ORDER_APPROVED") && (orderdetail.orderType?? && orderdetail.orderType == "SALES_ORDER")>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <div class="step-card" onclick="selectStep(this)">
+         <div class="title">Pick Sheet</div>
+          <div class="pdf-link">
+            <a href="javascript:document.PrintOrderPickSheet_${orderdetail.orderId}.submit()"
+               class="pdf-btn">
+              ${orderdetail.orderId}(PDF)
+            </a>
+            <form name="PrintOrderPickSheet_${orderdetail.orderId}"
+                  method="post"
+                  action="<@ofbizUrl>orderPickSheet.pdf</@ofbizUrl>"
+                  target="_BLANK"
+                  style="display:none;">
+              <input type="hidden" name="facilityId" value="${storeFacilityId!}"/>
+              <input type="hidden" name="orderId" value="${orderdetail.orderId!}"/>
+              <input type="hidden" name="maxNumberOfOrdersToPrint" value="1"/>
+            </form>
+          </div>
         </div>
-     </#if>
-    
->>>>>>> 1c0ef659d7342e1db236637a74023da8a4542c40
-    <li>
-      <span class="id">ORD3001</span>
-      <span class="status">Order</span>
-    </li>
-    <div class="container">
-          <div class="arrow"></div>
-          <div class="arrow"></div>
         </div>
-    <li>
-      <span class="id">SHP4001</span>
-      <span class="status">Shipment</span>
-    </li>
-  </ul>
+        </#if>
+        </#list>
+    </#if>
+
+    <!-- SHIPMENTS -->
+    <#if traceResult.shipments?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list traceResult.shipments as shipmentdetail>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Shipments</div>
+          <div class="sub-item">
+            <#if shipmentdetail.shipmentId??>
+              <span>${shipmentdetail.shipmentId}</span>
+            </#if>
+            <#if shipmentdetail.estimatedReadyDate??>
+              <span>${shipmentdetail.estimatedReadyDate?string("dd/MM/yyyy")}</span>
+            </#if>
+            <#if shipmentdetail.statusId??>
+              <span>${shipmentdetail.statusId}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl>ViewShipment?shipmentId=${shipmentdetail.shipmentId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>           
+          </div>
+        </#list>
+      </div>
+
+
+    <#list traceResult.shipments as shipmentdetail>
+    <#if (shipmentdetail.shipmentTypeId?? && shipmentdetail.shipmentTypeId == "SALES_SHIPMENT")>    
+    <div class="arrow"></div>
+  <div class="quotes-container">
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Packing Slip</div>
+        <!-- ✅ Add Packing Slip PDF link here -->
+        <#if shipmentdetail.shipmentId??>
+          <div class="pdf-link">
+            <a href="<@ofbizUrl>PackingSlip.pdf?shipmentId=${shipmentdetail.shipmentId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              ${shipmentdetail.shipmentId}(PDF)
+            </a>
+          </div>
+        </#if>
+      </div>
+  </div>
+    </#if>  
+    </#list>
+
+
+    <#list traceResult.shipments as shipmentdetail>
+    <#if (shipmentdetail.shipmentTypeId?? && shipmentdetail.shipmentTypeId == "SALES_SHIPMENT")> 
+    <div class="arrow"></div>
+  <div class="quotes-container">
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Delivery Challan</div>
+        <!-- ✅ Add Packing Slip PDF link here -->
+        <#if shipmentdetail.shipmentId??>
+          <div class="pdf-link">
+            <a href="<@ofbizUrl>ShipmentManifest.pdf?shipmentId=${shipmentdetail.shipmentId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              ${shipmentdetail.shipmentId}(PDF)
+            </a>
+          </div>
+        </#if>
+      </div>
+  </div>
+    </#if>
+    </#list>
+
+</#if>
+
+
+  </div>
+
+
+
   <div class="close-btn">
     <button onclick="closeTracePopup()">Close</button>
   </div>
 </div>
-
 
 <script>
 function openTracePopup() {
@@ -322,5 +435,18 @@ function openTracePopup() {
 function closeTracePopup() {
   document.getElementById('traceOverlay').style.display = 'none';
   document.getElementById('tracePopup').style.display = 'none';
+}
+
+/* === Selection and Arrow Flip === */
+function selectStep(el) {
+  const allSteps = document.querySelectorAll('.step-card');
+  const arrows = document.querySelectorAll('.arrow');
+  allSteps.forEach(s => s.classList.remove('active'));
+  arrows.forEach(a => a.classList.remove('flipped'));
+  el.classList.add('active');
+  const index = Array.from(allSteps).indexOf(el);
+  if (index > 0 && arrows[index - 1]) {
+    arrows[index - 1].classList.add('flipped');
+  }
 }
 </script>

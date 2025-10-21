@@ -1400,6 +1400,23 @@ under the License.
     <response name="error" type="view" value="GoodScheduleNoteScreen"/>
      </request-map>
      <request-map uri="createGoodScheduleNote"> <security auth="true"/><response name="success" type="view" value="GoodScheduleNote"/></request-map>
+
+    <!-- request mappings of order details for trace option-->
+
+    <request-map uri="orderPickSheet.pdf">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="printPickSheets"/>
+        <response name="success" type="view" value="OrderPickSheetPDF"/>
+        <response name="error" type="view" value="orderview"/>
+    </request-map>
+   <request-map uri="ViewRequest"><security https="true" auth="true"/><response name="success" type="view" value="ViewRequest"/></request-map>
+    <request-map uri="ViewQuote"><security https="true" auth="true"/><response name="success" type="view" value="ViewQuote"/></request-map>
+    <request-map uri="ViewWorkOrder"><security https="true" auth="true"/><response name="success" type="view" value="ViewWorkOrder"/></request-map>
+    <request-map uri="orderview">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="orderview"/>
+    </request-map>
+
     <!-- View Mappings -->
     <view-map name="main" type="screen" page="component://product/widget/facility/FacilityScreens.xml#FindFacility"/>
 
@@ -1519,6 +1536,12 @@ under the License.
     <!-- end of view mappings -->
      <view-map name="GoodScheduleNote"  type="screen"  page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
     <view-map name="GoodsScheduleNoteScreen" type="screen" page="component://facility/widget/GoodsScheduleNoteScreens.xml#GoodsScheduleNoteScreen"/>
+
+    <view-map name="OrderPickSheetPDF" type="screenfop" page="component://product/widget/facility/FacilityScreens.xml#PrintPickSheets.fo" content-type="application/pdf" encoding="none"/>
+    <view-map name="ViewRequest" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#ViewRequest"/>
+    <view-map name="ViewQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ViewQuote"/>
+    <view-map name="ViewWorkOrder" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ViewWorkOrder"/>
+    <view-map name="orderview" type="screen" page="component://order/widget/ordermgr/OrderViewScreens.xml#OrderHeaderView"/>
 
 
 </site-conf>
