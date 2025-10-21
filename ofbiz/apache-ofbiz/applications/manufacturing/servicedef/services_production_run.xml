@@ -337,6 +337,9 @@ under the License.
         <attribute name="addSetupTime" type="BigDecimal" mode="IN" optional="true"/>
         <attribute name="addTaskTime" type="BigDecimal" mode="IN" optional="true"/>
         <attribute name="comments" type="String" mode="IN" optional="true"/>
+        <attribute name="rework" type="BigDecimal" mode="IN" optional="true"/>
+        <attribute name="inspection" type="String" mode="IN" optional="true"/>
+         <attribute name="worker" type="String" mode="IN" optional="true"/>
         <attribute name="issueRequiredComponents" type="Boolean" mode="IN" optional="true"/>
         <attribute name="componentsLocationMap" mode="IN" type="Map" optional="true"/>
     </service>

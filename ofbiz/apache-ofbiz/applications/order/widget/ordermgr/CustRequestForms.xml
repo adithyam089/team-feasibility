@@ -195,6 +195,12 @@ under the License.
                 <parameter param-name="custRequestItemSeqId"/>
             </hyperlink>
         </field>
+         <field name="deleteLink" >
+            <hyperlink description="${uiLabelMap.CommonDelete}" target="deleterequestitem">
+                <parameter param-name="custRequestId"/>
+                <parameter param-name="custRequestItemSeqId"/>
+            </hyperlink>
+        </field>
     </form>
     <form name="OverviewRequestItems" extends="ListRequestItems">
         <field name="priority"><ignored/></field>
@@ -293,12 +299,7 @@ under the License.
         <field name="custRequestId"><hidden/></field>
         <field name="communicationEventId"><hidden value="${communicationEvent.communicationEventId}"/></field>
         <field name="communication" title="CommunicationId" position="1">
-            <drop-down allow-empty="true">
-                <option key="" description="Select the ID"/>
-                <entity-options description="${communicationEventId}" entity-name="CommunicationEvent" key-field-name="communicationEventId" >
-                     
-                </entity-options>
-            </drop-down>
+            <hidden/>
         </field>
         <field name="custRequestTypeId" required-field="true">
             <drop-down allow-empty="false">
@@ -368,7 +369,23 @@ under the License.
             <lookup target-form-name="LookupPartyName" default-value="${communicationEvent.partyIdFrom}"/>
         </field>
         <field name="fulfillContactMechId">
-            <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/>
+            <!-- <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/> -->
+             <hidden/>
+        </field>
+        <field name="custEstimatedMilliSeconds">
+             <hidden/>
+        </field>
+        <field name="custSequenceNum">
+             <hidden/>
+        </field>
+        <field name="reason">
+             <hidden/>
+        </field>
+        <field name="billed">
+             <hidden/>
+        </field>
+        <field name="webSiteId">
+             <hidden/>
         </field>
         <field name="currencyUomId" required-field="true" title="${uiLabelMap.CommonCurrency}">
             <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
@@ -406,6 +423,7 @@ under the License.
         <field name="custRequestItemSeqId"><hidden/></field>
         <field name="custRequestResolutionId"><hidden/></field>
         <field name="supplierId"><hidden/></field>
+        <field name="maximumAmount"><hidden/></field>
         <field use-when="custRequestItem==null" name="statusId">
             <drop-down allow-empty="false" current="first-in-list">
                 <entity-options entity-name="StatusItem">
@@ -686,13 +704,13 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <!--field name="mimeTypeId" >
+        <field name="mimeTypeId" >
             <drop-down allow-empty="false">
                 <entity-options entity-name="MimeType" key-field-name="mimeTypeId"/>
             </drop-down>
-        </field-->
+        </field>
         <field name="dataResourceName" title="${uiLabelMap.CommonUpload}" required-field="true"><file/></field>
-       <!-- <field name="dataCategoryId" use-when="dataResource==null">
+       <field name="dataCategoryId" use-when="dataResource==null">
             <drop-down allow-empty="false">
                 <entity-options description="${categoryName}" entity-name="DataCategory" key-field-name="dataCategoryId"/>
             </drop-down>
@@ -705,7 +723,7 @@ under the License.
                 </entity-options>
                 <entity-options description="${categoryName}" entity-name="DataCategory" key-field-name="dataCategoryId"/>
             </drop-down>
-            </field>-->
+            </field>
         <field name="contentIdFrom" title="${uiLabelMap.ContentParentContentId}"><lookup target-form-name="LookupDetailContentTree"/></field>
         <field name="createButton"><submit button-type="button"/></field>
     </form>

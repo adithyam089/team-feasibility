@@ -292,7 +292,7 @@ under the License.
             <condition>
                     <not><if-empty field="invoice.invoiceId"/></not>
             </condition>
-            <link target="invoice.pdf" target-window="_BLANK">
+            <link target="invoiceprofama.pdf" target-window="_BLANK">
                 <parameter param-name="invoiceId" from-field="invoice.invoiceId"/>
                 <parameter param-name="title" value="Proforma Invoice"/>
             </link>

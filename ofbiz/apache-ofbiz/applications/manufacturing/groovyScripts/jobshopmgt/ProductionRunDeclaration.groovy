@@ -102,6 +102,7 @@ if (productionRunId) {
         routingTaskId = parameters.routingTaskId
         
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
+            context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             Map routingTaskData = routingTask.getAllFields()
             routingTaskData.estimatedSetupMillis = routingTask.getDouble("estimatedSetupMillis")

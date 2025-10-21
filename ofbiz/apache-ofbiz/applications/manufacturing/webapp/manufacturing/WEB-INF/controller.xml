@@ -882,7 +882,17 @@ under the License.
     </request-map>
     <request-map uri="LookupFacilityLocation"><security auth="true" https="true"/><response name="success" type="view" value="LookupFacilityLocation"/></request-map>
     <request-map uri="LookupFixedAsset"><security auth="true" https="true"/><response name="success" type="view" value="LookupFixedAsset"/></request-map>
-
+    
+    <request-map uri="createWorkEffortContentTask">
+        <security auth="true" https="true"/>
+        <event type="simple" invoke="createWorkEffortContent" path="component://order/minilang/request/CustRequestEvents.xml"/>
+        <response name="success" type="request-redirect" value="ProductionRunDeclaration">
+            <redirect-parameter name="productionRunId"/>
+        </response>
+         <response name="error" type="request-redirect" value="ProductionRunDeclaration">
+            <redirect-parameter name="productionRunId" />
+        </response>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->

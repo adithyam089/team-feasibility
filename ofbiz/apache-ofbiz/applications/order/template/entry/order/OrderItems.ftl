@@ -92,14 +92,14 @@ under the License.
               <tr>
                 <td align="right">
                   <div style="font-size: xx-small;">
-                    <b><i>${uiLabelMap.OrderAdjustment}</i>:</b> <b>${localOrderReadHelper.getAdjustmentType(orderItemAdjustment)}</b>&nbsp;
-                    <#if orderItemAdjustment.description?has_content>: ${StringUtil.wrapString(orderItemAdjustment.get("description",locale))}</#if>
+                    <b><i>${uiLabelMap.OrderAdjustment}</i>:</b> <b></b>&nbsp;
+                  
 
                     <#if "SALES_TAX" == orderItemAdjustment.orderAdjustmentTypeId>
                       <#if orderItemAdjustment.primaryGeoId?has_content>
                         <#assign primaryGeo = orderItemAdjustment.getRelatedOne("PrimaryGeo", true)/>
                         <#if primaryGeo.geoName?has_content>
-                            <b>${uiLabelMap.OrderJurisdiction}:</b> ${primaryGeo.geoName} [${primaryGeo.abbreviation!}]
+                            <b>Goods And Serive Tax:</b> ${primaryGeo.geoName} [${primaryGeo.abbreviation!}]
                         </#if>
                         <#if orderItemAdjustment.secondaryGeoId?has_content>
                           <#assign secondaryGeo = orderItemAdjustment.getRelatedOne("SecondaryGeo", true)/>
@@ -149,7 +149,7 @@ under the License.
             <td align="right" nowrap="nowrap"><div><#if orderShippingTotal??><@ofbizCurrency amount=orderShippingTotal isoCode=currencyUomId/></#if></div></td>
           </tr>
           <tr>
-            <td align="right" colspan="4"><div><b>${uiLabelMap.OrderSalesTax}</b></div></td>
+            <td align="right" colspan="4"><div><b>GST</b></div></td>
             <td align="right" nowrap="nowrap"><div><#if orderTaxTotal??><@ofbizCurrency amount=orderTaxTotal isoCode=currencyUomId/></#if></div></td>
           </tr>
 

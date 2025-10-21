@@ -721,10 +721,25 @@ public class ShoppingCartServices {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
+        GenericValue quoteItemRequirement = null;
+        try {
+            quoteItemRequirement = EntityQuery.use(delegator).from("QuoteItem").where("quoteId", quoteId).queryFirst();
+        } catch (GenericEntityException e) {
+            Debug.logError(e, MODULE);
+            return ServiceUtil.returnError(e.getMessage());
+        }
         // initial require cart info
         String productStoreId = quote.getString("productStoreId");
         String currency = quote.getString("currencyUomId");
-
+        GenericValue custRequest = null;
+        try {
+            custRequest = EntityQuery.use(delegator).from("CustRequest").where("custRequestId",
+                    quoteItemRequirement.getString("custRequestId")).queryOne();
+        } catch (GenericEntityException e) {
+            Debug.logError(e, MODULE);
+            return ServiceUtil.returnError(e.getMessage());
+        }
+        String requirementId = custRequest.getString("requirementId");
         // create the cart
         ShoppingCart cart = new ShoppingCart(delegator, productStoreId, locale, currency);
         // set shopping cart type
@@ -928,6 +943,9 @@ public class ShoppingCartServices {
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
                 // attach additional item information
+                if (!requirementId.isEmpty()) {
+                    cartItem.setRequirementId(requirementId);
+                }
                 cartItem.setItemComment(quoteItem.getString("comments"));
                 cartItem.setQuoteId(quoteItem.getString("quoteId"));
                 cartItem.setQuoteItemSeqId(quoteItem.getString("quoteItemSeqId"));

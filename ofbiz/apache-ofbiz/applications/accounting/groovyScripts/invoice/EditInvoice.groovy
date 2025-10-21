@@ -41,6 +41,18 @@ decimals = UtilNumber.getBigDecimalScale("invoice.decimals")
 rounding = UtilNumber.getBigDecimalRoundingMode("invoice.rounding")
 
 if (invoice) {
+    workorder=invoice.referenceNumber
+    if(workorder){
+        context.workorderdetails=from('WorkOrderHeader').where('workOrderId',workorder).queryFirst()
+        logInfo("workOrder" + context.workorderdetails)
+    }
+    attributes=from('InvoiceAttribute').where('invoiceId',invoiceId).queryList()  
+    bankDetails=[:]
+    attributes.each { attribute ->
+        bankDetails.put(attribute.attrName, attribute.attrDescription)
+    }
+    context.bankDetail=bankDetails
+    logInfo('bankDetail' +bankDetails)
     // each invoice of course has two billing addresses, but the one that is relevant for purchase invoices is the PAYMENT_LOCATION of the invoice
     // (ie Accounts Payable address for the supplier), while the right one for sales invoices is the BILLING_LOCATION (ie Accounts Receivable or
     // home of the customer.)
@@ -85,10 +97,29 @@ if (invoice) {
 
     invoiceItems = invoice.getRelated("InvoiceItem", null, ["invoiceItemSeqId"], false)
     invoiceItemsConv = []
+    taxdetails=[]
+    itemDetails=[:]
     vatTaxesByType = [:]
     invoiceItems.each { invoiceItem ->
         invoiceItem.amount = invoiceItem.getBigDecimal("amount").multiply(conversionRate).setScale(decimals, rounding)
         invoiceItemsConv.add(invoiceItem)
+        productCategoryMemberList=from('ProductCategoryMember').where('productId',invoiceItem.productId).queryFirst()
+        
+        if(productCategoryMemberList){
+            context.taxautority=from('TaxAuthorityRateProduct').where(['productCategoryId':productCategoryMemberList.productCategoryId,taxAuthorityRateTypeId:"SALES_TAX"]).queryFirst()
+            logInfo('tax' + context.taxautority)
+            def categoryId = productCategoryMemberList.productCategoryId
+            if (categoryId) {
+                def parts = categoryId.split("_")
+                hsnCode = parts.size() > 1 ? parts[1] : categoryId
+            } else {
+                hsnCode = ""
+            }
+        itemDetails.put("hsnCode", hsnCode)
+        itemDetails.put("productId", invoiceItem.productId)
+        taxdetails.add(itemDetails)
+        }
+        
         // get party tax id for VAT taxes: they are required in invoices by EU
         // also create a map with tax grand total amount by VAT tax: it is also required in invoices by UE
         taxRate = invoiceItem.getRelatedOne("TaxAuthorityRateProduct", false)
@@ -113,6 +144,11 @@ if (invoice) {
             }
             vatTaxesByType.put(taxRate.taxAuthorityRateSeqId, vatTaxesByTypeAmount + invoiceItem.amount)
         }
+    }
+    if(taxdetails){
+        context.taxdetails=taxdetails
+    }else{
+        context.taxdetails=null
     }
     context.vatTaxesByType = vatTaxesByType
     context.vatTaxIds = vatTaxesByType.keySet().asList()
@@ -244,3 +280,8 @@ def convertNumberToWords = { long number ->
 
     return words.join(" ")
 }
+
+
+def poAmountLong = invoiceTotal as long
+
+context.amountInWords = convertNumberToWords(poAmountLong)

@@ -133,7 +133,7 @@ under the License.
         <field position="2" name="dueDate"><display description="${groovy:if(invoice.get(&quot;dueDate&quot;)!=null)return(invoice.getString(&quot;dueDate&quot;).substring(0,10));}"/></field>
         <field position="1" name="total"><display description="${total}" type="currency" currency="${invoice.currencyUomId}"/></field>
         <field position="2" name="paidDate"><display description="${groovy:if(invoice.get(&quot;paidDate&quot;)!=null)return(invoice.getString(&quot;paidDate&quot;).substring(0,10));}"/></field>
-        <field position="1" name="referenceNumber" title="${uiLabelMap.FormFieldTitle_referenceNum}"><display/></field>
+        <field position="1" name="referenceNumber" title="Work Order No"><display/></field>
         <field name="currencyUomId"><hidden/></field>
     </form>
     <grid name="InvoiceAttributes" list-name="invoiceAttributes" paginate-target="invoiceAttributes"
@@ -375,7 +375,7 @@ under the License.
         </field>
         <field position="2" name="recurrenceInfoId"><text size="10"/></field>
         <field position="1" name="invoiceMessage"><text size="100"/></field>
-        <field position="1" name="referenceNumber"><text/></field>
+        <field position="1" name="referenceNumber" title="Work Order No"><text/></field>
         <!--field position="2" name="invoiceAmount" use-when="invoiceId!=null"><display/></field-->
         <field position="1" name="updateButton" widget-style="smallSubmit" use-when="invoice!=null&amp;&amp;invoice.getString(&quot;statusId&quot;).equals(&quot;INVOICE_IN_PROCESS&quot;)">
             <submit button-type="button"/>
@@ -757,4 +757,54 @@ under the License.
         <field name="partyIdFrom"><ignored/></field>
         <field name="partyIdTo"><ignored/></field>
     </grid>
+    <form name="EditInvoiceDetails" type="single" target="createinvoiceAttributes"
+         header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-service service-name="createInvoiceAttribute"/>
+        <field name="invoiceId"><hidden/></field>
+        <field name="attrName" title="Title">
+            <drop-down allow-empty="false">
+                <option key="paymentTerms" description="Payment Terms"/>
+                <option key="dispatchthrough" description="Dispatch through"/>
+                <option key="dateofDispatch" description="Date &amp; Time of Dispatch of goods"/>
+            </drop-down>
+        </field>
+        <field name="attrDescription" title="Descritption"></field>
+        <field name="attrValue"><hidden/></field> <field name="submitButton" title="${uiLabelMap.CommonCreate}"><submit button-type="button"/></field>
+    </form>
+    <form name="BankDetailsDetails" type="single" target="invoiceAttributes"
+         header-row-style="header-row" default-table-style="basic-table">
+        <field name="invoiceId"><hidden /></field>
+        <field name="attr"><hidden value="ACCOUNTING"/></field>
+        <field name="Bank" title="Bank" required-field="true"> <text /></field>
+        <field name="Branch" title="Branch" required-field="true"> <text /></field>
+        <field name="BranchCode" title="Branch Code" required-field="true"> <text /></field>
+        <field name="MICRCode" title="MICR Code" required-field="true"> <text /></field>
+        <field name="AccountNo" title="Account No" required-field="true"> <text /></field>
+        <field name="Address" title="Address" required-field="false"> <text /></field>
+        <field name="IFSCCode" title="IFSC Code" required-field="true"> <text /></field>
+        <field name="AccountType" title="Account Type">
+                <drop-down allow-empty="false">
+                <option key="Savings" description="Savings"/>
+                <option key="Current" description="Current"/>
+            </drop-down>
+        </field>
+        <field name="submitButton" title="${uiLabelMap.CommonCreate}"><submit button-type="button"/></field>
+    </form>
+
+
+    <form name="ListInvoiceDetails" type="list" list-name="invoiceAttributes" target="updateinvoiceAttributes"
+        odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <auto-fields-service service-name="updateInvoiceAttribute"/>
+        <field name="invoiceId"><hidden/></field>
+         <field name="attrName" title="Title" ><display></display></field>
+        <field name="attrValue"><hidden/></field>
+        <field name="attrDescription" title="Descritption"></field>
+        <field name="submitButton" title="${uiLabelMap.CommonUpdate}"><submit button-type="button"/></field>
+        <field name="deleteLink" title=" " widget-style="smallSubmit">
+            <hyperlink description="${uiLabelMap.CommonDelete}" target="deleteinvoiceAttributes" also-hidden="false">
+                <parameter param-name="invoiceId"/>
+                <parameter param-name="attrName"/>
+            </hyperlink>
+        </field>
+    </form>
 </forms>

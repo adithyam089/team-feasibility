@@ -19,6 +19,14 @@
  
 import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
 import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.entity.util.EntityUtilProperties
+import java.sql.Timestamp
+import java.util.Calendar
+import org.apache.ofbiz.entity.util.EntityQuery
+import org.apache.ofbiz.service.ServiceUtil
+
 productionRunId = parameters.workEffort
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
@@ -85,6 +93,39 @@ if (productionRunId) {
     logInfo('party changes'+ partyDetail)
     context.partyDetail=partyDetail
     }
+    String masterProductionId = productionRunId
+logInfo("Master production: " + masterProductionId)
+
+Set<String> collectedIds = new HashSet<>()
+collectedIds.add(masterProductionId)
+
+def findRelatedProductions
+findRelatedProductions = { String parentId ->
+    // Find both parent → child and child → parent relationships
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where(EntityCondition.makeCondition([
+            EntityCondition.makeCondition("workEffortIdTo", EntityOperator.EQUALS, parentId),
+            EntityCondition.makeCondition("workEffortIdFrom", EntityOperator.EQUALS, parentId)
+        ], EntityOperator.OR))
+        .queryList()
+
+    assocList.each { assoc ->
+        // Include both directions
+        def relatedId = assoc.workEffortIdFrom == parentId ? assoc.workEffortIdTo : assoc.workEffortIdFrom
+        if (!collectedIds.contains(relatedId)) {
+            collectedIds.add(relatedId)
+            findRelatedProductions(relatedId)
+        }
+    }
+}
+
+// Start recursion
+findRelatedProductions(masterProductionId)
+
+logInfo("All related productions: " + collectedIds)
+context.listProduction = collectedIds
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
+

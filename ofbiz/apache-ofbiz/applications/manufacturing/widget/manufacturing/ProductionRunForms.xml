@@ -391,7 +391,9 @@ under the License.
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>
         <field name="actualSetupMillis" title="${uiLabelMap.ManufacturingTaskActualSetupMillis}" ><display/></field>
         <field name="actualMilliSeconds" title="${uiLabelMap.ManufacturingTaskActualMilliSeconds}" ><display/></field>
+        <field name="quantityToProduced" title="Quantity To Product" ><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}" ><display/></field>
+        <field name="rework" title="Rework" ><display/></field>
         <field name="startLink" title=" " widget-style="smallSubmit" use-when="&quot;${startTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
             <hyperlink description="${uiLabelMap.ManufacturingStartProductionRunTask}" target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
@@ -413,14 +415,14 @@ under the License.
             </hyperlink>
         </field>
         <field name="declareLink" title=" " widget-style="smallSubmit" use-when="&quot;PRUN_RUNNING&quot;.equals(&quot;${currentStatusId}&quot;)">
-            <hyperlink description="${uiLabelMap.ManufacturingDeclareProductionRunTask}" target="ProductionRunDeclaration" also-hidden="false">
+            <hyperlink description="${groovy:(rework != null &amp;&amp; rework > 0) ? 'Rework' : uiLabelMap.ManufacturingDeclareProductionRunTask}"  target="ProductionRunDeclaration" also-hidden="false">
                 <parameter param-name="actionForm" value="EditRoutingTask"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>
         </field>
         <field name="completeLink" title=" " widget-style="smallSubmit" use-when="&quot;${completeTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
-            <hyperlink description="${uiLabelMap.ManufacturingCompleteProductionRunTask}" target="changeProductionRunTaskStatus" also-hidden="false">
+            <hyperlink  description="${groovy:(rework != null &amp;&amp; rework > 0 ) ? 'Proceed without Rework' : uiLabelMap.ManufacturingCompleteProductionRunTask}"  target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
                 <parameter param-name="change" value="it"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
@@ -512,10 +514,19 @@ under the License.
         <field name="quantityToProduce" title="${uiLabelMap.ManufacturingQuantityToProduce}"><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}"><display/></field>
         <field name="addQuantityProduced" title="${uiLabelMap.ManufacturingAddQuantityProduced}"><text/></field>
+        <field name="rework" title="Rework Quantity"><text/></field>
+        <field name="reworkStatus" title="Rework Status">
+            <drop-down allow-empty="false">
+                <option key="N" description="Not Yet Started"/>
+                <option key="Y" description="Pending"/>
+                <option key="N" description="Completed"/>
+            </drop-down>
+        </field>
         <field name="quantityRejected" title="${uiLabelMap.ManufacturingQuantityRejected}"><display/></field>
         <field name="addQuantityRejected" title="${uiLabelMap.ManufacturingAddQuantityRejected}"><text/></field>
-        <field name="comments" title="${uiLabelMap.ManufacturingComments}"><text/></field>
-        <field name="partyId" title="${uiLabelMap.ManufacturingWorker}"><text/></field>
+        <field name="comments" title="${uiLabelMap.ManufacturingComments}"><textarea cols="60" rows="6"/></field>
+        <field name="qualityInspect" title="Quality Inspector"><text/></field>
+        <field name="partyId" title="Operator"><text/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit button-type="button"/></field>
     </form>
     <form name="CreateRoutingTaskDelivProduct" type="single" target="createProductionRunTaskProduct" title="" default-map-name="formData"
@@ -1038,5 +1049,64 @@ under the License.
         </field>
         <field name="description"><text/></field>
         <field name="submitButton" title="${uiLabelMap.CommonAdd}" widget-style="smallSubmit"><submit/></field>
+    </form>
+    <form name="AddWorkEffortContent" type="upload" default-map-name="content"
+        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkEffortContentTask?productionRunId=${productionRunId}">
+        <actions>
+            <set field="workEffortId" from-field="parameters.workEffortId"/>
+            <entity-one entity-name="StatusItem" value-field="currentStatus" auto-field-map="false">
+                <field-map field-name="statusId" from-field="content.statusId"/>
+            </entity-one>
+            <entity-one entity-name="DataResource" value-field="dataResource" auto-field-map="false">
+                <field-map field-name="dataResourceId" from-field="content.dataResourceId"/>
+            </entity-one>
+        </actions>
+        <field name="workEffortId"><hidden value="${routingTaskId}"/></field>
+        <field name="contentId" title="Existing Content Id">
+            <hidden/>
+        </field>
+        <field name="contentTypeId">
+             <hidden/>
+        </field>
+        <field name="statusId" use-when="contentId==void">
+            <hidden/>
+        </field>
+        <field name="statusId" use-when="contentId!=void">
+           <hidden/>
+        </field>
+        <field name="mimeTypeId" >
+            <drop-down allow-empty="false">
+                <entity-options entity-name="MimeType" key-field-name="mimeTypeId"/>
+            </drop-down>
+        </field>
+        <field name="dataResourceName" title="${uiLabelMap.CommonUpload}" required-field="true"><file/></field>
+       <field name="dataCategoryId" use-when="dataResource==null">
+           <hidden/>
+        </field>
+        <field name="dataCategoryId" use-when="dataResource!=null"  parameter-name="dataCategoryId">
+          <hidden/>
+            </field>
+        <field name="contentIdFrom" title="${uiLabelMap.ContentParentContentId}"><hidden/></field>
+        <field name="createButton" title="Upload"><submit button-type="button"/></field>
+    </form>
+    <form name="ListWorkEffortContent" type="list" list-name="workEffortAndContents"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
+        <field name="custRequestId"><hidden/></field>
+        <field name="contentId">
+            <display-entity entity-name="Content" key-field-name="contentId" description="${contentName}" also-hidden="true">
+                <sub-hyperlink target="/content/control/ViewSimpleContent" description="[${contentId}]" link-style="buttontext" target-type="inter-app">
+                    <parameter param-name="contentId"/>
+                </sub-hyperlink>
+            </display-entity>
+        </field>
+        <field name="mimeTypeId"><display/></field>
+        <field name="fromDate"><display/></field>
+        <field name="deleteLink" title=" " widget-style="buttontext" use-when="tabButtonItem!=void&amp;&amp;tabButtonItem.equals(&quot;custRequestContent&quot;)">
+           <hyperlink description="${uiLabelMap.CommonDelete}" target="expireWorkEffortContent" also-hidden="false">
+                <parameter param-name="workEffortId"/>
+                <parameter param-name="contentId"/>
+                <parameter param-name="fromDate"/>
+                </hyperlink>
+        </field>
     </form>
 </forms>
