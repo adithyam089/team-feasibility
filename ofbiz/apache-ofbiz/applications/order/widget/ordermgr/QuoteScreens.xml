@@ -24,6 +24,7 @@ under the License.
         <section>
             <actions>
                 <set field="headerItem" value="quote"/>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
@@ -43,6 +44,9 @@ under the License.
                                     </condition>
                                     <widgets>
                                         <include-menu name="QuoteTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                                        <platform-specific>
+                            <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                        </platform-specific>
                                         <container style="page-title">
                                             <!-- <label>${uiLabelMap[titleProperty]} [${uiLabelMap.CommonId}:${quote.quoteId}] ${quote.description}</label> -->
                                               <label>${uiLabelMap[titleProperty]} ${uiLabelMap.CommonId}:${quote.quoteId} </label>

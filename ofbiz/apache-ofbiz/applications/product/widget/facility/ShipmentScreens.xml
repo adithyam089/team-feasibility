@@ -164,6 +164,7 @@ under the License.
                 <script location="component://product/groovyScripts/facility/shipment/EditShipmentItems.groovy"/>
                 <script location="component://product/groovyScripts/facility/shipment/EditShipmentPackages.groovy"/>
                 <script location="component://product/groovyScripts/facility/shipment/EditShipmentRouteSegments.groovy"/>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
             </actions>
             <widgets>
                 <section>
@@ -175,6 +176,9 @@ under the License.
                     <widgets>
                         <decorator-screen name="CommonShipmentDecorator" location="${parameters.commonShipmentDecoratorLocation}">
                             <decorator-section name="body">
+                        <platform-specific>
+                            <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                        </platform-specific> 
                                 <platform-specific>
                                     <html><html-template location="component://product/template/shipment/ViewShipmentInfo.ftl"/></html>
                                 </platform-specific>

@@ -2262,6 +2262,22 @@ under the License.
         <response name="error" type="view" value="ViewQuote"/>
     </request-map>
     <!-- end of request mappings for work Order-->
+
+    <!-- request mappings of shipment details for trace option-->
+
+    <request-map uri="ShipmentManifest.pdf">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ShipmentManifest.pdf"/>
+    </request-map>
+     <request-map uri="PackingSlip.pdf">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="PackingSlip.pdf"/>
+    </request-map> 
+    <request-map uri="ViewShipment">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewShipment"/>
+    </request-map>      
+
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2474,4 +2490,9 @@ under the License.
     <view-map name="EditQuoteContent" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteContent"/>
  
     <!-- View mapping for workorder end-->
+
+    <view-map name="PackingSlip.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#PackingSlip.fo" content-type="application/pdf" encoding="none"/>
+    <view-map name="ShipmentManifest.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#ShipmentManifest.fo" content-type="application/pdf" encoding="none"/>
+    <view-map name="ViewShipment" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#ViewShipment"/>
+   
 </site-conf>

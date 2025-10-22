@@ -85,7 +85,7 @@ under the License.
                                 </condition>
                                 <widgets>
                                     <label style="h1">${custRequest.custRequestName} [${uiLabelMap.CommonId}:${custRequest.custRequestId}] </label>
-                                                        <platform-specific>
+                        <platform-specific>
                             <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
                         </platform-specific>
                                 </widgets>

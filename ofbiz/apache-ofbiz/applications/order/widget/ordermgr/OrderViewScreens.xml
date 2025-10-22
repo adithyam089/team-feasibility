@@ -69,10 +69,14 @@ under the License.
                 <script location="component://order/groovyScripts/order/OrderView.groovy"/>
                 <script location="component://order/groovyScripts/order/orderAcknowldgement.groovy"/>
                 <script location="component://order/groovyScripts/order/OrderViewWebSecure.groovy"/>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="CommonOrderViewDecorator">
                     <decorator-section name="body">
+                        <platform-specific>
+                            <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                        </platform-specific>                    
                         <include-screen name="orderHeader"/>
                         <container style="clear"/>
                         <platform-specific>
