@@ -274,7 +274,13 @@ under the License.
             </link>
         </menu-item>
     </menu>
-
+    <menu name="orderTraceTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
+       <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
+            </link>
+        </menu-item>
+    </menu>
     <menu name="QuoteTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="ViewQuote" title="${uiLabelMap.CommonQuote}">
             <link target="ViewQuote">
@@ -408,6 +414,11 @@ under the License.
                 <parameter param-name="quoteId" from-field="parameters.quoteId"/>
             </link>
         </menu-item>
+       <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
+            </link>
+        </menu-item>
     </menu>
 
     <menu name="QuoteSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
@@ -474,6 +485,7 @@ under the License.
                 <parameter param-name="workOrderTypeId" value="REGULAR"/>
             </link>
         </menu-item>
+
     </menu>
 
     <menu name="RequestTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
@@ -528,6 +540,11 @@ under the License.
             </condition>
             <link target="EditCustRequestContent">
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+            </link>
+        </menu-item>
+         <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
             </link>
         </menu-item>
     </menu>
@@ -709,6 +726,11 @@ under the License.
             </condition>
             <link target="EditWorkOrderContent">
                 <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+         <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
             </link>
         </menu-item>
     </menu>

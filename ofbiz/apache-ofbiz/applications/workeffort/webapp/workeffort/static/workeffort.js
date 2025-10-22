@@ -31,5 +31,23 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             submitNextForm(); // Start submitting forms
+             const traceLink = Array.from(document.querySelectorAll("a"))
+        .find(a => a.textContent.trim() === "Trace");
+
+    if (!traceLink) {
+        console.warn("Trace menu link not found in DOM.");
+        return;
+    }
+
+    // Prevent default navigation
+    traceLink.setAttribute("href", "javascript:void(0);");
+
+    // Bind your JS function to the click event
+    traceLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        openTracePopup(); // Call your JS function
+    });
+
+    console.log("✅ Trace menu link bound to openTracePopup()");
         });
 
