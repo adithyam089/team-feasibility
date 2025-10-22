@@ -499,4 +499,37 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="EditWorkOrderContent">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Edit Work Order Content"/>
+                <set field="tabButtonItem" value="workOrderContent"/>
+                <set field="headerItem" value="request"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <entity-condition entity-name="WorkOrderAndContent" list="WorkOrderAndContents">
+                    <condition-list combine="and">
+                        <condition-expr field-name="workOrderId" from-field="workOrderId"/>
+                        <condition-expr field-name="fromDate" operator="less-equals" from-field="nowTimestamp"/>                        
+                        <condition-list combine="or">
+                            <condition-expr field-name="thruDate" operator="greater-equals" from-field="nowTimestamp"/>
+                            <condition-expr field-name="thruDate" from-field="null"/>
+                        </condition-list>
+                    </condition-list>
+                    <order-by field-name="fromDate"/>
+                </entity-condition>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/uploadValidation.js" global="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator" >
+                    <decorator-section name="body">
+                        <screenlet id="AddCustRequestContentsPanel" title="Add Attachments" collapsible="true">
+                            <include-form name="AddCustRequestContent" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                        <include-form name="ListWorkOrderContent" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
 </screens>

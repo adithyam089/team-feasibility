@@ -27,9 +27,9 @@ under the License.
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
-                    <decorator-section name="pre-body">
+                    <!-- <decorator-section name="pre-body">
                         <include-menu name="MainActionMenu" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                    </decorator-section>
+                    </decorator-section> -->
                     <decorator-section name="body">
                         <section>
                             <!-- do check for ORDERMGR, _VIEW permission -->
@@ -1122,5 +1122,37 @@ under the License.
                 </fail-widgets>
             </section>
         </screen>
-
+        <screen name="EditQuoteContent">
+            <section>
+                <actions>
+                    <set field="titleProperty" value="Edit Content"/>
+                    <set field="tabButtonItem" value="quoteContent"/>
+                    <set field="headerItem" value="request"/>
+                    <set field="quoteId" from-field="parameters.quoteId"/>
+                     <entity-one entity-name="Quote" value-field="quote" auto-field-map="true"/>
+                    <entity-condition entity-name="QuoteAndContent" list="QuoteAndContents">
+                        <condition-list combine="and">
+                            <condition-expr field-name="quoteId" from-field="quoteId"/>
+                            <condition-expr field-name="fromDate" operator="less-equals" from-field="nowTimestamp"/>                        
+                            <condition-list combine="or">
+                                <condition-expr field-name="thruDate" operator="greater-equals" from-field="nowTimestamp"/>
+                                <condition-expr field-name="thruDate" from-field="null"/>
+                            </condition-list>
+                        </condition-list>
+                        <order-by field-name="fromDate"/>
+                    </entity-condition>
+                    <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/uploadValidation.js" global="true"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="CommonQuoteDecorator" >
+                        <decorator-section name="body">
+                            <screenlet id="AddCustRequestContentsPanel" title="Add Attachments" collapsible="true">
+                                <include-form name="AddCustRequestContent" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                            </screenlet>
+                            <include-form name="ListQuoteContent" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
+        </screen>
 </screens>

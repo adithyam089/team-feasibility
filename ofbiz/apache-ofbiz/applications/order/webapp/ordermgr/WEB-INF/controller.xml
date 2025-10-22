@@ -1395,6 +1395,27 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="EditCustRequestContent"/>
     </request-map>
+    <request-map uri="EditWorkOrderContent">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditWorkOrderContent"><redirect-parameter name="workOrderId"/></response>
+    </request-map>
+    <request-map uri="EditQuoteContent">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditQuoteContent"><redirect-parameter name="quoteId"/></response>
+    </request-map>
+    <request-map uri="createWorkOrderContent">
+        <security auth="true" https="true"/>
+        <event type="simple" invoke="createWorkOrderContent" path="component://order/minilang/request/CustRequestEvents.xml"/>
+        <response name="success" type="request-redirect" value="EditCustRequestContent"><redirect-parameter name="workOrderId"/></response>
+        <response name="error" type="view" value="EditWorkOrderContent"/>
+    </request-map>
+    <request-map uri="createQuoteContent">
+        <security auth="true" https="true"/>
+        <event type="simple" invoke="createQuoteContent" path="component://order/minilang/request/CustRequestEvents.xml"/>
+        <response name="success" type="request-redirect" value="EditQuoteContent"><redirect-parameter name="quoteId"/></response>
+        <response name="error" type="view" value="EditQuoteContent"/>
+    </request-map>
+    
 
     <request-map uri="createCustRequestContent">
         <security auth="true" https="true"/>
@@ -2449,6 +2470,8 @@ under the License.
     <view-map name="ListWorkOrderTerms" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#ListWorkOrderTerms"/>
     <view-map name="WorkOrderReport" type="screenfop" page="component://order/widget/ordermgr/workorderScreens.xml#WorkOrderReport" content-type="application/pdf" encoding="none"/>
     <view-map name="EditWorkOrderReportMail" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderReportMail"/>
-
+    <view-map name="EditWorkOrderContent" type="screen" page="component://order/widget/ordermgr/workorderScreens.xml#EditWorkOrderContent"/>
+    <view-map name="EditQuoteContent" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteContent"/>
+ 
     <!-- View mapping for workorder end-->
 </site-conf>

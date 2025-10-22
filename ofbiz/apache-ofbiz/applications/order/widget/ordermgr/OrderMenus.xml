@@ -403,6 +403,11 @@ under the License.
                 <parameter param-name="quoteId" from-field="parameters.quoteId"/>
             </link>
         </menu-item>
+        <menu-item name="quoteContent" title="Attachments">
+            <link target="EditQuoteContent">
+                <parameter param-name="quoteId" from-field="parameters.quoteId"/>
+            </link>
+        </menu-item>
     </menu>
 
     <menu name="QuoteSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
@@ -513,7 +518,7 @@ under the License.
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
             </link>
         </menu-item>
-        <menu-item name="custRequestContent" title="${uiLabelMap.OrderRequestContent}">
+        <menu-item name="custRequestContent" title="Attachments">
             <condition>
                 <and>
                     <not><if-empty field="custRequest"/></not>
@@ -693,6 +698,16 @@ under the License.
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
             </condition> -->
             <link target="ListWorkOrderTerms">
+                <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
+            </link>
+        </menu-item>
+        <menu-item name="workOrderContent" title="Attachments">
+            <condition>
+                <and>
+                    <not><if-empty field="workorder"/></not>
+                </and>
+            </condition>
+            <link target="EditWorkOrderContent">
                 <parameter param-name="workOrderId" from-field="workorder.workOrderId"/>
             </link>
         </menu-item>

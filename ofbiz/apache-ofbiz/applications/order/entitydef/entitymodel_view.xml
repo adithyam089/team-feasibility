@@ -1625,6 +1625,48 @@ under the License.
         <key-map field-name="contentId"/>
       </view-link>
     </view-entity>
+    <view-entity entity-name="QuoteAndContent"
+      package-name="org.apache.ofbiz.order.request"
+      title="Customer Request And Content View Entity">
+      <description>Show Content of CustRequest</description>
+      <member-entity entity-alias="QTC" entity-name="QuoteContent"/>
+      <member-entity entity-alias="CT" entity-name="Content"/>
+      <alias-all entity-alias="QTC">
+        <exclude field="contentId"/>
+      </alias-all>
+      <alias-all entity-alias="CT"/>
+      <view-link entity-alias="QTC" rel-entity-alias="CT">
+        <key-map field-name="contentId"/>
+      </view-link>
+    </view-entity>
+    <view-entity entity-name="WorkOrderAndContent"
+      package-name="org.apache.ofbiz.order.request"
+      title="Customer Request And Content View Entity">
+      <description>Show Content of CustRequest</description>
+      <member-entity entity-alias="WOC" entity-name="WorkOrderContent"/>
+      <member-entity entity-alias="CT" entity-name="Content"/>
+      <alias-all entity-alias="WOC">
+        <exclude field="contentId"/>
+      </alias-all>
+      <alias-all entity-alias="CT"/>
+      <view-link entity-alias="WOC" rel-entity-alias="CT">
+        <key-map field-name="contentId"/>
+      </view-link>
+    </view-entity>
+    <view-entity entity-name="ShipmentAndContent"
+      package-name="org.apache.ofbiz.order.request"
+      title="Customer Request And Content View Entity">
+      <description>Show Content of CustRequest</description>
+      <member-entity entity-alias="SPC" entity-name="ShipementContent"/>
+      <member-entity entity-alias="CT" entity-name="Content"/>
+      <alias-all entity-alias="SPC">
+        <exclude field="contentId"/>
+      </alias-all>
+      <alias-all entity-alias="CT"/>
+      <view-link entity-alias="SPC" rel-entity-alias="CT">
+        <key-map field-name="contentId"/>
+      </view-link>
+    </view-entity>
 
   <!-- ========================================================= -->
   <!-- org.apache.ofbiz.order.communication -->

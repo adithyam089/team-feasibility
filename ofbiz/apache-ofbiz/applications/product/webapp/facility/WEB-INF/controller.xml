@@ -1400,7 +1400,19 @@ under the License.
     <response name="error" type="view" value="GoodScheduleNoteScreen"/>
      </request-map>
      <request-map uri="createGoodScheduleNote"> <security auth="true"/><response name="success" type="view" value="GoodScheduleNote"/></request-map>
-    <!-- View Mappings -->
+    <request-map uri="EditShipmentContent">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditShipmentContent"><redirect-parameter name="shipmentId"/></response>
+    </request-map>
+    <request-map uri="createshipemntContent">
+        <security auth="true" https="true"/>
+        <event type="simple" invoke="createShipmentContent" path="component://order/minilang/request/CustRequestEvents.xml"/>
+        <response name="success" type="request-redirect" value="EditShipmentContent"><redirect-parameter name="shipmentId"/></response>
+        <response name="error" type="view" value="EditShipmentContent"/>
+    </request-map>
+    
+     <!-- View Mappings -->
+    <view-map name="EditShipmentContent" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentContent"/>
     <view-map name="main" type="screen" page="component://product/widget/facility/FacilityScreens.xml#FindFacility"/>
 
     <view-map name="FindFacility" type="screen" page="component://product/widget/facility/FacilityScreens.xml#FindFacility"/>
