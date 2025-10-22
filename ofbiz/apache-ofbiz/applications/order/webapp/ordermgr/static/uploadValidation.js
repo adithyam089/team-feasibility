@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const maxSizeMB = 1;
-  const alphaNumPattern = /^[A-Za-z0-9 ]+$/;
+  const alphaNumPattern = /^[A-Za-z0-9 _-]+$/;
 
   function updateFileInput() {
     fileListContainer.innerHTML = "";
@@ -67,22 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
       fileName.textContent = file.name;
 
       // 🔹 View button
-      const viewBtn = document.createElement("button");
-      viewBtn.type = "button";
-      viewBtn.textContent = "View";
-      viewBtn.style.backgroundColor = "#071876ff";
-      viewBtn.style.color = "#fff";
-      viewBtn.style.border = "none";
-      viewBtn.style.padding = "5px 12px";
-      viewBtn.style.borderRadius = "12px";
-      viewBtn.style.cursor = "pointer";
-      viewBtn.style.fontWeight = "bold";
-
-      viewBtn.addEventListener("click", () => {
-        const fileURL = URL.createObjectURL(file);
-        window.open(fileURL, "_blank");
-        console.log(`Opened preview for: ${file.name}`);
-      });
+      
 
       // 🔹 Remove button
       const removeBtn = document.createElement("button");
@@ -114,7 +99,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       fileDiv.appendChild(fileName);
-      fileDiv.appendChild(viewBtn);
       fileDiv.appendChild(removeBtn);
       fileListContainer.appendChild(fileDiv);
 
@@ -154,8 +138,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const baseName = file.name.split(/[/\\]/).pop();
       const nameWithoutExt = baseName.replace(/\.[^/.]+$/, "");
-      if (!alphaNumPattern.test(nameWithoutExt)) {
-        invalidFiles.push(`${file.name} — invalid name (only letters, numbers, spaces)`);
+
+      // ✅ New OFBiz-safe name check
+      if (!alphaNumPattern.test(nameWithoutExt) || /^\d+$/.test(nameWithoutExt)) {
+        invalidFiles.push(`${file.name} — invalid name (must include at least one letter; only letters, numbers, spaces, hyphen, underscore allowed)`);
         continue;
       }
 
@@ -169,7 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
       alert(
         "Some files are invalid:\n\n" +
           invalidFiles.join("\n") +
-          `\n\nAllowed: PNG, JPG, JPEG, PDF, DOC, DOCX, XLS, XLSX | Max Size: ${maxSizeMB} MB\nName: only letters, numbers, and spaces`
+          `\n\nAllowed: PNG, JPG, JPEG, PDF, DOC, DOCX, XLS, XLSX | Max Size: ${maxSizeMB} MB\nName: must include at least one letter and only letters, numbers, spaces, hyphen, underscore.`
       );
     }
 
@@ -184,5 +170,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
-
-
