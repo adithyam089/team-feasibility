@@ -1563,4 +1563,19 @@ under the License.
           <key-map field-name="orderId"/>
       </relation>
     </view-entity>
+    <entity entity-name="ShipementContent" package-name="org.apache.ofbiz.order.request" title="Shipment Content">
+      <field name="shipmentId" type="id"></field>
+      <field name="contentId" type="id"></field>
+      <field name="fromDate" type="date-time"></field>
+      <field name="thruDate" type="date-time"></field>
+      <prim-key field="quoteId"/>
+      <prim-key field="contentId"/>
+      <prim-key field="fromDate"/>
+      <relation type="one" fk-name="CUSTREQ_CNT_CUSTRQ" rel-entity-name="Shipment">
+        <key-map field-name="shipmentId"/>
+      </relation>
+      <relation type="one" fk-name="CUSTREQ_CNT_CNT" rel-entity-name="Content">
+        <key-map field-name="contentId"/>
+      </relation>
+    </entity>
 </entitymodel>

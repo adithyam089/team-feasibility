@@ -255,6 +255,36 @@ under the License.
         <description>Delete a Customer Request Content</description>
         <auto-attributes include="pk" mode="IN" optional="false"/>
     </service>
+    <service name="createQuoteContent" engine="entity-auto" invoke="create" default-entity-name="QuoteContent" auth="true">
+        <description>Create a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <override name="fromDate" optional="true" default-value="${date:nowTimestamp()}"/>
+    </service>
+    <service name="deleteQuoteContent" engine="entity-auto" invoke="delete" default-entity-name="QuoteContent" auth="true">
+        <description>Delete a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+    <service name="createWorkOrderContent" engine="entity-auto" invoke="create" default-entity-name="WorkOrderContent" auth="true">
+        <description>Create a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <override name="fromDate" optional="true" default-value="${date:nowTimestamp()}"/>
+    </service>
+    <service name="deleteWorkOrderContent" engine="entity-auto" invoke="delete" default-entity-name="WorkOrderContent" auth="true">
+        <description>Delete a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+    <service name="createShipmentContent" engine="entity-auto" invoke="create" default-entity-name="ShipementContent" auth="true">
+        <description>Create a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <override name="fromDate" optional="true" default-value="${date:nowTimestamp()}"/>
+    </service>
+    <service name="deleteShipmentContent" engine="entity-auto" invoke="delete" default-entity-name="ShipementContent" auth="true">
+        <description>Delete a Customer Request Content</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
     <service name="expireCustRequestContent" engine="entity-auto" invoke="expire" default-entity-name="CustRequestContent" auth="true">
         <description>Expire a Customer Request Content</description>
         <auto-attributes include="pk" mode="IN" optional="false"/>

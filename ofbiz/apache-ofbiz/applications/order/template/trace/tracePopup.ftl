@@ -42,7 +42,7 @@
 #tracePopup {
   display: none;
   position: fixed;
-  top: 5%;
+  top: 19%;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
@@ -190,11 +190,7 @@
 }
 </style>
 
-<div class="trace-container">
-    <a href="javascript:void(0);" onclick="openTracePopup();" class="trace-link">
-        Trace
-    </a>
-</div>
+
 
 <!-- ===== POPUP ===== -->
 <div id="traceOverlay"></div>

@@ -109,6 +109,16 @@ under the License.
                 <parameter param-name="shipmentId"/>
             </link>
         </menu-item>
+        <menu-item name="AttachmentShipment" title="Attachments">
+            <link target="EditShipmentContent">
+                <parameter param-name="shipmentId"/>
+            </link>
+        </menu-item>
+          <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
+            </link>
+        </menu-item>
     </menu>
     <menu name="ShipmentActionBar" menu-container-style="button-bar button-style-2" default-selected-style="selected">
         <menu-item name="ReceiveInventory" title="${uiLabelMap.ProductReceiveInventory}">

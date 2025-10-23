@@ -824,52 +824,29 @@ under the License.
         </actions>
         <field name="custRequestId" map-name="parameters"><hidden/></field>
         <field name="contentId" title="Existing Content Id">
-            <lookup target-form-name="LookupTreeContent"/>
+           <hidden/>
         </field>
         <field name="contentTypeId">
-            <drop-down allow-empty="false" no-current-selected-key="DOCUMENT">
-                <entity-options entity-name="ContentType">
-                    <entity-order-by field-name="description"/>
-                </entity-options>
-            </drop-down>
+            <hidden/>
         </field>
         <field name="statusId" use-when="contentId==void">
-            <drop-down allow-empty="false" no-current-selected-key="CTNT_AVAILABLE">
-                <entity-options entity-name="StatusItem" key-field-name="statusId">
-                    <entity-constraint name="statusTypeId" value="CONTENT_STATUS"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
+            <hidden/>
         </field>
-        <field name="statusId" use-when="contentId!=void">
-            <drop-down allow-empty="false" current-description="${currentStatus.description}" no-current-selected-key="CTNT_AVAILABLE">
-                <entity-options entity-name="StatusValidChangeToDetail" key-field-name="statusIdTo" description="${transitionName} (${description})">
-                    <entity-constraint name="statusId" value="${content.statusId}"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
-        </field>
+        
         <field name="mimeTypeId" >
-            <drop-down allow-empty="false">
+            <!-- <drop-down allow-empty="false">
                 <entity-options entity-name="MimeType" key-field-name="mimeTypeId"/>
-            </drop-down>
+            </drop-down> -->
+            <hidden/>
         </field>
         <field name="dataResourceName" title="${uiLabelMap.CommonUpload}" required-field="true"><file/></field>
        <field name="dataCategoryId" use-when="dataResource==null">
-            <drop-down allow-empty="false">
-                <entity-options description="${categoryName}" entity-name="DataCategory" key-field-name="dataCategoryId"/>
-            </drop-down>
+           <hidden/>
         </field>
         <field name="dataCategoryId" use-when="dataResource!=null"  parameter-name="dataCategoryId">
-            <drop-down allow-empty="false">
-                <entity-options description="${categoryName}" entity-name="DataCategory">
-                    <entity-constraint name="dataCategoryId" value="${dataResource.dataCategoryId}"/>
-                    <entity-order-by field-name="categoryName"/>
-                </entity-options>
-                <entity-options description="${categoryName}" entity-name="DataCategory" key-field-name="dataCategoryId"/>
-            </drop-down>
+         <hidden/>
             </field>
-        <field name="contentIdFrom" title="${uiLabelMap.ContentParentContentId}"><lookup target-form-name="LookupDetailContentTree"/></field>
+        <field name="contentIdFrom" title="${uiLabelMap.ContentParentContentId}"><hidden/></field>
         <field name="createButton"><submit button-type="button"/></field>
     </form>
     <form name="ListCustRequestContent" type="list" list-name="custRequestAndContents"

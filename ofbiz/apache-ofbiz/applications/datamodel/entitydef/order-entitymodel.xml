@@ -1912,6 +1912,21 @@ under the License.
         <key-map field-name="contentId"/>
       </relation>
     </entity>
+    <entity entity-name="WorkOrderContent" package-name="org.apache.ofbiz.order.request" title="WorkOrder Content">
+      <field name="workOrderId" type="id"></field>
+      <field name="contentId" type="id"></field>
+      <field name="fromDate" type="date-time"></field>
+      <field name="thruDate" type="date-time"></field>
+      <prim-key field="workOrderId"/>
+      <prim-key field="contentId"/>
+      <prim-key field="fromDate"/>
+      <relation type="one" fk-name="WOD_CNT_CUSTRQ" rel-entity-name="WorkOrderHeader">
+        <key-map field-name="custRequestId"/>
+      </relation>
+      <relation type="one" fk-name="CUSTREQ_CNT_CNT" rel-entity-name="Content">
+        <key-map field-name="contentId"/>
+      </relation>
+    </entity>
     <entity entity-name="WorkEffortContentMange" package-name="org.apache.ofbiz.order.request" title="WorkEffor Content">
       <field name="workEffortId" type="id"></field>
       <field name="contentId" type="id"></field>
@@ -1924,6 +1939,21 @@ under the License.
         <key-map field-name="workEffortId"/>
       </relation>
       <relation type="one" fk-name="CUSTREQ_CNT_CNT" rel-entity-name="Content">
+        <key-map field-name="contentId"/>
+      </relation>
+    </entity>
+     <entity entity-name="QuoteContent" package-name="org.apache.ofbiz.order.request" title="Quote Content">
+      <field name="quoteId" type="id"></field>
+      <field name="contentId" type="id"></field>
+      <field name="fromDate" type="date-time"></field>
+      <field name="thruDate" type="date-time"></field>
+      <prim-key field="quoteId"/>
+      <prim-key field="contentId"/>
+      <prim-key field="fromDate"/>
+      <relation type="one" fk-name="QUT_CNT_CUSTRQ" rel-entity-name="Quote">
+        <key-map field-name="custRequestId"/>
+      </relation>
+      <relation type="one" fk-name="QUT_CNT_CNT" rel-entity-name="Content">
         <key-map field-name="contentId"/>
       </relation>
     </entity>
