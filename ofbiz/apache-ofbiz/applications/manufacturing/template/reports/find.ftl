@@ -156,7 +156,7 @@ under the License.
     <h1></h1>
     <table class="mytable">
         <tr>
-            <th colspan="13">ROUTING TASKS</th>
+            <th colspan="11">ROUTING TASKS</th>
         </tr>
         <tr>
             <th>Seq No</th>
@@ -166,16 +166,19 @@ under the License.
             <th>DATE</th>
             <th>ESTIMATED SETUP TIME </th>
             <th>ESTIMATD RUN TIME</th>
-            <th>ACTUAL START TIME</th>
-            <th>ACTUAL COMPLETION TIME</th>
-            <th>PRODUCE QUANTITY</th>
-            <th>REJECT QUANTITY</th>
+            <th>PRODUCE </th>
+            <th>REJECT </th>
             <th>REWORK</th>
             <th>QC REMARKS</th>
         </tr>
         <#list productionRunRoutingTasks as taskDetail>
             <tr>
-                <td>${taskDetail.priority}</td>
+                <td>${taskDetail.priority}
+                    <ol>
+                        <li><span style="font-weight:bold">Start :</span> ${taskDetail.actualStartDate!""}</li>
+                        <li><span  style="font-weight:bold">End :</span> ${taskDetail.actualCompletionDate!""}</li>
+                    </ol>
+                </td>
                 <td>${taskDetail.workEffortName}</td>
                 <#if taskDetail.fixedAssetId? has_content>
                     <td>${taskDetail.fixedAssetId}</td>
@@ -191,8 +194,7 @@ under the License.
                 <td>${taskDetail.estimatedStartDate!0}</td>
                 <td>${taskDetail.estimatedSetupMillis!0}</td>
                 <td> ${(taskDetail.estimatedMilliSeconds!0) * quantity}</td>
-                <td>${taskDetail.actualStartDate!0}</td>
-                <td>${taskDetail.actualCompletionDate!0}</td>
+               
                 
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
@@ -264,8 +266,8 @@ under the License.
             <#else>
                 <td colspan="1" style="visibility: hidden;">23-11</td>
             </#if>
-            <td rowspan="5" colspan="1" class="bolder">REMARKS/SPECIAL INSTRUCTIONS:</td>
-            <td rowspan="5" colspan="1"><textarea style="height:7rem;border:none;"></textarea></td>
+            <td rowspan="6" colspan="1" class="bolder">REMARKS/SPECIAL INSTRUCTIONS:</td>
+            <td rowspan="6" colspan="1"><textarea style="height:7rem;border:none;"></textarea></td>
         </tr>
         <tr>
             <td class="bolder">Date of Final Inspection:</td>
@@ -278,6 +280,10 @@ under the License.
         <tr>
             <td class="bolder">Quantity Rejected</td>
             <td>${productionRunData.quantityRejected!}</td>
+        </tr>
+        <tr>
+            <td class="bolder">ReWork</td>
+            <td>${productionRunData.rework!}</td>
         </tr>
         <tr>
             <td class="bolder"> Inventory No and Date:</td>

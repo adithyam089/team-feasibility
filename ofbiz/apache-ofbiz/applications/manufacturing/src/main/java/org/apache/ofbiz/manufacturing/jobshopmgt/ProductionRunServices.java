@@ -925,9 +925,31 @@ public class ProductionRunServices {
             return result;
         }
 
+        if ("PRUN_RUNNING".equals(currentStatusId) ) {
+            Map<String, Object> serviceContext = new HashMap<>();
+            serviceContext.put("workEffortId", taskId);
+            serviceContext.put("currentStatusId", "PRUN_RUN_END");
+            serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
+            serviceContext.put("userLogin", userLogin);
+            try {
+                serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
+                if (ServiceUtil.isError(serviceResult)) {
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                }
+            } catch (GenericServiceException e) {
+                Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
+                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            }
+            result.put("oldStatusId", oldStatusId);
+            result.put("newStatusId", "PRUN_RUN_END");
+            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            return result;
+        }
+
         // PRUN_RUNNING --> PRUN_COMPLETED
         // this should be called only when the last task is completed
-        if ("PRUN_RUNNING".equals(currentStatusId) && (statusId == null || "PRUN_COMPLETED".equals(statusId))) {
+        if ("PRUN_RUN_END".equals(currentStatusId) && (statusId == null || "PRUN_COMPLETED".equals(statusId))) {
             Map<String, Object> serviceContext = new HashMap<>();
             if (issueAllComponents) {
                 // Issue all the components, if this task needs components and they still need to be issued
@@ -2379,15 +2401,6 @@ public class ProductionRunServices {
         if (addQuantityRejected == null) {
             addQuantityRejected = BigDecimal.ZERO;
         }
-        if (comments == null) {
-            comments = "";
-        }
-        if (qualityInspect == null) {
-            qualityInspect = "";
-        }
-        if (worker == null) {
-            worker = "";
-        }
         if (rework == null) {
             rework = BigDecimal.ZERO;
         }
@@ -2410,7 +2423,7 @@ public class ProductionRunServices {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
         String currentStatusId = theTask.getString("currentStatusId");
-        if (!"PRUN_RUNNING".equals(currentStatusId)) {
+        if (!"PRUN_RUN_END".equals(currentStatusId)) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotRunning", locale));
         }
         BigDecimal quantityProduced = theTask.getBigDecimal("quantityProduced");
@@ -2550,6 +2563,7 @@ public class ProductionRunServices {
             String newTaskId = String.valueOf(Long.parseLong(workEffortId) + 1);
             GenericValue workEffortPrevoius;
             GenericValue workEffortParent;
+            BigDecimal parentRework;
             try {
                 workEffortPrevoius = EntityQuery.use(delegator).from("WorkEffort")
                         .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
@@ -2573,6 +2587,13 @@ public class ProductionRunServices {
                 if (parrentquantityRejected == null) {
                     parrentquantityRejected = BigDecimal.ZERO;
                 }
+                BigDecimal parentReworkQuantity = workEffortParent.getBigDecimal("rework");
+                if (parentReworkQuantity == null) {
+                    parentReworkQuantity = BigDecimal.ZERO;
+                }
+                parentRework = parentReworkQuantity.add(rework);
+                workEffortParent.set("rework", parentRework);
+                Debug.logInfo("Parent rework" + workEffortParent, MODULE);
                 BigDecimal totalQuantityReject = parrentquantityRejected.add(addQuantityRejected);
                 workEffortParent.set("quantityRejected", totalQuantityReject);
             }
@@ -2597,9 +2618,15 @@ public class ProductionRunServices {
             serviceContext.put("quantityProduced", totalQuantityProduced);
             serviceContext.put("quantityRejected", totalQuantityRejected);
             serviceContext.put("userLogin", userLogin);
-            serviceContext.put("inspection", qualityInspect);
-            serviceContext.put("worker", worker);
-            serviceContext.put("infoUrl", comments);
+            if (qualityInspect != null) {
+                serviceContext.put("inspection", qualityInspect);
+            }
+            if (worker != null) {
+                serviceContext.put("worker", worker);
+            }
+            if (comments != null) {
+                serviceContext.put("infoUrl", comments);
+            }
             serviceContext.put("rework", rework);
             Map<String, Object> serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
@@ -2608,7 +2635,6 @@ public class ProductionRunServices {
         } catch (GenericServiceException exc) {
             return ServiceUtil.returnError(exc.getMessage());
         }
-
         return result;
     }
 

@@ -38,6 +38,7 @@ if (productionRunId) {
         context.productionRun = productionRun.getGenericValue()
         quantityProduced = productionRun.getGenericValue().quantityProduced ?: 0.0
         quantityRejected = productionRun.getGenericValue().quantityRejected ?: 0.0
+        rework = productionRun.getGenericValue().rework ?: 0.0
         // Prepare production run header data
         productionRunData = [:]
         productionRunData.productionRunId = productionRunId
@@ -50,6 +51,7 @@ if (productionRunId) {
         productionRunData.estimatedStartDate = productionRun.getEstimatedStartDate()
         productionRunData.quantityProduced = quantityProduced
         productionRunData.quantityRejected = quantityRejected
+        productionRunData.rework = rework
         productionRunData.estimatedCompletionDate = productionRun.getEstimatedCompletionDate()
         productionRunData.actualCompletionDate = productionRun.getGenericValue().getTimestamp("actualCompletionDate")
         if(productionRunData.actualCompletionDate){

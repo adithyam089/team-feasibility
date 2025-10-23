@@ -340,7 +340,7 @@ under the License.
         </field>
     </form>
     <form name="AddCustRequestContent" type="upload" default-map-name="content"
-        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createQuoteContent?quoteId=${parameters.quoteId}">
+        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createshipemntContent?shipmentId=${parameters.shipmentId}">
         <actions>
             <set field="shipmentId" from-field="parameters.quoteId"/>
             <entity-one entity-name="StatusItem" value-field="currentStatus" auto-field-map="false">

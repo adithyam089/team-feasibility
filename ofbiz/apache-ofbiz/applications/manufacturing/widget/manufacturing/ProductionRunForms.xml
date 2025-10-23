@@ -311,6 +311,7 @@ under the License.
         </field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}"><display/></field>
         <field name="quantityRejected" title="${uiLabelMap.ManufacturingQuantityRejected}"><display/></field>
+        <field name="rework" title="Rework"><display/></field>
     </form>
     <form name="ProductionRunProduce" type="single" target="productionRunProduce" title="" default-map-name="productionRunData"
         header-row-style="header-row" default-table-style="basic-table">
@@ -389,8 +390,8 @@ under the License.
         <field name="fixedAssetId"  title="${uiLabelMap.ManufacturingMachine}"><display/></field>
         <field name="reservPersons"><display/></field>
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>
-        <field name="actualSetupMillis" title="${uiLabelMap.ManufacturingTaskActualSetupMillis}" ><display/></field>
-        <field name="actualMilliSeconds" title="${uiLabelMap.ManufacturingTaskActualMilliSeconds}" ><display/></field>
+        <field name="actualStartDate" title="Actual Start" ><display/></field>
+        <field name="actualCompletionDate" title="Actual End" ><display/></field>
         <field name="quantityToProduced" title="Quantity To Product" ><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}" ><display/></field>
         <field name="rework" title="Rework" ><display/></field>
@@ -398,8 +399,10 @@ under the License.
             <hyperlink description="${uiLabelMap.ManufacturingStartProductionRunTask}" target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
+                <parameter param-name="actionForm" value="startProduction"/>
             </hyperlink>
         </field>
+        
         <field name="issueLinkAtp" title=" " widget-style="smallSubmit" use-when="&quot;${issueTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
             <hyperlink description="${uiLabelMap.ManufacturingIssueAvailableProductionRunTask}" target="issueProductionRunRoutingTask" also-hidden="false">
                 <parameter param-name="workEffortId"/>
@@ -414,7 +417,14 @@ under the License.
                 <parameter param-name="failIfItemsAreNotAvailable" value="N"/>
             </hyperlink>
         </field>
-        <field name="declareLink" title=" " widget-style="smallSubmit" use-when="&quot;PRUN_RUNNING&quot;.equals(&quot;${currentStatusId}&quot;)">
+        <field name="endLink" title=" " widget-style="smallSubmit"  use-when="&quot;${endTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
+            <hyperlink description="End" target="changeProductionRunTaskStatus" also-hidden="false">
+                <parameter param-name="workEffortId"/>
+                <parameter param-name="productionRunId" from-field="workEffortParentId"/>
+                <parameter param-name="actionForm" value="EndProduction"/>
+            </hyperlink>
+        </field>
+        <field name="declareLink" title=" " widget-style="smallSubmit" use-when="&quot;PRUN_RUN_END&quot;.equals(&quot;${currentStatusId}&quot;)">
             <hyperlink description="${groovy:(rework != null &amp;&amp; rework > 0) ? 'Rework' : uiLabelMap.ManufacturingDeclareProductionRunTask}"  target="ProductionRunDeclaration" also-hidden="false">
                 <parameter param-name="actionForm" value="EditRoutingTask"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>

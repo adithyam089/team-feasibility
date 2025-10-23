@@ -19,7 +19,7 @@
 
 // The only required parameter is "productionRunId".
 // The "actionForm" parameter triggers actions (see "ProductionRunSimpleEvents.xml").
-
+import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.entity.util.EntityUtil
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
@@ -39,7 +39,7 @@ if (productionRunId) {
         }
 
         quantityToProduce = productionRun.getGenericValue().get("quantityToProduce") ?: 0.0
-
+        rework = productionRun.getGenericValue().get("rework") ?: 0.0
         // Find the inventory items produced
         inventoryItems = from("WorkEffortInventoryProduced").where("workEffortId", productionRunId).queryList()
         context.inventoryItems = inventoryItems
@@ -58,7 +58,7 @@ if (productionRunId) {
         
         context.canDeclareAndProduce = "N"
         
-        if (lastTask && ("PRUN_RUNNING".equals(lastTask.currentStatusId) || "PRUN_COMPLETED".equals(lastTask.currentStatusId))) {
+        if (lastTask && (("PRUN_RUNNING".equals(lastTask.currentStatusId) || "PRUN_RUN_END".equals(lastTask.currentStatusId)) || "PRUN_COMPLETED".equals(lastTask.currentStatusId))) {
             context.canDeclareAndProduce = "Y"
         }
         maxQuantity = quantityDeclared - quantityProduced
@@ -75,6 +75,7 @@ if (productionRunId) {
         productionRunData.quantityToProduce = quantityToProduce
         productionRunData.quantityProduced = quantityProduced
         productionRunData.quantityRejected = quantityRejected
+        productionRunData.rework=rework
         productionRunData.quantityRemaining = quantityToProduce - quantityProduced
         productionRunData.estimatedCompletionDate = productionRun.getEstimatedCompletionDate()
         productionRunData.productionRunName = productionRun.getProductionRunName()
@@ -84,7 +85,7 @@ if (productionRunId) {
         productionRunData.actualCompletionDate = productionRun.getGenericValue().getTimestamp("actualCompletionDate")
         productionRunData.currentStatusId = productionRun.getGenericValue().currentStatusId
         productionRunData.facilityId = productionRun.getGenericValue().facilityId
-
+        
         manufacturer = from("WorkEffortPartyAssignment").where("workEffortId", productionRunId, "roleTypeId", "MANUFACTURER").filterByDate().queryFirst()
         if (manufacturer){
             productionRunData.manufacturerId = manufacturer.partyId
@@ -134,9 +135,10 @@ if (productionRunId) {
         String startTaskId = null // which production run task is ready to start and has the [Start] buton next to it
         String issueTaskId = null // which production run task is ready to have products issued with [Issue Components] button
         String completeTaskId = null // which task has the [Complete] button next to it
+        String endTaskId = null
         productionRunRoutingTasks.each { task ->
             // only PRUN_RUNNING tasks can have items issued or production run completed
-            if ("PRUN_RUNNING".equals(task.currentStatusId)) {
+            if (("PRUN_RUNNING".equals(task.currentStatusId) || "PRUN_RUN_END".equals(task.currentStatusId))) {
                 // Use WorkEffortGoodStandard to figure out if there are products which are needed for this task (PRUNT_PRODNEEDED) and which have not been issued (ie, WEGS_CREATED).
                 // If so this task should have products issued
                 components = from("WorkEffortGoodStandard").where("workEffortId", task.workEffortId, "workEffortGoodStdTypeId", "PRUNT_PROD_NEEDED", "statusId", "WEGS_CREATED").queryList()
@@ -157,10 +159,34 @@ if (productionRunId) {
                    "PRUN_DOC_PRINTED".equals(task.currentStatusId))) {
                 startTaskId = task.workEffortId
             }
+            if("PRUN_RUNNING".equals(task.currentStatusId)){
+                endTaskId = task.workEffortId
+            }
         }
         context.productionRunRoutingTasks = productionRunRoutingTasks
         context.startTaskId = (startTaskId ? startTaskId: "null")
         context.issueTaskId = (issueTaskId? issueTaskId: "null")
+         rendoutingTaskId = parameters.workEffortId
+        logInfo('workEffort End')
+        if (rendoutingTaskId && ("EndProduction".equals(actionForm) )) {
+            logInfo('workEffort End')
+            routingTask = from("WorkEffort").where("workEffortId", rendoutingTaskId).queryOne()
+            startTime = UtilDateTime.nowTimestamp()
+            routingTask.actualCompletionDate=startTime
+            logInfo('workEffort End' + routingTask)
+            routingTask.store()
+            startTaskId=rendoutingTaskId
+        }
+      
+       if(parameters.end){
+        context.endTaskId=null
+       }
+       else{
+        context.endTaskId = (endTaskId? endTaskId: "null")
+       }
+        
+        
+        logInfo('task end'+ endTaskId)
         context.completeTaskId = (completeTaskId != null? completeTaskId: "null")
 
         //  Product components list
@@ -200,13 +226,13 @@ if (productionRunId) {
                 componentData.issuedQuantity = totalIssued
                 componentData.returnedQuantity = totalReturned
                 componentData.currentStatusId = productionRunTask.currentStatusId
-                if ("PRUN_RUNNING".equals(productionRunTask.currentStatusId)) {
+                if ("PRUN_RUNNING".equals(productionRunTask.currentStatusId) || "PRUN_RUN_END".equals(productionRunTask.currentStatusId)) {
                     componentData.isRunning = "Y"
                 } else {
                     componentData.isRunning = "null"
                 }
                 productionRunComponentsData.add(componentData)
-                if ("PRUN_RUNNING".equals(productionRunTask.currentStatusId) && "WEGS_CREATED".equals(component.getString("statusId"))) {
+                if (("PRUN_RUNNING".equals(productionRunTask.currentStatusId) || "PRUN_RUN_END".equals(productionRunTask.currentStatusId) ) && "WEGS_CREATED".equals(component.getString("statusId"))) {
                     productionRunComponentsDataReadyForIssuance.add(componentData)
                 } else if (totalIssued > 0.0) {
                     productionRunComponentsAlreadyIssued.add(componentData)
