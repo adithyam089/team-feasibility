@@ -166,7 +166,7 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
-                        <include-screen name="ViewCustRequest"/>
+                        <include-screen name="ViewCustRequest"/> 
                     </decorator-section>
                 </decorator-screen>
             </widgets>
@@ -194,11 +194,29 @@ under the License.
                                     <if-compare field="parameters.small" operator="equals" value="Y"/>
                                 </condition>
                                 <widgets>
-                                    <include-form name="EditSmallCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                                </widgets>
+                <container id="split50">
+                    <container style="lefthalf">
+                        <include-form name="EditSmallCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </container>
+                    <container style="righthalf">
+                        <include-form name="EditSmallCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </container>
+                </container>                                
+                                    </widgets>
                                 <fail-widgets>
-                                    <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                                </fail-widgets>
+                <container id="split50">
+                    <container style="lefthalf">
+                    <screenlet title="Purchase Request">
+                        <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                                </screenlet>
+                                </container>
+                    <container style="righthalf">
+                    <screenlet title="Customer Enquiry">
+                        <include-form name="EditCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                               </screenlet>
+                                </container>
+                </container>                                
+                                    </fail-widgets>
                             </section>
                         </screenlet>
                     </decorator-section>
@@ -206,6 +224,68 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="ViewEditRequest">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderRequest"/>
+                <set field="tabButtonItem" value="editRequest"/>
+                <set field="headerItem" value="request"/>
+                <set field="custRequestId" from-field="parameters.custRequestId"/>
+                <entity-one entity-name="CustRequest" value-field="custRequest"/>
+                <set field="statusId" from-field="custRequest.statusId"/>
+                <entity-one entity-name="StatusItem" value-field="currentStatus"/>
+                <entity-one entity-name="CommunicationEvent" value-field="communicationEvent"/>
+                <script location="component://order/groovyScripts/entry/setterRequired.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet>
+                            <section>
+                                <condition>
+                                    <if-compare field="parameters.small" operator="equals" value="Y"/>
+                                </condition>
+                                <widgets>
+                <section>
+                                <condition>
+                                    <if-compare field="parameters.formType" operator="equals" value="customerEnquiry"/>
+                                </condition>
+                    <widgets>
+                    <screenlet title="Customer Enquiry">
+                        <include-form name="EditSmallCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </screenlet>
+                    </widgets>
+                    <fail-widgets>
+                    <screenlet title="Purchase Request">
+                        <include-form name="EditSmallCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </screenlet>
+                    </fail-widgets>                    
+                </section>                                
+                                    </widgets>
+                                <fail-widgets>
+                <section>
+                                <condition>
+                                    <if-compare field="parameters.formType" operator="equals" value="customerEnquiry"/>
+                                </condition>
+                    <widgets>
+                    <screenlet title="Customer Enquiry">
+                        <include-form name="EditCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </screenlet>
+                    </widgets>
+                    <fail-widgets>
+                    <screenlet title="Purchase Request">
+                        <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                    </screenlet>
+                    </fail-widgets>                    
+                </section>                               
+                                    </fail-widgets>
+                            </section>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>    
     <screen name="EditRequestCustomer">
         <section>
             <actions>
@@ -289,6 +369,7 @@ under the License.
                 <set field="headerItem" value="request"/>
                 <set field="custRequestId" from-field="parameters.custRequestId"/>
                 <set field="custRequestItemSeqId" from-field="parameters.custRequestItemSeqId"/>
+                <set field="formType" from-field="parameters.formType"/>
 
                 <entity-one entity-name="CustRequest" value-field="custRequest"/>
                 <entity-one entity-name="CustRequestItem" value-field="custRequestItem"/>
@@ -313,7 +394,7 @@ under the License.
                             </container>
                            
                             <include-form name="EditCustRequestItem" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                                
+                                   
                             <platform-specific>
                                 <html><html-template location="component://order/template/request/CopyRequestItem.ftl"/></html>
                             </platform-specific>
