@@ -925,7 +925,7 @@ public class ProductionRunServices {
             return result;
         }
 
-        if ("PRUN_RUNNING".equals(currentStatusId) ) {
+        if ("PRUN_RUNNING".equals(currentStatusId)) {
             Map<String, Object> serviceContext = new HashMap<>();
             serviceContext.put("workEffortId", taskId);
             serviceContext.put("currentStatusId", "PRUN_RUN_END");
