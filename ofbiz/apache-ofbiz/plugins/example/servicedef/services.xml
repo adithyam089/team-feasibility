@@ -29,7 +29,7 @@ under the License.
         <description>Create a Example</description>
         <permission-service service-name="exampleGenericPermission" main-action="CREATE"/>
         <auto-attributes include="pk" mode="OUT" optional="false"/>
-        <autoi-attrbutes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
         <override name="exampleTypeId" optional="false"/>
         <override name="statusId" optional="false"/>
         <override name="exampleName" optional="false"/>
@@ -166,5 +166,137 @@ under the License.
         <description>Delete a ExampleFeatureApplType</description>
         <auto-attributes include="pk" mode="IN" optional="false"/>
     </service>
+
+    <service name="ListOrderValues" engine="groovy"  auth="true" export="true"  action="GET" 
+        location="component://example/src/main/groovy/org/apache/ofbiz/example/OrderListServices.groovy" invoke="ListOrderValues">
+        <description>Finds productId(s) corresponding to a product reference, productId or a GoodIdentification idValue</description>
+        <attribute type="List" mode="OUT" name="orderCountList" optional="true"/>
+    </service>
+<service name="ListQuoteValues" engine="groovy" auth="true" export="true" action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/QuoteListServices.groovy"
+         invoke="ListQuoteValues">
+    <description>Fetch total quotes and breakdown by status</description>
+    <attribute type="List" mode="OUT" name="quoteCountList" optional="true"/>
+</service>
+<service name="ListRequestValues"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/RequestListServices.groovy"
+         invoke="ListRequestValues">
+    <description>Fetch total requests and breakdown by status</description>
+    <attribute type="List" mode="OUT" name="requestCountList" optional="true"/>
+</service>
+
+
+<service name="ListMonthlySalesOrders"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/MonthlySales.groovy"
+         invoke="ListMonthlySalesOrders">
+    <description>Fetch monthly sales order counts for the current year</description>
+    <attribute type="List" mode="OUT" name="monthlySalesList" optional="true"/>
+</service>
+<service name="ListMonthlyPurchaseOrders"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/MonthlyPurchase.groovy"
+         invoke="ListMonthlyPurchaseOrders">
+    <description>Fetch monthly purchase order counts for the current year</description>
+    <attribute type="List" mode="OUT" name="monthlyPurchaseList" optional="true"/>
+</service>
+<service name="ListMonthlyQuotes"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/MonthlyQuote.groovy"
+         invoke="ListMonthlyQuotes">
+    <description>Fetch monthly quote counts for the current year</description>
+    <attribute type="List" mode="OUT" name="monthlyQuoteList" optional="true"/>
+</service>
+
+<service name="ListYearlyOrders"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/ListYearlyOrders.groovy"
+         invoke="ListYearlyOrders">
+    <description>Fetch total orders for current and previous year</description>
+    <attribute type="List" mode="OUT" name="yearlyOrdersList" optional="true"/>
+</service>
+
+<service name="ListProductionRunValues" 
+         engine="groovy"  
+         auth="true" 
+         export="true"  
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/ProductionRunListServices.groovy" 
+         invoke="ListProductionRunValues">
+    <description>Fetches total and closed production runs</description>
+    <attribute type="List" mode="OUT" name="productionRunList" optional="true"/>
+</service>
+<service name="ListMonthlyProductionStats" 
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/ProductionRunMonthlyStats.groovy"
+         invoke="ListMonthlyProductionStats">
+    <description>Fetch monthly created and closed production run counts</description>
+    <attribute type="List" mode="OUT" name="monthlyProductionStats" optional="true"/>
+</service>
+
+
+<service name="ListWorkOrderValues"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/WorkOrderListServices.groovy"
+         invoke="ListWorkOrderValues">
+    <description>Fetch total work orders and breakdown by status</description>
+    <attribute type="List" mode="OUT" name="workOrderCountList" optional="true"/>
+</service>
+<service name="ListMonthlyWorkOrderStats"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/WorkOrderListServicesM.groovy"
+         invoke="ListMonthlyWorkOrderStats">
+    <description>Fetch monthly created and completed work order statistics</description>
+    <attribute type="List" mode="OUT" name="monthlyWorkOrderStats" optional="true"/>
+</service>
+<!--Invoice-->
+<service name="listInvoiceDetails"
+         engine="groovy"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/ListInvoiceDetails.groovy"
+         invoke="listInvoiceDetails"
+         auth="true"
+         action="GET"
+         export="true">
+    <description>Fetch Invoice details</description>
+</service>
+
+<!--Amount-->
+<service name="ListOrderAmounts" engine="groovy" auth="true" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/OrderAmountServices.groovy"
+    invoke="ListOrderAmounts">
+    <description>Fetch total amount (USD) for Sales Orders and Purchase Orders</description>
+    <attribute type="List" mode="OUT" name="orderAmountList" optional="true"/>
+</service>
+<service name="ListQuoteItemAmounts" engine="groovy" auth="true" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/QuoteItemAmountServices.groovy"
+    invoke="ListQuoteItemAmounts">
+    <description>Fetch total amount (USD) for quotations using QuoteItem (quoteunitPrice * quantity)</description>
+    <attribute type="BigDecimal" mode="OUT" name="totalQuoteAmount" optional="true"/>
+</service>
 
 </services>
