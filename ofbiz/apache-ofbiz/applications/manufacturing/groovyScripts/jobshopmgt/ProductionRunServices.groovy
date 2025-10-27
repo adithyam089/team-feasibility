@@ -22,6 +22,11 @@ import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.service.ServiceUtil
+import org.apache.ofbiz.entity.util.EntityUtil;
+import org.apache.ofbiz.manufacturing.bom.BOMNode;
+import org.apache.ofbiz.manufacturing.bom.BOMTree;
+import org.apache.ofbiz.manufacturing.techdata.TechDataServices;
+import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
 
 /**
  * Assign the selected party to the production run or task.
@@ -394,4 +399,28 @@ def issueInventoryItemToWorkEffort() {
         parameters.quantityNotIssued -= parameters.deductAmount
     }
     return [successMessage: null, finishedProductId: inventoryItem.productId, quantityIssued: quantityIssued]
+}
+
+def cloneWorkEffort(){
+    routingTask=parameters.routingTaskId
+    parentProductionRun=parameters.productionRunId
+    ProductionRun productionRun = new ProductionRun(parentProductionRun, delegator, dispatcher)
+    workEffort=from('WorkEffort').where('workEffortId',routingTask).queryFirst()
+    Map serviceContext = new HashMap<>();
+    serviceContext.put("priority", workEffort.priority);
+                serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
+                serviceContext.put("workEffortName", workEffort.workEffortName);
+                serviceContext.put("description", workEffort.description);
+                serviceContext.put("fixedAssetId", workEffort."fixedAssetId");
+                serviceContext.put("workEffortTypeId", "PROD_ORDER_TASK");
+                serviceContext.put("currentStatusId", "PRUN_CREATED");
+                serviceContext.put("workEffortParentId", productionRunId);
+                serviceContext.put("facilityId", facilityId);
+                serviceContext.put("reservPersons", routingTask.get("reservPersons"));
+                serviceContext.put("estimatedStartDate", startDate);
+                serviceContext.put("estimatedCompletionDate", endDate);
+                serviceContext.put("estimatedSetupMillis", routingTask.get("estimatedSetupMillis"));
+                serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"));
+                serviceContext.put("quantityToProduce", pRQuantity);
+                serviceContext.put("userLogin", userLogin);
 }
