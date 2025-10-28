@@ -81,7 +81,7 @@ under the License.
     <screen name="productionSelection">
         <section>
             <actions>
-                <set field="titleProperty" value="PageTitleListContent"/>
+                <set field="titleProperty" value="Find Production Job Card"/>
                 <set field="headerItem" value="ProductionJobCard"/>
                 <set field="tabButtonItem" value="PartyContents"/>
                 <set field="partyId" from-field="parameters.plantId"/>

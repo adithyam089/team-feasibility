@@ -275,7 +275,7 @@ under the License.
                                     <include-form name="ProductionRunTaskInventoryProducedList" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                                   </widgets>
                                 </section>
-                                <include-form name="AddWorkEffortContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
+                                <include-form name="AddCustRequestContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                               </container>
                             </widgets>
                           </section>
@@ -800,6 +800,8 @@ under the License.
                 <set field="tabButtonItem" value="custRequestContent"/>
                 <set field="headerItem" value="request"/>
                 <set field="workEffortId" from-field="parameters.productionRunId"/>
+                <set field="productionRunId" from-field="parameters.productionRunId"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/uploadValidation.js" global="true"/>
                 <entity-condition entity-name="WorkEffortContentMange" list="workEffortAndContents">
                     <condition-list combine="and">
                         <condition-expr field-name="workEffortId" from-field="workEffortId"/>
@@ -815,6 +817,10 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonManufacturingDecorator" location="${parameters.commonManufacturingDecoratorLocation}">
                     <decorator-section name="body">
+                        <include-menu name="ProductionRunTabBar" location="component://manufacturing/widget/manufacturing/ManufacturingMenus.xml"/>
+                        <screenlet id="AddCustRequestContentsPanel" title="Add Attachments" collapsible="true">
+                            <include-form name="AddCustRequestContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
+                        </screenlet>
                         <include-form name="ListWorkEffortContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                     </decorator-section>
                 </decorator-screen>

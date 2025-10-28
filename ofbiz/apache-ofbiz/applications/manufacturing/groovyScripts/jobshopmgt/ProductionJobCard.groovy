@@ -100,7 +100,7 @@ logInfo("Master production: " + masterProductionId)
 
 Set<String> collectedIds = new HashSet<>()
 collectedIds.add(masterProductionId)
-
+def colorDataWithProduction=[]
 def findRelatedProductions
 findRelatedProductions = { String parentId ->
     // Find both parent → child and child → parent relationships
@@ -114,19 +114,50 @@ findRelatedProductions = { String parentId ->
 
     assocList.each { assoc ->
         // Include both directions
+        def data=[:]
         def relatedId = assoc.workEffortIdFrom == parentId ? assoc.workEffortIdTo : assoc.workEffortIdFrom
         if (!collectedIds.contains(relatedId)) {
+            workEffort=from('WorkEffort').where('workEffortId',relatedId).queryFirst()
+            if(workEffort.currentStatusId == 'PRUN_CREATED'){
+                data.put("color", "blue")
+                data.put("workEffortId", relatedId)
+            }else if(workEffort.currentStatusId == 'PRUN_RUNNING'){
+                data.put("color", "yellow")
+                data.put("workEffortId", relatedId)
+            }else if(workEffort.currentStatusId == 'PRUN_COMPLETED'){
+                data.put("color", "green")
+                data.put("workEffortId", relatedId)
+            }else{
+                data.put("color", "blue")
+                data.put("workEffortId", relatedId)
+            }
+            colorDataWithProduction.add(data)
             collectedIds.add(relatedId)
             findRelatedProductions(relatedId)
         }
     }
 }
+workEffortParent=from('WorkEffort').where('workEffortId',masterProductionId).queryFirst()
+if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
+    colorDataWithProduction.add(["color":"blue","workEffortId":masterProductionId])
+        
+            }else if(workEffortParent.currentStatusId == 'PRUN_RUNNING'){
+                colorDataWithProduction.add(["color":"yellow","workEffortId":masterProductionId])
+            
+            }else if(workEffortParent.currentStatusId == 'PRUN_COMPLETED'){
+                colorDataWithProduction.add(["color":"green","workEffortId":masterProductionId])
+                
+            }else{
+                colorDataWithProduction.add(["color":"red","workEffortId":masterProductionId])
+                
+            }
 
+logInfo('Test color' + colorDataWithProduction)
 // Start recursion
 findRelatedProductions(masterProductionId)
 
 logInfo("All related productions: " + collectedIds)
-context.listProduction = collectedIds
+context.listProduction = colorDataWithProduction
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
