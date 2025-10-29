@@ -17,11 +17,22 @@
  * under the License.
  */
 
-
+import org.apache.ofbiz.service.GenericServiceException
+import org.apache.ofbiz.entity.GenericEntityException
+import org.apache.ofbiz.base.util.Debug
+import org.apache.ofbiz.base.util.UtilMisc
+import org.apache.ofbiz.base.util.UtilProperties
+import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
+import org.apache.ofbiz.manufacturing.techdata.TechDataServices
+import org.apache.ofbiz.entity.util.EntityUtil
 import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.service.ServiceUtil
+import org.apache.ofbiz.base.util.UtilGenerics
+
+// Define module name (for logging)
+module = "ProductionRunServices.groovy"
 
 /**
  * Assign the selected party to the production run or task.
@@ -395,3 +406,227 @@ def issueInventoryItemToWorkEffort() {
     }
     return [successMessage: null, finishedProductId: inventoryItem.productId, quantityIssued: quantityIssued]
 }
+
+/**
+ * Create a Rework Task inside an existing Production Run
+ * This function behaves like a "mini production run creation" for rework.
+ */
+def createProductionRunReworkTask() {
+    Map result = ServiceUtil.returnSuccess()
+    Map serviceContext = [:]
+    Map serviceResult = [:]
+
+    def now = UtilDateTime.nowTimestamp()
+    def productionRunId = parameters.productionRunId
+    def routingTaskId = parameters.routingTaskId
+    def reworkQuantity = parameters.reworkQuantity as BigDecimal
+    def userLogin = parameters.userLogin
+    def locale = parameters.locale ?: Locale.getDefault()
+    def reworkTaskId = null;
+
+    if (!productionRunId || !routingTaskId || !reworkQuantity) {
+        return ServiceUtil.returnError("Missing required parameters: productionRunId, routingTaskId, or reworkQuantity.")
+    }
+
+    try {
+        def productionRun = from("WorkEffort").where("workEffortId", productionRunId).queryOne()
+        if (!productionRun) {
+            return ServiceUtil.returnError("ProductionRun not found: ${productionRunId}")
+        }
+
+        def origTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
+        if (!origTask) {
+            return ServiceUtil.returnError("Routing task not found: ${routingTaskId}")
+        }
+
+        def facilityId = productionRun.facilityId
+        def startDate = UtilDateTime.nowTimestamp()
+        def routingId = productionRun.workEffortParentId
+
+        // Get productId from WorkEffortGoodStandard
+        def origGoodStd = from("WorkEffortGoodStandard")
+                .where("workEffortId", productionRunId,
+                       "workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
+                .queryFirst()
+
+        def productId = origGoodStd?.productId
+        if (!productId) {
+            Debug.logInfo("No productId found for rework task ${routingTaskId}", module)
+        }
+
+        try {
+            def routingInMap = UtilMisc.toMap("productId", productId, "applicableDate", startDate, "userLogin", userLogin)
+            if (routingTaskId) {
+                routingInMap.put("workEffortId", routingId)
+            }
+
+            def routingOutMap = dispatcher.runSync("getProductRouting", routingInMap)
+            if (ServiceUtil.isError(routingOutMap)) {
+                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(routingOutMap))
+            }
+
+            routing = routingOutMap.get("routing") as GenericValue
+            routingTaskAssocs = UtilGenerics.cast(routingOutMap.get("tasks"))
+            logInfo("RoutingTaskAssocs ${routingTaskAssocs}")
+
+            } catch (GenericServiceException gse) {
+                Debug.logWarning(gse.getMessage(), module)
+            }
+
+        def targetAssoc = routingTaskAssocs?.find { it.sequenceNum == origTask.priority }
+
+        if (!targetAssoc) {
+            Debug.logWarning("No matching routing task association found for ${routingTaskId}", module)
+            return ServiceUtil.returnError("No matching routing task association found for ${routingTaskId}")
+        }
+
+
+            def routingTask = null;
+                try {
+                    routingTask = targetAssoc.getRelatedOne("ToWorkEffort", false);
+                } catch (GenericEntityException e) {
+                    Debug.logError(e.getMessage(), module);
+                }
+        logInfo("routingTask reworkQuantity ${routingTask} ${reworkQuantity}")
+        // Calculate the estimatedCompletionDate
+        def totalTime = ProductionRun.getEstimatedTaskTime(routingTask, reworkQuantity, dispatcher)
+        def endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),startDate,totalTime)        
+        logInfo("EndTime Totaltime ${totalTime} ${endDate}")
+
+        def sequenceNum = targetAssoc.get("sequenceNum");
+        sequenceNum = sequenceNum + 1;
+
+        // Create the new rework task (WorkEffort)
+        serviceContext.clear()
+        serviceContext.put("workEffortTypeId", "PROD_ORDER_TASK")
+        serviceContext.put("priority", sequenceNum)
+        serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN")
+        serviceContext.put("workEffortName", "Rework of " + (origTask.workEffortName ?: routingTaskId))
+        serviceContext.put("description", "Auto-created rework for ${routingTaskId}")
+        serviceContext.put("fixedAssetId", routingTask.get("fixedAssetId"))
+        serviceContext.put("workEffortParentId", productionRunId)
+        serviceContext.put("facilityId", facilityId)
+        serviceContext.put("reservPersons", routingTask.get("reservPersons"))
+        serviceContext.put("currentStatusId", "PRUN_CREATED")
+        serviceContext.put("quantityToProduce", reworkQuantity)
+        serviceContext.put("estimatedStartDate", startDate)
+        serviceContext.put("estimatedCompletionDate", endDate);
+        serviceContext.put("estimatedSetupMillis", routingTask.get("estimatedSetupMillis"))
+        serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"))
+        serviceContext.put("createdDate", now)
+        serviceContext.put("userLogin", userLogin)
+
+        try {
+            serviceResult = dispatcher.runSync("createWorkEffort", serviceContext)
+            if (ServiceUtil.isError(serviceResult)) {
+                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult))
+            }
+        } catch (GenericServiceException e) {
+            Debug.logError(e, "Problem calling createWorkEffort for rework", module)
+            return ServiceUtil.returnError(e.getMessage())
+        }
+
+        reworkTaskId = serviceResult.workEffortId
+        Debug.logInfo("Created Rework Task [${reworkTaskId}] for ProductionRun [${productionRunId}]", module)
+
+        // Create WorkEffortGoodStandard for output product
+        if (productId) {
+            serviceContext.clear()
+            serviceContext.put("workEffortId", reworkTaskId)
+            serviceContext.put("productId", productId)
+            serviceContext.put("workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
+            serviceContext.put("statusId", "WEGS_CREATED")
+            serviceContext.put("estimatedQuantity", reworkQuantity)
+            serviceContext.put("fromDate", startDate)
+            serviceContext.put("userLogin", userLogin)
+
+            try {
+                serviceResult = dispatcher.runSync("createWorkEffortGoodStandard", serviceContext)
+                if (ServiceUtil.isError(serviceResult)) {
+                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult))
+                }
+            } catch (GenericServiceException e) {
+                Debug.logError(e, "Problem calling createWorkEffortGoodStandard for rework", module)
+                return ServiceUtil.returnError(e.getMessage())
+            }
+        }
+
+        // Clone materials (PRUNT_PROD_NEEDED)
+        def inputGoods = from("WorkEffortGoodStandard")
+                .where("workEffortId", routingTaskId,
+                       "workEffortGoodStdTypeId", "PRUNT_PROD_NEEDED")
+                .queryList()
+
+        inputGoods.each { input ->
+            serviceContext.clear()
+            serviceContext.put("workEffortId", reworkTaskId)
+            serviceContext.put("productId", input.productId)
+            serviceContext.put("workEffortGoodStdTypeId", "PRUNT_PROD_NEEDED")
+            serviceContext.put("statusId", "WEGS_CREATED")
+            serviceContext.put("estimatedQuantity", input.estimatedQuantity)
+            serviceContext.put("fromDate", now)
+            serviceContext.put("userLogin", userLogin)
+
+            try {
+                dispatcher.runSync("createWorkEffortGoodStandard", serviceContext)
+            } catch (GenericServiceException e) {
+                Debug.logError(e, "Problem copying input material to rework task", module)
+            }
+        }
+
+        // Link the rework task to its source
+        serviceContext.clear()
+        serviceContext.put("userLogin", userLogin)
+        serviceContext.put("workEffortIdFrom", routingTaskId)
+        serviceContext.put("workEffortIdTo", reworkTaskId)
+        serviceContext.put("workEffortAssocTypeId", "WORK_EFF_REWORK")
+        try {
+            dispatcher.runSync("createWorkEffortAssoc", serviceContext)
+        } catch (GenericServiceException e) {
+            Debug.logError(e, "Problem creating rework association", module)
+        }
+
+    
+
+        // Update ProductionRun's estimatedCompletionDate
+        def newEndDate = UtilDateTime.addDaysToTimestamp(startDate, 1)
+        serviceContext.clear()
+        serviceContext.put("workEffortId", productionRunId)
+        serviceContext.put("estimatedCompletionDate", newEndDate)
+        serviceContext.put("userLogin", userLogin)
+
+        try {
+            dispatcher.runSync("updateWorkEffort", serviceContext)
+        } catch (GenericServiceException e) {
+            Debug.logError(e, "Problem updating estimatedCompletionDate for rework", module)
+        }
+
+        result.reworkTaskId = reworkTaskId
+        result.message = "Rework task ${reworkTaskId} created successfully with quantity ${reworkQuantity}"
+
+
+        // Call the Java service
+
+        def statusCtx = [
+            productionRunId: productionRunId,
+            workEffortId: routingTaskId,
+            userLogin: userLogin,
+            locale: locale
+        ]
+
+        def statusResult = dispatcher.runSync("changeProductionRunTaskStatus", statusCtx)
+
+        // Check for success/failure
+        if (ServiceUtil.isError(statusResult)) {
+           logError("Failed to change Production Run Task status: " + ServiceUtil.getErrorMessage(statusResult))
+            return ServiceUtil.returnError("Error updating Production Run Task status.")
+        }
+
+        return result
+
+    } catch (Exception e) {
+        Debug.logError(e, "Error creating rework task", module)
+        return ServiceUtil.returnError("Error creating rework task: ${e.message}")
+    }
+}
+

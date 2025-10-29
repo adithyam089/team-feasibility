@@ -730,6 +730,12 @@ under the License.
         <response name="success" type="view" value="ProductionRunDeclaration"/>
         <response name="error" type="view" value="ProductionRunDeclaration"/>
     </request-map>
+    <request-map uri="createProductionRunReworkTaskEvent">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createProductionRunReworkTask"/>
+        <response name="success" type="view" value="ProductionRunDeclaration"/>
+        <response name="error" type="view" value="ProductionRunDeclaration"/>
+    </request-map>
     <request-map uri="changeProductionRunTaskEnd">
         <security https="true" auth="true"/>
         <event type="service" invoke="changeProductionRunTaskEndTime"/>
