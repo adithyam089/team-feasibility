@@ -152,7 +152,7 @@ if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
                 colorDataWithProduction.add(["textcolor":"white","color":"green","workEffortId":masterProductionId])
                 
             }
-            else if(workEffort.currentStatusId == 'PRUN_CREATED'){
+            else if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
                 colorDataWithProduction.add(["textcolor":"white","color":"blue","workEffortId":masterProductionId])
             }else{
                 colorDataWithProduction.add(["textcolor":"white","color":"red","workEffortId":masterProductionId])

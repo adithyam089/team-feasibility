@@ -819,7 +819,7 @@ under the License.
                     <decorator-section name="body">
                         <include-menu name="ProductionRunTabBar" location="component://manufacturing/widget/manufacturing/ManufacturingMenus.xml"/>
                         <screenlet id="AddCustRequestContentsPanel" title="Add Attachments" collapsible="true">
-                            <include-form name="AddCustRequestContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
+                            <include-form name="AddCustRequestContent" location="component://manufacturing/widget/manufacturing/MrpForms.xml"/>
                         </screenlet>
                         <include-form name="ListWorkEffortContent" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                     </decorator-section>
