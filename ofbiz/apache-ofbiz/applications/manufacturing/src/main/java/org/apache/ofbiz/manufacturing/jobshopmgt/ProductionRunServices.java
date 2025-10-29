@@ -1031,10 +1031,9 @@ public class ProductionRunServices {
                         return ServiceUtil.returnError(ex.getMessage());
                     }
                 }
-            }
-            
-            Debug.logInfo("Found Task Id" + preTaskId , MODULE);
-            Debug.logInfo("Find workeffort" + workEffortNext , MODULE);
+            } 
+            Debug.logInfo("Found Task Id" + preTaskId, MODULE);
+            Debug.logInfo("Find workeffort" + workEffortNext, MODULE);
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
@@ -1079,7 +1078,7 @@ public class ProductionRunServices {
                 }
 
                 if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0) {
-                    Debug.logInfo("Run inside the rework section" , MODULE);
+                    Debug.logInfo("Run inside the rework section", MODULE);
                     BigDecimal topParent = BigDecimal.ZERO;
                     workEffortNext.set("rework", topParent);
                     try {
