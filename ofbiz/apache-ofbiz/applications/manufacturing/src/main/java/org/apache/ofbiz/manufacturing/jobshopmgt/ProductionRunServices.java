@@ -1031,8 +1031,8 @@ public class ProductionRunServices {
                         return ServiceUtil.returnError(ex.getMessage());
                     }
                 }
-            } 
-            Debug.logInfo("Found Task Id" + preTaskId, MODULE);
+            }
+            Debug.logInfo("Found Task Id change" + preTaskId, MODULE);
             Debug.logInfo("Find workeffort" + workEffortNext, MODULE);
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
