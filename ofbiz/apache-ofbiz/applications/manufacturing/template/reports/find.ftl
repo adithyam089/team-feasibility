@@ -51,32 +51,17 @@ under the License.
             margin-bottom:2rem;
         }
     </style>
+
 <div class="app-container">
     <div class="header">Production Job Card</div>
+<div style="margin:1rem;">
+<a href="ShowProductionRun?productionRunId=${productionRunData.productionRunId}" ><button >Open Production</button></a>
+</div>
     <table id="mytable">
  <table class="mytable">    
 
 <#assign i=1/>
-        <tr>
-            <td class="bolder">Customer Name:</td>
-            <#if customer?has_content>
-                <td colspan="3">${customer}</td>
-            <#else>
-                <td colspan="3"></td>
-            </#if>
-            <td class="bolder">PO No / SO No:</td>
-            <#if order?has_content>
-                <td >${order}</td>
-            <#else>
-                <td style="width:6.5rem"></td>
-            </#if>
-            <td class="bolder">Date:</td>
-            <#if orderDate?has_content>
-                <td >${orderDate}</td>
-            <#else>
-                <td></td>
-            </#if>
-        </tr>
+        
         <tr>
             <td class="bolder">Part ID:</td>
             <td colspan="3">${productionRunData.productId} </td>
@@ -156,19 +141,19 @@ under the License.
     <h1></h1>
     <table class="mytable">
         <tr>
-            <th colspan="11">ROUTING TASKS</th>
+            <th colspan="10">ROUTING TASKS</th>
         </tr>
         <tr>
             <th>Seq No</th>
             <th>OPERATIONS</th>
             <th>MACHINE</th>
             <th>OPERATOR</th>
-            <th>DATE</th>
-            <th>ESTIMATED SETUP TIME </th>
-            <th>ESTIMATD RUN TIME</th>
-            <th>PRODUCE </th>
+            <th>QTY</th>
+            
+            <th>ACCEPT </th>
             <th>REJECT </th>
             <th>REWORK</th>
+            <th>QC INSPECTOR</th>
             <th>QC REMARKS</th>
         </tr>
         <#list productionRunRoutingTasks as taskDetail>
@@ -186,20 +171,17 @@ under the License.
                     <td ></td>
                 </#if>
                 
-                <#if taskDetail.reservPersons? has_content>
-                    <td>${taskDetail.reservPersons}</td>
+                <#if taskDetail.worker? has_content>
+                    <td>${taskDetail.worker}</td>
                 <#else>
                     <td ></td>
                 </#if>
-                <td>${taskDetail.estimatedStartDate!0}</td>
-                <td>${taskDetail.estimatedSetupMillis!0}</td>
-                <td> ${(taskDetail.estimatedMilliSeconds!0) * quantity}</td>
-               
-                
+                <td>${taskDetail.quantityToProduce}</td>
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
                 <td>${taskDetail.rework!0}</td>
-                <td>${taskDetail.infoUrl!0}</td>
+                <td>${taskDetail.inspection!""}</td>
+                <td>${taskDetail.infoUrl!""}</td>
             </tr>
         </#list>
     </table>
@@ -300,8 +282,8 @@ under the License.
             <td><input type="text" style="width:25rem;height:3rem;border:none;"></td>
         </tr>
         <tr>
-            <th>ISSUED BY</th>
-            <th>PRODUCTION ENGINEER</th>
+            <th>PREPARED BY</th>
+            <th>REVIEWED AND APPROVED BY</th>
             <th>QC MANAGER</th>
             <th>PRODUCTION MANAGER</th>
         </tr>
@@ -313,7 +295,7 @@ under the License.
 <div style="margin-top:5rem;">
     <h2>List Of Associate Production</h2>
     <#list listProduction as production>
-         <a href="productionCard?workEffort=${production}" ><button >Open - ${production}</button></a>
+         <a href="productionCard?workEffort=${production.workEffortId}" ><button style="background:${production.color};color:${production.textcolor}">Open - ${production.workEffortId}</button></a>
     </#list>
 </div>
 </div>

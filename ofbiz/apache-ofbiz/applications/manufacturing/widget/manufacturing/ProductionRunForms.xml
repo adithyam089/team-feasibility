@@ -1070,7 +1070,7 @@ under the License.
         <field name="description"><text/></field>
         <field name="submitButton" title="${uiLabelMap.CommonAdd}" widget-style="smallSubmit"><submit/></field>
     </form>
-    <form name="AddWorkEffortContent" type="upload" default-map-name="content"
+    <form name="AddCustRequestContent" type="upload" default-map-name="content"
         focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkEffortContentTask?productionRunId=${productionRunId}">
         <actions>
             <set field="workEffortId" from-field="parameters.workEffortId"/>
@@ -1095,9 +1095,10 @@ under the License.
            <hidden/>
         </field>
         <field name="mimeTypeId" >
-            <drop-down allow-empty="false">
+            <!-- <drop-down allow-empty="false">
                 <entity-options entity-name="MimeType" key-field-name="mimeTypeId"/>
-            </drop-down>
+            </drop-down> -->
+            <hidden/>
         </field>
         <field name="dataResourceName" title="${uiLabelMap.CommonUpload}" required-field="true"><file/></field>
        <field name="dataCategoryId" use-when="dataResource==null">
@@ -1112,14 +1113,15 @@ under the License.
     <form name="ListWorkEffortContent" type="list" list-name="workEffortAndContents"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
         <field name="custRequestId"><hidden/></field>
-        <field name="contentId">
+        <field name="workEffortId"><display/></field>
+        <field name="contentId" title="Uploaded Files">
             <display-entity entity-name="Content" key-field-name="contentId" description="${contentName}" also-hidden="true">
                 <sub-hyperlink target="/content/control/ViewSimpleContent" description="[${contentId}]" link-style="buttontext" target-type="inter-app">
                     <parameter param-name="contentId"/>
                 </sub-hyperlink>
             </display-entity>
         </field>
-        <field name="mimeTypeId"><display/></field>
+       
         <field name="fromDate"><display/></field>
         <field name="deleteLink" title=" " widget-style="buttontext" use-when="tabButtonItem!=void&amp;&amp;tabButtonItem.equals(&quot;custRequestContent&quot;)">
            <hyperlink description="${uiLabelMap.CommonDelete}" target="expireWorkEffortContent" also-hidden="false">

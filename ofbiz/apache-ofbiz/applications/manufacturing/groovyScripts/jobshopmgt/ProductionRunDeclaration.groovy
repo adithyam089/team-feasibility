@@ -23,8 +23,43 @@ import org.apache.ofbiz.base.util.UtilDateTime
 import org.apache.ofbiz.entity.util.EntityUtil
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
+import org.apache.ofbiz.entity.util.EntityQuery
+import org.apache.ofbiz.service.ServiceUtil
 
 productionRunId = parameters.productionRunId ?: parameters.workEffortId
+String masterProductionId = productionRunId
+logInfo("Master production: " + masterProductionId)
+
+Set<String> collectedIds = new HashSet<>()
+collectedIds.add(masterProductionId)
+workEffortAndContents=[]
+def findRelatedProductions
+findRelatedProductions = { String parentId ->
+    // Find both parent → child and child → parent relationships
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffort")
+        .where("workEffortParentId" ,parentId)
+        .queryList()
+
+    assocList.each { assoc ->
+        // Include both directions
+        def relatedId = assoc.workEffortId
+        workEffortContent=from('WorkEffortContentMange').where('workEffortId',relatedId).queryFirst()
+        if(workEffortContent){
+            workEffortAndContents.add(workEffortContent)
+        }
+        if (!collectedIds.contains(relatedId)) {
+            collectedIds.add(relatedId)
+        }
+    }
+}
+
+// Start recursion
+findRelatedProductions(masterProductionId)
+logInfo('Routing Task List' + workEffortAndContents)
+context.workEffortAndContents=workEffortAndContents
+
+
 if (productionRunId) {
     ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher)
     if (productionRun.exist()) {
@@ -105,6 +140,8 @@ if (productionRunId) {
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
+            routingTask.percentComplete = 75
+            routingTask.store()
             Map routingTaskData = routingTask.getAllFields()
             routingTaskData.estimatedSetupMillis = routingTask.getDouble("estimatedSetupMillis")
             routingTaskData.estimatedMilliSeconds = routingTask.getDouble("estimatedMilliSeconds")
