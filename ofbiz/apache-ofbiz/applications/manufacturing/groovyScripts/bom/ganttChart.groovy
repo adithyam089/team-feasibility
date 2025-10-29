@@ -95,14 +95,14 @@ listOfMachine.each { machine ->
         def b = (loader + i * 19) % 256
         colorPalette << String.format("#%02X%02X%02X", r, g, b)// Convert each to hex
     }
-    logInfo('Color array' + colorPalette)
+    
     def productionColorMap = [:]
     def colorIndex = 0
     productionIdColor.each { productionId ->
         productionColorMap[productionId.workEffortId] = colorPalette[colorIndex]
         colorIndex++
     }
-    logInfo('Color array' + productionColorMap)
+
 machineToWorkEfforts.eachWithIndex { production, i ->
 
     def phase = [:]
@@ -124,7 +124,7 @@ machineToWorkEfforts.eachWithIndex { production, i ->
                 ], EntityOperator.AND))
         .orderBy('createdDate')
         .queryList()
-    logInfo('Routing Task List' + routingTasks)
+   
     routingTasks.eachWithIndex { task, index ->
         def taskMap = [:]
         def partyDetail=[:]
@@ -157,4 +157,3 @@ machineToWorkEfforts.eachWithIndex { production, i ->
 }
 
 context.phaseTaskList = ganttList
-logInfo("Gantt Chart Data: ${ganttList}")
