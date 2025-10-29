@@ -131,7 +131,7 @@ findRelatedProductions = { String parentId ->
                 data.put("textcolor", "white")
                 data.put("workEffortId", relatedId)
             }else{
-                data.put("color", "#0c2d7c")
+                data.put("color", "#376ce7ff")
                 data.put("textcolor", "white")
                 data.put("workEffortId", relatedId)
             }
@@ -155,7 +155,7 @@ if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
             else if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
                 colorDataWithProduction.add(["textcolor":"white","color":"blue","workEffortId":masterProductionId])
             }else{
-                colorDataWithProduction.add(["textcolor":"white","color":"red","workEffortId":masterProductionId])
+                colorDataWithProduction.add(["textcolor":"white","color":"#5584f1ff","workEffortId":masterProductionId])
                 
             }
 
