@@ -295,7 +295,7 @@ under the License.
 <div style="margin-top:5rem;">
     <h2>List Of Associate Production</h2>
     <#list listProduction as production>
-         <a href="productionCard?workEffort=${production.workEffortId}" ><button style="background:${production.color};">Open - ${production.workEffortId}</button></a>
+         <a href="productionCard?workEffort=${production.workEffortId}" ><button style="background:${production.color};color:${production.textcolor}">Open - ${production.workEffortId}</button></a>
     </#list>
 </div>
 </div>

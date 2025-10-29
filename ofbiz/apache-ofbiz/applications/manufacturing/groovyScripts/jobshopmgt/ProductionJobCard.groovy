@@ -120,15 +120,19 @@ findRelatedProductions = { String parentId ->
             workEffort=from('WorkEffort').where('workEffortId',relatedId).queryFirst()
             if(workEffort.currentStatusId == 'PRUN_CREATED'){
                 data.put("color", "blue")
+                data.put("textcolor", "white")
                 data.put("workEffortId", relatedId)
             }else if(workEffort.currentStatusId == 'PRUN_RUNNING'){
                 data.put("color", "yellow")
+                data.put("textcolor", "black")
                 data.put("workEffortId", relatedId)
             }else if(workEffort.currentStatusId == 'PRUN_COMPLETED'){
                 data.put("color", "green")
+                data.put("textcolor", "white")
                 data.put("workEffortId", relatedId)
             }else{
-                data.put("color", "blue")
+                data.put("color", "#0c2d7c")
+                data.put("textcolor", "white")
                 data.put("workEffortId", relatedId)
             }
             colorDataWithProduction.add(data)
@@ -142,13 +146,16 @@ if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
     colorDataWithProduction.add(["color":"blue","workEffortId":masterProductionId])
         
             }else if(workEffortParent.currentStatusId == 'PRUN_RUNNING'){
-                colorDataWithProduction.add(["color":"yellow","workEffortId":masterProductionId])
+                colorDataWithProduction.add(["textcolor":"black","color":"yellow","workEffortId":masterProductionId])
             
             }else if(workEffortParent.currentStatusId == 'PRUN_COMPLETED'){
-                colorDataWithProduction.add(["color":"green","workEffortId":masterProductionId])
+                colorDataWithProduction.add(["textcolor":"white","color":"green","workEffortId":masterProductionId])
                 
+            }
+            else if(workEffort.currentStatusId == 'PRUN_CREATED'){
+                colorDataWithProduction.add(["textcolor":"white","color":"blue","workEffortId":masterProductionId])
             }else{
-                colorDataWithProduction.add(["color":"red","workEffortId":masterProductionId])
+                colorDataWithProduction.add(["textcolor":"white","color":"red","workEffortId":masterProductionId])
                 
             }
 
