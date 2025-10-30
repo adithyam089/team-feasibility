@@ -218,6 +218,7 @@ under the License.
       <field name="sourceReferenceId" type="id-long"></field>
       <field name="fixedAssetId" type="id"><description>Deprecated - use the WorkEffortFixedAssetAssign entity instead</description></field>
       <field name="facilityId" type="id"></field>
+      <field name="reWorkCapture" type="indicator"></field>
       <field name="worker" type="id"></field>
       <field name="inspection" type="id"></field>
       <field name="rework" type="fixed-point"></field>

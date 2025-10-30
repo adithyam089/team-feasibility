@@ -511,6 +511,7 @@ def createProductionRunReworkTask() {
         serviceContext.put("fixedAssetId", routingTask.get("fixedAssetId"))
         serviceContext.put("workEffortParentId", productionRunId)
         serviceContext.put("facilityId", facilityId)
+        serviceContext.put("reWorkCapture", "Y")
         serviceContext.put("reservPersons", routingTask.get("reservPersons"))
         serviceContext.put("currentStatusId", "PRUN_CREATED")
         serviceContext.put("quantityToProduce", reworkQuantity)
@@ -611,7 +612,8 @@ def createProductionRunReworkTask() {
 
 
         // Call the Java service
-
+        parentWorkEffort=from('WorkEffort').where('workEffortId',routingTaskId).queryFirst()
+        // parentWorkEffort.
         def statusCtx = [
             productionRunId: productionRunId,
             workEffortId: routingTaskId,

@@ -998,6 +998,7 @@ public class ProductionRunServices {
                                 EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
                                 EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS, preTaskId),
                                 EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_COMPLETED"),
+                                EntityCondition.makeCondition("reWorkCapture", EntityOperator.NOT_EQUAL, "Y"),
                                 EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
                         .queryOne();
             } catch (GenericEntityException ex) {
@@ -1076,8 +1077,9 @@ public class ProductionRunServices {
                 if (quantityToProducePre == null) {
                     quantityToProducePre = BigDecimal.ZERO;
                 }
-
-                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0) {
+                String reworkCapture = theTask.getString("reWorkCapture");
+                String reworkTest = "Y";
+                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0 && reworkCapture.compareTo(reworkTest) == 0) {
                     Debug.logInfo("Run inside the rework section", MODULE);
                     BigDecimal topParent = BigDecimal.ZERO;
                     workEffortNext.set("rework", topParent);
@@ -2666,9 +2668,11 @@ public class ProductionRunServices {
                 if (parentReworkQuantity == null) {
                     parentReworkQuantity = BigDecimal.ZERO;
                 }
-                parentRework = parentReworkQuantity.add(rework);
-                workEffortParent.set("rework", parentRework);
-                Debug.logInfo("Parent rework" + workEffortParent, MODULE);
+                if (parentReworkQuantity.compareTo(rework) < 0) {
+                    parentRework = rework;
+                    workEffortParent.set("rework", parentRework);
+                    Debug.logInfo("Parent rework" + workEffortParent, MODULE);
+                }
                 BigDecimal totalQuantityReject = parrentquantityRejected.add(addQuantityRejected);
                 workEffortParent.set("quantityRejected", totalQuantityReject);
             }
