@@ -1080,10 +1080,11 @@ public class ProductionRunServices {
                 }
                 String reworkCapture = theTask.getString("reWorkCapture");
                 if (reworkCapture == null) {
-                    reworkCapture ="N";
+                    reworkCapture = "N";
                 }
                 String reworkTest = "Y";
-                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0 && reworkCapture.compareTo(reworkTest) == 0) {
+                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0 
+                    && reworkCapture.compareTo(reworkTest) == 0) {
                     Debug.logInfo("Run inside the rework section", MODULE);
                     BigDecimal topParent = BigDecimal.ZERO;
                     workEffortNext.set("rework", topParent);
@@ -2516,7 +2517,7 @@ public class ProductionRunServices {
         if (totalQuantityProduced != null) {
             quantityProduced = theTask.getBigDecimal("quantityToProduce");
             Debug.logInfo(" task start totalQuantityProduced: " + totalQuantityProduced, MODULE);
-            if (rework != null){
+            if (rework != null) {
                 totalQuantityProduced = quantityProduced.subtract(rework);
                 Debug.logInfo(" task middle totalQuantityProduced: " + totalQuantityProduced, MODULE);
             }
@@ -2567,7 +2568,6 @@ public class ProductionRunServices {
                 } catch (GenericEntityException e) {
                     return ServiceUtil.returnError(e.getMessage());
                 }
-                
                 Debug.logInfo("Previous task found: " + workEffortPrevoius, MODULE);
                 if (workEffortPrevoius != null) {
                     workEffortPrevoius.set("quantityToProduce", quantityToProduce);
