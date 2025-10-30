@@ -1083,8 +1083,9 @@ public class ProductionRunServices {
                     reworkCapture = "N";
                 }
                 String reworkTest = "Y";
-                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0 
-                    && reworkCapture.compareTo(reworkTest) == 0) {
+                if (rework.compareTo(BigDecimal.ZERO) == 0
+                        && quantityToProducePre.compareTo(quantityToProduce) > 0
+                        && reworkCapture.compareTo(reworkTest) == 0) {
                     Debug.logInfo("Run inside the rework section", MODULE);
                     BigDecimal topParent = BigDecimal.ZERO;
                     workEffortNext.set("rework", topParent);
