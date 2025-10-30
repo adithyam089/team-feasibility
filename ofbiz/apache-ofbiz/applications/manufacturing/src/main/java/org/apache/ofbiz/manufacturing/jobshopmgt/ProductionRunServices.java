@@ -1007,6 +1007,7 @@ public class ProductionRunServices {
             if (workEffortPrevious == null) {
                 String descriptionTask = theTask.getString("description");
                 String swapVar = null;
+                Debug.logWarning("Run here for  " + descriptionTask, MODULE);
                 if (descriptionTask != null) {
                     swapVar = descriptionTask.replaceAll("[^0-9]", ""); // This will be like "12491"
                     if (swapVar != null && !swapVar.trim().isEmpty()) {
@@ -1021,12 +1022,12 @@ public class ProductionRunServices {
                         Debug.logWarning("No numerical ID found in description: " + descriptionTask, MODULE);
                         newTaskId = null; // Or return ServiceUtil.returnSuccess() if you want to skip
                     }
+                    Debug.logWarning("New task Id  " + newTaskId, MODULE);
                     try {
                         workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
                                 .where(
                                         EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
                                         EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS, preTaskId),
-                                        EntityCondition.makeCondition("reWorkCapture", EntityOperator.NOT_EQUAL, "Y"),
                                         EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
                                 .queryOne();
                     } catch (GenericEntityException ex) {
@@ -1094,6 +1095,7 @@ public class ProductionRunServices {
                     } catch (GenericEntityException e) {
                         return ServiceUtil.returnError(e.getMessage());
                     }
+                    Debug.logInfo("Run inside the rework section" + workEffortPrevious, MODULE);
                     if (workEffortPrevious != null) {
                         Debug.logInfo("Run her: " + workEffortPrevious, MODULE);
                         workEffortPrevious.set("quantityToProduce", quantityToProducePre);
