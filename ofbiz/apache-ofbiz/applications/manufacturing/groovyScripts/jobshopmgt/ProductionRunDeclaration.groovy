@@ -25,6 +25,12 @@ import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRun
 import org.apache.ofbiz.entity.util.EntityQuery
 import org.apache.ofbiz.service.ServiceUtil
+import org.apache.ofbiz.base.util.Debug
+import org.apache.ofbiz.entity.DelegatorFactory
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.entity.util.EntityQuery
+import org.apache.ofbiz.base.util.UtilMisc
 
 productionRunId = parameters.productionRunId ?: parameters.workEffortId
 String masterProductionId = productionRunId
@@ -284,4 +290,104 @@ if (productionRunId) {
         context.productionRunComponentsDataReadyForIssuance = productionRunComponentsDataReadyForIssuance
         context.productionRunComponentsAlreadyIssued = productionRunComponentsAlreadyIssued
     }
+    def mandatoryWorkEfforts = []
+    def dependentWorkEfforts = []
+
+try {
+    // Step 1: Find all associations where this production run is the "To" (dependent)
+    def assocConds = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("workEffortIdTo", EntityOperator.EQUALS, productionRunId),
+        EntityCondition.makeCondition("workEffortAssocTypeId", EntityOperator.EQUALS, "WORK_EFF_PRECEDENCY")
+    ], EntityOperator.AND)
+
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where(assocConds)
+        .orderBy("workEffortIdFrom")
+        .cache(false)
+        .queryList()
+
+    assocList.each { assoc ->
+        // Step 2: Retrieve the parent WorkEffort
+        def parentWorkEffort = delegator.findOne("WorkEffort",
+                UtilMisc.toMap("workEffortId", assoc.workEffortIdFrom), false)
+
+        // Step 3: Get product produced (via WorkEffortGoodStandard or ProductionRun)
+        def productProduced = EntityQuery.use(delegator)
+            .from("WorkEffortGoodStandard")
+            .where("workEffortId", parentWorkEffort.workEffortId,
+                   "workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
+            .filterByDate()
+            .queryFirst()
+
+        def productId = productProduced?.productId
+
+        // Step 4: Combine data
+        mandatoryWorkEfforts.add([
+            workEffortIdFrom: assoc.workEffortIdFrom,
+            workEffortName: parentWorkEffort.workEffortName,
+            quantityToProduce: parentWorkEffort.quantityToProduce,
+            quantityProduced: parentWorkEffort.quantityProduced,
+            estimatedStartDate: parentWorkEffort.estimatedStartDate,
+            estimatedCompletionDate: parentWorkEffort.estimatedCompletionDate,
+            actualStartDate: parentWorkEffort.actualStartDate,
+            actualCompletionDate: parentWorkEffort.actualCompletionDate,
+            productId: productId
+        ])
+    }
+    logInfo("Test" + mandatoryWorkEfforts)
+    context.mandatoryWorkEfforts = mandatoryWorkEfforts
+} catch (Exception e) {
+    Debug.logError(e, "Error retrieving mandatory work efforts for ProductionRun: ${productionRunId}", "ProductionRunAssoc")
+    context.mandatoryWorkEfforts = []
+}
+try {
+    // Step 1: Find all associations where this production run is the "To" (dependent)
+    def assocConds = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("workEffortIdFrom", EntityOperator.EQUALS, productionRunId),
+        EntityCondition.makeCondition("workEffortAssocTypeId", EntityOperator.EQUALS, "WORK_EFF_PRECEDENCY")
+    ], EntityOperator.AND)
+
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where(assocConds)
+        .orderBy("workEffortIdFrom")
+        .cache(false)
+        .queryList()
+
+    assocList.each { assoc ->
+        // Step 2: Retrieve the parent WorkEffort
+        def parentWorkEffort = delegator.findOne("WorkEffort",
+                UtilMisc.toMap("workEffortId", assoc.workEffortIdFrom), false)
+
+        // Step 3: Get product produced (via WorkEffortGoodStandard or ProductionRun)
+        def productProduced = EntityQuery.use(delegator)
+            .from("WorkEffortGoodStandard")
+            .where("workEffortId", parentWorkEffort.workEffortId,
+                   "workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
+            .filterByDate()
+            .queryFirst()
+
+        def productId = productProduced?.productId
+
+        // Step 4: Combine data
+        mandatoryWorkEfforts.add([
+            workEffortIdFrom: assoc.workEffortIdFrom,
+            workEffortName: parentWorkEffort.workEffortName,
+            quantityToProduce: parentWorkEffort.quantityToProduce,
+            quantityProduced: parentWorkEffort.quantityProduced,
+            estimatedStartDate: parentWorkEffort.estimatedStartDate,
+            estimatedCompletionDate: parentWorkEffort.estimatedCompletionDate,
+            actualStartDate: parentWorkEffort.actualStartDate,
+            actualCompletionDate: parentWorkEffort.actualCompletionDate,
+            productId: productId
+        ])
+    }
+    logInfo("Test" + mandatoryWorkEfforts)
+    context.mandatoryWorkEfforts = mandatoryWorkEfforts
+} catch (Exception e) {
+    Debug.logError(e, "Error retrieving mandatory work efforts for ProductionRun: ${productionRunId}", "ProductionRunAssoc")
+    context.mandatoryWorkEfforts = []
+}
+logInfo("Test 2 " +dependentWorkEfforts)
 }

@@ -858,6 +858,9 @@ under the License.
         <field name="workEffortName" title="${uiLabelMap.ManufacturingTaskName}" entry-name="workEffortIdFrom">
             <display-entity entity-name="WorkEffort" key-field-name="workEffortId" description="${workEffortName} " cache="true"/>
         </field>
+        <field name="productId" title="Manufatu Type" >
+            <display-entity entity-name="Product" key-field-name="productId" description="${productTypeId} " cache="true"/>
+        </field>
         <field name="quantityToProduce" title="${uiLabelMap.ManufacturingQuantityToProduce}" entry-name="workEffortIdFrom">
             <display-entity entity-name="WorkEffort" key-field-name="workEffortId" description="${quantityToProduce} " cache="true"/>
         </field>
@@ -1132,4 +1135,5 @@ under the License.
                 </hyperlink>
         </field>
     </form>
+    
 </forms>
