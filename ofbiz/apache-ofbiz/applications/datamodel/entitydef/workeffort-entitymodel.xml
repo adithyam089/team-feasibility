@@ -898,4 +898,14 @@ under the License.
         <key-map field-name="surveyId" rel-field-name="productStoreSurveyId"/>
       </relation>
     </entity>
+    <view-entity entity-name="WorkEffortProductViewNew" package-name="org.apache.ofbiz.manufacturing">
+    <member-entity entity-alias="WEGS" entity-name="WorkEffortGoodStandard"/>
+    <alias entity-alias="WEGS" name="workEffortId" group-by="true"/>
+    <alias entity-alias="WEGS" name="productId"/>
+    <view-link entity-alias="WEGS" rel-entity-alias="WEGS">
+        <key-map field-name="workEffortId"/>
+    </view-link>
+</view-entity>
+
+
 </entitymodel>
