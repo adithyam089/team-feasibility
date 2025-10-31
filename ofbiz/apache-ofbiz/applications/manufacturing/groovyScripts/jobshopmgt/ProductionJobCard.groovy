@@ -169,3 +169,60 @@ context.listProduction = colorDataWithProduction
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
+def delegator = delegator ?: DelegatorFactory.getDelegator("default")
+
+def findRoot
+findRoot = { String workEffortId ->
+    def parentAssoc = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where("workEffortIdTo", workEffortId,
+               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .queryFirst()
+
+    if (parentAssoc) {
+        return findRoot(parentAssoc.workEffortIdFrom)
+    }
+    return workEffortId
+}
+
+def rootWorkEffortId = findRoot(productionRunId)
+
+// Build full tree recursively
+def visited = [] as Set
+def buildTree
+buildTree = { String workEffortId ->
+    if (visited.contains(workEffortId)) return null
+    visited << workEffortId
+
+    def workEffort = EntityQuery.use(delegator)
+        .from("WorkEffort")
+        .where("workEffortId", workEffortId)
+        .queryOne()
+
+    if (!workEffort) return null
+
+    def node = [
+        workEffortId: workEffort.workEffortId,
+        description: workEffort.workEffortName ?: "No Description",
+        children: []
+    ]
+
+    def assocList = EntityQuery.use(delegator)
+        .from("WorkEffortAssoc")
+        .where("workEffortIdFrom", workEffortId,
+               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .queryList()
+
+    assocList.each { assoc ->
+        def childNode = buildTree(assoc.workEffortIdTo)
+        if (childNode) node.children << childNode
+    }
+
+    return node
+}
+
+def treeData = buildTree(rootWorkEffortId)
+context.productionRunTree = treeData
+
+logInfo('tree' + treeData)
+
