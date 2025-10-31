@@ -393,7 +393,7 @@ under the License.
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>
         <field name="actualStartDate" title="Actual Start" ><display/></field>
         <field name="actualCompletionDate" title="Actual End" ><display/></field>
-        <field name="quantityToProduce" title="Quantity To Product" ><display/></field>
+        <field name="quantityToProduce" title="Quantity To Produce" ><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}" ><display/></field>
         <field name="rework" title="Rework" ><display/></field>
         <field name="startLink" title=" " widget-style="smallSubmit" use-when="&quot;${startTaskId}&quot;.equals(&quot;${workEffortId}&quot;)">
@@ -858,7 +858,7 @@ under the License.
         <field name="workEffortName" title="${uiLabelMap.ManufacturingTaskName}" entry-name="workEffortIdFrom">
             <display-entity entity-name="WorkEffort" key-field-name="workEffortId" description="${workEffortName} " cache="true"/>
         </field>
-        <field name="productId" title="Manufatu Type" >
+        <field name="productId" title="Product Type" >
             <display-entity entity-name="Product" key-field-name="productId" description="${productTypeId} " cache="true"/>
         </field>
         <field name="quantityToProduce" title="${uiLabelMap.ManufacturingQuantityToProduce}" entry-name="workEffortIdFrom">
