@@ -2531,6 +2531,9 @@ public class ProductionRunServices {
             quantityRejected = BigDecimal.ZERO;
         }
         BigDecimal totalQuantityRejected = quantityRejected.add(addQuantityRejected);
+        if (totalQuantityRejected != null) {
+            totalQuantityProduced = totalQuantityProduced.subtract(totalQuantityRejected);
+        }
         if (issueRequiredComponents && addQuantityProduced.compareTo(ZERO) > 0) {
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
