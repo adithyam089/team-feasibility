@@ -50,7 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const maxSizeMB = 1;
-  const alphaNumPattern = /^[A-Za-z0-9 _-]+$/;
+  const alphaNumPattern = /^[A-Za-z0-9 _@#()&.-]+$/;
+  const allowedNameChars = "letters, numbers, spaces, _, -, ., @, #, &, (, )";
 
   function updateFileInput() {
     fileListContainer.innerHTML = "";
@@ -141,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // ✅ New OFBiz-safe name check
       if (!alphaNumPattern.test(nameWithoutExt) || /^\d+$/.test(nameWithoutExt)) {
-        invalidFiles.push(`${file.name} — invalid name (must include at least one letter; only letters, numbers, spaces, hyphen, underscore allowed)`);
+        invalidFiles.push(`${file.name} — invalid name (must include at least one letter; only ${allowedNameChars} allowed)`);
         continue;
       }
 
@@ -155,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
       alert(
         "Some files are invalid:\n\n" +
           invalidFiles.join("\n") +
-          `\n\nAllowed: PNG, JPG, JPEG, PDF, DOC, DOCX, XLS, XLSX | Max Size: ${maxSizeMB} MB\nName: must include at least one letter and only letters, numbers, spaces, hyphen, underscore.`
+          `\n\nAllowed: PNG, JPG, JPEG, PDF, DOC, DOCX, XLS, XLSX | Max Size: ${maxSizeMB} MB\nName: must include at least one letter and only ${allowedNameChars}.`
       );
     }
 

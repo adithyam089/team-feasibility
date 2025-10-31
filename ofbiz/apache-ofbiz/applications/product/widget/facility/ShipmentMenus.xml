@@ -170,6 +170,12 @@ under the License.
             <link target="PackingSlip.pdf" target-window="_BLANK">
                 <parameter param-name="shipmentId"/>
             </link>
-        </menu-item>        
+        </menu-item> 
+        <menu-item name="EditShipmentMail" title="${uiLabelMap.CommonSendReportByMail}">
+            <link target="EditShipmentMail">
+                <parameter param-name="shipmentId"/>
+                <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
+            </link>
+        </menu-item>               
     </menu>
 </menus>

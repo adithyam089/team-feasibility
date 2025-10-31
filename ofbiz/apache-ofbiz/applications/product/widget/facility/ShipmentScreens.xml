@@ -500,6 +500,30 @@ under the License.
         </section>
     </screen>
 
+    <screen name="EditShipmentMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderOrderQuoteEditReportMail"/>
+                <set field="tabButtonItem" value="ViewShipment"/>
+
+                <set field="shipmentId" from-field="parameters.shipmentId"/>
+                <entity-one entity-name="Shipment" value-field="shipment"/>
+                <get-related-one value-field="shipment" relation-name="ToParty" to-value-field="party"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonShipmentMainDecorator" location="${parameters.commonShipmentDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderOrderQuoteEditReportMail}">
+                            <include-form name="EditShipmentMail" location="component://product/widget/facility/ShipmentForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
     <screen name="ShipmentBarCode.fo">
         <section>
             <actions>
@@ -738,4 +762,30 @@ under the License.
                 </widgets>
             </section>
         </screen>
+    <!-- Generate email for shipment -->
+    <screen name="ViewShipmentEmail">
+        <section>
+            <actions>
+                <set field="showQuoteManagementLinks" value="N"/>
+                <set field="shipmentId" from-field="parameters.shipmentId"/>
+                <entity-one entity-name="Shipment" value-field="shipment"/>
+                <entity-one entity-name="Shipment" value-field="Shipment">
+                    <field-map field-name="shipmentId" from-field="parameters.shipmentId"/>
+                </entity-one>
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+            </actions>
+            <widgets>
+                <section>
+                            <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://product/template/shipment/scriptShipment.ftl"/></html>
+                                </platform-specific>
+                            </widgets>
+                        </section>
+            </widgets>
+        </section>
+    </screen>       
 </screens>

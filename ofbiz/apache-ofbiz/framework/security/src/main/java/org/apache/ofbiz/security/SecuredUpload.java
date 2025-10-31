@@ -157,10 +157,10 @@ public class SecuredUpload {
                     Debug.logError("Uploaded file name too long", MODULE);
                 } else if (p.toString().contains(imageServerUrl.replace("/", "\\"))) {
                     // TODO check this is still useful in at least 1 case
-                    if (fileName.matches("[a-zA-Z0-9-_ ()]{1,249}.[a-zA-Z0-9-_ ]{1,10}")) { // "(" and ")" for duplicates files
+                    if (fileName.matches("[a-zA-Z0-9\\-_.() +&,]{1,249}\\.[a-zA-Z0-9]{1,10}")) { // "(" and ")" for duplicates files
                         wrongFile = false;
                     }
-                } else if (fileName.matches("[a-zA-Z0-9-_ ]{1,249}.[a-zA-Z0-9-_ ]{1,10}")) {
+                } else if (fileName.matches("[a-zA-Z0-9\\-_.() +&,]{1,249}\\.[a-zA-Z0-9]{1,10}")) {
                     wrongFile = false;
                 }
             } else { // Suppose a *nix system
@@ -168,10 +168,10 @@ public class SecuredUpload {
                     Debug.logError("Uploaded file name too long", MODULE);
                 } else if (p.toString().contains(imageServerUrl)) {
                     // TODO check this is still useful in at least 1 case
-                    if (fileName.matches("[a-zA-Z0-9-_ ()]{1,4086}.[a-zA-Z0-9-_ ]{1,10}")) { // "(" and ")" for duplicates files
+                    if (fileName.matches("[a-zA-Z0-9\\-_.() +&,]{1,4086}\\.[a-zA-Z0-9]{1,10}")) { // "(" and ")" for duplicates files
                         wrongFile = false;
                     }
-                } else if (fileName.matches("[a-zA-Z0-9-_ ]{1,4086}.[a-zA-Z0-9-_ ]{1,10}")) {
+                } else if (fileName.matches("[a-zA-Z0-9\\-_.() +&,]{1,4086}\\.[a-zA-Z0-9]{1,10}")) {
                     wrongFile = false;
                 }
             }

@@ -1358,4 +1358,17 @@ under the License.
         <implements service="permissionInterface"/>
         <attribute name="shipmentId" type="String" mode="IN" optional="true"/>
     </service>
+    <service name="sendShipmentMail" engine="java" require-new-transaction="true" max-retry="3"
+            location="org.apache.ofbiz.shipment.mailreport.ShipmentServices" invoke="sendShipmentMail">
+        <description>Send a Shipment report mail</description>
+        <attribute name="emailType" type="String" mode="INOUT" optional="false"/>
+        <attribute name="shipmentId" type="String" mode="IN" optional="false"/>
+        <attribute name="sendTo" type="String" mode="IN" optional="false"/>
+        <attribute name="sendCc" type="String" mode="IN" optional="true"/>
+        <attribute name="note" type="String" mode="IN" optional="true"/>
+        <attribute name="body" type="String" mode="OUT" optional="true"/>
+        <attribute name="subject" type="String" mode="OUT" optional="true"/>
+        <attribute name="messageWrapper" type="org.apache.ofbiz.service.mail.MimeMessageWrapper" mode="OUT" optional="true"/>
+        <attribute name="communicationEventId" type="String" mode="OUT" optional="true"/>
+    </service>    
 </services>

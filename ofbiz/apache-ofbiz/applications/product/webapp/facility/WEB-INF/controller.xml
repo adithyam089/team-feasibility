@@ -829,7 +829,13 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="EditShipmentDetails"/>
     </request-map>
-
+    <request-map uri="EditShipmentMail"><security https="true" auth="true"/><response name="success" type="view" value="EditShipmentMail"/></request-map>
+    <request-map uri="sendShipmentMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendShipmentMail"/>
+        <response name="success" type="view" value="EditShipmentMail"/>
+        <response name="error" type="view" value="EditShipmentMail"/>
+    </request-map>
 
     <!-- Facility Content -->
     <request-map uri="EditFacilityContent">
@@ -1468,6 +1474,7 @@ under the License.
     <view-map name="PackingSlip.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#PackingSlip.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ShipmentBarCode.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#ShipmentBarCode.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ShipmentManifest.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#ShipmentManifest.fo" content-type="application/pdf" encoding="none"/>
+    <view-map name="EditShipmentMail" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentMail"/>
 
     <view-map name="VerifyPick" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#VerifyPick"/>
     <view-map name="WeightPackageOnly" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#WeightPackageOnly"/>
