@@ -1007,6 +1007,7 @@ public class ProductionRunServices {
             if (workEffortPrevious == null) {
                 String descriptionTask = theTask.getString("description");
                 String swapVar = null;
+                Debug.logWarning("Run here for  " + descriptionTask, MODULE);
                 if (descriptionTask != null) {
                     swapVar = descriptionTask.replaceAll("[^0-9]", ""); // This will be like "12491"
                     if (swapVar != null && !swapVar.trim().isEmpty()) {
@@ -1021,6 +1022,7 @@ public class ProductionRunServices {
                         Debug.logWarning("No numerical ID found in description: " + descriptionTask, MODULE);
                         newTaskId = null; // Or return ServiceUtil.returnSuccess() if you want to skip
                     }
+                    Debug.logWarning("New task Id  " + newTaskId, MODULE);
                     try {
                         workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
                                 .where(
@@ -1033,8 +1035,7 @@ public class ProductionRunServices {
                     }
                 }
             }
-            Debug.logInfo("Found Task Id change" + preTaskId, MODULE);
-            Debug.logInfo("Find workeffort" + workEffortNext, MODULE);
+            Debug.logInfo("Run aand Get from the Next WorkEffort" + workEffortPrevious, MODULE);
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
@@ -1072,14 +1073,20 @@ public class ProductionRunServices {
                 }
                 Debug.logInfo("Updated quantityProduced: " + quantityProduced, MODULE);
             }
+            Debug.logInfo("Run aand Get from the Next WorkEffort" + workEffortPrevious, MODULE);
             if (preTaskId != null && workEffortNext != null) {
                 BigDecimal quantityToProducePre = workEffortNext.getBigDecimal("quantityToProduce");
                 if (quantityToProducePre == null) {
                     quantityToProducePre = BigDecimal.ZERO;
                 }
                 String reworkCapture = theTask.getString("reWorkCapture");
+                if (reworkCapture == null) {
+                    reworkCapture = "N";
+                }
                 String reworkTest = "Y";
-                if (rework.compareTo(BigDecimal.ZERO) == 0 && quantityToProducePre.compareTo(quantityToProduce) > 0 && reworkCapture.compareTo(reworkTest) == 0) {
+                if (rework.compareTo(BigDecimal.ZERO) == 0
+                        && quantityToProducePre.compareTo(quantityToProduce) > 0
+                        && reworkCapture.compareTo(reworkTest) == 0) {
                     Debug.logInfo("Run inside the rework section", MODULE);
                     BigDecimal topParent = BigDecimal.ZERO;
                     workEffortNext.set("rework", topParent);
@@ -1088,6 +1095,7 @@ public class ProductionRunServices {
                     } catch (GenericEntityException e) {
                         return ServiceUtil.returnError(e.getMessage());
                     }
+                    Debug.logInfo("Run inside the rework section" + workEffortPrevious, MODULE);
                     if (workEffortPrevious != null) {
                         Debug.logInfo("Run her: " + workEffortPrevious, MODULE);
                         workEffortPrevious.set("quantityToProduce", quantityToProducePre);
@@ -2507,18 +2515,24 @@ public class ProductionRunServices {
         if (quantityProduced == null) {
             quantityProduced = BigDecimal.ZERO;
         }
+        BigDecimal totalQuantityProduced = quantityProduced.add(addQuantityProduced);
+        Debug.logInfo(" task last totalQuantityProduced: " + totalQuantityProduced, MODULE);
+        if (totalQuantityProduced != null) {
+            quantityProduced = theTask.getBigDecimal("quantityToProduce");
+            Debug.logInfo(" task start totalQuantityProduced: " + totalQuantityProduced, MODULE);
+            if (rework != null) {
+                totalQuantityProduced = quantityProduced.subtract(rework);
+                Debug.logInfo(" task middle totalQuantityProduced: " + totalQuantityProduced, MODULE);
+            }
+        }
+        Debug.logInfo(" task last totalQuantityProduced: " + totalQuantityProduced, MODULE);
         BigDecimal quantityRejected = theTask.getBigDecimal("quantityRejected");
         if (quantityRejected == null) {
             quantityRejected = BigDecimal.ZERO;
         }
-        BigDecimal totalQuantityProduced = quantityProduced.add(addQuantityProduced);
         BigDecimal totalQuantityRejected = quantityRejected.add(addQuantityRejected);
-        Debug.logInfo(" task totalQuantityProduced: " + totalQuantityProduced, MODULE);
-        Debug.logInfo(" task totalQuantityRejected: " + totalQuantityRejected, MODULE);
-        Debug.logInfo(" task theTask: " + theTask, MODULE);
         if (issueRequiredComponents && addQuantityProduced.compareTo(ZERO) > 0) {
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
-            Debug.logInfo(" task quantityToProduce: " + quantityToProduce, MODULE);
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
             }
@@ -2535,7 +2549,7 @@ public class ProductionRunServices {
                     return ServiceUtil.returnError(ex.getMessage());
                 }
                 String workEffortParentId = theTask.getString("workEffortParentId");
-                Debug.logInfo("Previous parrent found: " + workEffortParentId, MODULE);
+                Debug.logInfo("Work effort Previous " + workEffortPrevoius, MODULE);
                 try {
                     workEffortParent = EntityQuery.use(delegator).from("WorkEffort")
                             .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, workEffortParentId))
@@ -2650,7 +2664,6 @@ public class ProductionRunServices {
                 return ServiceUtil.returnError(ex.getMessage());
             }
             String workEffortParentId = theTask.getString("workEffortParentId");
-            Debug.logInfo("Previous parrent found: " + workEffortParentId, MODULE);
             try {
                 workEffortParent = EntityQuery.use(delegator).from("WorkEffort")
                         .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, workEffortParentId))
@@ -2683,7 +2696,10 @@ public class ProductionRunServices {
             }
             Debug.logInfo("Parent task : " + workEffortParent, MODULE);
             if (workEffortPrevoius != null) {
-                workEffortPrevoius.set("quantityToProduce", totalQuantityProduced);
+                Debug.logInfo(" inside if condition: " + totalQuantityProduced, MODULE);
+                if (totalQuantityProduced.compareTo(BigDecimal.ZERO) > 0) {
+                    workEffortPrevoius.set("quantityToProduce", totalQuantityProduced);
+                }
                 try {
                     workEffortPrevoius.store();
                 } catch (GenericEntityException e) {
@@ -2694,6 +2710,7 @@ public class ProductionRunServices {
             }
             Debug.logInfo(" task quantityToProduce: " + totalQuantityProduced, MODULE);
             Debug.logInfo(" task totalQuantityRejected: " + totalQuantityRejected, MODULE);
+            Debug.logInfo("Previous parrent found: " + workEffortPrevoius, MODULE);
             serviceContext.put("quantityProduced", totalQuantityProduced);
             serviceContext.put("quantityRejected", totalQuantityRejected);
             serviceContext.put("userLogin", userLogin);
