@@ -187,12 +187,12 @@ findRoot = { String workEffortId ->
 
 def rootWorkEffortId = findRoot(productionRunId)
 
-// Track visited nodes to avoid infinite loops
+// Prevent infinite loops
 def visited = [] as Set
 
 def buildTree
 buildTree = { String workEffortId ->
-    if (visited.contains(workEffortId)) return null
+    if (!workEffortId || visited.contains(workEffortId)) return null
     visited << workEffortId
 
     def workEffort = EntityQuery.use(delegator)
@@ -208,19 +208,15 @@ buildTree = { String workEffortId ->
         children    : []
     ]
 
-    // Find both parent→child and child→parent relations
+    // Only go forward in precedence
     def assocList = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where(EntityCondition.makeCondition([
-            EntityCondition.makeCondition("workEffortIdFrom", workEffortId),
-            EntityCondition.makeCondition("workEffortIdTo", workEffortId)
-        ], EntityOperator.OR))
-        .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .where("workEffortIdFrom", workEffortId,
+               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
         .queryList()
 
     assocList.each { assoc ->
-        def childId = (assoc.workEffortIdFrom == workEffortId) ? assoc.workEffortIdTo : assoc.workEffortIdFrom
-        def childNode = buildTree(childId)
+        def childNode = buildTree(assoc.workEffortIdTo)
         if (childNode) node.children << childNode
     }
 
@@ -230,5 +226,4 @@ buildTree = { String workEffortId ->
 def treeData = buildTree(rootWorkEffortId)
 context.productionRunTree = treeData
 
-logInfo('tree: ' + treeData)
-
+logInfo("Tree built successfully: root=${rootWorkEffortId}, nodes=${visited.size()}")
