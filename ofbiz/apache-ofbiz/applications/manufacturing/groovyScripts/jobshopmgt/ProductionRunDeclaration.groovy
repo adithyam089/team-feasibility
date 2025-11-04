@@ -34,6 +34,7 @@ import org.apache.ofbiz.base.util.UtilMisc
 
 productionRunId = parameters.productionRunId ?: parameters.workEffortId
 String masterProductionId = productionRunId
+logInfo("Master production: " + masterProductionId)
 
 Set<String> collectedIds = new HashSet<>()
 collectedIds.add(masterProductionId)
@@ -61,6 +62,7 @@ findRelatedProductions = { String parentId ->
 
 // Start recursion
 findRelatedProductions(masterProductionId)
+logInfo('Routing Task List' + workEffortAndContents)
 context.workEffortAndContents=workEffortAndContents
 
 
@@ -133,24 +135,36 @@ if (productionRunId) {
 
         actionForm = parameters.actionForm ?: "beforeActionProductionRun"
         context.actionForm = actionForm
+        logInfo("productionrun data" + productionRunData)
         //---------------
         // Routing tasks
         //---------------
         // routingTask update sub-screen
 
         routingTaskId = parameters.routingTaskId
+        qualtityEnd =parameters.qualityEnd
+        if (routingTaskId && qualtityEnd){
+             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
+                routingTask.actualQualityCompletionDate =UtilDateTime.nowTimestamp()
+            routingTask.store()  
+        }
         
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             routingTask.percentComplete = 75
+            if(routingTask.actualQualityStartDate == null) {
+                routingTask.actualQualityStartDate =UtilDateTime.nowTimestamp()
+            }
             routingTask.store()
+            logInfo("actualQualityStartDate"  + routingTask.actualQualityStartDate)
             Map routingTaskData = routingTask.getAllFields()
             routingTaskData.estimatedSetupMillis = routingTask.getDouble("estimatedSetupMillis")
             routingTaskData.estimatedMilliSeconds = routingTask.getDouble("estimatedMilliSeconds")
             context.routingTaskData = routingTaskData
             routingTaskData.partyId = userLogin.partyId
             context.routingTaskId = routingTaskId
+            logInfo('routing Task ' + routingTaskData)
             // Get the list of deliverable products, i.e. the WorkEffortGoodStandard entries
             // with workEffortGoodStdTypeId = "PRUNT_PROD_DELIV":
             // first of all we get the template task (the routing task)
@@ -206,10 +220,13 @@ if (productionRunId) {
         context.startTaskId = (startTaskId ? startTaskId: "null")
         context.issueTaskId = (issueTaskId? issueTaskId: "null")
          rendoutingTaskId = parameters.workEffortId
+        logInfo('workEffort End')
         if (rendoutingTaskId && ("EndProduction".equals(actionForm) )) {
+            logInfo('workEffort End')
             routingTask = from("WorkEffort").where("workEffortId", rendoutingTaskId).queryOne()
             startTime = UtilDateTime.nowTimestamp()
             routingTask.actualCompletionDate=startTime
+            logInfo('workEffort End' + routingTask)
             routingTask.store()
             startTaskId=rendoutingTaskId
         }
@@ -220,6 +237,9 @@ if (productionRunId) {
        else{
         context.endTaskId = (endTaskId? endTaskId: "null")
        }
+        
+        
+        logInfo('task end'+ endTaskId)
         context.completeTaskId = (completeTaskId != null? completeTaskId: "null")
 
         //  Product components list
@@ -280,39 +300,36 @@ if (productionRunId) {
         context.productionRunComponentsDataReadyForIssuance = productionRunComponentsDataReadyForIssuance
         context.productionRunComponentsAlreadyIssued = productionRunComponentsAlreadyIssued
     }
-    def mandatoryWorkEfforts = []
-    def dependentWorkEfforts = []
+def mandatoryWorkEfforts = []
+def dependentWorkEfforts = []
 
 try {
-    // Step 1: Find all associations where this production run is the "To" (dependent)
-    def assocConds = EntityCondition.makeCondition([
+
+    def mandatoryAssocConds = EntityCondition.makeCondition([
         EntityCondition.makeCondition("workEffortIdTo", EntityOperator.EQUALS, productionRunId),
         EntityCondition.makeCondition("workEffortAssocTypeId", EntityOperator.EQUALS, "WORK_EFF_PRECEDENCY")
     ], EntityOperator.AND)
 
-    def assocList = EntityQuery.use(delegator)
+    def mandatoryAssocList = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where(assocConds)
+        .where(mandatoryAssocConds)
         .orderBy("workEffortIdFrom")
         .cache(false)
         .queryList()
-    logInfo('Log for WorkEffort to' + assocList)
-    assocList.each { assoc ->
-        // Step 2: Retrieve the parent WorkEffort
-        def parentWorkEffort = delegator.findOne("WorkEffort",
-                UtilMisc.toMap("workEffortId", assoc.workEffortIdFrom), false)
 
-        // Step 3: Get product produced (via WorkEffortGoodStandard or ProductionRun)
+    mandatoryAssocList.each { assoc ->
+        def parentWorkEffort = delegator.findOne("WorkEffort",
+            UtilMisc.toMap("workEffortId", assoc.workEffortIdFrom), false)
+
         def productProduced = EntityQuery.use(delegator)
             .from("WorkEffortGoodStandard")
             .where("workEffortId", parentWorkEffort.workEffortId,
                    "workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
             .filterByDate()
             .queryFirst()
-        logInfo('Product for routing' + productProduced)
+
         def productId = productProduced?.productId
 
-        // Step 4: Combine data
         mandatoryWorkEfforts.add([
             workEffortIdFrom: assoc.workEffortIdFrom,
             workEffortName: parentWorkEffort.workEffortName,
@@ -325,58 +342,63 @@ try {
             productId: productId
         ])
     }
+
     context.mandatoryWorkEfforts = mandatoryWorkEfforts
-    logInfo("Mandatory work effort" + mandatoryWorkEfforts)
+
 } catch (Exception e) {
     Debug.logError(e, "Error retrieving mandatory work efforts for ProductionRun: ${productionRunId}", "ProductionRunAssoc")
     context.mandatoryWorkEfforts = []
 }
+
 try {
-    // Step 1: Find all associations where this production run is the "To" (dependent)
-    def assocConds = EntityCondition.makeCondition([
+    def dependentAssocConds = EntityCondition.makeCondition([
         EntityCondition.makeCondition("workEffortIdFrom", EntityOperator.EQUALS, productionRunId),
         EntityCondition.makeCondition("workEffortAssocTypeId", EntityOperator.EQUALS, "WORK_EFF_PRECEDENCY")
     ], EntityOperator.AND)
 
-    def assocList = EntityQuery.use(delegator)
+    def dependentAssocList = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where(assocConds)
-        .orderBy("workEffortIdFrom")
+        .where(dependentAssocConds)
+        .orderBy("workEffortIdTo")
         .cache(false)
         .queryList()
-    logInfo('Log for dep WorkEffort to' + assocList)
-    assocList.each { assoc ->
-        // Step 2: Retrieve the parent WorkEffort
-        def parentWorkEffort = delegator.findOne("WorkEffort",
-                UtilMisc.toMap("workEffortId", assoc.workEffortIdFrom), false)
 
-        // Step 3: Get product produced (via WorkEffortGoodStandard or ProductionRun)
+    dependentAssocList.each { assoc ->
+        def childWorkEffort = delegator.findOne("WorkEffort",
+            UtilMisc.toMap("workEffortId", assoc.workEffortIdTo), false)
+
         def productProduced = EntityQuery.use(delegator)
             .from("WorkEffortGoodStandard")
-            .where("workEffortId", parentWorkEffort.workEffortId,
+            .where("workEffortId", childWorkEffort.workEffortId,
                    "workEffortGoodStdTypeId", "PRUN_PROD_DELIV")
             .filterByDate()
             .queryFirst()
-        logInfo('Product for dep routing' + productProduced)
+
         def productId = productProduced?.productId
 
-        // Step 4: Combine data
         dependentWorkEfforts.add([
-            workEffortIdFrom: assoc.workEffortIdFrom,
-            workEffortName: parentWorkEffort.workEffortName,
-            quantityToProduce: parentWorkEffort.quantityToProduce,
-            quantityProduced: parentWorkEffort.quantityProduced,
-            estimatedStartDate: parentWorkEffort.estimatedStartDate,
-            estimatedCompletionDate: parentWorkEffort.estimatedCompletionDate,
-            actualStartDate: parentWorkEffort.actualStartDate,
-            actualCompletionDate: parentWorkEffort.actualCompletionDate,
+            workEffortIdTo: assoc.workEffortIdTo,
+            workEffortName: childWorkEffort.workEffortName,
+            quantityToProduce: childWorkEffort.quantityToProduce,
+            quantityProduced: childWorkEffort.quantityProduced,
+            estimatedStartDate: childWorkEffort.estimatedStartDate,
+            estimatedCompletionDate: childWorkEffort.estimatedCompletionDate,
+            actualStartDate: childWorkEffort.actualStartDate,
+            actualCompletionDate: childWorkEffort.actualCompletionDate,
             productId: productId
         ])
     }
-    context.dependentWorkEfforts = mandatoryWorkEfforts
-    logInfo("Mandatory work effort" + mandatoryWorkEfforts)
+
+    context.dependentWorkEfforts = dependentWorkEfforts
+
 } catch (Exception e) {
-    Debug.logError(e, "Error retrieving mandatory work efforts for ProductionRun: ${productionRunId}", "ProductionRunAssoc")
+    Debug.logError(e, "Error retrieving dependent work efforts for ProductionRun: ${productionRunId}", "ProductionRunAssoc")
     context.dependentWorkEfforts = []
 }
+
+logInfo("Mandatory Work Efforts: " + mandatoryWorkEfforts)
+logInfo("Dependent Work Efforts: " + dependentWorkEfforts)
+
 }
+
+

@@ -123,7 +123,7 @@ under the License.
             <th>Sl No</th>
             <th>Part No</th>
             <th>Part Name</th>
-            <th>Grade/Description</th>
+            <th>Description</th>
             <th>Qty</th>
         </tr>
         <#list productionRunComponents as component>
@@ -132,7 +132,7 @@ under the License.
                 <td>${i}</td>
                 <td>${component.productId}</td>
                 <td>${product.internalName}</td>
-                <td><input/></td>
+                <td>${product.partDescription!""}</td>
                 <td>${component.estimatedQuantity}</td>
             </tr>
           <#assign i++/> 
@@ -149,7 +149,6 @@ under the License.
             <th>MACHINE</th>
             <th>OPERATOR</th>
             <th>QTY</th>
-            
             <th>ACCEPT </th>
             <th>REJECT </th>
             <th>REWORK</th>
@@ -180,13 +179,17 @@ under the License.
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
                 <td>${taskDetail.rework!0}</td>
-                <td>${taskDetail.inspection!""}</td>
+                <td><div style="font-weight:bold;text-align:center;">${taskDetail.inspection!""}</div>
+                    <ol>
+                        <li><span style="font-weight:bold">Start :</span> ${taskDetail.actualQualityStartDate!""}</li>
+                        <li><span  style="font-weight:bold">End :</span> ${taskDetail.actualQualityCompletionDate!""}</li>
+                    </ol></td>
                 <td>${taskDetail.infoUrl!""}</td>
             </tr>
         </#list>
     </table>
     <h1></h1>
-    <table class="mytable">
+    <#--  <table class="mytable">
         <tr>
             <th colspan="9" sty>EXTERNAL SERVICES</th>
         </tr>
@@ -235,7 +238,7 @@ under the License.
             <td><input type="text" style="width: 9rem;border:none;"></td>
         </tr>
        
-    </table>
+    </table>  -->
     <h1></h1>
     <table class="mytable">
         <tr>
@@ -293,9 +296,37 @@ under the License.
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
 </div>
 <div style="margin-top:5rem;">
-    <h2>List Of Associate Production</h2>
-    <#list listProduction as production>
-         <a href="productionCard?workEffort=${production.workEffortId}" ><button style="background:${production.color};color:${production.textcolor}">Open - ${production.workEffortId}</button></a>
-    </#list>
+   <#macro renderTree node depth=0>
+    <div style="margin-left:${depth * 20}px; margin-top:5px;">
+        <b>${node.workEffortId}</b> - ${node.description!""}
+
+        <!-- Button -->
+        <a href="productionCard?workEffort=${node.workEffortId}">
+            <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'}; border:none; border-radius:5px; padding:4px 8px; margin-left:10px; cursor:pointer;">
+                Open - ${node.workEffortId}
+            </button>
+        </a>
+    </div>
+
+    <#if node.children?? && (node.children?size > 0)>
+        <#list node.children as child>
+            <@renderTree node=child depth=(depth + 1) />
+        </#list>
+    </#if>
+</#macro>
+
+<div class="screenlet">
+    <div class="screenlet-title-bar">
+        <h3>Associate Production</h3>
+    </div>
+    <div class="screenlet-body">
+        <#if productionRunTree??>
+            <@renderTree node=productionRunTree />
+        <#else>
+            <p>No hierarchy found for this production run.</p>
+        </#if>
+    </div>
 </div>
 </div>
+</div>
+

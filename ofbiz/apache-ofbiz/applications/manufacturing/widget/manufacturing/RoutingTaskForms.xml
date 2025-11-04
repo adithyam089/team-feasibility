@@ -152,6 +152,7 @@ under the License.
         </field>
         <field name="estimatedSetupMillis" title="${uiLabelMap.ManufacturingTaskEstimatedSetupMillis}"><text/></field>
         <field name="estimatedMilliSeconds" title="${uiLabelMap.ManufacturingTaskEstimatedMilliSeconds}"><text/></field>
+        <field name="estimatedQualityMillis" title="Estimated Qualtity Time"><text/></field>
         <field name="estimateCalcMethod">
            <hidden value="6000"/>
         </field>

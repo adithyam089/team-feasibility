@@ -123,6 +123,9 @@ under the License.
             <display-entity entity-name="StatusItem" key-field-name="statusId"/>
         </field>
         <field name="estimatedStartDate" title="${uiLabelMap.ManufacturingStartDate}"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(estimatedStartDate)}"/></field>
+        <field name="rework" title="Rework" widget-style="${rework?has_content?then('blue-text', '')}">
+            <display description="${rework}"/>
+        </field>
         <field name="createdDate" title="Create Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(createdDate)}"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="facilityId" title="${uiLabelMap.ProductFacilityId}"><display/></field>
@@ -446,6 +449,7 @@ under the License.
             <hyperlink  description="${groovy:(rework != null &amp;&amp; rework > 0 ) ? 'Proceed without Rework' : uiLabelMap.ManufacturingCompleteProductionRunTask}"  target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
                 <parameter param-name="change" value="it"/>
+                <parameter param-name="qualityEnd" value="it"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>
@@ -546,7 +550,7 @@ under the License.
         <field name="quantityRejected" title="${uiLabelMap.ManufacturingQuantityRejected}"><display/></field>
         <field name="addQuantityRejected" title="${uiLabelMap.ManufacturingAddQuantityRejected}"><text/></field>
         <field name="comments" title="${uiLabelMap.ManufacturingComments}"><textarea cols="60" rows="6"/></field>
-        <field name="qualityInspect" title="Quality Inspector"><text/></field>
+        <field name="qualityInspect" title="Quality Inspector" required-field="true"><text/></field>
         <field name="partyId" title="Operator"><text/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit button-type="button"/></field>
     </form>

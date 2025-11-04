@@ -30,9 +30,21 @@ under the License.
                 <calcop operator="get" field="arguments.quantity"/>
             </calcop>
         </calculate>
+        <calculate field="taskQualityTime">
+            <calcop operator="multiply">
+                <calcop operator="get" field="task.estimatedQualityMillis"/>
+                <calcop operator="get" field="arguments.quantity"/>
+            </calcop>
+        </calculate>
+        <calculate field="totalTimeWithQuality">
+            <calcop operator="add">
+                <calcop operator="get" field="taskTime"/>
+                <calcop operator="get" field="taskQualityTime"/>
+            </calcop>
+        </calculate>
         <calculate field="totalTime">
             <calcop operator="multiply">
-                <calcop operator="get" field="taskTime"/>
+                <calcop operator="get" field="totalTimeWithQuality"/>
                 <number value="60000"/>
             </calcop>
         </calculate>
