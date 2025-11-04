@@ -154,23 +154,27 @@ logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
 def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
-// ---------- Helper Functions ----------
+// ---------- Declare closures first ----------
+def findRoot
+def findChildren
 
-// Find the topmost parent production run
-def findRoot = { String workEffortId ->
+// ---------- Define the recursive closures ----------
+
+// Find top parent recursively
+findRoot = { String workEffortId ->
     def parentAssoc = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
         .where("workEffortIdTo", workEffortId, "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
         .queryFirst()
+
     if (parentAssoc) {
-        return findRoot(parentAssoc.workEffortIdFrom)
+        return findRoot.call(parentAssoc.workEffortIdFrom)   // use .call() to invoke closure
     } else {
         return workEffortId
     }
 }
 
-// Recursive method to fetch all children to any depth
-def findChildren
+// Recursively fetch all children
 findChildren = { String parentId, Set visited ->
     def children = []
 
@@ -185,7 +189,6 @@ findChildren = { String parentId, Set visited ->
         if (childId && !visited.contains(childId)) {
             visited.add(childId)
 
-            // Fetch the child work effort details manually
             def child = EntityQuery.use(delegator)
                 .from("WorkEffort")
                 .where("workEffortId", childId)
@@ -197,13 +200,12 @@ findChildren = { String parentId, Set visited ->
                     workEffortName : child.workEffortName,
                     currentStatusId: child.currentStatusId,
                     sequenceNum    : assoc.sequenceNum,
-                    children       : findChildren(child.workEffortId, visited)
+                    children       : findChildren.call(child.workEffortId, visited)
                 ]
                 children.add(node)
             }
         }
     }
-
     return children
 }
 
@@ -215,10 +217,10 @@ if (!startId) {
     return
 }
 
-// Find the topmost root production run
-def rootId = findRoot(startId)
+// Find top-level root
+def rootId = findRoot.call(startId)
 
-// Get root details
+// Get root entity
 def rootRun = EntityQuery.use(delegator)
     .from("WorkEffort")
     .where("workEffortId", rootId)
@@ -236,7 +238,7 @@ def productionTree = [
     workEffortId   : rootRun.workEffortId,
     workEffortName : rootRun.workEffortName,
     currentStatusId: rootRun.currentStatusId,
-    children       : findChildren(rootRun.workEffortId, visited)
+    children       : findChildren.call(rootRun.workEffortId, visited)
 ]
 
 context.productionRunTree = productionTree
