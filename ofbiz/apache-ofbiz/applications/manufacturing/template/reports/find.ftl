@@ -296,24 +296,25 @@ under the License.
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
 </div>
 <div style="margin-top:5rem;">
-   <#macro renderTree node depth=0>
-    <div style="margin-left:${depth * 20}px; margin-top:5px;">
-        <b>${node.workEffortId}</b> - ${node.description!""}
-
-        <!-- Button -->
-        <a href="productionCard?workEffort=${node.workEffortId}">
-            <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'}; border:none; border-radius:5px; padding:4px 8px; margin-left:10px; cursor:pointer;">
-                Open - ${node.workEffortId}
-            </button>
-        </a>
-    </div>
-
-    <#if node.children?? && (node.children?size > 0)>
-        <#list node.children as child>
-            <@renderTree node=child depth=(depth + 1) />
-        </#list>
-    </#if>
+  <#macro renderNode node>
+    <li>
+        <span style="color:${node.textcolor}; background:${node.color}; padding:3px 8px; border-radius:5px;">
+            ${node.workEffortId} - ${node.workEffortName}
+        </span>
+        <#if node.children?has_content>
+            <ul>
+                <#list node.children as child>
+                    <@renderNode node=child />
+                </#list>
+            </ul>
+        </#if>
+    </li>
 </#macro>
+
+<ul>
+    <@renderNode node=productionTree />
+</ul>
+
 
 <div class="screenlet">
     <div class="screenlet-title-bar">
