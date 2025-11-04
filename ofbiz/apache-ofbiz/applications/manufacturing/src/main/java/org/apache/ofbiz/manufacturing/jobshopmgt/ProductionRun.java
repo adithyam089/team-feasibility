@@ -429,7 +429,7 @@ public class ProductionRun {
             qualityTime = task.getDouble("estimatedQualityMillis");
         }
         taskQualityTime = (qualityTime * quantity.doubleValue());
-        totalTaskTime = (qualityTime  +setupTime + taskTime * quantity.doubleValue());
+        totalTaskTime = (qualityTime + setupTime + taskTime * quantity.doubleValue());
         Debug.logInfo("Total taskQuality" + taskQualityTime, MODULE);
         Debug.logInfo("Total totalTaskTime" + totalTaskTime, MODULE);
         if (task.get("estimateCalcMethod") != null) {
