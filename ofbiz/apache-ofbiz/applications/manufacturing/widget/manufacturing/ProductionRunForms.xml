@@ -446,6 +446,7 @@ under the License.
             <hyperlink  description="${groovy:(rework != null &amp;&amp; rework > 0 ) ? 'Proceed without Rework' : uiLabelMap.ManufacturingCompleteProductionRunTask}"  target="changeProductionRunTaskStatus" also-hidden="false">
                 <parameter param-name="workEffortId"/>
                 <parameter param-name="change" value="it"/>
+                <parameter param-name="qualityEnd" value="it"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>

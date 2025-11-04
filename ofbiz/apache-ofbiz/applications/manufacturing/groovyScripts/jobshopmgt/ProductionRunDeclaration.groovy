@@ -142,12 +142,22 @@ if (productionRunId) {
         // routingTask update sub-screen
 
         routingTaskId = parameters.routingTaskId
+        qualtityEnd =parameters.qualityEnd
+        if (routingTaskId && qualtityEnd){
+             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
+                routingTask.actualQualityCompletionDate =UtilDateTime.nowTimestamp()
+            routingTask.store()  
+        }
         
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             routingTask.percentComplete = 75
+            if(routingTask.actualQualityStartDate == null) {
+                routingTask.actualQualityStartDate =UtilDateTime.nowTimestamp()
+            }
             routingTask.store()
+            logInfo("actualQualityStartDate"  + routingTask.actualQualityStartDate)
             Map routingTaskData = routingTask.getAllFields()
             routingTaskData.estimatedSetupMillis = routingTask.getDouble("estimatedSetupMillis")
             routingTaskData.estimatedMilliSeconds = routingTask.getDouble("estimatedMilliSeconds")

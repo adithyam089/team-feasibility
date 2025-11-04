@@ -206,6 +206,7 @@ under the License.
       <field name="actualQualityCompletionDate" type="date-time"></field>
       <field name="estimatedMilliSeconds" type="floating-point"></field>
       <field name="estimatedSetupMillis" type="floating-point"></field>
+      <field name="estimatedQualityMillis" type="floating-point"></field>
       <field name="estimateCalcMethod" type="id"></field>
       <field name="actualMilliSeconds" type="floating-point"></field>
       <field name="actualSetupMillis" type="floating-point"></field>

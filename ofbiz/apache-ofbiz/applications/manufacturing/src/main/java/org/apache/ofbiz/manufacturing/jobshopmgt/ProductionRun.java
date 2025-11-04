@@ -415,6 +415,8 @@ public class ProductionRun {
         }
         if (task == null) return 0;
         double setupTime = 0;
+        double qualityTime = 1;
+        double taskQualityTime = 1;
         double taskTime = 1;
         double totalTaskTime = 0;
         if (task.get("estimatedSetupMillis") != null) {
@@ -423,8 +425,13 @@ public class ProductionRun {
         if (task.get("estimatedMilliSeconds") != null) {
             taskTime = task.getDouble("estimatedMilliSeconds");
         }
-        totalTaskTime = (setupTime + taskTime * quantity.doubleValue());
-
+        if (task.get("estimatedQualityMillis") != null) {
+            qualityTime = task.getDouble("estimatedQualityMillis");
+        }
+        taskQualityTime = (qualityTime * quantity.doubleValue());
+        totalTaskTime = (qualityTime  +setupTime + taskTime * quantity.doubleValue());
+        Debug.logInfo("Total taskQuality" + taskQualityTime, MODULE);
+        Debug.logInfo("Total totalTaskTime" + totalTaskTime, MODULE);
         if (task.get("estimateCalcMethod") != null) {
             String serviceName = null;
             try {
