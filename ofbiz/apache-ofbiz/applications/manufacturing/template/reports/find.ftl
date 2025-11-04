@@ -179,7 +179,11 @@ under the License.
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
                 <td>${taskDetail.rework!0}</td>
-                <td>${taskDetail.inspection!""}</td>
+                <td><div style="font-weight:bold;text-align:center;">${taskDetail.inspection!""}</div>
+                    <ol>
+                        <li><span style="font-weight:bold">Start :</span> ${taskDetail.actualQualityStartDate!""}</li>
+                        <li><span  style="font-weight:bold">End :</span> ${taskDetail.actualQualityCompletionDate!""}</li>
+                    </ol></td>
                 <td>${taskDetail.infoUrl!""}</td>
             </tr>
         </#list>
