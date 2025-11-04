@@ -151,71 +151,93 @@ context.listProduction = colorDataWithProduction
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
+
 def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
-// 🔹 Step 1: Find the topmost (root) production run
-def findRoot
-findRoot = { String workEffortId ->
+// ---------- Helper Functions ----------
+
+// Find the topmost parent production run
+def findRoot = { String workEffortId ->
     def parentAssoc = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where("workEffortIdTo", workEffortId,
-               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .where("workEffortIdTo", workEffortId, "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
         .queryFirst()
-
     if (parentAssoc) {
-        // keep going up until no parent
         return findRoot(parentAssoc.workEffortIdFrom)
     } else {
         return workEffortId
     }
 }
 
-// 🔹 Step 2: Recursively find all child runs
+// Recursive method to fetch all children to any depth
 def findChildren
-findChildren = { String parentId ->
-    def childAssocs = EntityQuery.use(delegator)
+findChildren = { String parentId, Set visited ->
+    def children = []
+
+    def assocList = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where("workEffortIdFrom", parentId,
-               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .where("workEffortIdFrom", parentId, "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .orderBy("sequenceNum")
         .queryList()
 
-    def children = []
-    childAssocs.each { assoc ->
+    assocList.each { assoc ->
         def childId = assoc.workEffortIdTo
-        def childRun = EntityQuery.use(delegator)
-            .from("WorkEffort")
-            .where("workEffortId", childId)
-            .queryOne()
+        if (childId && !visited.contains(childId)) {
+            visited.add(childId)
 
-        if (childRun) {
-            def node = [
-                workEffortId : childRun.workEffortId,
-                workEffortName : childRun.workEffortName,
-                statusId : childRun.currentStatusId,
-                children : findChildren(childRun.workEffortId)
-            ]
-            children.add(node)
+            // Fetch the child work effort details manually
+            def child = EntityQuery.use(delegator)
+                .from("WorkEffort")
+                .where("workEffortId", childId)
+                .queryOne()
+
+            if (child) {
+                def node = [
+                    workEffortId   : child.workEffortId,
+                    workEffortName : child.workEffortName,
+                    currentStatusId: child.currentStatusId,
+                    sequenceNum    : assoc.sequenceNum,
+                    children       : findChildren(child.workEffortId, visited)
+                ]
+                children.add(node)
+            }
         }
     }
+
     return children
 }
 
-// 🔹 Step 3: Start with any run, find root, then full tree
-def startId = productionRunId // replace with your productionRunId
+// ---------- Main Script ----------
+
+def startId = productionRunId
+if (!startId) {
+    context.errorMessage = "Missing workEffortId or productionRunId"
+    return
+}
+
+// Find the topmost root production run
 def rootId = findRoot(startId)
 
+// Get root details
 def rootRun = EntityQuery.use(delegator)
     .from("WorkEffort")
     .where("workEffortId", rootId)
     .queryOne()
 
+if (!rootRun) {
+    context.errorMessage = "WorkEffort not found for id: ${rootId}"
+    return
+}
+
+def visited = new HashSet()
+visited.add(rootId)
+
 def productionTree = [
-    workEffortId : rootRun.workEffortId,
+    workEffortId   : rootRun.workEffortId,
     workEffortName : rootRun.workEffortName,
-    statusId : rootRun.currentStatusId,
-    children : findChildren(rootRun.workEffortId)
+    currentStatusId: rootRun.currentStatusId,
+    children       : findChildren(rootRun.workEffortId, visited)
 ]
 
-// 🔹 Pass to UI or JSON
 context.productionRunTree = productionTree
-logInfo("test " +productionTree )
+logInfo("test" + productionTree)
