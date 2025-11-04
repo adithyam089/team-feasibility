@@ -153,6 +153,7 @@ logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
 def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
+// 🔹 Step 1: Find the topmost (root) production run
 def findRoot
 findRoot = { String workEffortId ->
     def parentAssoc = EntityQuery.use(delegator)
@@ -162,50 +163,59 @@ findRoot = { String workEffortId ->
         .queryFirst()
 
     if (parentAssoc) {
+        // keep going up until no parent
         return findRoot(parentAssoc.workEffortIdFrom)
+    } else {
+        return workEffortId
     }
-    return workEffortId
 }
 
-def rootWorkEffortId = findRoot(productionRunId)
-
-// Prevent infinite loops
-def visited = [] as Set
-
-def buildTree
-buildTree = { String workEffortId ->
-    if (!workEffortId || visited.contains(workEffortId)) return null
-    visited << workEffortId
-
-    def workEffort = EntityQuery.use(delegator)
-        .from("WorkEffort")
-        .where("workEffortId", workEffortId)
-        .queryOne()
-
-    if (!workEffort) return null
-
-    def node = [
-        workEffortId: workEffort.workEffortId,
-        description : workEffort.workEffortName ?: "No Description",
-        children    : []
-    ]
-
-    // Only go forward in precedence
-    def assocList = EntityQuery.use(delegator)
+// 🔹 Step 2: Recursively find all child runs
+def findChildren
+findChildren = { String parentId ->
+    def childAssocs = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where("workEffortIdFrom", workEffortId,
+        .where("workEffortIdFrom", parentId,
                "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
         .queryList()
 
-    assocList.each { assoc ->
-        def childNode = buildTree(assoc.workEffortIdTo)
-        if (childNode) node.children << childNode
-    }
+    def children = []
+    childAssocs.each { assoc ->
+        def childId = assoc.workEffortIdTo
+        def childRun = EntityQuery.use(delegator)
+            .from("WorkEffort")
+            .where("workEffortId", childId)
+            .queryOne()
 
-    return node
+        if (childRun) {
+            def node = [
+                workEffortId : childRun.workEffortId,
+                workEffortName : childRun.workEffortName,
+                statusId : childRun.currentStatusId,
+                children : findChildren(childRun.workEffortId)
+            ]
+            children.add(node)
+        }
+    }
+    return children
 }
 
-def treeData = buildTree(rootWorkEffortId)
-context.productionRunTree = treeData
+// 🔹 Step 3: Start with any run, find root, then full tree
+def startId = productionRunId // replace with your productionRunId
+def rootId = findRoot(startId)
 
-logInfo("Tree built successfully: root=${rootWorkEffortId}, nodes=${visited.size()}")
+def rootRun = EntityQuery.use(delegator)
+    .from("WorkEffort")
+    .where("workEffortId", rootId)
+    .queryOne()
+
+def productionTree = [
+    workEffortId : rootRun.workEffortId,
+    workEffortName : rootRun.workEffortName,
+    statusId : rootRun.currentStatusId,
+    children : findChildren(rootRun.workEffortId)
+]
+
+// 🔹 Pass to UI or JSON
+context.productionRunTree = productionTree
+logInfo("test " +productionTree )
