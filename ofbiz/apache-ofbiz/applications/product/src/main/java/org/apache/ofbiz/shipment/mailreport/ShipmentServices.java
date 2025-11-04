@@ -67,17 +67,14 @@ public class ShipmentServices {
 
         Timestamp createdDate = shipment.getTimestamp("createdDate");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-        String formattedDate = dateFormat.format(createdDate);        
+        String formattedDate = dateFormat.format(createdDate);  
         String subjectString = "Delivery Challan of DC No. " + shipmentId + " dated " + formattedDate;
         sendMap.put("subject", subjectString);
-
         sendMap.put("contentType", null);
         sendMap.put("sendFrom", "contact@pangun.tech");
         sendMap.put("sendCc", null);
         sendMap.put("sendBcc", null);
         sendMap.put("sendTo", sendTo);
-
-
         // send the notification
         Map<String, Object> sendResp = null;
         try {
