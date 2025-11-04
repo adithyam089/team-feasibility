@@ -1,5 +1,7 @@
 package org.apache.ofbiz.shipment.mailreport;
 
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -63,7 +65,10 @@ public class ShipmentServices {
         sendMap.put("bodyParameters", bodyParameters);
         sendMap.put("userLogin", userLogin);
 
-        String subjectString = "Shipment Confirmation";
+        Timestamp createdDate = shipment.getTimestamp("createdDate");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        String formattedDate = dateFormat.format(createdDate);        
+        String subjectString = "Delivery Challan of DC No. " + shipmentId + " dated " + formattedDate;
         sendMap.put("subject", subjectString);
 
         sendMap.put("contentType", null);
