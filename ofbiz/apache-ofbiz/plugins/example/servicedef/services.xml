@@ -221,13 +221,13 @@ under the License.
     <attribute type="List" mode="OUT" name="monthlyQuoteList" optional="true"/>
 </service>
 
-<service name="ListYearlyOrders"
+<service name="listYearlyOrders"
          engine="groovy"
          auth="true"
          export="true"
          action="GET"
          location="component://example/src/main/groovy/org/apache/ofbiz/example/ListYearlyOrders.groovy"
-         invoke="ListYearlyOrders">
+         invoke="listYearlyOrders">
     <description>Fetch total orders for current and previous year</description>
     <attribute type="List" mode="OUT" name="yearlyOrdersList" optional="true"/>
 </service>
@@ -253,17 +253,18 @@ under the License.
     <attribute type="List" mode="OUT" name="monthlyProductionStats" optional="true"/>
 </service>
 
-
 <service name="ListWorkOrderValues"
          engine="groovy"
          auth="true"
          export="true"
-         action="GET"
+          action="GET"
          location="component://example/src/main/groovy/org/apache/ofbiz/example/WorkOrderListServices.groovy"
          invoke="ListWorkOrderValues">
-    <description>Fetch total work orders and breakdown by status</description>
+    <description>Fetches total and categorized Work Order counts</description>
     <attribute type="List" mode="OUT" name="workOrderCountList" optional="true"/>
 </service>
+
+
 <service name="ListMonthlyWorkOrderStats"
          engine="groovy"
          auth="true"
@@ -297,6 +298,38 @@ under the License.
     invoke="ListQuoteItemAmounts">
     <description>Fetch total amount (USD) for quotations using QuoteItem (quoteunitPrice * quantity)</description>
     <attribute type="BigDecimal" mode="OUT" name="totalQuoteAmount" optional="true"/>
+</service>
+<!--rework-->
+<service name="ListReworkAndRejectedCounts"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/WorkEffortStatsServices.groovy"
+         invoke="listReworkAndRejectedCounts">
+    <description>Fetch counts of REWORK and QUANTITY_REJECTED from WorkEffort entity</description>
+    <attribute name="reworkCount" type="Long" mode="OUT" optional="true"/>
+    <attribute name="rejectedCount" type="Long" mode="OUT" optional="true"/>
+</service>
+
+<!-- ========================================================= -->
+<!-- List Rework WorkEfforts -->
+<!-- ========================================================= -->
+<service name="ListReworkWorkEfforts" engine="groovy" auth="true" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/ListReworkWorkEfforts.groovy"
+    invoke="ListReworkWorkEfforts">
+    <description>Fetch list of WorkEffort IDs having status REWORK</description>
+    <attribute type="List" mode="OUT" name="workEffortIds" optional="true"/>
+</service>
+
+<!-- ========================================================= -->
+<!-- List Rejected WorkEfforts -->
+<!-- ========================================================= -->
+<service name="ListRejectedWorkEfforts" engine="groovy" auth="true" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/ListRejectedWorkEfforts.groovy"
+    invoke="ListRejectedWorkEfforts">
+    <description>Fetch list of WorkEffort IDs having status REJECTED</description>
+    <attribute type="List" mode="OUT" name="workEffortIds" optional="true"/>
 </service>
 
 </services>

@@ -68,7 +68,6 @@ public class ShipmentServices {
         Locale locale = (Locale) context.get("locale");
         List<GenericValue> storeAll = new LinkedList<>();
         String productStoreShipMethId = (String) context.get("productStoreShipMethId");
-
         GenericValue productStoreShipMeth = null;
         try {
             productStoreShipMeth = EntityQuery.use(delegator).from("ProductStoreShipmentMeth").where("productStoreShipMethId",

@@ -2,66 +2,52 @@ import org.apache.ofbiz.base.util.Debug
 import org.apache.ofbiz.entity.Delegator
 import org.apache.ofbiz.entity.GenericEntityException
 import org.apache.ofbiz.entity.condition.EntityCondition
-import org.apache.ofbiz.entity.condition.EntityOperator
-import org.apache.ofbiz.service.DispatchContext
 import org.apache.ofbiz.service.ServiceUtil
 
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.format.TextStyle
-import java.util.Locale
-
+/**
+ * Service: ListMonthlyWorkOrderStats
+ * Purpose: Returns monthly counts of all Work Orders (WorkOrderHeader) based on createdStamp
+ */
 def ListMonthlyWorkOrderStats() {
     Delegator delegator = dctx.getDelegator()
     def logModule = "ListMonthlyWorkOrderStats"
 
     try {
-        def currentYear = LocalDate.now().year
-        def startOfYear = LocalDate.of(currentYear, 1, 1)
-        def startTimestamp = java.sql.Timestamp.valueOf(startOfYear.atStartOfDay())
+        // Get current year
+        def currentYear = java.time.Year.now().getValue()
 
-        // Base condition: Work Orders (Production Runs)
-        def baseCondition = EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_RUN")
+        // Fetch all WorkOrderHeader records
+        def workOrders = delegator.findList("WorkOrderHeader", null, null, null, null, false)
 
-        // Fetch all work orders created this year
-        def allWorkOrders = delegator.findList("WorkEffort", baseCondition, null, null, null, false)
+        // Prepare monthly counters (index 0 = Jan ... 11 = Dec)
+        def monthlyCounts = (0..<12).collect { 0 }
 
-        // Initialize month map
-        def monthlyData = (1..12).collectEntries { month ->
-            def monthName = LocalDate.of(currentYear, month, 1).month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
-            [(monthName): [created: 0, completed: 0]]
-        }
-
-        allWorkOrders.each { wo ->
-            def createdDate = wo.getTimestamp("createdDate")
-            def completedDate = wo.getTimestamp("actualCompletionDate")
-            def statusId = wo.getString("currentStatusId")
-
-            // Count created
+        workOrders.each { record ->
+            def createdDate = record.getTimestamp("createdStamp")
             if (createdDate) {
-                def localDate = createdDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-                if (localDate.year == currentYear) {
-                    def monthName = localDate.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
-                    monthlyData[monthName].created++
-                }
-            }
-
-            // Count completed (statusId check for safety)
-            if (completedDate && statusId == "PRUN_COMPLETED") {
-                def localDate = completedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-                if (localDate.year == currentYear) {
-                    def monthName = localDate.month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
-                    monthlyData[monthName].completed++
+                def localDateTime = createdDate.toLocalDateTime()
+                def year = localDateTime.getYear()
+                if (year == currentYear) {
+                    def monthIndex = localDateTime.getMonthValue() - 1
+                    monthlyCounts[monthIndex] = monthlyCounts[monthIndex] + 1
                 }
             }
         }
 
-        // Convert to list for JSON response
-        def statsList = monthlyData.collect { month, values ->
-            [month: month, created: values.created, completed: values.completed]
+        // Month names
+        def monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ]
+
+        // Combine month labels and counts
+        def monthlyWorkOrderStats = (0..<12).collect { i ->
+            [label: monthNames[i], value: monthlyCounts[i]]
         }
 
-        return [success: true, monthlyWorkOrderStats: statsList]
+        Debug.logInfo("Monthly WorkOrder Stats (no status): ${monthlyWorkOrderStats}", logModule)
+
+        return [success: true, monthlyWorkOrderStats: monthlyWorkOrderStats]
 
     } catch (GenericEntityException e) {
         Debug.logError(e, "Error fetching monthly work order stats", logModule)

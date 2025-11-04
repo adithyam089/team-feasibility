@@ -10,35 +10,34 @@ def ListQuoteValues() {
     Delegator delegator = dctx.getDelegator()
 
     try {
-        // Total quotes
+        // --- Total Quotes ---
         def totalQuotes = delegator.findList("Quote", null, null, null, null, false)?.size() ?: 0
 
-        // Created quotes
-        def createdCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "CREATED")
+        // --- Created Quotes ---
+        def createdCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "QUO_CREATED")
         def createdQuotes = delegator.findList("Quote", createdCondition, null, null, null, false)?.size() ?: 0
 
-        // Approved quotes
-        def approvedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "APPROVED")
+        // --- Approved Quotes ---
+        def approvedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "QUO_APPROVED")
         def approvedQuotes = delegator.findList("Quote", approvedCondition, null, null, null, false)?.size() ?: 0
 
-        // Ordered quotes
-        def orderedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "ORDERED")
+        // --- Ordered Quotes ---
+        def orderedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "QUO_ORDERED")
         def orderedQuotes = delegator.findList("Quote", orderedCondition, null, null, null, false)?.size() ?: 0
 
-        // Completed quotes
-        def completedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "COMPLETED")
-        def completedQuotes = delegator.findList("Quote", completedCondition, null, null, null, false)?.size() ?: 0
+        // --- Rejected Quotes ---
+        def rejectedCondition = EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "QUO_REJECTED")
+        def rejectedQuotes = delegator.findList("Quote", rejectedCondition, null, null, null, false)?.size() ?: 0
 
-        // Combine all counts into a single list
+        // --- Combine Results ---
         def countsList = [
             [label: "Total Quotes", value: totalQuotes],
             [label: "Created Quotes", value: createdQuotes],
             [label: "Approved Quotes", value: approvedQuotes],
             [label: "Ordered Quotes", value: orderedQuotes],
-            [label: "Completed Quotes", value: completedQuotes]
+            [label: "Rejected Quotes", value: rejectedQuotes]
         ]
 
-        // Return as map for OFBiz service
         return [success: true, quoteCountList: countsList]
 
     } catch (GenericEntityException e) {

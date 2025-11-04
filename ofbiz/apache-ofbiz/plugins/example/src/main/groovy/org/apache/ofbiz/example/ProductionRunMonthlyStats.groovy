@@ -3,68 +3,59 @@ import org.apache.ofbiz.entity.Delegator
 import org.apache.ofbiz.entity.GenericEntityException
 import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
-import org.apache.ofbiz.service.DispatchContext
 import org.apache.ofbiz.service.ServiceUtil
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * Service: ListMonthlyProductionStats
- * Purpose: Returns monthly stats for Created and Closed Production Runs
+ * Purpose: Returns monthly counts of Production Run statuses (WorkEffortStatus) based on createdStamp
  */
 def ListMonthlyProductionStats() {
     Delegator delegator = dctx.getDelegator()
+    def logModule = "ListMonthlyProductionStats"
 
     try {
-        // Fetch all Production Runs (WorkEffort entity)
-        def condition = EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_RUN")
-        def allRuns = delegator.findList("WorkEffort", condition, null, null, null, false)
+        // Get current year
+        def currentYear = java.time.Year.now().getValue()
 
-        // Initialize counters
-        def createdMonthly = [:].withDefault { 0 }
-        def closedMonthly = [:].withDefault { 0 }
+        // Fetch WorkEffortStatus records where statusId starts with "PRUN_"
+        def condition = EntityCondition.makeCondition(
+            EntityCondition.makeCondition("statusId", EntityOperator.LIKE, "PRUN_%")
+        )
 
-        // Iterate and group by month
-        allRuns.each { run ->
-            // Count created runs (based on estimatedStartDate)
-            if (run.estimatedStartDate && run.currentStatusId == "PRUN_CREATED") {
-                def monthKey = getMonthYear(run.estimatedStartDate)
-                createdMonthly[monthKey]++
-            }
+        def statusList = delegator.findList("WorkEffortStatus", condition, null, null, null, false)
 
-            // Count closed runs (based on actualCompletionDate)
-            if (run.actualCompletionDate && run.currentStatusId == "PRUN_CLOSED") {
-                def monthKey = getMonthYear(run.actualCompletionDate)
-                closedMonthly[monthKey]++
+        // Prepare monthly counters (index 0 = Jan ... 11 = Dec)
+        def monthlyCounts = (0..<12).collect { 0 }
+
+        statusList.each { record ->
+            def createdDate = record.getTimestamp("createdStamp")
+            if (createdDate) {
+                def localDateTime = createdDate.toLocalDateTime()
+                def year = localDateTime.getYear()
+                if (year == currentYear) {
+                    def monthIndex = localDateTime.getMonthValue() - 1
+                    monthlyCounts[monthIndex] = monthlyCounts[monthIndex] + 1
+                }
             }
         }
 
-        // Combine unique months
-        def allMonths = (createdMonthly.keySet() + closedMonthly.keySet()).sort()
+        // Month names
+        def monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ]
 
-        // Prepare output list
-        def monthlyStats = allMonths.collect { month ->
-            [
-                month   : month,
-                created : createdMonthly[month] ?: 0,
-                closed  : closedMonthly[month] ?: 0
-            ]
+        // Combine month labels and counts
+        def monthlyProductionStats = (0..<12).collect { i ->
+            [label: monthNames[i], value: monthlyCounts[i]]
         }
 
-        return [success: true, monthlyProductionStats: monthlyStats]
+        Debug.logInfo("Monthly Production Status Data: ${monthlyProductionStats}", logModule)
+
+        return [success: true, monthlyProductionStats: monthlyProductionStats]
+
     } catch (GenericEntityException e) {
-        Debug.logError(e, "Error fetching monthly production stats", "ListMonthlyProductionStats")
+        Debug.logError(e, "Error fetching monthly production stats", logModule)
         return ServiceUtil.returnError("Error fetching monthly production stats: ${e.message}")
     }
-}
-
-/**
- * Helper: Converts java.util.Date to "MMM yyyy" (e.g. "Jan 2025")
- */
-private String getMonthYear(Date date) {
-    def localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-    def monthName = localDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
-    return "${monthName} ${localDate.year}"
 }

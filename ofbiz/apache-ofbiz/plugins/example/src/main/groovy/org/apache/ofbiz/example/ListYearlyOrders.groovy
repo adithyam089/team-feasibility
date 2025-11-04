@@ -1,42 +1,65 @@
-import org.apache.ofbiz.entity.DelegatorFactory
-import org.apache.ofbiz.accounting.invoice.InvoiceWorker
-import org.apache.ofbiz.service.ServiceUtil
-import org.apache.ofbiz.base.util.Debug
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.
+ */
 
-def listYearlyOrders(Map context) {
-    def delegator = context.delegator ?: DelegatorFactory.getDelegator("default")
-    def invoiceList = []
+import org.apache.ofbiz.entity.DelegatorFactory
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.base.util.Debug
+import org.apache.ofbiz.service.ServiceUtil
+
+def listYearlyOrders() {
+    def result = ServiceUtil.returnSuccess()
+    def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
     try {
-        Debug.logInfo("ListYearlyOrders service triggered...", "ListYearlyOrders")
+        // --- Get TimeZone and Locale (always pass both) ---
+        def timeZone = TimeZone.getDefault()
+        def locale = Locale.getDefault()
 
-        def invoices = delegator.findList("Invoice", null, null, null, null, false)
+        // --- Current timestamp ---
+        def now = UtilDateTime.nowTimestamp()
 
-        invoices?.each { invoice ->
-            String invoiceId = invoice.getString("invoiceId")
+        // --- Get current and previous year properly ---
+        def currentYear = UtilDateTime.getYear(now, timeZone, locale)
+        def previousYear = currentYear - 1
 
-            BigDecimal total = InvoiceWorker.getInvoiceTotal(delegator, invoiceId) ?: BigDecimal.ZERO
-            BigDecimal amountToApply = InvoiceWorker.getInvoiceNotApplied(delegator, invoiceId) ?: BigDecimal.ZERO
+        // --- Build timestamps for each year's range ---
+        def startCurrentYear = UtilDateTime.toTimestamp(currentYear, 1, 1, 0, 0, 0)
+        def endCurrentYear = UtilDateTime.toTimestamp(currentYear, 12, 31, 23, 59, 59)
 
-            def invoiceData = [
-                invoiceId     : invoiceId,
-                invoiceTypeId : invoice.getString("invoiceTypeId"),
-                statusId      : invoice.getString("statusId"),
-                total         : total,
-                amountToApply : amountToApply
-            ]
+        def startPreviousYear = UtilDateTime.toTimestamp(previousYear, 1, 1, 0, 0, 0)
+        def endPreviousYear = UtilDateTime.toTimestamp(previousYear, 12, 31, 23, 59, 59)
 
-            invoiceList << invoiceData
-        }
+        // --- Create conditions ---
+        def currentYearCondition = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("createdStamp", EntityOperator.GREATER_THAN_EQUAL_TO, startCurrentYear),
+            EntityCondition.makeCondition("createdStamp", EntityOperator.LESS_THAN_EQUAL_TO, endCurrentYear)
+        ], EntityOperator.AND)
 
-        def result = ServiceUtil.returnSuccess()
-        result.put("data", invoiceList) // ✅ Required by REST JSON response
+        def previousYearCondition = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("createdStamp", EntityOperator.GREATER_THAN_EQUAL_TO, startPreviousYear),
+            EntityCondition.makeCondition("createdStamp", EntityOperator.LESS_THAN_EQUAL_TO, endPreviousYear)
+        ], EntityOperator.AND)
+
+        // --- Count orders ---
+        def currentYearOrders = delegator.findCountByCondition("OrderHeader", currentYearCondition, null, null)
+        def previousYearOrders = delegator.findCountByCondition("OrderHeader", previousYearCondition, null, null)
+
+        // --- Prepare and return data ---
+        def yearlyOrdersList = [
+            [year: previousYear, totalOrders: previousYearOrders],
+            [year: currentYear, totalOrders: currentYearOrders]
+        ]
+
+        result.yearlyOrdersList = yearlyOrdersList
+        Debug.logInfo("✅ Yearly Orders: ${yearlyOrdersList}", "ListYearlyOrders")
         return result
 
     } catch (Exception e) {
-        Debug.logError("Error fetching invoice data: ${e.message}", "ListYearlyOrders")
-        return ServiceUtil.returnError("Error fetching invoice data: ${e.message}")
+        Debug.logError(e, "❌ Error in ListYearlyOrders.groovy")
+        return ServiceUtil.returnError("Failed to fetch yearly order data: ${e.getMessage()}")
     }
 }
-
-return listYearlyOrders(context ?: [:])

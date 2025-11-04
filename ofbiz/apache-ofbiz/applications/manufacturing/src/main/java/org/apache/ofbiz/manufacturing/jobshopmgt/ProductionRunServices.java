@@ -2470,7 +2470,7 @@ public class ProductionRunServices {
         BigDecimal addSetupTime = (BigDecimal) context.get("addSetupTime");
         BigDecimal addTaskTime = (BigDecimal) context.get("addTaskTime");
         String comments = (String) context.get("comments");
-        String qualityInspect = (String) context.get("inspection");
+        String inspectorName = (String) context.get("inspection");
         String worker = (String) context.get("worker");
         BigDecimal rework = (BigDecimal) context.get("rework");
         Debug.logInfo(" rework: " + rework, MODULE);
@@ -2717,8 +2717,8 @@ public class ProductionRunServices {
             serviceContext.put("quantityProduced", totalQuantityProduced);
             serviceContext.put("quantityRejected", totalQuantityRejected);
             serviceContext.put("userLogin", userLogin);
-            if (qualityInspect != null) {
-                serviceContext.put("inspection", qualityInspect);
+            if (inspectorName != null) {
+                serviceContext.put("inspection", inspectorName);
             }
             if (worker != null) {
                 serviceContext.put("worker", worker);

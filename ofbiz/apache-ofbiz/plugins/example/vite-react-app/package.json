@@ -23,6 +23,7 @@
     "react-loader-spinner": "^7.0.3",
     "react-router-dom": "^7.9.3",
     "react-tsparticles": "^2.12.2",
+    "recharts": "^3.3.0",
     "tsparticles": "^3.9.1"
   },
   "devDependencies": {

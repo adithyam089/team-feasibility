@@ -7,6 +7,7 @@ import Preloader from "./Preloader";
 import Greeting from "./Greeting";
 import QuoteItemAmounts from "./QuoteItemAmountStats";
 import OrderAmountStats from "./OrderAmountStats";
+
 import {
   Chart as ChartJS,
   ArcElement,
@@ -19,10 +20,13 @@ import {
 } from "chart.js";
 import { Pie, Bar } from "react-chartjs-2";
 
+
 // Register ChartJS modules
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title);
 
 function App() {
+  const reworkRejectedChartRef = useRef<any>(null);
+
   const { get: apiGet } = useApi();
  const [loading, setLoading] = useState(true);
   const [fadeIn, setFadeIn] = useState(false);
@@ -45,6 +49,9 @@ function App() {
   const [animatedQuoteOrdered, setAnimatedQuoteOrdered] = useState(0);
   const [animatedRequestTotal, setAnimatedRequestTotal] = useState(0);
   const [animatedRequestOnProcess, setAnimatedRequestOnProcess] = useState(0);
+  const [animatedRework, setAnimatedRework] = useState(0);
+  const [animatedRejected, setAnimatedRejected] = useState(0);
+ const [reworkRejectedStats, setReworkRejectedStats] = useState({ rework: 0, rejected: 0 });
 
   // --- Monthly Bar Chart Data ---
   const [monthlySales, setMonthlySales] = useState<any[]>([]);
@@ -75,6 +82,49 @@ function App() {
   const yearlyOrdersRef = useRef<any>(null);
   const monthlyProductionRef = useRef<any>(null);
   const monthlyWorkOrderRef = useRef<any>(null);
+// --- Popup state for showing WorkEffort IDs ---
+const [showPopup, setShowPopup] = useState(false);
+const [popupTitle, setPopupTitle] = useState("");
+const [workEffortIds, setWorkEffortIds] = useState<string[]>([]);
+
+const handlePieSliceClick = async (event: any) => {
+  const chart = reworkRejectedChartRef.current;
+  if (!chart) return;
+
+  const elements = chart.getElementsAtEventForMode(
+    event,
+    "nearest",
+    { intersect: true },
+    true
+  );
+
+  if (!elements.length) return;
+
+  const element = elements[0];
+  const label = chart.data.labels[element.index]; // "Rework" or "Rejected"
+  const serviceName =
+    label === "Rework" ? "ListReworkWorkEfforts" : "ListRejectedWorkEfforts";
+
+  try {
+    const result = await pipe(apiGet(`/services/${serviceName}`))();
+    if (E.isRight(result)) {
+      const json = await result.right.json();
+      const ids =
+        json?.data?.workEffortIds ??
+        json?.workEffortIds ??
+        [];
+
+      setWorkEffortIds(ids);
+      setPopupTitle(`${label} WorkEffort IDs`);
+      setShowPopup(true);
+    } else {
+      console.error("API Error:", result.left.message);
+    }
+  } catch (err) {
+    console.error("Error fetching work effort IDs:", err);
+  }
+};
+
 
   // --- Fetch Pie/Stats Data ---
   const fetchApiData = useCallback(
@@ -132,12 +182,36 @@ function App() {
     },
     [apiGet]
   );
+  // --- Fetch Rework/Rejected ---
+ const fetchReworkRejectedData = useCallback(async () => {
+  try {
+    const result = await pipe(apiGet("/services/ListReworkAndRejectedCounts"))();
+    if (E.isRight(result)) {
+      const json = await result.right.json();
+
+      // ✅ Works whether OFBiz wraps data or not
+      const reworkCount = json?.data?.reworkCount ?? json?.reworkCount ?? 0;
+      const rejectedCount = json?.data?.rejectedCount ?? json?.rejectedCount ?? 0;
+
+      setReworkRejectedStats({ rework: reworkCount, rejected: rejectedCount });
+      console.log("✅ Rework/Rejected JSON:", json);
+    } else {
+      console.error("❌ API Error:", result.left.message);
+    }
+  } catch (err) {
+    console.error("❌ Error fetching rework/rejected data:", err);
+  }
+}, [apiGet]);
+
 
   useEffect(() => {
     fetchApiData("/services/ListOrderValues");
     fetchApiData("/services/ListQuoteValues");
     fetchApiData("/services/ListRequestValues");
   }, [fetchApiData]);
+useEffect(() => {
+  fetchReworkRejectedData();
+}, [fetchReworkRejectedData]);
 
   // --- Animate Stat Counters ---
   useEffect(() => {
@@ -166,7 +240,9 @@ function App() {
     animateValue(quoteStats.ordered, setAnimatedQuoteOrdered);
     animateValue(requestStats.total, setAnimatedRequestTotal);
     animateValue(requestStats.onProcess, setAnimatedRequestOnProcess);
-  }, [salesStats, purchaseStats, quoteStats, requestStats]);
+    animateValue(reworkRejectedStats.rework, setAnimatedRework);
+    animateValue(reworkRejectedStats.rejected, setAnimatedRejected);
+  }, [salesStats, purchaseStats, quoteStats, requestStats, reworkRejectedStats]);
 
   // --- Fetch Monthly + Yearly Bar Charts ---
   const fetchChartData = useCallback(async () => {
@@ -184,7 +260,7 @@ function App() {
       const salesData = await callService("/services/ListMonthlySalesOrders");
       const purchaseData = await callService("/services/ListMonthlyPurchaseOrders");
       const quoteData = await callService("/services/ListMonthlyQuotes");
-      const yearlyData = await callService("/services/ListYearlyOrders");
+      const yearlyData = await callService("/services/listYearlyOrders");
 
       setMonthlySales(salesData?.monthlySalesList || []);
       setMonthlyPurchases(purchaseData?.monthlyPurchaseList || []);
@@ -220,7 +296,7 @@ function App() {
       if (E.isRight(workRes)) {
         const json = await workRes.right.json();
         setWorkOrderData(
-          json.data?.workOrderList || [
+          json.data?.workOrderCountList || [
             { label: "Total Work Orders", value: 0 },
             { label: "Created Work Orders", value: 0 },
             { label: "Approved Work Orders", value: 0 },
@@ -249,23 +325,44 @@ function App() {
         const json = await result.right.json();
         return json.data || json;
       };
-
+ // ✅ Fetch data
       const productionData = await callService("/services/ListMonthlyProductionStats");
       const workOrderData = await callService("/services/ListMonthlyWorkOrderStats");
 
-      // Ensure all months exist Jan-Dec
+      console.log("✅ Production Data:", productionData);
+      console.log("✅ WorkOrder Data:", workOrderData);
+
+      // === Ensure Jan-Dec always present ===
       const months = [
-        "January","February","March","April","May","June","July","August","September","October","November","December"
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
       ];
+
       const fillMonthlyData = (data: any[]) => {
-        const map = data.reduce((acc: any, curr: any) => { acc[curr.label] = curr.value; return acc; }, {});
+        const map = data.reduce((acc: any, curr: any) => {
+          acc[curr.label] = Number(curr.value) || 0;
+          return acc;
+        }, {});
         return months.map((m) => ({ label: m, value: map[m] || 0 }));
       };
 
-      setMonthlyProductionStats(fillMonthlyData(productionData?.monthlyProductionList || []));
-      setMonthlyWorkOrderStats(fillMonthlyData(workOrderData?.monthlyWorkOrderList || []));
+      // ✅ Handle both naming formats from backend
+      const prodList =
+        productionData?.monthlyProductionList ||
+        productionData?.monthlyProductionStats ||
+        productionData?.monthlyProduction ||
+        [];
+
+      const workList =
+        workOrderData?.monthlyWorkOrderList ||
+        workOrderData?.monthlyWorkOrderStats ||
+        workOrderData?.monthlyWorkOrder ||
+        [];
+
+      setMonthlyProductionStats(fillMonthlyData(prodList));
+      setMonthlyWorkOrderStats(fillMonthlyData(workList));
     } catch (err: any) {
-      console.error(err);
+      console.error("❌ Error fetching monthly extra charts:", err);
       setErrorMonthlyExtra(err.message || "Error fetching monthly production/work order stats");
     } finally {
       setLoadingMonthlyExtra(false);
@@ -283,7 +380,7 @@ function App() {
       {
         label: "Counts",
         data: data.map((item) => item.value),
-        backgroundColor: ["#127a7aff", "#964b5cff", "#767470ff", "#057842ff", "#5a24c7ff"],
+        backgroundColor: ["#127a7aff", "#964b5cff", "#767470ff","#228efbff", "#6e189dff","#e2d774ff","#E97451ff","#6ba223ff", "#5a24c7ff","#dd4141ff","#a57b36ff"],
         hoverOffset: 10,
       },
     ],
@@ -312,12 +409,13 @@ function App() {
     animation: { duration: 1000 },
   });
 
-// --- Auto-refresh every 15 seconds ---
+// --- Auto-refresh every 500 seconds ---
 useEffect(() => {
   const interval = setInterval(() => {
     fetchApiData("/services/ListOrderValues");
     fetchApiData("/services/ListQuoteValues");
     fetchApiData("/services/ListRequestValues");
+    fetchReworkRejectedData();
     fetchChartData();
     fetchExtraPieData();
     fetchMonthlyExtraCharts();
@@ -335,14 +433,14 @@ useEffect(() => {
       monthlyProductionRef.current?.update();
       monthlyWorkOrderRef.current?.update();
     }, 200);
-  }, 15_000); // Changed from 120_000 to 15_000 ms
+  }, 1000_000);
 
   return () => clearInterval(interval);
 }, [fetchApiData, fetchChartData, fetchExtraPieData, fetchMonthlyExtraCharts]);
 
   const handlePreloaderFinish = () => {
     setLoading(false);
-    setTimeout(() => setFadeIn(true), 50); // small delay for smooth fade-in
+    setTimeout(() => setFadeIn(true), 50); 
   };
 
   if (loading) {
@@ -354,12 +452,9 @@ useEffect(() => {
     <div className="dashboard-greeting">
       <Greeting />
     </div>
-      {/* --- Stats Row --- */}
-     <div className="top-boxes">
-        <div className="extra-stats-row">
-          <OrderAmountStats />
-          <QuoteItemAmounts />
-        </div>
+{/* --- Combined Stats Section --- */}
+<div className="stats-row">
+  {/* --- Top Stat Boxes --- */}
   {[{
     title: "Total Sale Order",
     values: [
@@ -390,11 +485,18 @@ useEffect(() => {
       { label: "Created", value: productionRunData.find((i) => i.label === "Created Productions")?.value || 0 },
       { label: "Closed", value: productionRunData.find((i) => i.label === "Closed Productions")?.value || 0 },
     ]
-  }, {
+  },{
+                title: "Productions Rework & Rejected", 
+            values: [
+              { label: "Rework", value: animatedRework },
+              { label: "Rejected", value: animatedRejected },
+            ],
+          },
+     {
     title: "Work Orders",
     values: [
       { label: "Total", value: workOrderData.find((i) => i.label === "Total Work Orders")?.value || 0 },
-      { label: "Completed", value: workOrderData.find((i) => i.label === "Completed Work Orders")?.value || 0 },
+      { label: "Completed", value: workOrderData.find((i) => i.label === "Completed")?.value || 0 },
     ]
   }].map((stat, idx) => (
     <div className="stat-box" key={idx}>
@@ -412,8 +514,16 @@ useEffect(() => {
       </div>
     </div>
   ))}
-</div>
 
+  {/* --- Order and Quote Amount Stats --- */}
+  <div className="extra-stats-card">
+    <OrderAmountStats />
+  </div>
+
+  <div className="extra-stats-card">
+    <QuoteItemAmounts />
+  </div>
+</div>
 
       {/* --- Pie Charts --- */}
       <div className="charts-row">
@@ -435,6 +545,8 @@ useEffect(() => {
                     cutout: chart.title === "Request Counts" ? "50%" : 0, // Donut
                     animation: { duration: 1000 },
                   }}
+                   width={400}   // ⬅️ added
+                    height={400}  // ⬅️ added
                 />
               ) : (
                 <div className="Preloader">Loading {chart.title.toLowerCase()}...</div>
@@ -467,6 +579,34 @@ useEffect(() => {
             <div className="Preloader">Loading work orders...</div>
           )}
         </div>
+                {/* --- NEW: Rework & Rejected Donut Chart --- */}
+  <div className="chart-card">
+  <h2>Rework & Rejected</h2>
+  {reworkRejectedStats.rework > 0 || reworkRejectedStats.rejected > 0 ? (
+    <div className="fixed-chart">
+      <Pie
+        ref={reworkRejectedChartRef}
+        data={createPieChartData([
+          { label: "Rework", value: reworkRejectedStats.rework },
+          { label: "Rejected", value: reworkRejectedStats.rejected },
+        ])}
+        options={{
+          maintainAspectRatio: false,
+          animation: { duration: 1000 },
+          cutout: "60%",
+          plugins: {
+            legend: { position: "top" },
+            title: { display: true, text: "Production Rework & Rejected" },
+          },
+          onClick: handlePieSliceClick, // attach the click handler
+        }}
+      />
+    </div>
+  ) : (
+    <div className="Preloader">Loading rework/rejected data...</div>
+  )}
+</div>
+
       </div>
 
       {/* --- Monthly Charts --- */}
@@ -537,6 +677,24 @@ useEffect(() => {
           ))}
         </div>
       )}
+      {/* --- Popup Modal for WorkEffort IDs --- */}
+{showPopup && (
+  <div className="popup-overlay" onClick={() => setShowPopup(false)}>
+    <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+      <h3>{popupTitle}</h3>
+      {workEffortIds.length > 0 ? (
+        <ul>
+          {workEffortIds.map((id, idx) => (
+            <li key={idx}>{id}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>No WorkEfforts found.</p>
+      )}
+      <button onClick={() => setShowPopup(false)}>Close</button>
+    </div>
+  </div>
+)}
     </div>
   );
 }
