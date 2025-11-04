@@ -67,7 +67,7 @@ public class ShipmentServices {
 
         Timestamp createdDate = shipment.getTimestamp("createdDate");
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-        String formattedDate = dateFormat.format(createdDate);  
+        String formattedDate = dateFormat.format(createdDate);
         String subjectString = "Delivery Challan of DC No. " + shipmentId + " dated " + formattedDate;
         sendMap.put("subject", subjectString);
         sendMap.put("contentType", null);
