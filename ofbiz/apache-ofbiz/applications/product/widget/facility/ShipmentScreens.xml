@@ -515,7 +515,14 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonShipmentMainDecorator" location="${parameters.commonShipmentDecoratorLocation}">
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.OrderOrderQuoteEditReportMail}">
+                       
+                                        <label style="h1" text="${uiLabelMap.ProductShipmentId}: ${shipment.shipmentId}"/>
+                                        <container>
+                                            <include-menu location="component://product/widget/facility/ShipmentMenus.xml" name="ShipmentTabBar"/>
+                                            <include-menu location="component://product/widget/facility/ShipmentMenus.xml" name="ShipmentActionBar"/>
+                                        </container>
+                              
+                        <screenlet title="Shipment Email">
                             <include-form name="EditShipmentMail" location="component://product/widget/facility/ShipmentForms.xml"/>
                         </screenlet>
                     </decorator-section>

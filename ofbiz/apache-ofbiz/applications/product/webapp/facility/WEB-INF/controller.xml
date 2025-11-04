@@ -833,7 +833,9 @@ under the License.
     <request-map uri="sendShipmentMail">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="sendShipmentMail"/>
-        <response name="success" type="view" value="EditShipmentMail"/>
+        <response name="success" type="request-redirect" value="ViewShipment">
+            <redirect-parameter name="shipmentId"/>
+        </response>
         <response name="error" type="view" value="EditShipmentMail"/>
     </request-map>
 
