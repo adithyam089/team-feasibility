@@ -50,6 +50,65 @@ under the License.
             font-weight:bold;
             margin-bottom:2rem;
         }
+        .tree {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: #333;
+  margin: 20px;
+}
+
+.tree ul {
+  position: relative;
+  padding-left: 25px;
+  list-style: none;
+  margin: 0;
+}
+
+.tree li {
+  position: relative;
+  padding: 8px 0 0 20px;
+}
+
+.tree li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  border-left: 2px solid #444;
+}
+
+.tree li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 15px;
+  border-top: 2px solid #444;
+}
+
+.tree li:last-child::before {
+  height: 15px; /* stop vertical line for last child */
+}
+
+.tree button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.tree button:hover {
+  background: #0056b3;
+}
+
+.tree a {
+  text-decoration: none;
+}
     </style>
 
 <div class="app-container">
@@ -179,7 +238,7 @@ under the License.
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
                 <td>${taskDetail.rework!0}</td>
-                <td><div style="font-weight:bold;text-align:center;">${taskDetail.inspection!""}</div>
+                <td><div style="font-weight:bold;text-align:center;">Test${taskDetail.inspection!""}</div>
                     <ol>
                         <li><span style="font-weight:bold">Start :</span> ${taskDetail.actualQualityStartDate!""}</li>
                         <li><span  style="font-weight:bold">End :</span> ${taskDetail.actualQualityCompletionDate!""}</li>
@@ -295,24 +354,14 @@ under the License.
 <div class="printButton">
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
 </div>
-<div style="margin-top:5rem;">
-  <h3>Production Run Tree</h3>
-
-<#if productionTree?has_content>
-    <#list productionTree as rootNode>
-        <@renderTree node=rootNode />
-    </#list>
-<#else>
-    <p>No production tree found.</p>
-</#if>
-
-<#-- Your recursive macro -->
-<#macro renderTree node depth=0>
-    <div style="margin-left:${depth * 25}px; margin-top:5px;">
+<#--  <div style="margin-top:5rem;">
+   <#macro renderTree node depth=0>
+    <div style="margin-left:${depth * 20}px; margin-top:5px;">
         <b>${node.workEffortId}</b> - ${node.description!""}
+
+  
         <a href="productionCard?workEffort=${node.workEffortId}">
-            <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'};
-                           border:none; border-radius:5px; padding:4px 8px; margin-left:10px;">
+            <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'}; border:none; border-radius:5px; padding:4px 8px; margin-left:10px; cursor:pointer;">
                 Open - ${node.workEffortId}
             </button>
         </a>
@@ -323,7 +372,45 @@ under the License.
             <@renderTree node=child depth=(depth + 1) />
         </#list>
     </#if>
-</#macro>
+</#macro>  -->
+
+<#--  <div class="screenlet">
+    <div class="screenlet-title-bar">
+        <h3>Associate Production</h3>
+    </div>
+    <div class="screenlet-body">
+        <#if productionRunTree??>
+            <@renderTree node=productionRunTree />
+        <#else>
+            <p>No hierarchy found for this production run.</p>
+        </#if>
+    </div>
 </div>
 </div>
+</div>  -->
+<div class="tree">
+   <h1 style="margin-top:6rem;">Associate Production</h1>
+    <ul>
+    <#macro renderTree node>
+        <li>
+            <b>${node.workEffortId}</b> - ${node.description!""}
+            <a href="productionCard?workEffort=${node.workEffortId}">
+                <button>Open - ${node.workEffortId}</button>
+            </a>
+            <#if node.children?has_content>
+                <ul>
+                    <#list node.children as child>
+                        <@renderTree node=child />
+                    </#list>
+                </ul>
+            </#if>
+        </li>
+    </#macro>
+
+    <#list productionTree as rootNode>
+        <@renderTree node=rootNode />
+    </#list>
+    </ul>
+</div>
+
 

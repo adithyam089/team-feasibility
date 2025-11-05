@@ -147,66 +147,124 @@ findRelatedProductions(masterProductionId)
 
 logInfo("All related productions: " + collectedIds)
 context.listProduction = colorDataWithProduction
-
 def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
-// Your given list — used as a filter
-def productionList = collectedIds.collect { it.toString() }
+// Step 1️⃣: Prepare your collected list
+def productionList = collectedIds?.collect { it.toString() } ?: []
+if (productionList.isEmpty()) {
+    logInfo("No production IDs found in collectedIds.")
+    context.productionTree = []
+    return
+}
 
-// Step 1: Get all WORK_EFF_PRECEDENCY associations (Parent → Child)
+// Step 2️⃣: Fetch all WORK_EFF_PRECEDENCY relationships among these productions
 def assocs = EntityQuery.use(delegator)
     .from("WorkEffortAssoc")
     .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
     .queryList()
 
-// Step 2: Build Parent → Children map (only if both sides are in the list)
+// Step 3️⃣: Build Parent → Children map (only for relevant productions)
 def childrenMap = [:].withDefault { [] }
-assocs.each { a ->
-    def parent = a.workEffortIdFrom?.toString()
-    def child  = a.workEffortIdTo?.toString()
+assocs.each { assoc ->
+    def parent = assoc.workEffortIdFrom
+    def child  = assoc.workEffortIdTo
     if (productionList.contains(parent) && productionList.contains(child)) {
         childrenMap[parent] << child
     }
 }
 
-// Step 3: Find all children in map
-def allChildren = childrenMap.values().flatten().toSet()
-
-// Step 4: Find roots — those in list but never appear as child
+// Step 4️⃣: Identify root nodes (those that are *never* children)
+def allChildren = childrenMap.values().flatten().unique()
 def roots = productionList.findAll { !allChildren.contains(it) }
 
-// Optional: If you know the top root explicitly (e.g. 36496)
-if ("36496" in productionList) {
-    roots = ["36496"]
-}
-
-// Step 5: Recursive function to build full tree
+// Step 5️⃣: Recursive tree builder closure
 def buildTree
-buildTree = { id ->
+buildTree = { String parentId ->
     def we = EntityQuery.use(delegator)
         .from("WorkEffort")
-        .where("workEffortId", id)
+        .where("workEffortId", parentId)
         .queryOne()
 
-    [
-        workEffortId: id,
-        description: we?.description ?: "",
-        color: "#007bff",
-        textcolor: "#fff",
-        children: (childrenMap[id] ?: []).collect { buildTree(it) }
+    def node = [
+        workEffortId: parentId,
+        description : we?.workEffortName ?: (we?.description ?: ""),
+        color       : "#007bff",
+        textcolor   : "#fff",
+        children    : []
     ]
+
+    if (childrenMap[parentId]) {
+        node.children = childrenMap[parentId].collect { buildTree(it) }
+    }
+
+    return node
 }
 
-// Step 6: Build tree for each root
+// Step 6️⃣: Build trees for all roots
 def trees = roots.collect { buildTree(it) }
 
-// Step 7: Pass to FTL
+// Step 7️⃣: Set in context
 context.productionTree = trees
-
-logInfo("✅ Final Tree Structure: " + trees)
-
+logInfo("Production Tree: " + trees)
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
+// def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
+// def findRoot
+// findRoot = { String workEffortId ->
+//     def parentAssoc = EntityQuery.use(delegator)
+//         .from("WorkEffortAssoc")
+//         .where("workEffortIdTo", workEffortId,
+//                "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+//         .queryFirst()
+
+//     if (parentAssoc) {
+//         return findRoot(parentAssoc.workEffortIdFrom)
+//     }
+//     return workEffortId
+// }
+
+// def rootWorkEffortId = findRoot(productionRunId)
+
+// // Prevent infinite loops
+// def visited = [] as Set
+
+// def buildTree
+// buildTree = { String workEffortId ->
+//     if (!workEffortId || visited.contains(workEffortId)) return null
+//     visited << workEffortId
+
+//     def workEffort = EntityQuery.use(delegator)
+//         .from("WorkEffort")
+//         .where("workEffortId", workEffortId)
+//         .queryOne()
+
+//     if (!workEffort) return null
+
+//     def node = [
+//         workEffortId: workEffort.workEffortId,
+//         description : workEffort.workEffortName ?: "No Description",
+//         children    : []
+//     ]
+
+//     // Only go forward in precedence
+//     def assocList = EntityQuery.use(delegator)
+//         .from("WorkEffortAssoc")
+//         .where("workEffortIdFrom", workEffortId,
+//                "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+//         .queryList()
+
+//     assocList.each { assoc ->
+//         def childNode = buildTree(assoc.workEffortIdTo)
+//         if (childNode) node.children << childNode
+//     }
+
+//     return node
+// }
+
+// def treeData = buildTree(rootWorkEffortId)
+// context.productionRunTree = treeData
+
+// logInfo("Tree built successfully: root=${rootWorkEffortId}, nodes=${visited.size()}")
