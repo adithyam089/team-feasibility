@@ -296,38 +296,37 @@ under the License.
     <a href="Report.pdf?workEffort=${productionRunData.productionRunId}" ><button >Print Pdf</button></a>
 </div>
 <div style="margin-top:5rem;">
-  <#macro renderNode node>
-    <li>
-        <span style="color:${node.textcolor}; background:${node.color}; padding:3px 8px; border-radius:5px;">
-            ${node.workEffortId} - ${node.workEffortName}
-        </span>
-        <#if node.children?has_content>
-            <ul>
-                <#list node.children as child>
-                    <@renderNode node=child />
-                </#list>
-            </ul>
-        </#if>
-    </li>
+  <h3>Production Run Tree</h3>
+
+<#if productionTree?has_content>
+    <#list productionTree as rootNode>
+        <@renderTree node=rootNode />
+    </#list>
+<#else>
+    <p>No production tree found.</p>
+</#if>
+
+<#-- Your recursive macro -->
+<#macro renderTree node depth=0>
+    <div style="margin-left:${depth * 20}px; margin-top:5px;">
+        <b>${node.workEffortId}</b>
+        <#if node.description?has_content> - ${node.description}</#if>
+
+        <a href="productionCard?workEffort=${node.workEffortId}">
+            <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'};
+                           border:none; border-radius:5px; padding:4px 8px; margin-left:10px;
+                           cursor:pointer;">
+                Open - ${node.workEffortId}
+            </button>
+        </a>
+    </div>
+
+    <#if node.children?? && (node.children?size > 0)>
+        <#list node.children as child>
+            <@renderTree node=child depth=(depth + 1) />
+        </#list>
+    </#if>
 </#macro>
-
-<ul>
-    <@renderNode node=productionTree />
-</ul>
-
-
-<div class="screenlet">
-    <div class="screenlet-title-bar">
-        <h3>Associate Production</h3>
-    </div>
-    <div class="screenlet-body">
-        <#if productionRunTree??>
-            <@renderTree node=productionRunTree />
-        <#else>
-            <p>No hierarchy found for this production run.</p>
-        </#if>
-    </div>
-</div>
 </div>
 </div>
 

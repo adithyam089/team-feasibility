@@ -77,96 +77,124 @@ if (productionRunId) {
     logInfo('party changes'+ partyDetail)
     context.partyDetail=partyDetail
     }
+    String masterProductionId = productionRunId
+logInfo("Master production: " + masterProductionId)
 
-
-def delegator = delegator ?: DelegatorFactory.getDelegator("default")
-
-def rootId = productionRunId
-if (!rootId) {
-    context.errorMessage = "Missing workEffortId or masterProductionId"
-    return
-}
-
-// --- Color helper ---
-def getColorData = { workEffort ->
-    def color = "#5584f1ff"
-    def textcolor = "white"
-
-    switch (workEffort.currentStatusId) {
-        case "PRUN_CREATED":
-            color = "blue"
-            textcolor = "white"
-            break
-        case "PRUN_RUNNING":
-            color = "yellow"
-            textcolor = "black"
-            break
-        case "PRUN_COMPLETED":
-            color = "green"
-            textcolor = "white"
-            break
-    }
-
-    return [ color: color, textcolor: textcolor ]
-}
-
-// --- Recursive closure to build the tree ---
-def buildTree
-buildTree = { String parentId ->
-    def parent = EntityQuery.use(delegator)
-        .from("WorkEffort")
-        .where("workEffortId", parentId)
-        .queryOne()
-
-    if (!parent) return null
-
-    def colorInfo = getColorData(parent)
-
-    // find direct children (where parentId = workEffortIdFrom)
-    def childrenAssocs = EntityQuery.use(delegator)
+Set<String> collectedIds = new HashSet<>()
+collectedIds.add(masterProductionId)
+def colorDataWithProduction=[]
+def findRelatedProductions
+findRelatedProductions = { String parentId ->
+    // Find both parent → child and child → parent relationships
+    def assocList = EntityQuery.use(delegator)
         .from("WorkEffortAssoc")
-        .where("workEffortIdFrom", parentId,
-               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+        .where(EntityCondition.makeCondition([
+            EntityCondition.makeCondition("workEffortIdTo", EntityOperator.EQUALS, parentId),
+            EntityCondition.makeCondition("workEffortIdFrom", EntityOperator.EQUALS, parentId)
+        ], EntityOperator.OR))
         .queryList()
 
-    def childNodes = []
-    childrenAssocs.each { assoc ->
-        def childId = assoc.workEffortIdTo
-        def childNode = buildTree.call(childId)
-        if (childNode) {
-            childNodes.add(childNode)
+    assocList.each { assoc ->
+        // Include both directions
+        def data=[:]
+        def relatedId = assoc.workEffortIdFrom == parentId ? assoc.workEffortIdTo : assoc.workEffortIdFrom
+        if (!collectedIds.contains(relatedId)) {
+            workEffort=from('WorkEffort').where('workEffortId',relatedId).queryFirst()
+            if(workEffort.currentStatusId == 'PRUN_CREATED'){
+                data.put("color", "blue")
+                data.put("textcolor", "white")
+                data.put("workEffortId", relatedId)
+            }else if(workEffort.currentStatusId == 'PRUN_RUNNING'){
+                data.put("color", "yellow")
+                data.put("textcolor", "black")
+                data.put("workEffortId", relatedId)
+            }else if(workEffort.currentStatusId == 'PRUN_COMPLETED'){
+                data.put("color", "green")
+                data.put("textcolor", "white")
+                data.put("workEffortId", relatedId)
+            }else{
+                data.put("color", "#376ce7ff")
+                data.put("textcolor", "white")
+                data.put("workEffortId", relatedId)
+            }
+            colorDataWithProduction.add(data)
+            collectedIds.add(relatedId)
+            findRelatedProductions(relatedId)
         }
     }
+}
+workEffortParent=from('WorkEffort').where('workEffortId',masterProductionId).queryFirst()
+if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
+    colorDataWithProduction.add(["color":"blue","workEffortId":masterProductionId])
+        
+            }else if(workEffortParent.currentStatusId == 'PRUN_RUNNING'){
+                colorDataWithProduction.add(["textcolor":"black","color":"yellow","workEffortId":masterProductionId])
+            
+            }else if(workEffortParent.currentStatusId == 'PRUN_COMPLETED'){
+                colorDataWithProduction.add(["textcolor":"white","color":"green","workEffortId":masterProductionId])
+                
+            }
+            else if(workEffortParent.currentStatusId == 'PRUN_CREATED'){
+                colorDataWithProduction.add(["textcolor":"white","color":"blue","workEffortId":masterProductionId])
+            }else{
+                colorDataWithProduction.add(["textcolor":"white","color":"#5584f1ff","workEffortId":masterProductionId])
+                
+            }
 
-    return [
-        workEffortId: parent.workEffortId,
-        workEffortName: parent.workEffortName,
-        currentStatusId: parent.currentStatusId,
-        color: colorInfo.color,
-        textcolor: colorInfo.textcolor,
-        children: childNodes
+logInfo('Test color' + colorDataWithProduction)
+// Start recursion
+findRelatedProductions(masterProductionId)
+
+logInfo("All related productions: " + collectedIds)
+context.listProduction = colorDataWithProduction
+def delegator = delegator ?: DelegatorFactory.getDelegator("default")
+
+// Step 1: Normalize collectedIds to Strings
+def productionList = collectedIds.collect { it.toString() }
+
+// Step 2: Fetch associations (Parent → Child)
+def assocs = EntityQuery.use(delegator)
+    .from("WorkEffortAssoc")
+    .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
+    .queryList()
+
+def childrenMap = [:].withDefault { [] }
+assocs.each { assoc ->
+    def parent = assoc.workEffortIdFrom?.toString()
+    def child = assoc.workEffortIdTo?.toString()
+    if (productionList.contains(parent) && productionList.contains(child)) {
+        childrenMap[parent] << child
+    }
+}
+
+// Step 3: Find root elements (those never listed as children)
+def allChildren = childrenMap.values().flatten()
+def roots = productionList.findAll { !allChildren.contains(it) }
+
+// Step 4: Build recursive tree
+def buildTree
+buildTree = { id ->
+    def we = EntityQuery.use(delegator)
+        .from("WorkEffort")
+        .where("workEffortId", id)
+        .queryOne()
+
+    [
+        workEffortId: id,
+        description: we?.description ?: "",
+        color: "#007bff",
+        textcolor: "#fff",
+        children: childrenMap[id].collect { buildTree(it) }
     ]
 }
 
-// --- Find the root (top-most parent) ---
-def findTopParent
-findTopParent = { String currentId ->
-    def parentAssoc = EntityQuery.use(delegator)
-        .from("WorkEffortAssoc")
-        .where("workEffortIdTo", currentId,
-               "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
-        .queryFirst()
+def trees = roots.collect { buildTree(it) }
 
-    if (parentAssoc) {
-        return findTopParent.call(parentAssoc.workEffortIdFrom)
-    }
-    return currentId
+// Step 5: Pass to FTL
+context.productionTree = trees
+logInfo("Production Tree: " + trees)
 }
 
-def topParentId = findTopParent.call(rootId)
-def tree = buildTree.call(topParentId)
+logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
-context.productionTree = tree
-logInfo("Production hierarchy: ${tree}")
 
-}
