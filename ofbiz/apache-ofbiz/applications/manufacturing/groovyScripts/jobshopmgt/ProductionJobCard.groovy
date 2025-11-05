@@ -163,67 +163,80 @@ def assocs = EntityQuery.use(delegator)
     .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
     .queryList()
 
-// Step 3️⃣: Build Parent → Children map (only for relevant productions)
+// Step 3️⃣: Build Parent → Children map
 def childrenMap = [:].withDefault { [] }
+def childCount = [:].withDefault { 0 }
+
 assocs.each { assoc ->
     def parent = assoc.workEffortIdFrom
-    def child  = assoc.workEffortIdTo
+    def child = assoc.workEffortIdTo
     if (productionList.contains(parent) && productionList.contains(child)) {
         childrenMap[parent] << child
+        childCount[child]++ // track how many parents link to this child
     }
 }
 
-// Step 4️⃣: Identify root nodes (those that are *never* children)
-def allChildren = childrenMap.values().flatten().unique()
-def roots = productionList.findAll { !allChildren.contains(it) }
+// 🔹 Step 4️⃣: Identify the **true root** — those that are never children
+def allChildren = assocs.collect { it.workEffortIdTo }.unique()
+def allParents = assocs.collect { it.workEffortIdFrom }.unique()
+def roots = (allParents - allChildren).findAll { productionList.contains(it) }
+
+// Fallback: if no root found, take the first collectedId
+if (roots.isEmpty() && !productionList.isEmpty()) {
+    roots = [productionList[0]]
+}
+
+// Step 5️⃣: Define colors for statuses
 def getStatusColors = { statusId ->
     switch (statusId) {
-        case "PRUN_CREATED":
-            return [color: "#add8e6", text: "#000"] // light blue
-        case "PRUN_CLOSED":
-            return [color: "#001f3f", text: "#fff"] // navy blue
-        case "PRUN_SCHEDULED":
-            return [color: "#007bff", text: "#fff"] // blue
-        case "PRUN_DOC_PRINTED":
-            return [color: "yellow", text: "#000"] // cyan
-        case "PRUN_RUNNING":
-            return [color: "#ff9800", text: "#000"] // orange
-        case "PRUN_COMPLETED":
-            return [color: "#4caf50", text: "#fff"] // green
-        default:
-            return [color: "#2f3e46", text: "#fff"] // dark gray fallback
+        case "PRUN_CREATED":     return [color: "#add8e6", text: "#000"] // light blue
+        case "PRUN_CLOSED":      return [color: "#001f3f", text: "#fff"] // navy blue
+        case "PRUN_SCHEDULED":   return [color: "#007bff", text: "#fff"] // blue
+        case "PRUN_DOC_PRINTED": return [color: "#00ffff", text: "#000"] // cyan
+        case "PRUN_RUNNING":     return [color: "#ff9800", text: "#000"] // orange
+        case "PRUN_COMPLETED":   return [color: "#4caf50", text: "#fff"] // green
+        default:                 return [color: "#2f3e46", text: "#fff"] // dark gray fallback
     }
 }
-// Step 5️⃣: Recursive tree builder closure
+
+// Step 6️⃣: Recursive builder
 def buildTree
-buildTree = { String parentId ->
+buildTree = { String parentId, Set visited = [] ->
+    if (visited.contains(parentId)) return null // prevent loops
+    visited << parentId
+
     def we = EntityQuery.use(delegator)
         .from("WorkEffort")
         .where("workEffortId", parentId)
         .queryOne()
+
     def statusId = we?.currentStatusId ?: ""
     def colors = getStatusColors(statusId)
+
     def node = [
         workEffortId: parentId,
         description : we?.workEffortName ?: (we?.description ?: ""),
-        color        : colors.color,
-        textcolor    : colors.text,
+        color       : colors.color,
+        textcolor   : colors.text,
         children    : []
     ]
 
     if (childrenMap[parentId]) {
-        node.children = childrenMap[parentId].collect { buildTree(it) }
+        node.children = childrenMap[parentId]
+            .collect { buildTree(it, visited.clone()) }
+            .findAll { it != null }
     }
 
     return node
 }
 
-// Step 6️⃣: Build trees for all roots
-def trees = roots.collect { buildTree(it) }
+// Step 7️⃣: Build the trees (starting from root like 37004)
+def trees = roots.collect { buildTree(it) }.findAll { it != null }
 
-// Step 7️⃣: Set in context
+// Step 8️⃣: Send to context
 context.productionTree = trees
-logInfo("Production Tree: " + trees)
+logInfo("✅ Final Production Tree (Root-first): " + trees)
+
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
