@@ -147,59 +147,64 @@ findRelatedProductions(masterProductionId)
 
 logInfo("All related productions: " + collectedIds)
 context.listProduction = colorDataWithProduction
+
+def delegator = delegator ?: DelegatorFactory.getDelegator("default")
+
+// Your given list — used as a filter
 def productionList = collectedIds.collect { it.toString() }
 
-// Fetch associations only for WORK_EFF_PRECEDENCY
+// Step 1: Get all WORK_EFF_PRECEDENCY associations (Parent → Child)
 def assocs = EntityQuery.use(delegator)
     .from("WorkEffortAssoc")
     .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
     .queryList()
 
-// Build parent → children map
+// Step 2: Build Parent → Children map (only if both sides are in the list)
 def childrenMap = [:].withDefault { [] }
 assocs.each { a ->
     def parent = a.workEffortIdFrom?.toString()
     def child  = a.workEffortIdTo?.toString()
-
     if (productionList.contains(parent) && productionList.contains(child)) {
         childrenMap[parent] << child
     }
 }
 
-// Find all children
+// Step 3: Find all children in map
 def allChildren = childrenMap.values().flatten().toSet()
 
-// Real roots = productions that are NOT children of anyone
+// Step 4: Find roots — those in list but never appear as child
 def roots = productionList.findAll { !allChildren.contains(it) }
 
-// Recursive tree builder
+// Optional: If you know the top root explicitly (e.g. 36496)
+if ("36496" in productionList) {
+    roots = ["36496"]
+}
+
+// Step 5: Recursive function to build full tree
 def buildTree
 buildTree = { id ->
-
     def we = EntityQuery.use(delegator)
         .from("WorkEffort")
         .where("workEffortId", id)
         .queryOne()
 
-    // Get ALL children (multiple children supported)
-    def childNodes = (childrenMap[id] ?: []).unique().collect { cid ->
-        buildTree(cid)
-    }
-
-    return [
-        workEffortId : id,
-        description  : we?.description ?: "",
-        children     : childNodes,
-        color        : "#007bff",
-        textcolor    : "#fff"
+    [
+        workEffortId: id,
+        description: we?.description ?: "",
+        color: "#007bff",
+        textcolor: "#fff",
+        children: (childrenMap[id] ?: []).collect { buildTree(it) }
     ]
 }
 
-// Build full tree (multiple roots supported)
+// Step 6: Build tree for each root
 def trees = roots.collect { buildTree(it) }
 
+// Step 7: Pass to FTL
 context.productionTree = trees
-logInfo("✅ Final Tree Built: $trees")
+
+logInfo("✅ Final Tree Structure: " + trees)
+
 }
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
