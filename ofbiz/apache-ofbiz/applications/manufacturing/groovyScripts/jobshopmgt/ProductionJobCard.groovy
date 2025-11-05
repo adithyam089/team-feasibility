@@ -149,7 +149,7 @@ logInfo("All related productions: " + collectedIds)
 context.listProduction = colorDataWithProduction
 def delegator = delegator ?: DelegatorFactory.getDelegator("default")
 
-// Step 1️⃣: Prepare your collected list
+// Step 1️⃣: Prepare collected list
 def productionList = collectedIds?.collect { it.toString() } ?: []
 if (productionList.isEmpty()) {
     logInfo("No production IDs found in collectedIds.")
@@ -157,36 +157,38 @@ if (productionList.isEmpty()) {
     return
 }
 
-// Step 2️⃣: Fetch all WORK_EFF_PRECEDENCY relationships among these productions
+// Step 2️⃣: Fetch all WORK_EFF_PRECEDENCY relationships
 def assocs = EntityQuery.use(delegator)
     .from("WorkEffortAssoc")
     .where("workEffortAssocTypeId", "WORK_EFF_PRECEDENCY")
     .queryList()
 
-// Step 3️⃣: Build Parent → Children map
+// Step 3️⃣: Build Parent → Children map (Parent = workEffortIdTo, Child = workEffortIdFrom)
 def childrenMap = [:].withDefault { [] }
 def childCount = [:].withDefault { 0 }
 
 assocs.each { assoc ->
-    def parent = assoc.workEffortIdFrom
-    def child = assoc.workEffortIdTo
+    def parent = assoc.workEffortIdTo
+    def child  = assoc.workEffortIdFrom
     if (productionList.contains(parent) && productionList.contains(child)) {
-        childrenMap[parent] << child
-        childCount[child]++ // track how many parents link to this child
+        if (!childrenMap[parent].contains(child)) {
+            childrenMap[parent] << child
+        }
+        childCount[child]++
     }
 }
 
-// 🔹 Step 4️⃣: Identify the **true root** — those that are never children
-def allChildren = assocs.collect { it.workEffortIdTo }.unique()
-def allParents = assocs.collect { it.workEffortIdFrom }.unique()
-def roots = (allParents - allChildren).findAll { productionList.contains(it) }
+// Step 4️⃣: Identify top-level parents (those never appear as children)
+def allChildren = childrenMap.values().flatten().unique()
+def allParents = childrenMap.keySet()
+def roots = allParents.findAll { !allChildren.contains(it) }
 
-// Fallback: if no root found, take the first collectedId
-if (roots.isEmpty() && !productionList.isEmpty()) {
-    roots = [productionList[0]]
+// Fallback: if no roots found, take unique parents
+if (roots.isEmpty() && !allParents.isEmpty()) {
+    roots = [allParents[0]]
 }
 
-// Step 5️⃣: Define colors for statuses
+// Step 5️⃣: Define color logic for statuses
 def getStatusColors = { statusId ->
     switch (statusId) {
         case "PRUN_CREATED":     return [color: "#add8e6", text: "#000"] // light blue
@@ -195,14 +197,14 @@ def getStatusColors = { statusId ->
         case "PRUN_DOC_PRINTED": return [color: "#00ffff", text: "#000"] // cyan
         case "PRUN_RUNNING":     return [color: "#ff9800", text: "#000"] // orange
         case "PRUN_COMPLETED":   return [color: "#4caf50", text: "#fff"] // green
-        default:                 return [color: "#2f3e46", text: "#fff"] // dark gray fallback
+        default:                 return [color: "#2f3e46", text: "#fff"] // dark gray
     }
 }
 
 // Step 6️⃣: Recursive builder
 def buildTree
 buildTree = { String parentId, Set visited = [] ->
-    if (visited.contains(parentId)) return null // prevent loops
+    if (visited.contains(parentId)) return null
     visited << parentId
 
     def we = EntityQuery.use(delegator)
@@ -230,12 +232,12 @@ buildTree = { String parentId, Set visited = [] ->
     return node
 }
 
-// Step 7️⃣: Build the trees (starting from root like 37004)
+// Step 7️⃣: Build trees for top-level parents (like 37004)
 def trees = roots.collect { buildTree(it) }.findAll { it != null }
 
-// Step 8️⃣: Send to context
+// Step 8️⃣: Set in context
 context.productionTree = trees
-logInfo("✅ Final Production Tree (Root-first): " + trees)
+logInfo("✅ Final Production Tree (Parent=To, Child=From): " + trees)
 
 }
 
