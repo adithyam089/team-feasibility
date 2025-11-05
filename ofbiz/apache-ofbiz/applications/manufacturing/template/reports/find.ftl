@@ -309,13 +309,11 @@ under the License.
 <#-- Your recursive macro -->
 <#macro renderTree node depth=0>
     <div style="margin-left:${depth * 20}px; margin-top:5px;">
-        <b>${node.workEffortId}</b>
-        <#if node.description?has_content> - ${node.description}</#if>
+        <b>${node.workEffortId}</b> - ${node.description!""}
 
         <a href="productionCard?workEffort=${node.workEffortId}">
             <button style="background:${node.color!'#007bff'}; color:${node.textcolor!'#fff'};
-                           border:none; border-radius:5px; padding:4px 8px; margin-left:10px;
-                           cursor:pointer;">
+                           border:none; border-radius:5px; padding:4px 8px; margin-left:10px;">
                 Open - ${node.workEffortId}
             </button>
         </a>
@@ -327,6 +325,7 @@ under the License.
         </#list>
     </#if>
 </#macro>
+
 </div>
 </div>
 
