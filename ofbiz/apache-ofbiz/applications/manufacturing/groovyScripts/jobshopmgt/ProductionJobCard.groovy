@@ -176,7 +176,24 @@ assocs.each { assoc ->
 // Step 4️⃣: Identify root nodes (those that are *never* children)
 def allChildren = childrenMap.values().flatten().unique()
 def roots = productionList.findAll { !allChildren.contains(it) }
-
+def getStatusColors = { statusId ->
+    switch (statusId) {
+        case "PRUN_CREATED":
+            return [color: "#add8e6", text: "#000"] // light blue
+        case "PRUN_CLOSED":
+            return [color: "#001f3f", text: "#fff"] // navy blue
+        case "PRUN_SCHEDULED":
+            return [color: "#007bff", text: "#fff"] // blue
+        case "PRUN_DOC_PRINTED":
+            return [color: "yellow", text: "#000"] // cyan
+        case "PRUN_RUNNING":
+            return [color: "#ff9800", text: "#000"] // orange
+        case "PRUN_COMPLETED":
+            return [color: "#4caf50", text: "#fff"] // green
+        default:
+            return [color: "#2f3e46", text: "#fff"] // dark gray fallback
+    }
+}
 // Step 5️⃣: Recursive tree builder closure
 def buildTree
 buildTree = { String parentId ->
@@ -184,12 +201,13 @@ buildTree = { String parentId ->
         .from("WorkEffort")
         .where("workEffortId", parentId)
         .queryOne()
-
+    def statusId = we?.currentStatusId ?: ""
+    def colors = getStatusColors(statusId)
     def node = [
         workEffortId: parentId,
         description : we?.workEffortName ?: (we?.description ?: ""),
-        color       : "#007bff",
-        textcolor   : "#fff",
+        color        : colors.color,
+        textcolor    : colors.text,
         children    : []
     ]
 

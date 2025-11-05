@@ -52,7 +52,7 @@ under the License.
         }
         .tree {
   font-family: 'Poppins', sans-serif;
-  font-size: 15px;
+  font-size: 13px;
   color: #333;
   margin: 20px;
 }
@@ -395,7 +395,7 @@ under the License.
         <li>
             <b>${node.workEffortId}</b> - ${node.description!""}
             <a href="productionCard?workEffort=${node.workEffortId}">
-                <button>Open - ${node.workEffortId}</button>
+                <button style="background:${node.color}; color:${node.textcolor}">Open - ${node.workEffortId}</button>
             </a>
             <#if node.children?has_content>
                 <ul>
