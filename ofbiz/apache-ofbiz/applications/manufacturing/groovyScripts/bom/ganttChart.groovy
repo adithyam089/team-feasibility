@@ -85,7 +85,8 @@ listOfMachine.each { machine ->
     // logInfo("List Of Routing Under the Machine:"+ machineToWorkEfforts)
     def productionIdColor=select('workEffortId').from('WorkEffort').where(EntityCondition.makeCondition([
                         EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_HEADER"),
-                        EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_SCHEDULED"),
+                        EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_COMPLETED"),
+                        EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_CLOSED"),
                     ], EntityOperator.AND)).queryList()
     def productionCount = productionIdColor.size()
     def colorPalette = []
@@ -102,7 +103,7 @@ listOfMachine.each { machine ->
         productionColorMap[productionId.workEffortId] = colorPalette[colorIndex]
         colorIndex++
     }
-
+logInfo('tester' + machineToWorkEfforts)
 machineToWorkEfforts.eachWithIndex { production, i ->
 
     def phase = [:]
@@ -120,11 +121,12 @@ machineToWorkEfforts.eachWithIndex { production, i ->
                     EntityCondition.makeCondition("estimatedStartDate", EntityOperator.LESS_THAN, endTimestamp),
                     EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS, production.fixedAssetId),
                     EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"),
-                    EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_SCHEDULED"),
+                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_COMPLETED"),
+                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_CLOSED"),
                 ], EntityOperator.AND))
         .orderBy('createdDate')
         .queryList()
-   
+    logInfo('test Data' + routingTasks)
     routingTasks.eachWithIndex { task, index ->
         def taskMap = [:]
         def partyDetail=[:]
@@ -157,3 +159,4 @@ machineToWorkEfforts.eachWithIndex { production, i ->
 }
 
 context.phaseTaskList = ganttList
+logInfo('test Data' + ganttList)

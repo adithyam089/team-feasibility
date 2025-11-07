@@ -907,6 +907,22 @@ under the License.
         <key-map field-name="workEffortId"/>
     </view-link>
 </view-entity>
-
+<entity entity-name="MachineReservation" package-name="org.apache.ofbiz.workeffort.workeffort"
+        title="Machine Reservation Entity">
+    <field name="reservationId" type="id"/>
+    <field name="workEffortId" type="id"/> 
+    <field name="fixedAssetId" type="id"/> 
+    <field name="reservedStartDate" type="date-time"/>
+    <field name="reservedEndDate" type="date-time"/>
+    <field name="priority" type="id"/>
+    <field name="statusId" type="id" />
+    <prim-key field="reservationId"/>
+    <relation type="one" fk-name="MACHRSV_WORK_EFFORT" rel-entity-name="WorkEffort">
+        <key-map field-name="workEffortId"/>
+    </relation>
+    <relation type="one" fk-name="MACHRSV_FIXED_ASSET" rel-entity-name="FixedAsset">
+        <key-map field-name="fixedAssetId"/>
+    </relation>
+</entity>
 
 </entitymodel>

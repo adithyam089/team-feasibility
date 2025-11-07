@@ -325,7 +325,65 @@ public class ProductionRunServices {
                 // Calculate the estimatedCompletionDate
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask), startDate, totalTime);
-
+                Debug.logInfo("total time" + totalTime, MODULE);
+                Debug.logInfo("endDate" + endDate, MODULE);
+                String machineId = routingTask.getString("fixedAssetId");
+                if (UtilValidate.isNotEmpty(machineId)) {
+                    boolean available = false;
+                    Timestamp adjustedStart = startDate;
+                    Timestamp adjustedEnd = endDate;
+                    while (!available) {
+                        EntityCondition cond = EntityCondition.makeCondition(
+                                UtilMisc.toList(
+                                    EntityCondition.makeCondition("fixedAssetId", machineId),
+                                    EntityCondition.makeCondition("reservedEndDate", EntityOperator.GREATER_THAN, adjustedStart),
+                                    EntityCondition.makeCondition("reservedStartDate", EntityOperator.LESS_THAN, adjustedEnd)),
+                                EntityOperator.AND);
+                        List<GenericValue> overlappingReservations = null;
+                        try {
+                            overlappingReservations = EntityQuery.use(delegator)
+                                .from("MachineReservation")
+                                .where(cond)
+                                .queryList();
+                        } catch (GenericEntityException e) {
+                            Debug.logError(e, MODULE);
+                        }
+                        if (UtilValidate.isEmpty(overlappingReservations)) {
+                            available = true;
+                        } else {
+                            Timestamp latestEnd = overlappingReservations.stream()
+                                    .map(res -> (Timestamp) res.get("reservedEndDate"))
+                                    .max(Timestamp::compareTo)
+                                    .orElse(adjustedEnd);
+                            Debug.logInfo("total time" + totalTime, MODULE);
+                            Debug.logInfo("endDate" + adjustedEnd, MODULE);
+                            adjustedStart = new Timestamp(latestEnd.getTime());
+                            adjustedEnd = TechDataServices.addForward(
+                                    TechDataServices.getTechDataCalendar(routingTask),
+                                    adjustedStart,
+                                    totalTime);
+                            Debug.logInfo("endDate" + adjustedEnd, MODULE);
+                        }
+                    }
+                    startDate = adjustedStart;
+                    endDate = adjustedEnd;
+                    String reservationId = delegator.getNextSeqId("MachineReservation");
+                    GenericValue reservation = delegator.makeValue("MachineReservation");
+                    reservation.set("reservationId", reservationId);
+                    reservation.set("workEffortId", productionRunId);
+                    reservation.set("fixedAssetId", machineId);
+                    reservation.set("reservedStartDate", startDate);
+                    reservation.set("reservedEndDate", endDate);
+                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
+                    reservation.set("statusId", "MACH_RSRV_CREATED");
+                    try {
+                        delegator.create(reservation);
+                    } catch (GenericEntityException e) {
+                        Debug.logError(e, MODULE);
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "OrderOrderPaymentGatewayResponseCannotBeCreated", locale));
+                    }
+                }
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
                 serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
