@@ -396,8 +396,8 @@ under the License.
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>
         <field name="actualStartDate" title="Actual Start" ><display/></field>
         <field name="actualCompletionDate" title="Actual End" ><display/></field>
-        <field name="actualQualityStartDate" title="Qc Time Start" ><display/></field>
-        <field name="actualQualityCompletionDate" title="Qc Time End" ><display/></field>
+        <field name="actualQualityStartDate" title="Qc Start Time" ><display/></field>
+        <field name="actualQualityCompletionDate" title="Qc End Time" ><display/></field>
         <field name="quantityToProduce" title="Quantity To Produce" ><display/></field>
         <field name="quantityProduced" title="${uiLabelMap.ManufacturingQuantityProduced}" ><display/></field>
         <field name="rework" title="Rework" ><display/></field>
