@@ -151,6 +151,17 @@ under the License.
         <attribute name="reworkQuantity" type="BigDecimal" mode="IN" optional="false"/>
         <attribute name="reworkTaskId" type="String" mode="OUT"/>
     </service>
+    <service name="createProductionRunPartedRework"
+         engine="groovy"
+         location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy"
+         invoke="createProductionRunPartedRework"
+         auth="true">
+        <description>Create a rework task for an existing production run</description>
+        <attribute name="productionRunId" type="String" mode="IN" optional="false"/>
+        <attribute name="routingTaskId" type="String" mode="IN" optional="false"/>
+        <attribute name="reworkQuantity" type="BigDecimal" mode="IN" optional="false"/>
+        <attribute name="reworkTaskId" type="String" mode="OUT"/>
+    </service>    
 
     <service name="changeProductionRunTaskEndTime" engine="java"
             location="org.apache.ofbiz.manufacturing.jobshopmgt.ProductionRunServices" invoke="changeProductionRunTaskEndTime" auth="true">
