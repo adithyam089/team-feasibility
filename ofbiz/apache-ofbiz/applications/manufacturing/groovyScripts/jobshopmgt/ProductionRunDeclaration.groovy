@@ -93,7 +93,7 @@ if (productionRunId) {
         // Find if the production run can produce inventory.
         quantityProduced = productionRun.getGenericValue().quantityProduced ?: 0.0
         quantityRejected = productionRun.getGenericValue().quantityRejected ?: 0.0
-
+        quantityToProduced = productionRun.getGenericValue().quantityToProduce ?: 0.0
         lastTask = productionRun.getLastProductionRunRoutingTask()
         quantityDeclared = lastTask ? (lastTask.quantityProduced ?: 0.0) : 0.0 
         
@@ -102,14 +102,16 @@ if (productionRunId) {
         if (lastTask && (("PRUN_RUNNING".equals(lastTask.currentStatusId) || "PRUN_RUN_END".equals(lastTask.currentStatusId)) || "PRUN_COMPLETED".equals(lastTask.currentStatusId))) {
             context.canDeclareAndProduce = "Y"
         }
-        maxQuantity = quantityDeclared - quantityProduced
-
+        maxQuantity = quantityDeclared 
+        logInfo("test" + quantityProduced)
+        logInfo("test" + maxQuantity)
         productionRunData = [:]
         productionRunData.workEffortId = productionRunId
         productionRunData.productId = productionRun.getProductProduced().productId
         
         productionRunData.product = productionRun.getProductProduced()
-        if (maxQuantity > 0 && !"WIP".equals(productionRun.getProductProduced().productTypeId)) {
+        if (maxQuantity > 0 && !"WIP".equals(productionRun.getProductProduced().productTypeId)
+                &&(quantityToProduced >  quantityProduced)) {
             productionRunData.quantity = maxQuantity
             context.canProduce = "Y"
         }
@@ -148,7 +150,10 @@ if (productionRunId) {
                 routingTask.actualQualityCompletionDate =UtilDateTime.nowTimestamp()
             routingTask.store()  
         }
-        
+        def reworkTasks = from("WorkEffort")
+        .where("workEffortParentId", productionRunId)
+        .queryList()
+
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()

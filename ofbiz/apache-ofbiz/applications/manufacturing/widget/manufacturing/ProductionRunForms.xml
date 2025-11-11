@@ -49,6 +49,7 @@ under the License.
         <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProduct" size="16"/></field>
         <field name="quantity" title="${uiLabelMap.ManufacturingQuantity}" required-field="true"><text size="6"/></field>
         <field name="startDate" title="${uiLabelMap.ManufacturingStartDate}" required-field="true"><date-time default-value="${nowTimestamp}"/></field>
+        <field name="endDate" title="Delivery Date" required-field="true"><date-time /></field>
         <field name="creater"><hidden value="PROD_ORDER_HEADER"/></field>
         <field name="facilityId">
             <drop-down allow-empty="false">
@@ -65,6 +66,12 @@ under the License.
             <drop-down allow-empty="false">
                 <option key="N" description="${uiLabelMap.CommonNo}"/>
                 <option key="Y" description="${uiLabelMap.CommonYes}"/>
+            </drop-down>
+        </field>
+         <field name="userConfirmed" title="Fixed On Machine Free Time">
+            <drop-down allow-empty="false">
+                <option key="false" description="${uiLabelMap.CommonNo}"/>
+                <option key="true" description="${uiLabelMap.CommonYes}"/>
             </drop-down>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit/></field>
@@ -325,7 +332,7 @@ under the License.
                 <entity-options entity-name="InventoryItemType"/>
             </drop-down>
         </field>
-        <field name="lotId"><text default-value="${lastLotId}"/></field>
+        <field name="lotId"><text /></field>
         <field name="facilityId"><hidden/></field>
         <field name="locationSeqId"> <lookup target-form-name="LookupFacilityLocation" target-parameter="facilityId" ></lookup></field>
         <field name="submitButton" title="${uiLabelMap.CommonAdd}"><submit/></field>
