@@ -128,6 +128,50 @@
         <field name="warrantyTo" type="name"/>
         <prim-key field="genId"/>
     </entity>
+    <entity entity-name="RiskManagementHeader" package-name="org.apache.ofbiz.AuditReport" title="Risk Management Header">
+        <field name="docId" type="id"/>
+        <field name="revision" type="id"/>
+        <field name="date" type="name"/>
+        <field name="approve" type="name"/>
+        <field name="incharge" type="name"/>
+        <field name="typeHeader" type="name"/>
+        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
+        <field name="hod" type="name"/>
+        <field name="department" type="name"/>
+        <prim-key field="docId"/>
+    </entity>    
+<entity entity-name="RiskManagementData" package-name="org.apache.ofbiz.PanguAi" title="Risk Management Data">
+    <field name="genId" type="id"/>
+    <field name="docId" type="id"/>
+    
+    <!-- Basic Risk Information -->
+    <field name="serialNo" type="id"/>
+    <field name="interestedParties" type="name"/>
+    <field name="riskIdentified" type="name"/>
+    <field name="consequences" type="name"/>
+    <field name="opportunities" type="name"/>
+    
+    <!-- Entry Level Risk Analysis -->
+    <field name="o1" type="numeric"/> <!-- O1 -->
+    <field name="c1" type="numeric"/> <!-- C1 -->
+    <field name="rpn1" type="numeric"/> <!-- RPN1 value -->
+    
+    <!-- Control and Mitigation Details -->
+    <field name="controlsMitigation" type="name"/> <!-- Existing controls/mitigation -->
+    
+    <!-- Residual Risk Analysis -->
+    <field name="o2" type="numeric"/> <!-- O2 -->
+    <field name="c2" type="numeric"/> <!-- C2 -->
+    <field name="rpn2" type="numeric"/> <!-- Residual RPN2 -->
+    
+    <!-- Risk Acceptability & Action Plan -->
+    <field name="riskAcceptability" type="name"/> <!-- Risk Acceptable/Not Acceptable -->
+    <field name="actionPlan" type="name"/> <!-- Action Plan for Mitigation -->
+    <field name="responsibility" type="name"/> <!-- Responsible Person -->
+    <field name="targetDate" type="date-time"/> <!-- Target Completion Date -->
+
+    <prim-key field="genId"/>
+</entity>    
     <entity entity-name="TurtleData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id"/>
         <field name="docId" type="id"/>
