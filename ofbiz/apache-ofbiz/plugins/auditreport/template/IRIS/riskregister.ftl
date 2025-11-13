@@ -724,6 +724,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   console.log(docIdNew)
   console.log(docId)
    data.push(rowDataHeader);
+   console.log(data)
    if (docIdNew == docId) {
         alert("The Revision number needs to be changed");
         return;

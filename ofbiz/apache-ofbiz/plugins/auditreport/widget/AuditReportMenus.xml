@@ -502,6 +502,12 @@
             </condition>
             <link target="riskRegisterSearch"/>
         </menu-item>
+        <menu-item name="riskManagement" title="Risk Management" >
+            <condition>
+                <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="riskManagementSearch"/>
+        </menu-item>        
         <menu-item name="turtleDiagram" title="Turtle Diagram" >
             <condition>
                      <if-has-permission permission="AUDITREPORT" action="_CREATE"/>

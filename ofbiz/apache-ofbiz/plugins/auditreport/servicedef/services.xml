@@ -118,6 +118,13 @@
         auth="true">
         <attribute name="riskRegister" type="java.util.List" mode="IN"/>   
     </service>
+    <service name="createRiskManagement"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
+        invoke="createRiskManagement"
+        auth="true">
+        <attribute name="riskManagement" type="java.util.List" mode="IN"/>   
+    </service>    
     <service name="createTurtleDoc"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"

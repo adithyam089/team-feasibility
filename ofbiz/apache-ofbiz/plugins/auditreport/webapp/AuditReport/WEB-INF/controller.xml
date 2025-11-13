@@ -142,6 +142,42 @@ under the License.
         <response name="success" type="view" value="RiskRegisterReport"/>
         <response name="error" type="view" value="riskRegisterSearch"/>
     </request-map>
+        <request-map uri="riskManagementSearch">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="riskManagementSearch"/>
+        <response name="error" type="view" value="riskManagementSearch"/>
+    </request-map>
+    <request-map uri="createriskManagement">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="createriskManagement"/>
+        <response name="error" type="view" value="classFour"/>
+    </request-map>
+    <request-map uri="createRiskManagement">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createRiskManagement"/>
+            <response name="success" type="view" value="createriskManagement"/>
+            <response name="error" type="view" value="createriskManagement"/>
+    </request-map>
+    <request-map uri="viewriskManagement">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="viewriskManagement"/>
+        <response name="error" type="view" value="riskManagementSearch"/>
+    </request-map>
+    <request-map uri="RiskManagementReport">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="RiskManagementReport"/>
+        <response name="error" type="view" value="riskManagementSearch"/>
+    </request-map>    
     <request-map uri="turtleSearch">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->
@@ -281,6 +317,10 @@ under the License.
     <view-map name="createriskRegister" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createriskRegister" />
     <view-map name="viewriskRegister" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#viewriskRegister" />
     <view-map name="RiskRegisterReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#RiskRegisterReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="riskManagementSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#riskManagementSearch" />
+    <view-map name="createriskManagement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createriskManagement" />
+    <view-map name="viewriskManagement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#viewriskManagement" />
+    <view-map name="RiskManagementReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#RiskManagementReport" content-type="application/pdf" encoding="none"/>
     <view-map name="turtleSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#turtleSearch" />
     <view-map name="createturtleDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createturtleDoc" />
     <view-map name="TurtleReport" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#TurtleReport"/>
