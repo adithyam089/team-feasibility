@@ -219,6 +219,9 @@ public class ProductionRunServices {
         GenericValue routing = null;
         GenericValue product = null;
         List<GenericValue> routingTaskAssocs = null;
+        if (userConfirmed == null) {
+            userConfirmed = false;
+        }
         try {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
