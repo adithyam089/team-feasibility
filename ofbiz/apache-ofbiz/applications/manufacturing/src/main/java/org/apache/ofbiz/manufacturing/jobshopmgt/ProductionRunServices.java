@@ -21,6 +21,7 @@ package org.apache.ofbiz.manufacturing.jobshopmgt;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -75,6 +76,7 @@ public class ProductionRunServices {
 
     /**
      * Cancels a ProductionRun.
+     *
      * @param ctx     The DispatchContext that this service is operating in.
      * @param context Map containing the input parameters.
      * @return Map with the result of the service, the output parameters.
@@ -90,16 +92,20 @@ public class ProductionRunServices {
 
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         String currentStatusId = productionRun.getGenericValue().getString("currentStatusId");
 
         // PRUN_CREATED, PRUN_DOC_PRINTED --> PRUN_CANCELLED
-        if ("PRUN_CREATED".equals(currentStatusId) || "PRUN_DOC_PRINTED".equals(currentStatusId) || "PRUN_SCHEDULED".equals(currentStatusId)) {
+        if ("PRUN_CREATED".equals(currentStatusId) || "PRUN_DOC_PRINTED".equals(currentStatusId)
+                || "PRUN_SCHEDULED".equals(currentStatusId)) {
             try {
-                // First of all, make sure that there aren't production runs that depend on this one.
+                // First of all, make sure that there aren't production runs that depend on this
+                // one.
                 List<ProductionRun> mandatoryWorkEfforts = new LinkedList<>();
-                ProductionRunHelper.getLinkedProductionRuns(delegator, dispatcher, productionRunId, mandatoryWorkEfforts);
+                ProductionRunHelper.getLinkedProductionRuns(delegator, dispatcher, productionRunId,
+                        mandatoryWorkEfforts);
                 for (int i = 1; i < mandatoryWorkEfforts.size(); i++) {
                     GenericValue mandatoryWorkEffort = (mandatoryWorkEfforts.get(i)).getGenericValue();
                     if (!("PRUN_CANCELLED".equals(mandatoryWorkEffort.getString("currentStatusId")))) {
@@ -157,29 +163,37 @@ public class ProductionRunServices {
                 }
             } catch (GenericEntityException | GenericServiceException e) {
                 Debug.logError(e, "Problem accessing WorkEffortGoodStandard entity", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
-        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCannotBeCancelled", locale));
+        return ServiceUtil.returnError(
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCannotBeCancelled", locale));
     }
 
     /**
      * Creates a Production Run.
      * <ul>
-     * <li> check if routing - product link exist</li>
-     * <li> check if product have a Bill Of Material</li>
-     * <li> check if routing have routingTask</li>
-     * <li> create the workEffort for ProductionRun</li>
-     * <li> create the WorkEffortGoodStandard for link between ProductionRun and the product it will produce</li>
-     * <li> for each valid routingTask of the routing create a workeffort-task</li>
-     * <li> for the first routingTask, create for all the valid productIdTo with no associateRoutingTask  a WorkEffortGoodStandard</li>
-     * <li> for each valid routingTask of the routing and valid productIdTo associate with this RoutingTask create a WorkEffortGoodStandard</li>
+     * <li>check if routing - product link exist</li>
+     * <li>check if product have a Bill Of Material</li>
+     * <li>check if routing have routingTask</li>
+     * <li>create the workEffort for ProductionRun</li>
+     * <li>create the WorkEffortGoodStandard for link between ProductionRun and the
+     * product it will produce</li>
+     * <li>for each valid routingTask of the routing create a workeffort-task</li>
+     * <li>for the first routingTask, create for all the valid productIdTo with no
+     * associateRoutingTask a WorkEffortGoodStandard</li>
+     * <li>for each valid routingTask of the routing and valid productIdTo associate
+     * with this RoutingTask create a WorkEffortGoodStandard</li>
      * </ul>
+     *
      * @param ctx     The DispatchContext that this service is operating in.
-     * @param context Map containing the input parameters, productId, routingId, pRQuantity, startDate, workEffortName, description
+     * @param context Map containing the input parameters, productId, routingId,
+     *                pRQuantity, startDate, workEffortName, description
      * @return Map with the result of the service, the output parameters.
      */
     public static Map<String, Object> createProductionRun(DispatchContext ctx, Map<String, ? extends Object> context) {
@@ -188,17 +202,19 @@ public class ProductionRunServices {
         LocalDispatcher dispatcher = ctx.getDispatcher();
         Locale locale = (Locale) context.get("locale");
         GenericValue userLogin = (GenericValue) context.get("userLogin");
-        // TODO: security management  and finishing cleaning (ex copy from PartyServices.java)
+        // TODO: security management and finishing cleaning (ex copy from
+        // PartyServices.java)
         // Mandatory input fields
         String productId = (String) context.get("productId");
         Timestamp startDate = (Timestamp) context.get("startDate");
+        Timestamp deliveryDate = (Timestamp) context.get("endDate");
         BigDecimal pRQuantity = (BigDecimal) context.get("pRQuantity");
         String facilityId = (String) context.get("facilityId");
         // Optional input fields
         String workEffortId = (String) context.get("routingId");
         String workEffortName = (String) context.get("workEffortName");
         String description = (String) context.get("description");
-
+        Boolean userConfirmed = (Boolean) context.get("userConfirmed");
         GenericValue routing = null;
         GenericValue product = null;
         List<GenericValue> routingTaskAssocs = null;
@@ -206,7 +222,8 @@ public class ProductionRunServices {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
             if (product == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
+                return ServiceUtil
+                        .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
             }
         } catch (GenericEntityException e) {
             Debug.logWarning(e.getMessage(), MODULE);
@@ -218,7 +235,8 @@ public class ProductionRunServices {
         // -------------------
         // Select the product's routing
         try {
-            Map<String, Object> routingInMap = UtilMisc.toMap("productId", productId, "applicableDate", startDate, "userLogin", userLogin);
+            Map<String, Object> routingInMap = UtilMisc.toMap("productId", productId, "applicableDate", startDate,
+                    "userLogin", userLogin);
             if (workEffortId != null) {
                 routingInMap.put("workEffortId", workEffortId);
             }
@@ -232,10 +250,12 @@ public class ProductionRunServices {
             Debug.logWarning(gse.getMessage(), MODULE);
         }
         if (routing == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductRoutingNotExist", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductRoutingNotExist", locale));
         }
         if (UtilValidate.isEmpty(routingTaskAssocs)) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingHasNoRoutingTask", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingHasNoRoutingTask", locale));
         }
 
         // -------------------
@@ -254,7 +274,8 @@ public class ProductionRunServices {
             if (ServiceUtil.isError(serviceResult)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
             }
-            components = UtilGenerics.cast(serviceResult.get("components")); // a list of objects representing the product's components
+            components = UtilGenerics.cast(serviceResult.get("components")); // a list of objects representing the
+                                                                             // product's components
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the getManufacturingComponents service", MODULE);
             return ServiceUtil.returnError(e.getMessage());
@@ -262,9 +283,12 @@ public class ProductionRunServices {
 
         // ProductionRun header creation,
         if (workEffortName == null) {
-            String prdName = UtilValidate.isNotEmpty(product.getString("productName")) ? product.getString("productName") : product.getString(
-                    "productId");
-            String wefName = UtilValidate.isNotEmpty(routing.getString("workEffortName")) ? routing.getString("workEffortName")
+            String prdName = UtilValidate.isNotEmpty(product.getString("productName"))
+                    ? product.getString("productName")
+                    : product.getString(
+                            "productId");
+            String wefName = UtilValidate.isNotEmpty(routing.getString("workEffortName"))
+                    ? routing.getString("workEffortName")
                     : routing.getString("workEffortId");
             workEffortName = prdName + "-" + wefName;
         }
@@ -293,7 +317,8 @@ public class ProductionRunServices {
             Debug.logInfo("ProductionRun created: " + productionRunId, MODULE);
         }
 
-        // ProductionRun, product will be produce creation = WorkEffortGoodStandard for the productId
+        // ProductionRun, product will be produce creation = WorkEffortGoodStandard for
+        // the productId
         serviceContext.clear();
         serviceContext.put("workEffortId", productionRunId);
         serviceContext.put("productId", productId);
@@ -324,49 +349,112 @@ public class ProductionRunServices {
                 }
                 // Calculate the estimatedCompletionDate
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
-                Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask), startDate, totalTime);
+                Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
+                        startDate, totalTime);
                 Debug.logInfo("total time" + totalTime, MODULE);
                 Debug.logInfo("endDate" + endDate, MODULE);
                 String machineId = routingTask.getString("fixedAssetId");
                 if (UtilValidate.isNotEmpty(machineId)) {
-                    boolean available = false;
-                    Timestamp adjustedStart = startDate;
-                    Timestamp adjustedEnd = endDate;
-                    while (!available) {
-                        EntityCondition cond = EntityCondition.makeCondition(
-                                UtilMisc.toList(
-                                    EntityCondition.makeCondition("fixedAssetId", machineId),
-                                    EntityCondition.makeCondition("reservedEndDate", EntityOperator.GREATER_THAN, adjustedStart),
-                                    EntityCondition.makeCondition("reservedStartDate", EntityOperator.LESS_THAN, adjustedEnd)),
-                                EntityOperator.AND);
-                        List<GenericValue> overlappingReservations = null;
-                        try {
-                            overlappingReservations = EntityQuery.use(delegator)
+                    List<GenericValue> machineReservations = null;
+                    try {
+                        machineReservations = EntityQuery.use(delegator)
                                 .from("MachineReservation")
-                                .where(cond)
+                                .where("fixedAssetId", machineId)
+                                .orderBy("reservedStartDate ASC")
                                 .queryList();
-                        } catch (GenericEntityException e) {
-                            Debug.logError(e, MODULE);
-                        }
-                        if (UtilValidate.isEmpty(overlappingReservations)) {
-                            available = true;
-                        } else {
-                            Timestamp latestEnd = overlappingReservations.stream()
-                                    .map(res -> (Timestamp) res.get("reservedEndDate"))
-                                    .max(Timestamp::compareTo)
-                                    .orElse(adjustedEnd);
-                            Debug.logInfo("total time" + totalTime, MODULE);
-                            Debug.logInfo("endDate" + adjustedEnd, MODULE);
-                            adjustedStart = new Timestamp(latestEnd.getTime());
-                            adjustedEnd = TechDataServices.addForward(
-                                    TechDataServices.getTechDataCalendar(routingTask),
-                                    adjustedStart,
-                                    totalTime);
-                            Debug.logInfo("endDate" + adjustedEnd, MODULE);
+                    } catch (GenericEntityException e) {
+                        Debug.logError(e, MODULE);
+                    }
+
+                    Timestamp machineFreeFrom = startDate;
+                    Timestamp machineFreeTill = null;
+
+                    if (UtilValidate.isNotEmpty(machineReservations)) {
+                        final Timestamp finalEndDate = endDate;
+                        GenericValue latestRes = machineReservations.stream()
+                                .filter(res -> ((Timestamp) res.get("reservedEndDate")).before(finalEndDate))
+                                .max(Comparator.comparing(res -> (Timestamp) res.get("reservedEndDate")))
+                                .orElse(null);
+
+                        if (latestRes != null) {
+                            machineFreeFrom = (Timestamp) latestRes.get("reservedEndDate");
+                            machineFreeTill = machineFreeFrom;
                         }
                     }
-                    startDate = adjustedStart;
-                    endDate = adjustedEnd;
+
+                    if (machineFreeTill == null) {
+                        // Machine is fully free at the desired time
+                        Debug.logInfo("Machine " + machineId + " is available at " + startDate, MODULE);
+                    } else {
+                        // Compare requested vs available time
+                        if (machineFreeFrom.after(startDate) && !userConfirmed) {
+                            // Machine busy longer → suggest subcontract or alternate
+                            String message = "Machine " + machineId + " is still busy until " + machineFreeFrom
+                                     + ". This may delay production. Would you like to move this task to a subcontractor or another machine?";
+                            Map<String, Object> warning = ServiceUtil.returnError(message);
+                            warning.put("machineId", machineId);
+                            warning.put("availableFrom", machineFreeFrom);
+                            warning.put("suggestion", "SUBCONTRACT");
+                            return warning;
+
+                        } else if (machineFreeFrom.after(startDate) && userConfirmed) {
+                            boolean available = false;
+                            Timestamp adjustedStart = startDate;
+                            Timestamp adjustedEnd = endDate;
+
+                            while (!available) {
+                                EntityCondition cond = EntityCondition.makeCondition(
+                                        UtilMisc.toList(
+                                                EntityCondition.makeCondition("fixedAssetId", machineId),
+                                                EntityCondition.makeCondition("reservedEndDate",
+                                                        EntityOperator.GREATER_THAN, adjustedStart),
+                                                EntityCondition.makeCondition("reservedStartDate",
+                                                        EntityOperator.LESS_THAN, adjustedEnd)),
+                                        EntityOperator.AND);
+
+                                List<GenericValue> overlappingReservations = null;
+                                try {
+                                    overlappingReservations = EntityQuery.use(delegator)
+                                            .from("MachineReservation")
+                                            .where(cond)
+                                            .queryList();
+                                } catch (GenericEntityException e) {
+                                    Debug.logError(e, MODULE);
+                                }
+
+                                if (UtilValidate.isEmpty(overlappingReservations)) {
+                                    available = true;
+                                } else {
+                                    Timestamp latestEnd = overlappingReservations.stream()
+                                            .map(res -> (Timestamp) res.get("reservedEndDate"))
+                                            .max(Timestamp::compareTo)
+                                            .orElse(adjustedEnd);
+
+                                    Debug.logInfo("total time " + totalTime, MODULE);
+                                    Debug.logInfo("endDate (before adjust): " + adjustedEnd, MODULE);
+
+                                    adjustedStart = new Timestamp(latestEnd.getTime());
+                                    adjustedEnd = TechDataServices.addForward(
+                                            TechDataServices.getTechDataCalendar(routingTask),
+                                            adjustedStart,
+                                            totalTime);
+
+                                    Debug.logInfo("endDate (after adjust): " + adjustedEnd, MODULE);
+                                }
+                            }
+
+                            startDate = adjustedStart;
+                            endDate = adjustedEnd;
+                        }
+                    }
+
+                    // Calculate new end date based on available slot
+                    endDate = TechDataServices.addForward(
+                            TechDataServices.getTechDataCalendar(routingTask),
+                            startDate,
+                            ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
+
+                    // Create machine reservation
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
@@ -376,14 +464,16 @@ public class ProductionRunServices {
                     reservation.set("reservedEndDate", endDate);
                     reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
                     reservation.set("statusId", "MACH_RSRV_CREATED");
+
                     try {
                         delegator.create(reservation);
                     } catch (GenericEntityException e) {
                         Debug.logError(e, MODULE);
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                                "OrderOrderPaymentGatewayResponseCannotBeCreated", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(
+                                RESOURCE, "OrderOrderPaymentGatewayResponseCannotBeCreated", locale));
                     }
                 }
+
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
                 serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
@@ -438,15 +528,19 @@ public class ProductionRunServices {
                 } catch (GeneralException e) {
                     return ServiceUtil.returnError(e.getMessage());
                 }
-                // Now we iterate thru the components returned by the getManufacturingComponents service
-                // TODO: if in the BOM a routingWorkEffortId is specified, but the task is not in the routing
-                //       the component is not added to the production run.
+                // Now we iterate thru the components returned by the getManufacturingComponents
+                // service
+                // TODO: if in the BOM a routingWorkEffortId is specified, but the task is not
+                // in the routing
+                // the component is not added to the production run.
                 for (BOMNode node : components) {
                     // The components variable contains a list of BOMNodes:
                     // each node represents a product (component).
                     GenericValue productBom = node.getProductAssoc();
-                    if ((productBom.getString("routingWorkEffortId") == null && first) || (productBom.getString("routingWorkEffortId") != null
-                            && productBom.getString("routingWorkEffortId").equals(routingTask.getString("workEffortId")))) {
+                    if ((productBom.getString("routingWorkEffortId") == null && first)
+                            || (productBom.getString("routingWorkEffortId") != null
+                                    && productBom.getString("routingWorkEffortId")
+                                            .equals(routingTask.getString("workEffortId")))) {
                         serviceContext.clear();
                         serviceContext.put("workEffortId", productionRunTaskId);
                         // Here we get the ProductAssoc record from the BOMNode
@@ -470,12 +564,19 @@ public class ProductionRunServices {
                             Debug.logError(e, "Problem calling the createWorkEffortGoodStandard service", MODULE);
                         }
                         if (Debug.infoOn()) {
-                            Debug.logInfo("ProductLink created for productId: " + productBom.getString("productIdTo"), MODULE);
+                            Debug.logInfo("ProductLink created for productId: " + productBom.getString("productIdTo"),
+                                    MODULE);
                         }
                     }
                 }
                 first = false;
                 startDate = endDate;
+                if (deliveryDate != null && startDate.after(deliveryDate)) {
+                    String message = "Production schedule exceeds delivery date (" + deliveryDate
+                            + "). Cannot deliver this order on time.";
+                    Debug.logError(message, MODULE);
+                    return ServiceUtil.returnError(message);
+                }
             }
         }
 
@@ -495,20 +596,23 @@ public class ProductionRunServices {
         }
         result.put("productionRunId", productionRunId);
         result.put("estimatedCompletionDate", startDate);
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
-                "productionRunId", productionRunId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
+                        "productionRunId", productionRunId), locale));
         return result;
     }
 
     /**
-     * Make a copy of the party assignments that were defined on the template routing task to the new production run task.
+     * Make a copy of the party assignments that were defined on the template
+     * routing task to the new production run task.
      */
     private static void cloneWorkEffortPartyAssignments(DispatchContext dctx, GenericValue userLogin,
-                                                        String routingTaskId, String productionRunTaskId) throws GeneralException {
+            String routingTaskId, String productionRunTaskId) throws GeneralException {
         List<GenericValue> workEffortPartyAssignments = null;
         try {
             workEffortPartyAssignments = EntityUtil.filterByDate(
-                    dctx.getDelegator().findByAnd("WorkEffortPartyAssignment", UtilMisc.toMap("workEffortId", routingTaskId), null, false));
+                    dctx.getDelegator().findByAnd("WorkEffortPartyAssignment",
+                            UtilMisc.toMap("workEffortId", routingTaskId), null, false));
         } catch (GenericEntityException e) {
             Debug.logError(e.getMessage(), MODULE);
         }
@@ -523,7 +627,8 @@ public class ProductionRunServices {
                         "statusId", workEffortPartyAssignment.getString("statusId"),
                         "userLogin", userLogin);
                 try {
-                    Map<String, Object> result = dctx.getDispatcher().runSync("assignPartyToWorkEffort", partyToWorkEffort);
+                    Map<String, Object> result = dctx.getDispatcher().runSync("assignPartyToWorkEffort",
+                            partyToWorkEffort);
                     if (ServiceUtil.isError(result)) {
                         String errorMessage = ServiceUtil.getErrorMessage(result);
                         Debug.logError(errorMessage, MODULE);
@@ -533,21 +638,25 @@ public class ProductionRunServices {
                     Debug.logError(e, "Problem calling the assignPartyToWorkEffort service", MODULE);
                 }
                 if (Debug.infoOn()) {
-                    Debug.logInfo("ProductionRunPartyassigment for party: " + workEffortPartyAssignment.get("partyId") + " created", MODULE);
+                    Debug.logInfo("ProductionRunPartyassigment for party: " + workEffortPartyAssignment.get("partyId")
+                            + " created", MODULE);
                 }
             }
         }
     }
 
     /**
-     * Make a copy of the cost calc entities that were defined on the template routing task to the new production run task.
+     * Make a copy of the cost calc entities that were defined on the template
+     * routing task to the new production run task.
      */
-    private static void cloneWorkEffortCostCalcs(DispatchContext dctx, GenericValue userLogin, String routingTaskId, String productionRunTaskId)
+    private static void cloneWorkEffortCostCalcs(DispatchContext dctx, GenericValue userLogin, String routingTaskId,
+            String productionRunTaskId)
             throws GeneralException {
         List<GenericValue> workEffortCostCalcs = null;
         try {
             workEffortCostCalcs = EntityUtil.filterByDate(
-                    dctx.getDelegator().findByAnd("WorkEffortCostCalc", UtilMisc.toMap("workEffortId", routingTaskId), null, false));
+                    dctx.getDelegator().findByAnd("WorkEffortCostCalc", UtilMisc.toMap("workEffortId", routingTaskId),
+                            null, false));
         } catch (GenericEntityException e) {
             Debug.logError(e.getMessage(), MODULE);
         }
@@ -563,7 +672,8 @@ public class ProductionRunServices {
                         "userLogin", userLogin);
 
                 try {
-                    Map<String, Object> result = dctx.getDispatcher().runSync("createWorkEffortCostCalc", createCostCalc);
+                    Map<String, Object> result = dctx.getDispatcher().runSync("createWorkEffortCostCalc",
+                            createCostCalc);
                     if (ServiceUtil.isError(result)) {
                         String errorMessage = ServiceUtil.getErrorMessage(result);
                         Debug.logError(errorMessage, MODULE);
@@ -573,7 +683,8 @@ public class ProductionRunServices {
                     Debug.logError(gse, "Problem calling the createWorkEffortCostCalc service", MODULE);
                 }
                 if (Debug.infoOn()) {
-                    Debug.logInfo("ProductionRun CostCalc for cost calc: " + costCalc.getString("costComponentCalcId") + " created", MODULE);
+                    Debug.logInfo("ProductionRun CostCalc for cost calc: " + costCalc.getString("costComponentCalcId")
+                            + " created", MODULE);
                 }
             }
         }
@@ -582,14 +693,20 @@ public class ProductionRunServices {
     /**
      * Update a Production Run.
      * <ul>
-     * <li> update field and after recalculate the entire ProductionRun data (routingTask and productComponent)</li>
-     * <li> create the WorkEffortGoodStandard for link between ProductionRun and the product it will produce</li>
-     * <li> for each valid routingTask of the routing create a workeffort-task</li>
-     * <li> for the first routingTask, create for all the valid productIdTo with no associateRoutingTask  a WorkEffortGoodStandard</li>
-     * <li> for each valid routingTask of the routing and valid productIdTo associate with this RoutingTask create a WorkEffortGoodStandard</li>
+     * <li>update field and after recalculate the entire ProductionRun data
+     * (routingTask and productComponent)</li>
+     * <li>create the WorkEffortGoodStandard for link between ProductionRun and the
+     * product it will produce</li>
+     * <li>for each valid routingTask of the routing create a workeffort-task</li>
+     * <li>for the first routingTask, create for all the valid productIdTo with no
+     * associateRoutingTask a WorkEffortGoodStandard</li>
+     * <li>for each valid routingTask of the routing and valid productIdTo associate
+     * with this RoutingTask create a WorkEffortGoodStandard</li>
      * </ul>
+     *
      * @param ctx     The DispatchContext that this service is operating in.
-     * @param context Map containing the input parameters, productId, routingId, quantity, estimatedStartDate, workEffortName, description
+     * @param context Map containing the input parameters, productId, routingId,
+     *                quantity, estimatedStartDate, workEffortName, description
      * @return Map with the result of the service, the output parameters.
      */
     public static Map<String, Object> updateProductionRun(DispatchContext ctx, Map<String, ? extends Object> context) {
@@ -605,7 +722,8 @@ public class ProductionRunServices {
 
                 if (!"PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))
                         && !"PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
                 }
 
                 BigDecimal quantity = (BigDecimal) context.get("quantity");
@@ -635,7 +753,8 @@ public class ProductionRunServices {
 
                 boolean updateEstimatedOrderDates = productionRun.isUpdateCompletionDate();
                 if (productionRun.store()) {
-                    if (updateEstimatedOrderDates && "PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
+                    if (updateEstimatedOrderDates
+                            && "PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
                         try {
                             Map<String, Object> result = dispatcher.runSync("setEstimatedDeliveryDates",
                                     UtilMisc.toMap("userLogin", userLogin));
@@ -644,23 +763,28 @@ public class ProductionRunServices {
                             }
                         } catch (GenericServiceException e) {
                             Debug.logError(e, "Problem calling the setEstimatedDeliveryDates service", MODULE);
-                            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+                            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                    "ManufacturingProductionRunNotUpdated", locale));
                         }
                     }
                     return ServiceUtil.returnSuccess();
                 } else {
                     Debug.logError("productionRun.store() fail for productionRunId =" + productionRunId, MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
                 }
             }
             Debug.logError("no productionRun for productionRunId =" + productionRunId, MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
         }
         Debug.logError("service updateProductionRun call with productionRunId empty", MODULE);
-        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+        return ServiceUtil
+                .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
     }
 
-    public static Map<String, Object> changeProductionRunStatus(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> changeProductionRunStatus(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -672,14 +796,16 @@ public class ProductionRunServices {
 
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         String currentStatusId = productionRun.getGenericValue().getString("currentStatusId");
 
         if (currentStatusId.equals(statusId)) {
             result.put("newStatusId", currentStatusId);
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", currentStatusId), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", currentStatusId), locale));
             return result;
         }
 
@@ -694,11 +820,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             // change the production run tasks status to PRUN_SCHEDULED
             for (GenericValue task : productionRun.getProductionRunRoutingTasks()) {
@@ -709,16 +837,19 @@ public class ProductionRunServices {
                 try {
                     serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                     if (ServiceUtil.isError(serviceResult)) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunStatusNotChanged", locale));
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
             result.put("newStatusId", statusId);
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_CLOSED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_CLOSED"), locale));
             return result;
         }
 
@@ -734,11 +865,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             // change the production run tasks status to PRUN_DOC_PRINTED
             for (GenericValue task : productionRun.getProductionRunRoutingTasks()) {
@@ -749,16 +882,19 @@ public class ProductionRunServices {
                 try {
                     serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                     if (ServiceUtil.isError(serviceResult)) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunStatusNotChanged", locale));
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
             result.put("newStatusId", "PRUN_DOC_PRINTED");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
 
@@ -778,11 +914,13 @@ public class ProductionRunServices {
                             || "PRUN_RUNNING".equals(mandatoryWorkEffort.getString("currentStatusId"))
                             || "PRUN_CLOSED".equals(mandatoryWorkEffort.getString("currentStatusId")))) {
                         return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                                "ManufacturingProductionRunStatusNotChangedMandatoryProductionRunNotCompleted", locale));
+                                "ManufacturingProductionRunStatusNotChangedMandatoryProductionRunNotCompleted",
+                                locale));
                     }
                 }
             } catch (GenericEntityException gee) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
 
             Map<String, Object> serviceContext = new HashMap<>();
@@ -794,15 +932,18 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             result.put("newStatusId", "PRUN_RUNNING");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
 
@@ -819,15 +960,18 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             result.put("newStatusId", "PRUN_COMPLETED");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
 
@@ -842,11 +986,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             // change the production run tasks status to PRUN_CLOSED
             for (GenericValue task : productionRun.getProductionRunRoutingTasks()) {
@@ -857,25 +1003,30 @@ public class ProductionRunServices {
                 try {
                     serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                     if (ServiceUtil.isError(serviceResult)) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunStatusNotChanged", locale));
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
             result.put("newStatusId", "PRUN_CLOSED");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_CLOSED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_CLOSED"), locale));
             return result;
         }
         result.put("newStatusId", currentStatusId);
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                "newStatusId", currentStatusId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                        "newStatusId", currentStatusId), locale));
         return result;
     }
 
-    public static Map<String, Object> changeProductionRunTaskStatus(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> changeProductionRunTaskStatus(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -892,7 +1043,8 @@ public class ProductionRunServices {
 
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         GenericValue theTask = null;
@@ -906,8 +1058,9 @@ public class ProductionRunServices {
                 theTask = oneTask;
                 Debug.logInfo("task one: " + theTask, MODULE);
             } else {
-                if (theTask == null && allPrecTaskCompletedOrRunning && (!"PRUN_COMPLETED".equals(oneTask.getString("currentStatusId"))
-                        && !"PRUN_RUNNING".equals(oneTask.getString("currentStatusId")))) {
+                if (theTask == null && allPrecTaskCompletedOrRunning
+                        && (!"PRUN_COMPLETED".equals(oneTask.getString("currentStatusId"))
+                                && !"PRUN_RUNNING".equals(oneTask.getString("currentStatusId")))) {
                     allPrecTaskCompletedOrRunning = false;
                     Debug.logInfo("task one: " + allPrecTaskCompletedOrRunning, MODULE);
                 }
@@ -918,7 +1071,8 @@ public class ProductionRunServices {
             }
         }
         if (theTask == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
 
         String currentStatusId = theTask.getString("currentStatusId");
@@ -927,14 +1081,16 @@ public class ProductionRunServices {
         if (statusId != null && currentStatusId.equals(statusId)) {
             result.put("oldStatusId", oldStatusId);
             result.put("newStatusId", currentStatusId);
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskStatusChanged",
-                    UtilMisc.toMap("newStatusId", currentStatusId), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskStatusChanged",
+                            UtilMisc.toMap("newStatusId", currentStatusId), locale));
             return result;
         }
 
         // PRUN_CREATED or PRUN_SCHEDULED or PRUN_DOC_PRINTED --> PRUN_RUNNING
         // this should be called only when the first task is started
-        if (("PRUN_CREATED".equals(currentStatusId) || "PRUN_SCHEDULED".equals(currentStatusId) || "PRUN_DOC_PRINTED".equals(currentStatusId))
+        if (("PRUN_CREATED".equals(currentStatusId) || "PRUN_SCHEDULED".equals(currentStatusId)
+                || "PRUN_DOC_PRINTED".equals(currentStatusId))
                 && (statusId == null || "PRUN_RUNNING".equals(statusId))) {
             // change the production run task status to PRUN_RUNNING
             // if necessary change the production run (header) status to PRUN_RUNNING
@@ -943,8 +1099,9 @@ public class ProductionRunServices {
                         "ManufacturingProductionRunTaskCannotStartPrevTasksNotCompleted", locale));
             }
             if ("PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskCannotStartDocsNotPrinted",
-                        locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskCannotStartDocsNotPrinted",
+                                locale));
             }
             Map<String, Object> serviceContext = new HashMap<>();
             serviceContext.clear();
@@ -955,11 +1112,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             if (!"PRUN_RUNNING".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
                 serviceContext.clear();
@@ -969,17 +1128,20 @@ public class ProductionRunServices {
                 try {
                     serviceResult = dispatcher.runSync("changeProductionRunStatus", serviceContext);
                     if (ServiceUtil.isError(serviceResult)) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunStatusNotChanged", locale));
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the changeProductionRunStatus service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
             result.put("oldStatusId", oldStatusId);
             result.put("newStatusId", "PRUN_RUNNING");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
 
@@ -993,16 +1155,19 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             result.put("oldStatusId", oldStatusId);
             result.put("newStatusId", "PRUN_RUN_END");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
 
@@ -1011,7 +1176,8 @@ public class ProductionRunServices {
         if ("PRUN_RUN_END".equals(currentStatusId) && (statusId == null || "PRUN_COMPLETED".equals(statusId))) {
             Map<String, Object> serviceContext = new HashMap<>();
             if (issueAllComponents) {
-                // Issue all the components, if this task needs components and they still need to be issued
+                // Issue all the components, if this task needs components and they still need
+                // to be issued
                 try {
                     List<GenericValue> inventoryAssigned = EntityQuery.use(delegator).from("WorkEffortInventoryAssign")
                             .where("workEffortId", taskId)
@@ -1022,11 +1188,13 @@ public class ProductionRunServices {
                         serviceContext.put("userLogin", userLogin);
                         serviceResult = dispatcher.runSync("issueProductionRunTask", serviceContext);
                         if (ServiceUtil.isError(serviceResult)) {
-                            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                    "ManufacturingProductionRunStatusNotChanged", locale));
                         }
                     }
                 } catch (GenericEntityException | GenericServiceException e) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
             // change only the production run task status to PRUN_COMPLETED
@@ -1045,7 +1213,8 @@ public class ProductionRunServices {
                 workEffortNext = EntityQuery.use(delegator).from("WorkEffort")
                         .where(
                                 EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, preTaskId),
-                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_HEADER"))
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                        "PROD_ORDER_HEADER"))
                         .queryOne();
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
@@ -1055,9 +1224,11 @@ public class ProductionRunServices {
                         .where(
                                 EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
                                 EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS, preTaskId),
-                                EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_COMPLETED"),
+                                EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL,
+                                        "PRUN_COMPLETED"),
                                 EntityCondition.makeCondition("reWorkCapture", EntityOperator.NOT_EQUAL, "Y"),
-                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                        "PROD_ORDER_TASK"))
                         .queryOne();
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
@@ -1085,8 +1256,10 @@ public class ProductionRunServices {
                         workEffortPrevious = EntityQuery.use(delegator).from("WorkEffort")
                                 .where(
                                         EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
-                                        EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS, preTaskId),
-                                        EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
+                                        EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS,
+                                                preTaskId),
+                                        EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                                "PROD_ORDER_TASK"))
                                 .queryOne();
                     } catch (GenericEntityException ex) {
                         return ServiceUtil.returnError(ex.getMessage());
@@ -1181,11 +1354,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             // Calculate and store the production run task actual costs
             serviceContext.clear();
@@ -1194,11 +1369,13 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("createProductionRunTaskCosts", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the createProductionRunTaskCosts service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
             // If this is the last task, then the production run is marked as 'completed'
             if (allTaskCompleted) {
@@ -1213,7 +1390,8 @@ public class ProductionRunServices {
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
                 // and compute the overhead costs associated to the finished product
                 try {
@@ -1227,10 +1405,12 @@ public class ProductionRunServices {
                     }
                     GenericValue partyAccountingPreference = (GenericValue) outputMap.get("partyAccountingPreference");
                     if (partyAccountingPreference == null) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCosts", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunUnableToFindCosts", locale));
                     }
-                    outputMap = dispatcher.runSync("getProductionRunCost", UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId",
-                            productionRunId));
+                    outputMap = dispatcher.runSync("getProductionRunCost",
+                            UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId",
+                                    productionRunId));
                     if (ServiceUtil.isError(outputMap)) {
                         return ServiceUtil.returnError(ServiceUtil.getErrorMessage(outputMap));
                     }
@@ -1239,32 +1419,44 @@ public class ProductionRunServices {
                         totalCost = ZERO;
                     }
 
-                    List<GenericValue> productCostComponentCalcs = EntityQuery.use(delegator).from("ProductCostComponentCalc")
+                    List<GenericValue> productCostComponentCalcs = EntityQuery.use(delegator)
+                            .from("ProductCostComponentCalc")
                             .where("productId", productionRun.getProductProduced().get("productId"))
                             .orderBy("sequenceNum").queryList();
                     for (GenericValue productCostComponentCalc : productCostComponentCalcs) {
-                        GenericValue costComponentCalc = productCostComponentCalc.getRelatedOne("CostComponentCalc", false);
+                        GenericValue costComponentCalc = productCostComponentCalc.getRelatedOne("CostComponentCalc",
+                                false);
                         GenericValue customMethod = costComponentCalc.getRelatedOne("CustomMethod", false);
                         if (customMethod == null) {
-                            // TODO: not supported for CostComponentCalc entries directly associated to a product
-                            Debug.logWarning("Unable to create cost component for cost component calc with id [" + costComponentCalc.getString(
-                                    "costComponentCalcId") + "] because customMethod is not set", MODULE);
+                            // TODO: not supported for CostComponentCalc entries directly associated to a
+                            // product
+                            Debug.logWarning(
+                                    "Unable to create cost component for cost component calc with id ["
+                                            + costComponentCalc.getString(
+                                                    "costComponentCalcId")
+                                            + "] because customMethod is not set",
+                                    MODULE);
                         } else {
-                            Map<String, Object> costMethodResult = dispatcher.runSync(customMethod.getString("customMethodName"),
+                            Map<String, Object> costMethodResult = dispatcher.runSync(
+                                    customMethod.getString("customMethodName"),
                                     UtilMisc.toMap("productCostComponentCalc", productCostComponentCalc,
                                             "costComponentCalc", costComponentCalc,
                                             "costComponentTypePrefix", "ACTUAL",
                                             "baseCost", totalCost,
-                                            "currencyUomId", (String) partyAccountingPreference.get("baseCurrencyUomId"),
+                                            "currencyUomId",
+                                            (String) partyAccountingPreference.get("baseCurrencyUomId"),
                                             "userLogin", userLogin));
                             if (ServiceUtil.isError(costMethodResult)) {
                                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(costMethodResult));
                             }
-                            BigDecimal productCostAdjustment = (BigDecimal) costMethodResult.get("productCostAdjustment");
+                            BigDecimal productCostAdjustment = (BigDecimal) costMethodResult
+                                    .get("productCostAdjustment");
                             totalCost = totalCost.add(productCostAdjustment);
-                            Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId", productionRunId);
+                            Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin,
+                                    "workEffortId", productionRunId);
                             inMap.put("costComponentCalcId", costComponentCalc.getString("costComponentCalcId"));
-                            inMap.put("costComponentTypeId", "ACTUAL_" + productCostComponentCalc.getString("costComponentTypeId"));
+                            inMap.put("costComponentTypeId",
+                                    "ACTUAL_" + productCostComponentCalc.getString("costComponentTypeId"));
                             inMap.put("costUomId", partyAccountingPreference.get("baseCurrencyUomId"));
                             inMap.put("cost", productCostAdjustment);
                             serviceResult = dispatcher.runSync("createCostComponent", inMap);
@@ -1274,21 +1466,24 @@ public class ProductionRunServices {
                         }
                     }
                 } catch (GenericEntityException | GenericServiceException gse) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindOverheadCosts",
-                            UtilMisc.toMap("errorString", gse.getMessage()), locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindOverheadCosts",
+                                    UtilMisc.toMap("errorString", gse.getMessage()), locale));
                 }
             }
 
             result.put("oldStatusId", oldStatusId);
             result.put("newStatusId", "PRUN_COMPLETED");
-            result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
-                    "newStatusId", "PRUN_DOC_PRINTED"), locale));
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusChanged", UtilMisc.toMap(
+                            "newStatusId", "PRUN_DOC_PRINTED"), locale));
             return result;
         }
         result.put("oldStatusId", oldStatusId);
         result.put("newStatusId", currentStatusId);
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskStatusChanged", UtilMisc.toMap(
-                "newStatusId", currentStatusId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskStatusChanged", UtilMisc.toMap(
+                        "newStatusId", currentStatusId), locale));
         return result;
     }
 
@@ -1298,17 +1493,21 @@ public class ProductionRunServices {
         String workEffortId = (String) context.get("workEffortId");
         Locale locale = (Locale) context.get("locale");
         try {
-            GenericValue workEffort = EntityQuery.use(delegator).from("WorkEffort").where("workEffortId", workEffortId).queryOne();
+            GenericValue workEffort = EntityQuery.use(delegator).from("WorkEffort").where("workEffortId", workEffortId)
+                    .queryOne();
             if (workEffort == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingWorkEffortNotExist", locale) + " " + workEffortId);
+                return ServiceUtil
+                        .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingWorkEffortNotExist", locale)
+                                + " " + workEffortId);
             }
             // Get all the valid CostComponents entries
             List<GenericValue> costComponents = EntityQuery.use(delegator).from("CostComponent")
                     .where("workEffortId", workEffortId)
                     .filterByDate().queryList();
             result.put("costComponents", costComponents);
-            // TODO: before doing these totals we should convert the cost components' costs to the
-            //       base currency uom of the owner of the facility in which the task is running
+            // TODO: before doing these totals we should convert the cost components' costs
+            // to the
+            // base currency uom of the owner of the facility in which the task is running
             BigDecimal totalCost = ZERO;
             BigDecimal totalCostNoMaterials = ZERO;
             for (GenericValue costComponent : costComponents) {
@@ -1321,8 +1520,9 @@ public class ProductionRunServices {
             result.put("totalCost", totalCost);
             result.put("totalCostNoMaterials", totalCostNoMaterials);
         } catch (GenericEntityException gee) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCostsForWorkEffort",
-                    UtilMisc.toMap("workEffortId", workEffortId, "errorString", gee.getMessage()), locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCostsForWorkEffort",
+                            UtilMisc.toMap("workEffortId", workEffortId, "errorString", gee.getMessage()), locale));
         }
         return result;
     }
@@ -1349,7 +1549,8 @@ public class ProductionRunServices {
             totalCost = totalCost.add(productionRunHeaderCost);
             for (GenericValue task : tasks) {
                 outputMap = dispatcher.runSync("getWorkEffortCosts",
-                        UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId", task.getString("workEffortId")));
+                        UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId",
+                                task.getString("workEffortId")));
                 if (ServiceUtil.isError(outputMap)) {
                     return ServiceUtil.returnError(ServiceUtil.getErrorMessage(outputMap));
                 }
@@ -1358,13 +1559,15 @@ public class ProductionRunServices {
             }
             result.put("totalCost", totalCost);
         } catch (GenericEntityException | GenericServiceException exc) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCosts", locale)
-                    + " " + workEffortId + " " + exc.getMessage());
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCosts", locale)
+                            + " " + workEffortId + " " + exc.getMessage());
         }
         return result;
     }
 
-    public static Map<String, Object> createProductionRunTaskCosts(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunTaskCosts(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         GenericValue userLogin = (GenericValue) context.get("userLogin");
@@ -1373,10 +1576,12 @@ public class ProductionRunServices {
         // this is the id of the actual (real) production run task
         String productionRunTaskId = (String) context.get("productionRunTaskId");
         try {
-            GenericValue workEffort = EntityQuery.use(delegator).from("WorkEffort").where("workEffortId", productionRunTaskId).queryOne();
+            GenericValue workEffort = EntityQuery.use(delegator).from("WorkEffort")
+                    .where("workEffortId", productionRunTaskId).queryOne();
             if (UtilValidate.isEmpty(workEffort)) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotFound", UtilMisc.toMap(
-                        "productionRunTaskId", productionRunTaskId), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotFound", UtilMisc.toMap(
+                                "productionRunTaskId", productionRunTaskId), locale));
             }
             double actualTotalMilliSeconds = 0.0;
             Double actualSetupMillis = workEffort.getDouble("actualSetupMillis");
@@ -1407,7 +1612,8 @@ public class ProductionRunServices {
             for (GenericValue workEffortCostCalc : workEffortCostCalcs) {
                 GenericValue costComponentCalc = workEffortCostCalc.getRelatedOne("CostComponentCalc", false);
                 GenericValue customMethod = costComponentCalc.getRelatedOne("CustomMethod", false);
-                if (UtilValidate.isEmpty(customMethod) || UtilValidate.isEmpty(customMethod.getString("customMethodName"))) {
+                if (UtilValidate.isEmpty(customMethod)
+                        || UtilValidate.isEmpty(customMethod.getString("customMethodName"))) {
                     // compute the total time
                     double totalTime = actualTotalMilliSeconds;
                     if (costComponentCalc.get("perMilliSecond") != null) {
@@ -1425,9 +1631,11 @@ public class ProductionRunServices {
                     if (variableCost == null) {
                         variableCost = BigDecimal.ZERO;
                     }
-                    BigDecimal totalCost = fixedCost.add(variableCost.multiply(BigDecimal.valueOf(totalTime))).setScale(DECIMALS, ROUNDING);
+                    BigDecimal totalCost = fixedCost.add(variableCost.multiply(BigDecimal.valueOf(totalTime)))
+                            .setScale(DECIMALS, ROUNDING);
                     // store the cost
-                    Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId", productionRunTaskId);
+                    Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffortId",
+                            productionRunTaskId);
                     inMap.put("costComponentTypeId", "ACTUAL_" + workEffortCostCalc.getString("costComponentTypeId"));
                     inMap.put("costComponentCalcId", costComponentCalc.getString("costComponentCalcId"));
                     inMap.put("costUomId", costComponentCalc.getString("currencyUomId"));
@@ -1438,7 +1646,8 @@ public class ProductionRunServices {
                     }
                 } else {
                     // use the custom method (aka formula) to compute the costs
-                    Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffort", workEffort);
+                    Map<String, Object> inMap = UtilMisc.<String, Object>toMap("userLogin", userLogin, "workEffort",
+                            workEffort);
                     inMap.put("workEffortCostCalc", workEffortCostCalc);
                     inMap.put("costComponentCalc", costComponentCalc);
                     serviceResult = dispatcher.runSync(customMethod.getString("customMethodName"), inMap);
@@ -1448,7 +1657,8 @@ public class ProductionRunServices {
                 }
             }
 
-            // Now get the cost information associated to the fixed asset and compute the costs
+            // Now get the cost information associated to the fixed asset and compute the
+            // costs
             GenericValue fixedAsset = workEffort.getRelatedOne("FixedAsset", false);
             if (fixedAsset != null && routingTask != null) {
                 fixedAsset = routingTask.getRelatedOne("FixedAsset", false);
@@ -1457,18 +1667,22 @@ public class ProductionRunServices {
                 List<GenericValue> setupCosts = fixedAsset.getRelated("FixedAssetStdCost",
                         UtilMisc.toMap("fixedAssetStdCostTypeId", "SETUP_COST"), null, false);
                 GenericValue setupCost = EntityUtil.getFirst(EntityUtil.filterByDate(setupCosts));
-                List<GenericValue> usageCosts = fixedAsset.getRelated("FixedAssetStdCost", UtilMisc.toMap("fixedAssetStdCostTypeId", "USAGE_COST"),
+                List<GenericValue> usageCosts = fixedAsset.getRelated("FixedAssetStdCost",
+                        UtilMisc.toMap("fixedAssetStdCostTypeId", "USAGE_COST"),
                         null, false);
                 GenericValue usageCost = EntityUtil.getFirst(EntityUtil.filterByDate(usageCosts));
                 if (setupCost != null || usageCost != null) {
-                    String currencyUomId = (setupCost != null ? setupCost.getString("amountUomId") : usageCost.getString("amountUomId"));
+                    String currencyUomId = (setupCost != null ? setupCost.getString("amountUomId")
+                            : usageCost.getString("amountUomId"));
                     BigDecimal setupCostAmount = ZERO;
                     if (setupCost != null) {
-                        setupCostAmount = setupCost.getBigDecimal("amount").multiply(BigDecimal.valueOf(actualSetupMillis));
+                        setupCostAmount = setupCost.getBigDecimal("amount")
+                                .multiply(BigDecimal.valueOf(actualSetupMillis));
                     }
                     BigDecimal usageCostAmount = ZERO;
                     if (usageCost != null) {
-                        usageCostAmount = usageCost.getBigDecimal("amount").multiply(BigDecimal.valueOf(actualMilliSeconds));
+                        usageCostAmount = usageCost.getBigDecimal("amount")
+                                .multiply(BigDecimal.valueOf(actualMilliSeconds));
                     }
                     BigDecimal fixedAssetCost = setupCostAmount.add(usageCostAmount).setScale(DECIMALS, ROUNDING);
                     fixedAssetCost = fixedAssetCost.divide(BigDecimal.valueOf(3600000), DECIMALS, ROUNDING);
@@ -1486,10 +1700,13 @@ public class ProductionRunServices {
                 }
             }
         } catch (GenericEntityException | GenericServiceException ge) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToCreateRoutingCosts",
-                    UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "errorString", ge.getMessage()), locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToCreateRoutingCosts",
+                            UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "errorString", ge.getMessage()),
+                            locale));
         }
-        // materials costs: these are the costs derived from the materials used by the production run task
+        // materials costs: these are the costs derived from the materials used by the
+        // production run task
         try {
             Map<String, BigDecimal> materialsCostByCurrency = new HashMap<>();
             for (GenericValue inventoryConsumed : EntityQuery.use(delegator).from("WorkEffortAndInventoryAssign")
@@ -1520,27 +1737,36 @@ public class ProductionRunServices {
                 }
             }
         } catch (GenericEntityException | GenericServiceException ge) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToCreateMaterialsCosts",
-                    UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "errorString", ge.getMessage()), locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToCreateMaterialsCosts",
+                            UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "errorString", ge.getMessage()),
+                            locale));
         }
         return ServiceUtil.returnSuccess();
     }
 
     /**
-     * Check if field for routingTask update are correct and if need recalculated data in Production Run.
+     * Check if field for routingTask update are correct and if need recalculated
+     * data in Production Run.
      * Check
      * <ul>
-     * <li> if estimatedStartDate is not before Production Run estimatedStartDate.</li>
-     * <li> if there is not a another routingTask with the same priority</li>
-     * <li>If priority or estimatedStartDate has changed recalculated data for routingTask after that one.</li>
+     * <li>if estimatedStartDate is not before Production Run
+     * estimatedStartDate.</li>
+     * <li>if there is not a another routingTask with the same priority</li>
+     * <li>If priority or estimatedStartDate has changed recalculated data for
+     * routingTask after that one.</li>
      * </ul>
      * Update the productionRun
+     *
      * @param ctx     The DispatchContext that this service is operating in.
-     * @param context Map containing the input parameters, productId, routingId, priority, estimatedStartDate, estimatedSetupMillis,
+     * @param context Map containing the input parameters, productId, routingId,
+     *                priority, estimatedStartDate, estimatedSetupMillis,
      *                estimatedMilliSeconds
-     * @return Map with the result of the service, the output parameters, estimatedCompletionDate.
+     * @return Map with the result of the service, the output parameters,
+     *         estimatedCompletionDate.
      */
-    public static Map<String, Object> checkUpdatePrunRoutingTask(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> checkUpdatePrunRoutingTask(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         Locale locale = (Locale) context.get("locale");
@@ -1554,20 +1780,23 @@ public class ProductionRunServices {
 
                 if (!"PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))
                         && !"PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
                 }
 
                 Timestamp estimatedStartDate = (Timestamp) context.get("estimatedStartDate");
                 Timestamp pRestimatedStartDate = productionRun.getEstimatedStartDate();
                 if (pRestimatedStartDate.after(estimatedStartDate)) {
                     try {
-                        serviceResult = dispatcher.runSync("updateProductionRun", UtilMisc.toMap("productionRunId", productionRunId,
-                                "estimatedStartDate", estimatedStartDate, "userLogin", userLogin));
+                        serviceResult = dispatcher.runSync("updateProductionRun",
+                                UtilMisc.toMap("productionRunId", productionRunId,
+                                        "estimatedStartDate", estimatedStartDate, "userLogin", userLogin));
                         if (ServiceUtil.isError(serviceResult)) {
                             return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                         }
                     } catch (GenericServiceException e) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskStartDateBeforePRun", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingRoutingTaskStartDateBeforePRun", locale));
                     }
                 }
 
@@ -1575,13 +1804,16 @@ public class ProductionRunServices {
                 List<GenericValue> pRRoutingTasks = productionRun.getProductionRunRoutingTasks();
                 boolean first = true;
                 for (GenericValue routingTask : pRRoutingTasks) {
-                    if (priority.equals(routingTask.get("priority")) && !routingTaskId.equals(routingTask.get("workEffortId"))) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskSeqIdAlreadyExist", locale));
+                    if (priority.equals(routingTask.get("priority"))
+                            && !routingTaskId.equals(routingTask.get("workEffortId"))) {
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingRoutingTaskSeqIdAlreadyExist", locale));
                     }
                     if (routingTaskId.equals(routingTask.get("workEffortId"))) {
                         routingTask.set("estimatedSetupMillis", ((BigDecimal) context.get("estimatedSetupMillis")).doubleValue());
                         routingTask.set("estimatedMilliSeconds", ((BigDecimal) context.get("estimatedMilliSeconds")).doubleValue());
-                        if (first) {    // for the first routingTask the estimatedStartDate update imply estimatedStartDate productonRun update
+                        if (first) { // for the first routingTask the estimatedStartDate update imply
+                                     // estimatedStartDate productonRun update
                             if (!estimatedStartDate.equals(pRestimatedStartDate)) {
                                 productionRun.setEstimatedStartDate(estimatedStartDate);
                             }
@@ -1589,34 +1821,45 @@ public class ProductionRunServices {
                         // the priority has been changed
                         if (!priority.equals(routingTask.get("priority"))) {
                             routingTask.set("priority", priority);
-                            // update the routingTask List and re-read it to be able to have it sorted with the new value
+                            // update the routingTask List and re-read it to be able to have it sorted with
+                            // the new value
                             if (!productionRun.store()) {
-                                Debug.logError("productionRun.store(), in routingTask.priority update, fail for productionRunId ="
-                                        + productionRunId, MODULE);
-                                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+                                Debug.logError(
+                                        "productionRun.store(), in routingTask.priority update, fail for productionRunId ="
+                                                + productionRunId,
+                                        MODULE);
+                                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                        "ManufacturingProductionRunNotUpdated", locale));
                             }
                             productionRun.clearRoutingTasksList();
                         }
                     }
-                    if (first) first = false;
+                    if (first) {
+                        first = false;
+                    }
                 }
-                productionRun.setEstimatedCompletionDate(productionRun.recalculateEstimatedCompletionDate(priority, estimatedStartDate));
+                productionRun.setEstimatedCompletionDate(
+                        productionRun.recalculateEstimatedCompletionDate(priority, estimatedStartDate));
 
                 if (productionRun.store()) {
                     return ServiceUtil.returnSuccess();
                 } else {
                     Debug.logError("productionRun.store() fail for productionRunId =" + productionRunId, MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
                 }
             }
             Debug.logError("no productionRun for productionRunId =" + productionRunId, MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
         }
         Debug.logError("service updateProductionRun call with productionRunId empty", MODULE);
-        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
+        return ServiceUtil
+                .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotUpdated", locale));
     }
 
-    public static Map<String, Object> addProductionRunComponent(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> addProductionRunComponent(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -1633,12 +1876,14 @@ public class ProductionRunServices {
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         if (UtilValidate.isEmpty(tasks)) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
 
         if (!"PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))
                 && !"PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
         }
 
         if (workEffortId != null) {
@@ -1651,7 +1896,8 @@ public class ProductionRunServices {
                 }
             }
             if (!found) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
             }
         } else {
             workEffortId = EntityUtil.getFirst(tasks).getString("workEffortId");
@@ -1661,7 +1907,8 @@ public class ProductionRunServices {
             // Find the product
             GenericValue product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
             if (product == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
+                return ServiceUtil
+                        .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
             }
         } catch (GenericEntityException e) {
             Debug.logWarning(e.getMessage(), MODULE);
@@ -1683,14 +1930,17 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the createWorkEffortGoodStandard service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotAdded", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotAdded", locale));
         }
         result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE,
-                "ManufacturingProductionRunComponentAdded", UtilMisc.toMap("productionRunId", productionRunId), locale));
+                "ManufacturingProductionRunComponentAdded", UtilMisc.toMap("productionRunId", productionRunId),
+                locale));
         return result;
     }
 
-    public static Map<String, Object> updateProductionRunComponent(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> updateProductionRunComponent(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -1706,12 +1956,14 @@ public class ProductionRunServices {
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         List<GenericValue> components = productionRun.getProductionRunComponents();
         if (UtilValidate.isEmpty(components)) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotExists", locale));
         }
 
         if (!"PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))
                 && !"PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
         }
 
         boolean found = false;
@@ -1731,14 +1983,16 @@ public class ProductionRunServices {
             }
         }
         if (!found) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
 
         try {
             // Find the product
             GenericValue product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
             if (product == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
+                return ServiceUtil
+                        .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductNotExist", locale));
             }
         } catch (GenericEntityException e) {
             Debug.logWarning(e.getMessage(), MODULE);
@@ -1761,14 +2015,17 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the updateWorkEffortGoodStandard service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotAdded", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentNotAdded", locale));
         }
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentUpdated", UtilMisc.toMap(
-                "productionRunId", productionRunId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunComponentUpdated", UtilMisc.toMap(
+                        "productionRunId", productionRunId), locale));
         return result;
     }
 
-    public static Map<String, Object> addProductionRunRoutingTask(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> addProductionRunRoutingTask(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -1797,18 +2054,21 @@ public class ProductionRunServices {
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         BigDecimal pRQuantity = productionRun.getQuantity();
         if (pRQuantity == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
 
         if (!"PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))
                 && !"PRUN_SCHEDULED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunPrinted", locale));
         }
 
         if (estimatedStartDate != null) {
             Timestamp pRestimatedStartDate = productionRun.getEstimatedStartDate();
             if (pRestimatedStartDate.after(estimatedStartDate)) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskStartDateBeforePRun", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskStartDateBeforePRun", locale));
             }
         }
 
@@ -1818,11 +2078,13 @@ public class ProductionRunServices {
             routingTask = EntityQuery.use(delegator).from("WorkEffort").where("workEffortId", routingTaskId).queryOne();
         } catch (GenericEntityException e) {
             Debug.logError(e.getMessage(), MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskNotExists", locale));
         }
         if (routingTask == null) {
             Debug.logError("Routing task: " + routingTaskId + " is null.", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRoutingTaskNotExists", locale));
         }
 
         if (workEffortName == null) {
@@ -1843,7 +2105,8 @@ public class ProductionRunServices {
         if (estimatedCompletionDate == null) {
             // Calculate the estimatedCompletionDate
             long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
-            estimatedCompletionDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask), estimatedStartDate, totalTime);
+            estimatedCompletionDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
+                    estimatedStartDate, totalTime);
         }
         Map<String, Object> serviceContext = new HashMap<>();
         serviceContext.clear();
@@ -1870,20 +2133,22 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the createWorkEffort service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingAddProductionRunRoutingTaskNotCreated", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingAddProductionRunRoutingTaskNotCreated", locale));
         }
         String productionRunTaskId = (String) serviceResult.get("workEffortId");
         if (Debug.infoOn()) {
             Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
         }
 
-
         productionRun.setEstimatedCompletionDate(productionRun.recalculateEstimatedCompletionDate());
         if (!productionRun.store()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingAddProductionRunRoutingTaskNotCreated", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingAddProductionRunRoutingTaskNotCreated", locale));
         }
 
-        // copy date valid WorkEffortPartyAssignments from the routing task to the run task
+        // copy date valid WorkEffortPartyAssignments from the routing task to the run
+        // task
         List<GenericValue> workEffortPartyAssignments = null;
         try {
             workEffortPartyAssignments = EntityQuery.use(delegator).from("WorkEffortPartyAssignment")
@@ -1910,7 +2175,8 @@ public class ProductionRunServices {
                     Debug.logError(e, "Problem calling the assignPartyToWorkEffort service", MODULE);
                 }
                 if (Debug.infoOn()) {
-                    Debug.logInfo("ProductionRunPartyassigment for party: " + workEffortPartyAssignment.get("partyId") + " created", MODULE);
+                    Debug.logInfo("ProductionRunPartyassigment for party: " + workEffortPartyAssignment.get("partyId")
+                            + " created", MODULE);
                 }
             }
         }
@@ -1943,7 +2209,8 @@ public class ProductionRunServices {
         if (UtilValidate.isEmpty(inventoryItemTypeId)) {
             inventoryItemTypeId = "NON_SERIAL_INV_ITEM";
         }
-        // The default is to create a lot if the lotId is given, but the lot doesn't exist
+        // The default is to create a lot if the lotId is given, but the lot doesn't
+        // exist
         if (createLotIfNeeded == null) {
             createLotIfNeeded = Boolean.TRUE;
         }
@@ -1958,7 +2225,8 @@ public class ProductionRunServices {
         // The last task is loaded
         GenericValue lastTask = productionRun.getLastProductionRunRoutingTask();
         if (lastTask == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
         if ("WIP".equals(productionRun.getProductProduced().getString("productTypeId"))) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductIsWIP", locale));
@@ -1973,9 +2241,10 @@ public class ProductionRunServices {
         if (quantityDeclared == null) {
             quantityDeclared = BigDecimal.ZERO;
         }
-        // If the quantity already produced is not lower than the quantity declared, no inventory is created.
-        BigDecimal maxQuantity = quantityDeclared.subtract(quantityProduced);
-
+        // If the quantity already produced is not lower than the quantity declared, no
+        // inventory is created.
+        BigDecimal maxQuantity = quantityDeclared;
+        Debug.logInfo("Maxmum Quantity" + maxQuantity, MODULE);
         if (maxQuantity.compareTo(BigDecimal.ZERO) <= 0) {
             return result;
         }
@@ -1985,19 +2254,20 @@ public class ProductionRunServices {
             quantity = maxQuantity;
         }
         //
-        if (quantity.compareTo(maxQuantity) > 0) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunProductProducedNotStillAvailable", locale));
-        }
+        Debug.logInfo("quantity" + quantity, MODULE);
 
         if (lotId == null && autoCreateLot) {
             createLotIfNeeded = Boolean.TRUE;
         }
+
+        Debug.logInfo("lotId came" + lotId, MODULE);
         try {
             // Find the lot
             GenericValue lot = EntityQuery.use(delegator).from("Lot").where("lotId", lotId).queryOne();
             if (lot == null) {
                 if (createLotIfNeeded) {
-                    Map<String, Object> createLotCtx = ctx.makeValidContext("createLot", ModelService.IN_PARAM, context);
+                    Map<String, Object> createLotCtx = ctx.makeValidContext("createLot", ModelService.IN_PARAM,
+                            context);
                     createLotCtx.put("creationDate", UtilDateTime.nowTimestamp());
                     Map<String, Object> serviceResults = dispatcher.runSync("createLot", createLotCtx);
                     if (ServiceUtil.isError(serviceResults)) {
@@ -2006,7 +2276,8 @@ public class ProductionRunServices {
                     }
                     lotId = (String) serviceResults.get("lotId");
                 } else if (UtilValidate.isNotEmpty(lotId)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingLotNotExists", locale));
+                    return ServiceUtil
+                            .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingLotNotExists", locale));
                 }
             }
         } catch (GenericEntityException | GenericServiceException e) {
@@ -2017,7 +2288,8 @@ public class ProductionRunServices {
         GenericValue orderItem = null;
         try {
             // Find the related order item (if exists)
-            List<GenericValue> orderItems = productionRun.getGenericValue().getRelated("WorkOrderItemFulfillment", null, null, false);
+            List<GenericValue> orderItems = productionRun.getGenericValue().getRelated("WorkOrderItemFulfillment", null,
+                    null, false);
             orderItem = EntityUtil.getFirst(orderItems);
         } catch (GenericEntityException e) {
             Debug.logWarning(e.getMessage(), MODULE);
@@ -2029,18 +2301,22 @@ public class ProductionRunServices {
         try {
             // get the currency
             facility = productionRun.getGenericValue().getRelatedOne("Facility", false);
-            Map<String, Object> outputMap = dispatcher.runSync("getPartyAccountingPreferences", UtilMisc.<String, Object>toMap("userLogin",
-                    userLogin, "organizationPartyId", facility.getString("ownerPartyId")));
+            Map<String, Object> outputMap = dispatcher.runSync("getPartyAccountingPreferences",
+                    UtilMisc.<String, Object>toMap("userLogin",
+                            userLogin, "organizationPartyId", facility.getString("ownerPartyId")));
             if (ServiceUtil.isError(outputMap)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(outputMap));
             }
             GenericValue partyAccountingPreference = (GenericValue) outputMap.get("partyAccountingPreference");
             if (partyAccountingPreference == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCosts", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToFindCosts", locale));
             }
-            outputMap = dispatcher.runSync("getProductCost", UtilMisc.<String, Object>toMap("userLogin", userLogin, "productId",
-                    productionRun.getProductProduced().getString("productId"), "currencyUomId",
-                    (String) partyAccountingPreference.get("baseCurrencyUomId"), "costComponentTypePrefix", "EST_STD"));
+            outputMap = dispatcher.runSync("getProductCost",
+                    UtilMisc.<String, Object>toMap("userLogin", userLogin, "productId",
+                            productionRun.getProductProduced().getString("productId"), "currencyUomId",
+                            (String) partyAccountingPreference.get("baseCurrencyUomId"), "costComponentTypePrefix",
+                            "EST_STD"));
             if (ServiceUtil.isError(outputMap)) {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(outputMap));
             }
@@ -2073,7 +2349,8 @@ public class ProductionRunServices {
                     unitCost = BigDecimal.ZERO;
                 }
             }
-            // Before creating InvntoryItem and InventoryItemDetails, check weather the record of ProductFacility exist in the system or not
+            // Before creating InvntoryItem and InventoryItemDetails, check weather the
+            // record of ProductFacility exist in the system or not
             GenericValue productFacility = EntityQuery.use(delegator).from("ProductFacility").where("productId",
                     productionRun.getProductProduced().getString("productId"),
                     "facilityId", facility.get("facilityId")).queryOne();
@@ -2082,7 +2359,8 @@ public class ProductionRunServices {
                 createProductFacilityCtx.put("productId", productionRun.getProductProduced().getString("productId"));
                 createProductFacilityCtx.put("facilityId", facility.get("facilityId"));
                 createProductFacilityCtx.put("userLogin", userLogin);
-                Map<String, Object> serviceResult = dispatcher.runSync("createProductFacility", createProductFacilityCtx);
+                Map<String, Object> serviceResult = dispatcher.runSync("createProductFacility",
+                        createProductFacilityCtx);
                 if (ServiceUtil.isError(serviceResult)) {
                     return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                 }
@@ -2097,8 +2375,9 @@ public class ProductionRunServices {
             try {
                 int numOfItems = quantity.intValue();
                 for (int i = 0; i < numOfItems; i++) {
-                    Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productId", productionRun.getProductProduced().getString(
-                            "productId"),
+                    Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productId",
+                            productionRun.getProductProduced().getString(
+                                    "productId"),
                             "inventoryItemTypeId", "SERIALIZED_INV_ITEM",
                             "statusId", "INV_AVAILABLE");
                     serviceContext.put("facilityId", productionRun.getGenericValue().getString("facilityId"));
@@ -2150,8 +2429,9 @@ public class ProductionRunServices {
             }
         } else {
             try {
-                Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productId", productionRun.getProductProduced().getString(
-                        "productId"),
+                Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productId",
+                        productionRun.getProductProduced().getString(
+                                "productId"),
                         "inventoryItemTypeId", "NON_SERIAL_INV_ITEM");
                 serviceContext.put("facilityId", productionRun.getGenericValue().getString("facilityId"));
                 serviceContext.put("datetimeReceived", UtilDateTime.nowTimestamp());
@@ -2217,14 +2497,16 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the updateWorkEffort service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
         }
 
         result.put("quantity", quantity);
         return result;
     }
 
-    public static Map<String, Object> productionRunDeclareAndProduce(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> productionRunDeclareAndProduce(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -2250,7 +2532,8 @@ public class ProductionRunServices {
         }
         BigDecimal minimumQuantityProducedByTask = quantityProduced.add(quantity);
         if (minimumQuantityProducedByTask.compareTo(quantityToProduce) > 0) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingQuantityProducedIsHigherThanQuantityDeclared", locale));
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingQuantityProducedIsHigherThanQuantityDeclared", locale));
         }
 
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
@@ -2264,19 +2547,23 @@ public class ProductionRunServices {
                 }
                 if (minimumQuantityProducedByTask.compareTo(quantityDeclared) > 0) {
                     try {
-                        Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productionRunId", productionRunId,
+                        Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productionRunId",
+                                productionRunId,
                                 "productionRunTaskId", taskId);
-                        serviceContext.put("addQuantityProduced", minimumQuantityProducedByTask.subtract(quantityDeclared));
+                        serviceContext.put("addQuantityProduced",
+                                minimumQuantityProducedByTask.subtract(quantityDeclared));
                         serviceContext.put("issueRequiredComponents", Boolean.TRUE);
                         serviceContext.put("componentsLocationMap", componentsLocationMap);
                         serviceContext.put("userLogin", userLogin);
-                        Map<String, Object> serviceResult = dispatcher.runSync("updateProductionRunTask", serviceContext);
+                        Map<String, Object> serviceResult = dispatcher.runSync("updateProductionRunTask",
+                                serviceContext);
                         if (ServiceUtil.isError(serviceResult)) {
                             return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                         }
                     } catch (GenericServiceException e) {
                         Debug.logError(e, "Problem calling the changeProductionRunTaskStatus service", MODULE);
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunStatusNotChanged", locale));
                     }
                 }
             }
@@ -2291,12 +2578,14 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the changeProductionRunTaskStatus service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
         }
         return result;
     }
 
-    public static Map<String, Object> productionRunTaskProduce(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> productionRunTaskProduce(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -2438,7 +2727,8 @@ public class ProductionRunServices {
         return result;
     }
 
-    public static Map<String, Object> productionRunTaskReturnMaterial(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> productionRunTaskReturnMaterial(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         GenericValue userLogin = (GenericValue) context.get("userLogin");
@@ -2480,9 +2770,12 @@ public class ProductionRunServices {
                 }
             }
             if (quantity.compareTo(totalIssued.subtract(totalReturned)) > 0) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskCannotReturnMoreItems",
-                        UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "quantity", quantity, "quantityAllocated",
-                                totalIssued.subtract(totalReturned)), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskCannotReturnMoreItems",
+                                UtilMisc.toMap("productionRunTaskId", productionRunTaskId, "quantity", quantity,
+                                        "quantityAllocated",
+                                        totalIssued.subtract(totalReturned)),
+                                locale));
             }
         } catch (GenericEntityException gee) {
             return ServiceUtil.returnError(gee.getMessage());
@@ -2494,11 +2787,13 @@ public class ProductionRunServices {
         try {
             Map<String, Object> inventoryResult = dispatcher.runSync("productionRunTaskProduce",
                     UtilMisc.<String, Object>toMap("workEffortId", productionRunTaskId,
-                            "productId", productId, "quantity", quantity, "lotId", lotId, "currencyUomId", uomId, "isReturned", "Y",
+                            "productId", productId, "quantity", quantity, "lotId", lotId, "currencyUomId", uomId,
+                            "isReturned", "Y",
                             "inventoryItemTypeId", inventoryItemTypeId, "userLogin", userLogin));
             if (ServiceUtil.isError(inventoryResult)) {
                 return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                        "ManufacturingProductionRunTaskProduceError" + ServiceUtil.getErrorMessage(inventoryResult), locale));
+                        "ManufacturingProductionRunTaskProduceError" + ServiceUtil.getErrorMessage(inventoryResult),
+                        locale));
             }
         } catch (GenericServiceException exc) {
             return ServiceUtil.returnError(exc.getMessage());
@@ -2506,7 +2801,8 @@ public class ProductionRunServices {
         return ServiceUtil.returnSuccess();
     }
 
-    public static Map<String, Object> updateProductionRunTask(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> updateProductionRunTask(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -2519,6 +2815,9 @@ public class ProductionRunServices {
         if (UtilValidate.isEmpty(partyId)) {
             partyId = userLogin.getString("partyId");
         }
+        ProductionRun productionRunMain = new ProductionRun(productionRunId, delegator, dispatcher);
+        GenericValue lastTask = productionRunMain.getLastProductionRunRoutingTask();
+        Debug.logInfo("Last Task" + lastTask, MODULE);
 
         // Optional input fields
         BigDecimal addQuantityProduced = (BigDecimal) context.get("addQuantityProduced");
@@ -2547,10 +2846,12 @@ public class ProductionRunServices {
         if (rework == null) {
             rework = BigDecimal.ZERO;
         }
+
         Debug.logInfo(" rework: " + rework, MODULE);
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         GenericValue theTask = null;
@@ -2563,11 +2864,13 @@ public class ProductionRunServices {
             }
         }
         if (theTask == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
         String currentStatusId = theTask.getString("currentStatusId");
         if (!"PRUN_RUN_END".equals(currentStatusId)) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotRunning", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotRunning", locale));
         }
         BigDecimal quantityProduced = theTask.getBigDecimal("quantityProduced");
         if (quantityProduced == null) {
@@ -2604,7 +2907,8 @@ public class ProductionRunServices {
                 try {
                     workEffortPrevoius = EntityQuery.use(delegator).from("WorkEffort")
                             .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
-                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
+                                    EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                            "PROD_ORDER_TASK"))
                             .queryOne();
                 } catch (GenericEntityException ex) {
                     return ServiceUtil.returnError(ex.getMessage());
@@ -2613,7 +2917,8 @@ public class ProductionRunServices {
                 Debug.logInfo("Work effort Previous " + workEffortPrevoius, MODULE);
                 try {
                     workEffortParent = EntityQuery.use(delegator).from("WorkEffort")
-                            .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, workEffortParentId))
+                            .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS,
+                                    workEffortParentId))
                             .queryOne();
                 } catch (GenericEntityException ex) {
                     return ServiceUtil.returnError(ex.getMessage());
@@ -2647,8 +2952,8 @@ public class ProductionRunServices {
                 try {
                     List<GenericValue> components = theTask.getRelated("WorkEffortGoodStandard", null, null, false);
                     for (GenericValue component : components) {
-                        BigDecimal totalRequiredMaterialQuantity =
-                                component.getBigDecimal("estimatedQuantity").multiply(totalQuantityProduced).divide(quantityToProduce, ROUNDING);
+                        BigDecimal totalRequiredMaterialQuantity = component.getBigDecimal("estimatedQuantity")
+                                .multiply(totalQuantityProduced).divide(quantityToProduce, ROUNDING);
                         // now get the units that have been already issued and subtract them
                         List<GenericValue> issuances = EntityQuery.use(delegator).from("WorkEffortAndInventoryAssign")
                                 .where("workEffortId", workEffortId,
@@ -2674,8 +2979,10 @@ public class ProductionRunServices {
                             serviceContext.put("quantity", requiredQuantity);
                             if (componentsLocation != null) {
                                 serviceContext.put("locationSeqId", componentsLocation.get("locationSeqId"));
-                                serviceContext.put("secondaryLocationSeqId", componentsLocation.get("secondaryLocationSeqId"));
-                                serviceContext.put("failIfItemsAreNotAvailable", componentsLocation.get("failIfItemsAreNotAvailable"));
+                                serviceContext.put("secondaryLocationSeqId",
+                                        componentsLocation.get("secondaryLocationSeqId"));
+                                serviceContext.put("failIfItemsAreNotAvailable",
+                                        componentsLocation.get("failIfItemsAreNotAvailable"));
                             }
                             serviceContext.put("userLogin", userLogin);
                             Map<String, Object> serviceResult = dispatcher.runSync("issueProductionRunTaskComponent",
@@ -2719,7 +3026,8 @@ public class ProductionRunServices {
             try {
                 workEffortPrevoius = EntityQuery.use(delegator).from("WorkEffort")
                         .where(EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, newTaskId),
-                            EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS, "PROD_ORDER_TASK"))
+                                EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                        "PROD_ORDER_TASK"))
                         .queryOne();
             } catch (GenericEntityException ex) {
                 return ServiceUtil.returnError(ex.getMessage());
@@ -2735,8 +3043,12 @@ public class ProductionRunServices {
             Debug.logInfo("Previous task found: " + workEffortParent, MODULE);
             if (workEffortParent != null) {
                 BigDecimal parrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
+                BigDecimal parrentquantityProduce = workEffortParent.getBigDecimal("quantityProduced");
                 if (parrentquantityRejected == null) {
                     parrentquantityRejected = BigDecimal.ZERO;
+                }
+                if (parrentquantityProduce == null) {
+                    parrentquantityProduce = BigDecimal.ZERO;
                 }
                 BigDecimal parentReworkQuantity = workEffortParent.getBigDecimal("rework");
                 if (parentReworkQuantity == null) {
@@ -2804,7 +3116,8 @@ public class ProductionRunServices {
         String requirementId = (String) context.get("requirementId");
         GenericValue requirement = null;
         try {
-            requirement = EntityQuery.use(delegator).from("Requirement").where("requirementId", requirementId).queryOne();
+            requirement = EntityQuery.use(delegator).from("Requirement").where("requirementId", requirementId)
+                    .queryOne();
         } catch (GenericEntityException e) {
             String errMsg = "Problem calling the approveRequirement service";
             Debug.logError(e, errMsg, MODULE);
@@ -2812,7 +3125,8 @@ public class ProductionRunServices {
         }
 
         if (requirement == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotExists", locale));
         }
         try {
             Map<String, Object> serviceResult = dispatcher.runSync("updateRequirement",
@@ -2823,12 +3137,14 @@ public class ProductionRunServices {
                 return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
             }
         } catch (GenericServiceException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotUpdated", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotUpdated", locale));
         }
         return ServiceUtil.returnSuccess();
     }
 
-    public static Map<String, Object> createProductionRunFromRequirement(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunFromRequirement(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -2841,14 +3157,16 @@ public class ProductionRunServices {
 
         GenericValue requirement = null;
         try {
-            requirement = EntityQuery.use(delegator).from("Requirement").where("requirementId", requirementId).queryOne();
+            requirement = EntityQuery.use(delegator).from("Requirement").where("requirementId", requirementId)
+                    .queryOne();
         } catch (GenericEntityException e) {
             String errMsg = "Problem calling the createProductionRunFromRequirement service";
             Debug.logError(e, errMsg, MODULE);
             return ServiceUtil.returnError(errMsg);
         }
         if (requirement == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotExists", locale));
         }
         if (!"INTERNAL_REQUIREMENT".equals(requirement.getString("requirementTypeId"))) {
             return ServiceUtil.returnSuccess();
@@ -2878,12 +3196,14 @@ public class ProductionRunServices {
         try {
             serviceResult = dispatcher.runSync("createProductionRunsForProductBom", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale)
-                        + ": " + ServiceUtil.getErrorMessage(serviceResult));
+                return ServiceUtil
+                        .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale)
+                                + ": " + ServiceUtil.getErrorMessage(serviceResult));
             }
         } catch (GenericServiceException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale)
-                    + ": " + e.getMessage());
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale)
+                            + ": " + e.getMessage());
         }
         if (ServiceUtil.isError(serviceResult)) {
             return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
@@ -2892,12 +3212,14 @@ public class ProductionRunServices {
         String productionRunId = (String) serviceResult.get("productionRunId");
         result.put("productionRunId", productionRunId);
 
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
-                "productionRunId", productionRunId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
+                        "productionRunId", productionRunId), locale));
         return result;
     }
 
-    public static Map<String, Object> createProductionRunFromConfiguration(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunFromConfiguration(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -2913,23 +3235,27 @@ public class ProductionRunServices {
         String orderItemSeqId = (String) context.get("orderItemSeqId");
 
         if (config == null && configId == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingConfigurationNotAvailable", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingConfigurationNotAvailable", locale));
         }
         if (config == null
                 || config == null && configId != null) {
             // TODO: load the configuration
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunFromConfigurationNotYetImplemented",
-                    locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunFromConfigurationNotYetImplemented",
+                            locale));
         }
         if (!config.isCompleted()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunFromConfigurationNotValid", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunFromConfigurationNotValid", locale));
         }
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
         String instanceProductId = null;
         try {
-            instanceProductId = ProductWorker.getAggregatedInstanceId(delegator, config.getProduct().getString("productId"), config.getConfigId());
+            instanceProductId = ProductWorker.getAggregatedInstanceId(delegator,
+                    config.getProduct().getString("productId"), config.getConfigId());
         } catch (Exception e) {
             return ServiceUtil.returnError(e.getMessage());
         }
@@ -2945,10 +3271,12 @@ public class ProductionRunServices {
         try {
             serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
             }
         } catch (GenericServiceException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
         }
         String productionRunId = (String) serviceResult.get("productionRunId");
         result.put("productionRunId", productionRunId);
@@ -2966,7 +3294,8 @@ public class ProductionRunServices {
                 String componentProductId = selComponent.getString("productId");
                 if (co.isVirtualComponent(selComponent)) {
                     Map<String, String> componentOptions = co.getComponentOptions();
-                    if (UtilValidate.isNotEmpty(componentOptions) && UtilValidate.isNotEmpty(componentOptions.get(componentProductId))) {
+                    if (UtilValidate.isNotEmpty(componentOptions)
+                            && UtilValidate.isNotEmpty(componentOptions.get(componentProductId))) {
                         componentProductId = componentOptions.get(componentProductId);
                     }
                 }
@@ -2984,7 +3313,8 @@ public class ProductionRunServices {
                                     "productAssocTypeId", "MANUF_COMPONENT")
                             .filterByDate().queryList();
                 } catch (GenericEntityException e) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTryToGetBomListError", locale));
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                            "ManufacturingProductionRunTryToGetBomListError", locale));
                 }
                 // if so create a mandatory predecessor to this production run
                 if (UtilValidate.isNotEmpty(bomList)) {
@@ -3001,13 +3331,17 @@ public class ProductionRunServices {
                             return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                         }
                         GenericValue workEffortPreDecessor = delegator.makeValue("WorkEffortAssoc", UtilMisc.toMap(
-                                "workEffortIdTo", productionRunId, "workEffortIdFrom", serviceResult.get("productionRunId"),
-                                "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY", "fromDate", UtilDateTime.nowTimestamp()));
+                                "workEffortIdTo", productionRunId, "workEffortIdFrom",
+                                serviceResult.get("productionRunId"),
+                                "workEffortAssocTypeId", "WORK_EFF_PRECEDENCY", "fromDate",
+                                UtilDateTime.nowTimestamp()));
                         workEffortPreDecessor.create();
                     } catch (GenericServiceException e) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                        return ServiceUtil.returnError(
+                                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
                     } catch (GenericEntityException e) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTryToCreateWorkEffortAssoc",
+                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                                "ManufacturingProductionRunTryToCreateWorkEffortAssoc",
                                 locale));
                     }
 
@@ -3015,7 +3349,7 @@ public class ProductionRunServices {
                     components.put(componentProductId, componentQuantity);
                 }
 
-                //  create production run notes from comments
+                // create production run notes from comments
                 String comments = co.getComments();
                 if (UtilValidate.isNotEmpty(comments)) {
                     serviceResult.clear();
@@ -3054,27 +3388,33 @@ public class ProductionRunServices {
             try {
                 serviceResult = dispatcher.runSync("addProductionRunComponent", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
                 }
             } catch (GenericServiceException e) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
             }
         }
         try {
             if (productionRunId != null && orderId != null && orderItemSeqId != null) {
-                delegator.create("WorkOrderItemFulfillment", UtilMisc.toMap("workEffortId", productionRunId, "orderId", orderId, "orderItemSeqId",
-                        orderItemSeqId));
+                delegator.create("WorkOrderItemFulfillment",
+                        UtilMisc.toMap("workEffortId", productionRunId, "orderId", orderId, "orderItemSeqId",
+                                orderItemSeqId));
             }
         } catch (GenericEntityException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotDeleted", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingRequirementNotDeleted", locale));
         }
 
-        result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
-                "productionRunId", productionRunId), locale));
+        result.put(ModelService.SUCCESS_MESSAGE,
+                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
+                        "productionRunId", productionRunId), locale));
         return result;
     }
 
-    public static Map<String, Object> createProductionRunForMktgPkg(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunForMktgPkg(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -3085,7 +3425,8 @@ public class ProductionRunServices {
         String orderId = (String) context.get("orderId");
         String orderItemSeqId = (String) context.get("orderItemSeqId");
 
-        // Check if the order is to be immediately fulfilled, in which case the inventory
+        // Check if the order is to be immediately fulfilled, in which case the
+        // inventory
         // hasn't been reserved and ATP not yet decreased
         boolean isImmediatelyFulfilled = false;
         try {
@@ -3093,23 +3434,30 @@ public class ProductionRunServices {
             GenericValue productStore = delegator.getRelatedOne("ProductStore", order, false);
             isImmediatelyFulfilled = "Y".equals(productStore.getString("isImmediatelyFulfilled"));
         } catch (GenericEntityException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunForMarketingPackagesCreationError",
-                    UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId, "errorString", e.getMessage()), locale));
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingProductionRunForMarketingPackagesCreationError",
+                    UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId, "errorString", e.getMessage()),
+                    locale));
         }
 
         GenericValue orderItem = null;
         try {
-            orderItem = EntityQuery.use(delegator).from("OrderItem").where("orderId", orderId, "orderItemSeqId", orderItemSeqId).queryOne();
+            orderItem = EntityQuery.use(delegator).from("OrderItem")
+                    .where("orderId", orderId, "orderItemSeqId", orderItemSeqId).queryOne();
         } catch (GenericEntityException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunForMarketingPackagesCreationError",
-                    UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId, "errorString", e.getMessage()), locale));
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingProductionRunForMarketingPackagesCreationError",
+                    UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId, "errorString", e.getMessage()),
+                    locale));
         }
         if (orderItem == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunForMarketingPackagesOrderItemNotFound",
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingProductionRunForMarketingPackagesOrderItemNotFound",
                     UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId), locale));
         }
         if (orderItem.get("quantity") == null) {
-            Debug.logWarning("No quantity found for orderItem [" + orderItem + "], skipping production run of this marketing package", MODULE);
+            Debug.logWarning("No quantity found for orderItem [" + orderItem
+                    + "], skipping production run of this marketing package", MODULE);
             return ServiceUtil.returnSuccess();
         }
 
@@ -3125,7 +3473,8 @@ public class ProductionRunServices {
             if (tmpResults.get("availableToPromiseTotal") != null) {
                 existingAtp = (BigDecimal) tmpResults.get("availableToPromiseTotal");
             }
-            // if the order is immediately fulfilled, adjust the atp to compensate for it not reserved
+            // if the order is immediately fulfilled, adjust the atp to compensate for it
+            // not reserved
             if (isImmediatelyFulfilled) {
                 existingAtp = existingAtp.subtract(orderItem.getBigDecimal("quantity"));
             }
@@ -3133,11 +3482,14 @@ public class ProductionRunServices {
             if (Debug.verboseOn()) {
                 Debug.logVerbose("Order item [" + orderItem + "] Existing ATP = [" + existingAtp + "]", MODULE);
             }
-            // we only need to produce more marketing packages if there isn't enough in stock.
+            // we only need to produce more marketing packages if there isn't enough in
+            // stock.
             if (existingAtp.compareTo(ZERO) < 0) {
-                // how many should we produce?  If there already is some inventory, then just produce enough to bring ATP back up to zero.
+                // how many should we produce? If there already is some inventory, then just
+                // produce enough to bring ATP back up to zero.
                 BigDecimal qtyRequired = BigDecimal.ZERO.subtract(existingAtp);
-                // ok so that's how many we WANT to produce, but let's check how many we can actually produce based on the available components
+                // ok so that's how many we WANT to produce, but let's check how many we can
+                // actually produce based on the available components
                 Map<String, Object> serviceContext = new HashMap<>();
                 serviceContext.put("productId", orderItem.getString("productId"));
                 serviceContext.put("facilityId", facilityId);
@@ -3150,9 +3502,10 @@ public class ProductionRunServices {
 
                 BigDecimal qtyToProduce = qtyRequired.min(mktgPackagesAvailable);
                 /*
-                    Creating production run job for remaining quantity in created status
-                    This will handle cases like if production run job creates for partial quantities
-                     or in case of fully backordered scenario.
+                 * Creating production run job for remaining quantity in created status
+                 * This will handle cases like if production run job creates for partial
+                 * quantities
+                 * or in case of fully backordered scenario.
                  */
                 BigDecimal remainingQty = orderItem.getBigDecimal("quantity").subtract(qtyToProduce);
                 if (remainingQty.compareTo(ZERO) > 0) {
@@ -3175,13 +3528,16 @@ public class ProductionRunServices {
                         return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
                                 "ManufacturingProductionRunForMarketingPackagesCreationError",
                                 UtilMisc.toMap("orderId", orderId, "orderItemSeqId", orderItemSeqId,
-                                        "errorString", e.getMessage()), locale));
+                                        "errorString", e.getMessage()),
+                                locale));
                     }
                 }
 
                 if (qtyToProduce.compareTo(ZERO) > 0) {
                     if (Debug.verboseOn()) {
-                        Debug.logVerbose("Required quantity (all orders) = [" + qtyRequired + "] quantity to produce = [" + qtyToProduce + "]",
+                        Debug.logVerbose(
+                                "Required quantity (all orders) = [" + qtyRequired + "] quantity to produce = ["
+                                        + qtyToProduce + "]",
                                 MODULE);
                     }
 
@@ -3195,12 +3551,15 @@ public class ProductionRunServices {
                     result.put("productionRunId", productionRunId);
 
                     try {
-                        delegator.create("WorkOrderItemFulfillment", UtilMisc.toMap("workEffortId", productionRunId, "orderId", orderId,
-                                "orderItemSeqId", orderItemSeqId));
+                        delegator.create("WorkOrderItemFulfillment",
+                                UtilMisc.toMap("workEffortId", productionRunId, "orderId", orderId,
+                                        "orderItemSeqId", orderItemSeqId));
                     } catch (GenericEntityException e) {
                         return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                                "ManufacturingProductionRunForMarketingPackagesCreationError", UtilMisc.toMap("orderId", orderId, "orderItemSeqId",
-                                        orderItemSeqId, "errorString", e.getMessage()), locale));
+                                "ManufacturingProductionRunForMarketingPackagesCreationError",
+                                UtilMisc.toMap("orderId", orderId, "orderItemSeqId",
+                                        orderItemSeqId, "errorString", e.getMessage()),
+                                locale));
                     }
 
                     try {
@@ -3220,31 +3579,38 @@ public class ProductionRunServices {
                             return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                         }
                     } catch (GenericServiceException e) {
-                        return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                        return ServiceUtil.returnError(
+                                UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
                     }
 
-                    result.put(ModelService.SUCCESS_MESSAGE, UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
-                            UtilMisc.toMap("productionRunId", productionRunId), locale));
+                    result.put(ModelService.SUCCESS_MESSAGE,
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
+                                    UtilMisc.toMap("productionRunId", productionRunId), locale));
                     return result;
                 } else {
                     if (Debug.verboseOn()) {
-                        Debug.logVerbose("There are not enough components available to produce any marketing packages [" + orderItem.getString(
-                                "productId") + "]", MODULE);
+                        Debug.logVerbose("There are not enough components available to produce any marketing packages ["
+                                + orderItem.getString(
+                                        "productId")
+                                + "]", MODULE);
                     }
                     return ServiceUtil.returnSuccess();
                 }
             } else {
                 if (Debug.verboseOn()) {
-                    Debug.logVerbose("No marketing packages need to be produced - ATP is [" + existingAtp + "]", MODULE);
+                    Debug.logVerbose("No marketing packages need to be produced - ATP is [" + existingAtp + "]",
+                            MODULE);
                 }
                 return ServiceUtil.returnSuccess();
             }
         } catch (GenericServiceException e) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
         }
     }
 
-    public static Map<String, Object> createProductionRunsForOrder(DispatchContext dctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunsForOrder(DispatchContext dctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = dctx.getDelegator();
         LocalDispatcher dispatcher = dctx.getDispatcher();
@@ -3274,33 +3640,42 @@ public class ProductionRunServices {
             try {
                 GenericValue orderItem = null;
                 if (UtilValidate.isNotEmpty(shipGroupSeqId)) {
-                    orderItem = EntityQuery.use(delegator).from("OrderItemShipGroupAssoc").where("orderId", orderId, "orderItemSeqId",
-                            orderItemSeqId, "shipGroupSeqId", shipGroupSeqId).queryOne();
+                    orderItem = EntityQuery.use(delegator).from("OrderItemShipGroupAssoc")
+                            .where("orderId", orderId, "orderItemSeqId",
+                                    orderItemSeqId, "shipGroupSeqId", shipGroupSeqId)
+                            .queryOne();
                 } else {
-                    orderItem = EntityQuery.use(delegator).from("OrderItem").where("orderId", orderId, "orderItemSeqId", orderItemSeqId).queryOne();
+                    orderItem = EntityQuery.use(delegator).from("OrderItem")
+                            .where("orderId", orderId, "orderItemSeqId", orderItemSeqId).queryOne();
                 }
                 if (orderItem == null) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderErrorOrderItemNotFound", UtilMisc.toMap("orderId",
-                            orderId, "orderItemSeqId", ""), locale));
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderErrorOrderItemNotFound",
+                            UtilMisc.toMap("orderId",
+                                    orderId, "orderItemSeqId", ""),
+                            locale));
                 }
                 if (quantity != null) {
                     orderItem.set("quantity", quantity);
                 }
                 orderItems = UtilMisc.toList(orderItem);
             } catch (GenericEntityException gee) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderProblemsReadingOrderItemInformation", UtilMisc.toMap(
-                        "errorString", gee.getMessage()), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RES_ORDER, "OrderProblemsReadingOrderItemInformation", UtilMisc.toMap(
+                                "errorString", gee.getMessage()), locale));
             }
         } else {
             try {
                 orderItems = EntityQuery.use(delegator).from("OrderItem").where("orderId", orderId).queryList();
                 if (orderItems == null) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderErrorOrderItemNotFound", UtilMisc.toMap("orderId",
-                            orderId, "orderItemSeqId", ""), locale));
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderErrorOrderItemNotFound",
+                            UtilMisc.toMap("orderId",
+                                    orderId, "orderItemSeqId", ""),
+                            locale));
                 }
             } catch (GenericEntityException gee) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RES_ORDER, "OrderProblemsReadingOrderItemInformation", UtilMisc.toMap(
-                        "errorString", gee.getMessage()), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RES_ORDER, "OrderProblemsReadingOrderItemInformation", UtilMisc.toMap(
+                                "errorString", gee.getMessage()), locale));
             }
         }
         List<String> productionRuns = new LinkedList<>();
@@ -3339,50 +3714,64 @@ public class ProductionRunServices {
                 if (UtilValidate.isNotEmpty(shipGroupSeqId)) {
                     existingProductionRuns = EntityQuery.use(delegator).from("WorkAndOrderItemFulfillment")
                             .where(
-                                    EntityCondition.makeCondition("orderId", EntityOperator.EQUALS, orderItemOrShipGroupAssoc.get("orderId")),
-                                    EntityCondition.makeCondition("orderItemSeqId", EntityOperator.EQUALS, orderItemOrShipGroupAssoc.get(
-                                            "orderItemSeqId")),
-                                    EntityCondition.makeCondition("shipGroupSeqId", EntityOperator.EQUALS, orderItemOrShipGroupAssoc.get(
-                                            "shipGroupSeqId")),
-                                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_CANCELLED"))
+                                    EntityCondition.makeCondition("orderId", EntityOperator.EQUALS,
+                                            orderItemOrShipGroupAssoc.get("orderId")),
+                                    EntityCondition.makeCondition("orderItemSeqId", EntityOperator.EQUALS,
+                                            orderItemOrShipGroupAssoc.get(
+                                                    "orderItemSeqId")),
+                                    EntityCondition.makeCondition("shipGroupSeqId", EntityOperator.EQUALS,
+                                            orderItemOrShipGroupAssoc.get(
+                                                    "shipGroupSeqId")),
+                                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL,
+                                            "PRUN_CANCELLED"))
                             .cache().queryList();
                 } else {
                     existingProductionRuns = EntityQuery.use(delegator).from("WorkAndOrderItemFulfillment")
                             .where(
-                                    EntityCondition.makeCondition("orderId", EntityOperator.EQUALS, orderItemOrShipGroupAssoc.get("orderId")),
-                                    EntityCondition.makeCondition("orderItemSeqId", EntityOperator.EQUALS, orderItemOrShipGroupAssoc.get(
-                                            "orderItemSeqId")),
-                                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL, "PRUN_CANCELLED"))
+                                    EntityCondition.makeCondition("orderId", EntityOperator.EQUALS,
+                                            orderItemOrShipGroupAssoc.get("orderId")),
+                                    EntityCondition.makeCondition("orderItemSeqId", EntityOperator.EQUALS,
+                                            orderItemOrShipGroupAssoc.get(
+                                                    "orderItemSeqId")),
+                                    EntityCondition.makeCondition("currentStatusId", EntityOperator.NOT_EQUAL,
+                                            "PRUN_CANCELLED"))
                             .cache().queryList();
                 }
                 if (UtilValidate.isNotEmpty(existingProductionRuns)) {
-                    Debug.logWarning("Production Run for order item [" + orderItemOrShipGroupAssoc.getString("orderId") + "/"
-                            + orderItemOrShipGroupAssoc.getString("orderItemSeqId") + "] and ship group [" + shipGroupSeqId + "] already exists.",
+                    Debug.logWarning(
+                            "Production Run for order item [" + orderItemOrShipGroupAssoc.getString("orderId") + "/"
+                                    + orderItemOrShipGroupAssoc.getString("orderItemSeqId") + "] and ship group ["
+                                    + shipGroupSeqId + "] already exists.",
                             MODULE);
                     continue;
                 }
             } catch (GenericEntityException gee) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturinWorkOrderItemFulfillmentError", UtilMisc.toMap(
-                        "errorString", gee.getMessage()), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturinWorkOrderItemFulfillmentError", UtilMisc.toMap(
+                                "errorString", gee.getMessage()), locale));
             }
             try {
                 List<BOMNode> components = new LinkedList<>();
-                BOMTree tree = new BOMTree(productId, "MANUF_COMPONENT", fromDate, BOMTree.EXPLOSION_MANUFACTURING, delegator, dispatcher, userLogin);
+                BOMTree tree = new BOMTree(productId, "MANUF_COMPONENT", fromDate, BOMTree.EXPLOSION_MANUFACTURING,
+                        delegator, dispatcher, userLogin);
                 tree.setRootQuantity(quantity);
                 tree.setRootAmount(amount);
                 tree.print(components);
-                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, orderId, orderItem.getString("orderItemSeqId"),
+                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, orderId,
+                        orderItem.getString("orderItemSeqId"),
                         shipGroupSeqId, shipmentId, userLogin));
             } catch (GenericEntityException gee) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingBomErrorCreatingBillOfMaterialsTree",
-                        UtilMisc.toMap("errorString", gee.getMessage()), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingBomErrorCreatingBillOfMaterialsTree",
+                                UtilMisc.toMap("errorString", gee.getMessage()), locale));
             }
         }
         result.put("productionRuns", productionRuns);
         return result;
     }
 
-    public static Map<String, Object> createProductionRunsForProductBom(DispatchContext dctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> createProductionRunsForProductBom(DispatchContext dctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = dctx.getDelegator();
         LocalDispatcher dispatcher = dctx.getDispatcher();
@@ -3401,19 +3790,24 @@ public class ProductionRunServices {
         }
         try {
             List<BOMNode> components = new LinkedList<>();
-            BOMTree tree = new BOMTree(productId, "MANUF_COMPONENT", startDate, BOMTree.EXPLOSION_MANUFACTURING, delegator, dispatcher, userLogin);
+            BOMTree tree = new BOMTree(productId, "MANUF_COMPONENT", startDate, BOMTree.EXPLOSION_MANUFACTURING,
+                    delegator, dispatcher, userLogin);
             tree.setRootQuantity(quantity);
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
-            workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId, null, null, null, null,
+            workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
+                    null, null, null, null,
                     userLogin);
         } catch (GenericEntityException gee) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingBomErrorCreatingBillOfMaterialsTree", UtilMisc.toMap(
-                    "errorString", gee.getMessage()), locale));
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingBomErrorCreatingBillOfMaterialsTree", UtilMisc.toMap(
+                            "errorString", gee.getMessage()),
+                    locale));
         }
         if (workEffortId == null) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
-                    UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
+                            UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);
@@ -3422,13 +3816,16 @@ public class ProductionRunServices {
     }
 
     /**
-     * Quick runs a ProductionRun task to the completed status, also issuing components
+     * Quick runs a ProductionRun task to the completed status, also issuing
+     * components
      * if necessary.
+     *
      * @param ctx     The DispatchContext that this service is operating in.
      * @param context Map containing the input parameters.
      * @return Map with the result of the service, the output parameters.
      */
-    public static Map<String, Object> quickRunProductionRunTask(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> quickRunProductionRunTask(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = ServiceUtil.returnSuccess();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -3455,8 +3852,9 @@ public class ProductionRunServices {
                 }
                 currentStatusId = (String) serviceResult.get("newStatusId");
                 if (currentStatusId.equals(prevStatusId)) {
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToProgressTaskStatus",
-                            UtilMisc.toMap("prevStatusId", prevStatusId, "taskId", taskId), locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunUnableToProgressTaskStatus",
+                                    UtilMisc.toMap("prevStatusId", prevStatusId, "taskId", taskId), locale));
                 } else {
                     prevStatusId = currentStatusId;
                 }
@@ -3464,10 +3862,12 @@ public class ProductionRunServices {
             }
         } catch (GenericEntityException e) {
             Debug.logError(e, "Problem accessing the WorkEffort entity", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the changeProductionRunTaskStatus service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
         }
         return result;
     }
@@ -3475,11 +3875,13 @@ public class ProductionRunServices {
     /**
      * Quick runs all the tasks of a ProductionRun to the completed status,
      * also issuing components if necessary.
+     *
      * @param ctx     The DispatchContext that this service is operating in.
      * @param context Map containing the input parameters.
      * @return Map with the result of the service, the output parameters.
      */
-    public static Map<String, Object> quickRunAllProductionRunTasks(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> quickRunAllProductionRunTasks(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = ServiceUtil.returnSuccess();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -3490,7 +3892,8 @@ public class ProductionRunServices {
 
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         GenericValue oneTask = null;
@@ -3509,13 +3912,15 @@ public class ProductionRunServices {
                 }
             } catch (GenericServiceException e) {
                 Debug.logError(e, "Problem calling the quickRunProductionRunTask service", MODULE);
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
             }
         }
         return result;
     }
 
-    public static Map<String, Object> quickStartAllProductionRunTasks(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> quickStartAllProductionRunTasks(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = ServiceUtil.returnSuccess();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -3526,7 +3931,8 @@ public class ProductionRunServices {
 
         ProductionRun productionRun = new ProductionRun(productionRunId, delegator, dispatcher);
         if (!productionRun.exist()) {
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotExists", locale));
         }
         List<GenericValue> tasks = productionRun.getProductionRunRoutingTasks();
         GenericValue oneTask = null;
@@ -3538,18 +3944,21 @@ public class ProductionRunServices {
                     || "PRUN_SCHEDULED".equals(oneTask.getString("currentStatusId"))
                     || "PRUN_DOC_PRINTED".equals(oneTask.getString("currentStatusId"))) {
                 try {
-                    Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productionRunId", productionRunId,
+                    Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productionRunId",
+                            productionRunId,
                             "workEffortId", taskId);
                     serviceContext.put("statusId", "PRUN_RUNNING");
                     serviceContext.put("issueAllComponents", Boolean.FALSE);
                     serviceContext.put("userLogin", userLogin);
-                    Map<String, Object> serviceResult = dispatcher.runSync("changeProductionRunTaskStatus", serviceContext);
+                    Map<String, Object> serviceResult = dispatcher.runSync("changeProductionRunTaskStatus",
+                            serviceContext);
                     if (ServiceUtil.isError(serviceResult)) {
                         return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
                     }
                 } catch (GenericServiceException e) {
                     Debug.logError(e, "Problem calling the changeProductionRunTaskStatus service", MODULE);
-                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+                    return ServiceUtil.returnError(
+                            UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
                 }
             }
         }
@@ -3559,11 +3968,13 @@ public class ProductionRunServices {
     /**
      * Quick moves a ProductionRun to the passed in status, performing all
      * the needed tasks in the way.
+     *
      * @param ctx     The DispatchContext that this service is operating in.
      * @param context Map containing the input parameters.
      * @return Map with the result of the service, the output parameters.
      */
-    public static Map<String, Object> quickChangeProductionRunStatus(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> quickChangeProductionRunStatus(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = ServiceUtil.returnSuccess();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         Locale locale = (Locale) context.get("locale");
@@ -3634,7 +4045,8 @@ public class ProductionRunServices {
             }
         } catch (GenericServiceException e) {
             Debug.logError(e, "Problem calling the changeProductionRunStatus service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
+            return ServiceUtil.returnError(
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunStatusNotChanged", locale));
         }
         return result;
     }
@@ -3642,11 +4054,13 @@ public class ProductionRunServices {
     /**
      * Given a productId and an optional date, returns the total qty
      * of productId reserved by production runs.
+     *
      * @param ctx     The DispatchContext that this service is operating in.
      * @param context Map containing the input parameters.
      * @return Map with the result of the service, the output parameters.
      */
-    public static Map<String, Object> getProductionRunTotResQty(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> getProductionRunTotResQty(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = ServiceUtil.returnSuccess();
         Delegator delegator = ctx.getDelegator();
         Locale locale = (Locale) context.get("locale");
@@ -3660,16 +4074,24 @@ public class ProductionRunServices {
         try {
             List<EntityCondition> findOutgoingProductionRunsConds = new LinkedList<>();
 
-            findOutgoingProductionRunsConds.add(EntityCondition.makeCondition("productId", EntityOperator.EQUALS, productId));
-            findOutgoingProductionRunsConds.add(EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "WEGS_CREATED"));
-            findOutgoingProductionRunsConds.add(EntityCondition.makeCondition("estimatedStartDate", EntityOperator.LESS_THAN_EQUAL_TO, startDate));
+            findOutgoingProductionRunsConds
+                    .add(EntityCondition.makeCondition("productId", EntityOperator.EQUALS, productId));
+            findOutgoingProductionRunsConds
+                    .add(EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "WEGS_CREATED"));
+            findOutgoingProductionRunsConds.add(
+                    EntityCondition.makeCondition("estimatedStartDate", EntityOperator.LESS_THAN_EQUAL_TO, startDate));
 
             List<EntityCondition> findOutgoingProductionRunsStatusConds = new LinkedList<>();
-            findOutgoingProductionRunsStatusConds.add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_CREATED"));
-            findOutgoingProductionRunsStatusConds.add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_SCHEDULED"));
-            findOutgoingProductionRunsStatusConds.add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_DOC_PRINTED"));
-            findOutgoingProductionRunsStatusConds.add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_RUNNING"));
-            findOutgoingProductionRunsConds.add(EntityCondition.makeCondition(findOutgoingProductionRunsStatusConds, EntityOperator.OR));
+            findOutgoingProductionRunsStatusConds
+                    .add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_CREATED"));
+            findOutgoingProductionRunsStatusConds
+                    .add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_SCHEDULED"));
+            findOutgoingProductionRunsStatusConds
+                    .add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_DOC_PRINTED"));
+            findOutgoingProductionRunsStatusConds
+                    .add(EntityCondition.makeCondition("currentStatusId", EntityOperator.EQUALS, "PRUN_RUNNING"));
+            findOutgoingProductionRunsConds
+                    .add(EntityCondition.makeCondition(findOutgoingProductionRunsStatusConds, EntityOperator.OR));
 
             List<GenericValue> outgoingProductionRuns = EntityQuery.use(delegator).from("WorkEffortAndGoods")
                     .where(findOutgoingProductionRunsConds)
@@ -3685,13 +4107,15 @@ public class ProductionRunServices {
             }
         } catch (GenericEntityException e) {
             Debug.logError(e, "Problem calling the getProductionRunTotResQty service", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionResQtyCalc", locale));
+            return ServiceUtil
+                    .returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionResQtyCalc", locale));
         }
         result.put("reservedQuantity", totQty);
         return result;
     }
 
-    public static Map<String, Object> checkDecomposeInventoryItem(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> checkDecomposeInventoryItem(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
         GenericValue userLogin = (GenericValue) context.get("userLogin");
@@ -3699,20 +4123,25 @@ public class ProductionRunServices {
         Locale locale = (Locale) context.get("locale");
         Map<String, Object> serviceResult = new HashMap<>();
         try {
-            GenericValue inventoryItem = EntityQuery.use(delegator).from("InventoryItem").where("inventoryItemId", inventoryItemId).queryOne();
+            GenericValue inventoryItem = EntityQuery.use(delegator).from("InventoryItem")
+                    .where("inventoryItemId", inventoryItemId).queryOne();
             if (inventoryItem == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RES_PRODUCT, "ProductInventoryItemNotFound", UtilMisc.toMap(
-                        "inventoryItemId", inventoryItemId), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RES_PRODUCT, "ProductInventoryItemNotFound", UtilMisc.toMap(
+                                "inventoryItemId", inventoryItemId), locale));
             }
-            if (inventoryItem.get("availableToPromiseTotal") != null && inventoryItem.getBigDecimal("availableToPromiseTotal").compareTo(ZERO) <= 0) {
+            if (inventoryItem.get("availableToPromiseTotal") != null
+                    && inventoryItem.getBigDecimal("availableToPromiseTotal").compareTo(ZERO) <= 0) {
                 return ServiceUtil.returnSuccess();
             }
             GenericValue product = inventoryItem.getRelatedOne("Product", false);
             if (product == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RES_PRODUCT, "ProductProductNotFound", locale) + " " + inventoryItem.get(
-                        "productId"));
+                return ServiceUtil.returnError(UtilProperties.getMessage(RES_PRODUCT, "ProductProductNotFound", locale)
+                        + " " + inventoryItem.get(
+                                "productId"));
             }
-            if (EntityTypeUtil.hasParentType(delegator, "ProductType", "productTypeId", product.getString("productTypeId"), "parentTypeId",
+            if (EntityTypeUtil.hasParentType(delegator, "ProductType", "productTypeId",
+                    product.getString("productTypeId"), "parentTypeId",
                     "MARKETING_PKG_AUTO")) {
                 Map<String, Object> serviceContext = UtilMisc.toMap("inventoryItemId", inventoryItemId,
                         "userLogin", userLogin);
@@ -3731,7 +4160,8 @@ public class ProductionRunServices {
         return ServiceUtil.returnSuccess();
     }
 
-    public static Map<String, Object> decomposeInventoryItem(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> decomposeInventoryItem(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Map<String, Object> result = new HashMap<>();
         Delegator delegator = ctx.getDelegator();
         LocalDispatcher dispatcher = ctx.getDispatcher();
@@ -3746,15 +4176,17 @@ public class ProductionRunServices {
             GenericValue inventoryItem = EntityQuery.use(delegator).from("InventoryItem")
                     .where("inventoryItemId", inventoryItemId).queryOne();
             if (inventoryItem == null) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCannotDecomposingInventoryItem",
-                        UtilMisc.toMap("inventoryItemId", inventoryItemId), locale));
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCannotDecomposingInventoryItem",
+                                UtilMisc.toMap("inventoryItemId", inventoryItemId), locale));
             }
             // the work effort (disassemble order) is created
             Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("workEffortTypeId", "TASK",
                     "workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN",
                     "currentStatusId", "CAL_COMPLETED");
             serviceContext.put("workEffortName",
-                    "Decomposing product [" + inventoryItem.getString("productId") + "] inventory item [" + inventoryItem.getString("inventoryItemId")
+                    "Decomposing product [" + inventoryItem.getString("productId") + "] inventory item ["
+                            + inventoryItem.getString("inventoryItemId")
                             + "]");
             serviceContext.put("facilityId", inventoryItem.getString("facilityId"));
             serviceContext.put("estimatedStartDate", now);
@@ -3778,12 +4210,16 @@ public class ProductionRunServices {
             BigDecimal issuedQuantity = (BigDecimal) serviceResult.get("quantityIssued");
             if (issuedQuantity.compareTo(ZERO) == 0) {
                 return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                        "ManufacturingProductionRunCannotDecomposingInventoryItemNoMarketingPackagesFound", UtilMisc.toMap("inventoryItemId",
-                                inventoryItem.getString("inventoryItemId")), locale));
+                        "ManufacturingProductionRunCannotDecomposingInventoryItemNoMarketingPackagesFound",
+                        UtilMisc.toMap("inventoryItemId",
+                                inventoryItem.getString("inventoryItemId")),
+                        locale));
             }
-            // get the package's unit cost to compute a cost coefficient ratio which is the marketing package's actual unit cost divided by its
+            // get the package's unit cost to compute a cost coefficient ratio which is the
+            // marketing package's actual unit cost divided by its
             // standard cost
-            // this ratio will be used to determine the cost of the marketing package components when they are returned to inventory
+            // this ratio will be used to determine the cost of the marketing package
+            // components when they are returned to inventory
             serviceContext.clear();
             serviceContext = UtilMisc.toMap("productId", inventoryItem.getString("productId"),
                     "currencyUomId", inventoryItem.getString("currencyUomId"),
@@ -3797,7 +4233,8 @@ public class ProductionRunServices {
             BigDecimal inventoryItemCost = inventoryItem.getBigDecimal("unitCost");
             BigDecimal costCoefficient = null;
             if (packageCost == null || packageCost.compareTo(ZERO) == 0 || inventoryItemCost == null) {
-                // if the actual cost of the item (marketing package) that we are decomposing is not available, or
+                // if the actual cost of the item (marketing package) that we are decomposing is
+                // not available, or
                 // if the standard cost of the marketing package is not available then
                 // the cost coefficient ratio is set to 1.0:
                 // this means that the unit costs of the inventory items of the components
@@ -3819,8 +4256,10 @@ public class ProductionRunServices {
             List<Map<String, Object>> components = UtilGenerics.cast(serviceResult.get("componentsMap"));
             if (UtilValidate.isEmpty(components)) {
                 return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                        "ManufacturingProductionRunCannotDecomposingInventoryItemNoComponentsFound", UtilMisc.toMap("productId",
-                                inventoryItem.getString("productId")), locale));
+                        "ManufacturingProductionRunCannotDecomposingInventoryItemNoComponentsFound",
+                        UtilMisc.toMap("productId",
+                                inventoryItem.getString("productId")),
+                        locale));
             }
             for (Map<String, Object> component : components) {
                 // get the component's standard cost
@@ -3835,7 +4274,8 @@ public class ProductionRunServices {
                 }
                 BigDecimal componentCost = (BigDecimal) serviceResult.get("productCost");
 
-                // return the component to inventory at its standard cost multiplied by the cost coefficient from above
+                // return the component to inventory at its standard cost multiplied by the cost
+                // coefficient from above
                 BigDecimal componentInventoryItemCost = costCoefficient.multiply(componentCost);
                 serviceContext.clear();
                 serviceContext = UtilMisc.toMap("productId", ((GenericValue) component.get("product")).getString("productId"),
@@ -3860,7 +4300,8 @@ public class ProductionRunServices {
         return result;
     }
 
-    public static Map<String, Object> setEstimatedDeliveryDates(DispatchContext ctx, Map<String, ? extends Object> context) {
+    public static Map<String, Object> setEstimatedDeliveryDates(DispatchContext ctx,
+            Map<String, ? extends Object> context) {
         Delegator delegator = ctx.getDelegator();
         Timestamp now = UtilDateTime.nowTimestamp();
         Locale locale = (Locale) context.get("locale");
@@ -3920,14 +4361,18 @@ public class ProductionRunServices {
                 if (!newOrderId.equals(orderId)) {
                     orderDeliverySchedule = null;
                     orderId = newOrderId;
-                    orderDeliverySchedule = EntityQuery.use(delegator).from("OrderDeliverySchedule").where("orderId", orderId, "orderItemSeqId",
-                            "_NA_").queryOne();
+                    orderDeliverySchedule = EntityQuery.use(delegator).from("OrderDeliverySchedule")
+                            .where("orderId", orderId, "orderItemSeqId",
+                                    "_NA_")
+                            .queryOne();
                 }
                 String productId = genericResult.getString("productId");
                 BigDecimal orderQuantity = genericResult.getBigDecimal("quantity");
                 GenericValue orderItemDeliverySchedule = null;
-                orderItemDeliverySchedule = EntityQuery.use(delegator).from("OrderDeliverySchedule").where("orderId", orderId, "orderItemSeqId",
-                        genericResult.getString("orderItemSeqId")).queryOne();
+                orderItemDeliverySchedule = EntityQuery.use(delegator).from("OrderDeliverySchedule")
+                        .where("orderId", orderId, "orderItemSeqId",
+                                genericResult.getString("orderItemSeqId"))
+                        .queryOne();
                 Timestamp estimatedShipDate = null;
                 if (orderItemDeliverySchedule != null && orderItemDeliverySchedule.get("estimatedReadyDate") != null) {
                     estimatedShipDate = orderItemDeliverySchedule.getTimestamp("estimatedReadyDate");
@@ -3955,12 +4400,15 @@ public class ProductionRunServices {
 
             // backorders
             List<EntityCondition> backordersCondList = new LinkedList<>();
-            backordersCondList.add(EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.NOT_EQUAL, null));
-            backordersCondList.add(EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.GREATER_THAN, BigDecimal.ZERO));
+            backordersCondList
+                    .add(EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.NOT_EQUAL, null));
+            backordersCondList.add(EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.GREATER_THAN,
+                    BigDecimal.ZERO));
 
             List<GenericValue> backorders = EntityQuery.use(delegator).from("OrderItemAndShipGrpInvResAndItem")
                     .where(EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.NOT_EQUAL, null),
-                            EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.GREATER_THAN, BigDecimal.ZERO))
+                            EntityCondition.makeCondition("quantityNotAvailable", EntityOperator.GREATER_THAN,
+                                    BigDecimal.ZERO))
                     .orderBy("shipBeforeDate").queryList();
             for (GenericValue genericResult : backorders) {
                 String productId = genericResult.getString("productId");
@@ -4010,7 +4458,8 @@ public class ProductionRunServices {
             }
         } catch (GenericEntityException e) {
             Debug.logError(e, "Error", MODULE);
-            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunErrorRunningSetEstimatedDeliveryDates",
+            return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                    "ManufacturingProductionRunErrorRunningSetEstimatedDeliveryDates",
                     locale));
         }
         return ServiceUtil.returnSuccess();
