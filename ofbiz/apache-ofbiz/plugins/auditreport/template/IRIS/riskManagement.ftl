@@ -185,7 +185,7 @@ under the License.
     border: 1px solid #aaa;
     border-radius: 4px;
     padding: 4px;
-    width: 100%;
+    width: 70%;
     font-size: 1.4rem;
   }
 
@@ -196,7 +196,7 @@ under the License.
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 2rem;
+    font-size: 1.4rem;
     transition: background 0.3s ease;
   }
 
