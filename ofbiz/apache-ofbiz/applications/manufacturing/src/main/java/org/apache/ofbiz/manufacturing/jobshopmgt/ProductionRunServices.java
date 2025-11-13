@@ -21,6 +21,7 @@ package org.apache.ofbiz.manufacturing.jobshopmgt;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -218,6 +219,9 @@ public class ProductionRunServices {
         GenericValue routing = null;
         GenericValue product = null;
         List<GenericValue> routingTaskAssocs = null;
+        if (userConfirmed == null) {
+            userConfirmed = false;
+        }
         try {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
@@ -339,6 +343,8 @@ public class ProductionRunServices {
 
         // Multi creation (like clone) ProductionRunTask and GoodAssoc
         boolean first = true;
+        List<Map<String, Object>> machineConflicts = new ArrayList<>();
+        List<GenericValue> reservationsToCreate = new ArrayList<>();
         for (GenericValue routingTaskAssoc : routingTaskAssocs) {
             if (EntityUtil.isValueActive(routingTaskAssoc, startDate)) {
                 GenericValue routingTask = null;
@@ -389,14 +395,13 @@ public class ProductionRunServices {
                         // Compare requested vs available time
                         if (machineFreeFrom.after(startDate) && !userConfirmed) {
                             // Machine busy longer → suggest subcontract or alternate
-                            String message = "Machine " + machineId + " is still busy until " + machineFreeFrom
-                                     + ". This may delay production. Would you like to move this task to a subcontractor or another machine?";
-                            Map<String, Object> warning = ServiceUtil.returnError(message);
-                            warning.put("machineId", machineId);
-                            warning.put("availableFrom", machineFreeFrom);
-                            warning.put("suggestion", "SUBCONTRACT");
-                            return warning;
-
+                            Map<String, Object> warning = UtilMisc.toMap(
+                                    "machineId", machineId,
+                                    "availableFrom", machineFreeFrom,
+                                    "suggestion", "SUBCONTRACT",
+                                    "message", "Machine " + machineId + " busy until " + machineFreeFrom);
+                            machineConflicts.add(warning);
+                            continue;
                         } else if (machineFreeFrom.after(startDate) && userConfirmed) {
                             boolean available = false;
                             Timestamp adjustedStart = startDate;
@@ -465,15 +470,8 @@ public class ProductionRunServices {
                     reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
                     reservation.set("statusId", "MACH_RSRV_CREATED");
 
-                    try {
-                        delegator.create(reservation);
-                    } catch (GenericEntityException e) {
-                        Debug.logError(e, MODULE);
-                        return ServiceUtil.returnError(UtilProperties.getMessage(
-                                RESOURCE, "OrderOrderPaymentGatewayResponseCannotBeCreated", locale));
-                    }
+                    reservationsToCreate.add(reservation);
                 }
-
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
                 serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
@@ -573,13 +571,33 @@ public class ProductionRunServices {
                 startDate = endDate;
                 if (deliveryDate != null && startDate.after(deliveryDate)) {
                     String message = "Production schedule exceeds delivery date (" + deliveryDate
-                            + "). Cannot deliver this order on time.";
+                            + "). Sub Contracting or Over Time is recommended."
+                            + "Since the Delivery Date is" + deliveryDate;
                     Debug.logError(message, MODULE);
                     return ServiceUtil.returnError(message);
                 }
             }
         }
-
+        Debug.logInfo("reservation" + machineConflicts, MODULE);
+        Debug.logInfo("reservation" + reservationsToCreate, MODULE);
+        if (UtilValidate.isNotEmpty(machineConflicts)) {
+            StringBuilder combinedMessage = new StringBuilder("Machine conflicts detected:");
+            for (Map<String, Object> conflict : machineConflicts) {
+                combinedMessage.append("- ")
+                        .append(conflict.get("message"));
+            }
+            Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
+            finalError.put("conflicts", machineConflicts);
+            return finalError;
+        }
+        try {
+            for (GenericValue r : reservationsToCreate) {
+                delegator.create(r);
+            }
+        } catch (GenericEntityException e) {
+            Debug.logError(e, MODULE);
+            return ServiceUtil.returnError("Error creating reservations: " + e.getMessage());
+        }
         // update the estimatedCompletionDate field for the productionRun
         serviceContext.clear();
         serviceContext.put("workEffortId", productionRunId);
