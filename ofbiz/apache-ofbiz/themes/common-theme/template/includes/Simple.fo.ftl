@@ -60,7 +60,7 @@ under the License.
                 </#if>
               </fo:block>
             </fo:table-cell>
-            <fo:table-cell >
+          <!--  <fo:table-cell >
               <#-- The title of the report -->
               <#if ender?has_content>
               <fo:block text-align="end">
@@ -127,7 +127,7 @@ under the License.
                   </fo:list-item>
                 </fo:list-block>
               </#if>
-            </fo:table-cell>
+            </fo:table-cell> -->
           </fo:table-row>
         </fo:table-body>
       </fo:table>

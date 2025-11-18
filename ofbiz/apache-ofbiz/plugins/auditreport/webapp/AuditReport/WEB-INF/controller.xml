@@ -242,6 +242,42 @@ under the License.
         <response name="success" type="view" value="ChangeControlReport"/>
         <response name="error" type="view" value="ChangeControlReport"/>
     </request-map>
+    <request-map uri="ChangeRegister">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ChangeRegister"/>
+        <response name="error" type="view" value="ChangeRegister"/>
+    </request-map>
+     <request-map uri="CreateChangeRegisterDoc">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="CreateChangeRegisterDoc"/>
+        <response name="error" type="view" value="CreateChangeRegisterDoc"/>
+    </request-map>
+    <request-map uri="ViewChangeRegister">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewChangeRegister"/>
+        <response name="error" type="view" value="ViewChangeRegister"/>
+    </request-map>
+    <request-map uri="ChangeRegisterReport">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ChangeRegisterReport"/>
+        <response name="error" type="view" value="ChangeRegisterReport"/>
+    </request-map>
+    <request-map uri="createChangeRegister">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createChangeRegister"/>
+            <response name="success" type="view" value="CreateChangeRegisterDoc"/>
+            <response name="error" type="view" value="CreateChangeRegisterDoc"/>
+    </request-map>       
     <!-- Audit AS9100 and ISO9100-->
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
@@ -329,5 +365,9 @@ under the License.
     <view-map name="CreateChangeMatrixDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateChangeMatrixDoc"/>
     <view-map name="ViewChangeControl" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeControl"/>
     <view-map name="ChangeControlReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeControlReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="ChangeRegister" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeRegisterSearch" />
+    <view-map name="CreateChangeRegisterDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateChangeRegisterDoc"/>
+    <view-map name="ViewChangeRegister" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeRegister"/>
+    <view-map name="ChangeRegisterReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeRegisterReport" content-type="application/pdf" encoding="none"/>
 
 </site-conf>

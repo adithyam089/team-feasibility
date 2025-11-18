@@ -547,6 +547,12 @@
             </condition>
             <link target="ControlMatrix"/>
         </menu-item>
+        <menu-item name="changeRegister" title="Change Management Register" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="ChangeRegister"/>
+        </menu-item>        
         <menu-item name="typeExtend" title="8.4.2 Type and extend of control of external provision" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
