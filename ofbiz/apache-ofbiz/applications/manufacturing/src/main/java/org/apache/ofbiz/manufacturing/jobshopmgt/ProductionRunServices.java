@@ -3831,7 +3831,6 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
-        
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);
         result.put("productionRunId", workEffortId);
