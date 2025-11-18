@@ -68,7 +68,7 @@ under the License.
                 <option key="Y" description="${uiLabelMap.CommonYes}"/>
             </drop-down>
         </field>
-         <field name="userConfirmed" title="Fixed On Machine Free Time">
+         <field name="userConfirmed" title="Based On Machine Free Time">
             <drop-down allow-empty="false">
                 <option key="false" description="${uiLabelMap.CommonNo}"/>
                 <option key="true" description="${uiLabelMap.CommonYes}"/>

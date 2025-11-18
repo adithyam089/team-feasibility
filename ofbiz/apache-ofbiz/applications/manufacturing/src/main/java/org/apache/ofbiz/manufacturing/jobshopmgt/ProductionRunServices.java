@@ -583,6 +583,7 @@ public class ProductionRunServices {
                 combinedMessage.append("- ")
                         .append(conflict.get("message"));
             }
+            combinedMessage.append("will you go for SubContract or fix this production on machine available time");
             Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
             finalError.put("conflicts", machineConflicts);
             return finalError;
