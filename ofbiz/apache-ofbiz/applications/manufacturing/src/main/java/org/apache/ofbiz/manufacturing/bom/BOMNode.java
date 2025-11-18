@@ -559,6 +559,7 @@ public class BOMNode {
             throws GenericEntityException {
         String productionRunId = null;
         Timestamp endDate = null;
+        List<String> errors = new LinkedList<>();
         if (isManufactured(ignoreSupplierProducts)) {
             BOMNode oneChildNode = null;
             List<String> childProductionRuns = new LinkedList<>();
@@ -621,6 +622,7 @@ public class BOMNode {
                 if (ServiceUtil.isError(serviceResult)) {
                     String errorMessage = ServiceUtil.getErrorMessage(serviceResult);
                     Debug.logError(errorMessage, MODULE);
+                    errors.add(errorMessage);
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");
                 endDate = (Timestamp) serviceResult.get("estimatedCompletionDate");
@@ -642,7 +644,7 @@ public class BOMNode {
                 Debug.logError(e, "Problem calling the getManufacturingComponents service", MODULE);
             }
         }
-        return UtilMisc.toMap("productionRunId", productionRunId, "endDate", endDate);
+        return UtilMisc.toMap("productionRunId", productionRunId, "endDate", endDate, "errors", errors);
     }
 
     /**

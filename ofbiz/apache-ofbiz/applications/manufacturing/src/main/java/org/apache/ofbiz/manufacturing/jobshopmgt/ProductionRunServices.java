@@ -3816,6 +3816,10 @@ public class ProductionRunServices {
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
                     null, null, null, null,
                     userLogin);
+            List<String> errors = UtilGenerics.cast(result.get("errors"));
+            if (UtilValidate.isNotEmpty(errors)) {
+                return ServiceUtil.returnError(String.join("\n", errors));
+            }
         } catch (GenericEntityException gee) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
                     "ManufacturingBomErrorCreatingBillOfMaterialsTree", UtilMisc.toMap(
@@ -3827,6 +3831,7 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
+        
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);
         result.put("productionRunId", workEffortId);
