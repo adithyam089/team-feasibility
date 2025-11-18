@@ -219,9 +219,6 @@ public class ProductionRunServices {
         GenericValue routing = null;
         GenericValue product = null;
         List<GenericValue> routingTaskAssocs = null;
-        if (userConfirmed == null) {
-            userConfirmed = false;
-        }
         try {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
@@ -3775,8 +3772,8 @@ public class ProductionRunServices {
                 tree.setRootQuantity(quantity);
                 tree.setRootAmount(amount);
                 tree.print(components);
-                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, orderId,
-                        orderItem.getString("orderItemSeqId"),
+                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null,
+                        orderId, orderItem.getString("orderItemSeqId"),
                         shipGroupSeqId, shipmentId, userLogin));
             } catch (GenericEntityException gee) {
                 return ServiceUtil.returnError(
@@ -3803,6 +3800,7 @@ public class ProductionRunServices {
         String description = (String) context.get("description");
         String routingId = (String) context.get("routingId");
         String workEffortId = null;
+        Boolean userConfirmed = (Boolean) context.get("userConfirmed");
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
@@ -3814,7 +3812,7 @@ public class ProductionRunServices {
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
-                    null, null, null, null,
+                    userConfirmed,null, null, null, null,
                     userLogin);
             List<String> errors = UtilGenerics.cast(result.get("errors"));
             if (UtilValidate.isNotEmpty(errors)) {

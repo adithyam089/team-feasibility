@@ -555,7 +555,7 @@ public class BOMNode {
      * @throws GenericEntityException the generic entity exception
      */
     public Map<String, Object> createManufacturingOrder(String facilityId, Date date, String workEffortName, String description, String routingId,
-            String orderId, String orderItemSeqId, String shipGroupSeqId, String shipmentId, boolean useSubstitute, boolean ignoreSupplierProducts)
+            String orderId,Boolean userConfirmed, String orderItemSeqId, String shipGroupSeqId, String shipmentId, boolean useSubstitute, boolean ignoreSupplierProducts)
             throws GenericEntityException {
         String productionRunId = null;
         Timestamp endDate = null;
@@ -568,7 +568,7 @@ public class BOMNode {
                 oneChildNode = childrenNode;
                 if (oneChildNode != null) {
                     Map<String, Object> tmpResult = oneChildNode.createManufacturingOrder(facilityId, date, null, null, null,
-                            null, null, shipGroupSeqId, shipmentId, false, false);
+                            null, userConfirmed, null, shipGroupSeqId, shipmentId, false, false);
                     String childProductionRunId = (String) tmpResult.get("productionRunId");
                     Timestamp childEndDate = (Timestamp) tmpResult.get("endDate");
                     if (maxEndDate == null) {
@@ -604,6 +604,9 @@ public class BOMNode {
             }
             if (UtilValidate.isNotEmpty(routingId)) {
                 serviceContext.put("routingId", routingId);
+            }
+            if (UtilValidate.isNotEmpty(userConfirmed)) {
+                serviceContext.put("userConfirmed", userConfirmed);
             }
             if (UtilValidate.isNotEmpty(shipmentId) && UtilValidate.isEmpty(workEffortName)) {
                 serviceContext.put("workEffortName", "SP_" + shipmentId + "_" + serviceContext.get("productId"));
