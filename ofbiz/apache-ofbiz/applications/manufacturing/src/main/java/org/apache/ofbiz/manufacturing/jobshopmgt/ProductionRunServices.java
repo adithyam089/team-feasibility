@@ -3812,7 +3812,7 @@ public class ProductionRunServices {
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
-                    userConfirmed,null, null, null, null,
+                    userConfirmed, null, null, null, null,
                     userLogin);
             List<String> errors = UtilGenerics.cast(result.get("errors"));
             if (UtilValidate.isNotEmpty(errors)) {
