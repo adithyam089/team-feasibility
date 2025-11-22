@@ -196,23 +196,26 @@ def saveMRM() {
 
 def processQmsKpi = { entityName ->
 
-    def pattern = ~/^(.+?)_(\d+)$/   // parameter_monthNo
-    logInfo("partiesDetails",partiesDetails)
+    // pattern supports bracket style: scheduleVsDelivery[0]
+    def pattern = ~/^(.+?)\[(\d+)\]$/
+
+    logInfo("partiesDetails=" + partiesDetails)
+
     partiesDetails.each { key, value ->
+
         def m = (key =~ pattern)
         if (m) {
-
             def paramName = m[0][1]
-            def monthNo = Integer.parseInt(m[0][2])
-            def val = normalize(value)
+            def monthNo   = Integer.parseInt(m[0][2]) + 1  // optional: convert 0-based => 1-based
+            def val       = normalize(value)
 
             if (val) {
                 delegator.create(entityName, [
-                        kpiId        : nextId(entityName),
-                        mrmId        : header.mrmId,
-                        parameterName: paramName,
-                        monthNo      : monthNo,
-                        value        : val
+                        kpiId         : nextId(entityName),
+                        mrmId         : header.mrmId,
+                        parameterName : paramName,
+                        monthNo       : monthNo,
+                        value         : val
                 ])
             }
         }

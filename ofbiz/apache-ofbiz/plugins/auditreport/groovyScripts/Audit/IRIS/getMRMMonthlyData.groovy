@@ -84,7 +84,8 @@ import java.math.BigDecimal
         // find shipment for order
         def shipment = EntityUtil.getFirst(delegator.findByAnd("Shipment", [primaryOrderId: oi.orderId], null, false))
         if (!shipment) return
-        def actualTs = shipment.actualDeliveryDate ?: shipment.lastModifiedDate
+        if (shipment.statusId != "SHIPMENT_DELIVERED") return
+        def actualTs = shipment.lastModifiedDate
         if (!actualTs) return
 
         buckets[idx].total = buckets[idx].total + 1
