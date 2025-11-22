@@ -277,7 +277,37 @@ under the License.
             <event type="service" path="" invoke="createChangeRegister"/>
             <response name="success" type="view" value="CreateChangeRegisterDoc"/>
             <response name="error" type="view" value="CreateChangeRegisterDoc"/>
-    </request-map>       
+    </request-map>
+        <request-map uri="MRMMinutesSearch">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="MRMMinutesSearch"/>
+        <response name="error" type="view" value="MRMMinutesSearch"/>
+    </request-map> 
+    <request-map uri="createMRMMinutes">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <!--<event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy"/>-->
+        <response name="success" type="view" value="createMRMMinutes"/>
+        <response name="error" type="view" value="createMRMMinutes"/>
+    </request-map>
+    <request-map uri="createMRMData">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createMRMData"/>
+            <response name="success" type="view" value="createMRMMinutes"/>
+            <response name="error" type="view" value="createMRMMinutes"/>
+    </request-map>
+    <request-map uri="MRMMinutesReport">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="MRMMinutesReport"/>
+        <response name="error" type="view" value="MRMMinutesReport"/>
+    </request-map>               
     <!-- Audit AS9100 and ISO9100-->
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
@@ -369,5 +399,8 @@ under the License.
     <view-map name="CreateChangeRegisterDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateChangeRegisterDoc"/>
     <view-map name="ViewChangeRegister" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeRegister"/>
     <view-map name="ChangeRegisterReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeRegisterReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="MRMMinutesSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#MRMMinutesSearch" />
+    <view-map name="createMRMMinutes" type="screen" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesScreen"/>
+    <view-map name="MRMMinutesReport" type="screenfop" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesReport" content-type="application/pdf" encoding="none"/>
 
 </site-conf>

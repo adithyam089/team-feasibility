@@ -237,5 +237,218 @@
         <field name="custCommunication" type="url"/>
         <field name="remark" type="url"/>
         <prim-key field="genId"/>
+    </entity>
+    <entity entity-name="MRM_HEADER" package-name="org.apache.ofbiz.AuditReport" title="MRM HEADER">
+        <field name="mrmId" type="id"/>
+        <field name="mrmRefNo" type="long-varchar"/>
+        <field name="mrmDate" type="date-time"/>
+        <field name="reviewPeriod" type="long-varchar"/>
+        <field name="time" type="long-varchar"/>
+        <field name="venue" type="long-varchar"/>
+        <field name="createdStamp" type="date-time"/>
+        <prim-key field="mrmId"/>
+    </entity>
+
+    <!-- Child: Circulated -->
+    <entity entity-name="MRM_CIRCULATED" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmCirId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="name" type="long-varchar"/>
+        <field name="designation" type="long-varchar"/>
+        <field name="signature" type="long-varchar"/>
+        <prim-key field="mrmCirId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <!-- Child: Discussion -->
+    <entity entity-name="MRM_DISCUSSION" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmDiscId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="totalPendingNo" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmDiscId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <!-- Child: External Issues -->
+    <entity entity-name="MRM_EXTERNAL_ISSUES" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmExtId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmExtId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_REVIEW" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmReviewId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <field name="iaMonth1" type="long-varchar"/>
+        <field name="iaMonth2" type="long-varchar"/>
+        <field name="mrmMonth1" type="long-varchar"/>
+        <field name="mrmMonth2" type="long-varchar"/>
+        <prim-key field="mrmReviewId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
     </entity>    
+
+    <entity entity-name="MRM_PREVENTIVE_ACTIONS" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmPrevId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmPrevId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_NON_CONFORMANCE" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmNcId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="ncNo" type="numeric"/>
+        <field name="details" type="long-varchar"/>
+        <field name="corrective" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="fieldStatus" type="long-varchar"/>
+        <prim-key field="mrmNcId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_AUDIT_REVIEW" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmAuditId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="party" type="long-varchar"/>
+        <field name="date" type="long-varchar"/>
+        <field name="ncRaised" type="long-varchar"/>
+        <field name="ncClosed" type="long-varchar"/>
+        <field name="ncPending" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmAuditId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_RESOURCES" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmRessId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmRessId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_RISK_OPPORTUNITY" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmRiskId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmRiskId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_WARRANTY" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmWarrId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmWarrId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_IMPROVEMENT" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmImpId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmImpId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="MRM_NEXT_PLAN" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
+        <field name="mrmNxtId" type="id"/>
+        <field name="mrmId" type="id"/>
+        <field name="slNo" type="numeric"/>
+        <field name="points" type="long-varchar"/>
+        <field name="actions" type="long-varchar"/>
+        <field name="responsibility" type="long-varchar"/>
+        <field name="target" type="long-varchar"/>
+        <field name="status" type="long-varchar"/>
+        <prim-key field="mrmNxtId"/>
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+    </entity>
+<entity entity-name="MRM_QMS_KPI" package-name="org.apache.ofbiz.AuditReport" title="MRM QMS">
+    <field name="kpiId" type="id"/>
+    <field name="mrmId" type="id"/>
+    <field name="parameterName" type="long-varchar"/>
+    <field name="monthNo" type="numeric"/>
+    <field name="value" type="long-varchar"/>
+    <field name="target" type="long-varchar"/>
+    <field name="trend" type="long-varchar"/>
+
+    <prim-key field="kpiId"/>
+
+         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId"/>
+        </relation>
+</entity>
 </entitymodel>

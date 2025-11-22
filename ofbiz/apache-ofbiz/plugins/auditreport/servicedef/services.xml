@@ -139,5 +139,12 @@
         invoke="createChangeRegister"
         auth="true">
         <attribute name="changeRegister" type="java.util.List" mode="IN"/>   
-    </service>     
+    </service>  
+    <service name="createMRMData"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/SaveMRM.groovy"
+        invoke="saveMRM"
+        auth="true"> 
+        <attribute name="mrmData" type="java.util.List" mode="IN"/>
+    </service>       
 </services>
