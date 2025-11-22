@@ -68,10 +68,20 @@ under the License.
                 <option key="Y" description="${uiLabelMap.CommonYes}"/>
             </drop-down>
         </field>
-         <field name="userConfirmed" title="Fixed On Machine Free Time">
+         <field name="userConfirmed" title="Based On Machine Free Time">
             <drop-down allow-empty="false">
                 <option key="false" description="${uiLabelMap.CommonNo}"/>
                 <option key="true" description="${uiLabelMap.CommonYes}"/>
+            </drop-down>
+        </field>
+        <field name="userSubContractConfirmed" title="Subcontracting will be initiated if machine unavailability exceeds days:">
+            <text size="50"/>
+        </field>
+        <field name="userChoiceConfirmed" title="Select the production subcontract option">
+            <drop-down allow-empty="false">
+                <option key="single" description="Only the delayed process"/>
+                <option key="partial" description="Remaining processes"/>
+                <option key="entire" description="Entire production"/>
             </drop-down>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit/></field>
@@ -569,7 +579,7 @@ under the License.
         <field name="quantityRejected" title="${uiLabelMap.ManufacturingQuantityRejected}"><display/></field>
         <field name="addQuantityRejected" title="${uiLabelMap.ManufacturingAddQuantityRejected}"><text/></field>
         <field name="comments" title="${uiLabelMap.ManufacturingComments}"><textarea cols="60" rows="6"/></field>
-        <field name="qualityInspect" title="Quality Inspector" required-field="true"><text/></field>
+        <field name="inspection" title="Quality Inspector" required-field="true"><text/></field>
         <field name="partyId" title="Operator"><text/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit button-type="button"/></field>
     </form>
