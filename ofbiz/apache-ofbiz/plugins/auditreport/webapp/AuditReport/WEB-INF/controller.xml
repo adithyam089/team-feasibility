@@ -214,6 +214,13 @@ under the License.
         <response name="success" type="view" value="ChangeMangement"/>
         <response name="error" type="view" value="ChangeMangement"/>
     </request-map>
+    <request-map uri="RiskMangement">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="RiskMangement"/>
+        <response name="error" type="view" value="RiskMangement"/>
+    </request-map>
     <request-map uri="ControlMatrix">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->
@@ -391,6 +398,7 @@ under the License.
     <view-map name="createturtleDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createturtleDoc" />
     <view-map name="TurtleReport" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#TurtleReport"/>
     <view-map name="ChangeMangement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeMangementMenu" />
+    <view-map name="RiskMangement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#RiskMangementMenu" />
     <view-map name="ControlMatrix" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ControlMatrixSearch" />
     <view-map name="CreateChangeMatrixDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateChangeMatrixDoc"/>
     <view-map name="ViewChangeControl" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeControl"/>
