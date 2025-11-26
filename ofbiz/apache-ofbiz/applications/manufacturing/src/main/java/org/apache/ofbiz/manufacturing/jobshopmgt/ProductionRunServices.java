@@ -318,7 +318,8 @@ public class ProductionRunServices {
         }
         String productionRunId = (String) serviceResult.get("workEffortId");
         if (Debug.infoOn()) {
-            Debug.logInfo("ProductionRun created: " + productionRunId, MODULE);
+            Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
+            Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
         }
 
         // ProductionRun, product will be produce creation = WorkEffortGoodStandard for
@@ -671,9 +672,9 @@ public class ProductionRunServices {
                         .append(conflict.get("message"));
             }
             combinedMessage.append(" will you go for SubContract or fix this production on machine available time");
-            Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
-            finalError.put("conflicts", machineConflicts);
-            return finalError;
+            // Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
+            // finalError.put("conflicts", machineConflicts);
+            // return finalError;
         }
         try {
             for (GenericValue r : reservationsToCreate) {
