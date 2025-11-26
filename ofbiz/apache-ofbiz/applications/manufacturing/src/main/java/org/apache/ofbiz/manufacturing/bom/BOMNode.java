@@ -555,7 +555,8 @@ public class BOMNode {
      * @throws GenericEntityException the generic entity exception
      */
     public Map<String, Object> createManufacturingOrder(String facilityId, Date date, String workEffortName, String description, String routingId,
-            String orderId, Boolean userConfirmed, String orderItemSeqId, String shipGroupSeqId, String shipmentId, boolean useSubstitute,
+            String orderId, Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String orderItemSeqId,
+            String shipGroupSeqId, String shipmentId, boolean useSubstitute,
             boolean ignoreSupplierProducts)throws GenericEntityException {
         String productionRunId = null;
         Timestamp endDate = null;
@@ -568,7 +569,7 @@ public class BOMNode {
                 oneChildNode = childrenNode;
                 if (oneChildNode != null) {
                     Map<String, Object> tmpResult = oneChildNode.createManufacturingOrder(facilityId, date, null, null, null,
-                            null, userConfirmed, null, shipGroupSeqId, shipmentId, false, false);
+                            null, userConfirmed, thresHoldDays, subContractOption, null, shipGroupSeqId, shipmentId, false, false);
                     String childProductionRunId = (String) tmpResult.get("productionRunId");
                     Timestamp childEndDate = (Timestamp) tmpResult.get("endDate");
                     if (maxEndDate == null) {
@@ -607,6 +608,12 @@ public class BOMNode {
             }
             if (UtilValidate.isNotEmpty(userConfirmed)) {
                 serviceContext.put("userConfirmed", userConfirmed);
+            }
+            if (UtilValidate.isNotEmpty(thresHoldDays)) {
+                serviceContext.put("thresHoldDays", thresHoldDays);
+            }
+            if (UtilValidate.isNotEmpty(subContractOption)) {
+                serviceContext.put("subContractOption", subContractOption);
             }
             if (UtilValidate.isNotEmpty(shipmentId) && UtilValidate.isEmpty(workEffortName)) {
                 serviceContext.put("workEffortName", "SP_" + shipmentId + "_" + serviceContext.get("productId"));

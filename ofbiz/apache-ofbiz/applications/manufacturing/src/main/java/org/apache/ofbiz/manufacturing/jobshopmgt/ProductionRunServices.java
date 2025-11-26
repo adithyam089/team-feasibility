@@ -3860,7 +3860,7 @@ public class ProductionRunServices {
                 tree.setRootQuantity(quantity);
                 tree.setRootAmount(amount);
                 tree.print(components);
-                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null,
+                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null, null, null,
                         orderId, orderItem.getString("orderItemSeqId"),
                         shipGroupSeqId, shipmentId, userLogin));
             } catch (GenericEntityException gee) {
@@ -3889,6 +3889,8 @@ public class ProductionRunServices {
         String routingId = (String) context.get("routingId");
         String workEffortId = null;
         Boolean userConfirmed = (Boolean) context.get("userConfirmed");
+        String subContractOption = (String) context.get("userChoiceConfirmed");
+        BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
@@ -3900,7 +3902,7 @@ public class ProductionRunServices {
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
-                    userConfirmed, null, null, null, null,
+                    userConfirmed, thresHoldDays, subContractOption, null, null, null, null,
                     userLogin);
             List<String> errors = UtilGenerics.cast(result.get("errors"));
             if (UtilValidate.isNotEmpty(errors)) {
