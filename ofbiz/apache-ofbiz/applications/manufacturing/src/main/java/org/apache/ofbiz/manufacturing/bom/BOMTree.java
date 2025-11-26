@@ -25,6 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.ofbiz.base.util.Debug;
 import org.apache.ofbiz.base.util.UtilGenerics;
 import org.apache.ofbiz.base.util.UtilMisc;
 import org.apache.ofbiz.base.util.UtilValidate;
@@ -41,6 +42,7 @@ import org.apache.ofbiz.service.LocalDispatcher;
   * Useful for tree traversal (breakdown, explosion, implosion).
   */
 public class BOMTree {
+    private static final String MODULE = BOMNode.class.getName();
     public static final int EXPLOSION = 0;
     public static final int EXPLOSION_SINGLE_LEVEL = 1;
     public static final int EXPLOSION_MANUFACTURING = 2;

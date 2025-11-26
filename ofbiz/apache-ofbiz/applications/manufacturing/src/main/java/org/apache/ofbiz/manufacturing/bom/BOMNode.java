@@ -574,6 +574,7 @@ public class BOMNode {
                             null, userConfirmed, thresHoldDays, subContractOption, null, shipGroupSeqId, shipmentId, false, false);
                     String childProductionRunId = (String) tmpResult.get("productionRunId");
                     Timestamp childEndDate = (Timestamp) tmpResult.get("endDate");
+                    Debug.logInfo("end date created: " + childEndDate, MODULE);
                     if (maxEndDate == null) {
                         maxEndDate = childEndDate;
                     }

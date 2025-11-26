@@ -398,7 +398,7 @@ public class ProductionRunServices {
                         // Compare requested vs available time
                         if (machineFreeFrom.after(startDate) && !userConfirmed) {
                             // Machine busy longer → suggest subcontract or alternate
-                            Debug.logInfo("Machine run inside the else part of non confirmed there", MODULE);
+                            Debug.logInfo("Machine busy longer → suggest subcontract or alternate", MODULE);
                             if (thresHoldDays == null) {
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
@@ -413,6 +413,7 @@ public class ProductionRunServices {
                             } else {
                                 long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                                 long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
+                                Debug.logInfo("Machine run inside have value part thresHoldDays", MODULE);
                                 if (BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0) {
                                     subcontrat = true;
                                     Debug.logInfo("Machine run inside thresHoldDays", MODULE);
@@ -508,7 +509,7 @@ public class ProductionRunServices {
                                             adjustedStart,
                                             totalTime);
 
-                                    Debug.logInfo("endDate (after adjust): " + adjustedEnd, MODULE);
+                                    Debug.logInfo("ADjust end pad in yes part of machie: " + adjustedEnd, MODULE);
                                 }
                             }
 
@@ -522,7 +523,7 @@ public class ProductionRunServices {
                             TechDataServices.getTechDataCalendar(routingTask),
                             startDate,
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
-                    Debug.logInfo("endDate (final): " + endDate, MODULE);
+                    Debug.logInfo("Recheck end Date: " + endDate, MODULE);
                     if (!subcontrat) {
                         Debug.logInfo("endDate (final) aad the reservation", MODULE);
                         String reservationId = delegator.getNextSeqId("MachineReservation");
@@ -546,13 +547,13 @@ public class ProductionRunServices {
                     switch (subContractOption) {
                     case "single":
                         serviceContext.put("fixedAssetId", "SubContract");
-                        Debug.logInfo("endDate stoper", MODULE);
+                        Debug.logInfo("subContractOption single", MODULE);
                         subcontrat = false;
                         break;
 
                     case "partial":
                         serviceContext.put("fixedAssetId", "SubContract");
-                        Debug.logInfo("endDate stop", MODULE);
+                        Debug.logInfo("subContractOption partial", MODULE);
                         subcontrat = true;
                         break;
 
@@ -560,7 +561,7 @@ public class ProductionRunServices {
                         break;
                     }
                 } else {
-                    Debug.logInfo("endDate (final) run", MODULE);
+                    Debug.logInfo("partial not Single it run out", MODULE);
                     serviceContext.put("fixedAssetId", routingTask.get("fixedAssetId"));
                 }
                 serviceContext.put("workEffortTypeId", "PROD_ORDER_TASK");
@@ -664,8 +665,6 @@ public class ProductionRunServices {
                 }
             }
         }
-        Debug.logInfo("reservation" + machineConflicts, MODULE);
-        Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
             StringBuilder combinedMessage = new StringBuilder("Machine conflicts detected:");
             for (Map<String, Object> conflict : machineConflicts) {
@@ -673,9 +672,10 @@ public class ProductionRunServices {
                         .append(conflict.get("message"));
             }
             combinedMessage.append(" will you go for SubContract or fix this production on machine available time");
-            // Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
-            // finalError.put("conflicts", machineConflicts);
-            // return finalError;
+            Map<String, Object> finalError = new HashMap<>();
+            finalError.put("message", combinedMessage.toString());
+            finalError.put("conflicts", machineConflicts);
+            return finalError;
         }
         try {
             for (GenericValue r : reservationsToCreate) {
@@ -3906,7 +3906,7 @@ public class ProductionRunServices {
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
                     userConfirmed, thresHoldDays, subContractOption, null, null, null, null,
                     userLogin);
-            List<String> errors = UtilGenerics.cast(result.get("errors"));
+            List<String> errors = UtilGenerics.cast(result.get("errorMsg"));
             if (UtilValidate.isNotEmpty(errors)) {
                 return ServiceUtil.returnError(String.join("\n", errors));
             }
