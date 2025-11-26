@@ -321,7 +321,8 @@ public class ProductionRunServices {
             Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
             Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
         }
-
+        Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
+        Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
         // ProductionRun, product will be produce creation = WorkEffortGoodStandard for
         // the productId
         serviceContext.clear();

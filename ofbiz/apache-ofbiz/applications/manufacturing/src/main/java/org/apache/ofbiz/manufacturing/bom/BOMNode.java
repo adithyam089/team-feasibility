@@ -568,6 +568,8 @@ public class BOMNode {
             for (BOMNode childrenNode : childrenNodes) {
                 oneChildNode = childrenNode;
                 if (oneChildNode != null) {
+                    Debug.logInfo("thresHoldDays created: " + thresHoldDays, MODULE);
+                    Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
                     Map<String, Object> tmpResult = oneChildNode.createManufacturingOrder(facilityId, date, null, null, null,
                             null, userConfirmed, thresHoldDays, subContractOption, null, shipGroupSeqId, shipmentId, false, false);
                     String childProductionRunId = (String) tmpResult.get("productionRunId");

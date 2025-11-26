@@ -356,6 +356,8 @@ public class BOMTree {
                     facilityId = shipment.getString("originFacilityId");
                 }
             }
+            Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
+            Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
