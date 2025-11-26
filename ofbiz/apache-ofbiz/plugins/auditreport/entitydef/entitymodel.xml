@@ -41,6 +41,36 @@
         <field name="proofBase64" type="byte-array"/> <!-- Field to store Base64-encoded string -->
         <prim-key field="genId"/>
     </entity>
+    
+    <entity entity-name="AuditScheduleNotes" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
+        <field name="docId" type="short-varchar"/>
+        <field name="doctype" type="id"/>
+        <field name="iqaNo" type="short-varchar"/>
+        
+        <field name="approve" type="name"/>
+        <field name="previewer" type="name"/>
+        <field name="prepared" type="name"/>
+        <field name="addtionalDetail" type="name"/>
+        <field name="additionalPreviewer" type="name"/>
+        <prim-key field="docId"/>
+    </entity>
+    <entity entity-name="AuditObservationNotes" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
+        <field name="docId" type="short-varchar"/>
+        <field name="doctype" type="id"/>
+        <field name="process" type="long-varchar"/>
+        <field name="auditee" type="url"/>
+        <field name="auditor" type="name"/>
+        <field name="auditDate" type="date"></field>
+        <field name="clause" type="long-varchar"></field> 
+        <field name="observation" type="url"></field>
+        <field name="category" type="name"/>
+        <field name="approve" type="name"/>
+        <field name="previewer" type="name"/>
+        <field name="prepared" type="name"/>
+        <field name="addtionalDetail" type="name"/>
+        <field name="additionalPreviewer" type="name"/>
+        <prim-key field="docId"/>
+    </entity>
    <entity entity-name="partiesOrganisationHeader" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
         <field name="genId" type="id"/>
         <field name="docId" type="id"/>

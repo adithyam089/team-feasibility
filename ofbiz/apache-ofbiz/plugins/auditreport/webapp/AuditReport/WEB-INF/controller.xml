@@ -314,7 +314,22 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="MRMMinutesReport"/>
         <response name="error" type="view" value="MRMMinutesReport"/>
-    </request-map>               
+    </request-map>    
+    <request-map uri="AuditManagement">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="AuditManagement"/>
+        <response name="error" type="view" value="AuditManagement"/>
+    </request-map>
+    <request-map uri="createAuditSchedule">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createAuditSchedule"/>
+            <response name="success" type="view" value="AuditManagement"/>
+            <response name="error" type="view" value="AuditManagement"/>
+    </request-map>             
     <!-- Audit AS9100 and ISO9100-->
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
@@ -410,5 +425,6 @@ under the License.
     <view-map name="MRMMinutesSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#MRMMinutesSearch" />
     <view-map name="createMRMMinutes" type="screen" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesScreen"/>
     <view-map name="MRMMinutesReport" type="screenfop" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="AuditManagement" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditManagement" />
 
 </site-conf>

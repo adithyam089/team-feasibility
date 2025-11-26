@@ -218,3 +218,88 @@ if (parameters.docId && parameters.turtle) {
 
     logInfo("Turtle data loaded for docId: ${parameters.docId}")
 }
+
+
+def createAuditSchedule(){
+    List<Map<String, Object>> partiesDetails = parameters.scheduleManagement
+    def type=partiesDetails[-1].type   
+    logInfo('Uploaded file found; processing sub-content'+partiesDetails)
+    if(type == "IRIS"){
+    def docId=partiesDetails[-1].docId
+    Map<String,Object> newHeader =[
+        docId:partiesDetails[-1].docId,
+        date:partiesDetails[-1].saveDate,
+        approve:partiesDetails[-1].approver ,
+        incharge:partiesDetails[-1].incharge,
+        prepared:partiesDetails[-1].preparer,
+        hod:partiesDetails[-1].hod,
+        doctype:partiesDetails[-1].type,
+    ]
+    delegator.create("RiskManagementHeader",newHeader)
+    (0..<partiesDetails.size()-1).each{ i ->
+        def parties = partiesDetails[i]
+    if (parties != null && parties instanceof Map) {
+                        def genId = delegator.getNextSeqId("DesignDatas")
+                        Map<String, Object> newTable = [
+                    genId                : genId,
+                    docId                : partiesDetails[-1].docId,
+                    serialNo             : parties.serialNo,
+                    interestedParties    : parties.interestedParties,
+                    riskIdentified       : parties.riskIdentified,
+                    consequences         : parties.consequences,
+                    opportunities        : parties.opportunities,
+                    o1                   : parties.O1,
+                    c1                   : parties.C1,
+                    rpn1                 : parties.rpn1,
+                    controlsMitigation   : parties.controlsAvailable,
+                    o2                   : parties.O2,
+                    c2                   : parties.C2,
+                    rpn2                 : parties.rpn2,
+                    riskAcceptability    : parties.riskAcceptance,
+                    actionPlan           : parties.actionPlan,
+                    responsibility       : parties.responsibility,
+                    targetDate           : parties.targetDate
+                        ]
+
+                        delegator.create("RiskManagementData", newTable)
+
+        }
+    }
+    }
+    else if(type == "CONTROLMATRIX"){
+       def docId=partiesDetails[-1].docId
+    Map<String,Object> newHeader =[
+        docId:partiesDetails[-1].docId,
+        revision:partiesDetails[-1].revision,
+        date:partiesDetails[-1].saveDate,
+        issueNumber:partiesDetails[-1].issue,
+        approve:partiesDetails[-1].approver ,
+        previewer:partiesDetails[-1].previewer,
+        prepared:partiesDetails[-1].preparer,
+        typeHeader:partiesDetails[-1].type,
+    ]
+    delegator.create("ControlMatrix",newHeader)
+    (0..<partiesDetails.size()-1).each{ i ->
+        def parties = partiesDetails[i]
+    if (parties != null && parties instanceof Map) {
+                        def genId = delegator.getNextSeqId("ChangeMatrixData")
+                        Map<String, Object> newTable = [
+                            genId: genId,
+                            docId: partiesDetails[-1].docId,
+                            changeInitiated: parties.changeInitiated,
+                            changeImpact:parties.changeImpact,
+                            methodOfInitiation: parties.methodOfInitiation,
+                            reviewed: parties.reviewed,
+                            approvalAuthority: parties.approvalAuthority,
+                            modeCommunication:parties.modeCommunication,
+                            actions: parties.actions,
+                            implementation: parties.implementation,
+                            status: parties.status,
+                        ]
+
+                        delegator.create("ChangeMatrixData", newTable)
+
+        }
+    } 
+    }
+}
