@@ -633,6 +633,7 @@ public class BOMNode {
             try {
                 serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
+                    Debug.logInfo("thresHoldDays error: ", MODULE);
                     String errorMessage = ServiceUtil.getErrorMessage(serviceResult);
                     Debug.logError(errorMessage, MODULE);
                     errors.add(errorMessage);
