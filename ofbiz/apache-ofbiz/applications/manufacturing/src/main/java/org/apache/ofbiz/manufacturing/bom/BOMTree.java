@@ -370,13 +370,12 @@ public class BOMTree {
                 List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
                 if (errors == null) errors = new ArrayList<>();
                 errors.add(msg);
-                Debug.logInfo("Manufacturing collected errors: " + errors, MODULE);
-                Map<String, Object> errorMap = ServiceUtil.returnError("Manufacturing Error Detected");
-                errorMap.put("errorMsg", errors);
-                errorMap.put("errors", errors);
+                Debug.logInfo("Manufaturing error1" + errors, MODULE);
+                String errorMsg = String.join(",", errors);
+                Map<String, Object> errorMap = ServiceUtil.returnError(msg);
+                errorMap.put("errorMsg", errorMsg);
                 return errorMap;
             }
-
         }
         return workEffortId;
     }
