@@ -364,7 +364,7 @@ public class BOMTree {
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
             List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
-            Debug.logInfo("Error Detected " + errors, MODULE); 
+            Debug.logInfo("Error Detected " + errors, MODULE);
             if (UtilValidate.isNotEmpty(errors)) {
                 String errorMsg = String.join(",", errors);
                 return errorMsg;
