@@ -637,6 +637,7 @@ public class BOMNode {
                     errors.add(msg);
                     Map<String, Object> errorMap = ServiceUtil.returnError(msg);
                     errorMap.put("errors", errors);
+                    errorMap.put("msg", msg);
                     Debug.logInfo("errors" + errorMap, MODULE);
                     return errorMap;
                 }

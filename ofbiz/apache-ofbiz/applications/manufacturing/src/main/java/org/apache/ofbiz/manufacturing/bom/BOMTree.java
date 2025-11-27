@@ -372,6 +372,8 @@ public class BOMTree {
                 errors.add(msg);
                 Debug.logInfo("Manufaturing error1" + errors, MODULE);
                 String errorMsg = String.join(",", errors);
+                Map<String, Object> errorMap = ServiceUtil.returnError(msg);
+                errorMap.put("errorMsg", errorMsg);
                 return errorMsg;
             }
         }
