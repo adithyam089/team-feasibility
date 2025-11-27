@@ -61,6 +61,9 @@ under the License.
                         <screenlet title="${uiLabelMap.CommonCreate}">
                             <include-form name="CreateProductionRun" location="component://manufacturing/widget/manufacturing/ProductionRunForms.xml"/>
                         </screenlet>
+                        <platform-specific>
+                            <html><html-template location="component://manufacturing/template/jobshopmgt/listOfMachine.ftl"/></html>
+                        </platform-specific>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

@@ -635,13 +635,17 @@ public class BOMNode {
                 if (ServiceUtil.isError(serviceResult)) {
                     String msg = ServiceUtil.getErrorMessage(serviceResult);
                     errors.add(msg);
+                    Map<String, Object> errorMap = ServiceUtil.returnError(msg);
+                    errorMap.put("errors", errors);
+                    errorMap.put("msg", msg);
+                    Debug.logInfo("errors" + errorMap, MODULE);
+                    return errorMap;
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");
                 endDate = (Timestamp) serviceResult.get("estimatedCompletionDate");
             } catch (GenericServiceException e) {
                 Debug.logError("Problem calling the createProductionRun service", MODULE);
             }
-            Debug.logInfo("errors" + errors, MODULE);
             try {
                 if (productionRunId != null) {
                     if (orderId != null && orderItemSeqId != null) {
