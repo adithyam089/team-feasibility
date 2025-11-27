@@ -634,7 +634,6 @@ public class BOMNode {
                 serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
                     String msg = ServiceUtil.getErrorMessage(serviceResult);
-                    Debug.logError(msg, MODULE);
                     errors.add(msg);
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");

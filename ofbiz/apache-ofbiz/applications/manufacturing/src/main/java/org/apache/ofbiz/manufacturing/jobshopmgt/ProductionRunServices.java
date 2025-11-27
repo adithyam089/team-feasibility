@@ -3901,6 +3901,7 @@ public class ProductionRunServices {
                     userConfirmed, thresHoldDays, subContractOption, null, null, null, null,
                     userLogin);
             List<String> errors = UtilGenerics.cast(result.get("errorMsg"));
+            Debug.logInfo("Manufaturing error" + errors, MODULE);
             if (UtilValidate.isNotEmpty(errors)) {
                 return ServiceUtil.returnError(String.join("\n", errors));
             }
