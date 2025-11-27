@@ -36,7 +36,7 @@ import org.apache.ofbiz.entity.util.EntityQuery;
 import org.apache.ofbiz.entity.util.EntityUtil;
 import org.apache.ofbiz.product.store.ProductStoreWorker;
 import org.apache.ofbiz.service.LocalDispatcher;
-
+import org.apache.ofbiz.service.ServiceUtil;
 /** It represents an (in-memory) bill of materials (in which each
   * component is an BOMNode)
   * Useful for tree traversal (breakdown, explosion, implosion).
@@ -367,7 +367,7 @@ public class BOMTree {
 
             if (UtilValidate.isNotEmpty(errors)) {
                 String errorMsg = String.join(",", errors);
-                return errorMsg;
+                return ServiceUtil.returnError(errorMsg);
             }
         }
         return workEffortId;
