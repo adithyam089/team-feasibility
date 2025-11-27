@@ -633,16 +633,19 @@ public class BOMNode {
             try {
                 serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
-                    Debug.logInfo("thresHoldDays error: ", MODULE);
-                    String errorMessage = ServiceUtil.getErrorMessage(serviceResult);
-                    Debug.logError(errorMessage, MODULE);
-                    errors.add(errorMessage);
+                    String msg = ServiceUtil.getErrorMessage(serviceResult);
+                    Debug.logError(msg, MODULE);
+                    List<Map<String, Object>> conflicts =
+                        (List<Map<String, Object>>) serviceResult.get("conflicts");
+                    errors.add(msg);
+                    continue;
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");
                 endDate = (Timestamp) serviceResult.get("estimatedCompletionDate");
             } catch (GenericServiceException e) {
                 Debug.logError("Problem calling the createProductionRun service", MODULE);
             }
+            Debug.logInfo("errors" + errors, MODULE);
             try {
                 if (productionRunId != null) {
                     if (orderId != null && orderItemSeqId != null) {
