@@ -23,9 +23,11 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 
 import org.apache.ofbiz.base.util.Debug;
+import org.apache.ofbiz.base.util.UtilGenerics;
 import org.apache.ofbiz.base.util.UtilMisc;
 import org.apache.ofbiz.base.util.UtilValidate;
 import org.apache.ofbiz.entity.Delegator;
@@ -35,6 +37,7 @@ import org.apache.ofbiz.entity.util.EntityQuery;
 import org.apache.ofbiz.entity.util.EntityUtil;
 import org.apache.ofbiz.product.store.ProductStoreWorker;
 import org.apache.ofbiz.service.LocalDispatcher;
+import org.apache.ofbiz.service.ServiceUtil;
 
 /** It represents an (in-memory) bill of materials (in which each
   * component is an BOMNode)
@@ -362,6 +365,11 @@ public class BOMTree {
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
+            List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
+            if (UtilValidate.isNotEmpty(errors)) {
+                String errorMsg = String.join(",", errors);
+                return errorMsg;
+            }
         }
         return workEffortId;
     }
