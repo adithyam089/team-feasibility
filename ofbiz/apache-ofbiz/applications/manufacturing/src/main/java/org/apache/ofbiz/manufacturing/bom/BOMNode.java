@@ -613,10 +613,10 @@ public class BOMNode {
                 serviceContext.put("userConfirmed", userConfirmed);
             }
             if (UtilValidate.isNotEmpty(thresHoldDays)) {
-                serviceContext.put("thresHoldDays", thresHoldDays);
+                serviceContext.put("userSubContractConfirmed", thresHoldDays);
             }
             if (UtilValidate.isNotEmpty(subContractOption)) {
-                serviceContext.put("subContractOption", subContractOption);
+                serviceContext.put("userChoiceConfirmed", subContractOption);
             }
             if (UtilValidate.isNotEmpty(shipmentId) && UtilValidate.isEmpty(workEffortName)) {
                 serviceContext.put("workEffortName", "SP_" + shipmentId + "_" + serviceContext.get("productId"));
