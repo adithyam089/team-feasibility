@@ -365,17 +365,6 @@ public class BOMTree {
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
-            if (ServiceUtil.isError(tmpMap)) {
-                String msg = ServiceUtil.getErrorMessage(tmpMap);
-                List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
-                if (errors == null) errors = new ArrayList<>();
-                errors.add(msg);
-                Debug.logInfo("Manufaturing error1" + errors, MODULE);
-                String errorMsg = String.join(",", errors);
-                Map<String, Object> errorMap = ServiceUtil.returnError(msg);
-                errorMap.put("errorMsg", errorMsg);
-                return errorMap;
-            }
         }
         return workEffortId;
     }
