@@ -37,6 +37,7 @@ import org.apache.ofbiz.entity.util.EntityQuery;
 import org.apache.ofbiz.entity.util.EntityUtil;
 import org.apache.ofbiz.product.store.ProductStoreWorker;
 import org.apache.ofbiz.service.LocalDispatcher;
+import org.apache.ofbiz.service.ServiceUtil;
 
 /** It represents an (in-memory) bill of materials (in which each
   * component is an BOMNode)
@@ -364,7 +365,6 @@ public class BOMTree {
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
-            List<String> errors = UtilGenerics.cast(tmpMap.get("errorMap"));
             
             if (ServiceUtil.isError(tmpMap)) {
                 String msg = ServiceUtil.getErrorMessage(tmpMap);
