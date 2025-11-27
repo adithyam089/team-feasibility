@@ -403,7 +403,7 @@ button:hover, .submit-btn:hover {
 </style>
 
 <#assign i=0/>
-
+<#assign secNo = 1 />
 <#assign department = {
             "1":"PURCHASE",
             "2":"MARKETING",
@@ -492,8 +492,9 @@ button:hover, .submit-btn:hover {
     <!-- PURPOSE -->
     <div class="section-card">
         <div class="section-title" onclick="toggleSection(this)">
-            1. Purpose
+            ${secNo}. Purpose
         </div>
+        <#assign secNo = secNo + 1 />
         <div class="section-body">
             <textarea name="purpose" id="purpose" placeholder="Enter the purpose..."></textarea>
         </div>
@@ -502,8 +503,9 @@ button:hover, .submit-btn:hover {
     <!-- SCOPE -->
     <div class="section-card">
         <div class="section-title" onclick="toggleSection(this)">
-            2. Scope
+            ${secNo}. Scope
         </div>
+        <#assign secNo = secNo + 1 />
         <div class="section-body">
             <textarea name="scope" id="scope" placeholder="Enter the scope..."></textarea>
         </div>
@@ -512,41 +514,44 @@ button:hover, .submit-btn:hover {
     <!-- RESPONSIBILITY -->
     <div class="section-card">
         <div class="section-title" onclick="toggleSection(this)">
-            3. Responsibility
+            ${secNo}. Responsibility
         </div>
+        <#assign secNo = secNo + 1 />
         <div class="section-body">
             <textarea name="responsibility" id="responsibility" placeholder="Enter responsibilities..."></textarea>
         </div>
     </div>
 
-   <!-- <#if selectedDept == "6">
-     Definitions 
+    <#if selectedDept == "6">
+    <!-- Definitions -->
     <div class="section-card">
         <div class="section-title" onclick="toggleSection(this)">
-            4. Definitions
+            ${secNo}. Definitions
         </div>
+        <#assign secNo = secNo + 1 />
         <div class="section-body">
             <textarea name="definitions" id="definitions" placeholder="Enter definitions..."></textarea>
-        </div>
+        
             <div class="sub-block">
                 <label>Major/ Significant Breakdown</label>
                 <textarea name="df_majorbreak" data-field="Major/ Significant Breakdown" id="df_majorbreak" placeholder="Enter details...">${df_majorbreak?if_exists!""}</textarea>
             </div>
             <div class="sub-block">
-                <label>Supplier Performance Monitoring</label>
-                <textarea name="po_supplierPerformance" data-field="Supplier Performance Monitoring" id="po_supplierPerformance" placeholder="Enter details...">${po_supplierPerformance?if_exists!""}</textarea>
-            </div>                    
+                <label>Minor/ Non-Significant Breakdown</label>
+                <textarea name="df_minorbreak" data-field="Minor/ Non-Significant Breakdown" id="df_minorbreak" placeholder="Enter details...">${df_minorbreak?if_exists!""}</textarea>
+            </div>
+        </div>                        
     </div>
-    </#if> -->
+    </#if> 
 
 <!-- PROCEDURE -->
 <#assign dept = selectedDept?if_exists!"" />
 
 <div class="section-card">
     <div class="section-title" onclick="toggleSection(this)">
-        4. Procedure
+        ${secNo}. Procedure
     </div>
-
+    <#assign secNo = secNo + 1 />
     <div class="section-body procedure-body">
 
         <!-- ======================================================
@@ -748,14 +753,62 @@ button:hover, .submit-btn:hover {
             </div>
         </#if>
 
-    </div> <!-- END section-body -->
-</div> <!-- END section-card -->
+    </div> 
+</div> 
+
+    <#if selectedDept == "6">
+      <!-- BREAKDOWN MAINTENANCE -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Breakdown Maintenance
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea name="breakdownMaintenance" id="breakdownMaintenance" placeholder="Enter details..."></textarea>
+        </div>
+    </div>    
+
+
+    <!-- POKEYOKE MANAGEMENT -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Pokeyoke Management
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea name="pokeyoke" id="pokeyoke" placeholder="Enter details..."></textarea>
+        </div>
+    </div>
+
+      <!-- PREDICTIVE MAINTENANCE -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Predictive Maintenance
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea name="predictive" id="predictive" placeholder="Enter details..."></textarea>
+        </div>
+    </div>
+
+      <!-- Maintenance Objectives -->
+      <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Maintenance Objectives
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea name="objectives" id="objectives" placeholder="Enter details..."></textarea>
+        </div>
+    </div>  
+    </#if>
 
     <!--  Documents/Records -->
     <div class="section-card">
         <div class="section-title" onclick="toggleSection(this)">
-            5. Documents/Records
+            ${secNo}. Documents/Records
         </div>
+        <#assign secNo = secNo + 1 />
         <div class="section-body">
            <table>
              <thead>
@@ -909,6 +962,11 @@ function collectQSPData() {
     dataObj.purpose = document.getElementById("purpose")?.value.trim() || "";
     dataObj.scope = document.getElementById("scope")?.value.trim() || "";
     dataObj.responsibility = document.getElementById("responsibility")?.value.trim() || "";
+    dataObj.definitions = document.getElementById("definitions")?.value.trim() || "";
+    dataObj.breakdownMaintenance = document.getElementById("breakdownMaintenance")?.value.trim() || "";
+    dataObj.pokeyoke = document.getElementById("pokeyoke")?.value.trim() || "";
+    dataObj.predictive = document.getElementById("predictive")?.value.trim() || "";
+    dataObj.objectives = document.getElementById("objectives")?.value.trim() || "";
 
     const deptField = document.getElementById("dept")?.value || "";
     dataObj.department = deptField;

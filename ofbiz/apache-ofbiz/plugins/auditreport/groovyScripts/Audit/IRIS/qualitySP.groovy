@@ -48,7 +48,12 @@ try {
         approvedBy      : qspData.approvedBy?.toString(),
         purpose         : qspData.purpose?.toString(),
         scope           : qspData.scope?.toString(),
-        responsibility : qspData.responsibility?.toString()
+        responsibility  : qspData.responsibility?.toString(),
+        definitions     : qspData.definitions?.toString(),
+        breakdown       : qspData.breakdownMaintenance?.toString(),
+        pokeyoke        : qspData.pokeyoke?.toString(),
+        predictive      : qspData.predictive?.toString(),
+        objectives      : qspData.objectives?.toString()
     ]
 
     delegator.create("QSPHeader", headerMap)

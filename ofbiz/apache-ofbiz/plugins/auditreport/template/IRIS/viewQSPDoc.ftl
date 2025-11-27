@@ -386,6 +386,10 @@ button:hover, .submit-btn:hover {
   "9":"MATERIAL PLANNING","10":"New Product Development"
 } />
 
+<#assign secNo = 1 />
+
+<#assign dept = qspOutputTitle.department?upper_case />
+
 <div class="container">
 <header class="header">
 
@@ -424,7 +428,8 @@ button:hover, .submit-btn:hover {
 
 <!-- PURPOSE -->
 <div class="section-card">
-  <div class="section-title">1. Purpose</div>
+  <div class="section-title">${secNo}. Purpose</div>
+  <#assign secNo = secNo + 1 />
   <div class="section-body">
     <textarea readonly>${qspOutputTitle.purpose!""}</textarea>
   </div>
@@ -432,7 +437,8 @@ button:hover, .submit-btn:hover {
 
 <!-- SCOPE -->
 <div class="section-card">
-  <div class="section-title">2. Scope</div>
+  <div class="section-title">${secNo}. Scope</div>
+  <#assign secNo = secNo + 1 />
   <div class="section-body">
     <textarea readonly>${qspOutputTitle.scope!""}</textarea>
   </div>
@@ -440,15 +446,28 @@ button:hover, .submit-btn:hover {
 
 <!-- RESPONSIBILITY -->
 <div class="section-card">
-  <div class="section-title">3. Responsibility</div>
+  <div class="section-title">${secNo}. Responsibility</div>
+  <#assign secNo = secNo + 1 />
   <div class="section-body">
     <textarea readonly>${qspOutputTitle.responsibility!""}</textarea>
   </div>
 </div>
 
+<#if dept == "MAINTENANCE">
+<!-- DEFINITIONS -->
+<div class="section-card">
+  <div class="section-title">${secNo}. Definitions</div>
+  <#assign secNo = secNo + 1 />
+  <div class="section-body">
+    <textarea readonly>${qspOutputTitle.definitions!""}</textarea>
+  </div>
+</div>
+</#if>
+
 <!-- PROCEDURE -->
 <div class="section-card">
-  <div class="section-title">4. Procedure</div>
+  <div class="section-title">${secNo}. Procedure</div>
+  <#assign secNo = secNo + 1 />
   <div class="section-body procedure-body">
 
     <#if qspOutputProcedures?has_content>
@@ -465,9 +484,48 @@ button:hover, .submit-btn:hover {
   </div>
 </div>
 
+<#if dept == "MAINTENANCE">
+<!-- Breakdown Maintenance -->
+<div class="section-card">
+  <div class="section-title">${secNo}. Breakdown Maintenance</div>
+  <#assign secNo = secNo + 1 />
+  <div class="section-body">
+    <textarea readonly>${qspOutputTitle.breakdown!""}</textarea>
+  </div>
+</div>
+
+<!-- Pokeyoke Management -->
+<div class="section-card">
+  <div class="section-title">${secNo}. Pokeyoke Management</div>
+  <#assign secNo = secNo + 1 />
+  <div class="section-body">
+    <textarea readonly>${qspOutputTitle.pokeyoke!""}</textarea>
+  </div>
+</div>
+
+<!-- Predictive Maintenance -->
+<div class="section-card">
+  <div class="section-title">${secNo}. Predictive Maintenance</div>
+  <#assign secNo = secNo + 1 />
+  <div class="section-body">
+    <textarea readonly>${qspOutputTitle.predictive!""}</textarea>
+  </div>
+</div>
+
+<!-- Maintenance Objectives -->
+<div class="section-card">
+  <div class="section-title">${secNo}. Maintenance Objectives</div>
+  <#assign secNo = secNo + 1 />
+  <div class="section-body">
+    <textarea readonly>${qspOutputTitle.objectives!""}</textarea>
+  </div>
+</div>
+</#if>
+
 <!-- DOCUMENTS -->
 <div class="section-card">
-  <div class="section-title">5. Documents / Records</div>
+  <div class="section-title">${secNo}. Documents / Records</div>
+  <#assign secNo = secNo + 1 />
   <div class="section-body">
     <table border="1">
       <thead>
@@ -510,7 +568,7 @@ button:hover, .submit-btn:hover {
   </div>
 </footer>
 
-    <!-- <button ><a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}">Print Document</a></button> -->
+     <button ><a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}">Print Document</a></button> 
 
 </div>
 <script>
