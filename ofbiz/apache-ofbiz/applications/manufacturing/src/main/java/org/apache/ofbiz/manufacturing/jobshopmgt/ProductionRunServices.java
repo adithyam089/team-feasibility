@@ -3904,7 +3904,7 @@ public class ProductionRunServices {
             Debug.logInfo("Manufaturing error" + errors, MODULE);
             if (UtilValidate.isNotEmpty(errors)) {
                 return ServiceUtil.returnError(String.join("\n", errors));
-            }   
+            }
         } catch (GenericEntityException gee) {
             return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
                     "ManufacturingBomErrorCreatingBillOfMaterialsTree", UtilMisc.toMap(
