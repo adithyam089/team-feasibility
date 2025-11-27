@@ -635,6 +635,7 @@ public class BOMNode {
                 if (ServiceUtil.isError(serviceResult)) {
                     String msg = ServiceUtil.getErrorMessage(serviceResult);
                     errors.add(msg);
+                    return errors;
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");
                 endDate = (Timestamp) serviceResult.get("estimatedCompletionDate");
