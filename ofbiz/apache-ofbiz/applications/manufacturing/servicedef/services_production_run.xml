@@ -39,8 +39,10 @@ under the License.
         <attribute name="userConfirmed" type="Boolean" mode="IN" optional="true"/>
         <attribute name="userSubContractConfirmed" type="BigDecimal" mode="IN" optional="true"/>
         <attribute name="userChoiceConfirmed" type="String" mode="IN" optional="true"/>
-        <attribute name="productionRunId" type="String" mode="OUT" optional="false"/>
+        <attribute name="productionRunId" type="String" mode="OUT" optional="true"/>
         <attribute name="estimatedCompletionDate" type="java.sql.Timestamp" mode="OUT" optional="true"/>
+        <attribute name="conflicts" type="java.util.List" mode="OUT" optional="true"/>
+        <attribute name="message" type="String" mode="OUT" optional="true"/>
     </service>
     <service name="createProductionRunPartyAssign" engine="groovy"
              location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy" invoke="createProductionRunPartyAssign" auth="false">
@@ -71,6 +73,8 @@ under the License.
         <attribute name="startDate" type="java.sql.Timestamp" mode="IN" optional="false"/>
         <attribute name="facilityId" type="String" mode="IN" optional="false"/>
         <attribute name="userConfirmed" type="Boolean" mode="IN" optional="true"/>
+        <attribute name="userSubContractConfirmed" type="BigDecimal" mode="IN" optional="true"/>
+        <attribute name="userChoiceConfirmed" type="String" mode="IN" optional="true"/>
         <attribute name="routingId" type="String" mode="IN" optional="true"/>
         <attribute name="workEffortName" type="String" mode="IN" optional="true"/>
         <attribute name="description" type="String" mode="IN" optional="true"/>

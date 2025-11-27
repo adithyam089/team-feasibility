@@ -25,6 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.ofbiz.base.util.Debug;
 import org.apache.ofbiz.base.util.UtilGenerics;
 import org.apache.ofbiz.base.util.UtilMisc;
 import org.apache.ofbiz.base.util.UtilValidate;
@@ -41,6 +42,7 @@ import org.apache.ofbiz.service.LocalDispatcher;
   * Useful for tree traversal (breakdown, explosion, implosion).
   */
 public class BOMTree {
+    private static final String MODULE = BOMNode.class.getName();
     public static final int EXPLOSION = 0;
     public static final int EXPLOSION_SINGLE_LEVEL = 1;
     public static final int EXPLOSION_MANUFACTURING = 2;
@@ -335,8 +337,8 @@ public class BOMTree {
      * @throws GenericEntityException If a db problem occurs.
      */
     public String createManufacturingOrders(String facilityId, Date date, String workEffortName, String description, String routingId,
-            Boolean userConfirmed, String orderId, String orderItemSeqId, String shipGroupSeqId, String shipmentId,
-            GenericValue userLogin) throws GenericEntityException {
+            Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String orderId, String orderItemSeqId,
+            String shipGroupSeqId, String shipmentId, GenericValue userLogin) throws GenericEntityException {
         String workEffortId = null;
         if (root != null) {
             if (UtilValidate.isEmpty(facilityId)) {
@@ -356,11 +358,12 @@ public class BOMTree {
                     facilityId = shipment.getString("originFacilityId");
                 }
             }
+            Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
+            Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
-                    userConfirmed, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
+                    userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
             List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
-
             if (UtilValidate.isNotEmpty(errors)) {
                 String errorMsg = String.join(",", errors);
                 return errorMsg;

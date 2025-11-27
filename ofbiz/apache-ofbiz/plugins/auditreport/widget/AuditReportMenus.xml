@@ -67,13 +67,13 @@
             <condition>
                  <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="organisation"/>
+            <link target="ListOfReport"/>
         </menu-item>
-        <menu-item name="riskRegister" title="Risk Register" >
+        <menu-item name="riskRegister" title="Risk Management" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="riskRegisterSearch"/>
+            <link target="RiskMangement"/>
         </menu-item>
         
         <menu-item name="kpiIris" title="KPI" >
@@ -99,6 +99,49 @@
                      <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
             <link target="AuditExport"/>
+        </menu-item>
+               
+        <menu-item name="turtleDiagram" title="Turtle Diagram" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="turtleSearch"/>
+        </menu-item>
+        <menu-item name="kpiIris" title="KPI" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditExport"/>
+        </menu-item>
+        <menu-item name="changeMangement" title="Change Management" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="ChangeMangement"/>
+        </menu-item>
+        <menu-item name="internalAuditormatrix" title="Internal Auditor Competence Matrix" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditExport"/>
+        </menu-item>
+        <menu-item name="internalAuditorSchedule" title="Internal Auditor Schedule" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditExport"/>
+        </menu-item>
+        <menu-item name="MRMMinutes" title="MRM Minutes of Meeting" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="MRMMinutesSearch"/>
+        </menu-item> 
+        <menu-item name="audit" title="Audit Management" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditManagement"/>
         </menu-item>
     </menu>
     <menu name="AuditIso9001Bar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
@@ -494,19 +537,14 @@
             <condition>
                  <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="organisation"/>
+            <link target="ListOfReport"/>
         </menu-item>
-        <menu-item name="riskRegister" title="Risk Register" >
-            <condition>
-                <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
-            </condition>
-            <link target="riskRegisterSearch"/>
-        </menu-item>
+        
         <menu-item name="riskManagement" title="Risk Management" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="riskManagementSearch"/>
+            <link target="RiskMangement"/>
         </menu-item>        
         <menu-item name="turtleDiagram" title="Turtle Diagram" >
             <condition>
@@ -565,7 +603,7 @@
             </condition>
             <link target="ChangeRegister"/>
         </menu-item>        
-        <menu-item name="typeExtend" title="8.4.2 Type and extend of control of external provision" >
+        <!-- <menu-item name="typeExtend" title="8.4.2 Type and extend of control of external provision" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
@@ -576,6 +614,33 @@
                      <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
             <link target="AuditExport"/>
+        </menu-item> -->
+    </menu>
+    <menu name="riskManagementExtendBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+          menu-container-style="button-bar button-style-2">
+        <menu-item name="riskControl" title="Risk Register" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="riskRegisterSearch"/>
         </menu-item>
+        <menu-item name="riskRegister" title="Risk Assessment" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="riskManagementSearch"/>
+        </menu-item>        
+        <!-- <menu-item name="typeExtend" title="8.4.2 Type and extend of control of external provision" >
+            <condition>
+                <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="parties"/>
+        </menu-item>
+        <menu-item name="information" title="8.4.3 Information for external providers" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditExport"/>
+        </menu-item> -->
     </menu>
 </menus>

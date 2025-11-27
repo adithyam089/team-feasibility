@@ -55,6 +55,26 @@
                 </widgets>
             </section>
     </screen>
+    <screen name="RiskMangementMenu">
+            <section>
+                <actions>
+                    <set field="titleProperty" value="IRIS"/>     
+                </actions>
+                <widgets>
+                    <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                        <decorator-section name="body">
+                            <section>
+                            <widgets>
+                             <screenlet   >
+                                <include-menu name="riskManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
+                            </screenlet>
+                            </widgets>
+                        </section>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
+    </screen>
     <screen name="riskRegisterSearch">
         <section>
             <actions>

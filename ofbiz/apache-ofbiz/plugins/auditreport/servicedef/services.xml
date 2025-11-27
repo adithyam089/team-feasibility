@@ -154,4 +154,18 @@
         auth="true">
         <attribute name="qspData" type="java.util.List" mode="IN"/>   
     </service>         
+    <service name="createAuditSchedule"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
+        invoke="createAuditSchedule"
+        auth="true">
+        <attribute name="scheduleManagement" type="java.util.List" mode="IN"/>   
+    </service>    
+    <service name="createAuditObservation"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
+        invoke="createAuditObservation"
+        auth="true">
+        <attribute name="observationManagement" type="java.util.List" mode="IN"/>   
+    </service>    
 </services>

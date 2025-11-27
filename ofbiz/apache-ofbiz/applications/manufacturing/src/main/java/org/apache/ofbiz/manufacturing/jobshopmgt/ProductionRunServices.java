@@ -320,7 +320,8 @@ public class ProductionRunServices {
         if (Debug.infoOn()) {
             Debug.logInfo("ProductionRun created: " + productionRunId, MODULE);
         }
-
+        Debug.logInfo("thresHoldDays : " + thresHoldDays, MODULE);
+        Debug.logInfo("subContractOption : " + subContractOption, MODULE);
         // ProductionRun, product will be produce creation = WorkEffortGoodStandard for
         // the productId
         serviceContext.clear();
@@ -358,8 +359,6 @@ public class ProductionRunServices {
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
                         startDate, totalTime);
-                Debug.logInfo("total time" + totalTime, MODULE);
-                Debug.logInfo("endDate" + endDate, MODULE);
                 String machineId = routingTask.getString("fixedAssetId");
                 if (UtilValidate.isNotEmpty(machineId)) {
                     List<GenericValue> machineReservations = null;
@@ -382,7 +381,6 @@ public class ProductionRunServices {
                                 .filter(res -> ((Timestamp) res.get("reservedEndDate")).before(finalEndDate))
                                 .max(Comparator.comparing(res -> (Timestamp) res.get("reservedEndDate")))
                                 .orElse(null);
-                        Debug.logInfo("Machine run inside the else part of non confirmed" + latestRes, MODULE);
                         if (latestRes != null) {
                             machineFreeFrom = (Timestamp) latestRes.get("reservedEndDate");
                             machineFreeTill = machineFreeFrom;
@@ -396,7 +394,8 @@ public class ProductionRunServices {
                         // Compare requested vs available time
                         if (machineFreeFrom.after(startDate) && !userConfirmed) {
                             // Machine busy longer → suggest subcontract or alternate
-                            Debug.logInfo("Machine run inside the else part of non confirmed there", MODULE);
+                            Debug.logInfo("Machine run inside", MODULE);
+                            Debug.logInfo("Machine run" + thresHoldDays, MODULE);
                             if (thresHoldDays == null) {
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
@@ -406,20 +405,19 @@ public class ProductionRunServices {
                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom);
                                 machineConflicts.add(warning);
-                                Debug.logInfo("Machine run inside the else part of non confirmed", MODULE);
+                                Debug.logInfo("Inside", MODULE);
                                 continue;
                             } else {
                                 long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                                 long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
                                 if (BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0) {
                                     subcontrat = true;
-                                    Debug.logInfo("Machine run inside thresHoldDays", MODULE);
+                                    Debug.logInfo("Go for Sub", MODULE);
                                 } else {
                                     boolean available = false;
                                     Timestamp adjustedStart = startDate;
                                     Timestamp adjustedEnd = endDate;
-                                    Debug.logInfo("Machine run inside not thresHoldDays", MODULE);
-                                    Debug.logInfo("Machine run inside not thresHoldDays date" + adjustedEnd, MODULE);
+                                    Debug.logInfo("Sub contract machine", MODULE);
                                     while (!available) {
                                         EntityCondition cond = EntityCondition.makeCondition(
                                                 UtilMisc.toList(
@@ -429,7 +427,6 @@ public class ProductionRunServices {
                                                         EntityCondition.makeCondition("reservedStartDate",
                                                                 EntityOperator.LESS_THAN, adjustedEnd)),
                                                 EntityOperator.AND);
-                                        Debug.logInfo("Machine run inside  loop", MODULE);
                                         List<GenericValue> overlappingReservations = null;
                                         try {
                                             overlappingReservations = EntityQuery.use(delegator)
@@ -439,7 +436,6 @@ public class ProductionRunServices {
                                         } catch (GenericEntityException e) {
                                             Debug.logError(e, MODULE);
                                         }
-                                        Debug.logInfo("Machine run inside  loop" + overlappingReservations, MODULE);
                                         if (UtilValidate.isEmpty(overlappingReservations)) {
                                             available = true;
                                         } else {
@@ -455,8 +451,6 @@ public class ProductionRunServices {
                                                     TechDataServices.getTechDataCalendar(routingTask),
                                                     adjustedStart,
                                                     totalTime);
-
-                                            Debug.logInfo("endDate (after adjust): " + adjustedEnd, MODULE);
                                         }
                                     }
 
@@ -544,13 +538,13 @@ public class ProductionRunServices {
                     switch (subContractOption) {
                     case "single":
                         serviceContext.put("fixedAssetId", "SubContract");
-                        Debug.logInfo("endDate stoper", MODULE);
+                        Debug.logInfo("Run in Single", MODULE);
                         subcontrat = false;
                         break;
 
                     case "partial":
                         serviceContext.put("fixedAssetId", "SubContract");
-                        Debug.logInfo("endDate stop", MODULE);
+                        Debug.logInfo("Run in Partial", MODULE);
                         subcontrat = true;
                         break;
 
@@ -3860,7 +3854,7 @@ public class ProductionRunServices {
                 tree.setRootQuantity(quantity);
                 tree.setRootAmount(amount);
                 tree.print(components);
-                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null,
+                productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null, null, null,
                         orderId, orderItem.getString("orderItemSeqId"),
                         shipGroupSeqId, shipmentId, userLogin));
             } catch (GenericEntityException gee) {
@@ -3889,9 +3883,13 @@ public class ProductionRunServices {
         String routingId = (String) context.get("routingId");
         String workEffortId = null;
         Boolean userConfirmed = (Boolean) context.get("userConfirmed");
+        String subContractOption = (String) context.get("userChoiceConfirmed");
+        BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
+        Debug.logInfo("subContractOption created: " + subContractOption, MODULE);
+        Debug.logInfo("thresHoldDays created: " + thresHoldDays, MODULE);
         try {
             List<BOMNode> components = new LinkedList<>();
             BOMTree tree = new BOMTree(productId, "MANUF_COMPONENT", startDate, BOMTree.EXPLOSION_MANUFACTURING,
@@ -3900,9 +3898,10 @@ public class ProductionRunServices {
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
-                    userConfirmed, null, null, null, null,
+                    userConfirmed, thresHoldDays, subContractOption, null, null, null, null,
                     userLogin);
-            List<String> errors = UtilGenerics.cast(result.get("errors"));
+            List<String> errors = UtilGenerics.cast(result.get("errorMsg"));
+            Debug.logInfo("Manufaturing error" + errors, MODULE);
             if (UtilValidate.isNotEmpty(errors)) {
                 return ServiceUtil.returnError(String.join("\n", errors));
             }
