@@ -481,4 +481,50 @@
             <key-map field-name="mrmId"/>
         </relation>
 </entity>
+<entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
+  <field name="docId"             type="id"/>
+  <field name="issueNo"           type="long-varchar"/>
+  <field name="issueDate"         type="long-varchar"/>
+  <field name="revision"          type="long-varchar"/>
+  <field name="department"        type="long-varchar"/>
+  <field name="saveDate"          type="long-varchar"/>
+  <field name="preparedBy"        type="long-varchar"/>
+  <field name="approvedBy"        type="long-varchar"/>
+  <field name="purpose"           type="very-long"/>
+  <field name="scope"             type="very-long"/>
+  <field name="responsibility"    type="very-long"/>
+  <field name="definitions"           type="very-long"/>
+  <field name="breakdown"             type="very-long"/>
+  <field name="pokeyoke"    type="very-long"/>  
+  <field name="predictive"    type="very-long"/>
+  <field name="objectives"    type="very-long"/>  
+  <prim-key field="docId"/>
+</entity>
+<entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport" title="QSP_PROCEDURE">
+  <field name="procedureId"   type="id"/>
+  <field name="docId"         type="id"/>
+  <field name="department"        type="long-varchar"/>
+  <field name="stepNo"     type="long-varchar"/>
+  <field name="stepTitle"    type="url"/>
+  <field name="stepDescription"  type="very-long"/>
+  <prim-key field="procedureId"/>
+  <prim-key field="docId"/>
+           <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
+            <key-map field-name="docId"/>
+        </relation>
+</entity>
+<entity entity-name="QSPDocument" package-name="org.apache.ofbiz.AuditReport" title="QSP_DOCUMENT">
+  <field name="docRowId"    type="id"/>
+  <field name="docId"       type="id"/>
+  <field name="department"        type="long-varchar"/>
+  <field name="slNo"        type="numeric"/>
+  <field name="document"    type="long-varchar"/>
+  <field name="identification" type="long-varchar"/>
+  <field name="traceability"   type="long-varchar"/>
+  <prim-key field="docRowId"/>
+  <prim-key field="docId"/>
+  <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
+            <key-map field-name="docId"/>
+        </relation>
+</entity>
 </entitymodel>

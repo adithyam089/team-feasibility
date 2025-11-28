@@ -314,6 +314,50 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="MRMMinutesReport"/>
         <response name="error" type="view" value="MRMMinutesReport"/>
+    </request-map>  
+    <request-map uri="viewMRM">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="viewMRM"/>
+        <response name="error" type="view" value="viewMRM"/>
+    </request-map>    
+    <request-map uri="qpsSearch">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="qpsSearch"/>
+        <response name="error" type="view" value="qpsSearch"/>
+    </request-map>    
+    <request-map uri="createQSPReport">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <!--<event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy"/>-->
+        <response name="success" type="view" value="createQSPReport"/>
+        <response name="error" type="view" value="createQSPReport"/>
+    </request-map>
+    <request-map uri="createQSPdata">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createQSPdata"/>
+            <response name="success" type="view" value="createQSPReport"/>
+            <response name="error" type="view" value="createQSPReport"/>
+    </request-map>
+    <request-map uri="ViewQSPDoc">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewQSPDoc"/>
+        <response name="error" type="view" value="ViewQSPDoc"/>
+    </request-map>  
+    <request-map uri="createQSPReportDoc">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="createQSPReportDoc"/>
+        <response name="error" type="view" value="qpsSearch"/>
     </request-map>    
     <request-map uri="AuditManagement">
         <!-- <event type="service" invoke="createQuestion"/>
@@ -425,6 +469,11 @@ under the License.
     <view-map name="MRMMinutesSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#MRMMinutesSearch" />
     <view-map name="createMRMMinutes" type="screen" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesScreen"/>
     <view-map name="MRMMinutesReport" type="screenfop" page="component://AuditReport/widget/MRMScreens.xml#MRMMinutesReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="viewMRM" type="screen" page="component://AuditReport/widget/MRMScreens.xml#viewMRM"/>
+    <view-map name="qpsSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#qpsSearch"/>
+    <view-map name="createQSPReport" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createQSPReport"/>
+    <view-map name="ViewQSPDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewQSPDoc"/>
+    <view-map name="createQSPReportDoc" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#createQSPReportDoc" content-type="application/pdf" encoding="none"/>
     <view-map name="AuditManagement" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditManagement" />
 
 </site-conf>

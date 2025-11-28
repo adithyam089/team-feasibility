@@ -147,6 +147,13 @@
         auth="true"> 
         <attribute name="mrmData" type="java.util.List" mode="IN"/>
     </service>   
+    <service name="createQSPdata"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"
+        invoke="createQSPdata"
+        auth="true">
+        <attribute name="qspData" type="java.util.List" mode="IN"/>   
+    </service>         
     <service name="createAuditSchedule"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"

@@ -307,10 +307,58 @@
         <field name="typer" ><hidden value="CHANGEREGISTER"/></field>
 
     </form>    
-    <form name="resultMRM" type="list" use-row-submit="true" target=""  title="" list-name="ramsList"
+<form name="resultMRM" type="list" use-row-submit="true" title="MRM List"
+      list-name="mrmList" odd-row-style="alternate-row"
+      default-table-style="basic-table hover-bar">
+    <field name="mrmRefNo" title="MRM Ref No" widget-style="buttontext">
+        <hyperlink description="${mrmRefNo}" target="viewMRM">
+            <parameter param-name="mrmId" value="${mrmId}"/>
+            <parameter param-name="mode" value="view"/>
+        </hyperlink>
+    </field>
+    <field name="revision"><display/></field>
+    <field name="mrmDate" title="Date"><display/></field>
+    <field name="reviewPeriod" title="Review Period"><display/></field>
+    <field name="venue"><display/></field>
+    <field name="preparedBy" title="Prepared By"><display/></field>
+    <field name="updateLink" title="Edit" widget-style="buttontext">
+        <hyperlink description="Edit" target="createMRMMinutes">
+            <parameter param-name="mrmId" value="${mrmId}"/>
+            <parameter param-name="mode" value="edit"/>
+        </hyperlink>
+    </field>
+
+</form>
+
+<form name="findMRM" target="MRMMinutesSearch" title="Search MRM"
+      type="single" header-row-style="header-row"
+      default-table-style="basic-table">
+    <field name="mrmRefNo" title="MRM Reference No">
+        <text/>
+    </field>
+    <field name="reviewPeriod" title="Review Period">
+        <text/>
+    </field>
+    <field name="venue" title="Venue">
+        <text/>
+    </field>
+    <field name="preparedBy" title="Prepared By">
+        <text/>
+    </field>
+    <field name="mrmDate" title="MRM Date">
+        <date-find type="date"/>
+    </field>
+    <field name="submitButton" title="${uiLabelMap.CommonFind}">
+        <submit/>
+    </field>
+    <field name="approver"><hidden value="update"/></field>
+    <field name="typer"><hidden value="MRM"/></field>
+</form>
+
+    <form name="resultQSP" type="list" use-row-submit="true" target=""  title="" list-name="qspList"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="">
             <field name="docId" widget-style="buttontext">
-                <hyperlink description="${docId}" target="viewMRM">
+                <hyperlink description="${docId}" target="ViewQSPDoc">
                     <parameter param-name="docId"/>
                      <parameter param-name="printdoc" value="done"/>
 
@@ -318,18 +366,18 @@
             </field>
             <field name="revision"><display/>
             </field>
-            <field name="date"><display/></field>
-            <field name="approve"><display/></field>
-            <field name="previewer"><display/></field>
-            <field name="prepared"><display/></field>
+            <field name="issueNo"><display/></field>
+            <field name="saveDate"><display/></field>
+            <field name="approvedBy"><display/></field>
+            <field name="preparedBy"><display/></field>
             <field name="updateLink"  widget-style="buttontext">
-                <hyperlink description="update" target="createMRMMinutes" >
+                <hyperlink description="create" target="ViewQSPDoc" >
                         <parameter param-name="docId"/>
                         <parameter param-name="create" value="done"/>
                 </hyperlink>
             </field>
     </form>
-    <form name="findMRM" target="MRMMinutesSearch" title="" type="single" 
+    <form name="findQSP" target="qpsSearch" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
         <field name="docId" title="Document Number" position="1" ><text/></field>
         <field name="revision" position="2"><text></text></field>
@@ -340,5 +388,7 @@
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="approver" ><hidden value="update"/></field>
         <field name="typer" ><hidden value="IRIS"/></field>
-    </form>
+
+    </form> 
+
 </forms>
