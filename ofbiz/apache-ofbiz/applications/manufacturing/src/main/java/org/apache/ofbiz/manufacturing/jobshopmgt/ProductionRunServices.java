@@ -584,7 +584,7 @@ public class ProductionRunServices {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
-                    reservation.set("workEffortId", productionRunTaskId);
+                    reservation.set("workEffortId", productionRunId);
                     reservation.set("fixedAssetId", machineId);
                     reservation.set("productId", productId);
                     reservation.set("parentWorkEffortId", productionRunId);

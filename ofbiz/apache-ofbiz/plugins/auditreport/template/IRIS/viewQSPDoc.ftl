@@ -715,7 +715,8 @@ document.getElementById("editBtn").addEventListener("click", function () {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-
+  let docIdOld;
+  let docIdNew;
  function updateFemaNumber(femano, rev) {
     let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
     return cleaned + "_R" + rev;
@@ -726,6 +727,7 @@ function collectQSPData() {
     const dataObj = {};
 
     let tempdocId = document.getElementById("docId")?.value.trim() || "";
+    docIdOld=tempdocId;
     let temprevision = document.getElementById("revision")?.value.trim() || "";
 
 
@@ -758,15 +760,10 @@ document.querySelectorAll(".procedure-body textarea").forEach(t => {
 
     const value = t.value.trim();
     if (!value) return;   // skip empty steps
-
-    const stepTitle =
-        t.getAttribute("data-field") ||   // preferred
-        t.getAttribute("placeholder") ||  // fallback
-        t.getAttribute("name");           // last fallback
-
+    const label = t.parentElement.querySelector("label")?.innerText.trim() || "";
     procedure.push({
         stepNo: stepCounter++,
-        stepTitle: stepTitle,
+        stepTitle: label,
         stepDescription: value
     });
 });
@@ -799,7 +796,10 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     const finalData = collectQSPData();
 
     console.log("Final Payload ", finalData);
-
+  if (docIdNew == docIdOld) {
+        alert("The Revision number needs to be changed");
+        return;
+    }
   const payload = JSON.stringify({ qspData : finalData });
     document.getElementById("loadingOverlay").style.display = "flex";
 
