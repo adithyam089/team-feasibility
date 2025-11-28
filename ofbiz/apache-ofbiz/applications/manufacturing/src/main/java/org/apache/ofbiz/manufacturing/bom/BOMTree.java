@@ -363,11 +363,6 @@ public class BOMTree {
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
                     userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
-            List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
-            if (UtilValidate.isNotEmpty(errors)) {
-                String errorMsg = String.join(",", errors);
-                return errorMsg;
-            }
         }
         return workEffortId;
     }
