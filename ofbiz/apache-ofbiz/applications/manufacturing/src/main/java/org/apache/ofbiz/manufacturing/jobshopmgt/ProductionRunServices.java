@@ -517,6 +517,19 @@ public class ProductionRunServices {
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
                     Debug.logInfo("endDate (final) aad the reservation", MODULE);
+                    String reservationId = delegator.getNextSeqId("MachineReservation");
+                    GenericValue reservation = delegator.makeValue("MachineReservation");
+                    reservation.set("reservationId", reservationId);
+                    reservation.set("workEffortId", productionRunId);
+                    reservation.set("fixedAssetId", machineId);
+                    reservation.set("productId", productId);
+                    reservation.set("parentWorkEffortId", productionRunId);
+                    reservation.set("workEffortName", routingTask.get("workEffortName"));
+                    reservation.set("reservedStartDate", startDate);
+                    reservation.set("reservedEndDate", endDate);
+                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
+                    reservation.set("statusId", "MACH_RSRV_CREATED");
+                    reservationsToCreate.add(reservation);
                 }
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
@@ -569,23 +582,7 @@ public class ProductionRunServices {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
                 if (UtilValidate.isNotEmpty(machineId)) {
-                    String reservationId = delegator.getNextSeqId("MachineReservation");
-                    GenericValue reservation = delegator.makeValue("MachineReservation");
-                    reservation.set("reservationId", reservationId);
-                    if (UtilValidate.isNotEmpty(productionRunTaskId)) {
-                        reservation.set("workEffortId", productionRunTaskId);
-                    }
-                    reservation.set("fixedAssetId", machineId);
-                    if (UtilValidate.isNotEmpty(productId)) {
-                        reservation.set("productId", productId);
-                    }
-                    reservation.set("parentWorkEffortId", productionRunId);
-                    reservation.set("workEffortName", routingTask.get("workEffortName"));
-                    reservation.set("reservedStartDate", startDate);
-                    reservation.set("reservedEndDate", endDate);
-                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
-                    reservation.set("statusId", "MACH_RSRV_CREATED");
-                    reservationsToCreate.add(reservation);
+                    
                 }
                 // The newly created production run task is associated to the routing task
                 // to keep track of the template used to generate it.
