@@ -581,9 +581,6 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-                if (UtilValidate.isNotEmpty(machineId)) {
-                    
-                }
                 // The newly created production run task is associated to the routing task
                 // to keep track of the template used to generate it.
                 serviceContext.clear();
