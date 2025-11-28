@@ -57,5 +57,5 @@ def monthlyPaidSalesInvoices() {
     } catch (Exception e) {
         Debug.logError(e, "Error fetching monthly paid sales invoices", "monthlyPaidSalesInvoices")
         return ServiceUtil.returnError("Error fetching invoices: ${e.message}")
-    }
+    }
 }
