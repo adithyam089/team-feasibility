@@ -585,6 +585,10 @@ public class ProductionRunServices {
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
                     reservation.set("workEffortId", productionRunId);
+                    if (UtilValidate.isNotEmpty(productionRunTaskId)) {
+                        reservation.set("parentWorkEffortId", productionRunTaskId);
+                    }
+                    reservation.set("workEffortName", routingTask.get("description"));
                     reservation.set("fixedAssetId", machineId);
                     reservation.set("productId", productId);
                     reservation.set("reservedStartDate", startDate);
