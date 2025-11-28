@@ -412,7 +412,7 @@ public class ProductionRunServices {
                                 long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
                                 if (BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0) {
                                     subcontrat = true;
-                                    machineId = "Sub Contract";
+                                    machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
                                 } else {
                                     boolean available = false;
