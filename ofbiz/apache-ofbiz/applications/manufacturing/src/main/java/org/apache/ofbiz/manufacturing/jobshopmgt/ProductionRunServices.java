@@ -572,9 +572,13 @@ public class ProductionRunServices {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
-                    reservation.set("workEffortId", productionRunTaskId);
+                    if (UtilValidate.isNotEmpty(productionRunTaskId)) {
+                        reservation.set("workEffortId", productionRunTaskId);
+                    }
                     reservation.set("fixedAssetId", machineId);
-                    reservation.set("productId", productId);
+                    if (UtilValidate.isNotEmpty(productId)) {
+                        reservation.set("productId", productId);
+                    }
                     reservation.set("parentWorkEffortId", productionRunId);
                     reservation.set("workEffortName", routingTask.get("workEffortName"));
                     reservation.set("reservedStartDate", startDate);
