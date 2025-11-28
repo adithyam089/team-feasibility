@@ -517,16 +517,6 @@ public class ProductionRunServices {
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
                     Debug.logInfo("endDate (final) aad the reservation", MODULE);
-                    String reservationId = delegator.getNextSeqId("MachineReservation");
-                    GenericValue reservation = delegator.makeValue("MachineReservation");
-                    reservation.set("reservationId", reservationId);
-                    reservation.set("workEffortId", productionRunId);
-                    reservation.set("fixedAssetId", machineId);
-                    reservation.set("reservedStartDate", startDate);
-                    reservation.set("reservedEndDate", endDate);
-                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
-                    reservation.set("statusId", "MACH_RSRV_CREATED");
-                    reservationsToCreate.add(reservation);
                 }
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
@@ -578,7 +568,19 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-
+                String reservationId = delegator.getNextSeqId("MachineReservation");
+                GenericValue reservation = delegator.makeValue("MachineReservation");
+                reservation.set("reservationId", reservationId);
+                reservation.set("workEffortId", productionRunTaskId);
+                reservation.set("fixedAssetId", machineId);
+                reservation.set("productId", productId);
+                reservation.set("parentWorkEffortId", productionRunId);
+                reservation.set("workEffortName", routingTask.get("workEffortName"));
+                reservation.set("reservedStartDate", startDate);
+                reservation.set("reservedEndDate", endDate);
+                reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
+                reservation.set("statusId", "MACH_RSRV_CREATED");
+                reservationsToCreate.add(reservation);
                 // The newly created production run task is associated to the routing task
                 // to keep track of the template used to generate it.
                 serviceContext.clear();
@@ -3884,6 +3886,9 @@ public class ProductionRunServices {
         Boolean userConfirmed = (Boolean) context.get("userConfirmed");
         String subContractOption = (String) context.get("userChoiceConfirmed");
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
+        Timestamp now = UtilDateTime.nowTimestamp();
+        Timestamp oneMinuteAgo = new Timestamp(now.getTime() - 60 * 1000L);
+
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
@@ -3915,7 +3920,40 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
+        List<GenericValue> reservations = null;
+        try {
+            reservations = EntityQuery.use(delegator)
+                    .from("MachineReservation")
+                    .where("fixedAssetId", "Sub_Contract")
+                    .where(EntityCondition.makeCondition("createdStamp",
+                            EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo))
+                    .queryList();
+        } catch (Exception e) {
+            Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
+        }
+        if (UtilValidate.isNotEmpty(reservations)) {
+            StringBuilder message = new StringBuilder();
+            int count = 1;
 
+            for (GenericValue res : reservations) {
+                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
+                String partName = res.getString("productId");                // Part Name
+                String seqNo = res.getString("priority");                    // Sequence number
+                String routingTask = res.getString("workEffortName");        // Routing Task
+
+                message.append(count).append(". ")
+                       .append(productionRunId).append(" | ")
+                       .append(partName).append(" | ")
+                       .append(seqNo).append(" | ")
+                       .append(routingTask)
+                       .append("\n");
+
+                count++;
+            }
+            result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
+                            UtilMisc.toMap("productionRunId", message.toString()), locale));
+        }
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);
         result.put("productionRunId", workEffortId);

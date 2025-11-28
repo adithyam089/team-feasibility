@@ -910,7 +910,10 @@ under the License.
 <entity entity-name="MachineReservation" package-name="org.apache.ofbiz.workeffort.workeffort"
         title="Machine Reservation Entity">
     <field name="reservationId" type="id"/>
-    <field name="workEffortId" type="id"/> 
+    <field name="workEffortId" type="id"/>
+    <field name="parentWorkEffortId" type="id"/>
+    <field name="productId" type="id"/> 
+    <field name="workEffortName" type="id"/>
     <field name="fixedAssetId" type="id"/> 
     <field name="reservedStartDate" type="date-time"/>
     <field name="reservedEndDate" type="date-time"/>
