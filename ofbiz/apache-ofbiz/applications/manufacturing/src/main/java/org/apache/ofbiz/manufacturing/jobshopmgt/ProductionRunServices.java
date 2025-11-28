@@ -588,6 +588,7 @@ public class ProductionRunServices {
                     if (UtilValidate.isNotEmpty(productionRunTaskId)) {
                         reservation.set("parentWorkEffortId", productionRunTaskId);
                     }
+                    reservation.set("workEffortName", routingTask.get("workEffortName"));
                     reservation.set("fixedAssetId", machineId);
                     reservation.set("productId", productId);
                     reservation.set("reservedStartDate", startDate);

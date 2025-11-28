@@ -436,5 +436,15 @@ under the License.
     <description>Fetch quantityToProduce and quantityProduced from WorkEffort entity</description>
     <attribute name="workEffortList" type="List" mode="OUT" optional="false"/>
 </service>
+<service name="MonthlyPaidSalesInvoices"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InvoiceServices.groovy"
+         invoke="monthlyPaidSalesInvoices">
+    <description>Fetch total number of paid sales invoices grouped by month</description>
+    <attribute name="monthlyInvoiceList" type="List" mode="OUT" optional="true"/>
+</service>
 
 </services>
