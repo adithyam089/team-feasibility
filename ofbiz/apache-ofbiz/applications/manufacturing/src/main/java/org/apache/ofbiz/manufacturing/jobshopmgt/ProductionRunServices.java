@@ -3951,21 +3951,18 @@ public class ProductionRunServices {
             int count = 1;
 
             for (GenericValue res : reservations) {
-                String fixed = res.getString("fixedAssetId");
-                if (fixed == "Sub_Contract") {
-                    String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
-                    String partName = res.getString("productId");                // Part Name
-                    String seqNo = res.getString("priority");                    // Sequence number
-                    String routingTask = res.getString("workEffortName");        // Routing Task
+                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
+                String partName = res.getString("productId");                // Part Name
+                String seqNo = res.getString("priority");                    // Sequence number
+                String routingTask = res.getString("workEffortName");        // Routing Task
 
-                    message.append(count).append(". ")
-                        .append(productionRunId).append(" | ")
-                        .append(partName).append(" | ")
-                        .append(seqNo).append(" | ")
-                        .append(routingTask)
-                        .append("<br/>");
-                    count++;
-                }
+                message.append(count).append(". ")
+                    .append(productionRunId).append(" | ")
+                    .append(partName).append(" | ")
+                    .append(seqNo).append(" | ")
+                    .append(routingTask)
+                    .append("<br/>");
+                count++;
             }
             result.put(ModelService.SUCCESS_MESSAGE,
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
