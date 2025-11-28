@@ -632,6 +632,15 @@ public class BOMNode {
             Map<String, Object> serviceResult = null;
             try {
                 serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
+                if (ServiceUtil.isError(serviceResult)) {
+                    String msg = ServiceUtil.getErrorMessage(serviceResult);
+                    errors.add(msg);
+                    Map<String, Object> errorMap = ServiceUtil.returnError(msg);
+                    errorMap.put("errors", errors);
+                    errorMap.put("msg", msg);
+                    Debug.logInfo("errors" + errorMap, MODULE);
+                    return errorMap;
+                }
                 productionRunId = (String) serviceResult.get("productionRunId");
                 endDate = (Timestamp) serviceResult.get("estimatedCompletionDate");
             } catch (GenericServiceException e) {

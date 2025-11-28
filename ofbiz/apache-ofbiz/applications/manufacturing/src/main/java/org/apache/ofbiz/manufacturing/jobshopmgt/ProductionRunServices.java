@@ -412,6 +412,7 @@ public class ProductionRunServices {
                                 long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
                                 if (BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0) {
                                     subcontrat = true;
+                                    machineId = "Sub Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
                                 } else {
                                     boolean available = false;
@@ -515,19 +516,17 @@ public class ProductionRunServices {
                             startDate,
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
-                    if (!subcontrat) {
-                        Debug.logInfo("endDate (final) aad the reservation", MODULE);
-                        String reservationId = delegator.getNextSeqId("MachineReservation");
-                        GenericValue reservation = delegator.makeValue("MachineReservation");
-                        reservation.set("reservationId", reservationId);
-                        reservation.set("workEffortId", productionRunId);
-                        reservation.set("fixedAssetId", machineId);
-                        reservation.set("reservedStartDate", startDate);
-                        reservation.set("reservedEndDate", endDate);
-                        reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
-                        reservation.set("statusId", "MACH_RSRV_CREATED");
-                        reservationsToCreate.add(reservation);
-                    }
+                    Debug.logInfo("endDate (final) aad the reservation", MODULE);
+                    String reservationId = delegator.getNextSeqId("MachineReservation");
+                    GenericValue reservation = delegator.makeValue("MachineReservation");
+                    reservation.set("reservationId", reservationId);
+                    reservation.set("workEffortId", productionRunId);
+                    reservation.set("fixedAssetId", machineId);
+                    reservation.set("reservedStartDate", startDate);
+                    reservation.set("reservedEndDate", endDate);
+                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
+                    reservation.set("statusId", "MACH_RSRV_CREATED");
+                    reservationsToCreate.add(reservation);
                 }
                 serviceContext.clear();
                 serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
@@ -3916,6 +3915,7 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
+
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);
         result.put("productionRunId", workEffortId);
