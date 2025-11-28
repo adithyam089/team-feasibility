@@ -634,12 +634,15 @@ public class BOMNode {
                 serviceResult = dispatcher.runSync("createProductionRun", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
                     String msg = ServiceUtil.getErrorMessage(serviceResult);
+                    List<String> errors = new ArrayList<>();
                     errors.add(msg);
-                    String errorResult = (String) serviceResult.get("conflicts");
-                    Map<String, Object> errorMap = ServiceUtil.returnError(errorResult);
-                    errorMap.put("errors", errors);
+                    Object conflicts = serviceResult.get("conflicts");
+                    Map<String, Object> errorMap = new HashMap<>();
+                    errorMap.put("responseMessage", "error");
                     errorMap.put("msg", msg);
-                    Debug.logInfo("errors" + errorMap, MODULE);
+                    errorMap.put("errors", errors);
+                    errorMap.put("conflicts", conflicts);
+                    Debug.logInfo("errors: " + errorMap, MODULE);
                     return errorMap;
                 }
                 productionRunId = (String) serviceResult.get("productionRunId");

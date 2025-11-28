@@ -666,7 +666,7 @@ public class ProductionRunServices {
             }
             combinedMessage.append(" will you go for SubContract or fix this production on machine available time");
             Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
-            finalError.put("conflicts", combinedMessage.toString());
+            finalError.put("conflicts", machineConflicts);
             return finalError;
         }
         try {
