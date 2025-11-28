@@ -595,7 +595,6 @@ public class ProductionRunServices {
                     reservation.set("statusId", "MACH_RSRV_CREATED");
                     reservationsToCreate.add(reservation);
                 }
-                
                 // The newly created production run task is associated to the routing task
                 // to keep track of the template used to generate it.
                 serviceContext.clear();
