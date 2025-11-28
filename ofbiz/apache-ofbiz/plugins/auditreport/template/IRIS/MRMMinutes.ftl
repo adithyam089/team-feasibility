@@ -367,7 +367,7 @@ textarea {
 
 <!-- QMS TABLE -->
 <div class="card">
-  <div class="card-header" onclick="toggleCard(this)">9.3.2  C. Information on the performance and effectiveness of the qms, including trends in</div>
+  <div class="card-header" onclick="toggleCard(this)">9.3.2  C. Information on the performance and effectiveness of the qms, including trends in/ KPI</div>
     <div class="card-content">
 <#assign months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] />
 <#assign sm = (selectedMonth?number)! (parameters.selectedMonth?number)! 1 />

@@ -553,6 +553,7 @@ button:hover, .submit-btn:hover {
         </#if>
       </tbody>
     </table>
+    <button id="addRowBtn" type="button" style="display:none;">Add Row</button>
   </div>
 </div>
 
@@ -569,7 +570,27 @@ button:hover, .submit-btn:hover {
 </footer>
 
      <button ><a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}">Print Document</a></button> 
+     <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
+     <button id="SaveBtn" style="color:white; font-size:1.4rem; display:none;">Save</button>
 
+</div>
+
+<#--  loading  -->
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text">Saving data...</div>
+  </div>
+</div>
+
+<!-- Popup Editor -->
+<div id="editorModal">
+  <div id="editorBox">
+    <textarea id="editorTextarea"></textarea>
+    <div class="editor-buttons">
+      <button onclick="closeEditor(true)">Save</button>
+    </div>
+  </div>
 </div>
 <script>
 
@@ -650,6 +671,49 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
   tbody.appendChild(newRow);
 });
 
+document.getElementById("editBtn").addEventListener("click", function () {
+ debugger;
+  // Enable all textareas
+  document.querySelectorAll("textarea").forEach(t => {
+    t.removeAttribute("readonly");
+    t.style.background = "#ffffff";
+    t.style.border = "1px solid #2563eb";
+  });
+
+  // Enable header inputs
+  const editableInputs = ["docId", "issueNo", "issueDate", "revision", "saveDate"];
+  editableInputs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute("readonly");
+      el.style.background = "#ffffff";
+      el.style.border = "1px solid #2563eb";
+    }
+  });
+
+  // Enable footer inputs
+  ["preparer", "approver"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute("readonly");
+      el.style.background = "#ffffff";
+      el.style.border = "1px solid #2563eb";
+    }
+  });
+
+  // Enable table cells
+  document.querySelectorAll("table td").forEach(td => {
+    td.setAttribute("contenteditable", "true");
+    td.style.background = "#eef2ff";
+  });
+
+  // Show Save Button, Hide Edit Button
+  document.getElementById("SaveBtn").style.display = "inline-block";
+  document.getElementById("addRowBtn").style.display = "inline-block";
+  document.getElementById("editBtn").style.display = "none";
+
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
  function updateFemaNumber(femano, rev) {
@@ -661,10 +725,15 @@ function collectQSPData() {
 
     const dataObj = {};
 
+    let tempdocId = document.getElementById("docId")?.value.trim() || "";
+    let temprevision = document.getElementById("revision")?.value.trim() || "";
+
+
+    docIdNew=updateFemaNumber(tempdocId, temprevision);
     // -------------------------------
     // 1. HEADER FIELDS
     // -------------------------------
-    dataObj.docId      = document.getElementById("docId")?.value.trim() || "";
+    dataObj.docId      = docIdNew;
     dataObj.issueNo    = document.getElementById("issueNo")?.value.trim() || "";
     dataObj.issueDate  = document.getElementById("issueDate")?.value || "";
     dataObj.revision   = document.getElementById("revision")?.value.trim() || "";
@@ -745,7 +814,25 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            document.getElementById("SaveBtn").style.display="none";
            document.getElementById("addRowBtn").style.display="none";
           if (xhr.status === 200) {
-           
+           // After successful save → lock all fields again
+document.querySelectorAll("textarea").forEach(t => {
+  t.setAttribute("readonly", true);
+  t.style.border = "1px solid #d1d5db";
+});
+
+document.querySelectorAll("input").forEach(i => {
+  i.setAttribute("readonly", true);
+  i.style.border = "1px solid #cbd5e1";
+});
+
+document.querySelectorAll(".cell-editable").forEach(cell => {
+  cell.contentEditable = "false";
+  cell.style.border = "none";
+});
+
+// Toggle buttons
+document.getElementById("SaveBtn").style.display = "none";
+document.getElementById("editBtn").style.display = "inline-block";
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
           } else {

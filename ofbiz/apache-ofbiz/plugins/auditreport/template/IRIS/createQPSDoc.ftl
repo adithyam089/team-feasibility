@@ -402,445 +402,422 @@ button:hover, .submit-btn:hover {
 
 </style>
 
-<#assign i=0/>
+<#assign i = 0 />
 <#assign secNo = 1 />
 <#assign department = {
-            "1":"PURCHASE",
-            "2":"MARKETING",
-            "3":"STORES",
-            "4":"PRODUCTION",
-            "5":"QUALITY",
-            "6":"MAINTENANCE",
-            "7":"HR",
-            "8":"OUTSOURCING (SUBCONTRACT)",
-            "9":"MATERIAL PLANNING",
-            "10":"New Product Development"
-        } />
-<#assign selectedDept = parameters.selectedDept!"" />    
+  "1": "PURCHASE",
+  "2": "MARKETING",
+  "3": "STORES",
+  "4": "PRODUCTION",
+  "5": "QUALITY",
+  "6": "MAINTENANCE",
+  "7": "HR",
+  "8": "OUTSOURCING (SUBCONTRACT)",
+  "9": "MATERIAL PLANNING",
+  "10": "New Product Development"
+} />
+
+<#assign selectedDept = parameters.selectedDept!"" />
 
 <div class="container">
-<header class="header">
-<div class="qsp-header">
-    <h1 style="color:white;">Quality System Procedure</h1>
 
-    <div class="header-left">
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="qsp-header">
+      <h1 style="color:white;">Quality System Procedure</h1>
+
+      <div class="header-left">
         <label>Department:</label>
         <input type="text" id="dept" value="${department[selectedDept]!''}" readonly>
+      </div>
     </div>
-</div>
+
     <#if ramsOutputTitle?has_content>
-    <div class="header-info">
+      <div class="header-info">
 
-        <!-- Row 1: Doc No -->
         <div class="header-row">
-            <label>Doc No:</label>
-            <input type="text" id="docId" value="${ramsOutputTitle.docId!""}">
+          <label>Doc No:</label>
+          <input type="text" id="docId" value="${ramsOutputTitle.docId!""}">
         </div>
 
-        <!-- Row 2: Issue No + Issue Date (inline) -->
         <div class="header-inline">
-            <div>
-                <label>Issue No./Date:</label>
-                <input type="text" class="small-input" id="issueNo" value="${ramsOutputTitle.issueNo!""}">
-                <input type="date" id="issueDate" value="${ramsOutputTitle.issueDate!""}">
-            </div>
+          <div>
+            <label>Issue No./Date:</label>
+            <input type="text" class="small-input" id="issueNo" value="${ramsOutputTitle.issueNo!""}">
+            <input type="date" id="issueDate" value="${ramsOutputTitle.issueDate!""}">
+          </div>
         </div>
 
-        <!-- Row 3: Rev No + Rev Date (inline) -->
         <div class="header-inline">
-            <div>
-                <label>Rev No./Date:</label>
-                <input type="text" class="small-input" id="revision" value="${ramsOutputTitle.revision!""}">
-                <input type="date" id="saveDate" value="${ramsOutputTitle.date!""}">
-            </div>
+          <div>
+            <label>Rev No./Date:</label>
+            <input type="text" class="small-input" id="revision" value="${ramsOutputTitle.revision!""}">
+            <input type="date" id="saveDate" value="${ramsOutputTitle.date!""}">
+          </div>
         </div>
 
-    </div>
+      </div>
     <#else>
-
-    <div class="header-info">
+      <div class="header-info">
 
         <div class="header-row">
-            <label>Doc No:</label>
-            <input type="text" id="docId">
+          <label>Doc No:</label>
+          <input type="text" id="docId">
         </div>
 
         <div class="header-inline">
-            <div>
-                <label>Issue No./Date:</label>
-                <input type="text" class="small-input" id="issueNo">
-                <input type="date" id="issueDate">
-            </div>
+          <div>
+            <label>Issue No./Date:</label>
+            <input type="text" class="small-input" id="issueNo">
+            <input type="date" id="issueDate">
+          </div>
         </div>
 
         <div class="header-inline">
-            <div>
-                <label>Rev No./Date:</label>
-                <input type="text" class="small-input" id="revision">
-                <input type="date" id="saveDate">
-            </div>
+          <div>
+            <label>Rev No./Date:</label>
+            <input type="text" class="small-input" id="revision">
+            <input type="date" id="saveDate">
+          </div>
         </div>
 
-    </div>
-
+      </div>
     </#if>
-</header>
+  </header>
 
-
-<div>
-
-    <!-- PURPOSE -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Purpose
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="purpose" id="purpose" placeholder="Enter the purpose..."></textarea>
-        </div>
-    </div>
-
-    <!-- SCOPE -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Scope
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="scope" id="scope" placeholder="Enter the scope..."></textarea>
-        </div>
-    </div>
-
-    <!-- RESPONSIBILITY -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Responsibility
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="responsibility" id="responsibility" placeholder="Enter responsibilities..."></textarea>
-        </div>
-    </div>
-
-    <#if selectedDept == "6">
-    <!-- Definitions -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Definitions
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="definitions" id="definitions" placeholder="Enter definitions..."></textarea>
-        
-            <div class="sub-block">
-                <label>Major/ Significant Breakdown</label>
-                <textarea name="df_majorbreak" data-field="Major/ Significant Breakdown" id="df_majorbreak" placeholder="Enter details...">${df_majorbreak?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-                <label>Minor/ Non-Significant Breakdown</label>
-                <textarea name="df_minorbreak" data-field="Minor/ Non-Significant Breakdown" id="df_minorbreak" placeholder="Enter details...">${df_minorbreak?if_exists!""}</textarea>
-            </div>
-        </div>                        
-    </div>
-    </#if> 
-
-<!-- PROCEDURE -->
-<#assign dept = selectedDept?if_exists!"" />
-
-<div class="section-card">
+  <!-- ================= PURPOSE ================= -->
+  <div class="section-card">
     <div class="section-title" onclick="toggleSection(this)">
-        ${secNo}. Procedure
+      ${secNo}. Purpose
     </div>
     <#assign secNo = secNo + 1 />
+    <div class="section-body">
+      <textarea name="purpose" id="purpose" placeholder="Enter the purpose..."></textarea>
+    </div>
+  </div>
+
+  <!-- ================= SCOPE ================= -->
+  <div class="section-card">
+    <div class="section-title" onclick="toggleSection(this)">
+      ${secNo}. Scope
+    </div>
+    <#assign secNo = secNo + 1 />
+    <div class="section-body">
+      <textarea name="scope" id="scope" placeholder="Enter the scope..."></textarea>
+    </div>
+  </div>
+
+  <!-- ================= RESPONSIBILITY ================= -->
+  <div class="section-card">
+    <div class="section-title" onclick="toggleSection(this)">
+      ${secNo}. Responsibility
+    </div>
+    <#assign secNo = secNo + 1 />
+    <div class="section-body">
+      <textarea name="responsibility" id="responsibility" placeholder="Enter responsibilities..."></textarea>
+    </div>
+  </div>
+
+  <!-- ================= DEFINITIONS (MAINTENANCE ONLY) ================= -->
+  <#if selectedDept == "6">
+    <div class="section-card">
+      <div class="section-title" onclick="toggleSection(this)">
+        ${secNo}. Definitions
+      </div>
+      <#assign secNo = secNo + 1 />
+
+      <div class="section-body">
+        <textarea name="definitions" id="definitions" placeholder="Enter definitions..."></textarea>
+
+        <div class="sub-block">
+          <label>Major / Significant Breakdown</label>
+          <textarea name="df_majorbreak" id="df_majorbreak">
+            ${df_majorbreak?if_exists!""}
+          </textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Minor / Non-Significant Breakdown</label>
+          <textarea name="df_minorbreak" id="df_minorbreak">
+            ${df_minorbreak?if_exists!""}
+          </textarea>
+        </div>
+      </div>
+    </div>
+  </#if>
+
+  <!-- ================= PROCEDURE ================= -->
+  <#assign dept = selectedDept?if_exists!"" />
+
+  <div class="section-card">
+    <div class="section-title" onclick="toggleSection(this)">
+      ${secNo}. Procedure
+    </div>
+    <#assign secNo = secNo + 1 />
+
     <div class="section-body procedure-body">
 
-        <!-- ======================================================
-             1. PURCHASE
-        ====================================================== -->
-        <#if dept == "1">
-            <div class="sub-block">
-                <label>Input</label>
-                <textarea name="po_input" data-field="Input" id="po_input" placeholder="Enter details...">${po_input?if_exists!""}</textarea>
-            </div>
-
-            <div class="sub-block">
-                <label>Issuing Purchase Order</label>
-                <textarea name="po_issuing" data-field="Issuing Purchase Order" id="po_issuing" placeholder="Enter details...">${po_issuing?if_exists!""}</textarea>
-            </div>
-
-            <div class="sub-block">
-                <label>Supplier Performance Monitoring</label>
-                <textarea name="po_supplierPerformance" data-field="Supplier Performance Monitoring" id="po_supplierPerformance" placeholder="Enter details...">${po_supplierPerformance?if_exists!""}</textarea>
-            </div>
-        </#if>
-
-
-        <!-- ======================================================
-             2. MARKETING
-        ====================================================== -->
-        <#if dept == "2">
-            <div class="sub-block">
-                <label>Input</label>
-                <textarea name="mkt_input" data-field="Input" id="mkt_input" placeholder="Enter input...">${mkt_input?if_exists!""}</textarea>
-            </div>
-
-            <div class="sub-block">
-                <label>Activity</label>
-                <textarea name="mkt_activity" data-field="Activity" id="mkt_activity" placeholder="Enter activity...">${mkt_activity?if_exists!""}</textarea>
-            </div>
-
-            <div class="sub-block">
-                <label>Output</label>
-                <textarea name="mkt_output" data-field="Output" id="mkt_output" placeholder="Enter output...">${mkt_output?if_exists!""}</textarea>
-            </div>
-        </#if>
-
-
-        <!-- ======================================================
-             3. STORES
-        ====================================================== -->
-        <#if dept == "3">
-          <div class="sub-block">
-            <label>4.1 IDENTIFICATION</label>
-            <textarea name="stores_identification" data-field="IDENTIFICATION" id="stores_identification">${stores_identification?if_exists!""}</textarea>
-          </div>  
-          <div class="sub-block">
-            <label>4.2 HANDLING</label>
-            <textarea name="stores_handling" data-field="HANDLING" id="stores_handling">${stores_handling?if_exists!""}</textarea>
-          </div>
-            <label>4.3 STORAGE</label>
-            <textarea name="stores_storage" data-field="STORAGE" id="stores_storage">${stores_storage?if_exists!""}</textarea>
-          <div class="sub-block">
-            <label>4.4 RECEIPT OF MATERIALS</label>
-            <textarea name="stores_receipt" data-field="RECEIPT OF MATERIALS" id="stores_receipt">${stores_receipt?if_exists!""}</textarea>
-          </div>  
-        </#if>
-
-
-        <!-- ======================================================
-             4. PRODUCTION
-        ====================================================== -->
-        <#if dept == "4">
-         <div class="sub-block">
-            <label>4. PROCEDURE</label>
-            <textarea name="prd_procedure" data-field="PROCEDURE" id="prd_procedure">${prd_procedure?if_exists!""}</textarea>
-        </div>
-        </#if>
-
-
-        <!-- ======================================================
-             5. QUALITY CONTROL
-        ====================================================== -->
-        <#if dept == "5">
+      <!-- ================= 1. PURCHASE ================= -->
+      <#if dept == "1">
         <div class="sub-block">
-            <label>Acceptance Criteria</label>
-            <textarea name="qc_acceptanceCriteria" data-field="Acceptance Criteria" id="qc_acceptanceCriteria">${qc_acceptanceCriteria?if_exists!""}</textarea>
+          <label>Input</label>
+          <textarea name="po_input" id="po_input">${po_input?if_exists!""}</textarea>
         </div>
+
         <div class="sub-block">
-            <label>Inspection and Testing</label>
-
-            <label>Receiving Inspection and Testing</label>
-            <textarea name="qc_receiving" data-field="Receiving Inspection and Testing" id="qc_receiving">${qc_receiving?if_exists!""}</textarea>
+          <label>Issuing Purchase Order</label>
+          <textarea name="po_issuing" id="po_issuing">${po_issuing?if_exists!""}</textarea>
         </div>
+
         <div class="sub-block">
-            <label>In-Process Inspection</label>
-            <textarea name="qc_inprocess" data-field="In-Process Inspection" id="qc_inprocess">${qc_inprocess?if_exists!""}</textarea>
+          <label>Supplier Performance Monitoring</label>
+          <textarea name="po_supplierPerformance" id="po_supplierPerformance">
+            ${po_supplierPerformance?if_exists!""}
+          </textarea>
         </div>
+      </#if>
+
+      <!-- ================= 2. MARKETING ================= -->
+      <#if dept == "2">
         <div class="sub-block">
-            <label>Final Inspection</label>
-            <textarea name="qc_final" data-field="Final Inspectiona" id="qc_final">${qc_final?if_exists!""}</textarea>
+          <label>Input</label>
+          <textarea name="mkt_input" id="mkt_input">${mkt_input?if_exists!""}</textarea>
         </div>
+
         <div class="sub-block">
-            <label>Records</label>
-            <textarea name="qc_records" data-field="Records" id="qc_records">${qc_records?if_exists!""}</textarea>
+          <label>Activity</label>
+          <textarea name="mkt_activity" id="mkt_activity">${mkt_activity?if_exists!""}</textarea>
         </div>
+
         <div class="sub-block">
-            <label>Status</label>
-            <textarea name="qc_status" data-field="Status" id="qc_status">${qc_status?if_exists!""}</textarea>
+          <label>Output</label>
+          <textarea name="mkt_output" id="mkt_output">${mkt_output?if_exists!""}</textarea>
         </div>
+      </#if>
+
+      <!-- ================= 3. STORES ================= -->
+      <#if dept == "3">
         <div class="sub-block">
-            <label>Statistical Techniques</label>
-            <textarea name="qc_statistical" data-field="Statistical Techniques" id="qc_statistical">${qc_statistical?if_exists!""}</textarea>
+          <label>4.1 Identification</label>
+          <textarea name="stores_identification" id="stores_identification">
+            ${stores_identification?if_exists!""}
+          </textarea>
         </div>
-        </#if>
 
-
-        <!-- ======================================================
-             6. MAINTENANCE
-        ====================================================== -->
-        <#if dept == "6">
-         <div class="sub-block">
-            <label> Machinery Maintenance</label>
-            <textarea name="main_machinery" data-field="Machinery Maintenance" id="main_machinery">${main_machinery?if_exists!""}</textarea>
+        <div class="sub-block">
+          <label>4.2 Handling</label>
+          <textarea name="stores_handling" id="stores_handling">
+            ${stores_handling?if_exists!""}
+          </textarea>
         </div>
-        </#if>
 
-        <!-- ======================================================
-             7. HR & TRAINING
-        ====================================================== -->
-        <#if dept == "7">
-            <div class="sub-block">
-            <label>4.1 SELECTION OF EMPLOYEES</label>
-            <textarea name="hr_selectionOfEmployees" data-field="SELECTION OF EMPLOYEES" id="hr_selectionOfEmployees">${hr_selectionOfEmployees?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>4.2 SELECTION</label>
-            <textarea name="hr_selection" data-field="SELECTION" id="hr_selection">${hr_selection?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>4.3 TRAINING NEED IDENTIFICATION</label>
-            <textarea name="hr_trainingNeed" data-field="TRAINING NEED IDENTIFICATION" id="hr_trainingNeed">${hr_trainingNeed?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>4.4 TRAINING AND EVALUATION</label>
-            <textarea name="hr_trainingEval" data-field="TRAINING AND EVALUATION" id="hr_trainingEval">${hr_trainingEval?if_exists!""}</textarea>
-            </div>
-        </#if>
-
-
-        <!-- ======================================================
-             8. OUTSOURCING
-        ====================================================== -->
-        <#if dept == "8">
-            <div class="sub-block">
-            <label>Input</label>
-            <textarea name="outs_input" data-field="Input" id="outs_input">${outs_input?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>Production Planning Requisition</label>
-            <textarea name="outs_ppr" data-field="Production Planning Requisition" id="outs_ppr">${outs_ppr?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>Incoming Material</label>
-            <textarea name="outs_incoming" data-field="Incoming Material" id="outs_incoming">${outs_incoming?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>Outsource Control</label>
-            <textarea name="outs_control" data-field="Outsource Control" id="outs_control">${outs_control?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>Output</label>
-            <textarea name="outs_output" data-field="Output" id="outs_output">${outs_output?if_exists!""}</textarea>
-            </div>
-        </#if>
-
-
-        <!-- ======================================================
-             9. MATERIAL PLANNING
-        ====================================================== -->
-        <#if dept == "9">
-         <div class="sub-block">
-            <textarea name="mp_procedure" data-field="PROCEDURE" id="mp_procedure">${mp_procedure?if_exists!""}</textarea>
-         </div>
-        </#if>
-
-
-        <!-- ======================================================
-             10. NEW PRODUCT DEVELOPMENT
-        ====================================================== -->
-        <#if dept == "10">
-            <div class="sub-block">
-            <label>New Product Development Phase I – Sample Run</label>
-            <textarea name="npd_phase1" data-field="New Product Development Phase I – Sample Run" id="npd_phase1">${npd_phase1?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>New Product Development Phase II – PPAP Run</label>
-            <textarea name="npd_phase2" data-field="New Product Development Phase II – PPAP Run" id="npd_phase2">${npd_phase2?if_exists!""}</textarea>
-            </div>
-            <div class="sub-block">
-            <label>Engineering Change Control</label>
-            <textarea name="npd_engineeringChange" data-field="Engineering Change Control" id="npd_engineeringChange">${npd_engineeringChange?if_exists!""}</textarea>
-            </div>
-        </#if>
-
-    </div> 
-</div> 
-
-    <#if selectedDept == "6">
-      <!-- BREAKDOWN MAINTENANCE -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Breakdown Maintenance
+        <div class="sub-block">
+          <label>4.3 Storage</label>
+          <textarea name="stores_storage" id="stores_storage">
+            ${stores_storage?if_exists!""}
+          </textarea>
         </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="breakdownMaintenance" id="breakdownMaintenance" placeholder="Enter details..."></textarea>
-        </div>
-    </div>    
 
+        <div class="sub-block">
+          <label>4.4 Receipt of Materials</label>
+          <textarea name="stores_receipt" id="stores_receipt">
+            ${stores_receipt?if_exists!""}
+          </textarea>
+        </div>
+      </#if>
 
-    <!-- POKEYOKE MANAGEMENT -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Pokeyoke Management
+      <!-- ================= 4. PRODUCTION ================= -->
+      <#if dept == "4">
+        <div class="sub-block">
+          <label>Procedure</label>
+          <textarea name="prd_procedure" id="prd_procedure">
+            ${prd_procedure?if_exists!""}
+          </textarea>
         </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="pokeyoke" id="pokeyoke" placeholder="Enter details..."></textarea>
+      </#if>
+
+      <!-- ================= 5. QUALITY ================= -->
+      <#if dept == "5">
+        <div class="sub-block">
+          <label>Acceptance Criteria</label>
+          <textarea name="qc_acceptanceCriteria" id="qc_acceptanceCriteria">
+            ${qc_acceptanceCriteria?if_exists!""}
+          </textarea>
         </div>
+
+        <div class="sub-block">
+          <label>Receiving Inspection</label>
+          <textarea name="qc_receiving" id="qc_receiving">
+            ${qc_receiving?if_exists!""}
+          </textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>In-Process Inspection</label>
+          <textarea name="qc_inprocess" id="qc_inprocess">${qc_inprocess?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Final Inspection</label>
+          <textarea name="qc_final" id="qc_final">${qc_final?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Records</label>
+          <textarea name="qc_records" id="qc_records">${qc_records?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Status</label>
+          <textarea name="qc_status" id="qc_status">${qc_status?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Statistical Techniques</label>
+          <textarea name="qc_statistical" id="qc_statistical">
+            ${qc_statistical?if_exists!""}
+          </textarea>
+        </div>
+      </#if>
+
+      <!-- ================= 6. MAINTENANCE ================= -->
+      <#if dept == "6">
+        <div class="sub-block">
+          <label>Machinery Maintenance</label>
+          <textarea name="main_machinery" id="main_machinery">
+            ${main_machinery?if_exists!""}
+          </textarea>
+        </div>
+      </#if>
+
+      <!-- ================= 7. HR ================= -->
+      <#if dept == "7">
+        <div class="sub-block">
+          <label>Selection of Employees</label>
+          <textarea name="hr_selectionOfEmployees" id="hr_selectionOfEmployees">
+            ${hr_selectionOfEmployees?if_exists!""}
+          </textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Selection</label>
+          <textarea name="hr_selection" id="hr_selection">${hr_selection?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Training Need Identification</label>
+          <textarea name="hr_trainingNeed" id="hr_trainingNeed">
+            ${hr_trainingNeed?if_exists!""}
+          </textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Training and Evaluation</label>
+          <textarea name="hr_trainingEval" id="hr_trainingEval">
+            ${hr_trainingEval?if_exists!""}
+          </textarea>
+        </div>
+      </#if>
+
+      <!-- ================= 8. OUTSOURCING ================= -->
+      <#if dept == "8">
+        <div class="sub-block">
+          <label>Input</label>
+          <textarea name="outs_input" id="outs_input">${outs_input?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Production Planning Requisition</label>
+          <textarea name="outs_ppr" id="outs_ppr">${outs_ppr?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Incoming Material</label>
+          <textarea name="outs_incoming" id="outs_incoming">${outs_incoming?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Outsource Control</label>
+          <textarea name="outs_control" id="outs_control">${outs_control?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Output</label>
+          <textarea name="outs_output" id="outs_output">${outs_output?if_exists!""}</textarea>
+        </div>
+      </#if>
+
+      <!-- ================= 9. MATERIAL PLANNING ================= -->
+      <#if dept == "9">
+        <div class="sub-block">
+          <textarea name="mp_procedure" id="mp_procedure">${mp_procedure?if_exists!""}</textarea>
+        </div>
+      </#if>
+
+      <!-- ================= 10. NPD ================= -->
+      <#if dept == "10">
+        <div class="sub-block">
+          <label>NPD Phase I – Sample Run</label>
+          <textarea name="npd_phase1" id="npd_phase1">${npd_phase1?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>NPD Phase II – PPAP Run</label>
+          <textarea name="npd_phase2" id="npd_phase2">${npd_phase2?if_exists!""}</textarea>
+        </div>
+
+        <div class="sub-block">
+          <label>Engineering Change Control</label>
+          <textarea name="npd_engineeringChange" id="npd_engineeringChange">
+            ${npd_engineeringChange?if_exists!""}
+          </textarea>
+        </div>
+      </#if>
+
+    </div>
+  </div>
+
+  <!-- ================= DOCUMENTS / RECORDS ================= -->
+  <div class="section-card">
+    <div class="section-title" onclick="toggleSection(this)">
+      ${secNo}. Documents / Records
+    </div>
+    <#assign secNo = secNo + 1 />
+
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl. No</th>
+            <th>Documents and Records</th>
+            <th>Identification</th>
+            <th>Traceability</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button id="addRowBtn" type="button">Add Row</button>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div>
+      <label>Prepared By</label>
+      <input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}">
     </div>
 
-      <!-- PREDICTIVE MAINTENANCE -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Predictive Maintenance
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="predictive" id="predictive" placeholder="Enter details..."></textarea>
-        </div>
+    <div>
+      <label>Approved By</label>
+      <input type="text" id="approver" value="${ramsOutputTitle.approve!""}">
     </div>
+  </footer>
 
-      <!-- Maintenance Objectives -->
-      <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Maintenance Objectives
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-            <textarea name="objectives" id="objectives" placeholder="Enter details..."></textarea>
-        </div>
-    </div>  
-    </#if>
+  <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
 
-    <!--  Documents/Records -->
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-            ${secNo}. Documents/Records
-        </div>
-        <#assign secNo = secNo + 1 />
-        <div class="section-body">
-           <table>
-             <thead>
-               <th>Sl. No</th>
-               <th>Documents and Records</th>
-               <th>ldentification</th>
-               <th>Traceability</th>
-             </thead>
-             <tbody>
-             </tbody>
-           </table>
-           <button id="addRowBtn" type="button">Add Row</button>
-    </div>
-    </div>
-  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text"  id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>Approved By</label><input type="text" id="approver" value="${ramsOutputTitle.approve!""}"/></div>
-    </footer>
-    <#else>
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text" id="preparer" /></div>
-      <div><label>Approved By</label><input type="text" id="approver" /></div>
-    </footer>
-    </#if>
-    <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+</div>
 
-
-
-  
-
-</div> 
 
 <#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
@@ -864,6 +841,7 @@ button:hover, .submit-btn:hover {
   let currentCell = null;
 
     function toggleSection(el) {
+        debugger;
         el.parentElement.classList.toggle("active");
     }
 
@@ -946,13 +924,18 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 
 function collectQSPData() {
-
+    
     const dataObj = {};
 
+    let tempdocId = document.getElementById("docId")?.value.trim() || "";
+    let temprevision = document.getElementById("revision")?.value.trim() || "";
+
+
+    docIdNew=updateFemaNumber(tempdocId, temprevision);
     // -------------------------------
     // 1. HEADER FIELDS
     // -------------------------------
-    dataObj.docId      = document.getElementById("docId")?.value.trim() || "";
+    dataObj.docId      = docIdNew;
     dataObj.issueNo    = document.getElementById("issueNo")?.value.trim() || "";
     dataObj.issueDate  = document.getElementById("issueDate")?.value || "";
     dataObj.revision   = document.getElementById("revision")?.value.trim() || "";
