@@ -635,7 +635,8 @@ public class BOMNode {
                 if (ServiceUtil.isError(serviceResult)) {
                     String msg = ServiceUtil.getErrorMessage(serviceResult);
                     errors.add(msg);
-                    Map<String, Object> errorMap = ServiceUtil.returnError(msg);
+                    String errorResult = (String) serviceResult.get("conflicts");
+                    Map<String, Object> errorMap = ServiceUtil.returnError(errorResult);
                     errorMap.put("errors", errors);
                     errorMap.put("msg", msg);
                     Debug.logInfo("errors" + errorMap, MODULE);
