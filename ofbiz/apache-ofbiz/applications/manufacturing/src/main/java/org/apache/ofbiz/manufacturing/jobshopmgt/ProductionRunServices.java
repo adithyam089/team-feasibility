@@ -3938,9 +3938,11 @@ public class ProductionRunServices {
         try {
             reservations = EntityQuery.use(delegator)
                     .from("MachineReservation")
-                    .where("fixedAssetId", "Sub_Contract")
-                    .where(EntityCondition.makeCondition("createdStamp",
-                            EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo))
+                    .where(
+                            EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS,
+                                    "Sub_Contract"),
+                            EntityCondition.makeCondition("createdStamp",
+                                    EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo))
                     .queryList();
         } catch (Exception e) {
             Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);

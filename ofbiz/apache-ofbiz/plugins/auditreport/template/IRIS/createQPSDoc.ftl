@@ -980,15 +980,11 @@ document.querySelectorAll(".procedure-body textarea").forEach(t => {
 
     const value = t.value.trim();
     if (!value) return;   // skip empty steps
-
-    const stepTitle =
-        t.getAttribute("data-field") ||   // preferred
-        t.getAttribute("placeholder") ||  // fallback
-        t.getAttribute("name");           // last fallback
-
+    const label = t.parentElement.querySelector("label")?.innerText.trim() || "";
+    console.log(label)
     procedure.push({
         stepNo: stepCounter++,
-        stepTitle: stepTitle,
+        stepTitle: label,
         stepDescription: value
     });
 });
@@ -1022,32 +1018,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
     console.log("Final Payload ", finalData);
 
-  const payload = JSON.stringify({ qspData : finalData });
-    document.getElementById("loadingOverlay").style.display = "flex";
-
-      // Prepare the XHR request
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/AuditReport/control/createQSPdata", true);
-      xhr.setRequestHeader("Content-Type", "application/json");
-      setTimeout
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-           document.getElementById("loadingOverlay").style.display = "none";
-           document.getElementById("SaveBtn").style.display="none";
-           document.getElementById("addRowBtn").style.display="none";
-          if (xhr.status === 200) {
-           
-            console.log("Success:", xhr.responseText);
-            alert("Data Stored successfully.");
-          } else {
-            console.error("Error:", xhr.status, xhr.statusText);
-            alert("Failed to submit data.");
-          }
-        }
-      };
   
-      // Send the request
-      xhr.send(payload);
 });})
 
 </script>
