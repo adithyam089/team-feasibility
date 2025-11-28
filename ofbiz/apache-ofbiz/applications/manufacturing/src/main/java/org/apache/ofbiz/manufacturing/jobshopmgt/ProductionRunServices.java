@@ -595,19 +595,7 @@ public class ProductionRunServices {
                     reservation.set("statusId", "MACH_RSRV_CREATED");
                     reservationsToCreate.add(reservation);
                 }
-                String reservationId = delegator.getNextSeqId("MachineReservation");
-                GenericValue reservation = delegator.makeValue("MachineReservation");
-                reservation.set("reservationId", reservationId);
-                reservation.set("workEffortId", productionRunTaskId);
-                reservation.set("fixedAssetId", machineId);
-                reservation.set("productId", productId);
-                reservation.set("parentWorkEffortId", productionRunId);
-                reservation.set("workEffortName", routingTask.get("workEffortName"));
-                reservation.set("reservedStartDate", startDate);
-                reservation.set("reservedEndDate", endDate);
-                reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
-                reservation.set("statusId", "MACH_RSRV_CREATED");
-                reservationsToCreate.add(reservation);
+                
                 // The newly created production run task is associated to the routing task
                 // to keep track of the template used to generate it.
                 serviceContext.clear();
