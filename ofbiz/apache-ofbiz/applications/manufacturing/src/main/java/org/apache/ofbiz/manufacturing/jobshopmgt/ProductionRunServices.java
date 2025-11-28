@@ -568,7 +568,7 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-                if (machineId == "Sub_Contract") {
+                if (machineId) {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
@@ -577,17 +577,6 @@ public class ProductionRunServices {
                     reservation.set("productId", productId);
                     reservation.set("parentWorkEffortId", productionRunId);
                     reservation.set("workEffortName", routingTask.get("workEffortName"));
-                    reservation.set("reservedStartDate", startDate);
-                    reservation.set("reservedEndDate", endDate);
-                    reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
-                    reservation.set("statusId", "MACH_RSRV_CREATED");
-                    reservationsToCreate.add(reservation);
-                } else {
-                    String reservationId = delegator.getNextSeqId("MachineReservation");
-                    GenericValue reservation = delegator.makeValue("MachineReservation");
-                    reservation.set("reservationId", reservationId);
-                    reservation.set("workEffortId", productionRunTaskId);
-                    reservation.set("fixedAssetId", machineId);
                     reservation.set("reservedStartDate", startDate);
                     reservation.set("reservedEndDate", endDate);
                     reservation.set("priority", routingTaskAssoc.get("sequenceNum"));
