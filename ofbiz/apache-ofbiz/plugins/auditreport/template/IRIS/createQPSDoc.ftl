@@ -802,6 +802,8 @@ button:hover, .submit-btn:hover {
   </div>
 
   <!-- ================= FOOTER ================= -->
+  
+  <#if ramsOutputTitle?has_content>
   <footer class="footer">
     <div>
       <label>Prepared By</label>
@@ -813,6 +815,19 @@ button:hover, .submit-btn:hover {
       <input type="text" id="approver" value="${ramsOutputTitle.approve!""}">
     </div>
   </footer>
+  <#else>
+    <footer class="footer">
+      <div>
+        <label>Prepared By</label>
+        <input type="text" id="preparer" >
+      </div>
+
+      <div>
+        <label>Approved By</label>
+        <input type="text" id="approver" >
+      </div>
+    </footer>
+  </#if>
 
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
 
