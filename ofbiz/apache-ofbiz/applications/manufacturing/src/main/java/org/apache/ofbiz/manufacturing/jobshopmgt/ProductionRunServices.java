@@ -568,7 +568,7 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-                if (machineId) {
+                if (UtilValidate.isNotEmpty(machineId)) {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
