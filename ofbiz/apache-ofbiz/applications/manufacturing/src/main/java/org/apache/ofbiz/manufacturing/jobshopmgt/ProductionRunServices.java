@@ -588,7 +588,6 @@ public class ProductionRunServices {
                     if (UtilValidate.isNotEmpty(productionRunTaskId)) {
                         reservation.set("parentWorkEffortId", productionRunTaskId);
                     }
-                    reservation.set("workEffortName", routingTask.get("workEffortName"));
                     reservation.set("fixedAssetId", machineId);
                     reservation.set("productId", productId);
                     reservation.set("reservedStartDate", startDate);
@@ -3953,12 +3952,22 @@ public class ProductionRunServices {
         if (UtilValidate.isNotEmpty(reservations)) {
             StringBuilder message = new StringBuilder();
             int count = 1;
-
+            String workEffort = null;
+            GenericValue workEffortQuery;
             for (GenericValue res : reservations) {
+                workEffort = res.getString("workEffortId");
+                try {
+                    workEffortQuery = EntityQuery.use(delegator)
+                            .from("WorkEffort")
+                            .where("workEffortId", workEffort)
+                            .queryFirst();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
+                }
                 String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
                 String partName = res.getString("productId");                // Part Name
                 String seqNo = res.getString("priority");                    // Sequence number
-                String routingTask = res.getString("workEffortName");        // Routing Task
+                String routingTask = workEffortQuery.getString("workEffortName");        // Routing Task
 
                 message.append(count).append(". ")
                     .append(productionRunId).append(" | ")
