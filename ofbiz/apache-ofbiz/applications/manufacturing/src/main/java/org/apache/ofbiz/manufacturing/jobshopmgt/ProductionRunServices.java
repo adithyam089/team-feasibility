@@ -403,7 +403,8 @@ public class ProductionRunServices {
                                         "suggestion", "SUBCONTRACT",
                                         "message", "Process " + routingTask.get("workEffortName")
                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                      + " Machine " + machineId + " has busy until " + machineFreeFrom);
+                                                      + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                        + "<br/>");
                                 machineConflicts.add(warning);
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
@@ -3969,7 +3970,7 @@ public class ProductionRunServices {
                 String seqNo = res.getString("priority");                    // Sequence number
                 String routingTask = workEffortQuery.getString("workEffortName");        // Routing Task
 
-                message.append(count).append(". ")
+                message.append(count).append(".  ")
                     .append(productionRunId).append(" | ")
                     .append(partName).append(" | ")
                     .append(seqNo).append(" | ")
@@ -3978,7 +3979,7 @@ public class ProductionRunServices {
                 count++;
             }
             result.put(ModelService.SUCCESS_MESSAGE,
-                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
+                    UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
                             UtilMisc.toMap("productionRunId", message.toString()), locale));
         }
         List<String> productionRuns = new LinkedList<>();
