@@ -3953,9 +3953,9 @@ public class ProductionRunServices {
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
-            GenericValue workEffortQuery;
             for (GenericValue res : reservations) {
                 workEffort = res.getString("workEffortId");
+                GenericValue workEffortQuery = null;
                 try {
                     workEffortQuery = EntityQuery.use(delegator)
                             .from("WorkEffort")
