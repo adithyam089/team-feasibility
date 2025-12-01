@@ -211,6 +211,37 @@ if (parameters.docId && parameters.printdoc) {
     context.printdoc = qspHeader?.issueDate
 
     logInfo("Print document loaded for docId: ${parameters.docId}")
+
+    // ========= ADD REVISION HISTORY HERE =========
+    String selectedDocId = parameters.docId
+    String baseDocId = selectedDocId.contains("_R") ?
+            selectedDocId.substring(0, selectedDocId.lastIndexOf("_R")) :
+            selectedDocId
+
+    def revisionList = from("QSPHeader")
+            .where(EntityCondition.makeCondition(
+                    "docId", EntityOperator.LIKE, baseDocId + "_R%"))
+            .orderBy("revision")
+            .queryList()
+
+    List revisionHistoryList = []
+    int slNo = 1
+
+    revisionList.each { row ->
+        Map m = [:]
+        m.slNo = slNo++
+        m.revisionNo = row.revision
+        m.revisionDate = row.saveDate
+        m.revisionDetails = row.purpose
+        m.preparedBy = row.preparedBy
+        m.approvedBy = row.approvedBy
+        revisionHistoryList.add(m)
+    }
+
+    context.revisionHistoryList = revisionHistoryList
+
+    logInfo("Revision history loaded: ${revisionHistoryList}")
+
 }
 
 if (parameters.docId && parameters.create) {

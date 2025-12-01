@@ -662,7 +662,8 @@
                     <set field="viewSize" value="99999"/>
                    <set field="headerFontSize" value="19pt" type="String"/>
                    <set field="pageLayoutWidth" value="30in" type="String"/>
-                    <set field="footerFontSize" value="17pt" type="String"/>
+                    <set field="footerFontSize" value="13pt" type="String"/>
+                    <set field="isQspDoc" value="Y"/>
                 </actions>
                 <widgets>
                     <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
