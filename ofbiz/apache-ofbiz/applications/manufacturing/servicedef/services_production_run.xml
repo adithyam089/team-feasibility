@@ -56,6 +56,13 @@ under the License.
         <attribute name="fromDate" type="java.sql.Timestamp" mode="INOUT" optional="true"/>
         <attribute name="thruDate" type="Timestamp" mode="IN" optional="true"/>
     </service>
+    <service name="resultPopup" engine="groovy"
+             location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy" invoke="resultPopup" auth="false">
+        <description>
+            Associate a party to the production run
+        </description>
+        <attribute name="productionRunId" type="String" mode="INOUT" optional="false"/>
+    </service>
     <service name="createProductionRunAssoc" engine="groovy"
              location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy" invoke="createProductionRunAssoc" auth="false">
         <description>

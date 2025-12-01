@@ -403,7 +403,8 @@ public class ProductionRunServices {
                                         "suggestion", "SUBCONTRACT",
                                         "message", "Process " + routingTask.get("workEffortName")
                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                      + " Machine " + machineId + " has busy until " + machineFreeFrom);
+                                                      + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                        + "\n");
                                 machineConflicts.add(warning);
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
@@ -588,7 +589,6 @@ public class ProductionRunServices {
                     if (UtilValidate.isNotEmpty(productionRunTaskId)) {
                         reservation.set("parentWorkEffortId", productionRunTaskId);
                     }
-                    reservation.set("workEffortName", routingTask.get("workEffortName"));
                     reservation.set("fixedAssetId", machineId);
                     reservation.set("productId", productId);
                     reservation.set("reservedStartDate", startDate);
@@ -3904,7 +3904,8 @@ public class ProductionRunServices {
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         Timestamp now = UtilDateTime.nowTimestamp();
         Timestamp oneMinuteAgo = new Timestamp(now.getTime() - 60 * 1000L);
-
+        Map<String, Object> serviceContext = new HashMap<>();
+        Map<String, Object> serviceResult = null;
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
@@ -3936,41 +3937,20 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
-        List<GenericValue> reservations = null;
-        try {
-            reservations = EntityQuery.use(delegator)
-                    .from("MachineReservation")
-                    .where(
-                            EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS,
-                                    "Sub_Contract"),
-                            EntityCondition.makeCondition("createdStamp",
-                                    EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo))
-                    .queryList();
-        } catch (Exception e) {
-            Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
-        }
-        Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
-        if (UtilValidate.isNotEmpty(reservations)) {
-            StringBuilder message = new StringBuilder();
-            int count = 1;
-
-            for (GenericValue res : reservations) {
-                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
-                String partName = res.getString("productId");                // Part Name
-                String seqNo = res.getString("priority");                    // Sequence number
-                String routingTask = res.getString("workEffortName");        // Routing Task
-
-                message.append(count).append(". ")
-                    .append(productionRunId).append(" | ")
-                    .append(partName).append(" | ")
-                    .append(seqNo).append(" | ")
-                    .append(routingTask)
-                    .append("<br/>");
-                count++;
+        Debug.logInfo("Error " + workEffortId, MODULE);
+        if (workEffortId != null) {
+            try {
+                serviceContext.clear();
+                serviceContext.put("productionRunId", "workEffortId");
+                serviceContext.put("userLogin", userLogin);
+                serviceResult = dispatcher.runSync("resultPopup", serviceContext);
+                if (ServiceUtil.isError(serviceResult)) {
+                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                }
+            } catch (GenericServiceException e) {
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
             }
-            result.put(ModelService.SUCCESS_MESSAGE,
-                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated",
-                            UtilMisc.toMap("productionRunId", message.toString()), locale));
         }
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);

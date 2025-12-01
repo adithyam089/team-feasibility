@@ -30,6 +30,7 @@ import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilGenerics
+import org.apache.ofbiz.service.ModelService;
 
 // Define module name (for logging)
 module = "ProductionRunServices.groovy"
@@ -810,6 +811,68 @@ def createProductionRunPartedRework() {
     } catch (Exception e) {
         Debug.logError(e, "Error creating rework + next routing task", module)
         return ServiceUtil.returnError("Error creating rework and next task: ${e.message}")
+    }
+}
+
+def resultPopup() {
+    List<GenericValue> reservations = []
+    Timestamp vTimestamp = UtilDateTime.nowTimestamp()
+    Timestamp oneMinuteAgo = new Timestamp(vTimestamp.getTime() - (60 * 1000L))
+
+    try {
+        reservations = EntityQuery.use(delegator)
+                .from("MachineReservation")
+                .where(
+                    EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS, "Sub_Contract"),
+                    EntityCondition.makeCondition("createdStamp",
+                            EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo)
+                )
+                .queryList()
+    } catch (Exception e) {
+        Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE)
+    }
+
+    Debug.logInfo("Manufacturing Reserve: ${reservations}", MODULE)
+
+    if (UtilValidate.isNotEmpty(reservations)) {
+
+        StringBuilder message = new StringBuilder()
+        int count = 1
+
+        reservations.each { res ->
+
+            String workEffortId = res.getString("workEffortId")
+            GenericValue workEffort = null
+
+            try {
+                workEffort = EntityQuery.use(delegator)
+                        .from("WorkEffort")
+                        .where("workEffortId", workEffortId)
+                        .queryFirst()
+            } catch (Exception e) {
+                Debug.logError(e, MODULE)
+            }
+
+            String productionRunId = res.getString("parentWorkEffortId")
+            String partName        = res.getString("productId")
+            String seqNo           = res.getString("priority")
+            String routingTask     = workEffort?.getString("workEffortName")
+
+            message.append("${count}.  ${productionRunId} | ${partName} | ${seqNo} | ${routingTask}\n")
+            count++
+        }
+
+        if (UtilValidate.isNotEmpty(message.toString())) {
+            result.put(
+                    ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(
+                            RESOURCE,
+                            "The Following Task Are Move to Sub Contract",
+                            UtilMisc.toMap("productionRunId", message.toString()),
+                            locale
+                    )
+            )
+        }
     }
 }
 
