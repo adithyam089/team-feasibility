@@ -366,7 +366,7 @@ public class BOMTree {
             List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
             if (UtilValidate.isNotEmpty(errors)) {
                 String errorMsg = String.join(",", errors);
-                return errorMsg;
+                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(errorMsg));
             }
         }
         return workEffortId;

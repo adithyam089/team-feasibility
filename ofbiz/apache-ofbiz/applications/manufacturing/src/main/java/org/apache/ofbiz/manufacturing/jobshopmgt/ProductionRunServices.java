@@ -404,7 +404,7 @@ public class ProductionRunServices {
                                         "message", "Process " + routingTask.get("workEffortName")
                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
-                                                        + "\n");
+                                                        + "<br/>");
                                 machineConflicts.add(warning);
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
