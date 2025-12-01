@@ -397,14 +397,24 @@ public class ProductionRunServices {
                             Debug.logInfo("Machine run inside", MODULE);
                             Debug.logInfo("Machine run" + thresHoldDays, MODULE);
                             if (thresHoldDays == null) {
+                                GenericValue productDetail = null;
+                                try {
+                                    productDetail = EntityQuery.use(delegator)
+                                            .from("Product")
+                                            .where("productId", productId)
+                                            .queryFirst();
+                                } catch (GenericEntityException e) {
+                                    Debug.logError(e, MODULE);
+                                }
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", productId + "Process " + routingTask.get("workEffortName")
-                                                    + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                      + " Machine " + machineId + " has busy until " + machineFreeFrom
-                                                        + "<br/>");
+                                        "message", productDetail.getString("internalName") + " Process "
+                                                    + routingTask.get("workEffortName")
+                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
+                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                         + "<br/>");
                                 machineConflicts.add(warning);
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
@@ -3950,6 +3960,7 @@ public class ProductionRunServices {
             Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
         }
         Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
+        Debug.logInfo("WorkEffort" + reservations, MODULE);
         if (UtilValidate.isNotEmpty(reservations)) {
             Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
             StringBuilder message = new StringBuilder();
@@ -3981,9 +3992,9 @@ public class ProductionRunServices {
             }
             Debug.logInfo("Message:" + message, MODULE);
             if (UtilValidate.isNotEmpty(message)) {
-                result.put(ModelService.SUCCESS_MESSAGE,
-                        UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
-                                UtilMisc.toMap("productionRunId", message.toString()), locale));
+                result.put(ModelService.RESPONSE_MESSAGE, ModelService.RESPOND_SUCCESS);
+                result.put(ModelService.SUCCESS_MESSAGE, message);
+                return result;
             }
         }
         List<String> productionRuns = new LinkedList<>();

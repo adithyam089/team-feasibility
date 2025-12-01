@@ -154,12 +154,12 @@ img{
   <div class="tile-grid">
  <div class="tile-grid">
    <a href="<@ofbizUrl controlPath="/AuditReport/control">As9100Land</@ofbizUrl>" class="tile-link blue"><img src="/DemoPage/images/manufacturing.jpg"> <div > AS9100 Reporting</div></a>
-   <a href="<@ofbizUrl controlPath="/AuditReport/control">irismenu</@ofbizUrl>" class="tile-link purple"> <img src="/DemoPage/images/manufacturing.jpg"><div >IRIS Reporting</div></a>
+   <#--  <a href="<@ofbizUrl controlPath="/AuditReport/control">irismenu</@ofbizUrl>" class="tile-link purple"> <img src="/DemoPage/images/manufacturing.jpg"><div >IRIS Reporting</div></a>
    <a href="<@ofbizUrl controlPath="/AuditReport/control">ListOfReport</@ofbizUrl>" class="tile-link orange"> <img src="/DemoPage/images/manufacturing.jpg"><div >ISO9001 Reporting</div></a>
    <a href="<@ofbizUrl controlPath="/AuditReport/control">main</@ofbizUrl>" class="tile-link red"> <img src="/DemoPage/images/manufacturing.jpg"><div >API Reporting</div></a>
    <a href="<@ofbizUrl controlPath="/AuditReport/control">main</@ofbizUrl>" class="tile-link magenta"> <img src="/DemoPage/images/manufacturing.jpg"><div >UAVPro Reporting</div></a>
    <a href="<@ofbizUrl controlPath="/AuditReport/control">kpi</@ofbizUrl>" class="tile-link pink"><img src="/DemoPage/images/manufacturing.jpg"> <div>KPI</div></a>
-    
+      -->
     <!-- Add more tiles -->
   </div>
 

@@ -143,6 +143,12 @@
             </condition>
             <link target="AuditManagement"/>
         </menu-item>
+        <menu-item name="qsp" title="Quality System Procedure" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="qpsSearch"/>
+        </menu-item>
     </menu>
     <menu name="AuditIso9001Bar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
           menu-container-style="button-bar button-style-2">
