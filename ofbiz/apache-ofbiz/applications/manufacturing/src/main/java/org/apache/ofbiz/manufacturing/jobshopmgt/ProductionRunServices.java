@@ -3941,7 +3941,7 @@ public class ProductionRunServices {
         if (workEffortId != null) {
             try {
                 serviceContext.clear();
-                serviceContext.put("productionRunId", workEffortId);
+                serviceContext.put("productionRunId", "workEffortId");
                 serviceContext.put("userLogin", userLogin);
                 serviceResult = dispatcher.runSync("resultPopup", serviceContext);
                 if (ServiceUtil.isError(serviceResult)) {
