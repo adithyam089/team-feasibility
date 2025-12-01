@@ -527,7 +527,7 @@ public class ProductionRunServices {
                             startDate,
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
-                    if (machineId != "Sub_Contract") {
+                    if (!"Sub_Contract".equals(machineId)) {
                         Debug.logInfo("endDate (final) aad the reservation", MODULE);
                         String reservationId = delegator.getNextSeqId("MachineReservation");
                         GenericValue reservation = delegator.makeValue("MachineReservation");
@@ -591,7 +591,7 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-                if (machineId == "Sub_Contract") {
+                if ("Sub_Contract".equals(machineId)) {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);

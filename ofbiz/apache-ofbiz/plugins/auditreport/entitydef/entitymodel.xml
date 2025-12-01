@@ -26,505 +26,540 @@
     <description>None</description>
     <copyright></copyright>
     <version></version>
-    <entity entity-name="Question" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="questionId" type="id"><description>primary sequenced ID</description></field>
+    <entity entity-name="Question" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="questionId" type="id">
+            <description>primary sequenced ID</description>
+        </field>
         <field name="question" type="long-varchar"></field>
-        <prim-key field="questionId"/>
+        <prim-key field="questionId" />
     </entity>
-    <entity entity-name="ReportContent" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="genId" type="id"/>
-        <field name="reportId" type="id"/>
-        <field name="question" type="long-varchar"/>
-        <field name="rating" type="numeric"/>
-        <field name="comment" type="url"/>
-        <field name="approve" type="name"/>
-        <field name="proofBase64" type="byte-array"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="genId"/>
+    <entity entity-name="ReportContent" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="genId" type="id" />
+        <field name="reportId" type="id" />
+        <field name="question" type="long-varchar" />
+        <field name="rating" type="numeric" />
+        <field name="comment" type="url" />
+        <field name="approve" type="name" />
+        <field name="proofBase64" type="byte-array" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="genId" />
     </entity>
-    
-    <entity entity-name="AuditScheduleNotes" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="docId" type="short-varchar"/>
-        <field name="doctype" type="id"/>
-        <field name="iqaNo" type="short-varchar"/>
-        
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="prepared" type="name"/>
-        <field name="addtionalDetail" type="name"/>
-        <field name="additionalPreviewer" type="name"/>
-        <prim-key field="docId"/>
+
+    <entity entity-name="AuditScheduleNotes" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="short-varchar" />
+        <field name="doctype" type="id" />
+        <field name="iqaNo" type="short-varchar" />
+
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="prepared" type="name" />
+        <field name="addtionalDetail" type="name" />
+        <field name="additionalPreviewer" type="name" />
+        <prim-key field="docId" />
     </entity>
-    <entity entity-name="AuditObservationNotes" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="docId" type="short-varchar"/>
-        <field name="doctype" type="id"/>
-        <field name="process" type="long-varchar"/>
-        <field name="auditee" type="url"/>
-        <field name="auditor" type="name"/>
+    <entity entity-name="AuditObservationNotes" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="short-varchar" />
+        <field name="doctype" type="id" />
+        <field name="process" type="long-varchar" />
+        <field name="auditee" type="url" />
+        <field name="auditor" type="name" />
         <field name="auditDate" type="date"></field>
-        <field name="clause" type="long-varchar"></field> 
+        <field name="clause" type="long-varchar"></field>
         <field name="observation" type="url"></field>
-        <field name="category" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="prepared" type="name"/>
-        <field name="addtionalDetail" type="name"/>
-        <field name="additionalPreviewer" type="name"/>
-        <prim-key field="docId"/>
+        <field name="category" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="prepared" type="name" />
+        <field name="addtionalDetail" type="name" />
+        <field name="additionalPreviewer" type="name" />
+        <prim-key field="docId" />
     </entity>
-   <entity entity-name="partiesOrganisationHeader" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="previewDate" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="partiesOrganisationHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="previewDate" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
-    <entity entity-name="partiesOrganisationDatas" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="headerType" type="name"/>
-        <field name="contentDetail" type="long-varchar"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="genId"/>
+    <entity entity-name="partiesOrganisationDatas" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="headerType" type="name" />
+        <field name="contentDetail" type="long-varchar" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="genId" />
     </entity>
-    <entity entity-name="OrganisationHeader" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="OrganisationHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
-    <entity entity-name="OrganisationDatas" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="headerType" type="name"/>
-        <field name="contentDetail" type="long-varchar"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="genId"/>
+    <entity entity-name="OrganisationDatas" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="headerType" type="name" />
+        <field name="contentDetail" type="long-varchar" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="genId" />
     </entity>
-     <entity entity-name="DesignHeader" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="DesignHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
-     <entity entity-name="DesignDatas" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="process" type="name"/>
-        <field name="tools" type="name"/>
-        <field name="status" type="name"/>
-        <field name="remark" type="long-varchar"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="genId"/>
+    <entity entity-name="DesignDatas" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="process" type="name" />
+        <field name="tools" type="name" />
+        <field name="status" type="name" />
+        <field name="remark" type="long-varchar" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="genId" />
     </entity>
-    <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport" title="AuditReport Entity">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="typeHeader" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
     <entity entity-name="RiskData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="riskId" type="id"/>
-        <field name="description" type="name"/>
-        <field name="owner" type="url"/>
-        <field name="category" type="url"/>
-        <field name="dateIdentified" type="url"/>
-        <field name="hazard" type="url"/>
-        <field name="consequence" type="url"/>
-        <field name="controls" type="url"/>
-        <field name="effectiveness" type="url"/>
-        <field name="likelihood" type="numeric"/>
-        <field name="severity" type="numeric"/>
-        <field name="initialRiskRating" type="numeric"/>
-        <field name="mitigation" type="url"/>
-        <field name="actionsTaken" type="url"/>
-        <field name="residualRisk" type="url"/>
-        <field name="actiondate" type="name"/>
-        <field name="status" type="name"/> <!-- Field to store Base64-encoded string -->
-        <field name="evidence" type="url"/>
-        <field name="warrantyFrom" type="name"/>
-        <field name="warrantyTo" type="name"/>
-        <prim-key field="genId"/>
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="riskId" type="id" />
+        <field name="description" type="name" />
+        <field name="owner" type="url" />
+        <field name="category" type="url" />
+        <field name="dateIdentified" type="url" />
+        <field name="hazard" type="url" />
+        <field name="consequence" type="url" />
+        <field name="controls" type="url" />
+        <field name="effectiveness" type="url" />
+        <field name="likelihood" type="numeric" />
+        <field name="severity" type="numeric" />
+        <field name="initialRiskRating" type="numeric" />
+        <field name="mitigation" type="url" />
+        <field name="actionsTaken" type="url" />
+        <field name="residualRisk" type="url" />
+        <field name="actiondate" type="name" />
+        <field name="status" type="name" /> <!-- Field to store Base64-encoded string -->
+        <field name="evidence" type="url" />
+        <field name="warrantyFrom" type="name" />
+        <field name="warrantyTo" type="name" />
+        <prim-key field="genId" />
     </entity>
-    <entity entity-name="RiskManagementHeader" package-name="org.apache.ofbiz.AuditReport" title="Risk Management Header">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="incharge" type="name"/>
-        <field name="typeHeader" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <field name="hod" type="name"/>
-        <field name="department" type="name"/>
-        <prim-key field="docId"/>
-    </entity>    
-<entity entity-name="RiskManagementData" package-name="org.apache.ofbiz.PanguAi" title="Risk Management Data">
-    <field name="genId" type="id"/>
-    <field name="docId" type="id"/>
-    
-    <!-- Basic Risk Information -->
-    <field name="serialNo" type="id"/>
-    <field name="interestedParties" type="name"/>
-    <field name="riskIdentified" type="name"/>
-    <field name="consequences" type="name"/>
-    <field name="opportunities" type="name"/>
-    
-    <!-- Entry Level Risk Analysis -->
-    <field name="o1" type="numeric"/> <!-- O1 -->
-    <field name="c1" type="numeric"/> <!-- C1 -->
-    <field name="rpn1" type="numeric"/> <!-- RPN1 value -->
-    
-    <!-- Control and Mitigation Details -->
-    <field name="controlsMitigation" type="name"/> <!-- Existing controls/mitigation -->
-    
-    <!-- Residual Risk Analysis -->
-    <field name="o2" type="numeric"/> <!-- O2 -->
-    <field name="c2" type="numeric"/> <!-- C2 -->
-    <field name="rpn2" type="numeric"/> <!-- Residual RPN2 -->
-    
-    <!-- Risk Acceptability & Action Plan -->
-    <field name="riskAcceptability" type="name"/> <!-- Risk Acceptable/Not Acceptable -->
-    <field name="actionPlan" type="name"/> <!-- Action Plan for Mitigation -->
-    <field name="responsibility" type="name"/> <!-- Responsible Person -->
-    <field name="targetDate" type="date-time"/> <!-- Target Completion Date -->
+    <entity entity-name="RiskManagementHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="Risk Management Header">
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="incharge" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <field name="hod" type="name" />
+        <field name="department" type="name" />
+        <prim-key field="docId" />
+    </entity>
+    <entity entity-name="RiskManagementData" package-name="org.apache.ofbiz.PanguAi"
+        title="Risk Management Data">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
 
-    <prim-key field="genId"/>
-</entity>    
+        <!-- Basic Risk Information -->
+        <field name="serialNo" type="id" />
+        <field name="interestedParties" type="name" />
+        <field name="riskIdentified" type="name" />
+        <field name="consequences" type="name" />
+        <field name="opportunities" type="name" />
+
+        <!-- Entry Level Risk Analysis -->
+        <field name="o1" type="numeric" /> <!-- O1 -->
+        <field name="c1" type="numeric" /> <!-- C1 -->
+        <field name="rpn1" type="numeric" /> <!-- RPN1 value -->
+
+        <!-- Control and Mitigation Details -->
+        <field name="controlsMitigation" type="name" /> <!-- Existing controls/mitigation -->
+
+        <!-- Residual Risk Analysis -->
+        <field name="o2" type="numeric" /> <!-- O2 -->
+        <field name="c2" type="numeric" /> <!-- C2 -->
+        <field name="rpn2" type="numeric" /> <!-- Residual RPN2 -->
+
+        <!-- Risk Acceptability & Action Plan -->
+        <field name="riskAcceptability" type="name" /> <!-- Risk Acceptable/Not Acceptable -->
+        <field name="actionPlan" type="name" /> <!-- Action Plan for Mitigation -->
+        <field name="responsibility" type="name" /> <!-- Responsible Person -->
+        <field name="targetDate" type="date-time" /> <!-- Target Completion Date -->
+
+        <prim-key field="genId" />
+    </entity>
     <entity entity-name="TurtleData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
-        <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="inputData" type="url"/>
-        <field name="resources" type="url"/>
-        <field name="risk" type="url"/>
-        <field name="content" type="url"/>
-        <field name="personnel" type="url"/>
-        <field name="oppurtunities" type="url"/>
-        <field name="process" type="url"/>
-        <field name="kpi" type="url"/>
-        <field name="outputData" type="url"/>
-        <field name="supplier" type="url"/>
-        <field name="customer" type="url"/>
-        <prim-key field="genId"/>
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="inputData" type="url" />
+        <field name="resources" type="url" />
+        <field name="risk" type="url" />
+        <field name="content" type="url" />
+        <field name="personnel" type="url" />
+        <field name="oppurtunities" type="url" />
+        <field name="process" type="url" />
+        <field name="kpi" type="url" />
+        <field name="outputData" type="url" />
+        <field name="supplier" type="url" />
+        <field name="customer" type="url" />
+        <prim-key field="genId" />
     </entity>
-    <entity entity-name="ControlMatrix" package-name="org.apache.ofbiz.AuditReport" title="Control Matrix Entity">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="issueNumber" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="previewer" type="name"/>
-        <field name="typeHeader" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="ControlMatrix" package-name="org.apache.ofbiz.AuditReport"
+        title="Control Matrix Entity">
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="issueNumber" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
-    <entity entity-name="ChangeMatrixData" package-name="org.apache.ofbiz.AuditReport" title="Control Matrix Data Entity">
-       <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="changeInitiated" type="url"/>
-        <field name="changeImpact" type="url"/>
-        <field name="methodOfInitiation" type="url"/>
-        <field name="reviewed" type="url"/>
-        <field name="approvalAuthority" type="url"/>
-        <field name="modeCommunication" type="url"/>
-        <field name="actions" type="url"/>
-        <field name="implementation" type="url"/>
-        <field name="status" type="url"/>
-        <prim-key field="genId"/>
+    <entity entity-name="ChangeMatrixData" package-name="org.apache.ofbiz.AuditReport"
+        title="Control Matrix Data Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="changeInitiated" type="url" />
+        <field name="changeImpact" type="url" />
+        <field name="methodOfInitiation" type="url" />
+        <field name="reviewed" type="url" />
+        <field name="approvalAuthority" type="url" />
+        <field name="modeCommunication" type="url" />
+        <field name="actions" type="url" />
+        <field name="implementation" type="url" />
+        <field name="status" type="url" />
+        <prim-key field="genId" />
     </entity>
-    <entity entity-name="ChangeRegister" package-name="org.apache.ofbiz.AuditReport" title="Change Register Entity">
-        <field name="docId" type="id"/>
-        <field name="revision" type="id"/>
-        <field name="date" type="name"/>
-        <field name="approve" type="name"/>
-        <field name="reviewer" type="name"/>
-        <field name="typeHeader" type="name"/>
-        <field name="prepared" type="name"/> <!-- Field to store Base64-encoded string -->
-        <prim-key field="docId"/>
+    <entity entity-name="ChangeRegister" package-name="org.apache.ofbiz.AuditReport"
+        title="Change Register Entity">
+        <field name="docId" type="id" />
+        <field name="parenDocId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="reviewer" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
     </entity>
-    <entity entity-name="ChangeRegisterData" package-name="org.apache.ofbiz.AuditReport" title="Change Register Data Entity">
-       <field name="genId" type="id"/>
-        <field name="docId" type="id"/>
-        <field name="changeDate" type="url"/>
-        <field name="changeMan" type="url"/>
-        <field name="changeMachine" type="url"/>
-        <field name="changeMaterial" type="url"/>
-        <field name="changeMethod" type="url"/>
-        <field name="changeType" type="url"/>
-        <field name="requestBy" type="url"/>
-        <field name="approveBy" type="url"/>
-        <field name="custCommunication" type="url"/>
-        <field name="remark" type="url"/>
-        <prim-key field="genId"/>
+    <entity entity-name="ChangeRegisterData" package-name="org.apache.ofbiz.AuditReport"
+        title="Change Register Data Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="changeDate" type="url" />
+        <field name="changeMan" type="url" />
+        <field name="changeMachine" type="url" />
+        <field name="changeMaterial" type="url" />
+        <field name="changeMethod" type="url" />
+        <field name="changeType" type="url" />
+        <field name="requestBy" type="url" />
+        <field name="approveBy" type="url" />
+        <field name="custCommunication" type="url" />
+        <field name="remark" type="url" />
+        <prim-key field="genId" />
     </entity>
     <entity entity-name="MRM_HEADER" package-name="org.apache.ofbiz.AuditReport" title="MRM HEADER">
-        <field name="mrmId" type="id"/>
-        <field name="mrmRefNo" type="long-varchar"/>
-        <field name="mrmDate" type="date-time"/>
-        <field name="reviewPeriod" type="long-varchar"/>
-        <field name="time" type="long-varchar"/>
-        <field name="venue" type="long-varchar"/>
-        <field name="createdStamp" type="date-time"/>
-        <prim-key field="mrmId"/>
+        <field name="mrmId" type="id" />
+        <field name="mrmRefNo" type="long-varchar" />
+        <field name="mrmDate" type="date-time" />
+        <field name="reviewPeriod" type="long-varchar" />
+        <field name="time" type="long-varchar" />
+        <field name="venue" type="long-varchar" />
+        <field name="createdStamp" type="date-time" />
+        <prim-key field="mrmId" />
     </entity>
 
     <!-- Child: Circulated -->
-    <entity entity-name="MRM_CIRCULATED" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmCirId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="name" type="long-varchar"/>
-        <field name="designation" type="long-varchar"/>
-        <field name="signature" type="long-varchar"/>
-        <prim-key field="mrmCirId"/>
+    <entity entity-name="MRM_CIRCULATED" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmCirId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="name" type="long-varchar" />
+        <field name="designation" type="long-varchar" />
+        <field name="signature" type="long-varchar" />
+        <prim-key field="mrmCirId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
     <!-- Child: Discussion -->
-    <entity entity-name="MRM_DISCUSSION" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmDiscId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="totalPendingNo" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmDiscId"/>
+    <entity entity-name="MRM_DISCUSSION" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmDiscId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="totalPendingNo" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmDiscId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
     <!-- Child: External Issues -->
-    <entity entity-name="MRM_EXTERNAL_ISSUES" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmExtId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmExtId"/>
+    <entity entity-name="MRM_EXTERNAL_ISSUES" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmExtId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmExtId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_REVIEW" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmReviewId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <field name="iaMonth1" type="long-varchar"/>
-        <field name="iaMonth2" type="long-varchar"/>
-        <field name="mrmMonth1" type="long-varchar"/>
-        <field name="mrmMonth2" type="long-varchar"/>
-        <prim-key field="mrmReviewId"/>
+    <entity entity-name="MRM_REVIEW" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmReviewId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <field name="iaMonth1" type="long-varchar" />
+        <field name="iaMonth2" type="long-varchar" />
+        <field name="mrmMonth1" type="long-varchar" />
+        <field name="mrmMonth2" type="long-varchar" />
+        <prim-key field="mrmReviewId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
-        </relation>
-    </entity>    
-
-    <entity entity-name="MRM_PREVENTIVE_ACTIONS" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmPrevId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmPrevId"/>
-        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_NON_CONFORMANCE" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmNcId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="ncNo" type="numeric"/>
-        <field name="details" type="long-varchar"/>
-        <field name="corrective" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="fieldStatus" type="long-varchar"/>
-        <prim-key field="mrmNcId"/>
+    <entity entity-name="MRM_PREVENTIVE_ACTIONS" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmPrevId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmPrevId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_AUDIT_REVIEW" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmAuditId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="party" type="long-varchar"/>
-        <field name="date" type="long-varchar"/>
-        <field name="ncRaised" type="long-varchar"/>
-        <field name="ncClosed" type="long-varchar"/>
-        <field name="ncPending" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmAuditId"/>
+    <entity entity-name="MRM_NON_CONFORMANCE" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmNcId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="ncNo" type="numeric" />
+        <field name="details" type="long-varchar" />
+        <field name="corrective" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="fieldStatus" type="long-varchar" />
+        <prim-key field="mrmNcId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_RESOURCES" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmRessId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmRessId"/>
+    <entity entity-name="MRM_AUDIT_REVIEW" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmAuditId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="party" type="long-varchar" />
+        <field name="date" type="long-varchar" />
+        <field name="ncRaised" type="long-varchar" />
+        <field name="ncClosed" type="long-varchar" />
+        <field name="ncPending" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmAuditId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_RISK_OPPORTUNITY" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmRiskId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmRiskId"/>
+    <entity entity-name="MRM_RESOURCES" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmRessId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmRessId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_WARRANTY" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmWarrId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmWarrId"/>
+    <entity entity-name="MRM_RISK_OPPORTUNITY" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmRiskId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmRiskId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_IMPROVEMENT" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmImpId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmImpId"/>
+    <entity entity-name="MRM_WARRANTY" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmWarrId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmWarrId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
 
-    <entity entity-name="MRM_NEXT_PLAN" package-name="org.apache.ofbiz.AuditReport" title="MRM CIRCULATED">
-        <field name="mrmNxtId" type="id"/>
-        <field name="mrmId" type="id"/>
-        <field name="slNo" type="numeric"/>
-        <field name="points" type="long-varchar"/>
-        <field name="actions" type="long-varchar"/>
-        <field name="responsibility" type="long-varchar"/>
-        <field name="target" type="long-varchar"/>
-        <field name="status" type="long-varchar"/>
-        <prim-key field="mrmNxtId"/>
+    <entity entity-name="MRM_IMPROVEMENT" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmImpId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmImpId" />
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+            <key-map field-name="mrmId" />
         </relation>
     </entity>
-<entity entity-name="MRM_QMS_KPI" package-name="org.apache.ofbiz.AuditReport" title="MRM QMS">
-    <field name="kpiId" type="id"/>
-    <field name="mrmId" type="id"/>
-    <field name="parameterName" type="long-varchar"/>
-    <field name="monthNo" type="numeric"/>
-    <field name="value" type="long-varchar"/>
-    <field name="target" type="long-varchar"/>
-    <field name="trend" type="long-varchar"/>
 
-    <prim-key field="kpiId"/>
+    <entity entity-name="MRM_NEXT_PLAN" package-name="org.apache.ofbiz.AuditReport"
+        title="MRM CIRCULATED">
+        <field name="mrmNxtId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="slNo" type="numeric" />
+        <field name="points" type="long-varchar" />
+        <field name="actions" type="long-varchar" />
+        <field name="responsibility" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="status" type="long-varchar" />
+        <prim-key field="mrmNxtId" />
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId" />
+        </relation>
+    </entity>
+    <entity entity-name="MRM_QMS_KPI" package-name="org.apache.ofbiz.AuditReport" title="MRM QMS">
+        <field name="kpiId" type="id" />
+        <field name="mrmId" type="id" />
+        <field name="parameterName" type="long-varchar" />
+        <field name="monthNo" type="numeric" />
+        <field name="value" type="long-varchar" />
+        <field name="target" type="long-varchar" />
+        <field name="trend" type="long-varchar" />
 
-         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
-            <key-map field-name="mrmId"/>
+        <prim-key field="kpiId" />
+
+        <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
+            <key-map field-name="mrmId" />
         </relation>
-</entity>
-<entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
-  <field name="docId"             type="id"/>
-  <field name="issueNo"           type="long-varchar"/>
-  <field name="issueDate"         type="long-varchar"/>
-  <field name="revision"          type="long-varchar"/>
-  <field name="department"        type="long-varchar"/>
-  <field name="saveDate"          type="long-varchar"/>
-  <field name="preparedBy"        type="long-varchar"/>
-  <field name="approvedBy"        type="long-varchar"/>
-  <field name="purpose"           type="very-long"/>
-  <field name="scope"             type="very-long"/>
-  <field name="responsibility"    type="very-long"/>
-  <field name="definitions"           type="very-long"/>
-  <field name="breakdown"             type="very-long"/>
-  <field name="pokeyoke"    type="very-long"/>  
-  <field name="predictive"    type="very-long"/>
-  <field name="objectives"    type="very-long"/>  
-  <prim-key field="docId"/>
-</entity>
-<entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport" title="QSP_PROCEDURE">
-  <field name="procedureId"   type="id"/>
-  <field name="docId"         type="id"/>
-  <field name="department"        type="long-varchar"/>
-  <field name="stepNo"     type="long-varchar"/>
-  <field name="stepTitle"    type="url"/>
-  <field name="stepDescription"  type="very-long"/>
-  <prim-key field="procedureId"/>
-  <prim-key field="docId"/>
-           <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
-            <key-map field-name="docId"/>
+    </entity>
+    <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
+        <field name="docId" type="id" />
+        <field name="parenDocId" type="id" />
+        <field name="issueNo" type="long-varchar" />
+        <field name="issueDate" type="long-varchar" />
+        <field name="revision" type="long-varchar" />
+        <field name="department" type="long-varchar" />
+        <field name="saveDate" type="long-varchar" />
+        <field name="preparedBy" type="long-varchar" />
+        <field name="approvedBy" type="long-varchar" />
+        <field name="purpose" type="very-long" />
+        <field name="scope" type="very-long" />
+        <field name="responsibility" type="very-long" />
+        <field name="definitions" type="very-long" />
+        <field name="breakdown" type="very-long" />
+        <field name="pokeyoke" type="very-long" />
+        <field name="predictive" type="very-long" />
+        <field name="objectives" type="very-long" />
+        <prim-key field="docId" />
+    </entity>
+    <entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport"
+        title="QSP_PROCEDURE">
+        <field name="procedureId" type="id" />
+        <field name="docId" type="id" />
+        <field name="department" type="long-varchar" />
+        <field name="stepNo" type="long-varchar" />
+        <field name="stepTitle" type="url" />
+        <field name="stepDescription" type="very-long" />
+        <prim-key field="procedureId" />
+        <prim-key field="docId" />
+        <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
+            <key-map field-name="docId" />
         </relation>
-</entity>
-<entity entity-name="QSPDocument" package-name="org.apache.ofbiz.AuditReport" title="QSP_DOCUMENT">
-  <field name="docRowId"    type="id"/>
-  <field name="docId"       type="id"/>
-  <field name="department"        type="long-varchar"/>
-  <field name="slNo"        type="numeric"/>
-  <field name="document"    type="long-varchar"/>
-  <field name="identification" type="long-varchar"/>
-  <field name="traceability"   type="long-varchar"/>
-  <prim-key field="docRowId"/>
-  <prim-key field="docId"/>
-  <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
-            <key-map field-name="docId"/>
+    </entity>
+    <entity entity-name="QSPDocument" package-name="org.apache.ofbiz.AuditReport"
+        title="QSP_DOCUMENT">
+        <field name="docRowId" type="id" />
+        <field name="docId" type="id" />
+        <field name="department" type="long-varchar" />
+        <field name="slNo" type="numeric" />
+        <field name="document" type="long-varchar" />
+        <field name="identification" type="long-varchar" />
+        <field name="traceability" type="long-varchar" />
+        <prim-key field="docRowId" />
+        <prim-key field="docId" />
+        <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
+            <key-map field-name="docId" />
         </relation>
-</entity>
+    </entity>
 </entitymodel>
