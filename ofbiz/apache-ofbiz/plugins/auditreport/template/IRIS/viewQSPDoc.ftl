@@ -431,7 +431,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Purpose</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.purpose!""}</textarea>
+    <textarea name="purpose" id="purpose" readonly>${qspOutputTitle.purpose!""}</textarea>
   </div>
 </div>
 
@@ -440,7 +440,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Scope</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.scope!""}</textarea>
+    <textarea name="scope" id="scope" readonly>${qspOutputTitle.scope!""}</textarea>
   </div>
 </div>
 
@@ -449,7 +449,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Responsibility</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.responsibility!""}</textarea>
+    <textarea name="responsibility" id="responsibility" readonly>${qspOutputTitle.responsibility!""}</textarea>
   </div>
 </div>
 
@@ -459,7 +459,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Definitions</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.definitions!""}</textarea>
+    <textarea name="definitions" id="definitions" readonly>${qspOutputTitle.definitions!""}</textarea>
   </div>
 </div>
 </#if>
@@ -477,8 +477,6 @@ button:hover, .submit-btn:hover {
           <textarea readonly>${p.stepDescription!""}</textarea>
         </div>
       </#list>
-    <#else>
-      <p style="color:red;">No Procedure Data Found</p>
     </#if>
 
   </div>
@@ -490,7 +488,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Breakdown Maintenance</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.breakdown!""}</textarea>
+    <textarea name="breakdownMaintenance" id="breakdownMaintenance" readonly>${qspOutputTitle.breakdown!""}</textarea>
   </div>
 </div>
 
@@ -499,7 +497,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Pokeyoke Management</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.pokeyoke!""}</textarea>
+    <textarea name="pokeyoke" id="pokeyoke" readonly>${qspOutputTitle.pokeyoke!""}</textarea>
   </div>
 </div>
 
@@ -508,7 +506,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Predictive Maintenance</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.predictive!""}</textarea>
+    <textarea name="predictive" id="predictive" readonly>${qspOutputTitle.predictive!""}</textarea>
   </div>
 </div>
 
@@ -517,7 +515,7 @@ button:hover, .submit-btn:hover {
   <div class="section-title">${secNo}. Maintenance Objectives</div>
   <#assign secNo = secNo + 1 />
   <div class="section-body">
-    <textarea readonly>${qspOutputTitle.objectives!""}</textarea>
+    <textarea name="objectives" id="objectives" readonly>${qspOutputTitle.objectives!""}</textarea>
   </div>
 </div>
 </#if>
@@ -546,10 +544,6 @@ button:hover, .submit-btn:hover {
               <td>${d.traceability!""}</td>
             </tr>
           </#list>
-        <#else>
-          <tr>
-            <td colspan="4" style="text-align:center;">No Documents Found</td>
-          </tr>
         </#if>
       </tbody>
     </table>
@@ -561,11 +555,11 @@ button:hover, .submit-btn:hover {
 <footer class="footer">
   <div>
     <label>Prepared By</label>
-    <input type="text" readonly value="${qspOutputTitle.preparedBy!""}">
+    <input name="preparer" id="preparer" type="text" readonly value="${qspOutputTitle.preparedBy!""}">
   </div>
   <div>
     <label>Approved By</label>
-    <input type="text" readonly value="${qspOutputTitle.approvedBy!""}">
+    <input name="approver" id="approver" type="text" readonly value="${qspOutputTitle.approvedBy!""}">
   </div>
 </footer>
 
@@ -723,15 +717,15 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 
 function collectQSPData() {
-
+    
     const dataObj = {};
 
     let tempdocId = document.getElementById("docId")?.value.trim() || "";
-    docIdOld=tempdocId;
     let temprevision = document.getElementById("revision")?.value.trim() || "";
 
 
     docIdNew=updateFemaNumber(tempdocId, temprevision);
+    docIdOld = tempdocId;
     // -------------------------------
     // 1. HEADER FIELDS
     // -------------------------------
@@ -745,6 +739,11 @@ function collectQSPData() {
     dataObj.purpose = document.getElementById("purpose")?.value.trim() || "";
     dataObj.scope = document.getElementById("scope")?.value.trim() || "";
     dataObj.responsibility = document.getElementById("responsibility")?.value.trim() || "";
+    dataObj.definitions = document.getElementById("definitions")?.value.trim() || "";
+    dataObj.breakdownMaintenance = document.getElementById("breakdownMaintenance")?.value.trim() || "";
+    dataObj.pokeyoke = document.getElementById("pokeyoke")?.value.trim() || "";
+    dataObj.predictive = document.getElementById("predictive")?.value.trim() || "";
+    dataObj.objectives = document.getElementById("objectives")?.value.trim() || "";
 
     const deptField = document.getElementById("dept")?.value || "";
     dataObj.department = deptField;
@@ -761,6 +760,7 @@ document.querySelectorAll(".procedure-body textarea").forEach(t => {
     const value = t.value.trim();
     if (!value) return;   // skip empty steps
     const label = t.parentElement.querySelector("label")?.innerText.trim() || "";
+
     procedure.push({
         stepNo: stepCounter++,
         stepTitle: label,
@@ -796,6 +796,8 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     const finalData = collectQSPData();
 
     console.log("Final Payload ", finalData);
+    console.log(docIdNew);
+    console.log(docIdOld);
   if (docIdNew == docIdOld) {
         alert("The Revision number needs to be changed");
         return;

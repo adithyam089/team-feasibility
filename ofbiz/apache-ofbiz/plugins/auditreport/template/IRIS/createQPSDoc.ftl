@@ -442,7 +442,8 @@ button:hover, .submit-btn:hover {
 
         <div class="header-inline">
           <div>
-            <label>Issue No./Date:</label>
+            <label>Issue No./Date:</l
+            abel>
             <input type="text" class="small-input" id="issueNo" value="${ramsOutputTitle.issueNo!""}">
             <input type="date" id="issueDate" value="${ramsOutputTitle.issueDate!""}">
           </div>
@@ -776,6 +777,68 @@ button:hover, .submit-btn:hover {
 
     </div>
   </div>
+
+<#if selectedDept == "6"> 
+    <!-- BREAKDOWN MAINTENANCE -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Breakdown Maintenance
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea 
+                name="breakdownMaintenance" 
+                id="breakdownMaintenance" 
+                placeholder="Enter details...">
+            </textarea>
+        </div>
+    </div>
+
+    <!-- POKEYOKE MANAGEMENT -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Pokeyoke Management
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea 
+                name="pokeyoke" 
+                id="pokeyoke" 
+                placeholder="Enter details...">
+            </textarea>
+        </div>
+    </div>
+
+    <!-- PREDICTIVE MAINTENANCE -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Predictive Maintenance
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea 
+                name="predictive" 
+                id="predictive" 
+                placeholder="Enter details...">
+            </textarea>
+        </div>
+    </div>
+
+    <!-- MAINTENANCE OBJECTIVES -->
+    <div class="section-card">
+        <div class="section-title" onclick="toggleSection(this)">
+            ${secNo}. Maintenance Objectives
+        </div>
+        <#assign secNo = secNo + 1 />
+        <div class="section-body">
+            <textarea 
+                name="objectives" 
+                id="objectives" 
+                placeholder="Enter details...">
+            </textarea>
+        </div>
+    </div>
+</#if>
 
   <!-- ================= DOCUMENTS / RECORDS ================= -->
   <div class="section-card">
