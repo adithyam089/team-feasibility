@@ -410,7 +410,7 @@ public class ProductionRunServices {
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", productDetail.getString("internalName") + " Process "
+                                        "message", "<br/>" + productDetail.getString("internalName") + " Process "
                                                     + routingTask.get("workEffortName")
                                                      + " Sequence -" + routingTaskAssoc.get("sequenceNum")
                                                        + " Machine " + machineId + " has busy until " + machineFreeFrom
@@ -686,12 +686,12 @@ public class ProductionRunServices {
         Debug.logInfo("reservation" + machineConflicts, MODULE);
         Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
-            StringBuilder combinedMessage = new StringBuilder("Machine conflicts detected:");
+            StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:");
             for (Map<String, Object> conflict : machineConflicts) {
                 combinedMessage.append(" , ")
                         .append(conflict.get("message"));
             }
-            combinedMessage.append(" will you go for SubContract or fix this production on machine available time");
+            combinedMessage.append("<br/>will you go for SubContract or fix this production on machine available time");
             Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
             finalError.put("conflicts", machineConflicts);
             return finalError;
@@ -3994,7 +3994,6 @@ public class ProductionRunServices {
             if (UtilValidate.isNotEmpty(message)) {
                 result.put(ModelService.RESPONSE_MESSAGE, ModelService.RESPOND_SUCCESS);
                 result.put(ModelService.SUCCESS_MESSAGE, message);
-                return result;
             }
         }
         List<String> productionRuns = new LinkedList<>();
