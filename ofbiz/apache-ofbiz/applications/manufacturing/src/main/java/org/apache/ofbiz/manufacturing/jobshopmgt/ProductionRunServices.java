@@ -3904,7 +3904,8 @@ public class ProductionRunServices {
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         Timestamp now = UtilDateTime.nowTimestamp();
         Timestamp oneMinuteAgo = new Timestamp(now.getTime() - 60 * 1000L);
-
+        Map<String, Object> serviceContext = new HashMap<>();
+        Map<String, Object> serviceResult = null;
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
