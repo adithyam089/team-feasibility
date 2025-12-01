@@ -3904,8 +3904,7 @@ public class ProductionRunServices {
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         Timestamp now = UtilDateTime.nowTimestamp();
         Timestamp oneMinuteAgo = new Timestamp(now.getTime() - 60 * 1000L);
-        Map<String, Object> serviceContext = new HashMap<>();
-        Map<String, Object> serviceResult = null;
+
         if (quantity == null) {
             quantity = BigDecimal.ONE;
         }
@@ -3937,23 +3936,52 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
-        if (workEffortId != null && workEffortId.startsWith("ERROR:")) {
-            String errorMessage = workEffortId.substring(6);
-            return ServiceUtil.returnError(errorMessage);
+        List<GenericValue> reservations = null;
+        try {
+            reservations = EntityQuery.use(delegator)
+                    .from("MachineReservation")
+                    .where(
+                            EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS,
+                                    "Sub_Contract"),
+                            EntityCondition.makeCondition("createdStamp",
+                                    EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo))
+                    .queryList();
+        } catch (Exception e) {
+            Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
         }
-        Debug.logInfo("Error " + workEffortId, MODULE);
-        if (workEffortId != null) {
-            try {
-                serviceContext.clear();
-                serviceContext.put("productionRunId", "workEffortId");
-                serviceContext.put("userLogin", userLogin);
-                serviceResult = dispatcher.runSync("resultPopup", serviceContext);
-                if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+        Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
+        if (UtilValidate.isNotEmpty(reservations)) {
+            StringBuilder message = new StringBuilder();
+            int count = 1;
+            String workEffort = null;
+            for (GenericValue res : reservations) {
+                workEffort = res.getString("workEffortId");
+                GenericValue workEffortQuery = null;
+                try {
+                    workEffortQuery = EntityQuery.use(delegator)
+                            .from("WorkEffort")
+                            .where("workEffortId", workEffort)
+                            .queryFirst();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
                 }
-            } catch (GenericServiceException e) {
-                return ServiceUtil.returnError(
-                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
+                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
+                String partName = res.getString("productId");                // Part Name
+                String seqNo = res.getString("priority");                    // Sequence number
+                String routingTask = workEffortQuery.getString("workEffortName");        // Routing Task
+
+                message.append(count).append(".  ")
+                    .append(productionRunId).append(" | ")
+                    .append(partName).append(" | ")
+                    .append(seqNo).append(" | ")
+                    .append(routingTask)
+                    .append("<br/>");
+                count++;
+            }
+            if(UtilValidate.isNotEmpty(message)){
+                result.put(ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
+                            UtilMisc.toMap("productionRunId", message.toString()), locale));
             }
         }
         List<String> productionRuns = new LinkedList<>();
