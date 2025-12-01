@@ -3939,7 +3939,7 @@ public class ProductionRunServices {
         }
         try {
             serviceContext.clear();
-            serviceContext.put("workEffortId", workEffortId);
+            serviceContext.put("productionRunId", workEffortId);
             serviceContext.put("userLogin", userLogin);
             serviceResult = dispatcher.runSync("resultPopup", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
