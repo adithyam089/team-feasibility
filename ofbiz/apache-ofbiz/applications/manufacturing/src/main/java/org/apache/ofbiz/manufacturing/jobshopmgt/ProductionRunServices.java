@@ -401,7 +401,7 @@ public class ProductionRunServices {
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", "Process " + routingTask.get("workEffortName")
+                                        "message", productId + "Process " + routingTask.get("workEffortName")
                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
                                                         + "<br/>");
@@ -3951,6 +3951,7 @@ public class ProductionRunServices {
         }
         Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
         if (UtilValidate.isNotEmpty(reservations)) {
+            Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
@@ -3978,6 +3979,7 @@ public class ProductionRunServices {
                     .append("<br/>");
                 count++;
             }
+            Debug.logInfo("Message:" + message, MODULE);
             if (UtilValidate.isNotEmpty(message)) {
                 result.put(ModelService.SUCCESS_MESSAGE,
                         UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
