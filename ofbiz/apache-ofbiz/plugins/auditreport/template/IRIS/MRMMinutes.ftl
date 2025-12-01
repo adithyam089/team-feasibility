@@ -279,7 +279,7 @@ textarea {
 
 <!-- EXTERNAL & INTERNAL ISSUES -->
 <div class="card">
-  <div class="card-header" onclick="toggleCard(this)">9.3.2 b.Changes in external and internal issues that are relevant to the quality management system</div>
+  <div class="card-header" onclick="toggleCard(this)">9.3.2 b.Changes in external and internal issues that are relevant to the Quality Management System</div>
     <div class="card-content">
     <table id="extIssTable">
         <thead>
@@ -367,7 +367,7 @@ textarea {
 
 <!-- QMS TABLE -->
 <div class="card">
-  <div class="card-header" onclick="toggleCard(this)">9.3.2  C. Information on the performance and effectiveness of the qms, including trends in/ KPI</div>
+  <div class="card-header" onclick="toggleCard(this)">9.3.2  C. Information on the performance and effectiveness of the QMS, including trends in - KPI</div>
     <div class="card-content">
 <#assign months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] />
 <#assign sm = (selectedMonth?number)! (parameters.selectedMonth?number)! 1 />
@@ -509,6 +509,49 @@ textarea {
       </#if>
       <td></td>
       <td style="text-align:center;">${trendHtml(salesTrend)!""}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Sales Invoice -->
+<table id="invoiceTable">
+  <thead>
+    <tr>
+      <th colspan="12">Sales Invoice Received</th>
+    </tr>
+    <tr>
+      <#list 0..11 as i>
+        <th>${months[(sm + i) % 12]}</th>
+      </#list>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <#if paidSalesTurnover??>
+        <#assign i = 0>
+        <#list paidSalesTurnover as s>
+          <#-- color code by value -->
+          <#assign pct = (s?number)!0>
+          <#if (pct >= 10000000)>
+            <td>
+            <input style="background:#d4ffd4; text-align:center;" id="paidSalesTurnover[${i}]" 
+               name="paidSalesTurnover[${i}]" 
+               value="${fmt(pct)!""}" />
+            </td>
+          <#else>
+            <td>
+            <input style="background:#ffd6d6; text-align:center;" id="paidSalesTurnover[${i}]" 
+               name="paidSalesTurnover[${i}]" 
+               value="${fmt(pct)!""}" />
+            </td>
+          </#if>
+          <#assign i = i + 1>
+        </#list>
+      <#else>
+        <#list 0..11 as i>
+          <td style="text-align:center;">0%</td>
+        </#list>
+      </#if>
     </tr>
   </tbody>
 </table>

@@ -48,7 +48,7 @@ import java.math.BigDecimal
     // ==== 3) Prepare 12 buckets ====
     // buckets[0] => startMonth/startYear, buckets[11] => endMonth/endYear
     def makeBuckets = { ->
-        (0..11).collect { [total: 0, onTime: 0, sales: BigDecimal.ZERO, plan: BigDecimal.ZERO, actual: BigDecimal.ZERO, rejection: BigDecimal.ZERO, rework: BigDecimal.ZERO, complaints: 0] }
+        (0..11).collect { [total: 0, onTime: 0, sales: BigDecimal.ZERO, paidSales   : BigDecimal.ZERO, plan: BigDecimal.ZERO, actual: BigDecimal.ZERO, rejection: BigDecimal.ZERO, rework: BigDecimal.ZERO, complaints: 0] }
     }
     def buckets = makeBuckets()
 
@@ -122,6 +122,39 @@ import java.math.BigDecimal
             buckets[idx].sales = addBD(buckets[idx].sales, line)
         }
     }
+
+// ==== 5A) PAID Sales Turnover (from PaymentApplication + Payment + Invoice) ====
+
+def cond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("invoiceTypeId", EntityOperator.EQUALS, "SALES_INVOICE"),
+        EntityCondition.makeCondition("pmStatusId", EntityOperator.EQUALS, "PMNT_RECEIVED"),
+        EntityCondition.makeCondition("pmEffectiveDate", EntityOperator.GREATER_THAN_EQUAL_TO, startTs),
+        EntityCondition.makeCondition("pmEffectiveDate", EntityOperator.LESS_THAN_EQUAL_TO, endTs)
+], EntityOperator.AND)
+
+def rows = from("InvoiceAndApplAndPayment")
+        .where(cond)
+        .queryList()
+
+rows?.each { row ->
+
+    // ✅ Timestamp → LocalDateTime (NO ZoneId needed)
+    def payTs = row.pmEffectiveDate
+    if (!payTs) return
+
+    def ldt = payTs.toLocalDateTime()
+    def idx = toIndex(ldt.monthValue, ldt.year)
+
+    if (idx < 0 || idx > 11) return
+
+    def amt = (row.amountApplied != null)
+            ? new BigDecimal(row.amountApplied.toString())
+            : BigDecimal.ZERO
+
+    buckets[idx].paidSales = addBD(buckets[idx].paidSales, amt)
+}
+
+
 
     // ==== 6) Production Plan vs Actual, Rejection, Rework (WorkEffort) ====
     // Use WorkEffort.actualCompletionDate inside window
@@ -237,6 +270,10 @@ if (!complaintsFound) {
         buckets[i].sales.setScale(2, BigDecimal.ROUND_HALF_UP)
     }
 
+    def paidSalesTurnover = (0..11).collect { i ->
+        buckets[i].paidSales.setScale(2, BigDecimal.ROUND_HALF_UP)
+    }
+
     def productionPlanVsActual = (0..11).collect { i ->
         def b = buckets[i]
         if (b.plan.compareTo(BigDecimal.ZERO) == 0) return BigDecimal.ZERO.setScale(2)
@@ -298,6 +335,8 @@ def complaintsTrend = calcTrendByTarget(customerComplaints, kpi_target.customerC
 
     context.salesTurnover = salesTurnover
     context.salesTrend = salesTrend
+
+    context.paidSalesTurnover = paidSalesTurnover
 
     context.productionPlanVsActual = productionPlanVsActual
     context.productionTrend = productionTrend
