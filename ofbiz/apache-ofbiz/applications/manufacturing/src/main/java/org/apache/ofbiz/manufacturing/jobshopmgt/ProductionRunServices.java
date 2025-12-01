@@ -3978,10 +3978,10 @@ public class ProductionRunServices {
                     .append("<br/>");
                 count++;
             }
-            if(UtilValidate.isNotEmpty(message)){
+            if (UtilValidate.isNotEmpty(message)) {
                 result.put(ModelService.SUCCESS_MESSAGE,
-                    UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
-                            UtilMisc.toMap("productionRunId", message.toString()), locale));
+                        UtilProperties.getMessage(RESOURCE, "The Following Task Are Move to Sub Contract",
+                                UtilMisc.toMap("productionRunId", message.toString()), locale));
             }
         }
         List<String> productionRuns = new LinkedList<>();
