@@ -3937,6 +3937,10 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
+        if (workEffortId != null && workEffortId.startsWith("ERROR:")) {
+            String errorMessage = workEffortId.substring(6);
+            return ServiceUtil.returnError(errorMessage);
+        }
         Debug.logInfo("Error " + workEffortId, MODULE);
         if (workEffortId != null) {
             try {
