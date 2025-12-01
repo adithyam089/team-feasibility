@@ -813,3 +813,62 @@ def createProductionRunPartedRework() {
     }
 }
 
+def resultPopup() {
+    List<GenericValue> reservations = []
+    try {
+        reservations = EntityQuery.use(delegator)
+                .from("MachineReservation")
+                .where(
+                    EntityCondition.makeCondition("fixedAssetId", EntityOperator.EQUALS, "Sub_Contract"),
+                    EntityCondition.makeCondition("createdStamp",
+                            EntityOperator.GREATER_THAN_EQUAL_TO, oneMinuteAgo)
+                )
+                .queryList()
+    } catch (Exception e) {
+        Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE)
+    }
+
+    Debug.logInfo("Manufacturing Reserve: ${reservations}", MODULE)
+
+    if (UtilValidate.isNotEmpty(reservations)) {
+
+        StringBuilder message = new StringBuilder()
+        int count = 1
+
+        reservations.each { res ->
+
+            String workEffortId = res.getString("workEffortId")
+            GenericValue workEffort = null
+
+            try {
+                workEffort = EntityQuery.use(delegator)
+                        .from("WorkEffort")
+                        .where("workEffortId", workEffortId)
+                        .queryFirst()
+            } catch (Exception e) {
+                Debug.logError(e, MODULE)
+            }
+
+            String productionRunId = res.getString("parentWorkEffortId")
+            String partName        = res.getString("productId")
+            String seqNo           = res.getString("priority")
+            String routingTask     = workEffort?.getString("workEffortName")
+
+            message.append("${count}.  ${productionRunId} | ${partName} | ${seqNo} | ${routingTask}<br/>")
+            count++
+        }
+
+        if (UtilValidate.isNotEmpty(message.toString())) {
+            result.put(
+                    ModelService.SUCCESS_MESSAGE,
+                    UtilProperties.getMessage(
+                            RESOURCE,
+                            "The Following Task Are Move to Sub Contract",
+                            UtilMisc.toMap("productionRunId", message.toString()),
+                            locale
+                    )
+            )
+        }
+    }
+}
+
