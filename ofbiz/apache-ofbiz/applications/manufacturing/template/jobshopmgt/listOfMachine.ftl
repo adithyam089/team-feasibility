@@ -1,3 +1,3 @@
-<#if errorMap?has_content>
-    <div>${errorMap}</div>
+<#if productionRunId?has_content>
+    <div>${productionRunId}</div>
 </#if>
