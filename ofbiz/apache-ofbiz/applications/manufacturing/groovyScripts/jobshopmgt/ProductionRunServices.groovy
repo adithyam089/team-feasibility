@@ -30,6 +30,7 @@ import org.apache.ofbiz.base.util.UtilProperties
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilGenerics
+import org.apache.ofbiz.service.ModelService;
 
 // Define module name (for logging)
 module = "ProductionRunServices.groovy"
@@ -815,6 +816,9 @@ def createProductionRunPartedRework() {
 
 def resultPopup() {
     List<GenericValue> reservations = []
+    Timestamp vTimestamp = UtilDateTime.nowTimestamp()
+    Timestamp oneMinuteAgo = new Timestamp(vTimestamp.getTime() - (60 * 1000L))
+
     try {
         reservations = EntityQuery.use(delegator)
                 .from("MachineReservation")
