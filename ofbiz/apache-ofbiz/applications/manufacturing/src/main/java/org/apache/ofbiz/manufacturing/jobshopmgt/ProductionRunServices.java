@@ -3937,17 +3937,20 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunIsNotRequiredForProductId",
                             UtilMisc.toMap("productId", productId, "startDate", startDate), locale));
         }
-        try {
-            serviceContext.clear();
-            serviceContext.put("productionRunId", workEffortId);
-            serviceContext.put("userLogin", userLogin);
-            serviceResult = dispatcher.runSync("resultPopup", serviceContext);
-            if (ServiceUtil.isError(serviceResult)) {
-                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+        Debug.logInfo("Error " + workEffortId, MODULE);
+        if (workEffortId != null) {
+            try {
+                serviceContext.clear();
+                serviceContext.put("productionRunId", workEffortId);
+                serviceContext.put("userLogin", userLogin);
+                serviceResult = dispatcher.runSync("resultPopup", serviceContext);
+                if (ServiceUtil.isError(serviceResult)) {
+                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                }
+            } catch (GenericServiceException e) {
+                return ServiceUtil.returnError(
+                        UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
             }
-        } catch (GenericServiceException e) {
-            return ServiceUtil.returnError(
-                    UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunNotCreated", locale));
         }
         List<String> productionRuns = new LinkedList<>();
         result.put("productionRuns", productionRuns);

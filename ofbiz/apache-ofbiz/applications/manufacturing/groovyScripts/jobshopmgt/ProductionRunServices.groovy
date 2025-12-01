@@ -858,7 +858,7 @@ def resultPopup() {
             String seqNo           = res.getString("priority")
             String routingTask     = workEffort?.getString("workEffortName")
 
-            message.append("${count}.  ${productionRunId} | ${partName} | ${seqNo} | ${routingTask}<br/>")
+            message.append("${count}.  ${productionRunId} | ${partName} | ${seqNo} | ${routingTask}\n")
             count++
         }
 
