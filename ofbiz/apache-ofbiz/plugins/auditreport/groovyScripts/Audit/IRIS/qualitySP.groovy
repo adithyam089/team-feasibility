@@ -191,36 +191,28 @@ if (parameters.approver == 'update') {
 logInfo("Print document loaded for docId: ${parameters.docId}")
 
 if (parameters.docId && parameters.printdoc) {
-    def docIds = parameters.docId?.tokenize(",") ?: []
-    def qspDetails = []
 
-    docIds.each { data ->
-        def qspDetail = [:] // create a new map for each doc
+    def qspHeader = from("QSPHeader")
+                     .where("docId", parameters.docId)
+                     .queryOne()
 
-        def qspHeader = from("QSPHeader")
-                        .where("docId", data)
-                        .queryOne()
-        qspDetail['qspOutputTitle'] = qspHeader
-        qspDetail['date'] = qspHeader?.issueDate
+    context.qspOutputTitle = qspHeader
+    context.date = qspHeader?.issueDate
 
-        def qspProcedure = from("QSPProcedure")
-                            .where("docId", data)
-                            .queryList()
-        qspDetail['qspOutputProcedures'] = qspProcedure
+    def qspProcedure = from("QSPProcedure")
+                        .where("docId", parameters.docId)
+                        .queryList()
 
-        def qspDocuments = from("QSPDocument")
-                            .where("docId", data)
-                            .queryList()
-        qspDetail['qspOutputDocuments'] = qspDocuments
+    def qspDocuments = from("QSPDocument")
+                        .where("docId", parameters.docId)
+                        .queryList()
 
-        qspDetail['printdoc'] = qspHeader?.issueDate
+    context.qspOutputProcedures = qspProcedure
+    context.qspOutputDocuments  = qspDocuments
 
-        qspDetails.add(qspDetail)
-    }
-    context.qspDetails=qspDetails
-    logInfo("test: ${qspDetails}")
+    context.printdoc = qspHeader?.issueDate
 
-    logInfo("Print document loaded for docId: ${docIds}")
+    logInfo("Print document loaded for docId: ${parameters.docId}")
 
     // ========= ADD REVISION HISTORY HERE =========
     String selectedDocId = parameters.docId
@@ -240,7 +232,6 @@ if (parameters.docId && parameters.printdoc) {
     revisionList.each { row ->
         Map m = [:]
         m.slNo = slNo++
-        m.docId=row.docId
         m.revisionNo = row.revision
         m.revisionDate = row.saveDate
         m.revisionDetails = row.purpose
@@ -254,7 +245,6 @@ if (parameters.docId && parameters.printdoc) {
     logInfo("Revision history loaded: ${revisionHistoryList}")
 
 }
-
 if (parameters.docId && parameters.create) {
 
     def qspHeader = from("QSPHeader")

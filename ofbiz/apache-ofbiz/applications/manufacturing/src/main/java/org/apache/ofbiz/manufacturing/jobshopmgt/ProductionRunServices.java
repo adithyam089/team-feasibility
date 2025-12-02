@@ -3966,6 +3966,7 @@ public class ProductionRunServices {
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
+            message.append("The Following Rounting Task are Sub-Contract .<br/>");
             for (GenericValue res : reservations) {
                 workEffort = res.getString("workEffortId");
                 GenericValue workEffortQuery = null;
