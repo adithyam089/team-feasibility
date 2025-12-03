@@ -3966,7 +3966,7 @@ public class ProductionRunServices {
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
-            message.append("The Following Rounting Task are Sub-Contract .<br/>");
+            message.append("<br/>The Following Rounting Task are Sub-Contract .<br/>");
             for (GenericValue res : reservations) {
                 workEffort = res.getString("parentWorkEffortId");
                 GenericValue workEffortQuery = null;
@@ -3982,10 +3982,18 @@ public class ProductionRunServices {
                 String partName = res.getString("productId");
                 String seqNo = res.getString("priority");
                 String routingTask = workEffortQuery.getString("workEffortName");
-
+                GenericValue productDetail = null;
+                try {
+                    productDetail = EntityQuery.use(delegator)
+                        .from("Product")
+                        .where("productId", partName)
+                        .queryFirst();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
+                }
                 message.append(count).append(".  ")
                     .append(productionRunId).append(" | ")
-                    .append(partName).append(" | ")
+                    .append(productDetail.getString("internalName")).append(" | ")
                     .append(seqNo).append(" | ")
                     .append(routingTask)
                     .append("<br/>");
