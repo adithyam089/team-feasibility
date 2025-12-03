@@ -3968,7 +3968,7 @@ public class ProductionRunServices {
             String workEffort = null;
             message.append("The Following Rounting Task are Sub-Contract .<br/>");
             for (GenericValue res : reservations) {
-                workEffort = res.getString("workEffortId");
+                workEffort = res.getString("parentWorkEffortId");
                 GenericValue workEffortQuery = null;
                 try {
                     workEffortQuery = EntityQuery.use(delegator)
@@ -3978,10 +3978,10 @@ public class ProductionRunServices {
                 } catch (GenericEntityException e) {
                     Debug.logError(e, MODULE);
                 }
-                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
-                String partName = res.getString("productId");                // Part Name
-                String seqNo = res.getString("priority");                    // Sequence number
-                String routingTask = workEffortQuery.getString("workEffortName");        // Routing Task
+                String productionRunId = res.getString("workEffortId");
+                String partName = res.getString("productId");
+                String seqNo = res.getString("priority");
+                String routingTask = workEffortQuery.getString("workEffortName");
 
                 message.append(count).append(".  ")
                     .append(productionRunId).append(" | ")
