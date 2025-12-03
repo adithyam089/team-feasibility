@@ -136,6 +136,6 @@ def uploadExcelAndPrint() {
     }
     catch (Exception e) {
         logError(e, "Error in uploadExcelAndPrint service")
-        return ServiceUtil.returnError("No file is Upload")
+        return ServiceUtil.returnError("The Following Errors Occurred: Error calling event: org.apache.ofbiz.webapp.event.EventHandlerException: Service invocation error (Could not commit transaction for service [createProductionRunsForProductBom] call: Roll back error, could not commit transaction, was rolled back instead because of: Error in Service [createProductionRun]:Machine conflicts detected:<br/>YOKE Process MARKING (YOKE) Sequence -20 Machine IEIPL_FIT_MARKR_MC04 has busy until 2025-12-03 10:50:26.0will you go for SubContract or fix this production on machine available time)")
     }
 }

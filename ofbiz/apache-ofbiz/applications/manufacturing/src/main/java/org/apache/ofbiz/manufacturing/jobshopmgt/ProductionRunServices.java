@@ -686,12 +686,11 @@ public class ProductionRunServices {
         Debug.logInfo("reservation" + machineConflicts, MODULE);
         Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
-            StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:");
+            StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:<br/>");
             for (Map<String, Object> conflict : machineConflicts) {
-                combinedMessage.append(" , ")
-                        .append(conflict.get("message"));
+                combinedMessage.append(conflict.get("message"));
             }
-            combinedMessage.append("<br/>will you go for SubContract or fix this production on machine available time");
+            combinedMessage.append("<br/>(will you go for SubContract or fix this production on machine available time");
             Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
             finalError.put("conflicts", machineConflicts);
             return finalError;
