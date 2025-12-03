@@ -232,6 +232,7 @@ if (parameters.docId && parameters.printdoc) {
     revisionList.each { row ->
         Map m = [:]
         m.slNo = slNo++
+        m.docId = row.docId
         m.revisionNo = row.revision
         m.revisionDate = row.saveDate
         m.revisionDetails = row.purpose
@@ -265,3 +266,84 @@ if (parameters.docId && parameters.create) {
 
     logInfo("Create/View data loaded for docId: ${parameters.docId}")
 }
+
+if (parameters.docId && parameters.download) {
+    def docIds = parameters.docId?.tokenize(",") ?: []
+    def qspDetails = []
+
+
+    docIds.each { data ->
+        def qspDetail = [:] // create a new map for each doc
+
+
+        def qspHeader = from("QSPHeader")
+                        .where("docId", data)
+                        .queryOne()
+        qspDetail['qspOutputTitle'] = qspHeader
+        qspDetail['date'] = qspHeader?.issueDate
+
+
+        def qspProcedure = from("QSPProcedure")
+                            .where("docId", data)
+                            .queryList()
+        qspDetail['qspOutputProcedures'] = qspProcedure
+
+
+        def qspDocuments = from("QSPDocument")
+                            .where("docId", data)
+                            .queryList()
+        qspDetail['qspOutputDocuments'] = qspDocuments
+
+
+        qspDetail['printdoc'] = qspHeader?.issueDate
+
+
+        qspDetails.add(qspDetail)
+    }
+    context.qspDetail=qspDetails
+    logInfo("test: ${qspDetails}")
+
+
+    logInfo("Print document loaded for docId: ${docIds}")
+
+
+    // ========= ADD REVISION HISTORY HERE =========
+    String selectedDocId = parameters.docId
+    String baseDocId = selectedDocId.contains("_R") ?
+            selectedDocId.substring(0, selectedDocId.lastIndexOf("_R")) :
+            selectedDocId
+
+
+    def revisionList = from("QSPHeader")
+            .where(EntityCondition.makeCondition(
+                    "docId", EntityOperator.LIKE, baseDocId + "_R%"))
+            .orderBy("revision")
+            .queryList()
+
+
+    List revisionHistoryList = []
+    int slNo = 1
+
+
+    revisionList.each { row ->
+        Map m = [:]
+        m.slNo = slNo++
+        m.docId=row.docId
+        m.revisionNo = row.revision
+        m.revisionDate = row.saveDate
+        m.revisionDetails = row.purpose
+        m.preparedBy = row.preparedBy
+        m.approvedBy = row.approvedBy
+        revisionHistoryList.add(m)
+    }
+
+
+    context.revisionHistoryList = revisionHistoryList
+
+
+    logInfo("Revision history loaded: ${revisionHistoryList}")
+
+
+}
+
+

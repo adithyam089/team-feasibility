@@ -679,7 +679,7 @@ button:hover, .submit-btn:hover {
       let params = encodeURIComponent(selected.join(","));
 
       // Redirect → Example URL
-      window.location.href = "/AuditReport/control/createQSPReportDoc?printdoc=done&docId=" + params;
+      window.location.href = "/AuditReport/control/createQSPReportDoc?download=done&docId=" + params;
   }
   let currentCell = null;
 
