@@ -878,21 +878,10 @@
                 <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
-                   <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-                    <decorator-section name="menu-bar">
-                        <container style="button-bar">
+                   
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/configAuditSheet.ftl"/></html>
-                        </platform-specific>                                   
-                        </container>
-                    </decorator-section>
-                   <!-- <decorator-section name="search-options">
-                            <include-form name="findQSP" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>
-                    <decorator-section name="search-results">
-                            <include-form name="resultQSP" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>-->
-                    </decorator-screen>
+                        </platform-specific> 
                     </decorator-section>
                     
                 </decorator-screen>

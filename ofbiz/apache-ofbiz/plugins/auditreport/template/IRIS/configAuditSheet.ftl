@@ -10,12 +10,7 @@
     --white: #ffffff;
 }
 
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--soft-blue);
-    margin: 0;
-    padding: 20px;
-}
+
 
 .cm-container {
     background: var(--white);

@@ -589,6 +589,7 @@
   <prim-key field="docId"/>
            <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
             <key-map field-name="docId"/>
+            </relation>
     </entity>
     <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
         <field name="docId" type="id" />
