@@ -390,4 +390,88 @@
 
     </form> 
 
+<form name="resultChangeRequest" type="list"
+      list-name="changeRequestList"
+      use-row-submit="true"
+      odd-row-style="alternate-row"
+      default-table-style="basic-table hover-bar">
+    <field name="changeRequestId" title="CR No" widget-style="buttontext">
+        <hyperlink description="${changeRequestId}" target="ViewChangeRequest">
+            <parameter param-name="changeRequestId"/>
+            <parameter param-name="printdoc" value="done"/>
+        </hyperlink>
+    </field>
+    <field name="docNo" title="Doc No">
+        <display/>
+    </field>
+    <field name="revNo" title="Rev No">
+        <display/>
+    </field>
+    <field name="revDate" title="Rev Date">
+        <display/>
+    </field>
+    <field name="department" title="Department">
+        <display/>
+    </field>
+    <field name="changeType" title="Type of Change">
+        <display/>
+    </field>
+    <field name="originator" title="Originator">
+        <display/>
+    </field>
+    <field name="approvalStatus" title="Approval Status">
+        <display/>
+    </field>
+    <field name="approvedByMr" title="Approved By (MR)">
+        <display/>
+    </field>
+    <field name="finalRevNo" title="Final Rev No">
+        <display/>
+    </field>
+    <field name="finalRevDate" title="Final Rev Date">
+        <display/>
+    </field>
+    <field name="statusId" title="System Status">
+        <display/>
+    </field>
+</form>
+
+<form name="findChangeRequest"
+      target="EngineeringChangeNote"
+      type="single"
+      default-table-style="basic-table"
+      header-row-style="header-row">
+    <field name="changeRequestId" title="CR No" position="1">
+        <text/>
+    </field>
+    <field name="docNo" title="Document No" position="2">
+        <text/>
+    </field>
+    <field name="revNo" title="Rev No" position="1">
+        <text/>
+    </field>
+    <field name="department" title="Department" position="2">
+        <text/>
+    </field>
+    <field name="changeType" title="Type of Change" position="1">
+        <text/>
+    </field>
+    <field name="approvalStatus" title="Approval Status" position="2">
+        <text/>
+    </field>
+    <field name="statusId" title="System Status" position="1">
+        <text/>
+    </field>
+    <field name="date" position="1"><date-find  type="date"/></field>
+    <field name="submitButton" title="${uiLabelMap.CommonFind}">
+        <submit/>
+    </field>
+    <field name="approver" ><hidden value="update"/></field>
+    <field name="screenType">
+        <hidden value="CHANGE_REQUEST"/>
+    </field>
+
+</form>
+
+
 </forms>

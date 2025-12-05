@@ -36,7 +36,7 @@ if (parameters.mrmRefNo || parameters.mrmId) {
         context.warrantyList = EntityQuery.use(delegator).from("MRM_WARRANTY").where("mrmId", header.mrmId).orderBy("slNo").queryList()
         context.improvementList = EntityQuery.use(delegator).from("MRM_IMPROVEMENT").where("mrmId", header.mrmId).orderBy("slNo").queryList()
         context.nextPlanList = EntityQuery.use(delegator).from("MRM_NEXT_PLAN").where("mrmId", header.mrmId).orderBy("slNo").queryList()
-        context.kpiList = EntityQuery.use(delegator).from("MRM_QMS_KPI").where("mrmId", header.mrmId).orderBy("kpiId").queryList()
+        context.kpiList = EntityQuery.use(delegator).from("MRM_QMS_KPI").where("mrmId", header.mrmId).orderBy("parameterName").queryList()
     } else {
         logInfo("MRM header not found for ${condField}")
     }
@@ -74,6 +74,7 @@ if (parameters.approver == 'update') {
     def mrmList = query.queryList()
     context.mrmList = mrmList
     logInfo("MRM FILTER RESULTS: ${mrmList?.size() ?: 0} rows")
+    logInfo("MRM FILTER RESULTS: ${mrmList} rows")
 }
 
 /* --- SAVE / UPDATE handler --- */

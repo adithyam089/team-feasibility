@@ -414,7 +414,7 @@ button:hover, .submit-btn:hover {
   "7": "HR",
   "8": "OUTSOURCING (SUBCONTRACT)",
   "9": "MATERIAL PLANNING",
-  "10": "New Product Development"
+  "10": "NEW PRODUCT DEVELOPMENT"
 } />
 
 <#assign selectedDept = parameters.selectedDept!"" />
@@ -493,7 +493,7 @@ button:hover, .submit-btn:hover {
     </div>
     <#assign secNo = secNo + 1 />
     <div class="section-body">
-      <textarea name="purpose" id="purpose" placeholder="Enter the purpose..."></textarea>
+      <textarea name="purpose" id="purpose" readonly>${qspMap.PURPOSE!""}</textarea>
     </div>
   </div>
 
@@ -504,7 +504,7 @@ button:hover, .submit-btn:hover {
     </div>
     <#assign secNo = secNo + 1 />
     <div class="section-body">
-      <textarea name="scope" id="scope" placeholder="Enter the scope..."></textarea>
+      <textarea name="scope" id="scope" readonly>${qspMap.SCOPE!""}</textarea>
     </div>
   </div>
 
@@ -515,7 +515,7 @@ button:hover, .submit-btn:hover {
     </div>
     <#assign secNo = secNo + 1 />
     <div class="section-body">
-      <textarea name="responsibility" id="responsibility" placeholder="Enter responsibilities..."></textarea>
+      <textarea name="responsibility" id="responsibility" readonly>${qspMap.RESPONSIBILITY!""}</textarea>
     </div>
   </div>
 
@@ -528,20 +528,16 @@ button:hover, .submit-btn:hover {
       <#assign secNo = secNo + 1 />
 
       <div class="section-body">
-        <textarea name="definitions" id="definitions" placeholder="Enter definitions..."></textarea>
+        <textarea name="definitions" id="definitions" readonly>${qspMap.DEFINITION!""}</textarea>
 
         <div class="sub-block">
           <label>Major / Significant Breakdown</label>
-          <textarea name="df_majorbreak" id="df_majorbreak">
-            ${df_majorbreak?if_exists!""}
-          </textarea>
+          <textarea name="df_majorbreak" id="df_majorbreak" readonly>${qspMap.DEFINITION_MAJOR!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Minor / Non-Significant Breakdown</label>
-          <textarea name="df_minorbreak" id="df_minorbreak">
-            ${df_minorbreak?if_exists!""}
-          </textarea>
+          <textarea name="df_minorbreak" id="df_minorbreak" readonly>${qspMap.DEFINITION_MINOR!""}</textarea>
         </div>
       </div>
     </div>
@@ -562,19 +558,17 @@ button:hover, .submit-btn:hover {
       <#if dept == "1">
         <div class="sub-block">
           <label>Input</label>
-          <textarea name="po_input" id="po_input">${po_input?if_exists!""}</textarea>
+          <textarea name="po_input" id="po_input" readonly>${qspMap.PROCEDURE_PO_INPUT!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Issuing Purchase Order</label>
-          <textarea name="po_issuing" id="po_issuing">${po_issuing?if_exists!""}</textarea>
+          <textarea name="po_issuing" id="po_issuing" readonly>${qspMap.PROCEDURE_PO_ISSUING!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Supplier Performance Monitoring</label>
-          <textarea name="po_supplierPerformance" id="po_supplierPerformance">
-            ${po_supplierPerformance?if_exists!""}
-          </textarea>
+          <textarea name="po_supplierPerformance" id="po_supplierPerformance" readonly>${qspMap.PROCEDURE_PO_SUPPLIER!""}</textarea>
         </div>
       </#if>
 
@@ -582,17 +576,17 @@ button:hover, .submit-btn:hover {
       <#if dept == "2">
         <div class="sub-block">
           <label>Input</label>
-          <textarea name="mkt_input" id="mkt_input">${mkt_input?if_exists!""}</textarea>
+          <textarea name="mkt_input" id="mkt_input" readonly>${qspMap.PROCEDURE_MKT_INPUT!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Activity</label>
-          <textarea name="mkt_activity" id="mkt_activity">${mkt_activity?if_exists!""}</textarea>
+          <textarea name="mkt_activity" id="mkt_activity" readonly>${qspMap.PROCEDURE_MKT_ACTIVITY!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Output</label>
-          <textarea name="mkt_output" id="mkt_output">${mkt_output?if_exists!""}</textarea>
+          <textarea name="mkt_output" id="mkt_output" readonly>${qspMap.PROCEDURE_MKT_OUTPUT!""}</textarea>
         </div>
       </#if>
 
@@ -600,30 +594,22 @@ button:hover, .submit-btn:hover {
       <#if dept == "3">
         <div class="sub-block">
           <label>4.1 Identification</label>
-          <textarea name="stores_identification" id="stores_identification">
-            ${stores_identification?if_exists!""}
-          </textarea>
+          <textarea name="stores_identification" id="stores_identification" readonly>${qspMap.PROCEDURE_STORES_IDENTIFICATION!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>4.2 Handling</label>
-          <textarea name="stores_handling" id="stores_handling">
-            ${stores_handling?if_exists!""}
-          </textarea>
+          <textarea name="stores_handling" id="stores_handling" readonly>${qspMap.PROCEDURE_STORES_HANDLING!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>4.3 Storage</label>
-          <textarea name="stores_storage" id="stores_storage">
-            ${stores_storage?if_exists!""}
-          </textarea>
+          <textarea name="stores_storage" id="stores_storage" readonly>${qspMap.PROCEDURE_STORES_STORAGE!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>4.4 Receipt of Materials</label>
-          <textarea name="stores_receipt" id="stores_receipt">
-            ${stores_receipt?if_exists!""}
-          </textarea>
+          <textarea name="stores_receipt" id="stores_receipt" readonly>${qspMap.PROCEDURE_STORES_RECEIPT!""}</textarea>
         </div>
       </#if>
 
@@ -631,9 +617,7 @@ button:hover, .submit-btn:hover {
       <#if dept == "4">
         <div class="sub-block">
           <label>Procedure</label>
-          <textarea name="prd_procedure" id="prd_procedure">
-            ${prd_procedure?if_exists!""}
-          </textarea>
+          <textarea name="prd_procedure" id="prd_procedure" readonly>${qspMap.PROCEDURE_PRD_PROCEDURE!""}</textarea>
         </div>
       </#if>
 
@@ -641,43 +625,37 @@ button:hover, .submit-btn:hover {
       <#if dept == "5">
         <div class="sub-block">
           <label>Acceptance Criteria</label>
-          <textarea name="qc_acceptanceCriteria" id="qc_acceptanceCriteria">
-            ${qc_acceptanceCriteria?if_exists!""}
-          </textarea>
+          <textarea name="qc_acceptanceCriteria" id="qc_acceptanceCriteria" readonly>${qspMap.PROCEDURE_QC_ACCEPTANCE!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Receiving Inspection</label>
-          <textarea name="qc_receiving" id="qc_receiving">
-            ${qc_receiving?if_exists!""}
-          </textarea>
+          <textarea name="qc_receiving" id="qc_receiving" readonly>${qspMap.PROCEDURE_QC_RECEIVING!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>In-Process Inspection</label>
-          <textarea name="qc_inprocess" id="qc_inprocess">${qc_inprocess?if_exists!""}</textarea>
+          <textarea name="qc_inprocess" id="qc_inprocess" readonly>${qspMap.PROCEDURE_QC_INPROCESS!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Final Inspection</label>
-          <textarea name="qc_final" id="qc_final">${qc_final?if_exists!""}</textarea>
+          <textarea name="qc_final" id="qc_final" readonly>${qspMap.PROCEDURE_QC_FINAL!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Records</label>
-          <textarea name="qc_records" id="qc_records">${qc_records?if_exists!""}</textarea>
+          <textarea name="qc_records" id="qc_records" readonly>${qspMap.PROCEDURE_QC_RECORDS!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Status</label>
-          <textarea name="qc_status" id="qc_status">${qc_status?if_exists!""}</textarea>
+          <textarea name="qc_status" id="qc_status" readonly>${qspMap.PROCEDURE_QC_STATUS!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Statistical Techniques</label>
-          <textarea name="qc_statistical" id="qc_statistical">
-            ${qc_statistical?if_exists!""}
-          </textarea>
+          <textarea name="qc_statistical" id="qc_statistical" readonly>${qspMap.PROCEDURE_QC_STATISTICAL!""}</textarea>
         </div>
       </#if>
 
@@ -685,9 +663,7 @@ button:hover, .submit-btn:hover {
       <#if dept == "6">
         <div class="sub-block">
           <label>Machinery Maintenance</label>
-          <textarea name="main_machinery" id="main_machinery">
-            ${main_machinery?if_exists!""}
-          </textarea>
+          <textarea name="main_machinery" id="main_machinery" readonly>${qspMap.PROCEDURE_MAIN_MACHINERY!""}</textarea>
         </div>
       </#if>
 
@@ -695,28 +671,22 @@ button:hover, .submit-btn:hover {
       <#if dept == "7">
         <div class="sub-block">
           <label>Selection of Employees</label>
-          <textarea name="hr_selectionOfEmployees" id="hr_selectionOfEmployees">
-            ${hr_selectionOfEmployees?if_exists!""}
-          </textarea>
+          <textarea name="hr_selectionOfEmployees" id="hr_selectionOfEmployees" readonly>${qspMap.PROCEDURE_HR_SELECTION_OF_EMPLOYEES!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Selection</label>
-          <textarea name="hr_selection" id="hr_selection">${hr_selection?if_exists!""}</textarea>
+          <textarea name="hr_selection" id="hr_selection" readonly>${qspMap.PROCEDURE_HR_SELECTION!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Training Need Identification</label>
-          <textarea name="hr_trainingNeed" id="hr_trainingNeed">
-            ${hr_trainingNeed?if_exists!""}
-          </textarea>
+          <textarea name="hr_trainingNeed" id="hr_trainingNeed" readonly>${qspMap.PROCEDURE_HR_TRAINING_NEED!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Training and Evaluation</label>
-          <textarea name="hr_trainingEval" id="hr_trainingEval">
-            ${hr_trainingEval?if_exists!""}
-          </textarea>
+          <textarea name="hr_trainingEval" id="hr_trainingEval" readonly>${qspMap.PROCEDURE_HR_TRAINING_EVALUATION!""}</textarea>
         </div>
       </#if>
 
@@ -724,34 +694,34 @@ button:hover, .submit-btn:hover {
       <#if dept == "8">
         <div class="sub-block">
           <label>Input</label>
-          <textarea name="outs_input" id="outs_input">${outs_input?if_exists!""}</textarea>
+          <textarea name="outs_input" id="outs_input" readonly>${qspMap.PROCEDURE_OUTS_INPUT!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Production Planning Requisition</label>
-          <textarea name="outs_ppr" id="outs_ppr">${outs_ppr?if_exists!""}</textarea>
+          <textarea name="outs_ppr" id="outs_ppr" readonly>${qspMap.PROCEDURE_OUTS_PPR!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Incoming Material</label>
-          <textarea name="outs_incoming" id="outs_incoming">${outs_incoming?if_exists!""}</textarea>
+          <textarea name="outs_incoming" id="outs_incoming" readonly>${qspMap.PROCEDURE_OUTS_INCOMING!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Outsource Control</label>
-          <textarea name="outs_control" id="outs_control">${outs_control?if_exists!""}</textarea>
+          <textarea name="outs_control" id="outs_control" readonly>${qspMap.PROCEDURE_OUTS_CONTROL!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Output</label>
-          <textarea name="outs_output" id="outs_output">${outs_output?if_exists!""}</textarea>
+          <textarea name="outs_output" id="outs_output" readonly>${qspMap.PROCEDURE_OUTS_OUTPUT!""}</textarea>
         </div>
       </#if>
 
       <!-- ================= 9. MATERIAL PLANNING ================= -->
       <#if dept == "9">
         <div class="sub-block">
-          <textarea name="mp_procedure" id="mp_procedure">${mp_procedure?if_exists!""}</textarea>
+          <textarea name="mp_procedure" id="mp_procedure" readonly>${qspMap.PROCEDURE_MP_PROCEDURE!""}</textarea>
         </div>
       </#if>
 
@@ -759,19 +729,17 @@ button:hover, .submit-btn:hover {
       <#if dept == "10">
         <div class="sub-block">
           <label>NPD Phase I – Sample Run</label>
-          <textarea name="npd_phase1" id="npd_phase1">${npd_phase1?if_exists!""}</textarea>
+          <textarea name="npd_phase1" id="npd_phase1" readonly>${qspMap.PROCEDURE_NPD_PHASE1!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>NPD Phase II – PPAP Run</label>
-          <textarea name="npd_phase2" id="npd_phase2">${npd_phase2?if_exists!""}</textarea>
+          <textarea name="npd_phase2" id="npd_phase2" readonly>${qspMap.PROCEDURE_NPD_PHASE2!""}</textarea>
         </div>
 
         <div class="sub-block">
           <label>Engineering Change Control</label>
-          <textarea name="npd_engineeringChange" id="npd_engineeringChange">
-            ${npd_engineeringChange?if_exists!""}
-          </textarea>
+          <textarea name="npd_engineeringChange" id="npd_engineeringChange" readonly>${qspMap.PROCEDURE_NPD_ENGINEERINGCHANGE!""}</textarea>
         </div>
       </#if>
 
@@ -786,11 +754,7 @@ button:hover, .submit-btn:hover {
         </div>
         <#assign secNo = secNo + 1 />
         <div class="section-body">
-            <textarea 
-                name="breakdownMaintenance" 
-                id="breakdownMaintenance" 
-                placeholder="Enter details...">
-            </textarea>
+            <textarea name="breakdownMaintenance" id="breakdownMaintenance" readonly>${qspMap.BREAKDOWN_MAINTENANCE!""}</textarea>
         </div>
     </div>
 
@@ -801,11 +765,7 @@ button:hover, .submit-btn:hover {
         </div>
         <#assign secNo = secNo + 1 />
         <div class="section-body">
-            <textarea 
-                name="pokeyoke" 
-                id="pokeyoke" 
-                placeholder="Enter details...">
-            </textarea>
+            <textarea name="pokeyoke" id="pokeyoke" readonly>${qspMap.POKEYOKE!""}</textarea>
         </div>
     </div>
 
@@ -816,11 +776,7 @@ button:hover, .submit-btn:hover {
         </div>
         <#assign secNo = secNo + 1 />
         <div class="section-body">
-            <textarea 
-                name="predictive" 
-                id="predictive" 
-                placeholder="Enter details...">
-            </textarea>
+            <textarea name="predictive" id="predictive" readonly>${qspMap.PREDICTIVE!""}</textarea>
         </div>
     </div>
 
@@ -831,11 +787,7 @@ button:hover, .submit-btn:hover {
         </div>
         <#assign secNo = secNo + 1 />
         <div class="section-body">
-            <textarea 
-                name="objectives" 
-                id="objectives" 
-                placeholder="Enter details...">
-            </textarea>
+            <textarea name="objectives" id="objectives" readonly>${qspMap.OBJECTIVES!""}</textarea>
         </div>
     </div>
 </#if>
@@ -886,6 +838,11 @@ button:hover, .submit-btn:hover {
       </div>
 
       <div>
+        <label>Reviewed By</label>
+        <input type="text" id="reviewer" >
+      </div>
+
+      <div>
         <label>Approved By</label>
         <input type="text" id="approver" >
       </div>
@@ -893,6 +850,7 @@ button:hover, .submit-btn:hover {
   </#if>
 
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+  <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
 
 </div>
 
@@ -994,6 +952,44 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
   tbody.appendChild(newRow);
 });
 
+document.getElementById("editBtn").addEventListener("click", function () {
+ debugger;
+  // Enable all textareas
+  document.querySelectorAll("textarea").forEach(t => {
+    t.removeAttribute("readonly");
+    t.style.background = "#ffffff";
+    t.style.border = "1px solid #2563eb";
+  });
+
+  // Enable header inputs
+  const editableInputs = ["docId", "issueNo", "issueDate", "revision", "saveDate"];
+  editableInputs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute("readonly");
+      el.style.background = "#ffffff";
+      el.style.border = "1px solid #2563eb";
+    }
+  });
+
+  // Enable footer inputs
+  ["preparer","reviewer", "approver"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute("readonly");
+      el.style.background = "#ffffff";
+      el.style.border = "1px solid #2563eb";
+    }
+  });
+
+  // Enable table cells
+  document.querySelectorAll("table td").forEach(td => {
+    td.setAttribute("contenteditable", "true");
+    td.style.background = "#eef2ff";
+  });
+
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
  function updateFemaNumber(femano, rev) {
@@ -1019,6 +1015,7 @@ function collectQSPData() {
     dataObj.revision   = document.getElementById("revision")?.value.trim() || "";
     dataObj.saveDate   = document.getElementById("saveDate")?.value || "";
     dataObj.preparedBy = document.getElementById("preparer")?.value.trim() || "";
+    dataObj.reviewedBy = document.getElementById("reviewer")?.value.trim() || "";
     dataObj.approvedBy = document.getElementById("approver")?.value.trim() || "";
     dataObj.purpose = document.getElementById("purpose")?.value.trim() || "";
     dataObj.scope = document.getElementById("scope")?.value.trim() || "";

@@ -558,6 +558,10 @@ button:hover, .submit-btn:hover {
     <input name="preparer" id="preparer" type="text" readonly value="${qspOutputTitle.preparedBy!""}">
   </div>
   <div>
+    <label>Prepared By</label>
+    <input name="reviewer" id="reviewer" type="text" readonly value="${qspOutputTitle.reviewedBy!""}">
+  </div>  
+  <div>
     <label>Approved By</label>
     <input name="approver" id="approver" type="text" readonly value="${qspOutputTitle.approvedBy!""}">
   </div>
@@ -686,7 +690,7 @@ document.getElementById("editBtn").addEventListener("click", function () {
   });
 
   // Enable footer inputs
-  ["preparer", "approver"].forEach(id => {
+  ["preparer","reviewer", "approver"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.removeAttribute("readonly");
@@ -735,6 +739,7 @@ function collectQSPData() {
     dataObj.revision   = document.getElementById("revision")?.value.trim() || "";
     dataObj.saveDate   = document.getElementById("saveDate")?.value || "";
     dataObj.preparedBy = document.getElementById("preparer")?.value.trim() || "";
+    dataObj.reviewedBy = document.getElementById("reviewer")?.value.trim() || "";
     dataObj.approvedBy = document.getElementById("approver")?.value.trim() || "";
     dataObj.purpose = document.getElementById("purpose")?.value.trim() || "";
     dataObj.scope = document.getElementById("scope")?.value.trim() || "";

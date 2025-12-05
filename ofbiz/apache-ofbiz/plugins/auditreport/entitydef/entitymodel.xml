@@ -481,6 +481,51 @@
             <key-map field-name="mrmId"/>
         </relation>
 </entity>
+
+<entity entity-name="QspMaster" package-name="org.example.qsp">
+    <field name="qspId" type="id"/>
+    <field name="department" type="name"/>
+    <field name="sectionType" type="id"/>
+    <field name="subSection" type="long-varchar"/>
+    <field name="content" type="very-long"/>
+    <field name="status" type="id"/> <!-- APPROVED -->
+
+    <prim-key field="qspId"/>
+</entity>
+
+<entity entity-name="ChangeRequest"
+        package-name="com.company.change"
+        title="Change Request">
+
+    <field name="changeRequestId" type="id"/>
+    <field name="docNo" type="id"/>
+    <field name="revNo" type="id"/>
+    <field name="revDate" type="date"/>
+    <field name="originator" type="id"/>
+    <field name="department" type="name"/>
+    <field name="changeType" type="name"/>
+    <field name="changeDescription" type="very-long"/>
+    <field name="fromRevNo" type="id"/>
+    <field name="toRevNo" type="id"/>
+    <field name="originatorDate" type="date"/>
+    <field name="originatorSignature" type="long-varchar"/>
+
+    <field name="approvalStatus" type="name"/>
+    <field name="approvedByMr" type="id"/>
+    <field name="approvedDate" type="date"/>
+
+    <field name="changeIncorporated" type="name"/>
+    <field name="finalRevNo" type="id"/>
+    <field name="finalRevDate" type="date"/>
+
+    <field name="masterCopyUpdatedBy" type="id"/>
+    <field name="statusId" type="id"/>
+    <field name="createdDate" type="date-time"/>
+
+    <prim-key field="changeRequestId"/>
+</entity>
+
+
 <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
   <field name="docId"             type="id"/>
   <field name="issueNo"           type="long-varchar"/>
@@ -489,6 +534,7 @@
   <field name="department"        type="long-varchar"/>
   <field name="saveDate"          type="long-varchar"/>
   <field name="preparedBy"        type="long-varchar"/>
+  <field name="reviewedBy"        type="long-varchar"/>
   <field name="approvedBy"        type="long-varchar"/>
   <field name="purpose"           type="very-long"/>
   <field name="scope"             type="very-long"/>

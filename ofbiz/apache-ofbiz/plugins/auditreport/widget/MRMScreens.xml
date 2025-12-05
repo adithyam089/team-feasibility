@@ -18,7 +18,27 @@
         </widgets>
     </section>
 </screen>
+    <screen name="viewMRM">
+        <section>
+            <actions>
+                <set field="titleProperty" value="View MRM"/>  
+                 <set field="tabButtonItem" value="mrmMinutes"/>
 
+                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMrmDetails.groovy"/>
+            </actions>
+            <widgets>
+            
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/viewMRMMinutes.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
     <screen name="MRMMinutesReport">
         <section>
                 <actions>

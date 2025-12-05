@@ -373,7 +373,57 @@ under the License.
             <event type="service" path="" invoke="createAuditSchedule"/>
             <response name="success" type="view" value="AuditManagement"/>
             <response name="error" type="view" value="AuditManagement"/>
-    </request-map>             
+    </request-map>    
+    <request-map uri="EngineeringChangeNote">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EngineeringChangeNote"/>
+        <response name="error" type="view" value="EngineeringChangeNote"/>
+    </request-map>
+    <request-map uri="CreateEngineeringChangeNote">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="CreateEngineeringChangeNote"/>
+        <response name="error" type="view" value="CreateEngineeringChangeNote"/>
+    </request-map>
+    <request-map uri="createChangeRequest">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/createChangeRequest.groovy"/>
+        <response name="success" type="view" value="changeSuccess"/>
+        <response name="error" type="view" value="CreateEngineeringChangeNote"/>
+    </request-map>  
+    <request-map uri="ViewChangeRequest">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewChangeRequest"/>
+        <response name="error" type="view" value="ViewChangeRequest"/>
+    </request-map>
+    <request-map uri="printChangeRequest">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="printChangeRequest"/>
+        <response name="error" type="view" value="ViewChangeRequest"/>
+    </request-map>  
+    <request-map uri="mopSearch">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="mopSearch"/>
+        <response name="error" type="view" value="mopSearch"/>
+    </request-map>     
+    <request-map uri="createMOPForm">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <!--<event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy"/>-->
+        <response name="success" type="view" value="createMOPForm"/>
+        <response name="error" type="view" value="createMOPForm"/>
+    </request-map>   
+
     <!-- Audit AS9100 and ISO9100-->
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
@@ -476,4 +526,12 @@ under the License.
     <view-map name="createQSPReportDoc" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#createQSPReportDoc" content-type="application/pdf" encoding="none"/>
     <view-map name="AuditManagement" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditManagement" />
     <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" />
+    <view-map name="EngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#EngineeringChangeNoteSearch" />
+    <view-map name="CreateEngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateEngineeringChangeNote"/>
+    <view-map name="changeSuccess" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeSuccess"/>
+    <view-map name="ViewChangeRequest" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeRequest"/>
+    <view-map name="printChangeRequest" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#printChangeRequest" content-type="application/pdf" encoding="none"/>
+    <view-map name="mopSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#mopSearch"/>
+    <view-map name="createMOPForm" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createMOPDoc"/>
+
 </site-conf>

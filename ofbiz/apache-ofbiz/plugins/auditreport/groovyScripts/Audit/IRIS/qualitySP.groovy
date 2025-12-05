@@ -45,6 +45,7 @@ try {
         saveDate        : qspData.saveDate?.toString(),
         department      : department,
         preparedBy      : qspData.preparedBy?.toString(),
+        reviewedBy      : qspData.reviewedBy?.toString(),
         approvedBy      : qspData.approvedBy?.toString(),
         purpose         : qspData.purpose?.toString(),
         scope           : qspData.scope?.toString(),
@@ -116,7 +117,7 @@ try {
 if (parameters.approver == 'update') {
 
     if (parameters.docId || parameters.revision || parameters.department ||
-        parameters.preparedBy || parameters.approvedBy || parameters.issueDate) {
+        parameters.preparedBy || parameters.reviewedBy || parameters.approvedBy || parameters.issueDate) {
 
         def conditions = []
 
@@ -134,6 +135,10 @@ if (parameters.approver == 'update') {
 
         if (parameters.preparedBy) {
             conditions << EntityCondition.makeCondition("preparedBy", EntityOperator.LIKE, "%" + parameters.preparedBy + "%")
+        }
+
+        if (parameters.reviewedBy) {
+            conditions << EntityCondition.makeCondition("reviewedBy", EntityOperator.LIKE, "%" + parameters.reviewedBy + "%")
         }
 
         if (parameters.approvedBy) {

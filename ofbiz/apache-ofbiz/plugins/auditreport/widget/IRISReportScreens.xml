@@ -618,6 +618,7 @@
             <actions>
                 <set field="titleProperty" value="Create QSP Doc"/>  
                  <set field="tabButtonItem" value="qps"/>
+                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/qspService.groovy"/>
                  <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
             </actions>
             <widgets>
@@ -680,5 +681,195 @@
                 </widgets>
             </section>
     </screen>
+
+    <screen name="EngineeringChangeNoteSearch">
+        <section>
+            <actions>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
+                <set field="titleProperty" value="Find Engineering Change Note"/>
+                 <set field="tabButtonItem" value="changeMangement"/>
+                 <set field="headerItem" value="changeControl"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                             <screenlet>
+                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
+                            </screenlet>
+                            </widgets>
+                        </section>
+                   <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                    <decorator-section name="menu-bar">
+                        <container style="button-bar">
+                            <link target="CreateEngineeringChangeNote" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+                        </container>
+                    </decorator-section>
+                    <decorator-section name="search-options">
+                            <include-form name="findChangeRequest" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                    </decorator-section>
+                    <decorator-section name="search-results">
+                            <include-form name="resultChangeRequest" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                    </decorator-section>
+                    </decorator-screen>
+                    </decorator-section>
+                    
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="CreateEngineeringChangeNote">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Create Engineering Change Note"/>  
+                 <set field="tabButtonItem" value="changeMangement"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                             <screenlet>
+                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
+                            </screenlet>
+                            </widgets>
+                        </section>                    
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/createChangeRequest.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="ChangeSuccess">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Change Success"/>  
+                 <set field="tabButtonItem" value="changeMangement"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                             <screenlet>
+                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
+                            </screenlet>
+                            </widgets>
+                        </section>                    
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/changeSuccess.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>    
+
+    <screen name="ViewChangeRequest">
+        <section>
+            <actions>
+                <set field="titleProperty" value="View Change Request"/>  
+                 <set field="tabButtonItem" value="changeMangement"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
+                
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/viewchangeRequest.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+     <screen name="printChangeRequest">
+        <section>
+                <actions>
+                    <set field="pageLayoutName" value="simple-portrait"/>
+                    <set field="ender" value="ender"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
+                    <set field="viewSize" value="99999"/>
+                   <set field="headerFontSize" value="19pt" type="String"/>
+                   <set field="pageLayoutWidth" value="30in" type="String"/>
+                    <set field="footerFontSize" value="13pt" type="String"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                        <decorator-section name="body">
+                            <container>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://AuditReport/template/IRIS/ChangeRequestDoc.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                            </container>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
+    </screen>
+
+    <screen name="mopSearch">
+        <section>
+            <actions>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
+            <set field="titleProperty" value="Find Quality System Procedure"/>
+                 <set field="tabButtonItem" value="qps"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    
+                    <decorator-section name="body">
+                   <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                    <decorator-section name="menu-bar">
+                        <container style="button-bar">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/createMopForm.ftl"/></html>
+                        </platform-specific>                                   
+                        </container>
+                    </decorator-section>
+                    <decorator-section name="search-options">
+                            <include-form name="findQSP" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                    </decorator-section>
+                    <decorator-section name="search-results">
+                            <include-form name="resultQSP" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                    </decorator-section>
+                    </decorator-screen>
+                    </decorator-section>
+                    
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>  
+     <screen name="createMOPDoc">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Create MOP Doc"/>  
+                 <set field="tabButtonItem" value="mop"/>
+                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/createMOPDoc.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen> 
 
 </screens>
