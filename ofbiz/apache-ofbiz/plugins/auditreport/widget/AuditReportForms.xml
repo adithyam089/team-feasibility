@@ -389,5 +389,91 @@
         <field name="typer" ><hidden value="IRIS"/></field>
 
     </form> 
-
+    <form name="ListFindAuditCheck" list-name="listIt" title="" type="list" paginate-target="ViewAuditCheckList"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="AuditCheckList"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <auto-fields-entity entity-name="AuditCheckList" default-field-type="display"/>
+        <field name="formateId" title="Formate Number" widget-style="buttontext">
+            <hyperlink description="${formateId}" target="ViewAuditCheckList" also-hidden="false">
+                <parameter param-name="formateId" from-field="formateId"/>
+                <parameter param-name="genId" from-field="genId"/>
+                <parameter param-name="printDoc" value="formateId"/>
+            </hyperlink>
+        </field>
+        <field name="revision" title="Revision"><display/></field>
+        <field name="docVersion" title="Document Version"><display/></field>
+        <field name="projectName" title="Project Name"><display /></field>
+        <field name="projectManager" title="Project Manager"><display description="${uom.abbreviation}"></display></field>
+        <field name="partId" title="Part No">
+            <display/>
+        </field>
+        <field name="date" title="Create Date"><display/></field>
+        <field name="genId"><hidden /></field>
+        <field name="projectManager"><hidden /></field>
+        <field name="audited"><hidden /></field>
+        <field name="auditees"><hidden /></field>
+        <field name="date"><hidden /></field>
+        <field name="configType"><hidden /></field>
+    </form>
+    <form name="findAuditCheck" target="AuditCheckSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="AuditCheckList" default-field-type="find"/>
+        <field name="formateId" title="Formte Number" position="1" ><text/></field>
+        <field name="revision"  position="2"><text></text></field>
+        <field name="docId" position="1"><text></text></field>
+        <field name="docVersion" position="2"><text></text></field>
+        <field name="projectNo" position="1"><text></text></field>
+        <field name="partId" position="2"><text/></field>
+        <field name="projectName" position="1"><text></text></field>
+        <field name="partId" title="Part Number" position="2"><text/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="genId"><hidden /></field>
+        <field name="projectManager"><hidden /></field>
+        <field name="audited"><hidden /></field>
+        <field name="auditees"><hidden /></field>
+        <field name="date"><hidden /></field>
+        <field name="configType"><hidden /></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
+    </form>
+    <form name="ListFindPhysicalAudit" list-name="listIt" title="" type="list" paginate-target="PhysicalAuditCheckSearch"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="PhysicalAuditCheckHeader"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <auto-fields-entity entity-name="PhysicalAuditCheckHeader" default-field-type="display"/>
+        <field name="docId" title="Formate Number" widget-style="buttontext">
+            <hyperlink description="${docId}" target="ViewPhysicalAuditCheckList" also-hidden="false">
+                <parameter param-name="docId" from-field="docId"/>
+                <parameter param-name="genId" from-field="genId"/>
+                <parameter param-name="printDocPhysical" value="formateId"/>
+            </hyperlink>
+        </field>
+        <field name="revision" title="Revision"><display/></field>
+        <field name="date" title="Create Date"><display/></field>
+        <field name="genId"><hidden /></field>
+        <field name="configType"><hidden /></field>
+    </form>
+    <form name="findPhysicalAudit" target="PhysicalAuditCheckSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="PhysicalAuditCheckHeader" default-field-type="display"/>
+        <field name="docId" title="Formate Number" position="1" ><text/></field>
+        <field name="revision" position="2"><text></text></field>
+        <field name="date" position="1"><date-find  type="date"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="genId"><hidden /></field>
+        <field name="configType"><hidden /></field>
+    </form>
 </forms>

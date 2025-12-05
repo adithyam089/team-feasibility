@@ -562,4 +562,42 @@
             <key-map field-name="docId" />
         </relation>
     </entity>
+    <entity entity-name="AuditCheckList" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditCheckList Entity">
+        <field name="genId" type="id" />
+        <field name="formateId" type="id-long" />
+        <field name="revision" type="id" />
+        <field name="date" type="date" />
+        <field name="docId" type="short-varchar" />
+        <field name="docVersion" type="id" />
+        <field name="configType" type="long-varchar" />
+        <field name="projectName" type="long-varchar" />
+        <field name="projectManager" type="short-varchar" />
+        <field name="audited" type="short-varchar" />
+        <field name="projectNo" type="id-long" />
+        <field name="partId" type="long-varchar" />
+        <field name="auditees" type="long-varchar" />
+        <prim-key field="genId" />
+    </entity>
+    <entity entity-name="PhysicalAuditCheckHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="PhysicalAuditCheck Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="configType" type="name" />
+        <prim-key field="genId" />
+    </entity>
+    <entity entity-name="PhysicalAuditCheckData" package-name="org.apache.ofbiz.AuditReport"
+        title="PhysicalAuditCheck List Entity">
+        <field name="genId" type="id" />
+        <field name="docId" type="id" />
+        <field name="headerType" type="name" />
+        <field name="congigDescreption" type="name" />
+        <field name="fieldType" type="long-varchar" />
+        <field name="status" type="name" />
+        <field name="Remarks" type="very-long" />
+        <prim-key field="genId" />
+    </entity>
+    
 </entitymodel>
