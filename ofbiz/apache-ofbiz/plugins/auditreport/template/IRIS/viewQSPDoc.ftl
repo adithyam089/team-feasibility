@@ -1,3 +1,7 @@
+
+
+
+
 <style>
 /* -------------------------------------
    GLOBAL THEME
@@ -379,7 +383,65 @@ button:hover, .submit-btn:hover {
     to { transform: rotate(360deg); }
 }
 
+/* Full-screen dark overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Popup box */
+.popup {
+    background: #fff;
+    padding: 25px 30px;
+    width: 350px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.popup h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Radio group styling */
+.radio-group label {
+    display: block;
+    padding: 8px 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Submit button */
+.popup button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.25s;
+}
+
+.popup button:hover {
+    background: #1e4db7;
+}
+
+
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.5/jstat.min.js"></script>
+
 <#assign department = {
   "1":"PURCHASE","2":"MARKETING","3":"STORES","4":"PRODUCTION","5":"QUALITY",
   "6":"MAINTENANCE","7":"HR","8":"OUTSOURCING (SUBCONTRACT)",
@@ -397,7 +459,7 @@ button:hover, .submit-btn:hover {
     <h1 style="color:white;">Quality System Procedure</h1>
     <div class="header-left">
       <label>Department:</label>
-      <input type="text" id="dept" value="${qspOutputTitle.department!""}" readonly>
+      <input type="text" id="dept" value="${qspOutputTitle.department!""}" disabled>
     </div>
   </div>
 
@@ -406,7 +468,7 @@ button:hover, .submit-btn:hover {
 
       <div class="header-row">
         <label>Doc No:</label>
-        <input type="text" id="docId" value="${qspOutputTitle.docId!""}">
+        <input type="text" id="docId" value="${qspOutputTitle.docId!""}" readonly>
       </div>
 
       <div class="header-inline">
@@ -567,12 +629,26 @@ button:hover, .submit-btn:hover {
   </div>
 </footer>
 
-     <button ><a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}">Print Document</a></button> 
+     <button id="testButton">Print Document</button> 
      <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
      <button id="SaveBtn" style="color:white; font-size:1.4rem; display:none;">Save</button>
 
 </div>
+<div class="overlay"id="overlayTest" style="display:none" >
+    <div class="popup">
+        <h2>Select Print Doument</h2>
 
+        <div class="checkbox-group">
+        <#if revisionHistoryList?has_content>
+          <#list revisionHistoryList as r>
+              <label><input type="checkbox" class="revCheck" value=" ${r.docId!""}">  ${r.docId!""}</label>
+          </#list>
+        </#if>
+        </div>
+
+        <button onclick="submitOptions()">Submit</button>
+    </div>
+</div>
 <#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
   <div class="loading-box">
@@ -591,7 +667,24 @@ button:hover, .submit-btn:hover {
   </div>
 </div>
 <script>
+  function submitOptions() {
+      // Collect all selected checkboxes
+      let selected = [];
+      document.querySelectorAll(".revCheck:checked").forEach(ch => {
+          selected.push(ch.value.trim());
+      });
 
+      if (selected.length === 0) {
+          alert("Select at least one document");
+          return;
+      }
+      console.log(selected)
+      // Convert to comma separated string (or JSON)
+      let params = encodeURIComponent(selected.join(","));
+
+      // Redirect → Example URL
+      window.location.href = "/AuditReport/control/createQSPReportDoc?printdoc=done&docId=" + params;
+  }
   let currentCell = null;
 
     function toggleSection(el) {
@@ -634,7 +727,9 @@ function closeEditor(save) {
     modal.style.display = 'none';
   }, 300); // match transition time
 }
-
+document.getElementById("testButton").addEventListener("click", function () {
+    document.getElementById("overlayTest").style.display = "flex";
+});
 // Apply to each cell
 document.querySelectorAll('.cell-editable').forEach(cell => {
   cell.addEventListener('click', function () {
@@ -668,6 +763,7 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
   } 
   tbody.appendChild(newRow);
 });
+
 
 document.getElementById("editBtn").addEventListener("click", function () {
  debugger;
@@ -727,13 +823,17 @@ function collectQSPData() {
     let tempdocId = document.getElementById("docId")?.value.trim() || "";
     let temprevision = document.getElementById("revision")?.value.trim() || "";
 
-
+    if (!temprevision) {   // Checks for "", null, undefined, 0, false
+      alert("Enter the Revision Number");
+      return;
+  }
     docIdNew=updateFemaNumber(tempdocId, temprevision);
     docIdOld = tempdocId;
     // -------------------------------
     // 1. HEADER FIELDS
     // -------------------------------
     dataObj.docId      = docIdNew;
+    dataObj.parenDocId = tempdocId;
     dataObj.issueNo    = document.getElementById("issueNo")?.value.trim() || "";
     dataObj.issueDate  = document.getElementById("issueDate")?.value || "";
     dataObj.revision   = document.getElementById("revision")?.value.trim() || "";
@@ -852,6 +952,9 @@ document.getElementById("editBtn").style.display = "inline-block";
       // Send the request
       xhr.send(payload);
 });})
+
+  const normal = new jsstats.NormalDistribution(0, 1);
+  console.log(normal.cdf(3.16));
 
 </script>
 

@@ -527,7 +527,7 @@ public class ProductionRunServices {
                             startDate,
                             ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
-                    if (machineId != "Sub_Contract") {
+                    if (!"Sub_Contract".equals(machineId)) {
                         Debug.logInfo("endDate (final) aad the reservation", MODULE);
                         String reservationId = delegator.getNextSeqId("MachineReservation");
                         GenericValue reservation = delegator.makeValue("MachineReservation");
@@ -591,7 +591,7 @@ public class ProductionRunServices {
                 if (Debug.infoOn()) {
                     Debug.logInfo("ProductionRunTaskId created: " + productionRunTaskId, MODULE);
                 }
-                if (machineId == "Sub_Contract") {
+                if ("Sub_Contract".equals(machineId)) {
                     String reservationId = delegator.getNextSeqId("MachineReservation");
                     GenericValue reservation = delegator.makeValue("MachineReservation");
                     reservation.set("reservationId", reservationId);
@@ -686,12 +686,11 @@ public class ProductionRunServices {
         Debug.logInfo("reservation" + machineConflicts, MODULE);
         Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
-            StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:");
+            StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:<br/>");
             for (Map<String, Object> conflict : machineConflicts) {
-                combinedMessage.append(" , ")
-                        .append(conflict.get("message"));
+                combinedMessage.append(conflict.get("message"));
             }
-            combinedMessage.append("<br/>will you go for SubContract or fix this production on machine available time");
+            combinedMessage.append("<br/>(will you go for SubContract or fix this production on machine available time");
             Map<String, Object> finalError = ServiceUtil.returnError(combinedMessage.toString());
             finalError.put("conflicts", machineConflicts);
             return finalError;
@@ -3966,8 +3965,9 @@ public class ProductionRunServices {
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
+            message.append("<br/>The Following Rounting Task are Sub-Contract .<br/>");
             for (GenericValue res : reservations) {
-                workEffort = res.getString("workEffortId");
+                workEffort = res.getString("parentWorkEffortId");
                 GenericValue workEffortQuery = null;
                 try {
                     workEffortQuery = EntityQuery.use(delegator)
@@ -3977,14 +3977,22 @@ public class ProductionRunServices {
                 } catch (GenericEntityException e) {
                     Debug.logError(e, MODULE);
                 }
-                String productionRunId = res.getString("parentWorkEffortId"); // Production Run ID
-                String partName = res.getString("productId");                // Part Name
-                String seqNo = res.getString("priority");                    // Sequence number
-                String routingTask = workEffortQuery.getString("workEffortName");        // Routing Task
-
+                String productionRunId = res.getString("workEffortId");
+                String partName = res.getString("productId");
+                String seqNo = res.getString("priority");
+                String routingTask = workEffortQuery.getString("workEffortName");
+                GenericValue productDetail = null;
+                try {
+                    productDetail = EntityQuery.use(delegator)
+                        .from("Product")
+                        .where("productId", partName)
+                        .queryFirst();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
+                }
                 message.append(count).append(".  ")
                     .append(productionRunId).append(" | ")
-                    .append(partName).append(" | ")
+                    .append(productDetail.getString("internalName")).append(" | ")
                     .append(seqNo).append(" | ")
                     .append(routingTask)
                     .append("<br/>");

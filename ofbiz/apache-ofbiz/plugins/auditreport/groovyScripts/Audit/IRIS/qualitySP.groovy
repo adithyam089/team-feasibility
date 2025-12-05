@@ -39,6 +39,7 @@ try {
     //  STEP 2: Insert Header
     def headerMap = [
         docId           : docId,
+        parenDocId      : qspData.parenDocId?.toString(),
         issueNo         : qspData.issueNo?.toString(),
         revision        : qspData.revision?.toString(),
         issueDate       : qspData.issueDate?.toString(),
@@ -192,6 +193,7 @@ if (parameters.approver == 'update') {
         logInfo("No filter applied. Loaded all QSPHeader records.")
     }
 }
+logInfo("Print document loaded for docId: ${parameters.docId}")
 
 if (parameters.docId && parameters.printdoc) {
 
@@ -248,7 +250,6 @@ if (parameters.docId && parameters.printdoc) {
     logInfo("Revision history loaded: ${revisionHistoryList}")
 
 }
-
 if (parameters.docId && parameters.create) {
 
     def qspHeader = from("QSPHeader")

@@ -18,7 +18,6 @@ under the License.
 */
 
 
-console.log("it is working")
 document.addEventListener("DOMContentLoaded", () => {
   console.log("hello")
   const headers = document.querySelectorAll('.plus');

@@ -992,20 +992,15 @@ document.getElementById("editBtn").addEventListener("click", function () {
 
 document.addEventListener("DOMContentLoaded", () => {
 
- function updateFemaNumber(femano, rev) {
-    let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
-    return cleaned + "_R" + rev;
-}
-
 function collectQSPData() {
     
     const dataObj = {};
 
     let tempdocId = document.getElementById("docId")?.value.trim() || "";
-    let temprevision = document.getElementById("revision")?.value.trim() || "";
+    let temprevision = document.getElementById("revision")?.value.trim() || "0";
 
 
-    docIdNew=updateFemaNumber(tempdocId, temprevision);
+    docIdNew=tempdocId+"_R"+temprevision;
     // -------------------------------
     // 1. HEADER FIELDS
     // -------------------------------
@@ -1078,7 +1073,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
     console.log("Final Payload ", finalData);
 
-  const payload = JSON.stringify({ qspData : finalData });
+ const payload = JSON.stringify({ qspData : finalData });
     document.getElementById("loadingOverlay").style.display = "flex";
 
       // Prepare the XHR request
@@ -1102,8 +1097,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
         }
       };
   
-      // Send the request
-      xhr.send(payload);
+      xhr.send(payload); 
 });})
 
 </script>

@@ -48,7 +48,10 @@
   "6":"MAINTENANCE","7":"HR","8":"OUTSOURCING (SUBCONTRACT)",
   "9":"MATERIAL PLANNING","10":"New Product Development"
 } />
-
+<#list qspDetails as qspDetails>
+<#assign qspOutputTitle = qspDetails.qspOutputTitle />
+<#assign qspOutputProcedures = qspDetails.qspOutputProcedures />
+<#assign qspOutputDocuments = qspDetails.qspOutputDocuments/>
 <#assign secNo = 1 />
 <#assign dept = qspOutputTitle.department?upper_case />
 
@@ -206,90 +209,8 @@
   </fo:table-body>
 </fo:table>
 
-<#if dept == "PRODUCTION">
-<!-- ================= REVISION HISTORY ================= -->
-<fo:block font-size="12pt" font-weight="bold" space-before="12pt" space-after="6pt">
-  Revision History
-</fo:block>
+</#list>
 
-<fo:table width="100%" table-layout="fixed"
-          border="0.75pt solid black"
-          space-after="14pt"
-          font-size="10pt">
-
-  <fo:table-column column-width="6%"/>
-  <fo:table-column column-width="12%"/>
-  <fo:table-column column-width="14%"/>
-  <fo:table-column column-width="38%"/>
-  <fo:table-column column-width="15%"/>
-  <fo:table-column column-width="15%"/>
-
-  <!-- ===== TABLE HEADER ===== -->
-  <fo:table-header>
-    <fo:table-row>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Sl.No</fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Revision No</fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Revision Date</fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Revision Details</fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Prepared By</fo:block>
-      </fo:table-cell>
-      <fo:table-cell padding="5pt" border="0.75pt solid black">
-        <fo:block font-weight="bold">Approved By</fo:block>
-      </fo:table-cell>
-    </fo:table-row>
-  </fo:table-header>
-
-  <!-- ===== TABLE BODY ===== -->
-  <fo:table-body>
-
-    <#if revisionHistoryList?has_content>
-      <#list revisionHistoryList as r>
-        <fo:table-row keep-together.within-page="always">
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block>${r.slNo!""}</fo:block>
-          </fo:table-cell>
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block>${r.revisionNo!""}</fo:block>
-          </fo:table-cell>
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block>${r.revisionDate!""}</fo:block>
-          </fo:table-cell>
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block text-align="justify">
-              ${r.revisionDetails!""}
-            </fo:block>
-          </fo:table-cell>
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block>${r.preparedBy!""}</fo:block>
-          </fo:table-cell>
-
-          <fo:table-cell padding="5pt" border="0.75pt solid black">
-            <fo:block>${r.approvedBy!""}</fo:block>
-          </fo:table-cell>
-
-        </fo:table-row>
-      </#list>
-
-    </#if>
-
-  </fo:table-body>
-
-</fo:table>
-</#if>
 
 <fo:block id="qspEnd"/>
 
