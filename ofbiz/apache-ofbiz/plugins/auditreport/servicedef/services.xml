@@ -167,5 +167,31 @@
         invoke="createAuditObservation"
         auth="true">
         <attribute name="observationManagement" type="java.util.List" mode="IN"/>   
-    </service>    
+    </service> 
+    <service name="createAuditCheckList"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"
+        invoke="createAuditCheckList"
+        auth="true">
+        <attribute name="AuditCheckList" type="java.util.List" mode="IN"/>   
+    </service>
+    <service name="createPhysicalAuditCheck"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"
+        invoke="createPhysicalAuditCheck"
+        auth="true">
+        <attribute name="PhysicalAuditCheck" type="java.util.List" mode="IN"/>   
+    </service> 
+    <service name="createAuditCheckListData" default-entity-name="Question" engine="groovy"
+                location="component://AuditReport/groovyScripts/Audit/QuestionService.groovy" invoke="createQuestion" auth="true">
+        <description>Create a question</description>
+        <implements service="interfaceProduct"/>
+       <auto-attributes include="pk" mode="INOUT" optional="true"/>
+       <auto-attributes include="nonpk" mode="INOUT" optional="true"/>
+    </service> 
+    <service name="createAuditCheckListData" default-entity-name="AuditCheckList" engine="entity-auto" invoke="create" auth="true">
+        <description>Create an Ofbiz Demo record</description>
+        <auto-attributes include="pk" mode="OUT" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service> 
 </services>

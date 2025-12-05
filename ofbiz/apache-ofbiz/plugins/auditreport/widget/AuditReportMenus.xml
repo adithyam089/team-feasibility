@@ -88,6 +88,12 @@
             </condition>
             <link target="ChangeMangement"/>
         </menu-item>
+        <menu-item name="ConfigMangement" title="Configuration Management" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="CongifMangement"/>
+        </menu-item>
         <menu-item name="internalAuditormatrix" title="Internal Auditor Competence Matrix" >
             <condition>
                      <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
@@ -629,17 +635,28 @@
             <link target="EngineeringChangeNote"/>
         </menu-item> 
         <!-- <menu-item name="typeExtend" title="8.4.2 Type and extend of control of external provision" >
+       
+    </menu>
+    <menu name="configManagementExtendBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+          menu-container-style="button-bar button-style-2">
+        <menu-item name="auditCheckList" title="Configuration Management Audit CheckList" >
             <condition>
-                <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="parties"/>
+            <link target="AuditCheckSearch"/>
         </menu-item>
-        <menu-item name="information" title="8.4.3 Information for external providers" >
+        <menu-item name="physicalCheckList" title="Configuration Management Physical Audit CheckList" >
             <condition>
-                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="AuditExport"/>
-        </menu-item> -->
+            <link target="PhysicalAuditCheckSearch"/>
+        </menu-item>
+        <menu-item name="changeRegister" title="Configuration Management Audit Sheet" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="ChangeRegister"/>
+        </menu-item>
     </menu>
     <menu name="riskManagementExtendBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
           menu-container-style="button-bar button-style-2">
