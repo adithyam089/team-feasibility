@@ -423,7 +423,13 @@ under the License.
         <response name="success" type="view" value="createMOPForm"/>
         <response name="error" type="view" value="createMOPForm"/>
     </request-map>   
-
+    <request-map uri="configSearch">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="configSearch"/>
+        <response name="error" type="view" value="configSearch"/>
+    </request-map>
     <!-- Audit AS9100 and ISO9100-->
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
@@ -533,5 +539,6 @@ under the License.
     <view-map name="printChangeRequest" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#printChangeRequest" content-type="application/pdf" encoding="none"/>
     <view-map name="mopSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#mopSearch"/>
     <view-map name="createMOPForm" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createMOPDoc"/>
+    <view-map name="configSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#configSearch"/>
 
 </site-conf>

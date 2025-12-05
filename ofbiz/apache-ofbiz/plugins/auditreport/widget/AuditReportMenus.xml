@@ -155,6 +155,12 @@
             </condition>
             <link target="mopSearch"/>
         </menu-item>
+        <menu-item name="config" title="Configuration Management Audit Sheet" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="configSearch"/>
+        </menu-item>
     </menu>
     <menu name="AuditIso9001Bar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
           menu-container-style="button-bar button-style-2">
