@@ -660,7 +660,7 @@
                 <set field="titleProperty" value="PageTitleOspReport"/>
                 <set field="tabButtonItem" value="ProductionActual"/>
                     <service service-name="ListQuantityProducedData" result-map="resultCtx"/>
-    <set field="workEffortList" from="resultCtx.workEffortList"/>
+        <set field="workEffortList" from="resultCtx.workEffortList"/>
 
             </actions>
             <widgets>
@@ -678,6 +678,26 @@
                                     </platform-specific>
                         </screenlet>
                         
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="KpiDashBoard">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleOspReport"/>
+                <set field="tabButtonItem" value="dashboard"/>
+                <service service-name="ListQuantityProducedData" result-map="resultCtx"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="KpiCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                         <screenlet title="KPI DashBoard">
+                                    <platform-specific>
+                                        <html><html-template location="component://AuditReport/template/ProductionActualKPI.ftl"/></html>
+                                    </platform-specific>
+                        </screenlet>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

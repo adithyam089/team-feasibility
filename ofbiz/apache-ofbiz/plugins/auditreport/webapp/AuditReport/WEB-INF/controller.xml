@@ -490,7 +490,7 @@ under the License.
     <request-map uri="config"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
     <request-map uri="pickReview"><security https="true" auth="true"/><response name="success" type="view" value="pickReview"/></request-map>
     <request-map uri="kpi"><security https="true" auth="true"/><response name="success" type="view" value="kpi"/></request-map>
-    <!-- <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map> -->
+    <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map>
     <request-map uri="ProductionAndActual"><security https="true" auth="true"/><response name="success" type="view" value="ProductionAndActual"/></request-map>
     <request-map uri="otdCreator"><security https="true" auth="true"/><response name="success" type="view" value="otdCreator"/></request-map>
     <request-map uri="OtdRangeSetter"><security https="true" auth="true"/><response name="success" type="view" value="OtdRangeSetter"/></request-map>
@@ -514,7 +514,9 @@ under the License.
 
     <request-map uri="classNine"><security https="true" auth="true"/><response name="success" type="view" value="classNine"/></request-map>
     <request-map uri="classTen"><security https="true" auth="true"/><response name="success" type="view" value="classTen"/></request-map>
-    <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map>
+    <request-map uri="KpiDashBoard"><security https="true" auth="true"/><response name="success" type="view" value="KpiDashBoard"/></request-map>
+
+    <!-- <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map> -->
     <!-- View Mappings -->
      <view-map name="LookupProduct" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProduct"/>
     <view-map name="main" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#main"/>
@@ -525,7 +527,7 @@ under the License.
     <view-map name="ReportCsv" type="screencsv" page="component://AuditReport/widget/AuditReportScreens.xml#ReportCsv" content-type="text/csv" encoding="none"/>
     <view-map name="ReportPdf" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#ReportPdf" content-type="application/pdf" encoding="none"/>
     <view-map name="kpi" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#kpi" />
-    <!-- <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" /> -->
+    <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" />
     <view-map name="ProductionAndActual" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActual" />
     <view-map name="OtdRangeSetter" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#OntimeDeliveryFrontPage" />
     <view-map name="otdCreator" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#otdCreator" />
@@ -584,7 +586,7 @@ under the License.
     <view-map name="ViewQSPDoc" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewQSPDoc"/>
     <view-map name="createQSPReportDoc" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#createQSPReportDoc" content-type="application/pdf" encoding="none"/>
     <view-map name="AuditManagement" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditManagement" />
-    <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" />
+    <!-- <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" /> -->
     <view-map name="EngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#EngineeringChangeNoteSearch" />
     <view-map name="CreateEngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateEngineeringChangeNote"/>
     <view-map name="changeSuccess" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeSuccess"/>
@@ -593,6 +595,8 @@ under the License.
     <view-map name="mopSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#mopSearch"/>
     <view-map name="createMOPForm" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createMOPDoc"/>
     <view-map name="configSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#configSearch"/>
+    <view-map name="KpiDashBoard" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#KpiDashBoard" />
+
     <!-- ConfigManagement -->
     <view-map name="CongifMangement" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CongifMangement" />
     <view-map name="PhysicalAuditCheckSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#PhysicalAuditCheckSearch" />

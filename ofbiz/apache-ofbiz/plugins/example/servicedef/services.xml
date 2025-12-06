@@ -327,7 +327,7 @@ under the License.
 <!-- List Rework WorkEfforts -->
 <!-- ========================================================= -->
 <service name="ListReworkWorkEfforts" engine="groovy" auth="true" export="true" action="GET"
-    location="component://example/src/main/groovy/org/apache/ofbiz/example/ListReworkWorkEfforts.groovy"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/listReworkWorkEfforts.groovy"
     invoke="ListReworkWorkEfforts">
     <description>Fetch list of WorkEffort IDs having status REWORK</description>
     <attribute type="List" mode="OUT" name="workEffortIds" optional="true"/>
@@ -337,7 +337,7 @@ under the License.
 <!-- List Rejected WorkEfforts -->
 <!-- ========================================================= -->
 <service name="ListRejectedWorkEfforts" engine="groovy" auth="true" export="true" action="GET"
-    location="component://example/src/main/groovy/org/apache/ofbiz/example/ListRejectedWorkEfforts.groovy"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/listRejectedWorkEfforts.groovy"
     invoke="ListRejectedWorkEfforts">
     <description>Fetch list of WorkEffort IDs having status REJECTED</description>
     <attribute type="List" mode="OUT" name="workEffortIds" optional="true"/>
@@ -436,6 +436,55 @@ under the License.
     <description>Fetch quantityToProduce and quantityProduced from WorkEffort entity</description>
     <attribute name="workEffortList" type="List" mode="OUT" optional="false"/>
 </service>
+<service name="ListShipmentData"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/ShipmentService.groovy"
+         invoke="listShipmentData">
+    <description>Fetch shipmentId and lastUpdatedStamp from Shipment entity</description>
+    <attribute name="shipmentList" type="List" mode="OUT" optional="false"/>
+</service>
+<service name="CountFracasComplaints"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/FracasService.groovy"
+         invoke="countFracasComplaints">
+    <description>Get total number of complaints from fracasDetails</description>
+    <attribute name="totalComplaints" type="Integer" mode="OUT" optional="false"/>
+</service>
+<service name="ListMonthlySalesOrderTotals"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/salesOrderAmountServices.groovy"
+         invoke="ListMonthlySalesOrderTotals">
+    <description>Fetch month-wise total amounts of Sales Orders using createdStamp</description>
+    <attribute type="List" mode="OUT" name="monthlySalesTotalList" optional="true"/>
+</service>
+<service name="Top5CustomersByComplaint" engine="groovy" auth="false" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/CustomerComplaintServices.groovy"
+    invoke="Top5CustomersByComplaint">
+    <description>Fetch top 5 customers by number of complaints with Customer Name and Complaint No</description>
+    <attribute type="List" mode="OUT" name="customerComplaintList" optional="true"/>
+</service>
+<service name="Top5SuppliersByComplaint" engine="groovy" auth="false" export="true" action="GET"
+    location="component://example/src/main/groovy/org/apache/ofbiz/example/SupplierComplaintServices.groovy"
+    invoke="Top5SuppliersByComplaint">
+    <description>Fetch top 5 suppliers by number of complaints with Supplier Name and Complaint No</description>
+    <attribute type="List" mode="OUT" name="supplierComplaintList" optional="true"/>
+</service>
+<service name="Top5FailuresByComplaint" engine="groovy" auth="false" export="true" action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/FailureComplaintServices.groovy"
+         invoke="Top5FailuresByComplaint">
+    <description>Fetch top 5 failure types by number of complaints</description>
+    <attribute type="List" mode="OUT" name="failureComplaintList" optional="true"/>
+</service>
+
 <service name="MonthlyPaidSalesInvoices"
          engine="groovy"
          auth="false"
@@ -445,6 +494,17 @@ under the License.
          invoke="monthlyPaidSalesInvoices">
     <description>Fetch total number of paid sales invoices grouped by month</description>
     <attribute name="monthlyInvoiceList" type="List" mode="OUT" optional="true"/>
+</service>
+
+<service name="MonthlyQuantityOnHand"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InventoryServices.groovy"
+         invoke="monthlyQuantityOnHand">
+    <description>Fetch total Quantity On Hand grouped by month based on Last Updated Stamp</description>
+    <attribute name="monthlyQohList" type="List" mode="OUT" optional="true"/>
 </service>
 
 </services>
