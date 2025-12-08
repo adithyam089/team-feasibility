@@ -194,6 +194,13 @@
         <auto-attributes include="pk" mode="OUT" optional="false"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service> 
+    <service name="saveCmAudit"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"
+        invoke="saveCmAudit"
+        auth="true">
+        <attribute name="cmAuditData" type="java.util.Map" mode="IN"/>   
+    </service> 
     <service name="FetchQuantityProducedPaged"
          engine="groovy"
          location="component://AuditReport/groovyScripts/Audit/AuditServices.groovy"

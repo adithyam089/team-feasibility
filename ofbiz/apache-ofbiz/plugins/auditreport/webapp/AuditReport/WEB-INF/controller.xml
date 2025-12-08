@@ -388,11 +388,24 @@ under the License.
         <response name="success" type="view" value="CreateEngineeringChangeNote"/>
         <response name="error" type="view" value="CreateEngineeringChangeNote"/>
     </request-map>
+    <request-map uri="ApproveEngineeringChangeNote">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ApproveEngineeringChangeNote"/>
+        <response name="error" type="view" value="ApproveEngineeringChangeNote"/>
+    </request-map>
     <request-map uri="createChangeRequest">
         <security https="true" auth="true"/>
         <event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/createChangeRequest.groovy"/>
         <response name="success" type="view" value="changeSuccess"/>
         <response name="error" type="view" value="CreateEngineeringChangeNote"/>
+    </request-map>
+    <request-map uri="updateChangeRequest">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/updateChangeRequest.groovy"/>
+        <response name="success" type="view" value="changeSuccess"/>
+        <response name="error" type="view" value="ApproveEngineeringChangeNote"/>
     </request-map>  
     <request-map uri="ViewChangeRequest">
         <!-- <event type="service" invoke="createQuestion"/>
@@ -429,6 +442,35 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="configSearch"/>
         <response name="error" type="view" value="configSearch"/>
+    </request-map>
+    <request-map uri="CreateCmAuditSheet">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="CreateCmAuditSheet"/>
+            <response name="error" type="view" value="CreateCmAuditSheet"/>
+    </request-map>
+    <request-map uri="saveCmAudit">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="saveCmAudit"/>
+            <response name="success" type="view" value="configSearch"/>
+            <response name="error" type="view" value="configSearch"/>
+    </request-map>
+    <request-map uri="ViewCmAudit">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewCmAudit"/>
+        <response name="error" type="view" value="ViewCmAudit"/>
+    </request-map>
+    <request-map uri="printCmAuditSheet">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="printCmAuditSheet"/>
+        <response name="error" type="view" value="ViewCmAudit"/>
     </request-map>
     <!-- Audit AS9100 and ISO9100-->
 
@@ -589,12 +631,12 @@ under the License.
     <!-- <view-map name="ProductionPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ProductionAndActualFrontPage" /> -->
     <view-map name="EngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#EngineeringChangeNoteSearch" />
     <view-map name="CreateEngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#CreateEngineeringChangeNote"/>
+    <view-map name="ApproveEngineeringChangeNote" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ApproveEngineeringChangeNote"/>
     <view-map name="changeSuccess" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ChangeSuccess"/>
     <view-map name="ViewChangeRequest" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#ViewChangeRequest"/>
     <view-map name="printChangeRequest" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#printChangeRequest" content-type="application/pdf" encoding="none"/>
     <view-map name="mopSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#mopSearch"/>
     <view-map name="createMOPForm" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createMOPDoc"/>
-    <view-map name="configSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#configSearch"/>
     <view-map name="KpiDashBoard" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#KpiDashBoard" />
 
     <!-- ConfigManagement -->
@@ -608,5 +650,9 @@ under the License.
     <view-map name="PhysicalAuditCheckList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#PhysicalAuditCheckList" />
     <view-map name="ViewPhysicalAuditCheckList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewPhysicalAuditCheckList" />
     <view-map name="PhysicalAuditCheckListReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#PhysicalAuditCheckListReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="configSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#configSearch"/>
+    <view-map name="CreateCmAuditSheet" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateCmAuditSheet"/>
+    <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>
+    <view-map name="printCmAuditSheet" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printCmAuditSheet" content-type="application/pdf" encoding="none"/>
 
 </site-conf>

@@ -1,6 +1,7 @@
 import org.apache.ofbiz.entity.*
 import org.apache.ofbiz.service.*
 import org.apache.ofbiz.base.util.*
+import org.apache.ofbiz.widget.model.ScreenFactory
 
 delegator = request.getAttribute("delegator")
 dispatcher = request.getAttribute("dispatcher")
@@ -29,29 +30,54 @@ cr.set("createdDate", UtilDateTime.nowTimestamp())
 delegator.create(cr)
 
 // ============================
-// SEND EMAIL TO MANAGEMENT & MR
+// SEND EMAIL TO MANAGEMENT & MR WITH PDF ATTACHMENT
 // ============================
 
-emailCtx = [
-    sendFrom : "balamuruganb0911@gmail.com",
-    sendTo   : "bhavanibala227@gmail.com",
-    sendCc   : "bhavanibala227@gmail.com",
+// FO parameters
+def foParams = [
+    changeRequestId : changeRequestId,
+    printdoc        : "done"
+]
+
+def emailBody = """New Change Request Generated.<br><br>
+Request No: ${changeRequestId}<br>
+Department: ${parameters.department}<br>
+Type: ${parameters.changeType}<br>
+Doc No: ${parameters.docNo}<br>
+Change Description: ${parameters.changeDescription}<br>
+Originator: ${userLogin.userLoginId}<br><br>"""
+
+def emailCtx = [
+    sendFrom : parameters.emailFrom,
+    sendTo   : parameters.emailTo,
+    sendCc   : parameters.emailCc,
     subject  : "New Change Request Submitted",
-    body    : """New Change Request Generated.<br><br>
-                Request No: ${changeRequestId}<br>
-                Department: ${parameters.department}<br>
-                Type: ${parameters.changeType}<br>
-                Doc No: ${parameters.docNo}<br>
-                Change Description: ${parameters.changeDescription}<br>
-                originator: ${userLogin.userLoginId}
-                <br><br>""",
+    body     : emailBody,
+    bodyParameters     : foParams,
+    // PDF attachment settings
+    xslfoAttachScreenLocation : "component://AuditReport/widget/IRISReportScreens.xml#printChangeRequest",
+    xslfoAttachFormat        : "PDF",
+    xslfoAttachFileName      : "ChangeRequest_${changeRequestId}.pdf",
     userLogin : userLogin
-    ]
+]
 
-dispatcher.runSync("sendMail", emailCtx)
+Map emailResult = [:]
 
-// Success Message
-logInfo("MAIL TRIGGERED FOR CR: " + changeRequestId + " CR-MAIL")
+try {
+    emailResult = dispatcher.runSync("sendMail", emailCtx)
+
+    // Ensure required OUT parameter 'body' exists to pass OFBiz validation
+    if (!emailResult.containsKey("body")) {
+        emailResult.body = emailBody
+    }
+
+    logInfo("MAIL SENT SUCCESSFULLY for CR: ${changeRequestId}")
+} catch (Exception e) {
+    logError("Failed to send email with attachment: ${e.message}", e)
+    request.setAttribute("emailError", e.message)
+}
+
+// Set CR ID for frontend
 request.setAttribute("changeRequestId", changeRequestId)
 
 return "success?changeRequestId=" + changeRequestId

@@ -700,6 +700,7 @@
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
                             <link target="CreateEngineeringChangeNote" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+                            <link target="ApproveEngineeringChangeNote" text="Approve" style="buttontext create"/>
                         </container>
                     </decorator-section>
                     <decorator-section name="search-options">
@@ -741,6 +742,32 @@
             </widgets>
         </section>
     </screen>
+
+    <screen name="ApproveEngineeringChangeNote">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Approve Engineering Change Note"/>  
+                 <set field="tabButtonItem" value="changeMangement"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                             <screenlet>
+                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
+                            </screenlet>
+                            </widgets>
+                        </section>                    
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/approveIncorporate.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>    
 
     <screen name="ChangeSuccess">
         <section>
@@ -866,27 +893,5 @@
             </widgets>
         </section>
     </screen> 
-
-    <screen name="configSearch">
-        <section>
-            <actions>
-                <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
-            <set field="titleProperty" value="Find Quality System Procedure"/>
-                 <set field="tabButtonItem" value="qps"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
-                    
-                    <decorator-section name="body">
-                   
-                        <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/configAuditSheet.ftl"/></html>
-                        </platform-specific> 
-                    </decorator-section>
-                    
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>
 
 </screens>

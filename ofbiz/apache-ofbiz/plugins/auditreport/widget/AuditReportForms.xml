@@ -561,4 +561,41 @@
         <field name="genId"><hidden /></field>
         <field name="configType"><hidden /></field>
     </form>
+    <form name="resultCmAudit" list-name="cmAuditList" title="" type="list" paginate-target="ViewCmAudit"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <field name="formatNo" title="Format Number" widget-style="buttontext">
+            <hyperlink description="${formatNo}" target="ViewCmAudit">
+                <parameter param-name="formatNo"/>
+                <parameter param-name="printDoc" value="done"/>
+            </hyperlink>
+        </field>
+        <field name="revision" title="Revision"><display/></field>
+        <field name="projectName" title="Project Name"><display /></field>
+        <field name="projectNo"  title="Project Number"><display /></field>
+        <field name="assemblyName" title="Assembly Name"><display /></field>
+        <field name="assemblyNo"  title="Assembly Number"><display /></field>
+        <field name="auditee" title="Auditee"><display /></field>
+        <field name="auditor"  title="Auditor"><display /></field>
+        <field name="projectManager" title="Project Manager"><display description="${uom.abbreviation}"></display></field>
+        <field name="date" title="Create Date"><display/></field>
+        <field name="genId"><hidden /></field>
+        <field name="projectManager"><hidden /></field>
+        <field name="date"><hidden /></field>
+    </form>
+    <form name="findCmAudit" target="configSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="formatNo" title="Format Number" position="1" ><text/></field>
+        <field name="revision"  position="2"><text></text></field>
+        <field name="projectNo" position="1"><text></text></field>
+        <field name="projectName" position="2"><text></text></field>
+        <field name="assemblyName" position="1"><text></text></field>
+        <field name="assemblyNo" position="2"><text></text></field>
+        <field name="auditee" position="1"><text></text></field>
+        <field name="auditor" position="2"><text></text></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="genId"><hidden /></field>
+        <field name="projectManager"><hidden /></field>
+        <field name="date"><hidden /></field>
+    <field name="approver" ><hidden value="update"/></field>
+    </form>    
 </forms>

@@ -179,6 +179,21 @@ button:hover {
         <input type="date" name="originatorDate" required>
       </div>
 
+<div class="form-group">
+  <label class="required">Email From</label>
+  <input type="email" name="emailFrom" required>
+</div>
+
+<div class="form-group">
+  <label class="required">Email To</label>
+  <input type="email" name="emailTo" required>
+</div>
+
+<div class="form-group">
+  <label>Email CC</label>
+  <input type="email" name="emailCc">
+</div>
+
     </div>
 
     <div class="btn-area">
