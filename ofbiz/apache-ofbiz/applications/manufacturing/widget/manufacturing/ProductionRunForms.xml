@@ -51,6 +51,7 @@ under the License.
         <field name="startDate" title="${uiLabelMap.ManufacturingStartDate}" required-field="true"><date-time default-value="${nowTimestamp}"/></field>
         <field name="endDate" title="Delivery Date" required-field="true"><date-time /></field>
         <field name="creater"><hidden value="PROD_ORDER_HEADER"/></field>
+        <field name="subContractData"><hidden /></field>
         <field name="facilityId">
             <drop-down allow-empty="false">
                 <entity-options entity-name="Facility" description="${facilityName} [${facilityId}]">
@@ -84,7 +85,7 @@ under the License.
                 <option key="entire" description="Entire production"/>
             </drop-down>
         </field>
-        <field name="submitButton" title="${uiLabelMap.CommonSubmit}"><submit/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" event="onClick" action="javascript:collectRoutingSelections();"> <submit/></field>
     </form>
     <form name="FindProductionRun" target="FindProductionRun" title="" type="single" default-map-name="parameters"
         header-row-style="header-row" default-table-style="basic-table">

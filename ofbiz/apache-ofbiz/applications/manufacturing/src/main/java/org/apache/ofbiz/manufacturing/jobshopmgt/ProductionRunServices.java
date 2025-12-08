@@ -221,7 +221,14 @@ public class ProductionRunServices {
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         GenericValue routing = null;
         GenericValue product = null;
+        GenericValue subContractOptions = null;
         List<GenericValue> routingTaskAssocs = null;
+        try {
+            subContractOptions = EntityQuery.use(delegator).from("SubcontractDetector").where("routingName", workEffortName).queryOne();
+        } catch (GenericEntityException e) {
+            Debug.logWarning(e.getMessage(), MODULE);
+            return ServiceUtil.returnError(e.getMessage());
+        }
         try {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();

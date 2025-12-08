@@ -444,4 +444,12 @@ under the License.
         <description>Compute the actual costs for the production run task.</description>
         <attribute mode="IN" name="productionRunTaskId" optional="false" type="String"/>
     </service>
+    <service name="createProductionRunSubcontract"
+         engine="groovy"
+         location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy"
+         invoke="createProductionRunSubcontract"
+         auth="true">
+        <description>Create a production task for an existing production run</description>
+        <attribute name="subContractData" type="String" mode="IN" optional="true"/>
+    </service> 
 </services>

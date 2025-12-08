@@ -31,7 +31,8 @@ import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilGenerics
 import org.apache.ofbiz.service.ModelService;
-
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper  
 // Define module name (for logging)
 module = "ProductionRunServices.groovy"
 import org.apache.ofbiz.entity.util.EntityUtil;
@@ -814,4 +815,19 @@ def createProductionRunPartedRework() {
     }
 }
 
+def createProductionRunSubcontract(){
+    def subContractData = parameters.subContractData
+    def jsonSlurper = new JsonSlurper()
+    def subContract = jsonSlurper.parseText(subContractData) 
+    logInfo("subContract" + subContract)
+    if (subContract != null) {
+        subContract.each{data ->
+            GenericValue lookedUpValue = from('SubcontractDetector').where("subContractId",data.subContractId).queryFirst()
+            if (lookedUpValue) {
+                lookedUpValue.statusId = data.includeFlag
+                lookedUpValue.store()
+            } 
+        }
+    }
+}
 

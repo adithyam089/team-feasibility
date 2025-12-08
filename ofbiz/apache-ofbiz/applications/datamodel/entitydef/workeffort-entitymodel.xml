@@ -928,4 +928,16 @@ under the License.
     </relation>
 </entity>
 
+<entity entity-name="SubcontractDetector" package-name="org.apache.ofbiz.workeffort.workeffort"
+        title="Subcontract Detector Entity">
+    <field name="subContractId" type="id"/>
+    <field name="productId" type="name"></field>
+    <field name="routingName" type="name"></field>
+    <field name="routingTaskName" type="name"></field>
+    <field name="priority" type="numeric"></field>
+    <field name="plannedStartDate" type="date-time"/>
+    <field name="statusId" type="indicator" />
+    <prim-key field="subContractId"/>
+</entity>
+
 </entitymodel>
