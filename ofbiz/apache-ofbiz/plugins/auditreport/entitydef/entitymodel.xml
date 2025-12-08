@@ -45,38 +45,6 @@
         <field name="proofBase64" type="byte-array" /> <!-- Field to store Base64-encoded string -->
         <prim-key field="genId" />
     </entity>
-
-    <entity entity-name="AuditScheduleNotes" package-name="org.apache.ofbiz.AuditReport"
-        title="AuditReport Entity">
-        <field name="docId" type="short-varchar" />
-        <field name="doctype" type="id" />
-        <field name="iqaNo" type="short-varchar" />
-
-        <field name="approve" type="name" />
-        <field name="previewer" type="name" />
-        <field name="prepared" type="name" />
-        <field name="addtionalDetail" type="name" />
-        <field name="additionalPreviewer" type="name" />
-        <prim-key field="docId" />
-    </entity>
-    <entity entity-name="AuditObservationNotes" package-name="org.apache.ofbiz.AuditReport"
-        title="AuditReport Entity">
-        <field name="docId" type="short-varchar" />
-        <field name="doctype" type="id" />
-        <field name="process" type="long-varchar" />
-        <field name="auditee" type="url" />
-        <field name="auditor" type="name" />
-        <field name="auditDate" type="date"></field>
-        <field name="clause" type="long-varchar"></field>
-        <field name="observation" type="url"></field>
-        <field name="category" type="name" />
-        <field name="approve" type="name" />
-        <field name="previewer" type="name" />
-        <field name="prepared" type="name" />
-        <field name="addtionalDetail" type="name" />
-        <field name="additionalPreviewer" type="name" />
-        <prim-key field="docId" />
-    </entity>
     <entity entity-name="partiesOrganisationHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
         <field name="genId" type="id" />
@@ -512,84 +480,85 @@
         <relation type="one" rel-entity-name="MRM_HEADER" fk-name="MRM_HEADER_FK">
             <key-map field-name="mrmId" />
         </relation>
-</entity>
+    </entity>
 
-<entity entity-name="QspMaster" package-name="org.example.qsp">
-    <field name="qspId" type="id"/>
-    <field name="department" type="name"/>
-    <field name="sectionType" type="id"/>
-    <field name="subSection" type="long-varchar"/>
-    <field name="content" type="very-long"/>
-    <field name="status" type="id"/> <!-- APPROVED -->
+    <entity entity-name="QspMaster" package-name="org.example.qsp">
+        <field name="qspId" type="id" />
+        <field name="department" type="name" />
+        <field name="sectionType" type="id" />
+        <field name="subSection" type="long-varchar" />
+        <field name="content" type="very-long" />
+        <field name="status" type="id" /> <!-- APPROVED -->
 
-    <prim-key field="qspId"/>
-</entity>
+        <prim-key field="qspId" />
+    </entity>
 
-<entity entity-name="ChangeRequest"
+    <entity entity-name="ChangeRequest"
         package-name="com.company.change"
         title="Change Request">
 
-    <field name="changeRequestId" type="id"/>
-    <field name="docNo" type="id"/>
-    <field name="revNo" type="id"/>
-    <field name="revDate" type="date"/>
-    <field name="originator" type="id"/>
-    <field name="department" type="name"/>
-    <field name="changeType" type="name"/>
-    <field name="changeDescription" type="very-long"/>
-    <field name="fromRevNo" type="id"/>
-    <field name="toRevNo" type="id"/>
-    <field name="originatorDate" type="date"/>
-    <field name="originatorSignature" type="long-varchar"/>
+        <field name="changeRequestId" type="id" />
+        <field name="docNo" type="id" />
+        <field name="revNo" type="id" />
+        <field name="revDate" type="date" />
+        <field name="originator" type="id" />
+        <field name="department" type="name" />
+        <field name="changeType" type="name" />
+        <field name="changeDescription" type="very-long" />
+        <field name="fromRevNo" type="id" />
+        <field name="toRevNo" type="id" />
+        <field name="originatorDate" type="date" />
+        <field name="originatorSignature" type="long-varchar" />
 
-    <field name="approvalStatus" type="name"/>
-    <field name="approvedByMr" type="id"/>
-    <field name="approvedDate" type="date"/>
+        <field name="approvalStatus" type="name" />
+        <field name="approvedByMr" type="id" />
+        <field name="approvedDate" type="date" />
 
-    <field name="changeIncorporated" type="name"/>
-    <field name="finalRevNo" type="id"/>
-    <field name="finalRevDate" type="date"/>
+        <field name="changeIncorporated" type="name" />
+        <field name="finalRevNo" type="id" />
+        <field name="finalRevDate" type="date" />
 
-    <field name="masterCopyUpdatedBy" type="id"/>
-    <field name="statusId" type="id"/>
-    <field name="createdDate" type="date-time"/>
+        <field name="masterCopyUpdatedBy" type="id" />
+        <field name="statusId" type="id" />
+        <field name="createdDate" type="date-time" />
 
-    <prim-key field="changeRequestId"/>
-</entity>
+        <prim-key field="changeRequestId" />
+    </entity>
 
 
-<entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
-  <field name="docId"             type="id"/>
-  <field name="issueNo"           type="long-varchar"/>
-  <field name="issueDate"         type="long-varchar"/>
-  <field name="revision"          type="long-varchar"/>
-  <field name="department"        type="long-varchar"/>
-  <field name="saveDate"          type="long-varchar"/>
-  <field name="preparedBy"        type="long-varchar"/>
-  <field name="reviewedBy"        type="long-varchar"/>
-  <field name="approvedBy"        type="long-varchar"/>
-  <field name="purpose"           type="very-long"/>
-  <field name="scope"             type="very-long"/>
-  <field name="responsibility"    type="very-long"/>
-  <field name="definitions"           type="very-long"/>
-  <field name="breakdown"             type="very-long"/>
-  <field name="pokeyoke"    type="very-long"/>  
-  <field name="predictive"    type="very-long"/>
-  <field name="objectives"    type="very-long"/>  
-  <prim-key field="docId"/>
-</entity>
-<entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport" title="QSP_PROCEDURE">
-  <field name="procedureId"   type="id"/>
-  <field name="docId"         type="id"/>
-  <field name="department"        type="long-varchar"/>
-  <field name="stepNo"     type="long-varchar"/>
-  <field name="stepTitle"    type="url"/>
-  <field name="stepDescription"  type="very-long"/>
-  <prim-key field="procedureId"/>
-  <prim-key field="docId"/>
-           <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
-            <key-map field-name="docId"/>
-            </relation>
+    <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
+        <field name="docId" type="id" />
+        <field name="issueNo" type="long-varchar" />
+        <field name="issueDate" type="long-varchar" />
+        <field name="revision" type="long-varchar" />
+        <field name="department" type="long-varchar" />
+        <field name="saveDate" type="long-varchar" />
+        <field name="preparedBy" type="long-varchar" />
+        <field name="reviewedBy" type="long-varchar" />
+        <field name="approvedBy" type="long-varchar" />
+        <field name="purpose" type="very-long" />
+        <field name="scope" type="very-long" />
+        <field name="responsibility" type="very-long" />
+        <field name="definitions" type="very-long" />
+        <field name="breakdown" type="very-long" />
+        <field name="pokeyoke" type="very-long" />
+        <field name="predictive" type="very-long" />
+        <field name="objectives" type="very-long" />
+        <prim-key field="docId" />
+    </entity>
+    <entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport"
+        title="QSP_PROCEDURE">
+        <field name="procedureId" type="id" />
+        <field name="docId" type="id" />
+        <field name="department" type="long-varchar" />
+        <field name="stepNo" type="long-varchar" />
+        <field name="stepTitle" type="url" />
+        <field name="stepDescription" type="very-long" />
+        <prim-key field="procedureId" />
+        <prim-key field="docId" />
+        <relation type="one" rel-entity-name="QSPHeader" fk-name="QSPHEADER_FK">
+            <key-map field-name="docId" />
+        </relation>
     </entity>
     <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
         <field name="docId" type="id" />
@@ -676,6 +645,123 @@
         <field name="status" type="name" />
         <field name="Remarks" type="very-long" />
         <prim-key field="genId" />
+    </entity>
+    <!-- Internal Audit Plan Entity -->
+    <entity entity-name="InternalAuditHeader"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="docId" type="id-long" />
+        <field name="preparedBy" type="name"></field>
+        <field name="reviewBy" type="name"></field>
+        <field name="approveBy" type="name"></field>
+        <prim-key field="docId" />
+        <relation type="many" rel-entity-name="InternalAuditHeader">
+            <key-map field-name="docId"/>
+        </relation>
+    </entity>
+    <entity entity-name="InternalAuditDepartment"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="departmentId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="departmentName" type="short-varchar" />
+        <field name="preparedBy" type="name"></field>
+        <field name="reviewBy" type="name"></field>
+        <field name="approveBy" type="name"></field>
+        <prim-key field="departmentId" />
+        <relation type="one" fk-name="IP_AUDIT" rel-entity-name="InternalAuditHeader">
+            <key-map field-name="docId" rel-field-name="docId" />
+        </relation>
+    </entity>
+    <entity entity-name="InternalAuditPlan"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Plan">
+        <field name="planId" type="id" />
+        <field name="departmentId" type="id" />
+        <field name="year" type="numeric" />
+        <field name="month" type="numeric" />
+        <field name="plannedDate" type="date" />
+        <prim-key field="planId" />
+        <relation type="one" fk-name="IP_PLAN" rel-entity-name="InternalAuditDepartment">
+            <key-map field-name="departmentId" rel-field-name="departmentId" />
+        </relation>
+    </entity>
+    <entity entity-name="InternalAuditActual"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Actual Internal Audit">
+        <field name="actualId" type="id" />
+        <field name="departmentId" type="id" />
+        <field name="actualDate" type="date" />
+        <prim-key field="actualId" />
+        <relation type="one" fk-name="IA_ACTUAL" rel-entity-name="InternalAuditDepartment">
+            <key-map field-name="departmentId" rel-field-name="departmentId" />
+        </relation>
+    </entity>
+    <!-- Internal Audit Schedule -->
+     <entity entity-name="InternalAuditScheduleHeader"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="docId" type="id-long" />
+        <field name="doctype" type="id" />
+        <field name="scheduleDate" type="date" />
+        <field name="iqaNo" type="name"></field>
+        <field name="reviewBy" type="name"></field>
+        <field name="preparedBy" type="name"></field>
+        <field name="approveBy" type="name"></field>
+        <field name="addtionalDetail" type="very-long" />
+        <field name="additionalPreviewer" type="short-varchar" />
+        <prim-key field="docId" />
+        <relation type="many" rel-entity-name="InternalAuditScheduleHeader">
+            <key-map field-name="docId"/>
+        </relation>
+    </entity>
+    <entity entity-name="InternalAuditScheduleNotes"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="noteId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="department" type="short-varchar" />
+        <field name="auditDate" type="date" />
+        <field name="time" type="time"></field>
+        <field name="auditeeName" type="name"></field>
+        <field name="auditorName" type="name"></field>
+        <field name="scopeAudit" type="very-long"></field>
+        <prim-key field="noteId" />
+        <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditScheduleHeader">
+            <key-map field-name="docId"/>
+        </relation>
+    </entity>
+    <!-- Internal Audit Observation -->
+     <entity entity-name="InternalAuditObservationHeader"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="docId" type="id-long" />
+        <field name="doctype" type="id" />
+        <field name="process" type="short-varchar" />
+        <field name="department" type="short-varchar"></field>
+        <field name="docDate" type="date"></field>
+        <field name="auditNo" type="name"></field>
+        <field name="auditorName" type="name"></field>
+        <field name="auditeeName" type="name"></field>
+        <field name="addtionalDetail" type="very-long" />
+        <field name="additionalPreviewer" type="short-varchar" />
+        <prim-key field="docId" />
+        <relation type="many" rel-entity-name="InternalAuditObservationHeader">
+            <key-map field-name="docId"/>
+        </relation>
+    </entity>
+    <entity entity-name="InternalAuditObservationNotes"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="noteId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="clause" type="short-varchar" />
+        <field name="observation" type="very-long" />
+        <field name="category" type="very-long"></field>
+        <prim-key field="noteId" />
+        <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditObservationHeader">
+            <key-map field-name="docId"/>
+        </relation>
     </entity>
     
 </entitymodel>
