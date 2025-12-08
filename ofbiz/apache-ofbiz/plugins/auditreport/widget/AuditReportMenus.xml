@@ -656,6 +656,27 @@
             <link target="configSearch"/>
         </menu-item>
     </menu>
+    <menu name="AuditManagementExtendBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+          menu-container-style="button-bar button-style-2">
+        <menu-item name="auditPlan" title="Internal Audit Plan" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditPlanSearch"/>
+        </menu-item>
+        <menu-item name="auditSchedule" title="Internal Audit Schedule" >
+            <condition>
+                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditScheduleSearch"/>
+        </menu-item>
+        <menu-item name="auditObservation" title="Internal Audit Observation" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="AuditObservationSearch"/>
+        </menu-item>
+    </menu>
     <menu name="riskManagementExtendBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
           menu-container-style="button-bar button-style-2">
         <menu-item name="riskControl" title="Risk Register" >

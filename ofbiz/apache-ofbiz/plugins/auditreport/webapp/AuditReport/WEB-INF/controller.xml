@@ -527,6 +527,26 @@ under the License.
         <response name="success" type="view" value="PhysicalAuditCheckListReport"/>
         <response name="error" type="view" value="PhysicalAuditCheckListReport"/>
     </request-map>  
+    <!-- Audit Schedule -->
+    <request-map uri="AuditScheduleSearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="AuditScheduleSearch"/>
+        <response name="error" type="view" value="AuditScheduleSearch"/>
+    </request-map> 
+    <request-map uri="AuditSchedule"><security https="true" auth="true"/><response name="success" type="view" value="AuditSchedule"/></request-map>
+    <request-map uri="createAuditSchedule">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createAuditSchedule"/>
+            <response name="success" type="view" value="AuditSchedule"/>
+            <response name="error" type="view" value="AuditSchedule"/>
+    </request-map>
+    <request-map uri="ViewAuditSchedule"><security https="true" auth="true"/><response name="success" type="view" value="ViewAuditScheduleList"/></request-map>
+    <request-map uri="AuditScheduleReport">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="AuditScheduleReport"/>
+        <response name="error" type="view" value="AuditScheduleReport"/>
+    </request-map>
+
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
     <request-map uri="config"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -650,6 +670,12 @@ under the License.
     <view-map name="PhysicalAuditCheckList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#PhysicalAuditCheckList" />
     <view-map name="ViewPhysicalAuditCheckList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewPhysicalAuditCheckList" />
     <view-map name="PhysicalAuditCheckListReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#PhysicalAuditCheckListReport" content-type="application/pdf" encoding="none"/>
+    
+    <view-map name="AuditScheduleSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditSchedlueSearch" />
+    <view-map name="AuditSchedule" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditSchedlue" />
+    <view-map name="ViewAuditScheduleList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditSchedlue" />
+    <view-map name="AuditScheduleReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditSchedlueReport" content-type="application/pdf" encoding="none"/>
+    
     <view-map name="configSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#configSearch"/>
     <view-map name="CreateCmAuditSheet" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateCmAuditSheet"/>
     <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>

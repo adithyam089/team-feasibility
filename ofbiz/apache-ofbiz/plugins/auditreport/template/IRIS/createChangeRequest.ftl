@@ -1,9 +1,5 @@
 <style>
-  body {
-    font-family: "Segoe UI", sans-serif;
-    background: linear-gradient(135deg, #eef2f3, #d9e4f5);
-  }
-
+ 
   .form-container {
     max-width: 900px;
     margin: 40px auto;

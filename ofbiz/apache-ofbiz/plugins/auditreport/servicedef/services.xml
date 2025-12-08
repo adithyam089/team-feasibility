@@ -213,4 +213,11 @@
     <attribute name="actual" mode="OUT" type="List"/>
     <attribute name="totalPages" mode="OUT" type="Integer"/>
 </service>
+<service name="createAuditSchedule"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"
+        invoke="createAuditSchedule"
+        auth="true">
+        <attribute name="auditScheduleList" type="java.util.List" mode="IN"/>   
+    </service>
 </services>
