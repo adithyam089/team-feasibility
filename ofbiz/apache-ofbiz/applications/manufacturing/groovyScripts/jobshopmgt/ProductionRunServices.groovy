@@ -823,8 +823,10 @@ def createProductionRunSubcontract(){
     if (subContract != null) {
         subContract.each{data ->
             GenericValue lookedUpValue = from('SubcontractDetector').where("subContractId",data.subContractId).queryFirst()
+            logInfo("LookUp field" + lookedUpValue)
             if (lookedUpValue) {
                 lookedUpValue.statusId = data.includeFlag
+                lookedUpValue.totalTime = data.taskTime
                 lookedUpValue.store()
             } 
         }

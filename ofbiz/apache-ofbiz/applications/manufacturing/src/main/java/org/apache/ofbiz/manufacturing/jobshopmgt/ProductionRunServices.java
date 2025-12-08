@@ -221,14 +221,7 @@ public class ProductionRunServices {
         BigDecimal thresHoldDays = (BigDecimal) context.get("userSubContractConfirmed");
         GenericValue routing = null;
         GenericValue product = null;
-        GenericValue subContractOptions = null;
         List<GenericValue> routingTaskAssocs = null;
-        try {
-            subContractOptions = EntityQuery.use(delegator).from("SubcontractDetector").where("routingName", workEffortName).queryOne();
-        } catch (GenericEntityException e) {
-            Debug.logWarning(e.getMessage(), MODULE);
-            return ServiceUtil.returnError(e.getMessage());
-        }
         try {
             // Find the product
             product = EntityQuery.use(delegator).from("Product").where("productId", productId).queryOne();
@@ -368,6 +361,26 @@ public class ProductionRunServices {
                         startDate, totalTime);
                 String machineId = routingTask.getString("fixedAssetId");
                 if (UtilValidate.isNotEmpty(machineId)) {
+                    EntityCondition conditions = EntityCondition.makeCondition(
+                            UtilMisc.toList(
+                                    EntityCondition.makeCondition("fixedAssetId",
+                                            EntityOperator.EQUALS, machineId),
+                                    EntityCondition.makeCondition("routingName",
+                                            EntityOperator.EQUALS, workEffortName),
+                                    EntityCondition.makeCondition("priority",
+                                            EntityOperator.EQUALS, routingTaskAssoc.get("sequenceNum")),
+                                    EntityCondition.makeCondition("routingTaskName",
+                                            EntityOperator.EQUALS, routingTask.get("workEffortName"))),
+                            EntityOperator.AND);
+                    GenericValue subContractData = null;
+                    try {
+                        subContractData = EntityQuery.use(delegator)
+                                .from("SubcontractDetector")
+                                .where(conditions)
+                                .queryFirst();
+                    } catch (GenericEntityException e) {
+                        Debug.logError(e, MODULE);
+                    }
                     List<GenericValue> machineReservations = null;
                     try {
                         machineReservations = EntityQuery.use(delegator)
@@ -403,7 +416,10 @@ public class ProductionRunServices {
                             // Machine busy longer → suggest subcontract or alternate
                             Debug.logInfo("Machine run inside", MODULE);
                             Debug.logInfo("Machine run" + thresHoldDays, MODULE);
-                            if (thresHoldDays == null) {
+                            long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
+                            long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
+                            boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
+                            if (thresHoldDays == null || conditionThresHold) {
                                 GenericValue productDetail = null;
                                 try {
                                     productDetail = EntityQuery.use(delegator)
@@ -426,10 +442,21 @@ public class ProductionRunServices {
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
                             } else {
-                                long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
-                                long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
-                                if (BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0) {
+                                String subContractOpt;
+                                if (subContractData != null) {
+                                    subContractOpt = subContractData.getString("statusId");
+                                } else {
+                                    subContractOpt = "N";
+                                }
+                                if (subContractOpt.equals("Y")) {
+                                    Timestamp adjustedStart = startDate;
+                                    Timestamp adjustedEnd = endDate;
                                     subcontrat = true;
+                                    totalTime = subContractData.getLong("totalTime");
+                                    adjustedEnd = TechDataServices.addForward(
+                                            TechDataServices.getTechDataCalendar(routingTask),
+                                            adjustedStart,
+                                            totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
                                 } else {
@@ -527,12 +554,6 @@ public class ProductionRunServices {
                             endDate = adjustedEnd;
                         }
                     }
-
-                    // Calculate new end date based on available slot
-                    endDate = TechDataServices.addForward(
-                            TechDataServices.getTechDataCalendar(routingTask),
-                            startDate,
-                            ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher));
                     Debug.logInfo("endDate (final): " + endDate, MODULE);
                     if (!"Sub_Contract".equals(machineId)) {
                         Debug.logInfo("endDate (final) aad the reservation", MODULE);

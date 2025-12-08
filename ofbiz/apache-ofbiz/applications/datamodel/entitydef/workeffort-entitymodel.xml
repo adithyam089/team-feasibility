@@ -935,7 +935,9 @@ under the License.
     <field name="routingName" type="name"></field>
     <field name="routingTaskName" type="name"></field>
     <field name="priority" type="numeric"></field>
+    <field name="fixedAssetId" type="name"></field>
     <field name="plannedStartDate" type="date-time"/>
+    <field name="totalTime" type="floating-point"/>
     <field name="statusId" type="indicator" />
     <prim-key field="subContractId"/>
 </entity>
