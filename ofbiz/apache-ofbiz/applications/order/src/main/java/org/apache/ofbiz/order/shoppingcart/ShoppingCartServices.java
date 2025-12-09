@@ -739,8 +739,9 @@ public class ShoppingCartServices {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
+        String requirementId = null;
         if (custRequest != null) {
-            String requirementId = custRequest.getString("requirementId");
+            requirementId = custRequest.getString("requirementId");
         }
         // create the cart
         ShoppingCart cart = new ShoppingCart(delegator, productStoreId, locale, currency);
@@ -945,7 +946,7 @@ public class ShoppingCartServices {
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
                 // attach additional item information
-                if (!requirementId.isEmpty()) {
+                if (requirementId != null) {
                     cartItem.setRequirementId(requirementId);
                 }
                 cartItem.setItemComment(quoteItem.getString("comments"));
