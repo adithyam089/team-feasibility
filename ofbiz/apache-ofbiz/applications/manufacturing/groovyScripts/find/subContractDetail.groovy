@@ -16,7 +16,7 @@ def oneMinAgo = new Timestamp(cal.getTimeInMillis())
 def results = delegator.findList(
         "SubcontractDetector",
         EntityCondition.makeCondition("createdStamp", 
-            EntityOperator.GREATER_THAN_EQUAL, oneMinAgo),
+            EntityOperator.GREATER_THAN_EQUAL_TO,, oneMinAgo),
         null, null, null, false
 )
 
