@@ -451,5 +451,9 @@ under the License.
          auth="true">
         <description>Create a production task for an existing production run</description>
         <attribute name="subContractData" type="String" mode="IN" optional="true"/>
-    </service> 
+    </service>
+    <service name="deleteSubcontractDetector" default-entity-name="SubcontractDetector" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a MrpEventType record</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
 </services>

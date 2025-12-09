@@ -1,9 +1,4 @@
-<#assign routingJobs = [
-    {"subContractId":"RJ001", "routingName":"Cutting Process","routingTaskName":"Cutting Process","priority":10,"productId":"Yoke"},
-    {"subContractId":"RJ002", "routingName":"Welding Operation","routingTaskName":"Welding Operation","priority":20,"productId":"Yoke"},
-    {"subContractId":"RJ003", "routingName":"Painting Section","routingTaskName":"Painting Section","priority":40,"productId":"Yoke"}
-] />
-
+<#if subcontractDetails?has_content>
 <table id="routingTable" class="table table-striped" style="width:100%;border-collapse:collapse;">
     <thead>
         <tr style="background:#f0f0f0;">
@@ -18,7 +13,7 @@
     </thead>
 
     <tbody>
-        <#list routingJobs as job>
+        <#list subcontractDetails as job>
         <tr>
             <td class="routing-id" style="padding:8px;display:none;">${job.subContractId}</td>
             <td class="routing-name" style="padding:8px;">${job.routingName}</td>
@@ -85,3 +80,4 @@ function collectRoutingSelections() {
     console.log("Collected JSON:", hiddenInput.value);
 }
 </script>
+</#if>

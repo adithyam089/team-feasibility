@@ -439,6 +439,20 @@ public class ProductionRunServices {
                                                        + " Machine " + machineId + " has busy until " + machineFreeFrom
                                                          + "<br/>");
                                 machineConflicts.add(warning);
+                                String subContractId = delegator.getNextSeqId("SubcontractDetector");
+                                GenericValue subContract = delegator.makeValue("SubcontractDetector");
+                                subContract.set("subContractId", subContractId);
+                                subContract.set("productId", productId);
+                                subContract.set("routingName", workEffortName);
+                                subContract.set("routingTaskName", routingTask.get("workEffortName"));
+                                subContract.set("priority", routingTaskAssoc.get("sequenceNum"));
+                                subContract.set("fixedAssetId", machineId);
+                                try {
+                                    delegator.create(subContract);
+                                } catch (GenericEntityException e) {
+                                    Debug.logError(e, MODULE);
+                                    return ServiceUtil.returnError("Error creating reservations: " + e.getMessage());
+                                }
                                 Debug.logInfo("Inside", MODULE);
                                 continue;
                             } else {
@@ -459,6 +473,7 @@ public class ProductionRunServices {
                                             totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
+                                    subContractOpt.remove();
                                 } else {
                                     boolean available = false;
                                     Timestamp adjustedStart = startDate;
@@ -502,6 +517,7 @@ public class ProductionRunServices {
 
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
+                                    subContractOpt.remove();
                                 }
                             }
                         } else if (machineFreeFrom.after(startDate) && userConfirmed) {

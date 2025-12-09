@@ -54,6 +54,7 @@ under the License.
             <actions>
                 <set field="titleProperty" value="ManufacturingCreateProductionRun"/>
                 <set field="headerItem" value="jobshop"/>
+                <script location="component://manufacturing/groovyScripts/find/subContractDetail.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="CommonManufacturingDecorator" location="${parameters.commonManufacturingDecoratorLocation}">
