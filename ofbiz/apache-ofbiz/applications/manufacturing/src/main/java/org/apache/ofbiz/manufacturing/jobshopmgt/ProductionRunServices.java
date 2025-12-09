@@ -418,8 +418,11 @@ public class ProductionRunServices {
                             Debug.logInfo("Machine run" + thresHoldDays, MODULE);
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                             long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
+                            if (thresHoldDays == null) {
+                                thresHoldDays = 0;
+                            }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
-                            if (thresHoldDays == null || conditionThresHold) {
+                            if (conditionThresHold) {
                                 GenericValue productDetail = null;
                                 try {
                                     productDetail = EntityQuery.use(delegator)
