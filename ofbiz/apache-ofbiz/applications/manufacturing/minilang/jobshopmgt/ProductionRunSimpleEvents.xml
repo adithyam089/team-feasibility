@@ -197,7 +197,7 @@ under the License.
                 </call-service>
             </if-compare>
         </if-not-empty>
-        <!-- <if-compare field="parameters.createDependentProductionRuns" operator="equals" value="Y">
+        <if-compare field="parameters.createDependentProductionRuns" operator="equals" value="Y">
             <return response-code="createProductionRunsForProductBom" />
             <else>
                 <set field="parameters.pRQuantity" from-field="parameters.quantity"
@@ -205,7 +205,7 @@ under the License.
                 <field-to-request field="parameters.quantity" request-name="pRQuantity" />
                 <return response-code="createProductionRunSingle" />
             </else>
-        </if-compare> -->
+        </if-compare>
     </simple-method>
 
 </simple-methods>
