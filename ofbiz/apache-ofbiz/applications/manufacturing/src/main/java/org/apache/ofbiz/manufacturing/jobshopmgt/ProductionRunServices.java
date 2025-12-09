@@ -419,7 +419,7 @@ public class ProductionRunServices {
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                             long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
                             if (thresHoldDays == null) {
-                                thresHoldDays = 0;
+                                thresHoldDays = BigDecimal.ZERO;
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
                             if (conditionThresHold) {
