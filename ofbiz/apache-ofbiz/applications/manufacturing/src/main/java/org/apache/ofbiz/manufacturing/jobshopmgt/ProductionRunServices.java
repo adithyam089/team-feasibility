@@ -432,16 +432,6 @@ public class ProductionRunServices {
                                 } catch (GenericEntityException e) {
                                     Debug.logError(e, MODULE);
                                 }
-                                Map<String, Object> warning = UtilMisc.toMap(
-                                        "machineId", machineId,
-                                        "availableFrom", machineFreeFrom,
-                                        "suggestion", "SUBCONTRACT",
-                                        "message", "<br/>" + productDetail.getString("internalName") + " Process "
-                                                    + routingTask.get("workEffortName")
-                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
-                                                         + "<br/>");
-                                machineConflicts.add(warning);
                                 String subContractId = delegator.getNextSeqId("SubcontractDetector");
                                 GenericValue subContract = delegator.makeValue("SubcontractDetector");
                                 subContract.set("subContractId", subContractId);
@@ -457,6 +447,16 @@ public class ProductionRunServices {
                                     return ServiceUtil.returnError("Error creating reservations: " + e.getMessage());
                                 }
                                 Debug.logInfo("Inside", MODULE);
+                                Map<String, Object> warning = UtilMisc.toMap(
+                                        "machineId", machineId,
+                                        "availableFrom", machineFreeFrom,
+                                        "suggestion", "SUBCONTRACT",
+                                        "message", "<br/>" + productDetail.getString("internalName") + " Process "
+                                                    + routingTask.get("workEffortName")
+                                                     + " Sequence -" + routingTaskAssoc.get("sequenceNum")
+                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                         + "<br/>");
+                                machineConflicts.add(warning);
                                 continue;
                             } else {
                                 String subContractOpt;
