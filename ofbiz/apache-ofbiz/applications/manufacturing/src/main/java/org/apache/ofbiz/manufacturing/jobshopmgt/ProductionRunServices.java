@@ -473,7 +473,7 @@ public class ProductionRunServices {
                                             totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
-                                    subContractOpt.remove();
+                                    subContractData.remove();
                                 } else {
                                     boolean available = false;
                                     Timestamp adjustedStart = startDate;
@@ -517,7 +517,7 @@ public class ProductionRunServices {
 
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
-                                    subContractOpt.remove();
+                                    subContractData.remove();
                                 }
                             }
                         } else if (machineFreeFrom.after(startDate) && userConfirmed) {
