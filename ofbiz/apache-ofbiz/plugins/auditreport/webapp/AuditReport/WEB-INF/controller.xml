@@ -365,15 +365,7 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="AuditManagement"/>
         <response name="error" type="view" value="AuditManagement"/>
-    </request-map>
-    <request-map uri="createAuditSchedule">
-            <!-- <event type="service" invoke="createQuestion"/>
-            <response name="success" type="view" value="config"/> -->
-            <security https="true" auth="true"/>
-            <event type="service" path="" invoke="createAuditSchedule"/>
-            <response name="success" type="view" value="AuditManagement"/>
-            <response name="error" type="view" value="AuditManagement"/>
-    </request-map>    
+    </request-map>  
     <request-map uri="EngineeringChangeNote">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->

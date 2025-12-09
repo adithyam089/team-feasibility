@@ -158,3 +158,43 @@ if(parameters.printDocPhysical) {
     logInfo("tets" + physicalauditCheckListHeader)
     logInfo("tets" + context.physicalauditCheckListData)
 }
+
+def createAuditSchedule(){
+    auditScheduleDatas=parameters.auditScheduleList;
+    logInfo("Data" + auditScheduleDatas)
+    if(auditScheduleDatas){
+       docId= auditScheduleDatas.document[0].docId
+        GenericValue newEntityHeader = makeValue("InternalAuditScheduleHeader", parameters)
+        newEntityHeader.docId= auditScheduleDatas.document[0].docId
+        newEntityHeader.scheduleDate =  auditScheduleDatas.document[0].date
+        newEntityHeader.iqaNo =  auditScheduleDatas.document[0].iqa
+        newEntityHeader.reviewBy = auditScheduleDatas.document[0].review
+        newEntityHeader.preparedBy = auditScheduleDatas.document[0].prepare
+        newEntityHeader.approveBy = auditScheduleDatas.document[0].approve
+        newEntityHeader.addtionalDetail = auditScheduleDatas.document[0].management
+        newEntityHeader.additionalPreviewer = auditScheduleDatas.document[0].acknowledge
+        newEntityHeader.create()
+        
+        auditScheduleDatas.versionControl.each{data ->
+            def process = data.process
+            def auditDate = data.auditDate
+            def auditTime = data.auditTime
+            def auditName = data.auditName
+            def auditeeName = data.auditeeName
+            def scope = data.scope
+
+            for (int i = 0; i < process.size(); i++) {
+                GenericValue newEntity = delegator.makeValue("InternalAuditScheduleNotes")
+                newEntityHeader.noteId = delegator.getNextSeqId("InternalAuditScheduleNotes")
+                newEntity.docId = docId
+                newEntity.department = process[i]
+                newEntity.auditDate = auditDate[i]
+                newEntity.time = auditTime[i]
+                newEntity.auditeeName = auditName[i]
+                newEntity.auditorName = auditeeName[i]
+                newEntity.scopeAudit = scope[i]
+                delegator.create(newEntity)
+            }
+        } 
+    }
+}

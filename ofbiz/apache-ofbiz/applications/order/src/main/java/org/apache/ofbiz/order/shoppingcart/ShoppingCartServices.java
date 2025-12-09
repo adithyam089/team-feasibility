@@ -739,7 +739,9 @@ public class ShoppingCartServices {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
-        String requirementId = custRequest.getString("requirementId");
+        if (custRequest != null) {
+            String requirementId = custRequest.getString("requirementId");
+        }
         // create the cart
         ShoppingCart cart = new ShoppingCart(delegator, productStoreId, locale, currency);
         // set shopping cart type

@@ -234,7 +234,16 @@ td .cell-editable:focus {
             </div>
             </div>
         </section>
-        
+    <section class="card">
+        <h2 class="card-title">Document Details</h2>
+        <div class="grid">
+        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
+         <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
+          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
+          <div class="form-group"><label>Review By:</label><input type="text" value="0" id="review"></div> 
+          <div class="form-group"><label>Approve By</label><input type="date" id="approve"></div>          
+        </div>
+      </section>
       <div class="form-actions">
        <button id="submitbtn">Submit</button>
       </div>
@@ -254,11 +263,21 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     const formateId= document.getElementById("formateId").value;
     const revision= document.getElementById("iqa").value;
     const date= document.getElementById("date").value;
+    const prepare= document.getElementById("prepare").value;
+    const review= document.getElementById("review").value;
+    const approve= document.getElementById("approve").value;
+    const management= document.getElementById("management").value;
+    const acknowledge= document.getElementById("acknowledge").value;
     const sections = document.querySelectorAll("section.card");
     result.document={
                 docId: formateId,
                 iqa: revision,
-                date: date
+                date: date,
+                prepare:prepare,
+                review:review,
+                approve:approve,
+                management:management,
+                acknowledge:acknowledge,
             };
     sections.forEach(section => {
         const title = section.querySelector(".card-title").innerText.trim();
@@ -266,30 +285,44 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
 
         let targetArray = null;
 
-        if (title === "Version Control") targetArray = result.versionControl;
-        else if (title === "Baseline") targetArray = result.baseline;
-        else if (title === "Configuration Status Reporting") targetArray = result.configurationStatusReporting;
-        else if (title === "Labelling") targetArray = result.labelling;
-        else if (title === "Release") targetArray = result.release;
-
+        targetArray = result.versionControl;
         if (!targetArray) return;
 
         rows.forEach(row => {
             const process = row.querySelector("td:nth-child(1) div").innerText.trim();
-            const auditDate = row.querySelector("td:nth-child(2) select").value.trim();
+            const auditDate = row.querySelector("td:nth-child(2) div").innerText.trim();
             const auditTime = row.querySelector("td:nth-child(3) div").innerText.trim();
-            const AuditName = row.querySelector("td:nth-child(1) div").innerText.trim();
-            const AuditeeName = row.querySelector("td:nth-child(2) select").value.trim();
-            const remarks = row.querySelector("td:nth-child(3) div").innerText.trim();
-            if (description === "" || remarks === ""||  status === "") {
+            const AuditName = row.querySelector("td:nth-child(4) div").innerText.trim();
+            const AuditeeName = row.querySelector("td:nth-child(5) div").innerText.trim();
+            const scope = row.querySelector("td:nth-child(6) div").innerText.trim();
+            if (process === "" || auditDate === ""||  auditTime === "") {
                 return;
             }
             targetArray.push({
-                description: description,
-                status: status,
-                remarks: remarks
+                process: process,
+                auditDate: auditDate,
+                auditTime: auditTime,
+                auditName: AuditName,
+                auditeeName: AuditeeName,
+                scope: scope
             });
         });
     });
+    console.log(result)
+    const payload = JSON.stringify({ auditScheduleList : result });
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    setTimeout
+    xhr.onreadystatechange = function () {
+        if (xhr.status === 200) {
+            console.log("Success:", xhr.responseText);
+            alert("Data Stored successfully.");
+        } else {
+            console.error("Error:", xhr.status, xhr.statusText);
+            alert("Failed to submit data.");
+        }
+    }
+    xhr.send(payload);
 })
 </script>

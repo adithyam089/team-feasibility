@@ -598,7 +598,7 @@
         <field name="date"><hidden /></field>
     <field name="approver" ><hidden value="update"/></field>
     </form>
-    <form name="ListFindAuditSchedule" list-name="listIt" title="" type="list" paginate-target="PhysicalAuditCheckSearch"
+    <form name="ListFindAuditSchedule" list-name="listIt" title="" type="list" paginate-target="AuditScheduleSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
         <actions>
             <service service-name="performFind" result-map="result" result-map-list="listIt">
@@ -610,9 +610,8 @@
         </actions>
         <auto-fields-entity entity-name="InternalAuditScheduleHeader" default-field-type="display"/>
         <field name="docId" title="Document Number" widget-style="buttontext">
-            <hyperlink description="${docId}" target="ViewAuditScheduleList" also-hidden="false">
+            <hyperlink description="${docId}" target="ViewAuditSchedule" also-hidden="false">
                 <parameter param-name="docId" from-field="docId"/>
-                <parameter param-name="printDocPhysical" value="formateId"/>
             </hyperlink>
         </field>
         <field name="iqaNo" title="IQA No"><display/></field>
