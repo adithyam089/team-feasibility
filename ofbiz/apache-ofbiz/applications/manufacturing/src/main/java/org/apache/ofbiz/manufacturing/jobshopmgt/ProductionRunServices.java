@@ -473,7 +473,11 @@ public class ProductionRunServices {
                                             totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub", MODULE);
-                                    subContractData.remove();
+                                    try {
+                                        subContractData.remove();
+                                    } catch (GenericEntityException e) {
+                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    }
                                 } else {
                                     boolean available = false;
                                     Timestamp adjustedStart = startDate;
@@ -517,7 +521,11 @@ public class ProductionRunServices {
 
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
-                                    subContractData.remove();
+                                    try {
+                                        subContractData.remove();
+                                    } catch (GenericEntityException e) {
+                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    }
                                 }
                             }
                         } else if (machineFreeFrom.after(startDate) && userConfirmed) {
