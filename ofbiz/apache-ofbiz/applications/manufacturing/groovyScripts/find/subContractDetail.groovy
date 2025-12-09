@@ -1,6 +1,8 @@
 import java.sql.Timestamp
 import java.util.Calendar
-
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.entity.util.EntityUtilProperties
 
 def now = new Timestamp(System.currentTimeMillis())
 
