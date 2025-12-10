@@ -712,7 +712,9 @@
         <field name="auditorName" type="name"></field>
         <field name="auditeeName" type="name"></field>
         <field name="addtionalDetail" type="very-long" />
-        <field name="additionalPreviewer" type="short-varchar" />
+        <field name="reviewBy" type="name"></field>
+        <field name="preparedBy" type="name"></field>
+        <field name="approveBy" type="name"></field>
         <prim-key field="docId" />
         <relation type="many" rel-entity-name="InternalAuditObservationHeader">
             <key-map field-name="docId"/>

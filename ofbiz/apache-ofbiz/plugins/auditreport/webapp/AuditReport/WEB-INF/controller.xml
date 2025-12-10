@@ -547,6 +547,40 @@ under the License.
         <response name="error" type="view" value="AuditScheduleReport"/>
     </request-map>
 
+    <!--Audit Observation-->
+        <request-map uri="AuditObservationSearch">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="AuditObservationSearch"/>
+            <response name="error" type="view" value="AuditObservationSearch"/>
+        </request-map> 
+        <request-map uri="AuditObservation">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="AuditObservation"/>
+        </request-map>
+        <request-map uri="createAuditObservation">  
+                <security https="true" auth="true"/>
+                <event type="service" path="" invoke="createAuditObservation"/>
+                <response name="success" type="view" value="AuditObservation"/>
+                <response name="error" type="view" value="AuditObservation"/>
+        </request-map>
+        <request-map uri="ViewAuditObservation">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="ViewAuditObservation"/>
+        </request-map>
+        <request-map uri="updateInternalAudit">
+            <security auth="true" https="true"/>
+            <event type="service" path="" invoke="updateInternalAudit"/>
+            <response name="success" type="view" value="ViewAuditObservation"/>
+            <response name="error" type="view" value="ViewAuditObservation"/>
+        </request-map>
+
+        <request-map uri="AuditObservationReport">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="AuditObservationReport"/>
+            <response name="error" type="view" value="AuditObservationReport"/>
+        </request-map>
+
+
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
     <request-map uri="config"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -675,7 +709,12 @@ under the License.
     <view-map name="AuditSchedule" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditSchedlue" />
     <view-map name="ViewAuditScheduleList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditSchedlue" />
     <view-map name="AuditScheduleReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditSchedlueReport" content-type="application/pdf" encoding="none"/>
-    
+
+    <view-map name="AuditObservationSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditObservationSearch" />
+    <view-map name="AuditObservation" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditObservation" />
+    <view-map name="ViewAuditObservation" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditObservation" />
+    <view-map name="AuditObservationReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditObservationReport" content-type="application/pdf" encoding="none"/>
+
     <view-map name="configSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#configSearch"/>
     <view-map name="CreateCmAuditSheet" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateCmAuditSheet"/>
     <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>
