@@ -433,7 +433,8 @@ public class ProductionRunServices {
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
                             Debug.logInfo("Machine run inside" + subContractOpt, MODULE);
-                            if (subContractOpt.equals("Y")) {
+                            if (subContractOpt.equals("Y") ||
+                                    subContractOpt.equals("N")) {
                                 conditionThresHold = false;
                             }
                             if (conditionThresHold) {
@@ -447,22 +448,24 @@ public class ProductionRunServices {
                                 } catch (GenericEntityException e) {
                                     Debug.logError(e, MODULE);
                                 }
-                                serviceContext.clear();
-                                serviceContext.put("userLogin", userLogin);
-                                String subContractId = delegator.getNextSeqId("SubcontractDetector");
-                                serviceContext.put("subContractId", subContractId);
-                                serviceContext.put("productId", productId);
-                                serviceContext.put("routingName", workEffortName);
-                                serviceContext.put("routingTaskName", routingTask.get("workEffortName"));
-                                serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
-                                serviceContext.put("fixedAssetId", machineId);
-                                try {
-                                    serviceResult = dispatcher.runSync("createSubcontract", serviceContext);
-                                    if (ServiceUtil.isError(serviceResult)) {
-                                        return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                if (subContractData == null) {
+                                    serviceContext.clear();
+                                    serviceContext.put("userLogin", userLogin);
+                                    String subContractId = delegator.getNextSeqId("SubcontractDetector");
+                                    serviceContext.put("subContractId", subContractId);
+                                    serviceContext.put("productId", productId);
+                                    serviceContext.put("routingName", workEffortName);
+                                    serviceContext.put("routingTaskName", routingTask.get("workEffortName"));
+                                    serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
+                                    serviceContext.put("fixedAssetId", machineId);
+                                    try {
+                                        serviceResult = dispatcher.runSync("createSubcontract", serviceContext);
+                                        if (ServiceUtil.isError(serviceResult)) {
+                                            return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                        }
+                                    } catch (GenericServiceException e) {
+                                        Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
                                     }
-                                } catch (GenericServiceException e) {
-                                    Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
                                 }
                                 try {
                                     subDetail = EntityQuery.use(delegator)
