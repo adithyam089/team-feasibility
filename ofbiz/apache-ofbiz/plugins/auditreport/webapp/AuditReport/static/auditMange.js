@@ -21,12 +21,12 @@ document.getElementById("addBtn").addEventListener("click", function (event) {
     const newRow = document.createElement("tr");
 
     newRow.innerHTML = `
-        <td>${docId}</td>
-        <td>${docVersion}</td>
-        <td>${projectName}</td>
-        <td>${projectManager}</td>
-        <td>${audited}</td>
-        <td>${rootCauses}</td>
+        <td><div>${docId}</div></td>
+        <td><div>${docVersion}</div></td>
+        <td><div>${projectName}</div></td>
+        <td><div>${projectManager}</div></td>
+        <td><div>${audited}</div></td>
+        <td><div>${rootCauses}</div></td>
     `;
 
     tbody.appendChild(newRow);

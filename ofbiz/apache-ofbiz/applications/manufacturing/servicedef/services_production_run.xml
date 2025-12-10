@@ -451,5 +451,35 @@ under the License.
          auth="true">
         <description>Create a production task for an existing production run</description>
         <attribute name="subContractData" type="String" mode="IN" optional="true"/>
-    </service> 
+    </service>
+    <service name="createSubcontract"
+         engine="groovy"
+         location="component://manufacturing/groovyScripts/jobshopmgt/ProductionRunServices.groovy"
+         invoke="createSubcontract"
+         auth="true"
+         use-transaction="true"
+        require-new-transaction="true">
+        <description>Create a production task for an existing production run</description>
+        <attribute mode="IN" name="subContractId" optional="false" type="String"/>
+        <attribute mode="IN" name="productId" optional="false" type="String"/>
+        <attribute mode="IN" name="routingName" optional="false" type="String"/>
+        <attribute mode="IN" name="routingTaskName" optional="false" type="String"/>
+        <attribute mode="IN" name="fixedAssetId" optional="false" type="String"/>
+        <attribute mode="IN" name="priority" optional="false" type="Long"/>
+
+    </service>
+    <service name="createSubcontractDetector" default-entity-name="SubcontractDetector" engine="entity-auto" invoke="create" auth="true">
+        <description>Delete a MrpEventType record</description>
+        <auto-attributes include="pk" mode="OUT"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="deleteSubcontractDetector" default-entity-name="SubcontractDetector" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a MrpEventType record</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="createSubDetector" default-entity-name="SubDetector" engine="entity-auto" invoke="create" auth="true">
+        <description>Delete a MrpEventType record</description>
+        <auto-attributes include="pk" mode="OUT"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
 </services>

@@ -355,11 +355,11 @@ public class ProductionRunServices {
                 } catch (GenericEntityException e) {
                     Debug.logError(e.getMessage(), MODULE);
                 }
-                // Calculate the estimatedCompletionDate
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
                         startDate, totalTime);
                 String machineId = routingTask.getString("fixedAssetId");
+
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
                             UtilMisc.toList(
@@ -378,6 +378,7 @@ public class ProductionRunServices {
                                 .from("SubcontractDetector")
                                 .where(conditions)
                                 .queryFirst();
+                        Debug.logInfo("subContractData" + subContractData, MODULE);
                     } catch (GenericEntityException e) {
                         Debug.logError(e, MODULE);
                     }
@@ -406,7 +407,8 @@ public class ProductionRunServices {
                             machineFreeTill = machineFreeFrom;
                         }
                     }
-
+                    String subContractOpt;
+                    Debug.logInfo("Machine run inside" + machineFreeFrom, MODULE);
                     if (machineFreeTill == null) {
                         // Machine is fully free at the desired time
                         Debug.logInfo("Machine " + machineId + " is available at " + startDate, MODULE);
@@ -418,9 +420,25 @@ public class ProductionRunServices {
                             Debug.logInfo("Machine run" + thresHoldDays, MODULE);
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                             long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
+                            if (thresHoldDays == null) {
+                                thresHoldDays = BigDecimal.ZERO;
+                            }
+                            if (subContractData != null) {
+                                subContractOpt = subContractData.getString("statusId");
+                                if (subContractOpt == null) {
+                                    subContractOpt = "N";
+                                }
+                            } else {
+                                subContractOpt = "N";
+                            }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
-                            if (thresHoldDays == null || conditionThresHold) {
+                            Debug.logInfo("Machine run inside" + subContractOpt, MODULE);
+                            if (subContractOpt.equals("Y")) {
+                                conditionThresHold = false;
+                            }
+                            if (conditionThresHold) {
                                 GenericValue productDetail = null;
+                                GenericValue subDetail = null;
                                 try {
                                     productDetail = EntityQuery.use(delegator)
                                             .from("Product")
@@ -429,6 +447,34 @@ public class ProductionRunServices {
                                 } catch (GenericEntityException e) {
                                     Debug.logError(e, MODULE);
                                 }
+                                serviceContext.clear();
+                                serviceContext.put("userLogin", userLogin);
+                                String subContractId = delegator.getNextSeqId("SubcontractDetector");
+                                serviceContext.put("subContractId", subContractId);
+                                serviceContext.put("productId", productId);
+                                serviceContext.put("routingName", workEffortName);
+                                serviceContext.put("routingTaskName", routingTask.get("workEffortName"));
+                                serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
+                                serviceContext.put("fixedAssetId", machineId);
+                                try {
+                                    serviceResult = dispatcher.runSync("createSubcontract", serviceContext);
+                                    if (ServiceUtil.isError(serviceResult)) {
+                                        return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                    }
+                                } catch (GenericServiceException e) {
+                                    Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
+                                }
+                                try {
+                                    subDetail = EntityQuery.use(delegator)
+                                            .from("SubcontractDetector")
+                                            .where("subContractId", subContractId)
+                                            .queryFirst();
+                                    Debug.logInfo("Inside" + subDetail, MODULE);
+                                } catch (GenericEntityException e) {
+                                    Debug.logError(e, MODULE);
+                                }
+                                Debug.logInfo("Inside", MODULE);
+                                Debug.logInfo("subContract Id" + subContractId, MODULE);
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
@@ -439,12 +485,13 @@ public class ProductionRunServices {
                                                        + " Machine " + machineId + " has busy until " + machineFreeFrom
                                                          + "<br/>");
                                 machineConflicts.add(warning);
-                                Debug.logInfo("Inside", MODULE);
                                 continue;
                             } else {
-                                String subContractOpt;
                                 if (subContractData != null) {
                                     subContractOpt = subContractData.getString("statusId");
+                                    if (subContractOpt == null) {
+                                        subContractOpt = "N";
+                                    }
                                 } else {
                                     subContractOpt = "N";
                                 }
@@ -452,13 +499,21 @@ public class ProductionRunServices {
                                     Timestamp adjustedStart = startDate;
                                     Timestamp adjustedEnd = endDate;
                                     subcontrat = true;
-                                    totalTime = subContractData.getLong("totalTime");
+                                    long totalTimeMinutes = subContractData.getDouble("totalTime").longValue();
+                                    totalTime = TimeUnit.MINUTES.toMillis(totalTimeMinutes);
                                     adjustedEnd = TechDataServices.addForward(
                                             TechDataServices.getTechDataCalendar(routingTask),
                                             adjustedStart,
                                             totalTime);
                                     machineId = "Sub_Contract";
-                                    Debug.logInfo("Go for Sub", MODULE);
+                                    Debug.logInfo("Go for Sub" + adjustedEnd, MODULE);
+                                    try {
+                                        subContractData.remove();
+                                    } catch (GenericEntityException e) {
+                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    }
+                                    startDate = adjustedStart;
+                                    endDate = adjustedEnd;
                                 } else {
                                     boolean available = false;
                                     Timestamp adjustedStart = startDate;
@@ -499,9 +554,13 @@ public class ProductionRunServices {
                                                     totalTime);
                                         }
                                     }
-
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
+                                    try {
+                                        subContractData.remove();
+                                    } catch (GenericEntityException e) {
+                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    }
                                 }
                             }
                         } else if (machineFreeFrom.after(startDate) && userConfirmed) {

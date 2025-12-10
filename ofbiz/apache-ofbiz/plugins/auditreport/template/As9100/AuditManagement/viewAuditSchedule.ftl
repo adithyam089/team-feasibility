@@ -184,20 +184,32 @@ td .cell-editable:focus {
 </style>
 <div class="app-container">
     <header class="app-header" >
-      <h1 style="color:white">Configuration Management Physical Audit CheckList</h1>
+      <h1 style="color:white">Internal Audit Schedule</h1>
     </header>
 
     <main class="form-wrapper">
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Formate Number</label><input type="text" id="formateId" ></div>
-          <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision"></div> 
-          <div class="form-group"><label>Date</label><input type="date" id="date"></div>          
+          <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId}"></div>
+          <div class="form-group"><label>IQA No:</label><input type="text" value="0" id="iqa" value="${auditSchedule.iqaNo}"></div> 
+          <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate}"></div>          
         </div>
       </section>
+      <#--  <section class="card">
+        <h2 class="card-title">Add Audit Information</h2>
+        <div class="grid">
+            <div class="form-group full"><label>Process/Department</label><input type="text" name="docId"></div>
+            <div class="form-group full"><label>Audit Date</label><input type="date" name="docVersion"></div>
+            <div class="form-group full" ><label>Time </label><input type="time" name="projectName"></div>
+            <div class="form-group full"><label>Auditee Name</label><input type="text" name="projectManager"></div>
+            <div class="form-group full"><label>Auditor Name</label><input type="text" name="audited"></div>
+            <div class="form-group full"><label>Scope Of Audit</label><textarea rows="2" name="rootCauses"></textarea></div>
+            <button id="addBtn" >Add</button>
+        </div>
+      </section>  -->
       <section class="card">
-        <h2 class="card-title">Version Control</h2>
+        <h2 class="card-title">Audit Information</h2>
         <div >
             <div class="section-card">
                 <div class="section-title" onclick="toggleSection(this)">
@@ -206,386 +218,48 @@ td .cell-editable:focus {
                 <table>
                     <thead>
                     <tr>
-                        <th>Description</th>
-                        <th>Status (Yes/No/NA)</th>
-                        <th>Remarks</th>
+                        <th>Process/Department</th>
+                        <th>Audit Date</th>
+                        <th>Time</th>
+                        <th>Auditee Name</th>
+                        <th>Auditor Name</th>
+                        <th>Scope Of Audit</th>
                     </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
+                        <#list auditScheduleNotes as note>
+                            <tr>
+                                <td>${note.department}</td>
+                                <td>${note.auditDate}</td>
+                                <td>${note.time}</td>
+                                <td>${note.auditeeName}</td>
+                                <td>${note.auditorName}</td>
+                                <td>${note.scopeAudit}</td>
+                            </tr>
+                        </#list>
                     </tbody>
                 </table>
-
-                <button class="addRowBtn" type="button">Add Row</button>
                 </div>
             </div>
             </div>
         </section>
-        <section class="card">
-        <h2 class="card-title">Baseline</h2>
-        <div >
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)">
-                </div>
-                <div class="section-body">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Status (Yes/No/NA)</th>
-                        <th>Remarks</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <button class="addRowBtn" type="button">Add Row</button>
-                </div>
-            </div>
-            </div>
-        </section>
-        <section class="card">
-        <h2 class="card-title">Configuration Status Reporting</h2>
-        <div >
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)">
-                </div>
-                <div class="section-body">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Status (Yes/No/NA)</th>
-                        <th>Remarks</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <button class="addRowBtn" type="button">Add Row</button>
-                </div>
-            </div>
-            </div>
-        </section>
-        <section class="card">
-        <h2 class="card-title">Labelling</h2>
-        <div >
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)">
-                </div>
-                <div class="section-body">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Status (Yes/No/NA)</th>
-                        <th>Remarks</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <button class="addRowBtn" type="button">Add Row</button>
-                </div>
-            </div>
-            </div>
-        </section>
-        <section class="card">
-        <h2 class="card-title">Release</h2>
-        <div >
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)">
-                </div>
-                <div class="section-body">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Status (Yes/No/NA)</th>
-                        <th>Remarks</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
-                            <td style="width:1rem">
-                                <select>
-                                    <option>Yes</option>
-                                    <option>No</option>
-                                </select>
-                            </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <button class="addRowBtn" type="button">Add Row</button>
-                </div>
-            </div>
-            </div>
-        </section>
+    <section class="card">
+        <h2 class="card-title">Document Details</h2>
+        <div class="grid">
+        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail}</textarea></div>
+         <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer}"></div>
+          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" value="${auditSchedule.preparedBy}"></div>
+          <div class="form-group"><label>Review By:</label><input type="text"  id="review" value="${auditSchedule.reviewBy}" ></div> 
+          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy}"></div>          
+        </div>
+      </section>
       <div class="form-actions">
-       <button id="submitbtn">Submit</button>
+        <button ><a style="color:white; font-size:1.2rem;" href="AuditScheduleReport?printDoc=done&docId=${auditSchedule.docId}">Print Document</a></button>
       </div>
     </main>
   </div>
 
 
 <script>
-const addButton=document.getElementsByClassName("addRowBtn");
-for (let j = 0; j < addButton.length; j++) {
-    addButton[j].addEventListener("click", function () {
 
-        const table = this.closest(".section-body").querySelector("table");
-        const tbody = table.querySelector("tbody");
 
-        const newRow = document.createElement("tr");
-
-        for (let i = 0; i < 1; i++) {
-            const td = document.createElement("td");
-            const div = document.createElement("div");
-            div.className = "cell-editable";
-            div.contentEditable = "true";
-            div.style.padding = "0.7rem";
-            td.appendChild(div);
-            newRow.appendChild(td);
-        }
-        for (let i = 0; i < 1; i++) {
-            const td = document.createElement("td");
-            const select = document.createElement("select");
-            select.style.padding = "0.7rem";
-            const option1 = document.createElement("option");
-            option1.value = "";
-            option1.textContent = "";
-            const option2 = document.createElement("option");
-            option2.value = "YES";
-            option2.textContent = "YES";
-            const option3 = document.createElement("option");
-            option3.value = "NO";
-            option3.textContent = "NO";
-            select.appendChild(option1);
-            select.appendChild(option2);
-            select.appendChild(option3);
-            td.appendChild(select);
-            newRow.appendChild(td);
-        }
-        for (let i = 0; i < 1; i++) {
-            const td = document.createElement("td");
-            const div = document.createElement("div");
-            div.className = "cell-editable";
-            div.contentEditable = "true";
-            div.style.padding = "0.7rem";
-            td.appendChild(div);
-            newRow.appendChild(td);
-        }
-
-        tbody.appendChild(newRow);
-    });
-}
-document.getElementById("submitbtn").addEventListener('click',(event) =>{
-    event.preventDefault();
-    const result = {
-        document:{},
-        versionControl: [],
-        baseline: [],
-        configurationStatusReporting: [],
-        labelling: [],
-        release: []
-    };
-    const formateId= document.getElementById("formateId").value;
-    const revision= document.getElementById("revision").value;
-    const date= document.getElementById("date").value;
-    const sections = document.querySelectorAll("section.card");
-    result.document={
-                formateId: formateId,
-                revision: revision,
-                date: date
-            };
-    sections.forEach(section => {
-        const title = section.querySelector(".card-title").innerText.trim();
-        const rows = section.querySelectorAll("tbody tr");
-
-        let targetArray = null;
-
-        if (title === "Version Control") targetArray = result.versionControl;
-        else if (title === "Baseline") targetArray = result.baseline;
-        else if (title === "Configuration Status Reporting") targetArray = result.configurationStatusReporting;
-        else if (title === "Labelling") targetArray = result.labelling;
-        else if (title === "Release") targetArray = result.release;
-
-        if (!targetArray) return;
-
-        rows.forEach(row => {
-            const description = row.querySelector("td:nth-child(1) div").innerText.trim();
-            const status = row.querySelector("td:nth-child(2) select").value.trim();
-            const remarks = row.querySelector("td:nth-child(3) div").innerText.trim();
-            if (description === "" || remarks === ""||  status === "") {
-                return;
-            }
-            targetArray.push({
-                description: description,
-                status: status,
-                remarks: remarks
-            });
-        });
-    });
-     const payload = JSON.stringify({ PhysicalAuditCheck : result });
-                const xhr = new XMLHttpRequest();
-                xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
-                xhr.setRequestHeader("Content-Type", "application/json");
-                setTimeout
-                xhr.onreadystatechange = function () {
-                    if (xhr.status === 200) {
-                        console.log("Success:", xhr.responseText);
-                        alert("Data Stored successfully.");
-                    } else {
-                        console.error("Error:", xhr.status, xhr.statusText);
-                        alert("Failed to submit data.");
-                    }
-                    }
-          
-                xhr.send(payload);
-})
-</script>

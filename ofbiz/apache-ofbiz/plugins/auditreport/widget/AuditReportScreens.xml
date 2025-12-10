@@ -1066,7 +1066,9 @@
             <actions>
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="turtleDiagram"/>
-                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegeister.groovy"/>
+                 <set field="docId" from-field="parameters.docId"/>
+                <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
+                <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
             </actions>
             <widgets>
                 <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 

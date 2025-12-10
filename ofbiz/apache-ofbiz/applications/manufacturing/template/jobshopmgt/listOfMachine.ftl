@@ -1,50 +1,111 @@
-<#assign routingJobs = [
-    {"subContractId":"RJ001", "routingName":"Cutting Process","routingTaskName":"Cutting Process","priority":10,"productId":"Yoke"},
-    {"subContractId":"RJ002", "routingName":"Welding Operation","routingTaskName":"Welding Operation","priority":20,"productId":"Yoke"},
-    {"subContractId":"RJ003", "routingName":"Painting Section","routingTaskName":"Painting Section","priority":40,"productId":"Yoke"}
-] />
+<#if subcontractDetails?has_content>
 
-<table id="routingTable" class="table table-striped" style="width:100%;border-collapse:collapse;">
-    <thead>
-        <tr style="background:#f0f0f0;">
-            <th style="padding:8px;display:none;">Routing Job ID</th>
-            <th style="padding:8px;">Routing Name</th>
-            <th style="padding:8px;">Routing Task</th>
-            <th style="padding:8px;">Priority</th>
-            <th style="padding:8px;">Product ID</th>
-            <th style="padding:8px;">Total Time</th>
-            <th style="padding:8px;">Include?</th>
-        </tr>
-    </thead>
+<style>
+    .subcontract-container {
+        background: #ffffff;
+        padding: 20px;
+        margin-top: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
 
-    <tbody>
-        <#list routingJobs as job>
-        <tr>
-            <td class="routing-id" style="padding:8px;display:none;">${job.subContractId}</td>
-            <td class="routing-name" style="padding:8px;">${job.routingName}</td>
-            <td class="routing-task" style="padding:8px;">${job.routingTaskName}</td>
-            <td class="routing-priority" style="padding:8px;">${job.priority}</td>
-            <td class="routing-product" style="padding:8px;">${job.productId}</td>
+    #routingTable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
 
-            <!-- NEW Task Time input -->
-            <td style="padding:8px;">
-                <input type="number" 
-                       class="routing-time" 
-                       min="0" 
-                       placeholder="Enter Time" 
-                       style="width:110px;padding:6px;border:1px solid #ccc;border-radius:4px;">minutes
-            </td>
+    #routingTable th {
+        background: #f7f9fc;
+        padding: 12px;
+        font-weight: 600;
+        text-align: left;
+        border-bottom: 2px solid #dfe3e8;
+        font-size: 14px;
+    }
 
-            <td style="padding:8px;">
-                <select name="include_${job.subContractId}" style="padding:6px;border:1px solid #ccc;border-radius:4px;">
-                    <option value="Y">Yes</option>
-                    <option value="N">No</option>
-                </select>
-            </td>
-        </tr>
-        </#list>
-    </tbody>
-</table>
+    #routingTable td {
+        padding: 10px;
+        border-bottom: 1px solid #eceff1;
+        font-size: 14px;
+    }
+
+    #routingTable tr:hover {
+        background: #f4f7fb;
+    }
+
+    .input-field {
+        width: 120px;
+        padding: 7px;
+        border: 1px solid #ccd5df;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .input-field:focus {
+        border-color: #3c7bff;
+        box-shadow: 0 0 5px rgba(60,123,255,0.3);
+    }
+
+    .select-field {
+        padding: 7px;
+        border: 1px solid #ccd5df;
+        border-radius: 6px;
+        outline: none;
+        width: 100px;
+        transition: 0.2s;
+    }
+
+    .select-field:focus {
+        border-color: #3c7bff;
+        box-shadow: 0 0 5px rgba(60,123,255,0.3);
+    }
+</style>
+
+<div class="subcontract-container">
+    <h3 style="margin-bottom:15px;color:#333;">Subcontract Routing Details</h3>
+
+    <table id="routingTable" class="table table-striped">
+        <thead>
+            <tr>
+                <th style="display:none;">Routing Job ID</th>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Routing Task</th>
+                <th>Priority</th>
+                <th>Total Time (min)</th>
+                <th>Sub Contract</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <#list subcontractDetails as job>
+            <tr>
+                <td class="routing-id" style="display:none;">${job.subContractId}</td>
+                <td class="routing-product">${job.productId}</td>
+                <td class="routing-name">${job.routingName}</td>
+                <td class="routing-task">${job.routingTaskName}</td>
+                <td class="routing-priority">${job.priority}</td>
+
+                <td>
+                    <input type="number" 
+                           class="input-field routing-time"
+                           min="0"
+                           placeholder="minutes">
+                </td>
+
+                <td>
+                    <select class="select-field" name="include_${job.subContractId}">
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </td>
+            </tr>
+            </#list>
+        </tbody>
+    </table>
+</div>
 
 <script>
 function collectRoutingSelections() {
@@ -52,36 +113,23 @@ function collectRoutingSelections() {
     let routingData = [];
 
     for (const row of rows) {
-        const timeField = row.querySelector(".routing-time");
-        const taskTime = timeField.value.trim();
-
-        // Mandatory check
-        if (taskTime === "" || Number(taskTime) <= 0) {
-            alert("Please enter a valid time for all routing tasks.");
-            timeField.focus();
-            return;    // stop process and do not submit
-        }
-
-        const subContractId = row.querySelector(".routing-id").innerText.trim();
-        const routingName = row.querySelector(".routing-name").innerText.trim();
-        const routingTaskName = row.querySelector(".routing-task").innerText.trim();
-        const priority = row.querySelector(".routing-priority").innerText.trim();
-        const productId = row.querySelector(".routing-product").innerText.trim();
-        const include = row.querySelector("select").value;
-
+        const taskTime = row.querySelector(".routing-time").value.trim();
         routingData.push({
-            subContractId: subContractId,
-            routingName: routingName,
-            routingTaskName: routingTaskName,
-            priority: Number(priority),
-            productId: productId,
-            includeFlag: include,
-            taskTime: Number(taskTime)   // REQUIRED FIELD
+            subContractId: row.querySelector(".routing-id").innerText.trim(),
+            routingName: row.querySelector(".routing-name").innerText.trim(),
+            routingTaskName: row.querySelector(".routing-task").innerText.trim(),
+            priority: Number(row.querySelector(".routing-priority").innerText.trim()),
+            productId: row.querySelector(".routing-product").innerText.trim(),
+            includeFlag: row.querySelector("select").value,
+            taskTime: Number(taskTime)
         });
     }
 
-    const hiddenInput = document.getElementById("CreateProductionRun_subContractData");
-    hiddenInput.value = JSON.stringify(routingData);
-    console.log("Collected JSON:", hiddenInput.value);
+    document.getElementById("CreateProductionRun_subContractData").value =
+        JSON.stringify(routingData);
+
+    console.log("Collected JSON:", routingData);
 }
 </script>
+
+</#if>

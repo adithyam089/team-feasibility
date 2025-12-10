@@ -739,7 +739,10 @@ public class ShoppingCartServices {
             Debug.logError(e, MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
-        String requirementId = custRequest.getString("requirementId");
+        String requirementId = null;
+        if (custRequest != null) {
+            requirementId = custRequest.getString("requirementId");
+        }
         // create the cart
         ShoppingCart cart = new ShoppingCart(delegator, productStoreId, locale, currency);
         // set shopping cart type
@@ -943,7 +946,7 @@ public class ShoppingCartServices {
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
                 // attach additional item information
-                if (!requirementId.isEmpty()) {
+                if (requirementId != null) {
                     cartItem.setRequirementId(requirementId);
                 }
                 cartItem.setItemComment(quoteItem.getString("comments"));
