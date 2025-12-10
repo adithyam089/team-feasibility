@@ -359,7 +359,8 @@ public class ProductionRunServices {
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
                         startDate, totalTime);
                 String machineId = routingTask.getString("fixedAssetId");
-
+                Double estimateTimeDetail = (Double) routingTask.get("estimatedMilliSeconds");
+                long estimateTime = estimateTimeDetail.longValue();
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
                             UtilMisc.toList(
@@ -433,8 +434,7 @@ public class ProductionRunServices {
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
                             Debug.logInfo("Machine run inside" + subContractOpt, MODULE);
-                            if (subContractOpt.equals("Y")
-                                    || subContractOpt.equals("N")) {
+                            if (subContractOpt.equals("Y")) {
                                 conditionThresHold = false;
                             }
                             if (conditionThresHold) {
@@ -494,6 +494,7 @@ public class ProductionRunServices {
                                     subcontrat = true;
                                     long totalTimeMinutes = subContractData.getDouble("totalTime").longValue();
                                     totalTime = TimeUnit.MINUTES.toMillis(totalTimeMinutes);
+                                    estimateTime = totalTimeMinutes;
                                     adjustedEnd = TechDataServices.addForward(
                                             TechDataServices.getTechDataCalendar(routingTask),
                                             adjustedStart,
@@ -549,10 +550,12 @@ public class ProductionRunServices {
                                     }
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
-                                    try {
-                                        subContractData.remove();
-                                    } catch (GenericEntityException e) {
-                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    if (subContractData != null) {
+                                        try {
+                                            subContractData.remove();
+                                        } catch (GenericEntityException e) {
+                                            Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                        }
                                     }
                                 }
                             }
@@ -655,7 +658,7 @@ public class ProductionRunServices {
                 serviceContext.put("estimatedStartDate", startDate);
                 serviceContext.put("estimatedCompletionDate", endDate);
                 serviceContext.put("estimatedSetupMillis", routingTask.get("estimatedSetupMillis"));
-                serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"));
+                serviceContext.put("estimatedMilliSeconds", estimateTime);
                 serviceContext.put("quantityToProduce", pRQuantity);
                 serviceContext.put("userLogin", userLogin);
                 serviceResult = null;
