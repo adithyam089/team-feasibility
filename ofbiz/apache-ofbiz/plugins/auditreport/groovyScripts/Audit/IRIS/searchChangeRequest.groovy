@@ -10,6 +10,8 @@ import java.util.Calendar
 
 if (parameters.approver == 'update') {
 
+    def condition = null
+    
     if (parameters.changeRequestId || parameters.docNo || parameters.revNo ||
         parameters.department || parameters.changeType || parameters.originator ||
         parameters.finalRevDate) {

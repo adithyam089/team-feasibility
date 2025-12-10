@@ -160,13 +160,6 @@
         invoke="createAuditSchedule"
         auth="true">
         <attribute name="scheduleManagement" type="java.util.List" mode="IN"/>   
-    </service>    
-    <service name="createAuditObservation"
-        engine="groovy"
-        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
-        invoke="createAuditObservation"
-        auth="true">
-        <attribute name="observationManagement" type="java.util.List" mode="IN"/>   
     </service> 
     <service name="createAuditCheckList"
         engine="groovy"
@@ -220,4 +213,45 @@
         auth="true">
         <attribute name="auditScheduleList" type="java.util.List" mode="IN"/>   
     </service>
+<service name="createAuditObservation"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"
+        invoke="createAuditObservation"
+        auth="true">
+    <description>Create Audit Report</description>
+    <attribute name="auditPayload" type="java.util.Map" mode="IN"/>
+</service>
+<service name="updateInternalAudit"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"
+         invoke="updateInternalAudit"
+         auth="true">
+    <description>Update Audit Report</description>
+    <attribute name="auditData" type="java.util.Map" mode="IN"/>
+</service>
+<service name="updateInternalAuditHeader"
+         default-entity-name="InternalAuditObservationHeader"
+         engine="entity-auto"
+         invoke="update"
+         auth="true">
+    <description>Update Internal Audit Header</description>
+
+    <auto-attributes include="pk" mode="IN" optional="false"/>
+    <auto-attributes include="nonpk" mode="IN" optional="true"/>
+</service>
+<service name="updateInternalAuditNote"
+         default-entity-name="InternalAuditObservationNotes"
+         engine="entity-auto"
+         invoke="update"
+         auth="true">
+    <auto-attributes include="pk" mode="IN" optional="false"/>
+    <auto-attributes include="nonpk" mode="IN" optional="true"/>
+</service>
+<service name="createInternalAuditNote"
+         default-entity-name="InternalAuditObservationNotes"
+         engine="entity-auto"
+         invoke="create"
+         auth="true">
+    <auto-attributes include="all" mode="IN"/>
+</service>                    
 </services>
