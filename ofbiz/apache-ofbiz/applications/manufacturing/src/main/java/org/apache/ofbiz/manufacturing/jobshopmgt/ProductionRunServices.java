@@ -358,9 +358,8 @@ public class ProductionRunServices {
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
                         startDate, totalTime);
+                Long estimateTime = null;
                 String machineId = routingTask.getString("fixedAssetId");
-                Double estimateTimeDetail = (Double) routingTask.get("estimatedMilliSeconds");
-                long estimateTime = estimateTimeDetail.longValue();
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
                             UtilMisc.toList(
@@ -658,7 +657,11 @@ public class ProductionRunServices {
                 serviceContext.put("estimatedStartDate", startDate);
                 serviceContext.put("estimatedCompletionDate", endDate);
                 serviceContext.put("estimatedSetupMillis", routingTask.get("estimatedSetupMillis"));
-                serviceContext.put("estimatedMilliSeconds", estimateTime);
+                if (estimateTime == null) {
+                    serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"));
+                } else {
+                    serviceContext.put("estimatedMilliSeconds", estimateTime);
+                }
                 serviceContext.put("quantityToProduce", pRQuantity);
                 serviceContext.put("userLogin", userLogin);
                 serviceResult = null;
