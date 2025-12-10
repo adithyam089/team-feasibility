@@ -938,7 +938,33 @@ under the License.
     <field name="fixedAssetId" type="name"></field>
     <field name="plannedStartDate" type="date-time"/>
     <field name="totalTime" type="floating-point"/>
-    <field name="statusId" type="indicator" />
+    <field name="statusId" type="id" />
+    <prim-key field="subContractId"/>
+</entity>
+<entity entity-name="SubDetector" package-name="org.apache.ofbiz.workeffort.workeffort"
+        title="Subcontract Detector Entity">
+    <field name="subContractId" type="id"/>
+    <field name="productId" type="name"></field>
+    <field name="routingName" type="name"></field>
+    <field name="routingTaskName" type="name"></field>
+    <field name="priority" type="numeric"></field>
+    <field name="fixedAssetId" type="name"></field>
+    <field name="plannedStartDate" type="date-time"/>
+    <field name="totalTime" type="floating-point"/>
+    <field name="statusId" type="id" />
+    <prim-key field="subContractId"/>
+</entity>
+<entity entity-name="SubDetectorRow" package-name="org.apache.ofbiz.workeffort.workeffort"
+        title="Subcontract Detector Entity">
+    <field name="subContractId" type="id"/>
+    <field name="productId" type="id"></field>
+    <field name="routingName" type="id"></field>
+    <field name="routingTaskName" type="id"></field>
+    <field name="priority" type="id"></field>
+    <field name="fixedAssetId" type="id"></field>
+    <field name="plannedStartDate" type="date-time"/>
+    <field name="totalTime" type="floating-point"/>
+    <field name="statusId" type="id" />
     <prim-key field="subContractId"/>
 </entity>
 

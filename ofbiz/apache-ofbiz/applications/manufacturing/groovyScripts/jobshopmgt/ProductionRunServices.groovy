@@ -832,4 +832,24 @@ def createProductionRunSubcontract(){
         }
     }
 }
+def createSubcontract() {
+    // Only map fields that exist in SubDetecto
+    logInfo("incomming data: " + parameters)
+    GenericValue newEntity = delegator.makeValue("SubcontractDetector")
+    newEntity.productId = parameters.productId
+    newEntity.routingName = parameters.routingName
+    newEntity.routingTaskName = parameters.routingTaskName
+    newEntity.priority = parameters.priority
+    newEntity.fixedAssetId = parameters.fixedAssetId
+    newEntity.subContractId = parameters.subContractId
+
+    // Create the entity
+    delegator.create(newEntity)
+    logInfo(">>>> Delegator Used: " + delegator.getDelegatorName())
+
+    // Log
+    def subcontract = from("SubcontractDetector").where("subContractId", newEntity.subContractId).queryFirst()
+    logInfo("out data: " + subcontract)
+}
+
 

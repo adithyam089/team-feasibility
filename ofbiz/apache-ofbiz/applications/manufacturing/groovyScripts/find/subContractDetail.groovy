@@ -19,10 +19,5 @@ def results = delegator.findList(
             EntityOperator.GREATER_THAN_EQUAL_TO,, oneMinAgo),
         null, null, null, false
 )
-
-
-results.each { r ->
-    println("Record: " + r)
-}
-
+logInfo("testing" + results)
 context.subcontractDetails = results

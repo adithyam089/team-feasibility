@@ -188,6 +188,8 @@ under the License.
         short-description="Based on selected options, calls one of the specialized services to create a production run.">
         <if-not-empty field="parameters.subContractData">
         <if-compare field="parameters.subContractData" operator="not-equals" value="[]">
+                <log level="info" message="subContractData: ${parameters.subContractData}"/>
+                <log level="info" message="It is working from here"/>
                 <set-service-fields service-name="createProductionRunSubcontract"
                                     map="parameters" to-map="inMap"/>
                 <set field="inMap.subContractData" from-field="parameters.subContractData"/>
