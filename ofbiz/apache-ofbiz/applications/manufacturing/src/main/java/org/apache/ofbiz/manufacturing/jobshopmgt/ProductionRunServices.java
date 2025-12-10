@@ -436,6 +436,9 @@ public class ProductionRunServices {
                             if (subContractOpt.equals("Y")) {
                                 conditionThresHold = false;
                             }
+                            if (subContractOpt.equals("N")) {
+                                conditionThresHold = false;
+                            }
                             if (conditionThresHold) {
                                 GenericValue productDetail = null;
                                 GenericValue subDetail = null;
@@ -471,10 +474,10 @@ public class ProductionRunServices {
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", "<br/>" + productDetail.getString("internalName") + " Process "
+                                        "message", "<br/>" + productDetail.getString("internalName") + " - Process "
                                                     + routingTask.get("workEffortName")
                                                      + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                       + " .Machine " + machineId + " has busy until " + machineFreeFrom
                                                          + "<br/>");
                                 machineConflicts.add(warning);
                                 continue;
