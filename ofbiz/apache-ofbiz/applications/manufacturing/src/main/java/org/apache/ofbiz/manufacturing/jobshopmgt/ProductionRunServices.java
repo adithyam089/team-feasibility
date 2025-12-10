@@ -489,6 +489,9 @@ public class ProductionRunServices {
                             } else {
                                 if (subContractData != null) {
                                     subContractOpt = subContractData.getString("statusId");
+                                    if (subContractOpt == null) {
+                                        subContractOpt = "N";
+                                    }
                                 } else {
                                     subContractOpt = "N";
                                 }
