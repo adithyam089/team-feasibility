@@ -433,8 +433,8 @@ public class ProductionRunServices {
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
                             Debug.logInfo("Machine run inside" + subContractOpt, MODULE);
-                            if (subContractOpt.equals("Y") ||
-                                    subContractOpt.equals("N")) {
+                            if (subContractOpt.equals("Y")
+                                    || subContractOpt.equals("N")) {
                                 conditionThresHold = false;
                             }
                             if (conditionThresHold) {
