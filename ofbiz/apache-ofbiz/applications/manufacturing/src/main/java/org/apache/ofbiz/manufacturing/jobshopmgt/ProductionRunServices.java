@@ -467,17 +467,7 @@ public class ProductionRunServices {
                                         Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
                                     }
                                 }
-                                try {
-                                    subDetail = EntityQuery.use(delegator)
-                                            .from("SubcontractDetector")
-                                            .where("subContractId", subContractId)
-                                            .queryFirst();
-                                    Debug.logInfo("Inside" + subDetail, MODULE);
-                                } catch (GenericEntityException e) {
-                                    Debug.logError(e, MODULE);
-                                }
                                 Debug.logInfo("Inside", MODULE);
-                                Debug.logInfo("subContract Id" + subContractId, MODULE);
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
