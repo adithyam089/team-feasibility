@@ -697,17 +697,14 @@
     </form>
     <form name="findAuditNc" target="ncreportSearch" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
-        <field name="formatNo" title="Format Number" position="1" ><text/></field>
-        <field name="projectNo" position="1"><text></text></field>
-        <field name="projectName" position="2"><text></text></field>
-        <field name="assemblyName" position="1"><text></text></field>
-        <field name="assemblyNo" position="2"><text></text></field>
+        <field name="recNo" title="Format Number" position="1" ><text/></field>
+        <field name="recDate" position="1"><date-find  type="date"/></field>
+        <field name="shift" position="1"><text></text></field>
+        <field name="process" position="1"><text></text></field>
+        <field name="department" position="2"><text></text></field>
         <field name="auditee" position="1"><text></text></field>
         <field name="auditor" position="2"><text></text></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
-        <field name="genId"><hidden /></field>
-        <field name="projectManager"><hidden /></field>
-        <field name="date"><hidden /></field>
     <field name="approver" ><hidden value="update"/></field>
     </form>
 

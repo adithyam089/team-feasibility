@@ -1,128 +1,193 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Internal Audit NC Report</title>
+
     <style>
-        :root{
-            --container-max:1000px;
-            --label-w:150px;
-            --gap:16px;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: var(--container-max);
-            margin: auto;
-            background: #ffffff;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #222;
-        }
-        .section-title {
-            font-weight: 700;
-            margin-top: 24px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #eee;
-            color: #333;
-        }
+:root {
+    --container-max: 1000px;
+    --label-w: 150px;
+    --gap: 18px;
 
-        /* grid used for two-column layout */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--gap);
-            margin-top: 12px;
-        }
+    /* color palette */
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --subtext: #4b5563;
+    --border: #e5e7eb;
+    --primary: #2563eb;
+    --primary-dark: #1e4fc4;
+    --warning: #facc15;
+}
 
-        /* inline-row specifically for single-line rows like RecNo/Date/Shift */
-        .inline-row {
-            display: flex;
-            gap: var(--gap);
-            align-items: flex-end;
-            margin-bottom: 18px;
-        }
-        .field { flex: 1; }
+/* Global */
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+    color: var(--text);
+}
 
-        /* label + input inline style */
-        .field-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .field-row label {
-            width: var(--label-w);
-            margin: 0;
-            font-weight: 600;
-            color: #444;
-        }
-        label { color: #444; }
+.container {
+    max-width: var(--container-max);
+    margin: auto;
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    animation: fadeIn 0.3s ease;
+}
 
-        input, textarea, select {
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 1px solid #d0d6dc;
-            background: #fff;
-            font-size: 14px;
-            box-sizing: border-box;
-            width: 100%;
-        }
-        textarea { height: 110px; resize: vertical; }
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
 
-        /* compact inputs inside grid items */
-        .grid .field-row input,
-        .grid .field-row select,
-        .grid .field-row textarea {
-            width: calc(100% - var(--label-w) - 12px);
-        }
+/* Section Title */
+.section-title {
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 28px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    color: var(--text);
+}
 
-        .why-box { display: flex; flex-direction: column; gap:10px; margin-top:10px; }
-        .why-box .why-item { display:flex; gap:12px; align-items:center; }
-        .why-box input { flex:1; }
+/* Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap);
+    margin-top: 14px;
+}
 
-        .btn-submit {
-            margin-top: 22px;
-            padding: 12px 20px;
-            background: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%;
-            box-shadow: 0 6px 18px rgba(0,123,255,0.15);
-        }
-        .btn-submit:hover { background: #0056b3; }
+.inline-row {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
 
-        .btn-add-row {
-            background: #ffd54f;
-            border: none;
-            padding: 8px 12px;
-            margin-left: 12px;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight:600;
-        }
+.field { flex: 1; }
 
-        /* responsive */
-        @media (max-width:800px){
-            .grid{ grid-template-columns: 1fr; }
-            .field-row label{ width: 120px; }
-            .inline-row{ flex-direction: column; align-items: stretch; }
-        }
+/* Field Rows */
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.field-row label {
+    width: var(--label-w);
+    margin: 0;
+    font-weight: 600;
+    color: var(--subtext);
+}
+
+/* Inputs */
+input, textarea, select {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 15px;
+    color: var(--text);
+    transition: all 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Compact inputs in grid */
+.grid .field-row input,
+.grid .field-row select,
+.grid .field-row textarea {
+    width: calc(100% - var(--label-w) - 14px);
+}
+
+/* Why rows */
+.why-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.why-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Buttons */
+.btn-submit {
+    margin-top: 30px;
+    padding: 14px 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-add-row {
+    background: var(--warning);
+    border: none;
+    padding: 8px 12px;
+    margin-left: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-add-row:hover {
+    background: #eab308;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .field-row label {
+        width: 130px;
+    }
+    .inline-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Subtle fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
     </style>
-</head>
-<body>
+
 <div class="container">
     <h2>Internal Audit NC Report Form</h2>
 
@@ -424,5 +489,3 @@ formData["whyAnalysis"] = whyData;
     xhr.send(payload);
 });
 </script>
-</body>
-</html>

@@ -1,4 +1,4 @@
-<#escape x as x >
+<#escape x as x?xml>
 <fo:table  table-layout="fixed" width="100%"  border="1pt solid black" space-after="10pt">
            <fo:table-column column-width="1.1in"/>
             <fo:table-column column-width="4.5in"/>
