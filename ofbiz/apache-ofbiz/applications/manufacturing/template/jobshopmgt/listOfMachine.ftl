@@ -71,7 +71,7 @@
             <tr>
                 <th style="display:none;">Routing Job ID</th>
                 <th>Product ID</th>
-                <th>Product Name</th>
+                <th>Routing Name</th>
                 <th>Routing Task</th>
                 <th>Priority</th>
                 <th>Total Time (min)</th>
@@ -87,16 +87,17 @@
                 <td class="routing-name">${job.routingName}</td>
                 <td class="routing-task">${job.routingTaskName}</td>
                 <td class="routing-priority">${job.priority}</td>
-
                 <td>
                     <input type="number" 
                            class="input-field routing-time"
                            min="0"
-                           placeholder="minutes">
+                           placeholder="minutes" value="${job.totalTime!""}">
                 </td>
-
                 <td>
                     <select class="select-field" name="include_${job.subContractId}">
+                        <#if job.priority?has_content>
+                            <option value="${job.statusId}">${job.statusId}</option>
+                        </#if>
                         <option value="Y">Yes</option>
                         <option value="N">No</option>
                     </select>

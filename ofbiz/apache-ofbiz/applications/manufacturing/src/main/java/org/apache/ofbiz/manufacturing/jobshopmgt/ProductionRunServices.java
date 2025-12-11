@@ -358,8 +358,8 @@ public class ProductionRunServices {
                 long totalTime = ProductionRun.getEstimatedTaskTime(routingTask, pRQuantity, dispatcher);
                 Timestamp endDate = TechDataServices.addForward(TechDataServices.getTechDataCalendar(routingTask),
                         startDate, totalTime);
+                Long estimateTime = null;
                 String machineId = routingTask.getString("fixedAssetId");
-
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
                             UtilMisc.toList(
@@ -436,6 +436,9 @@ public class ProductionRunServices {
                             if (subContractOpt.equals("Y")) {
                                 conditionThresHold = false;
                             }
+                            if (subContractOpt.equals("N")) {
+                                conditionThresHold = false;
+                            }
                             if (conditionThresHold) {
                                 GenericValue productDetail = null;
                                 GenericValue subDetail = null;
@@ -447,42 +450,34 @@ public class ProductionRunServices {
                                 } catch (GenericEntityException e) {
                                     Debug.logError(e, MODULE);
                                 }
-                                serviceContext.clear();
-                                serviceContext.put("userLogin", userLogin);
-                                String subContractId = delegator.getNextSeqId("SubcontractDetector");
-                                serviceContext.put("subContractId", subContractId);
-                                serviceContext.put("productId", productId);
-                                serviceContext.put("routingName", workEffortName);
-                                serviceContext.put("routingTaskName", routingTask.get("workEffortName"));
-                                serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
-                                serviceContext.put("fixedAssetId", machineId);
-                                try {
-                                    serviceResult = dispatcher.runSync("createSubcontract", serviceContext);
-                                    if (ServiceUtil.isError(serviceResult)) {
-                                        return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                if (subContractData == null) {
+                                    serviceContext.clear();
+                                    serviceContext.put("userLogin", userLogin);
+                                    String subContractId = delegator.getNextSeqId("SubcontractDetector");
+                                    serviceContext.put("subContractId", subContractId);
+                                    serviceContext.put("productId", productId);
+                                    serviceContext.put("routingName", workEffortName);
+                                    serviceContext.put("routingTaskName", routingTask.get("workEffortName"));
+                                    serviceContext.put("priority", routingTaskAssoc.get("sequenceNum"));
+                                    serviceContext.put("fixedAssetId", machineId);
+                                    try {
+                                        serviceResult = dispatcher.runSync("createSubcontract", serviceContext);
+                                        if (ServiceUtil.isError(serviceResult)) {
+                                            return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                        }
+                                    } catch (GenericServiceException e) {
+                                        Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
                                     }
-                                } catch (GenericServiceException e) {
-                                    Debug.logError(e, "Problem calling the createWorkEffortAssoc service", MODULE);
-                                }
-                                try {
-                                    subDetail = EntityQuery.use(delegator)
-                                            .from("SubcontractDetector")
-                                            .where("subContractId", subContractId)
-                                            .queryFirst();
-                                    Debug.logInfo("Inside" + subDetail, MODULE);
-                                } catch (GenericEntityException e) {
-                                    Debug.logError(e, MODULE);
                                 }
                                 Debug.logInfo("Inside", MODULE);
-                                Debug.logInfo("subContract Id" + subContractId, MODULE);
                                 Map<String, Object> warning = UtilMisc.toMap(
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", "<br/>" + productDetail.getString("internalName") + " Process "
+                                        "message", "<br/>" + productDetail.getString("internalName") + " - Process "
                                                     + routingTask.get("workEffortName")
                                                      + " Sequence -" + routingTaskAssoc.get("sequenceNum")
-                                                       + " Machine " + machineId + " has busy until " + machineFreeFrom
+                                                       + " .Machine " + machineId + " has busy until " + machineFreeFrom
                                                          + "<br/>");
                                 machineConflicts.add(warning);
                                 continue;
@@ -501,6 +496,7 @@ public class ProductionRunServices {
                                     subcontrat = true;
                                     long totalTimeMinutes = subContractData.getDouble("totalTime").longValue();
                                     totalTime = TimeUnit.MINUTES.toMillis(totalTimeMinutes);
+                                    estimateTime = totalTimeMinutes;
                                     adjustedEnd = TechDataServices.addForward(
                                             TechDataServices.getTechDataCalendar(routingTask),
                                             adjustedStart,
@@ -556,10 +552,12 @@ public class ProductionRunServices {
                                     }
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
-                                    try {
-                                        subContractData.remove();
-                                    } catch (GenericEntityException e) {
-                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                    if (subContractData != null) {
+                                        try {
+                                            subContractData.remove();
+                                        } catch (GenericEntityException e) {
+                                            Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
+                                        }
                                     }
                                 }
                             }
@@ -662,7 +660,11 @@ public class ProductionRunServices {
                 serviceContext.put("estimatedStartDate", startDate);
                 serviceContext.put("estimatedCompletionDate", endDate);
                 serviceContext.put("estimatedSetupMillis", routingTask.get("estimatedSetupMillis"));
-                serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"));
+                if (estimateTime == null) {
+                    serviceContext.put("estimatedMilliSeconds", routingTask.get("estimatedMilliSeconds"));
+                } else {
+                    serviceContext.put("estimatedMilliSeconds", estimateTime);
+                }
                 serviceContext.put("quantityToProduce", pRQuantity);
                 serviceContext.put("userLogin", userLogin);
                 serviceResult = null;
