@@ -209,7 +209,7 @@
     <div class="card">
         <div class="card-title">Approvals / Signatures</div>
 
-        <div class="form-row">
+        <#--  <div class="form-row">
             <div class="form-group">
                 <label>Auditee Sign</label>
                 <input type="text" name="auditeeSign" />
@@ -219,7 +219,7 @@
                 <label>Auditor Sign</label>
                 <input type="text" name="auditorSign" />
             </div>
-        </div>
+        </div>  -->
 
         <div class="form-row">
             <div class="form-group">

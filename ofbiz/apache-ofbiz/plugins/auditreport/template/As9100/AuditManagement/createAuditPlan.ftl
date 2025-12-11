@@ -1,282 +1,371 @@
-<form id="auditPlanForm" method="post" action="<@ofbizUrl>SaveInternalAuditPlan</@ofbizUrl>">
-
 <style>
-/* ==========================================================
-   Modern Container
-========================================================== */
-.iap-container {
-    background: #ffffff;
-    padding: 40px 45px;
-    border-radius: 18px;
-    box-shadow: 0px 8px 25px rgba(0,0,0,0.12);
-    width: 100%;
-    max-width: 1350px;
+
+
+    .app-container {
+    max-width: 1200px;
     margin: auto;
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    font-size: 1.1rem;
-}
+    padding: 20px;
+    }
 
-/* Title */
-.iap-title {
+    .app-header {
     text-align: center;
-    margin-bottom: 40px;
-}
-.iap-title h2 {
-    margin: 0;
-    font-size: 2.4rem;
-    font-weight: 800;
-    color: #0d47a1;
-}
-.iap-title h3 {
-    margin: 10px 0 0;
-    font-size: 1.7rem;
-    color: #1565c0;
-}
+    background-color: #0078d7;
+    color: #fff !important;
+    padding: 20px 10px;
+    border-radius: 8px 8px 0 0;
+    }
 
-/* ==========================================================
-   Scroll Container
-========================================================== */
-.audit-scroll {
-    max-height: 600px;
-    overflow-y: auto;
-    overflow-x: auto;
+    .form-wrapper {
+    background: #fff;
+    padding: 30px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .card {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f7f9fc;
+    border-radius: 6px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-title {
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    }
+
+    .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    }
+
+    .form-group {
+    display: flex;
+    flex-direction: column;
+    }
+
+    .full {
+    grid-column: span 2;
+    }
+
+    .form-group input, select, textarea {
+    padding: 1rem;
+    font-size: 14px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background-color: #fff;
+    }
+
+    textarea {
+    resize: vertical;
+    }
+
+    .form-actions {
+    text-align: right;
     margin-top: 20px;
-    padding-bottom: 10px;
-    border-radius: 12px;
-    border: 1px solid #d0d4e8;
+    }
+
+    .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+    }
+
+    .btn-primary {
+    background-color: #0078d7;
+    color: #fff;
+    }
+
+    .btn-secondary {
+    background-color: #ccc;
+    color: #000;
+    }
+    .form-group select{
+        font-size:12px;
+    }
+    .dataDv{
+      width
+    }
+    label {
+        font-weight:bold;
+        margin-bottom:1rem;
+        font-size:1.4rem;
+    }
+    
+.section-card {
     background: #ffffff;
+    padding: 18px 22px;
+    margin-bottom: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid #e3e6ee;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
 }
 
-/* Nice scrollbar */
-.audit-scroll::-webkit-scrollbar {
-    height: 10px;
-    width: 10px;
-}
-.audit-scroll::-webkit-scrollbar-track {
-    background: #e8eaf6;
-    border-radius: 10px;
-}
-.audit-scroll::-webkit-scrollbar-thumb {
-    background: #9fa8da;
-    border-radius: 10px;
-}
-.audit-scroll::-webkit-scrollbar-thumb:hover {
-    background: #5c6bc0;
+.section-card:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
 }
 
-/* ==========================================================
-   Table Design
-========================================================== */
-.audit-table {
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0078d7;
+    padding: 10px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.section-card.active .section-body {
+    display: block;
+}
+
+.sub-block label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0078d7;
+    padding: 10px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+table {
     width: 100%;
     border-collapse: collapse;
-    border-radius: 14px;
-    overflow: hidden;
-    font-size: 1.05rem;
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    border-radius:1rem;
 }
 
-.audit-table th {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
+th {
+    background: #0078d7;
     color: white;
-    padding: 14px;
+    padding: 1rem;
     text-align: center;
-    border: 1px solid #d0d0d0;
     font-weight: 600;
+    
 }
 
-.audit-table td {
-    border: 1px solid #dcdcdc;
-    padding: 12px;
-    text-align: center;
-    background: #fafbfd;
-}
-
-.audit-table tr:nth-child(even) td {
-    background: #f3f5fa;
-}
-
-/* Department Column */
-.dept-col {
-    background: #e3e9ff !important;
-    font-weight: 700;
-    font-size: 1.1rem;
-    width: 180px;
-}
-
-/* Hover Effect */
-.audit-table tr:hover td {
-    background: #eef2ff;
-    transition: 0.2s ease-in-out;
-}
-
-/* ==========================================================
-   Inputs
-========================================================== */
-.audit-input {
-    width: 95%;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid #9ea9d9;
-    padding: 8px 10px;
+td {
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem;
     background: #ffffff;
-    font-size: 1rem;
-    transition: 0.2s ease-in-out;
 }
 
-.audit-input:focus {
-    border-color: #3949ab;
-    box-shadow: 0 0 6px rgba(57,73,171,0.4);
+tbody tr:nth-child(even) {
+    background-color: #f9fafc;
+}
+
+td .cell-editable {
+    background: #fff;
+    padding: 8px;
+    border-radius: 8px;
+    min-height: 28px;
+    cursor: pointer;
+}
+
+td .cell-editable:hover {
+    background: #eef2ff;
+}
+
+td .cell-editable:focus {
+    background: #e0e7ff;
     outline: none;
 }
 
-/* Footer fields */
-.iap-container label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: #0d47a1;
-}
-
-/* ==========================================================
-   Submit Button
-========================================================== */
-.submit-btn {
-    background: linear-gradient(135deg, #283593, #1a237e);
-    color: white;
-    padding: 15px 35px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    margin-top: 35px;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    transition: 0.25s ease;
-}
-
-.submit-btn:hover {
-    background: linear-gradient(135deg, #1a237e, #0d1758);
-    transform: translateY(-2px);
-}
 </style>
+<div class="app-container">
+    <header class="app-header" >
+      <h1 style="color:white">Internal Audit Plan</h1>
+    </header>
 
-
-<div class="iap-container">
-
-    <div class="iap-title">
-        <h2>INTERNAL AUDIT PLAN</h2>
-        <h3>YEAR - ${.now?string("yyyy")}</h3>
-    </div>
-
-    <!-- Scroll Container -->
-    <div class="audit-scroll">
-
-        <table class="audit-table">
-            <tr>
-                <th rowspan="2" class="dept-col">Department</th>
-                <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
-                    <th>${m}</th>
-                </#list>
-            </tr>
-
-            <tr>
-                <#list 1..12 as i><th></th></#list>
-            </tr>
-
-            <#assign deptList = [
-                "Top Management",
-                "Marketing",
-                "NPD",
-                "HR",
-                "Production",
-                "Quality",
-                "Maintenance",
-                "Stores-RM & Bought out",
-                "Stores-Consumables",
-                "Purchase"
-            ] />
-
-            <#list deptList as dept>
-                <tr>
-                    <td rowspan="2" class="dept-col">${dept}</td>
-
-                    <#list 1..12 as m>
-                        <td>
-                            <input type="date"
-                                   class="audit-input"
-                                   name="${dept?replace(' ','')?replace('&','')}PLAN${m}">
-                        </td>
-                    </#list>
-                </tr>
-
-                <tr>
-                    <#list 1..12 as m>
-                        <td>
-                            <input type="date"
-                                   class="audit-input"
-                                   name="${dept?replace(' ','')?replace('&','')}ACTUAL${m}">
-                        </td>
-                    </#list>
-                </tr>
-            </#list>
-
-        </table>
-
-    </div> <!-- end scroll -->
-
-
-    <!-- Footer Section -->
-    <div style="margin-top:30px; display:flex; gap:25px;">
-        <div style="flex:1;">
-            <label><b>Prepared By</b></label>
-            <input type="text" name="preparedBy" class="audit-input">
+    <main class="form-wrapper">
+      <section class="card">
+        <h2 class="card-title">Document Details</h2>
+        <div class="grid">
+          <div class="form-group"><label>Record No:</label><input type="text" id="formateId" ></div>        
         </div>
-        <div style="flex:1;">
-            <label><b>Reviewed By</b></label>
-            <input type="text" name="reviewBy" class="audit-input">
-        </div>
-        <div style="flex:1;">
-            <label><b>Approved By</b></label>
-            <input type="text" name="approveBy" class="audit-input">
-        </div>
-    </div>
+      </section>
+      <section class="card">
+    <h2 class="card-title">Department Monthly Plan </h2>
+    <button type="button" id="addDeptVerticalBtn" class="btn btn-primary">+ Add Department</button>
 
-    <div style="text-align:center;">
-        <button type="submit" class="submit-btn">Submit Plan</button>
+    <div id="deptVerticalContainer">
+        <!-- Department blocks will be added here dynamically -->
     </div>
-
-</div> <!-- container -->
+    </section>
+</section>
+    <section class="card">
+        <h2 class="card-title">Document Details</h2>
+        <div class="grid">
+          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
+          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
+          <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
+        </div>
+      </section>
+      <div class="form-actions">
+       <button id="submitbtn">Submit</button>
+      </div>
+    </main>
+  </div>
 
 
 <script>
-document.getElementById("auditPlanForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    const form = e.target;
+document.getElementById("addDeptVerticalBtn").addEventListener("click", function(){
+    const container = document.getElementById("deptVerticalContainer");
 
-    if (!form.preparedBy.value.trim()) {
-        alert("Please enter Prepared By");
-        return;
-    }
+    const deptBlock = document.createElement("div");
+    deptBlock.className = "section-card";
+    deptBlock.style.marginBottom = "1rem";
 
-    const formData = new FormData(form);
+    // Department Header
+    const deptHeader = document.createElement("div");
+    deptHeader.className = "section-title";
+    deptHeader.innerText = "Department Details";
+    deptBlock.appendChild(deptHeader);
 
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", form.action, true);
+    const bodyDiv = document.createElement("div");
+    bodyDiv.className = "section-body";
+    bodyDiv.style.display = "block";
 
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                alert("Internal Audit Plan Saved Successfully!");
-                form.reset();
-            } else {
-                alert("Error Saving Audit Plan");
-            }
-        }
+    // Department Name
+    const deptNameDiv = document.createElement("div");
+    deptNameDiv.className = "form-group ";
+    const deptLabel = document.createElement("label");
+    deptLabel.innerText = "Department Name";
+    const deptInput = document.createElement("input");
+    deptInput.type = "text";
+    deptInput.placeholder = "Department Name";
+    deptNameDiv.appendChild(deptLabel);
+    deptNameDiv.appendChild(deptInput);
+    bodyDiv.appendChild(deptNameDiv);
+
+    // Months Planned/Actual
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    months.forEach(month => {
+        const monthDiv = document.createElement("div");
+        monthDiv.className = "grid";
+
+        // Planned
+        const plannedDiv = document.createElement("div");
+        plannedDiv.className = "form-group";
+        const plannedLabel = document.createElement("label");
+        plannedLabel.innerText = month + " Planned";
+        const plannedInput = document.createElement("input");
+        plannedInput.type = "date";
+        plannedInput.placeholder = "Planned";
+        plannedDiv.appendChild(plannedLabel);
+        plannedDiv.appendChild(plannedInput);
+
+        // Actual
+        const actualDiv = document.createElement("div");
+        actualDiv.className = "form-group";
+        const actualLabel = document.createElement("label");
+        actualLabel.innerText = month + " Actual";
+        const actualInput = document.createElement("input");
+        actualInput.type = "date";
+        actualInput.placeholder = "Actual";
+        actualDiv.appendChild(actualLabel);
+        actualDiv.appendChild(actualInput);
+
+        monthDiv.appendChild(plannedDiv);
+        monthDiv.appendChild(actualDiv);
+
+        bodyDiv.appendChild(monthDiv);
+    });
+
+    // Remove Department Button
+    const removeBtnDiv = document.createElement("div");
+    removeBtnDiv.className = "form-group full";
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "btn btn-secondary";
+    removeBtn.innerText = "Remove Department";
+    removeBtn.onclick = () => deptBlock.remove();
+    removeBtnDiv.appendChild(removeBtn);
+    bodyDiv.appendChild(removeBtnDiv);
+
+    deptBlock.appendChild(bodyDiv);
+    container.appendChild(deptBlock);
+});
+
+document.getElementById("submitbtn").addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const result = {
+        document: {},
+        departments: []  // array to store all department monthly data
     };
 
-    xhr.send(formData);
-});
-</script>
+    // Document level fields
+    const formateId = document.getElementById("formateId").value;
+    const prepare = document.getElementById("prepare").value;
+    const review = document.getElementById("review").value;
+    const approve = document.getElementById("approve").value;
 
-</form>
+    result.document = {
+        docId: formateId,
+        prepare: prepare,
+        review: review,
+        approve: approve
+    };
+
+    // Get all department blocks
+    const deptBlocks = document.querySelectorAll("#deptVerticalContainer .section-card");
+
+    deptBlocks.forEach(deptBlock => {
+        const deptName = deptBlock.querySelector("input[type='text']").value;
+
+        const months = deptBlock.querySelectorAll(".grid"); // each month row
+        const monthData = [];
+
+        months.forEach(monthDiv => {
+            const inputs = monthDiv.querySelectorAll("input");
+            if(inputs.length === 2){
+                const planned = inputs[0].value;
+                const actual = inputs[1].value;
+                const labelPlanned = monthDiv.querySelector("label:first-child").innerText.replace(" Planned", "");
+                monthData.push({
+                    month: labelPlanned,
+                    planned: planned,
+                    actual: actual
+                });
+            }
+        });
+
+        // Push each department data
+        result.departments.push({
+            department: deptName,
+            months: monthData
+        });
+    });
+
+    console.log("Collected Data:", result);
+
+    // Optional: Send to server
+    /*
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.onreadystatechange = function () {
+        if(xhr.readyState === 4){
+            if(xhr.status === 200){
+                alert("Data stored successfully!");
+            } else {
+                alert("Failed to store data.");
+            }
+        }
+    }
+    xhr.send(JSON.stringify(result));
+    */
+
+})
+</script>
