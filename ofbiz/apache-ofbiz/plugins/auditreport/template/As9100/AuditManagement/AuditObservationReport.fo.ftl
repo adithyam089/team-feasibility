@@ -3,9 +3,9 @@
 
 <!-- ================= HEADER TABLE WITH LOGO ================= -->
 <fo:table table-layout="fixed" width="100%" border="1pt solid black">
-    <fo:table-column column-width="1.2in"/>
-    <fo:table-column column-width="4.3in"/>
-    <fo:table-column column-width="1.8in"/>
+    <fo:table-column column-width="1.1in"/>
+            <fo:table-column column-width="4.5in"/>
+            <fo:table-column column-width="2in"/>
 
     <fo:table-body>
         <fo:table-row height="45pt">
@@ -56,13 +56,13 @@
         <fo:table-row height="20pt">
             <fo:table-cell border="1pt solid black" padding="6pt">
                 <fo:block font-size="11pt">
-                    AUDIT NO/DATE : ${auditHeader.auditNo!""} / ${(auditHeader.docDate?string("dd-MM-yyyy"))!""}
+                    <fo:inline font-weight="bold">Audit No/Date</fo:inline> : ${auditHeader.auditNo!""} / ${(auditHeader.docDate?string("dd-MM-yyyy"))!""}
                 </fo:block>
             </fo:table-cell>
 
             <fo:table-cell border="1pt solid black" padding="6pt">
                 <fo:block font-size="11pt">
-                    PROCESS / DEPARTMENT : ${auditHeader.process!""} / ${auditHeader.department!""}
+                    <fo:inline font-weight="bold">Process / Department </fo:inline>: ${auditHeader.process!""} / ${auditHeader.department!""}
                 </fo:block>
             </fo:table-cell>
         </fo:table-row>
@@ -70,11 +70,11 @@
         <!-- AUDITOR / AUDITEE -->
         <fo:table-row height="20pt">
             <fo:table-cell border="1pt solid black" padding="6pt">
-                <fo:block font-size="11pt">AUDITOR NAME : ${auditHeader.auditorName!""}</fo:block>
+                <fo:block font-size="11pt"><fo:inline font-weight="bold">Auditor Name </fo:inline> : ${auditHeader.auditorName!""}</fo:block>
             </fo:table-cell>
 
             <fo:table-cell border="1pt solid black" padding="6pt">
-                <fo:block font-size="11pt">AUDITEE NAME : ${auditHeader.auditeeName!""}</fo:block>
+                <fo:block font-size="11pt"><fo:inline font-weight="bold">Auditee Name</fo:inline> : ${auditHeader.auditeeName!""}</fo:block>
             </fo:table-cell>
         </fo:table-row>
 
@@ -141,8 +141,8 @@
 
 
 <!-- ================= NOTE ================= -->
-<fo:block space-before="10pt" text-align="center" font-size="10pt" font-style="italic">
-    Note: Conformance – O+, Opportunity for Improvement – OI, Non-conformance – NC
+<fo:block space-before="10pt" text-align="center" font-size="10pt" >
+    Note: Conformance &#45; O+, Opportunity for Improvement &#45; OI, Non-conformance &#45; NC
 </fo:block>
 
 <fo:block space-after="14pt"/>
@@ -176,15 +176,15 @@
 
         <fo:table-row height="28pt">
             <fo:table-cell border="1pt solid black" padding="6pt">
-                <fo:block>Prepared By: ${auditHeader.preparedBy!""}</fo:block>
+                <fo:block><fo:inline font-weight="bold">Prepared By: </fo:inline> ${auditHeader.preparedBy!""}</fo:block>
             </fo:table-cell>
 
             <fo:table-cell border="1pt solid black" padding="6pt">
-                <fo:block>Reviewed By: ${auditHeader.reviewBy!""}</fo:block>
+                <fo:block><fo:inline font-weight="bold">Reviewed By: </fo:inline> ${auditHeader.reviewBy!""}</fo:block>
             </fo:table-cell>
 
             <fo:table-cell border="1pt solid black" padding="6pt">
-                <fo:block>Approved By: ${auditHeader.approveBy!""}</fo:block>
+                <fo:block><fo:inline font-weight="bold">Approved By:  </fo:inline>${auditHeader.approveBy!""}</fo:block>
             </fo:table-cell>
         </fo:table-row>
 

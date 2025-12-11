@@ -394,7 +394,7 @@
         <div class="quotes-container">
           <#list traceResult.invoice as orderdetail>
         <div class="step-card" onclick="selectStep(this)">
-          <div class="title">Orders</div>
+          <div class="title">Invoice</div>
             <div class="sub-item">
               <#if orderdetail.invoiceId??>
                 <span>${orderdetail.invoiceId}</span>

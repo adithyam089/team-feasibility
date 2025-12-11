@@ -753,7 +753,7 @@ under the License.
     <view-map name="AuditScheduleSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditSchedlueSearch" />
     <view-map name="AuditSchedule" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditSchedlue" />
     <view-map name="ViewAuditScheduleList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditSchedlue" />
-    <view-map name="AuditScheduleReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditSchedlueReport" content-type="application/pdf" encoding="none"/>
+    <view-map name="AuditScheduleReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditScheduleReport" content-type="application/pdf" encoding="none"/>
 
     <view-map name="AuditObservationSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditObservationSearch" />
     <view-map name="AuditObservation" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditObservation" />
@@ -765,16 +765,13 @@ under the License.
     <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>
     <view-map name="printCmAuditSheet" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printCmAuditSheet" content-type="application/pdf" encoding="none"/>
 
-<<<<<<< HEAD
     <view-map name="AuditPlanSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditPlanSearch" />
     <view-map name="AuditPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditPlan" />
     <view-map name="ViewAuditPlanList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditPlanList" />
     <view-map name="AuditPlanReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditPlanReport" content-type="application/pdf" encoding="none"/>
-=======
     <view-map name="ncreportSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ncreportSearch"/>
     <view-map name="CreateAuditNcReport" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditNcReport"/>
     <view-map name="ViewAuditNcReport" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditNcReport"/>
     <view-map name="printAuditNcReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printAuditNcReport" content-type="application/pdf" encoding="none"/>
->>>>>>> 61d704d18e6d42f17416db57d7c88e9c8f0563c6
 
 </site-conf>

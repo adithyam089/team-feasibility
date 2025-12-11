@@ -192,7 +192,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Record No:</label><input type="text" id="formateId" ></div>
-          <div class="form-group"><label>IQA No:</label><input type="text" value="0" id="iqa"></div> 
+          <div class="form-group"><label>IQA No:</label><input type="text"  id="iqa"></div> 
           <div class="form-group"><label>Schedule Date</label><input type="date" id="date"></div>          
         </div>
       </section>
@@ -240,8 +240,8 @@ td .cell-editable:focus {
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
           <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text" value="0" id="review"></div> 
-          <div class="form-group"><label>Approve By</label><input type="date" id="approve"></div>          
+          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
+          <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
         </div>
       </section>
       <div class="form-actions">
@@ -317,7 +317,9 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     xhr.onreadystatechange = function () {
         if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
+
             alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/ViewAuditSchedule?docId=" + encodeURIComponent(formateId);
         } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");

@@ -1,21 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Internal Audit NC Report</title>
+
     <style>
         :root{
             --container-max:1000px;
             --label-w:150px;
             --gap:16px;
         }
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-            margin: 0;
-            padding: 20px;
-        }
+        
         .container {
             max-width: var(--container-max);
             margin: auto;
@@ -424,5 +414,4 @@ formData["whyAnalysis"] = whyData;
     xhr.send(payload);
 });
 </script>
-</body>
-</html>
+

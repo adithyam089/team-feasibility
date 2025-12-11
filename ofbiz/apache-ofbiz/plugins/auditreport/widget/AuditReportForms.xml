@@ -669,18 +669,21 @@
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="InternalAuditObservationHeader" default-field-type="display"/>
         <field name="docId" title="Document Number" position="1" ><text/></field>
-        <field name="iqaNo" title="IQA Number" position="2"><text></text></field>
-        <field name="scheduleDate" position="1"><date-find  type="date"/></field>
+        <field name="department" position="1"><text/></field>
+        <field name="auditorName" position="1"><text/></field>
+        <field name="auditeeName" position="1"><text/></field>
+        <field name="docDate" position="1"><date-find type="date"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="approver" ><hidden value="update"/></field>
+        <field name="auditNo"><hidden /></field>
         <field name="doctype"><hidden /></field>
         <field name="reviewBy"><hidden /></field>
         <field name="preparedBy"><hidden /></field>
         <field name="approveBy"><hidden /></field>
+        <field name="process"><hidden /></field>
         <field name="addtionalDetail"><hidden /></field>
-        <field name="additionalPreviewer"><hidden /></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
     </form>
-<<<<<<< HEAD
     <form name="ListFindAuditPlan" list-name="listIt" title="" type="list" paginate-target="AuditPlanSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
         <actions>
@@ -714,9 +717,9 @@
         <field name="preparedBy"><hidden /></field>
         <field name="approveBy"><hidden /></field>
         <field name="reviewBy"><hidden /></field>
-=======
+        </form>
     <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
-        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
         <field name="recNo" title="Record Number" widget-style="buttontext">
             <hyperlink description="${recNo}" target="ViewAuditNcReport">
                 <parameter param-name="recNo"/>
@@ -744,7 +747,6 @@
         <field name="projectManager"><hidden /></field>
         <field name="date"><hidden /></field>
     <field name="approver" ><hidden value="update"/></field>
->>>>>>> 61d704d18e6d42f17416db57d7c88e9c8f0563c6
     </form>
 
 </forms>
