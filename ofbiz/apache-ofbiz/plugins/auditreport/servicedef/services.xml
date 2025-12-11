@@ -270,7 +270,7 @@
          invoke="updateAuditNC"
          auth="true">
     <description>Update Audit NC Report</description>
-    <attribute name="ncReport" type="java.util.Map" mode="IN"/>
+    <attribute name="ncReport" type="java.util.List" mode="IN"/>
 </service>
 
 <service name="createNcReport"

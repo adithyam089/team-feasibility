@@ -162,7 +162,7 @@ def updateAuditNC() {
 
     // -------- LOAD EXISTING NOTES --------
     def existingWhy = from("InternalAuditNCWhy")
-            .where("docId", header.recordNo)
+            .where("ncReportId", data.ncReportId)
             .queryList()
 
     def existingWhyIds = existingWhy*.whyId as Set
@@ -175,92 +175,94 @@ def updateAuditNC() {
     }
 
     // -------- UPDATE OR CREATE ROWS --------
-    def index = 1
-    whyAnalysis.each { r ->
-        def whydata = "why" + index
-        if (r.whyId) {
-            // --- UPDATE ROW ---
-            runService("updateNcAuditWhy", [
-                    whyId      : r.whyId,
-                    ncReportId : r.ncReportId,
-                    whyLevel   : index,
-                    whyText    : r.whydata,
-                    userLogin  : userLogin
-            ])
-        } else {
-            // --- CREATE NEW ROW ---
-            runService("createInternalAuditNote", [
-                    whyId      : delegator.getNextSeqId("InternalAuditNCWhy"),
-                    ncReportId      : data.ncReportId,
-                    whyLevel   : index,
-                    whyText    : r.whydata,
-                    userLogin  : userLogin
-            ])
-        }
-        index++
+def index = 1
+whyAnalysis.each { r ->
+    if (r.whyId) {
+        runService("updateNcAuditWhy", [
+            whyId      : r.whyId,
+            ncReportId : r.ncReportId,
+            whyLevel   : index,
+            whyText    : r.whyText,
+            userLogin  : userLogin
+        ])
+    } else {
+        runService("createInternalAuditNote", [
+            whyId      : delegator.getNextSeqId("InternalAuditNCWhy"),
+            ncReportId : r.ncReportId,
+            whyLevel   : index,
+            whyText    : r.whyText,
+            userLogin  : userLogin
+        ])
     }
+    index++
+}
 
     return "success"
 }
 
 if (parameters.approver == 'update') {
 
-    if (parameters.docId || parameters.auditNo ||
-        parameters.process || parameters.department || parameters.auditorName ||
-        parameters.docDate) {
+if (parameters.recNo || parameters.recDate ||
+    parameters.shift || parameters.process || parameters.department ||
+    parameters.auditee || parameters.auditor) {
 
-        def conditions = []
+    def conditions = []
 
-        if (parameters.docId) {
-            conditions << EntityCondition.makeCondition("docId", EntityOperator.LIKE, "%" + parameters.docId + "%")
+    // STRING FILTERS
+    if (parameters.recNo) {
+        conditions << EntityCondition.makeCondition("recNo", EntityOperator.LIKE, "%" + parameters.recNo + "%")
+    }
+    if (parameters.shift) {
+        conditions << EntityCondition.makeCondition("shift", EntityOperator.LIKE, "%" + parameters.shift + "%")
+    }
+    if (parameters.process) {
+        conditions << EntityCondition.makeCondition("process", EntityOperator.LIKE, "%" + parameters.process + "%")
+    }
+    if (parameters.department) {
+        conditions << EntityCondition.makeCondition("department", EntityOperator.LIKE, "%" + parameters.department + "%")
+    }
+    if (parameters.auditee) {
+        conditions << EntityCondition.makeCondition("auditee", EntityOperator.LIKE, "%" + parameters.auditee + "%")
+    }
+    if (parameters.auditor) {
+        conditions << EntityCondition.makeCondition("auditor", EntityOperator.LIKE, "%" + parameters.auditor + "%")
+    }
+
+    // DATE FILTER (recDate)
+    if (parameters.recDate) {
+        try {
+            def sdf = new SimpleDateFormat("yyyy-MM-dd")
+            sdf.setLenient(false)
+            def utilDate = sdf.parse(parameters.recDate.trim())
+            def startTimestamp = new Timestamp(utilDate.getTime())
+
+            Calendar cal = Calendar.getInstance()
+            cal.setTime(utilDate)
+            cal.add(Calendar.DAY_OF_MONTH, 1)
+            def endTimestamp = new Timestamp(cal.getTimeInMillis())
+
+            conditions << EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("recDate", EntityOperator.GREATER_THAN_EQUAL_TO, startTimestamp),
+                    EntityCondition.makeCondition("recDate", EntityOperator.LESS_THAN, endTimestamp)
+            ], EntityOperator.AND)
+
+        } catch (Exception e) {
+            logError("Invalid recDate: ${parameters.recDate} - ${e.message}")
         }
-        if (parameters.auditNo) {
-            conditions << EntityCondition.makeCondition("auditNo", EntityOperator.LIKE, "%" + parameters.auditNo + "%")
-        }
-        if (parameters.process) {
-            conditions << EntityCondition.makeCondition("process", EntityOperator.LIKE, "%" + parameters.process + "%")
-        }
-        if (parameters.department) {
-            conditions << EntityCondition.makeCondition("department", EntityOperator.LIKE, "%" + parameters.department + "%")
-        }
-        if (parameters.auditorName) {
-            conditions << EntityCondition.makeCondition("auditorName", EntityOperator.LIKE, "%" + parameters.auditorName + "%")
-        }
+    }
 
-        // DATE FILTER
-        if (parameters.docDate) {
-            try {
-                def sdf = new SimpleDateFormat("yyyy-MM-dd")
-                sdf.setLenient(false)
-                def utilDate = sdf.parse(parameters.docDate.trim())
-                def startTimestamp = new Timestamp(utilDate.getTime())
+    def condition = conditions ? EntityCondition.makeCondition(conditions, EntityOperator.AND) : null
 
-                Calendar cal = Calendar.getInstance()
-                cal.setTime(utilDate)
-                cal.add(Calendar.DAY_OF_MONTH, 1)
-                def endTimestamp = new Timestamp(cal.getTimeInMillis())
+    // FETCH FROM InternalAuditNCReport
+    def query = from("InternalAuditNCReport")
 
-                conditions << EntityCondition.makeCondition([
-                        EntityCondition.makeCondition("docDate", EntityOperator.GREATER_THAN_EQUAL_TO, startTimestamp),
-                        EntityCondition.makeCondition("docDate", EntityOperator.LESS_THAN, endTimestamp)
-                ], EntityOperator.AND)
+    if (condition != null) query = query.where(condition)
 
-            } catch (Exception e) {
-                logError("Invalid date: ${parameters.docDate} - ${e.message}")
-            }
-        }
+    def list = query.queryList()
+    context.internalAuditNcList = list
 
-        def condition = conditions ? EntityCondition.makeCondition(conditions, EntityOperator.AND) : null
-        def query = from("InternalAuditObservationHeader")
-
-        if (condition != null) query = query.where(condition)
-
-        def list = query.queryList()
-        context.internalAuditNcList = list
-
-        logInfo("Internal Audit Search Result: " + list)
-
-    } else {
+    logInfo("Internal Audit NC Search Result: " + list)
+} else {
         // If no filters → show all
         def list = from("InternalAuditNCReport").queryList()
         context.internalAuditNcList = list

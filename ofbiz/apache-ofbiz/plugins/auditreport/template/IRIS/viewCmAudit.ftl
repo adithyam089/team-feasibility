@@ -295,7 +295,7 @@ function addColumn() {
 
     let newColIndex = headerRow.cells.length;
 
-    // ➤ If column index > 3 → make editable header
+    //  If column index > 3 → make editable header
     let th = document.createElement("th");
 
     if (newColIndex > 3) {
