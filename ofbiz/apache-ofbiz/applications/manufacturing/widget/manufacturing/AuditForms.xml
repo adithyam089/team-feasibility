@@ -89,7 +89,7 @@ under the License.
             </hyperlink>
         </field>
     </grid>
-    <form name="ListWorkOrder" type="list" use-row-submit="true" target="ViewWorkOrder"  title="" list-name="listWorkOrder"
+    <!-- <form name="ListWorkOrder" type="list" use-row-submit="true" target="ViewWorkOrder"  title="" list-name="listWorkOrder"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="">
          <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="display"/>
             <field name="workOrderId" widget-style="buttontext">
@@ -107,7 +107,7 @@ under the License.
             <field name="description" />
             <field name="statusId"></field>
             
-    </form>
+    </form> -->
     <form name="UpdateWorkOrder" type="single" target="ViewWorkOrder" title="" default-map-name="workOrder"
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="WorkOrder" default-field-type="display"/>
@@ -207,5 +207,69 @@ under the License.
         <field name="createdDate" title="Create Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(createdDate)}"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="facilityId" title="${uiLabelMap.ProductFacilityId}"><display/></field>
+    </form>
+     <form name="FindWorkOrder" target="ListWorkOrder" title="" type="single" default-map-name="parameters"
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="find"/>
+        <field name="workOrderId" title="Work Order Id"></field>
+        <field name="workOrderTypeId" title="Work Order Type">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="WorkOrderType" key-field-name="workOrderTypeId"/>
+            </drop-down>
+        </field>
+        <field name="quoteId" title="Quote"><hidden/></field>
+        <field name="customerPo" title="Customer PO Number"></field>
+        <field name="customerPoDate" title="Customer PO Date"></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}">
+            <lookup target-form-name="LookupPartyName"/>
+        </field>
+      <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}"><hidden/></field>
+        <!--<field name="statusId" title="${uiLabelMap.CommonStatus}">
+            <drop-down allow-multiple="true">
+                <entity-options entity-name="StatusItem">
+                    <entity-constraint name="statusTypeId" operator="equals" value="QUOTE_STATUS"/>
+                    <entity-order-by field-name="sequenceId"/>
+                </entity-options>
+            </drop-down>
+        </field> -->
+
+        <field name="workOrderName" title="Work Order Name"></field>
+        <field name="description"><hidden/></field>
+        <field name="project"><hidden/></field>
+        <field name="customerPoDate" ><hidden /></field>
+        <field name="approver" ><hidden /></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
+            <submit button-type="button"/>
+        </field>
+        <field name="noConditionFind"><hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done --></field>
+    </form>
+    <form name="ListWorkOrder" list-name="listIt" target="" title="" type="list"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListWorkOrder">
+          <actions>
+              <service service-name="performFind" result-map="result" result-map-list="listIt">
+                  <field-map field-name="inputFields" from-field="parameters"/>
+                  <field-map field-name="entityName" value="WorkOrderHeader"/>
+                  <field-map field-name="viewIndex" from-field="viewIndex"/>
+                  <field-map field-name="viewSize" from-field="viewSize"/>
+              </service>
+          </actions>
+        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="display"/>
+        <field name="workOrderId" title="Work Order Id" widget-style="buttontext">
+            <hyperlink description="${workOrderId}" target="ViewWorkOrder" also-hidden="false">
+                <parameter param-name="workOrderId"/>
+            </hyperlink>
+        </field>
+        
+        <field name="workOrderTypeId" title="Work Order Type"><display-entity entity-name="WorkOrderType"/></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}"></field>
+        <field name="workOrderName" title="Work Order Name"></field>
+        <field name="description" title="${uiLabelMap.CommonDescription}"><hidden /></field>
+        <field name="workOrderDate" title="Date" ><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(workOrderDate)}"/></field>
+        <field name="statusId" title="${uiLabelMap.CommonStatus}"></field>
+        <field name="approver" ></field>
+        <field name="project" ><hidden /></field>
+        <field name="issueDate" ><hidden /></field>
+        <field name="customerPo" ></field>
+        <field name="customerPoDate" ><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(customerPoDate)}"/></field>
     </form>
 </forms>

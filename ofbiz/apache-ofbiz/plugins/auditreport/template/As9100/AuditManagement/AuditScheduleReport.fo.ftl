@@ -30,90 +30,85 @@
                           <fo:table-row >
                             <fo:table-cell padding="3pt" >
                               <fo:block >
-                                Record No : ${physicalauditCheckListHeader.docId!""}
+                                Record No : ${auditSchedule.docId!""}
                               </fo:block>
                             </fo:table-cell>
                           </fo:table-row>
                         </fo:table-body>
                       </fo:table>
                     </fo:block>
-                   
                 </fo:table-cell>
             </fo:table-row>
     </fo:table-body>
 </fo:table>
+<fo:table  table-layout="fixed" width="100%"  border="1pt solid black" >
+           <fo:table-column column-width="5in"/>
+           <fo:table-column column-width="2.6in"/>
+   <fo:table-body>
+    <fo:table-row height="25pt">
+        <fo:table-cell padding="2pt" display-align="center" border="1pt solid black">
+            <fo:block >
+                IQA No :  ${auditSchedule.iqaNo!""}
+            </fo:block>
+        </fo:table-cell>
+        <fo:table-cell padding="2pt" display-align="center" border="1pt solid black">
+            <fo:block >
+                Schedule Date : ${auditSchedule.scheduleDate!""}
+            </fo:block>
+        </fo:table-cell>
+    </fo:table-row>
+   </fo:table-body>
+</fo:table>
+<#if auditScheduleNotes?has_content>
 
-<#if physicalauditCheckListData?has_content>
-
-<fo:table width="100%" margin-top="10pt" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" space-after="15pt">
+<fo:table width="100%" margin-top="10pt" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" >
   <fo:table-header>
     <fo:table-row>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Description</fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Status </fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Remarks</fo:block></fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Process / Department</fo:block></fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Audit Date </fo:block></fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Time</fo:block></fo:table-cell>
+       <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Auditee Name </fo:block></fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Auditor Name </fo:block></fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Scope of Audit</fo:block></fo:table-cell>
     </fo:table-row>
   </fo:table-header>
   <fo:table-body>
-    <#if physicalauditCheckListData.versionControl?has_content>
-        <fo:table-row>
-            <fo:table-cell border="0.5pt solid black" padding="4pt" number-columns-spanned="3"><fo:block text-align="left"><fo:inline font-weight="bold">Version Control</fo:inline> </fo:block></fo:table-cell>
-        </fo:table-row>
-        <#list physicalauditCheckListData.versionControl as data>
+    <#if auditScheduleNotes?has_content>
+        <#list auditScheduleNotes as data>
             <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.description}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.status}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.remarks}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.department}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditDate}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.time}</fo:block></fo:table-cell>
+                 <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.auditeeName}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditorName}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.scopeAudit}</fo:block></fo:table-cell>
             </fo:table-row>
         </#list>
     </#if>
-    <#if physicalauditCheckListData.baseline?has_content>
-        <fo:table-row>
-            <fo:table-cell border="0.5pt solid black" padding="4pt" number-columns-spanned="3"><fo:block text-align="left"><fo:inline font-weight="bold">Baseline</fo:inline></fo:block></fo:table-cell>
-        </fo:table-row>
-        <#list physicalauditCheckListData.baseline as data>
+  </fo:table-body>
+</fo:table>
+<fo:table width="100%" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" >
+  <fo:table-body>
             <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.description}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.status}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.remarks}</fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" font-weight="bold" number-columns-spanned="2">Acknowledgement:</fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold"></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold">Management Representative:</fo:block></fo:table-cell>
             </fo:table-row>
-        </#list>
-    </#if>
-    <#if physicalauditCheckListData.configurationStatusReporting?has_content>
-        <fo:table-row>
-            <fo:table-cell border="0.5pt solid black" padding="4pt" number-columns-spanned="3"><fo:block text-align="left"><fo:inline font-weight="bold">Configuration Status Reporting</fo:inline></fo:block></fo:table-cell>
-        </fo:table-row>
-        <#list physicalauditCheckListData.configurationStatusReporting as data>
+             <fo:table-row>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" number-columns-spanned="2">${auditSchedule.addtionalDetail!""}</fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">${auditSchedule.additionalPreviewer!""}</fo:block></fo:table-cell>
+            </fo:table-row>
+             <fo:table-row>
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.approveBy!""}</fo:block></fo:table-cell>
+            </fo:table-row>
             <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.description}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.status}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.remarks}</fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" >Prepared By</fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Reviewed By</fo:block></fo:table-cell>
+                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Approved By</fo:block></fo:table-cell>
             </fo:table-row>
-        </#list>
-    </#if>
-    <#if physicalauditCheckListData.labelling?has_content>
-        <fo:table-row>
-            <fo:table-cell border="0.5pt solid black" padding="4pt" number-columns-spanned="3"><fo:block text-align="left"><fo:inline font-weight="bold">Labelling</fo:inline> </fo:block></fo:table-cell>
-        </fo:table-row>
-        <#list physicalauditCheckListData.labelling as data>
-            <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.description}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.status}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.remarks}</fo:block></fo:table-cell>
-            </fo:table-row>
-        </#list>
-    </#if>
-    <#if physicalauditCheckListData.release?has_content>
-        <fo:table-row>
-            <fo:table-cell border="0.5pt solid black" padding="4pt" number-columns-spanned="3"><fo:block text-align="left"><fo:inline font-weight="bold">Releasel</fo:inline> </fo:block></fo:table-cell>
-        </fo:table-row>
-        <#list physicalauditCheckListData.release as data>
-            <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.description}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.status}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.remarks}</fo:block></fo:table-cell>
-            </fo:table-row>
-        </#list>
-    </#if>
   </fo:table-body>
 </fo:table>
 </#if>

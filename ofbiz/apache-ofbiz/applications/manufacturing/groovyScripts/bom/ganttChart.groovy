@@ -135,7 +135,7 @@ machineToWorkEfforts.eachWithIndex { production, i ->
         def productDetails=from('WorkEffortAndProduct').where(['workEffortId':task.workEffortParentId,'workEffortTypeId':"PROD_ORDER_HEADER"]).queryList()
         workorder=from("partyOrder").where('productionRunId',task.workEffortParentId).queryOne()
         if(workorder){
-        partyDetail=from("WorkOrder").where('workOrderNumber',workorder.poNumber).queryOne()
+        partyDetail=from("WorkOrderHeader").where('workOrderId',workorder.poNumber).queryOne()
         }
         taskMap.taskId = task.workEffortId
         taskMap.taskNr = task.workEffortId
@@ -148,7 +148,7 @@ machineToWorkEfforts.eachWithIndex { production, i ->
         taskMap.resource = "${taskMap.plannedHours} "
         
         taskMap.color = productionColorMap[task.workEffortParentId]
-        taskMap.completion = "PO/SO No:${partyDetail.orderNumber?:" "} \\n WorkOrder Number:${partyDetail.workOrderNumber?:" "} \\nProduction Order No:${task.workEffortParentId} \\nProduction Order Name:${proDetails.workEffortName} \\nPart No: ${productDetails.productId} \\nQuantity:${proDetails.quantityToProduce} \\nPart Name: ${productDetails.internalName} \\nRouting Id: ${routingDetails.workEffortIdFrom} \\nRouting Name: ${routingDetails.workEffortName}\\n Routing Task Id: ${task.workEffortId} \\n Routing Task Name:${task.workEffortName} \\nstatus: ${proDetails.currentStatusId?"Scheduled":0}\\n Estimate Setup time: ${task.estimatedSetupMillis?:" "}\\n Estimate Run Time${task.estimatedStartDate} - ${task.estimatedCompletionDate} \\n Actual Setup Time: ${task.actualSetupMillis?:" "} \\n Actual Completion Date: ${task.actualStartDate?:" "}"
+        taskMap.completion = "WorkOrder Number:${partyDetail.workOrderId?:" "} \\nProduction Order No:${task.workEffortParentId} \\nProduction Order Name:${proDetails.workEffortName} \\nPart No: ${productDetails.productId} \\nQuantity:${proDetails.quantityToProduce} \\nPart Name: ${productDetails.internalName} \\nRouting Id: ${routingDetails.workEffortIdFrom} \\nRouting Name: ${routingDetails.workEffortName}\\n Routing Task Id: ${task.workEffortId} \\n Routing Task Name:${task.workEffortName} \\nstatus: ${proDetails.currentStatusId?"Scheduled":0}\\n Estimate Setup time: ${task.estimatedSetupMillis?:" "}\\n Estimate Run Time${task.estimatedStartDate} - ${task.estimatedCompletionDate} \\n Actual Setup Time: ${task.actualSetupMillis?:" "} \\n Actual Completion Date: ${task.actualStartDate?:" "}"
         taskMap.workEffortTypeId = "TASK"
         taskMap.currentStatusId = task.currentStatusId
         taskMap.url = "/workeffort/control/EditWorkEffort?workEffortId=${task.workEffortId}"

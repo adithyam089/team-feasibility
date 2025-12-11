@@ -539,6 +539,25 @@ under the License.
         <response name="error" type="view" value="AuditScheduleReport"/>
     </request-map>
 
+    <request-map uri="AuditPlanSearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="AuditPlanSearch"/>
+        <response name="error" type="view" value="AuditPlanSearch"/>
+    </request-map> 
+    <request-map uri="AuditPlan"><security https="true" auth="true"/><response name="success" type="view" value="AuditPlan"/></request-map>
+    <request-map uri="createAuditPlan">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createAuditPlan"/>
+            <response name="success" type="view" value="AuditPlan"/>
+            <response name="error" type="view" value="AuditPlan"/>
+    </request-map>
+    <request-map uri="ViewAuditPlan"><security https="true" auth="true"/><response name="success" type="view" value="ViewAuditPlanList"/></request-map>
+    <request-map uri="AuditPlanReport">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="AuditPlanReport"/>
+        <response name="error" type="view" value="AuditPlanReport"/>
+    </request-map>
+
     <!--Audit Observation-->
         <request-map uri="AuditObservationSearch">
             <security https="true" auth="true"/>
@@ -711,5 +730,10 @@ under the License.
     <view-map name="CreateCmAuditSheet" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateCmAuditSheet"/>
     <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>
     <view-map name="printCmAuditSheet" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printCmAuditSheet" content-type="application/pdf" encoding="none"/>
+
+    <view-map name="AuditPlanSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#AuditPlanSearch" />
+    <view-map name="AuditPlan" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditPlan" />
+    <view-map name="ViewAuditPlanList" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditPlanList" />
+    <view-map name="AuditPlanReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#AuditPlanReport" content-type="application/pdf" encoding="none"/>
 
 </site-conf>

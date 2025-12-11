@@ -1081,13 +1081,83 @@
             </widgets>
         </section>
     </screen>
-    <screen name="AuditSchedlueReport">
+    <screen name="AuditPlanSearch">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Internal Audit Schedule"/>  
+                 <set field="tabButtonItem" value=""/>
+            </actions>
+            <widgets>
+                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                                <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                                    <decorator-section name="menu-bar">
+                                        <container style="button-bar">
+                                            <link target="AuditPlan" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+                                        </container>
+                                    </decorator-section>
+                                    <decorator-section name="search-options">
+                                        <include-form name="findAuditPlan" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                                    </decorator-section>
+                                    <decorator-section name="search-results">
+                                        <include-form name="ListFindAuditPlan" location="component://AuditReport/widget/AuditReportForms.xml"/>
+                                    </decorator-section>
+                                </decorator-screen>
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="CreateAuditPlan">
+        <section>
+            <actions>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
+                <set field="titleProperty" value="create Audit Plan"/>  
+                 <set field="tabButtonItem" value=""/>
+            </actions>
+            <widgets>
+                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/createAuditPlan.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ViewAuditPlanList">
+        <section>
+            <actions>
+                <set field="titleProperty" value="create Turtle Doc"/>  
+                 <set field="tabButtonItem" value="turtleDiagram"/>
+                 <set field="docId" from-field="parameters.docId"/>
+                <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
+                <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/viewAuditPan.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="AuditPlanReport">
         <section>
                 <actions>
-                    <!--<set field="pageLayoutName" value="simple-landscape"/>-->
+                    <set field="docId" from-field="parameters.docId"/>
+                    <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
+                    <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
                     <set field="qsp" value="qps"/>
                     <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
-                    <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
                 </actions>
                 <widgets>
                     <decorator-screen name="FoReportDecorator" location="component://common/widget/CommonScreens.xml">
@@ -1095,7 +1165,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/As9100/AuditManagement/AuditScheduleReport.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/AuditManagement/AuditPlanReport.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>

@@ -680,5 +680,39 @@
         <field name="addtionalDetail"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
     </form>
+    <form name="ListFindAuditPlan" list-name="listIt" title="" type="list" paginate-target="AuditPlanSearch"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="InternalAuditDepartment"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <field name="docId" title="Document Number" widget-style="buttontext">
+            <hyperlink description="${docId}" target="ViewAuditPlan" also-hidden="false">
+                <parameter param-name="docId" from-field="docId"/>
+            </hyperlink>
+        </field>
+        <field name="departmentName" ><display/></field>
+        <field name="reviewBy" ><display/></field>
+        <field name="preparedBy" ><display/></field>
+        <field name="approveBy" ><display/></field>
+        <field name="departmentId"><hidden /></field>
+    </form>
+    <form name="findAuditPlan" target="AuditPlanSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <field name="docId" title="Document Number" position="1" ><text/></field>
+        <field name="departmentName"><text/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="departmentId"><hidden /></field>
+        <field name="preparedBy"><hidden /></field>
+        <field name="approveBy"><hidden /></field>
+        <field name="reviewBy"><hidden /></field>
+    </form>
 
 </forms>
