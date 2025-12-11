@@ -253,5 +253,58 @@
          invoke="create"
          auth="true">
     <auto-attributes include="all" mode="IN"/>
-</service>                    
+</service> 
+
+<service name="createAuditNC"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"
+         invoke="createAuditNC"
+         auth="true">
+    <description>Create Audit NC Report</description>
+    <attribute name="ncReport" type="java.util.List" mode="IN"/>
+</service>
+
+<service name="updateAuditNC"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"
+         invoke="updateAuditNC"
+         auth="true">
+    <description>Update Audit NC Report</description>
+    <attribute name="ncReport" type="java.util.Map" mode="IN"/>
+</service>
+
+<service name="createNcReport"
+         default-entity-name="InternalAuditNCReport"
+         engine="entity-auto"
+         invoke="create"
+         auth="true">
+    <auto-attributes include="all" mode="IN"/>
+</service>
+
+<service name="updateNcReport"
+         default-entity-name="InternalAuditNCReport"
+         engine="entity-auto"
+         invoke="update"
+         auth="true">
+    <auto-attributes include="pk" mode="IN" optional="false"/>
+    <auto-attributes include="nonpk" mode="IN" optional="true"/>
+</service>
+
+<service name="createNcAuditWhy"
+         default-entity-name="InternalAuditNCWhy"
+         engine="entity-auto"
+         invoke="create"
+         auth="true">
+    <auto-attributes include="all" mode="IN"/>
+</service>
+
+<service name="updateNcAuditWhy"
+         default-entity-name="InternalAuditNCWhy"
+         engine="entity-auto"
+         invoke="update"
+         auth="true">
+    <auto-attributes include="pk" mode="IN" optional="false"/>
+    <auto-attributes include="nonpk" mode="IN" optional="true"/>
+</service>
+
 </services>

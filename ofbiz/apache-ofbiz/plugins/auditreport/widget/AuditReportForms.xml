@@ -680,5 +680,35 @@
         <field name="addtionalDetail"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
     </form>
+    <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <field name="recNo" title="Record Number" widget-style="buttontext">
+            <hyperlink description="${recNo}" target="ViewAuditNcReport">
+                <parameter param-name="recNo"/>
+                <parameter param-name="printDoc" value="done"/>
+            </hyperlink>
+        </field>
+        <field name="recDate"><display/></field>
+        <field name="shift"><display /></field>
+        <field name="process"><display /></field>
+        <field name="department"><display /></field>
+        <field name="auditee" title="Auditee"><display /></field>
+        <field name="auditor"  title="Auditor"><display /></field>
+    </form>
+    <form name="findAuditNc" target="ncreportSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="formatNo" title="Format Number" position="1" ><text/></field>
+        <field name="projectNo" position="1"><text></text></field>
+        <field name="projectName" position="2"><text></text></field>
+        <field name="assemblyName" position="1"><text></text></field>
+        <field name="assemblyNo" position="2"><text></text></field>
+        <field name="auditee" position="1"><text></text></field>
+        <field name="auditor" position="2"><text></text></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="genId"><hidden /></field>
+        <field name="projectManager"><hidden /></field>
+        <field name="date"><hidden /></field>
+    <field name="approver" ><hidden value="update"/></field>
+    </form>
 
 </forms>

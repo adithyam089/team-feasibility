@@ -572,6 +572,40 @@ under the License.
             <response name="error" type="view" value="AuditObservationReport"/>
         </request-map>
 
+    <!-- NC Reports -->
+    <request-map uri="ncreportSearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ncreportSearch"/>
+        <response name="error" type="view" value="ncreportSearch"/>
+    </request-map>
+    <request-map uri="CreateAuditNcReport">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="CreateAuditNcReport"/>
+            <response name="error" type="view" value="CreateAuditNcReport"/>
+    </request-map>
+    <request-map uri="createAuditNC">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createAuditNC"/>
+            <response name="success" type="view" value="CreateAuditNcReport"/>
+            <response name="error" type="view" value="CreateAuditNcReport"/>
+    </request-map>
+    <request-map uri="ViewAuditNcReport">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ViewAuditNcReport"/>
+        <response name="error" type="view" value="ViewAuditNcReport"/>
+    </request-map>
+    <request-map uri="updateAuditNC">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updateAuditNC"/>
+            <response name="success" type="view" value="ViewAuditNcReport"/>
+            <response name="error" type="view" value="ViewAuditNcReport"/>
+    </request-map>
+    <request-map uri="printAuditNcReport">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="printAuditNcReport"/>
+        <response name="error" type="view" value="ViewAuditNcReport"/>
+    </request-map>
+
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -711,5 +745,10 @@ under the License.
     <view-map name="CreateCmAuditSheet" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateCmAuditSheet"/>
     <view-map name="ViewCmAudit" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewCmAudit"/>
     <view-map name="printCmAuditSheet" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printCmAuditSheet" content-type="application/pdf" encoding="none"/>
+
+    <view-map name="ncreportSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ncreportSearch"/>
+    <view-map name="CreateAuditNcReport" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateAuditNcReport"/>
+    <view-map name="ViewAuditNcReport" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#ViewAuditNcReport"/>
+    <view-map name="printAuditNcReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printAuditNcReport" content-type="application/pdf" encoding="none"/>
 
 </site-conf>
