@@ -669,19 +669,57 @@
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="InternalAuditObservationHeader" default-field-type="display"/>
         <field name="docId" title="Document Number" position="1" ><text/></field>
-        <field name="iqaNo" title="IQA Number" position="2"><text></text></field>
-        <field name="scheduleDate" position="1"><date-find  type="date"/></field>
+        <field name="department" position="1"><text/></field>
+        <field name="auditorName" position="1"><text/></field>
+        <field name="auditeeName" position="1"><text/></field>
+        <field name="docDate" position="1"><date-find type="date"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="approver" ><hidden value="update"/></field>
+        <field name="auditNo"><hidden /></field>
         <field name="doctype"><hidden /></field>
         <field name="reviewBy"><hidden /></field>
         <field name="preparedBy"><hidden /></field>
         <field name="approveBy"><hidden /></field>
+        <field name="process"><hidden /></field>
         <field name="addtionalDetail"><hidden /></field>
-        <field name="additionalPreviewer"><hidden /></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
     </form>
-    <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
+    <form name="ListFindAuditPlan" list-name="listIt" title="" type="list" paginate-target="AuditPlanSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="InternalAuditDepartment"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <field name="docId" title="Document Number" widget-style="buttontext">
+            <hyperlink description="${docId}" target="ViewAuditPlan" also-hidden="false">
+                <parameter param-name="docId" from-field="docId"/>
+            </hyperlink>
+        </field>
+        <field name="departmentName" ><display/></field>
+        <field name="reviewBy" ><display/></field>
+        <field name="preparedBy" ><display/></field>
+        <field name="approveBy" ><display/></field>
+        <field name="departmentId"><hidden /></field>
+    </form>
+    <form name="findAuditPlan" target="AuditPlanSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <field name="docId" title="Document Number" position="1" ><text/></field>
+        <field name="departmentName"><text/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="departmentId"><hidden /></field>
+        <field name="preparedBy"><hidden /></field>
+        <field name="approveBy"><hidden /></field>
+        <field name="reviewBy"><hidden /></field>
+        </form>
+    <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
         <field name="recNo" title="Record Number" widget-style="buttontext">
             <hyperlink description="${recNo}" target="ViewAuditNcReport">
                 <parameter param-name="recNo"/>

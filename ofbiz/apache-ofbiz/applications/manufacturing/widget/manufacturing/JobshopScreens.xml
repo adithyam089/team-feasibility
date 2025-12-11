@@ -22,6 +22,9 @@ under the License.
         xmlns="http://ofbiz.apache.org/Widget-Screen" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
     <screen name="CommonJobshopDecorator">
         <section>
+            <actions>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
+            </actions>
             <widgets>
                 <decorator-screen name="CommonManufacturingDecorator" location="${parameters.commonManufacturingDecoratorLocation}">
                     <decorator-section name="body">
@@ -41,6 +44,7 @@ under the License.
                                 <container style="button-bar">
                                     <link target="CreateProductionRun" text="${uiLabelMap.CommonCreate}" style="buttontext"/>
                                 </container>
+                                
                                 <decorator-section-include name="body"/>
                             </widgets>
                         </section>

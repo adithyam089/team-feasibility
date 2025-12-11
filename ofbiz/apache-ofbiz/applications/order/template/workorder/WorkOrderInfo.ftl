@@ -97,7 +97,7 @@
                 </td>
                 <td width="5%">&nbsp;</td>
                 <td valign="top" width="80%">
-                    <a href="<@ofbizUrl>ViewQuote?quoteId=${workorder.quoteId!""}</@ofbizUrl>" class="buttontext">${workorder.quoteId!""}</a>
+                    <a href="<@ofbizUrl controlPath="/ordermgr/control">ViewQuote?quoteId=${workorder.quoteId!""}</@ofbizUrl>" class="buttontext">${workorder.quoteId!""}</a>
                 </td>
             </tr>
 

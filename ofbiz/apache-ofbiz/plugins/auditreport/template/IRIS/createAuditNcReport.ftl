@@ -4,6 +4,32 @@
     --container-max: 1000px;
     --label-w: 150px;
     --gap: 18px;
+        :root{
+            --container-max:1000px;
+            --label-w:150px;
+            --gap:16px;
+        }
+        
+        .container {
+            max-width: var(--container-max);
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .section-title {
+            font-weight: 700;
+            margin-top: 24px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+            color: #333;
+        }
 
     /* color palette */
     --bg: #f6f7fb;
@@ -489,3 +515,7 @@ formData["whyAnalysis"] = whyData;
     xhr.send(payload);
 });
 </script>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 019dd939eec111b95cf8d58076f9d9af549f532e

@@ -282,7 +282,29 @@
         </#list>
           </div>
     </#if>
-
+    <#if traceResult.production?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list traceResult.production as production>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Production</div>
+          <div class="sub-item">
+            <#if production.workEffortId??>
+              <span>${production.workEffortId}</span>
+            </#if>
+            <#if production.createDate??>
+              <span>${production.createDate?string("dd/MM/yyyy")}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl controlPath="/manufacturing/control">ShowProductionRun?productionRunId=${production.workEffortId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>          
+      </div>
+        </#list>
+          </div>
+    </#if>
     <!-- ORDERS -->
     <#if traceResult.orders?has_content>
       <div class="arrow"></div>
@@ -367,7 +389,32 @@
         </#list>
       </div>
 
-
+    <#if traceResult.invoice?has_content>
+        <div class="arrow"></div>
+        <div class="quotes-container">
+          <#list traceResult.invoice as orderdetail>
+        <div class="step-card" onclick="selectStep(this)">
+          <div class="title">Invoice</div>
+            <div class="sub-item">
+              <#if orderdetail.invoiceId??>
+                <span>${orderdetail.invoiceId}</span>
+              </#if>
+              <#if orderdetail.invoiceDate??>
+                <span>${orderdetail.invoiceDate?string("dd/MM/yyyy")}</span>
+              </#if>
+              <#if orderdetail.statusDesc??>
+                <span>${orderdetail.statusDesc}</span>
+              </#if>
+            </div>
+            <a href="<@ofbizUrl controlPath="/accounting/control">invoiceOverview?invoiceId=${orderdetail.invoiceId}</@ofbizUrl>"
+                target="_BLANK"
+                class="pdf-btn">
+                Open this
+            </a>            
+        </div>
+          </#list>
+        </div>
+    </#if>
     <#list traceResult.shipments as shipmentdetail>
     <#if (shipmentdetail.shipmentTypeId?? && shipmentdetail.shipmentTypeId == "SALES_SHIPMENT")>    
     <div class="arrow"></div>

@@ -1,12 +1,5 @@
 
 <style>
-    body {
-        font-family: "Segoe UI", Roboto, sans-serif;
-        background: #f4f6f9;
-        margin: 0;
-        padding: 20px;
-    }
-
     .card {
         background: #ffffff;
         border-radius: 12px;
@@ -362,6 +355,7 @@ const header = {
 
             if (xhr.status === 200) {
                 alert("Internal Audit Observation saved successfully!");
+                window.location.href = "/AuditReport/control/ViewAuditObservation?printDoc=done&docId=" + encodeURIComponent(recordNo);
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");

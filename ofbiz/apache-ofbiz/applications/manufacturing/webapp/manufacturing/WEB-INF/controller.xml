@@ -983,7 +983,7 @@ under the License.
     <view-map name="ManufacturingReports" type="screen" page="component://manufacturing/widget/manufacturing/ReportScreens.xml#ManufacturingReports"/>
     <view-map name="productionCard" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#productionPlantDocumentation"/>
     <view-map name="ListWorkOrder" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#WorkOrder"/>
-    <view-map name="workorder" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#WorkOrders"/>
+    <view-map name="workorder" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#ViewWorkOrder"/>
     <view-map name="productionSelection" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#productionSelection"/>
     <view-map name="GanttChart" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#GanttChart"/>
 

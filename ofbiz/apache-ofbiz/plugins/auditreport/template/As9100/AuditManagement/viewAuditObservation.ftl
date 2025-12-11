@@ -1,23 +1,6 @@
 
 <style>
-    .screenlet {
-        max-width: 1100px;
-        margin: auto;
-        background: #ffffff;
-        border-radius: 10px;
-        padding: 20px;
-        font-family: "Segoe UI", Roboto, sans-serif;
-    }
-
-    .screenlet-title-bar h3 {
-        margin: 0;
-        font-size: 24px;
-        font-weight: 600;
-        text-align: center;
-        padding: 10px 0;
-        border-bottom: 2px solid #ececec;
-    }
-
+ 
     .card {
         background: #fafafa;
         padding: 20px;
