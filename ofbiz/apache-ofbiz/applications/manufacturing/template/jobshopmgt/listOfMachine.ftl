@@ -95,8 +95,8 @@
                 </td>
                 <td>
                     <select class="select-field" name="include_${job.subContractId}">
-                        <#if job.priority?has_content>
-                            <#if job.priority == "Y">
+                        <#if job.statusId?has_content>
+                            <#if job.statusId == "Y">
                                 <option value="${job.statusId}">Yes</option>
                                 <option value="N">No</option>
                                 <#elseif job.priority == "N">
