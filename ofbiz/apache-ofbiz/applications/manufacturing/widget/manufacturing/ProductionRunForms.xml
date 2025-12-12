@@ -79,11 +79,7 @@ under the License.
             <text size="50"/>
         </field>
         <field name="userChoiceConfirmed" title="Select the production subcontract option">
-            <drop-down allow-empty="false">
-                <option key="single" description="Only the delayed process"/>
-                <option key="partial" description="Remaining processes"/>
-                <option key="entire" description="Entire production"/>
-            </drop-down>
+            <hidden value="single"/>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" event="onClick" action="javascript:collectRoutingSelections();"> <submit/></field>
     </form>

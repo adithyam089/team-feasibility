@@ -246,7 +246,7 @@
 
     <!-- SIGNATURE SECTION -->
     <div class="card">
-        <div class="card-title">Approvals</div>
+        <div class="card-title">Approvals </div>
 
         <div class="form-row">
             <div class="form-group">

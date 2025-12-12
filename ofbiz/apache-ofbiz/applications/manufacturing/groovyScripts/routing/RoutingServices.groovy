@@ -32,12 +32,10 @@ def getProductRouting() {
 
     // If applicableDate has been passed use the value with all filter-by-date calls
     Timestamp filterDate = parameters.applicableDate ?: UtilDateTime.nowTimestamp()
-    Debug.logInfo("Time: " + filterDate, "RoutingServices")
     GenericValue routingGS = null
     GenericValue routing = null
     List tasks = null
     Map lookupRouting = [productId: parameters.productId, workEffortGoodStdTypeId: "ROU_PROD_TEMPLATE"]
-    Debug.logInfo("Lookup Routing Criteria: " + JsonOutput.toJson(lookupRouting), "RoutingServices")
     // If a workEffortId has been passed, use it to look up the desired routing
     if (parameters.workEffortId) {
         lookupRouting.workEffortId = parameters.workEffortId
@@ -109,7 +107,6 @@ def getProductRouting() {
                 .filterByDate()
                 .queryList()
     }
-    Debug.logInfo("Tasks Found: " + tasks, "RoutingServices")
     
     result.routing = routing
     result.tasks = tasks

@@ -22,7 +22,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -360,6 +359,12 @@ public class ProductionRunServices {
                         startDate, totalTime);
                 Long estimateTime = null;
                 String machineId = routingTask.getString("fixedAssetId");
+                String purposeTypeId = routingTask.getString("workEffortPurposeTypeId");
+                if (UtilValidate.isNotEmpty(purposeTypeId)) {
+                    if ("ROU_SUBCONTRACTING".equals(purposeTypeId)) {
+                        machineId = "";
+                    }
+                }
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
                             UtilMisc.toList(
@@ -372,6 +377,8 @@ public class ProductionRunServices {
                                     EntityCondition.makeCondition("routingTaskName",
                                             EntityOperator.EQUALS, routingTask.get("workEffortName"))),
                             EntityOperator.AND);
+                    Debug.logInfo("sequence" + routingTaskAssoc.get("sequenceNum"), MODULE);
+                    Debug.logInfo("subContractData" + routingTask.get("workEffortName"), MODULE);
                     GenericValue subContractData = null;
                     try {
                         subContractData = EntityQuery.use(delegator)
@@ -395,48 +402,47 @@ public class ProductionRunServices {
 
                     Timestamp machineFreeFrom = startDate;
                     Timestamp machineFreeTill = null;
+                    Timestamp machineFreeStart = null;
+                    Timestamp machineFreeEnd = null;
 
                     if (UtilValidate.isNotEmpty(machineReservations)) {
-                        final Timestamp finalEndDate = endDate;
-                        GenericValue latestRes = machineReservations.stream()
-                                .filter(res -> ((Timestamp) res.get("reservedEndDate")).before(finalEndDate))
-                                .max(Comparator.comparing(res -> (Timestamp) res.get("reservedEndDate")))
-                                .orElse(null);
-                        if (latestRes != null) {
-                            machineFreeFrom = (Timestamp) latestRes.get("reservedEndDate");
-                            machineFreeTill = machineFreeFrom;
+                        // final Timestamp finalEndDate = endDate;
+                        // GenericValue latestRes = machineReservations.stream()
+                        //         .filter(res -> ((Timestamp) res.get("reservedEndDate")).before(finalEndDate))
+                        //         .max(Comparator.comparing(res -> (Timestamp) res.get("reservedEndDate")))
+                        //         .orElse(null);
+                        // if (latestRes != null) {
+                        //     machineFreeFrom = (Timestamp) latestRes.get("reservedEndDate");
+                        //     machineFreeTill = machineFreeFrom;
+                        // }
+                        Timestamp[] machineDate = ProductionRunHelper.machineReservationTime(
+                                            delegator,
+                                            machineId,
+                                            startDate,
+                                            endDate,
+                                            totalTime,
+                                            routingTask);
+                        Debug.logInfo("Tested" + machineDate, MODULE);
+                        machineFreeStart = machineDate[0];
+                        machineFreeEnd = machineDate[1];
+                        if (!(machineFreeStart.equals(machineFreeFrom))) {
+                            machineFreeFrom = machineFreeStart;
+                            machineFreeTill = machineFreeStart;
                         }
                     }
                     String subContractOpt;
-                    Debug.logInfo("Machine run inside" + machineFreeFrom, MODULE);
                     if (machineFreeTill == null) {
-                        // Machine is fully free at the desired time
                         Debug.logInfo("Machine " + machineId + " is available at " + startDate, MODULE);
                     } else {
                         // Compare requested vs available time
-                        if (machineFreeFrom.after(startDate) && !userConfirmed) {
-                            // Machine busy longer → suggest subcontract or alternate
-                            Debug.logInfo("Machine run inside", MODULE);
-                            Debug.logInfo("Machine run" + thresHoldDays, MODULE);
+                        if (userConfirmed.equals(false)) {
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
-                            long diffDays = TimeUnit.MILLISECONDS.toDays(diffMillis);
+                            long diffDays = TimeUnit.MILLISECONDS.toHours(diffMillis);
                             if (thresHoldDays == null) {
-                                thresHoldDays = BigDecimal.ZERO;
-                            }
-                            if (subContractData != null) {
-                                subContractOpt = subContractData.getString("statusId");
-                                if (subContractOpt == null) {
-                                    subContractOpt = "N";
-                                }
-                            } else {
-                                subContractOpt = "N";
+                                thresHoldDays = BigDecimal.ONE;
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
-                            Debug.logInfo("Machine run inside" + subContractOpt, MODULE);
-                            if (subContractOpt.equals("Y")) {
-                                conditionThresHold = false;
-                            }
-                            if (subContractOpt.equals("N")) {
+                            if (subContractData != null) {
                                 conditionThresHold = false;
                             }
                             if (conditionThresHold) {
@@ -474,7 +480,7 @@ public class ProductionRunServices {
                                         "machineId", machineId,
                                         "availableFrom", machineFreeFrom,
                                         "suggestion", "SUBCONTRACT",
-                                        "message", "<br/>" + productDetail.getString("internalName") + " - Process "
+                                        "message", "<br/>" + productDetail.getString("internalName") + "- Process "
                                                     + routingTask.get("workEffortName")
                                                      + " Sequence -" + routingTaskAssoc.get("sequenceNum")
                                                        + " .Machine " + machineId + " has busy until " + machineFreeFrom
@@ -503,117 +509,33 @@ public class ProductionRunServices {
                                             totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub" + adjustedEnd, MODULE);
-                                    try {
-                                        subContractData.remove();
-                                    } catch (GenericEntityException e) {
-                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
-                                    }
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
                                 } else {
-                                    boolean available = false;
-                                    Timestamp adjustedStart = startDate;
-                                    Timestamp adjustedEnd = endDate;
-                                    Debug.logInfo("Sub contract machine", MODULE);
-                                    while (!available) {
-                                        EntityCondition cond = EntityCondition.makeCondition(
-                                                UtilMisc.toList(
-                                                        EntityCondition.makeCondition("fixedAssetId", machineId),
-                                                        EntityCondition.makeCondition("reservedEndDate",
-                                                                EntityOperator.GREATER_THAN, adjustedStart),
-                                                        EntityCondition.makeCondition("reservedStartDate",
-                                                                EntityOperator.LESS_THAN, adjustedEnd)),
-                                                EntityOperator.AND);
-                                        List<GenericValue> overlappingReservations = null;
-                                        try {
-                                            overlappingReservations = EntityQuery.use(delegator)
-                                                    .from("MachineReservation")
-                                                    .where(cond)
-                                                    .queryList();
-                                        } catch (GenericEntityException e) {
-                                            Debug.logError(e, MODULE);
-                                        }
-                                        if (UtilValidate.isEmpty(overlappingReservations)) {
-                                            available = true;
-                                        } else {
-                                            Timestamp latestEnd = overlappingReservations.stream()
-                                                    .map(res -> (Timestamp) res.get("reservedEndDate"))
-                                                    .max(Timestamp::compareTo)
-                                                    .orElse(adjustedEnd);
-                                            Debug.logInfo("total time " + totalTime, MODULE);
-                                            Debug.logInfo("endDate (before adjust): " + adjustedEnd, MODULE);
-
-                                            adjustedStart = new Timestamp(latestEnd.getTime());
-                                            adjustedEnd = TechDataServices.addForward(
-                                                    TechDataServices.getTechDataCalendar(routingTask),
-                                                    adjustedStart,
-                                                    totalTime);
-                                        }
-                                    }
-                                    startDate = adjustedStart;
-                                    endDate = adjustedEnd;
-                                    if (subContractData != null) {
-                                        try {
-                                            subContractData.remove();
-                                        } catch (GenericEntityException e) {
-                                            Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
-                                        }
-                                    }
+                                    Timestamp[] machineDate = ProductionRunHelper.machineReservationTime(
+                                                    delegator,
+                                                    machineId,
+                                                    startDate,
+                                                    endDate,
+                                                    totalTime,
+                                                    routingTask);
+                                    startDate = machineDate[0];
+                                    endDate = machineDate[1];
                                 }
                             }
-                        } else if (machineFreeFrom.after(startDate) && userConfirmed) {
-                            boolean available = false;
-                            Timestamp adjustedStart = startDate;
-                            Timestamp adjustedEnd = endDate;
-
-                            while (!available) {
-                                EntityCondition cond = EntityCondition.makeCondition(
-                                        UtilMisc.toList(
-                                                EntityCondition.makeCondition("fixedAssetId", machineId),
-                                                EntityCondition.makeCondition("reservedEndDate",
-                                                        EntityOperator.GREATER_THAN, adjustedStart),
-                                                EntityCondition.makeCondition("reservedStartDate",
-                                                        EntityOperator.LESS_THAN, adjustedEnd)),
-                                        EntityOperator.AND);
-
-                                List<GenericValue> overlappingReservations = null;
-                                try {
-                                    overlappingReservations = EntityQuery.use(delegator)
-                                            .from("MachineReservation")
-                                            .where(cond)
-                                            .queryList();
-                                } catch (GenericEntityException e) {
-                                    Debug.logError(e, MODULE);
-                                }
-
-                                if (UtilValidate.isEmpty(overlappingReservations)) {
-                                    available = true;
-                                } else {
-                                    Timestamp latestEnd = overlappingReservations.stream()
-                                            .map(res -> (Timestamp) res.get("reservedEndDate"))
-                                            .max(Timestamp::compareTo)
-                                            .orElse(adjustedEnd);
-
-                                    Debug.logInfo("total time " + totalTime, MODULE);
-                                    Debug.logInfo("endDate (before adjust): " + adjustedEnd, MODULE);
-
-                                    adjustedStart = new Timestamp(latestEnd.getTime());
-                                    adjustedEnd = TechDataServices.addForward(
-                                            TechDataServices.getTechDataCalendar(routingTask),
-                                            adjustedStart,
-                                            totalTime);
-
-                                    Debug.logInfo("endDate (after adjust): " + adjustedEnd, MODULE);
-                                }
-                            }
-
-                            startDate = adjustedStart;
-                            endDate = adjustedEnd;
+                        } else if (userConfirmed.equals(true)) {
+                            Timestamp[] machineDate = ProductionRunHelper.machineReservationTime(
+                                            delegator,
+                                            machineId,
+                                            startDate,
+                                            endDate,
+                                            totalTime,
+                                            routingTask);
+                            startDate = machineDate[0];
+                            endDate = machineDate[1];
                         }
                     }
-                    Debug.logInfo("endDate (final): " + endDate, MODULE);
                     if (!"Sub_Contract".equals(machineId)) {
-                        Debug.logInfo("endDate (final) aad the reservation", MODULE);
                         String reservationId = delegator.getNextSeqId("MachineReservation");
                         GenericValue reservation = delegator.makeValue("MachineReservation");
                         reservation.set("reservationId", reservationId);
@@ -762,18 +684,14 @@ public class ProductionRunServices {
                 }
                 first = false;
                 startDate = endDate;
-                Debug.logInfo("endDate" + startDate, MODULE);
                 if (deliveryDate != null && startDate.after(deliveryDate)) {
                     String message = "Production schedule exceeds delivery date (" + deliveryDate
                             + "). Sub Contracting or Over Time is recommended."
                             + "Since the Delivery Date is" + deliveryDate;
-                    Debug.logError(message, MODULE);
                     return ServiceUtil.returnError(message);
                 }
             }
         }
-        Debug.logInfo("reservation" + machineConflicts, MODULE);
-        Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
             StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:<br/>");
             for (Map<String, Object> conflict : machineConflicts) {
@@ -813,7 +731,6 @@ public class ProductionRunServices {
                         "productionRunId", productionRunId), locale));
         return result;
     }
-
     /**
      * Make a copy of the party assignments that were defined on the template
      * routing task to the new production run task.
@@ -4047,10 +3964,7 @@ public class ProductionRunServices {
         } catch (Exception e) {
             Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
         }
-        Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
-        Debug.logInfo("WorkEffort" + reservations, MODULE);
         if (UtilValidate.isNotEmpty(reservations)) {
-            Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;
@@ -4086,6 +4000,21 @@ public class ProductionRunServices {
                     .append(routingTask)
                     .append("<br/>");
                 count++;
+            }
+            List<GenericValue> list = null;
+            try {
+                list = EntityQuery.use(delegator)
+                        .from("SubcontractDetector")
+                        .queryList();
+            } catch (GenericEntityException e) {
+                Debug.logError(e, MODULE);
+            }
+            for (GenericValue det : list) {
+                try {
+                    det.remove();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
+                }
             }
             Debug.logInfo("Message:" + message, MODULE);
             if (UtilValidate.isNotEmpty(message)) {
