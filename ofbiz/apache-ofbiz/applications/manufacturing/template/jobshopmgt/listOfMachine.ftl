@@ -105,8 +105,8 @@
                                 <#else>
                                 <option value="Y">Yes</option>
                                 <option value="N">No</option>
-                            <#/if>
-                        <#/if>
+                            </#if>
+                        </#if>
                     </select>
                 </td>
             </tr>
