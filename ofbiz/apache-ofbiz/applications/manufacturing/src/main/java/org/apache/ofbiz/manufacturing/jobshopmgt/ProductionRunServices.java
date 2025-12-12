@@ -509,11 +509,6 @@ public class ProductionRunServices {
                                             totalTime);
                                     machineId = "Sub_Contract";
                                     Debug.logInfo("Go for Sub" + adjustedEnd, MODULE);
-                                    try {
-                                        subContractData.remove();
-                                    } catch (GenericEntityException e) {
-                                        Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
-                                    }
                                     startDate = adjustedStart;
                                     endDate = adjustedEnd;
                                 } else {
@@ -526,13 +521,6 @@ public class ProductionRunServices {
                                                     routingTask);
                                     startDate = machineDate[0];
                                     endDate = machineDate[1];
-                                    if (subContractData != null) {
-                                        try {
-                                            subContractData.remove();
-                                        } catch (GenericEntityException e) {
-                                            Debug.logError(e, "Error deleting SubcontractDetector record", MODULE);
-                                        }
-                                    }
                                 }
                             }
                         } else if (userConfirmed.equals(true)) {
@@ -4012,6 +4000,21 @@ public class ProductionRunServices {
                     .append(routingTask)
                     .append("<br/>");
                 count++;
+            }
+            List<GenericValue> list = null;
+            try {
+                list = EntityQuery.use(delegator)
+                        .from("SubContractDetector")
+                        .queryList();
+            } catch (GenericEntityException e) {
+                Debug.logError(e, MODULE);
+            }
+            for (GenericValue det : list) {
+                try {
+                    det.remove();
+                } catch (GenericEntityException e) {
+                    Debug.logError(e, MODULE);
+                }
             }
             Debug.logInfo("Message:" + message, MODULE);
             if (UtilValidate.isNotEmpty(message)) {
