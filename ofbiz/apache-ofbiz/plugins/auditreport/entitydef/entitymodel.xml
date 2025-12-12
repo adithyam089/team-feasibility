@@ -646,8 +646,8 @@
         title="Internal Audit Plan">
         <field name="planId" type="id" />
         <field name="departmentId" type="id" />
-        <field name="year" type="numeric" />
-        <field name="month" type="numeric" />
+        <field name="planYear" type="numeric" />
+        <field name="planMonth" type="numeric" />
         <field name="plannedDate" type="date" />
         <prim-key field="planId" />
         <relation type="one" fk-name="IP_PLAN" rel-entity-name="InternalAuditDepartment">

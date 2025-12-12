@@ -221,6 +221,14 @@
     <description>Create Audit Report</description>
     <attribute name="auditPayload" type="java.util.Map" mode="IN"/>
 </service>
+<service name="createAuditPlan"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"
+        invoke="createAuditPlan"
+        auth="true">
+    <description>Create Audit Report</description>
+    <attribute name="auditPayload" type="java.util.Map" mode="IN"/>
+</service>
 <service name="updateInternalAudit"
          engine="groovy"
          location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"

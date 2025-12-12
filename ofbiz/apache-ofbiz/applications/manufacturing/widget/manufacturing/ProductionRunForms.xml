@@ -215,7 +215,7 @@ under the License.
     </form>
 
      <form name="ViewListProductionRunRoutingTasks" type="list" title="" list-name="productionRunRoutingTasks"
-         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+          odd-row-style="${groovy: (fixedAssetId == 'SubContract') ? 'highlight-subcontract' : '' }" default-table-style="basic-table hover-bar">
          <row-actions>
              <set field="estimatedTotalMilliSeconds" value="${groovy:estimatedMilliSeconds * quantity}"  type="BigDecimal"/>
          </row-actions>
@@ -395,7 +395,7 @@ under the License.
     </form>
 
     <form name="ListProductionRunDeclRoutingTasks" type="list" target="ProductionRunDeclaration" title="" list-name="productionRunRoutingTasks"
-        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+         default-table-style="basic-table hover-bar" even-row-style="${groovy: (fixedAssetId != null &amp;&amp; fixedAssetId == 'Sub_Contract') ? 'highlight-subcontract' : '' }" odd-row-style="${groovy: (fixedAssetId != null &amp;&amp; fixedAssetId == 'Sub_Contract') ? 'highlight-subcontract' : 'alternate-row' }">
         <field name="actionForm"><hidden value="EditRoutingTask"/></field>
         <field name="productionRunId"><hidden value="${workEffortParentId}"/></field>
         <field name="routingTaskId"><hidden value="${workEffortId}"/></field>

@@ -279,36 +279,35 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 management:management,
                 acknowledge:acknowledge,
             };
-    sections.forEach(section => {
-        const title = section.querySelector(".card-title").innerText.trim();
-        const rows = section.querySelectorAll("tbody tr");
+     const tbody = document.getElementById("tableBody");
+    const auditData = [];
 
-        let targetArray = null;
+    const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const rows = Array.from(tbody.querySelectorAll("tr"));
 
-        targetArray = result.versionControl;
-        if (!targetArray) return;
+    for (let i = 0; i < rows.length; i += 2) { // Planned + Actual rows
+        const deptCell = rows[i].querySelector("td[rowspan='2']");
+        if (!deptCell) continue;
 
-        rows.forEach(row => {
-            const process = row.querySelector("td:nth-child(1) div").innerText.trim();
-            const auditDate = row.querySelector("td:nth-child(2) div").innerText.trim();
-            const auditTime = row.querySelector("td:nth-child(3) div").innerText.trim();
-            const AuditName = row.querySelector("td:nth-child(4) div").innerText.trim();
-            const AuditeeName = row.querySelector("td:nth-child(5) div").innerText.trim();
-            const scope = row.querySelector("td:nth-child(6) div").innerText.trim();
-            if (process === "" || auditDate === ""||  auditTime === "") {
-                return;
-            }
-            targetArray.push({
-                process: process,
-                auditDate: auditDate,
-                auditTime: auditTime,
-                auditName: AuditName,
-                auditeeName: AuditeeName,
-                scope: scope
-            });
+        const department = deptCell.innerText.trim();
+
+        const plannedCells = rows[i].querySelectorAll("td:not([rowspan])");
+        const actualCells = rows[i+1]?.querySelectorAll("td:not([rowspan])");
+
+        if (!plannedCells || !actualCells) continue;
+
+        const months = monthNames.map((month, idx) => ({
+            month: month,
+            planned: plannedCells[idx+1]?.querySelector("input")?.value || "",
+            actual: actualCells[idx+1]?.querySelector("input")?.value || ""
+        }));
+
+        auditData.push({
+            department: department,
+            months: months
         });
-    });
-    console.log(result)
+    }
+    console.log(auditData)
     const payload = JSON.stringify({ auditScheduleList : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);

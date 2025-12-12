@@ -1146,7 +1146,7 @@
     <screen name="CreateAuditPlan">
         <section>
             <actions>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditPlan.js" global="true"/>
                 <set field="titleProperty" value="create Audit Plan"/>  
                  <set field="tabButtonItem" value=""/>
             </actions>
@@ -1167,14 +1167,13 @@
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="turtleDiagram"/>
                  <set field="docId" from-field="parameters.docId"/>
-                <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
-                <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/Auditplan.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/viewAuditPan.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/viewAuditPlan.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -1241,7 +1240,6 @@
     <screen name="CreateAuditObservation">
         <section>
             <actions>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
                 <set field="titleProperty" value="Create Audit Observation"/>  
                  <set field="tabButtonItem" value="audit"/>
             </actions>
