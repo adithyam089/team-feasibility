@@ -1,277 +1,324 @@
 <#-- InternalAuditNCReportView.ftl -->
 
 <style>
+/* Root Variables */
 :root {
-    --container-max: 1000px;
-    --label-w: 150px;
-    --gap: 18px;
-
-    /* color palette */
-    --bg: #f6f7fb;
+    --primary: #1e3a8a;
+    --primary-dark: #1e3a8a;
     --surface: #ffffff;
-    --text: #1f2937;
-    --subtext: #4b5563;
+    --background: #f8fafc;
     --border: #e5e7eb;
-    --primary: #2563eb;
-    --primary-dark: #1e4fc4;
-    --warning: #facc15;
+    --text: #1f2937;
+    --subtext: #6b7280;
+    --label-w: 150px;
+    --gap: 20px;
+    --radius: 14px;
+    --card-radius: 18px;
+    --transition: 0.25s ease;
+    --shadow-soft: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-hover: 0 6px 20px rgba(0,0,0,0.10);
 }
 
-/* Global */
-body {
-    font-family: "Inter", Arial, sans-serif;
-    background: var(--bg);
-    margin: 0;
-    padding: 24px;
-    color: var(--text);
-}
-
-.container {
-    max-width: var(--container-max);
+/* Container */
+.app-container {
+    max-width: 1200px;
     margin: auto;
+    padding: 24px;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    background: linear-gradient(135deg, #1e3a8a, #1e3a8a);
+    padding: 18px 10px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.app-header h2 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Form Wrapper */
+.form-wrapper {
     background: var(--surface);
     padding: 32px;
-    border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
-    animation: fadeIn 0.3s ease;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 0.4s ease;
 }
 
-/* Title */
-h2 {
-    text-align: center;
-    margin-bottom: 24px;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text);
+/* Card */
+.card {
+    background: #fff;
+    padding: 26px 32px;
+    margin-bottom: 26px;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
 }
 
-/* Section Title */
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Section Titles */
 .section-title {
+    font-size: 17px;
     font-weight: 700;
-    font-size: 18px;
-    margin-top: 28px;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--border);
-    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Layout */
+/* Grid */
 .grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: var(--gap);
-    margin-top: 14px;
 }
 
-.inline-row {
-    display: flex;
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: var(--gap);
-    align-items: flex-end;
-    margin-bottom: 20px;
 }
 
-.field { flex: 1; }
-
-/* Field Rows */
-.field-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.field-row label {
-    width: var(--label-w);
-    margin: 0;
+/* Labels */
+label {
     font-weight: 600;
+    font-size: 14px;
     color: var(--subtext);
+    margin-bottom: 6px;
 }
 
 /* Inputs */
-input, textarea, select {
+input, select, textarea {
     padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #fff;
     font-size: 15px;
-    color: var(--text);
-    transition: all 0.2s ease;
-    width: 100%;
-    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    transition: var(--transition);
 }
 
 input:focus, textarea:focus, select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(0,120,255,0.20);
     outline: none;
 }
 
-textarea {
-    height: 120px;
-    resize: vertical;
-}
-
-/* Compact inputs in grid */
-.grid .field-row input,
-.grid .field-row select,
-.grid .field-row textarea {
-    width: calc(100% - var(--label-w) - 14px);
-}
-
-/* Why rows */
-.why-box {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 12px;
-}
-
-.why-item {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
 /* Buttons */
-.btn-submit {
-    margin-top: 30px;
-    padding: 14px 20px;
-    background: var(--primary);
-    color: #fff;
-    border: none;
+button, .btn-submit {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 17px;
-    font-weight: 600;
-    width: 100%;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
-    transition: background 0.2s ease, transform 0.2s ease;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-submit {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0,120,255,0.25);
 }
 
 .btn-submit:hover {
     background: var(--primary-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
+/* Add Row Btn */
 .btn-add-row {
-    background: var(--warning);
-    border: none;
-    padding: 8px 12px;
-    margin-left: 12px;
-    cursor: pointer;
+    background: #1e3a8a;
+    color: white;
+    padding: 8px 14px;
     border-radius: 8px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    transition: 0.2s ease;
 }
 
 .btn-add-row:hover {
-    background: #eab308;
+    background: #1e3a8a;
 }
+
+/* ---------------- Inline Label + Input ---------------- */
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    width: var(--label-w);
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* Make inputs fill the remaining space */
+.form-group input,
+.form-group select {
+    flex: 1;
+    width: 100%;
+}
+
+/* ---------------- Larger Textarea ---------------- */
+.form-group textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 80px;        /* larger textarea */
+    padding: 14px 16px;
+    font-size: 15px;
+}
+
+/* Override for sections where you used &nbsp label */
+.form-group label[style*="&nbsp"] {
+    width: var(--label-w);
+}
+
+/* WHY Rows */
+.why-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.why-item {
+    display: flex;
+}
+
+.why-item input {
+    flex: 1;
+}
+
 
 /* Responsive */
 @media (max-width: 800px) {
+    .section-title {
+        font-size: 16px;
+    }
+    .card {
+        padding: 22px;
+    }
     .grid {
         grid-template-columns: 1fr;
     }
-    .field-row label {
-        width: 130px;
-    }
-    .inline-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
 }
 
-/* Subtle fade animation */
+/* Fade Animation */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-</style>
 
-<div class="container">
-    <h2>Internal Audit NC Report </h2>
+    </style>
+
+<div class="app-container">
+    <header class="app-header" >
+    <h2 style="color:white">Internal Audit NC Report Form</h2>
+    </header>  
+
     <input type="hidden" class="ncReportId" value="${ncReportHeader.ncReportId!""}" />
-    <!-- Rec No / Date / Shift -->
-    <div class="inline-row">
-        <div class="field-row">
+    <main class="form-wrapper">
+
+    <section class="card">    
+    <div class="grid">
+        <div class="form-group">
             <label>Rec No</label>
             <input id="recNo" readonly value="${ncReportHeader.recNo!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Date</label>
             <input type="date" id="recDate" readonly value="${(ncReportHeader.recDate?string('yyyy-MM-dd'))!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Shift</label>
             <input  id="shift" readonly value="${ncReportHeader.shift!}"/>
         </div>
     </div>
+    </section>
 
-    <!-- grid 2col -->
+    <section class="card"> 
     <div class="grid">
-        <div class="field-row">
+        <div class="form-group">
             <label>Process</label>
             <input id="process" readonly value="${ncReportHeader.process!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Department</label>
             <input id="department" readonly value="${ncReportHeader.department!}"/>
         </div>
 
-        <div class="field-row">
+        <div class="form-group">
             <label>Clause No</label>
             <input id="clause" readonly value="${ncReportHeader.clause!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Auditor</label>
             <input id="auditor" readonly value="${ncReportHeader.auditor!}"/>
         </div>
 
-        <div class="field-row">
+        <div class="form-group">
             <label>Auditee</label>
             <input id="auditee" readonly value="${ncReportHeader.auditee!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Criticality</label>
             <input id="criticality" readonly value="${ncReportHeader.criticality!}"/>
         </div>
     </div>
+    </section>
 
-    <!-- Section -->
+        <section class="card">
     <div class="section-title">Section & Requirement</div>
-    <div class="field-row"><textarea id="section" readonly>${ncReportHeader.section!}</textarea></div>
+    <div class="form-group"><textarea id="section" readonly>${ncReportHeader.section!}</textarea></div>
+        </section>
 
-    <!-- Audit Finding -->
+        <section class="card">
     <div class="section-title">Audit Finding</div>
-    <div class="field-row"><textarea id="auditFinding" readonly>${ncReportHeader.auditFinding!}</textarea></div>
+    <div class="form-group"><textarea id="auditFinding" readonly>${ncReportHeader.auditFinding!}</textarea></div>
+        </section>
 
-    <!-- Immediate Action -->
+        <section class="card">
     <div class="section-title">Immediate Disposition</div>
-    <div class="grid">
-        <div class="field-row">
+    <div class="grid-2">
+        <div class="form-group">
             <label>Action</label>
             <input id="immediateAction" readonly value="${ncReportHeader.immediateAction!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Who</label>
             <input id="immediateWho" readonly value="${ncReportHeader.immediateWho!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Target Date</label>
             <input type="date" id="immediateTargetDate" readonly value="${(ncReportHeader.immediateTargetDate?string('yyyy-MM-dd'))!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Completion</label>
             <input type="date" id="immediateCompletionDate" readonly value="${(ncReportHeader.immediateCompletionDate?string('yyyy-MM-dd'))!}"/>
         </div>
     </div>
+        </section>
 
-    <!-- WHY Analysis -->
+        <section class="card">
     <div class="section-title">Root Cause – 5 WHY Analysis</div>
     <div id="whyBox"> 
     <#list whyAnalysis as why>
-        <div class="field-row" style="margin-top:10px;">
+        <div class="form-group" style="margin-top:10px;">
             <input type="hidden" class="whyId" value="${why.whyId!""}" />
             <input type="hidden" class="ncReportId" value="${why.ncReportId!""}" />        
             <label>${why.whyLevel} WHY</label>
@@ -279,75 +326,79 @@ textarea {
         </div>
     </#list>
     </div>
+        </section>
 
-    <!-- Corrective -->
+        <section class="card">
     <div class="section-title">Corrective Action</div>
-    <div class="grid">
-        <div class="field-row">
+    <div class="grid-2">
+        <div class="form-group">
             <label>Corrective Action</label>
             <input id="correctiveAction" readonly value="${ncReportHeader.correctiveAction!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Who</label>
             <input id="correctiveWho" readonly value="${ncReportHeader.correctiveWho!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Target Date</label>
             <input type="date" id="correctiveTargetDate" readonly value="${(ncReportHeader.correctiveTargetDate?string('yyyy-MM-dd'))!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Completion</label>
             <input type="date" id="correctiveCompletionDate" readonly value="${(ncReportHeader.correctiveCompletionDate?string('yyyy-MM-dd'))!}"/>
         </div>
+    </div>
 
-        <!-- Preventive -->
-        <div class="field-row">
+    <div class="grid-2">
+        <div class="form-group">
             <label>Preventive Action</label>
             <input id="preventiveAction" readonly value="${ncReportHeader.preventiveAction!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Who</label>
             <input id="preventiveWho" readonly value="${ncReportHeader.preventiveWho!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Target Date</label>
             <input type="date" id="preventiveTargetDate" readonly value="${(ncReportHeader.preventiveTargetDate?string('yyyy-MM-dd'))!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Completion</label>
             <input type="date" id="preventiveCompletionDate" readonly value="${(ncReportHeader.preventiveCompletionDate?string('yyyy-MM-dd'))!}"/>
         </div>
+    </div>
 
-        <!-- Horizontal -->
-        <div class="field-row">
+    <div class="grid-2">
+        <div class="form-group">
             <label>Horizontal Deployment</label>
             <input id="horizontal" readonly value="${ncReportHeader.horizontal!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Who</label>
             <input id="horizontalWho" readonly value="${ncReportHeader.horizontalWho!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Target Date</label>
             <input type="date" id="horizontalTargetDate" readonly value="${ncReportHeader.horizontalTargetDate!}"/>
         </div>
-        <div class="field-row">
+        <div class="form-group">
             <label>Completion</label>
             <input type="date" id="horizontalCompletionDate" readonly value="${(ncReportHeader.horizontalCompletionDate?string('yyyy-MM-dd'))!}"/>
         </div>
     </div>
+    </section>
 
-    <!-- Verification -->
+        <section class="card">
     <div class="section-title">Verification of Effectiveness</div>
-    <div class="field-row"><textarea id="verification" readonly>${ncReportHeader.verification!}</textarea></div>
-</div>
+    <div class="form-group"><textarea id="verification" readonly>${ncReportHeader.verification!}</textarea></div>
+        </section>
 
-<div>
-            <button type="button" class="submit-btn" id="saveBtn" style="display:none;">Update Report</button>
-            <button type="button" class="submit-btn" id="editBtn">Edit Report</button>
-             <a href="<@ofbizUrl>printAuditNcReport?printDoc=done&recNo=${ncReportHeader.recNo}</@ofbizUrl>" class="submit-btn">
+            <button type="button" class="btn-submit" id="saveBtn" style="display:none;">Update Report</button>
+            <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
+             <a href="<@ofbizUrl>printAuditNcReport?printDoc=done&recNo=${ncReportHeader.recNo}</@ofbizUrl>" class="btn-submit">
                 Print Report
             </a> 
+                </main>        
 </div>
 
 <script>
@@ -465,7 +516,7 @@ debugger;
         verification: document.getElementById("verification").value.trim(),
     };
 
-const whyItems = document.querySelectorAll("#whyBox .field-row");
+const whyItems = document.querySelectorAll("#whyBox .form-group");
 const whyData = [];
 
 whyItems.forEach((row, index) => {

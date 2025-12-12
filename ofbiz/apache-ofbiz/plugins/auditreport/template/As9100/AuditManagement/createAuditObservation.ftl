@@ -1,5 +1,29 @@
 
 <style>
+
+    .app-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    }
+
+    .app-header {
+    text-align: center;
+    background-color: #1e3a8a;
+    color: #fff !important;
+    padding: 20px 10px;
+    border-radius: 8px 8px 0 0;
+    }
+
+/* Form Wrapper */
+.form-wrapper {
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 0.4s ease;
+}
+
     .card {
         background: #ffffff;
         border-radius: 12px;
@@ -59,7 +83,7 @@
 
     /* Buttons */
     .add-row-btn {
-        background: #007bff;
+        background: #1e3a8a;
         color: white;
         padding: 8px 16px;
         border-radius: 6px;
@@ -119,7 +143,7 @@
 
     /* Submit button */
     .submit-btn {
-        background: #28a745;
+        background: #1e3a8a;
         color: white;
         padding: 12px 22px;
         border-radius: 8px;
@@ -132,13 +156,28 @@
     }
 
     .submit-btn:hover {
-        background: #1e7e34;
+        background: #1e3a8a;
     }
+
+
+.form-row .form-group {
+    margin-bottom: 12px;   
+}
+
+
+.card .form-row {
+    row-gap: 20px;         
+    column-gap: 32px;     
+}
+
 </style>
 
+<div class="app-container">
+    <header class="app-header" >
+      <h1 style="color:white">Internal Audit Observation</h1>
+    </header>
 
-
-    <!-- AUDIT INFO -->
+    <main class="form-wrapper"> 
     <div class="card">
         <div class="card-title">Audit Information</div>
 
@@ -207,19 +246,7 @@
 
     <!-- SIGNATURE SECTION -->
     <div class="card">
-        <div class="card-title">Approvals / Signatures</div>
-
-        <#--  <div class="form-row">
-            <div class="form-group">
-                <label>Auditee Sign</label>
-                <input type="text" name="auditeeSign" />
-            </div>
-
-            <div class="form-group">
-                <label>Auditor Sign</label>
-                <input type="text" name="auditorSign" />
-            </div>
-        </div>  -->
+        <div class="card-title">Approvals </div>
 
         <div class="form-row">
             <div class="form-group">
@@ -242,7 +269,8 @@
 
     <button type="submit" id="submitBtn" class="submit-btn">Submit Report</button>
 
-
+    </main>
+</div>
 
 <!-- ============================
      JS for Add/Remove Rows

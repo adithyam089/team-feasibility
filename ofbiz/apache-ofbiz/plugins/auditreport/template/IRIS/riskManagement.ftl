@@ -452,48 +452,48 @@ under the License.
           <!-- Entry Level Risk -->
           <td>
             <select class="select-risk o1">
-              <option value="1" <#if group.O1?string == "1">selected</#if>>1</option>
-              <option value="2" <#if group.O1?string == "2">selected</#if>>2</option>
-              <option value="3" <#if group.O1?string == "3">selected</#if>>3</option>
-              <option value="4" <#if group.O1?string == "4">selected</#if>>4</option>
-              <option value="5" <#if group.O1?string == "5">selected</#if>>5</option>
+              <option value="1" <#if group.o1?string == "1">selected</#if>>1</option>
+              <option value="2" <#if group.o1?string == "2">selected</#if>>2</option>
+              <option value="3" <#if group.o1?string == "3">selected</#if>>3</option>
+              <option value="4" <#if group.o1?string == "4">selected</#if>>4</option>
+              <option value="5" <#if group.o1?string == "5">selected</#if>>5</option>
             </select>
           </td>
           <td>
             <select class="select-risk c1">
-              <option value="1" <#if group.C1?string == "1">selected</#if>>1</option>
-              <option value="2" <#if group.C1?string == "2">selected</#if>>2</option>
-              <option value="3" <#if group.C1?string == "3">selected</#if>>3</option>
-              <option value="4" <#if group.C1?string == "4">selected</#if>>4</option>
-              <option value="5" <#if group.C1?string == "5">selected</#if>>5</option>
+              <option value="1" <#if group.c1?string == "1">selected</#if>>1</option>
+              <option value="2" <#if group.c1?string == "2">selected</#if>>2</option>
+              <option value="3" <#if group.c1?string == "3">selected</#if>>3</option>
+              <option value="4" <#if group.c1?string == "4">selected</#if>>4</option>
+              <option value="5" <#if group.c1?string == "5">selected</#if>>5</option>
             </select>
           </td>
-          <td><div class="rpn1 risk-sum">${group.O1xC1!" "}</div></td>
+          <td><div class="rpn1 risk-sum">${group.rpn1!" "}</div></td>
 
-          <td><div class="cell-editable" contenteditable="true">${group.controlsAvailable!" "}</div></td>
+          <td><div class="cell-editable" contenteditable="true">${group.controlsMitigation!" "}</div></td>
 
           <!-- Residual Risk -->
           <td>
             <select class="select-risk o2">
-              <option value="1" <#if group.O2?string == "1">selected</#if>>1</option>
-              <option value="2" <#if group.O2?string == "2">selected</#if>>2</option>
-              <option value="3" <#if group.O2?string == "3">selected</#if>>3</option>
-              <option value="4" <#if group.O2?string == "4">selected</#if>>4</option>
-              <option value="5" <#if group.O2?string == "5">selected</#if>>5</option>
+              <option value="1" <#if group.o2?string == "1">selected</#if>>1</option>
+              <option value="2" <#if group.o2?string == "2">selected</#if>>2</option>
+              <option value="3" <#if group.o2?string == "3">selected</#if>>3</option>
+              <option value="4" <#if group.o2?string == "4">selected</#if>>4</option>
+              <option value="5" <#if group.o2?string == "5">selected</#if>>5</option>
             </select>
           </td>
           <td>
             <select class="select-risk c2">
-              <option value="1" <#if group.C2?string == "1">selected</#if>>1</option>
-              <option value="2" <#if group.C2?string == "2">selected</#if>>2</option>
-              <option value="3" <#if group.C2?string == "3">selected</#if>>3</option>
-              <option value="4" <#if group.C2?string == "4">selected</#if>>4</option>
-              <option value="5" <#if group.C2?string == "5">selected</#if>>5</option>
+              <option value="1" <#if group.c2?string == "1">selected</#if>>1</option>
+              <option value="2" <#if group.c2?string == "2">selected</#if>>2</option>
+              <option value="3" <#if group.c2?string == "3">selected</#if>>3</option>
+              <option value="4" <#if group.c2?string == "4">selected</#if>>4</option>
+              <option value="5" <#if group.c2?string == "5">selected</#if>>5</option>
             </select>
           </td>
-          <td><div class="rpn2 risk-sum">${group.O2xC2!" "}</div></td>
+          <td><div class="rpn2 risk-sum">${group.rpn2!" "}</div></td>
 
-          <td><div class="cell-editable" contenteditable="true">${group.riskAcceptance!" "}</div></td>
+          <td><div class="cell-editable" contenteditable="true">${group.riskAcceptability!" "}</div></td>
           <td><div class="cell-editable" contenteditable="true">${group.actionPlan!" "}</div></td>
           <td><div class="cell-editable" contenteditable="true">${group.responsibility!" "}</div></td>
           <td><input type="date" value="${group.targetDate!""}"/></td>
@@ -630,7 +630,7 @@ under the License.
   <#if ramsOutputTitle?has_content>  
     <footer class="footer">
       <div>
-      <label for="preparer"><div>Prepared By:</label>
+      <label for="preparer">Prepared By:</label>
       <input  id="preparer" type="text" value="${ramsOutputTitle.prepared!""}"/></div>
       <div><label for="incharge">Incharge - Dept.</label>
       <input id="incharge" type="text" value="${ramsOutputTitle.incharge!""}"/></div>

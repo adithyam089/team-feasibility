@@ -1,6 +1,29 @@
 
 <style>
+
+    .app-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    }
+
+    .app-header {
+    text-align: center;
+    background-color: #1e3a8a;
+    color: #fff !important;
+    padding: 20px 10px;
+    border-radius: 8px 8px 0 0;
+    }
  
+/* Form Wrapper */
+.form-wrapper {
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 0.4s ease;
+}
+
     .card {
         background: #fafafa;
         padding: 20px;
@@ -72,7 +95,7 @@
     }
 
     .add-row-btn {
-        background: #28a745;
+        background: #1e3a8a;
         color: #fff;
         padding: 8px 14px;
         border: none;
@@ -83,44 +106,32 @@
     }
 
     .add-row-btn:hover {
-        background: #1e7e34;
+        background: #1e3a8a;
     }
 
     .submit-btn {
-        background: #007bff;
-        color: #fff;
-        padding: 12px 20px;
-        border: none;
+        background: #1e3a8a;
+        color: white;
+        padding: 8px 12px;
         border-radius: 8px;
-        font-size: 16px;
         cursor: pointer;
-        margin-top: 20px;
+        border: none;
+        font-size: 14px;
+        display: inline-block;
+        transition: 0.3s;
     }
 
     .submit-btn:hover {
-        background: #0069d9;
+        background: #1e3a8a;
     }
-
-    .btn {
-        display: inline-block;
-        margin-left: 10px;
-        background: #6c757d;
-        color: #fff !important;
-        padding: 12px 20px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-size: 16px;
-    }
-
-    .btn:hover { background: #5a6268; }
 </style>
 
-<div class="screenlet">
-    <div class="screenlet-title-bar">
+<div class="app-container">
+    <div class="app-header">
         <h3>Internal Audit Observation Report</h3>
     </div>
 
-    <div class="screenlet-body">
+    <div class="form-wrapper">
 
         <form id="auditForm">
 
@@ -199,7 +210,7 @@
 
             <!-- SIGNATURES -->
             <div class="card">
-                <div class="card-title">Approvals / Signatures</div>
+                <div class="card-title">Approvals</div>
 
                 <div class="form-row">
                     <div class="form-group">
@@ -221,7 +232,7 @@
 
             <button type="button" class="submit-btn" id="saveBtn">Update Report</button>
 
-            <a href="<@ofbizUrl>AuditObservationReport?printDoc=done&docId=${auditHeader.docId}</@ofbizUrl>" class="btn">
+            <a href="<@ofbizUrl>AuditObservationReport?printDoc=done&docId=${auditHeader.docId}</@ofbizUrl>" class="submit-btn">
                 Print Report
             </a>
 
