@@ -371,6 +371,8 @@ public class ProductionRunServices {
                                     EntityCondition.makeCondition("routingTaskName",
                                             EntityOperator.EQUALS, routingTask.get("workEffortName"))),
                             EntityOperator.AND);
+                    Debug.logInfo("sequence" + routingTaskAssoc.get("sequenceNum"), MODULE);
+                    Debug.logInfo("subContractData" + routingTask.get("workEffortName"), MODULE);
                     GenericValue subContractData = null;
                     try {
                         subContractData = EntityQuery.use(delegator)
@@ -423,16 +425,12 @@ public class ProductionRunServices {
                         }
                     }
                     String subContractOpt;
-                    Debug.logInfo("Machine run inside" + machineFreeFrom, MODULE);
                     if (machineFreeTill == null) {
-                        // Machine is fully free at the desired time
                         Debug.logInfo("Machine " + machineId + " is available at " + startDate, MODULE);
                     } else {
                         // Compare requested vs available time
                         if (userConfirmed.equals(false)) {
-                            // Machine busy longer → suggest subcontract or alternate
-                            Debug.logInfo("Machine run inside", MODULE);
-                            Debug.logInfo("Machine run" + thresHoldDays, MODULE);
+                            
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                             long diffDays = TimeUnit.MILLISECONDS.toHours(diffMillis);
                             if (thresHoldDays == null) {
@@ -440,14 +438,7 @@ public class ProductionRunServices {
                             }
                             boolean conditionThresHold = BigDecimal.valueOf(diffDays).compareTo(thresHoldDays) >= 0;
                             if (subContractData != null) {
-                                subContractOpt = subContractData.getString("statusId");
-                                if (subContractOpt == null) {
-                                    conditionThresHold = false;
-                                } else if (subContractOpt.equals("Y")) {
-                                    conditionThresHold = false;
-                                } else {
-                                    conditionThresHold = false;
-                                }
+                                conditionThresHold = false;
                             }
                             if (conditionThresHold) {
                                 GenericValue productDetail = null;
@@ -528,7 +519,6 @@ public class ProductionRunServices {
                                                     endDate,
                                                     totalTime,
                                                     routingTask);
-                                    Debug.logInfo("Tested" + machineDate, MODULE);
                                     startDate = machineDate[0];
                                     endDate = machineDate[1];
                                     if (subContractData != null) {
@@ -548,14 +538,11 @@ public class ProductionRunServices {
                                             endDate,
                                             totalTime,
                                             routingTask);
-                            Debug.logInfo("Tested" + machineDate, MODULE);
                             startDate = machineDate[0];
                             endDate = machineDate[1];
                         }
                     }
-                    Debug.logInfo("endDate (final): " + endDate, MODULE);
                     if (!"Sub_Contract".equals(machineId)) {
-                        Debug.logInfo("endDate (final) aad the reservation", MODULE);
                         String reservationId = delegator.getNextSeqId("MachineReservation");
                         GenericValue reservation = delegator.makeValue("MachineReservation");
                         reservation.set("reservationId", reservationId);
@@ -704,18 +691,14 @@ public class ProductionRunServices {
                 }
                 first = false;
                 startDate = endDate;
-                Debug.logInfo("endDate" + startDate, MODULE);
                 if (deliveryDate != null && startDate.after(deliveryDate)) {
                     String message = "Production schedule exceeds delivery date (" + deliveryDate
                             + "). Sub Contracting or Over Time is recommended."
                             + "Since the Delivery Date is" + deliveryDate;
-                    Debug.logError(message, MODULE);
                     return ServiceUtil.returnError(message);
                 }
             }
         }
-        Debug.logInfo("reservation" + machineConflicts, MODULE);
-        Debug.logInfo("reservation" + reservationsToCreate, MODULE);
         if (UtilValidate.isNotEmpty(machineConflicts)) {
             StringBuilder combinedMessage = new StringBuilder("<br/>Machine conflicts detected:<br/>");
             for (Map<String, Object> conflict : machineConflicts) {
@@ -3988,10 +3971,7 @@ public class ProductionRunServices {
         } catch (Exception e) {
             Debug.logError(e, "Error fetching recent Sub_Contract reservations", MODULE);
         }
-        Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
-        Debug.logInfo("WorkEffort" + reservations, MODULE);
         if (UtilValidate.isNotEmpty(reservations)) {
-            Debug.logInfo("Manufaturing Reserve" + reservations, MODULE);
             StringBuilder message = new StringBuilder();
             int count = 1;
             String workEffort = null;

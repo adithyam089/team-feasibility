@@ -143,10 +143,6 @@ public final class ProductionRunHelper {
                         .map(res -> (Timestamp) res.get("reservedEndDate"))
                         .max(Timestamp::compareTo)
                         .orElse(adjustedEnd);
-
-                Debug.logInfo("Total Time: " + totalTime, MODULE);
-                Debug.logInfo("Adjusted End (Before): " + adjustedEnd, MODULE);
-
                 adjustedStart = new Timestamp(latestEnd.getTime());
                 adjustedEnd = TechDataServices.addForward(
                         TechDataServices.getTechDataCalendar(routingTask),
@@ -156,7 +152,6 @@ public final class ProductionRunHelper {
                 Debug.logInfo("Adjusted End (After): " + adjustedEnd, MODULE);
             }
         }
-
         return new Timestamp[]{adjustedStart, adjustedEnd};
     }
 }
