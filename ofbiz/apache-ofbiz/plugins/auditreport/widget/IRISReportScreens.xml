@@ -41,7 +41,7 @@
                     <set field="titleProperty" value="IRIS"/>     
                 </actions>
                 <widgets>
-                    <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                         <decorator-section name="body">
                             <section>
                             <widgets>
@@ -58,10 +58,10 @@
     <screen name="RiskMangementMenu">
             <section>
                 <actions>
-                    <set field="titleProperty" value="IRIS"/>     
+                    <set field="titleProperty" value="AuditAs9100"/>     
                 </actions>
                 <widgets>
-                    <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                         <decorator-section name="body">
                             <section>
                             <widgets>
@@ -83,7 +83,7 @@
                  <set field="tabButtonItem" value="riskRegister"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -115,7 +115,7 @@
  <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/riskregister.ftl"/></html>
@@ -135,7 +135,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewRiskRegister.ftl"/></html>
@@ -180,7 +180,7 @@
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -212,7 +212,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/riskManagement.ftl"/></html>
@@ -232,7 +232,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewRiskManagement.ftl"/></html>
@@ -277,7 +277,7 @@
                  <set field="tabButtonItem" value="turtleDiagram"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -309,7 +309,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/turtle.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/turtleDoc.ftl"/></html>
@@ -348,7 +348,7 @@
                  <set field="headerItem" value="changeControl"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                         <section>
@@ -386,7 +386,7 @@
                  <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeManagement.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/changeControlMatrix.ftl"/></html>
@@ -406,7 +406,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeManagement.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewchangeControlMatrix.ftl"/></html>
@@ -452,7 +452,7 @@
                  <set field="headerItem" value="changeControl"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                         <section>
@@ -490,7 +490,7 @@
                  <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/changeRegister.ftl"/></html>
@@ -510,7 +510,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewchangeRegister.ftl"/></html>
@@ -556,7 +556,7 @@
                  <set field="tabButtonItem" value="mrmMinutes"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -589,7 +589,7 @@
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -622,7 +622,7 @@
                  <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/createQPSDoc.ftl"/></html>
@@ -642,7 +642,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewQSPDoc.ftl"/></html>
@@ -686,7 +686,7 @@
                  <set field="headerItem" value="changeControl"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                         <section>
@@ -725,7 +725,7 @@
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -751,7 +751,7 @@
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -777,7 +777,7 @@
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -804,7 +804,7 @@
                 
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewchangeRequest.ftl"/></html>
@@ -846,7 +846,7 @@
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
@@ -878,7 +878,7 @@
                  <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="IRISCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/createMOPDoc.ftl"/></html>

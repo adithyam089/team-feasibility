@@ -269,4 +269,25 @@
             </widgets>
         </section>
     </screen>
+    <screen name="As9100Decorator">
+        <section>
+            <actions>
+                <set field="headerItem" value="AuditAs9100"/> 
+            </actions>
+            <widgets>
+                <!-- main defines the regions of the HTML page -->
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                    
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                                <!-- Now call the SimpleScreen form -->
+                                <decorator-section-include name="body"/>
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
 </screens>
