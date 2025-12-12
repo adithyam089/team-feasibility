@@ -496,7 +496,7 @@ under the License.
           <td><div class="cell-editable" contenteditable="true">${group.riskAcceptability!" "}</div></td>
           <td><div class="cell-editable" contenteditable="true">${group.actionPlan!" "}</div></td>
           <td><div class="cell-editable" contenteditable="true">${group.responsibility!" "}</div></td>
-          <td><input type="date" value="${group.targetDate!""}"/></td>
+          <td><input type="date" value="${(group.targetDate?string('yyyy-MM-dd'))!" "}"/></td>
         </tr>
         </#list>
         <#else>
