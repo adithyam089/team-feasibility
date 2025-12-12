@@ -4004,7 +4004,7 @@ public class ProductionRunServices {
             List<GenericValue> list = null;
             try {
                 list = EntityQuery.use(delegator)
-                        .from("SubContractDetector")
+                        .from("SubcontractDetector")
                         .queryList();
             } catch (GenericEntityException e) {
                 Debug.logError(e, MODULE);
