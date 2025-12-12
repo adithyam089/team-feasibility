@@ -59,3 +59,69 @@ def createAuditSchedule(){
         } 
     }
 }
+
+def createAuditPlan() {
+    def inputJson = parameters.auditPayload
+    def delegator = delegator
+    def dispatcher = dispatcher
+
+    // Safe timestamp converter — declare once here
+    def toTimestampSafe = { str ->
+        if (str && str.trim()) {
+            try {
+                return UtilDateTime.toTimestamp(str)
+            } catch (Exception e) {
+                Debug.log("Invalid date string passed: ${str}", "AuditMangementRegister")
+                return null
+            }
+        }
+        return null
+    }
+
+    // 1. Store document header
+    def docId = inputJson.document.docId ?: delegator.getNextSeqId("InternalAuditHeader")
+    GenericValue header = delegator.makeValue("InternalAuditHeader")
+    header.docId = docId
+    header.preparedBy = inputJson.document.prepare
+    header.reviewBy = inputJson.document.review
+    header.approveBy = inputJson.document.approve
+    delegator.createOrStore(header)
+
+    // 2. Iterate departments
+    inputJson.departments.each { dept ->
+    def departmentId = delegator.getNextSeqId("InternalAuditDepartment")
+
+    GenericValue deptGV = delegator.makeValue("InternalAuditDepartment")
+    deptGV.departmentId = departmentId
+    deptGV.docId = docId
+    deptGV.departmentName = dept.department
+    deptGV.preparedBy = inputJson.document.prepare
+    deptGV.reviewBy = inputJson.document.review
+    deptGV.approveBy = inputJson.document.approve
+    delegator.createOrStore(deptGV)
+
+    dept.months.each { monthData ->
+        def plannedTs = toTimestampSafe(monthData.planned)
+        def actualTs = toTimestampSafe(monthData.actual)
+
+        if (plannedTs) {
+            GenericValue planGV = delegator.makeValue("InternalAuditPlan")
+            planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
+            planGV.departmentId = departmentId
+            planGV.planYear = UtilDateTime.getYear(plannedTs)
+            planGV.planMonth = UtilDateTime.getMonth(plannedTs) + 1
+            planGV.plannedDate = plannedTs
+            delegator.createOrStore(planGV)
+        }
+
+        if (actualTs) {
+            GenericValue actualGV = delegator.makeValue("InternalAuditActual")
+            actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
+            actualGV.departmentId = departmentId
+            actualGV.actualDate = actualTs
+            delegator.createOrStore(actualGV)
+        }
+    }
+}
+    return ["success": true, "docId": docId]
+}

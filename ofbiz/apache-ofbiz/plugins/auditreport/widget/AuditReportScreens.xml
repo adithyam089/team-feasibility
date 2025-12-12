@@ -181,7 +181,7 @@
                 <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
                     <decorator-section name="body">
                         <container>
-                            <label style="h1" text="OSP Report"/>
+                            <label style="h1" text="AS9100 Report"/>
                             <platform-specific>
                                 <xsl-fo>
                                     <html-template location="component://AuditReport/template/reportPdf.fo.ftl"/>
@@ -691,7 +691,7 @@
                     <set field="titleProperty" value="AuditAs9100"/>     
                 </actions>
                 <widgets>
-                    <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                         <decorator-section name="body">
                             <section>
                             <widgets>
@@ -712,7 +712,7 @@
                  <set field="tabButtonItem" value=""/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -744,7 +744,7 @@
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/createAuditCheck.ftl"/></html>
@@ -762,7 +762,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewAuditCheck.ftl"/></html>
@@ -804,7 +804,7 @@
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -835,7 +835,7 @@
                  <set field="tabButtonItem" value="turtleDiagram"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/createphysicalAudit.ftl"/></html>
@@ -853,7 +853,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewPhysicalAudit.ftl"/></html>
@@ -898,7 +898,7 @@
         </actions>
 
         <widgets>
-            <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+            <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                 
                 <decorator-section name="body">
                     
@@ -939,7 +939,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}">  
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">  
                     <decorator-section name="body">                   
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/configAuditSheet.ftl"/></html>
@@ -959,7 +959,7 @@
                 
             </actions>
             <widgets>
-               <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+               <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewCmAudit.ftl"/></html>
@@ -998,7 +998,7 @@
                     <set field="titleProperty" value="AuditAs9100"/>     
                 </actions>
                 <widgets>
-                    <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                         <decorator-section name="body">
                             <section>
                             <widgets>
@@ -1019,7 +1019,7 @@
                 <set field="tabButtonItem" value="audit"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -1051,7 +1051,7 @@
                  <set field="tabButtonItem" value="audit"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/AuditManagement/createAuditSchedule.ftl"/></html>
@@ -1071,7 +1071,7 @@
                 <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                          <container style="button-bar">
                             <link target="AuditScheduleSearch" text="Back" style="buttontext create"/>
@@ -1118,7 +1118,7 @@
                  <set field="tabButtonItem" value=""/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -1146,12 +1146,12 @@
     <screen name="CreateAuditPlan">
         <section>
             <actions>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditPlan.js" global="true"/>
                 <set field="titleProperty" value="create Audit Plan"/>  
                  <set field="tabButtonItem" value=""/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/AuditManagement/createAuditPlan.ftl"/></html>
@@ -1167,14 +1167,13 @@
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="turtleDiagram"/>
                  <set field="docId" from-field="parameters.docId"/>
-                <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
-                <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/Auditplan.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/viewAuditPan.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/AuditManagement/viewAuditPlan.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -1214,7 +1213,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <section>
                             <widgets>
@@ -1241,12 +1240,11 @@
     <screen name="CreateAuditObservation">
         <section>
             <actions>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
                 <set field="titleProperty" value="Create Audit Observation"/>  
                  <set field="tabButtonItem" value="audit"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/AuditManagement/createAuditObservation.ftl"/></html>
@@ -1264,7 +1262,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <container style="button-bar">
                             <link target="AuditObservationSearch" text="Back" style="buttontext create"/>
@@ -1313,7 +1311,7 @@
         </actions>
 
         <widgets>
-            <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+            <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                 
                 <decorator-section name="body">
                     
@@ -1354,7 +1352,7 @@
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}">  
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">  
                     <decorator-section name="body">                   
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/createAuditNcReport.ftl"/></html>
@@ -1374,7 +1372,7 @@
                 
             </actions>
             <widgets>
-               <decorator-screen name="AuditReportCommonDecorator" location="${parameters.mainDecoratorLocation}"> 
+               <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/viewAuditNcReport.ftl"/></html>

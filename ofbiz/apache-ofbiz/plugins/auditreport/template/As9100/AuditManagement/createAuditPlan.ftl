@@ -104,6 +104,7 @@
     padding: 18px 22px;
     margin-bottom: 1.5rem;
     border-radius: 14px;
+    overflow:scroll;
     border: 1px solid #e3e6ee;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
     transition: 0.3s ease;
@@ -126,6 +127,7 @@
 
 .section-card.active .section-body {
     display: block;
+    
 }
 
 .sub-block label {
@@ -180,6 +182,83 @@ td .cell-editable:focus {
     background: #e0e7ff;
     outline: none;
 }
+ .month-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .month-card {
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #f9f9f9;
+    }
+    .month-card h4 {
+        margin: 0 0 10px;
+    }
+    .month-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* Table Head */
+thead tr:first-child th {
+    background-color: #0078d7;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    text-align: center;
+}
+
+thead tr:nth-child(2) th {
+    background-color: #3399ff;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px;
+}
+
+/* Table Body Rows */
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Cells */
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* Rowspan department cell */
+td[rowspan] {
+    font-weight: bold;
+    background-color: #e6f0ff;
+}
+
+/* Plan/Actual headers inside the first column if needed */
+td.plan, td.actual {
+    font-weight: bold;
+    color: #0078d7;
+}
+
+/* Hover effect */
+tbody tr:hover {
+    background-color: #dce6f7;
+}
+
 
 </style>
 <div class="app-container">
@@ -195,14 +274,104 @@ td .cell-editable:focus {
         </div>
       </section>
       <section class="card">
-    <h2 class="card-title">Department Monthly Plan </h2>
-    <button type="button" id="addDeptVerticalBtn" class="btn btn-primary">+ Add Department</button>
+            <h2 class="card-title">Add Audit Plan</h2>
+            <div class="grid">
+                <div class="form-group full">
+                    <label>Department</label>
+                    <input type="text" id="department">
+                </div>
+            </div>
+           
+            <div class="month-grid">
+                <!-- Generate for all 12 months -->
+                <div class="month-card"><h4>January</h4>
+                    <div class="month-row">Plan: <input type="date" id="Jan_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Jan_actual"></div>
+                </div>
 
-    <div id="deptVerticalContainer">
-        <!-- Department blocks will be added here dynamically -->
-    </div>
+                <div class="month-card"><h4>February</h4>
+                    <div class="month-row">Plan: <input type="date" id="Feb_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Feb_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>March</h4>
+                    <div class="month-row">Plan: <input type="date" id="Mar_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Mar_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>April</h4>
+                    <div class="month-row">Plan: <input type="date" id="Apr_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Apr_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>May</h4>
+                    <div class="month-row">Plan: <input type="date" id="May_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="May_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>June</h4>
+                    <div class="month-row">Plan: <input type="date" id="Jun_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Jun_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>July</h4>
+                    <div class="month-row">Plan: <input type="date" id="Jul_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Jul_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>August</h4>
+                    <div class="month-row">Plan: <input type="date" id="Aug_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Aug_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>September</h4>
+                    <div class="month-row">Plan: <input type="date" id="Sep_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Sep_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>October</h4>
+                    <div class="month-row">Plan: <input type="date" id="Oct_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Oct_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>November</h4>
+                    <div class="month-row">Plan: <input type="date" id="Nov_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Nov_actual"></div>
+                </div>
+
+                <div class="month-card"><h4>December</h4>
+                    <div class="month-row">Plan: <input type="date" id="Dec_plan"></div>
+                    <div class="month-row">Actual: <input type="date" id="Dec_actual"></div>
+                </div>
+            </div>
+            <button id="addBtn">Add</button>
+        </section>
+    <section class="card" id="deptVerticalContainer">
+        <h2 class="card-title">Added Audit Plan</h2>
+        <div >
+            <div class="section-card" >
+                <div class="section-title" onclick="toggleSection(this)">
+                </div>
+                <div class="section-body">
+                    <table id="auditTable" border="1" style="border-collapse: collapse; width:100%; text-align:center;">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">Department</th>
+                                <th colspan="13">YEAR - 2025</th>
+                            </tr>
+                            <tr>
+                               <th></th> <th>JAN</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUN</th>
+                                <th>JUL</th><th>AUG</th><th>SEP</th><th>OCT</th><th>NOV</th><th>DEC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </section>
-</section>
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
@@ -210,7 +379,7 @@ td .cell-editable:focus {
           <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
           <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
         </div>
-      </section>
+    </section>
       <div class="form-actions">
        <button id="submitbtn">Submit</button>
       </div>
@@ -219,83 +388,6 @@ td .cell-editable:focus {
 
 
 <script>
-document.getElementById("addDeptVerticalBtn").addEventListener("click", function(){
-    const container = document.getElementById("deptVerticalContainer");
-
-    const deptBlock = document.createElement("div");
-    deptBlock.className = "section-card";
-    deptBlock.style.marginBottom = "1rem";
-
-    // Department Header
-    const deptHeader = document.createElement("div");
-    deptHeader.className = "section-title";
-    deptHeader.innerText = "Department Details";
-    deptBlock.appendChild(deptHeader);
-
-    const bodyDiv = document.createElement("div");
-    bodyDiv.className = "section-body";
-    bodyDiv.style.display = "block";
-
-    // Department Name
-    const deptNameDiv = document.createElement("div");
-    deptNameDiv.className = "form-group ";
-    const deptLabel = document.createElement("label");
-    deptLabel.innerText = "Department Name";
-    const deptInput = document.createElement("input");
-    deptInput.type = "text";
-    deptInput.placeholder = "Department Name";
-    deptNameDiv.appendChild(deptLabel);
-    deptNameDiv.appendChild(deptInput);
-    bodyDiv.appendChild(deptNameDiv);
-
-    // Months Planned/Actual
-    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    months.forEach(month => {
-        const monthDiv = document.createElement("div");
-        monthDiv.className = "grid";
-
-        // Planned
-        const plannedDiv = document.createElement("div");
-        plannedDiv.className = "form-group";
-        const plannedLabel = document.createElement("label");
-        plannedLabel.innerText = month + " Planned";
-        const plannedInput = document.createElement("input");
-        plannedInput.type = "date";
-        plannedInput.placeholder = "Planned";
-        plannedDiv.appendChild(plannedLabel);
-        plannedDiv.appendChild(plannedInput);
-
-        // Actual
-        const actualDiv = document.createElement("div");
-        actualDiv.className = "form-group";
-        const actualLabel = document.createElement("label");
-        actualLabel.innerText = month + " Actual";
-        const actualInput = document.createElement("input");
-        actualInput.type = "date";
-        actualInput.placeholder = "Actual";
-        actualDiv.appendChild(actualLabel);
-        actualDiv.appendChild(actualInput);
-
-        monthDiv.appendChild(plannedDiv);
-        monthDiv.appendChild(actualDiv);
-
-        bodyDiv.appendChild(monthDiv);
-    });
-
-    // Remove Department Button
-    const removeBtnDiv = document.createElement("div");
-    removeBtnDiv.className = "form-group full";
-    const removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "btn btn-secondary";
-    removeBtn.innerText = "Remove Department";
-    removeBtn.onclick = () => deptBlock.remove();
-    removeBtnDiv.appendChild(removeBtn);
-    bodyDiv.appendChild(removeBtnDiv);
-
-    deptBlock.appendChild(bodyDiv);
-    container.appendChild(deptBlock);
-});
 
 document.getElementById("submitbtn").addEventListener('click', (event) => {
     event.preventDefault();
@@ -318,42 +410,39 @@ document.getElementById("submitbtn").addEventListener('click', (event) => {
         approve: approve
     };
 
-    // Get all department blocks
-    const deptBlocks = document.querySelectorAll("#deptVerticalContainer .section-card");
+    const table = document.getElementById("auditTable");
+const tbody = table.querySelector("tbody");
+const targetArray = [];
 
-    deptBlocks.forEach(deptBlock => {
-        const deptName = deptBlock.querySelector("input[type='text']").value;
+const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 
-        const months = deptBlock.querySelectorAll(".grid"); // each month row
-        const monthData = [];
+tbody.querySelectorAll("tr").forEach(row => {
+    const cells = row.querySelectorAll("td");
+    if(cells.length < 13) return; // 1 dept + 12 months
 
-        months.forEach(monthDiv => {
-            const inputs = monthDiv.querySelectorAll("input");
-            if(inputs.length === 2){
-                const planned = inputs[0].value;
-                const actual = inputs[1].value;
-                const labelPlanned = monthDiv.querySelector("label:first-child").innerText.replace(" Planned", "");
-                monthData.push({
-                    month: labelPlanned,
-                    planned: planned,
-                    actual: actual
-                });
-            }
+    const department = cells[0].innerText.trim();
+    if(!department) return; // skip empty rows
+
+    const months = [];
+    for(let i = 1; i <= 12; i++){
+        months.push({
+            month: monthNames[i-1],
+            value: cells[i].innerText.trim() || "" // get value or empty
         });
+    }
 
-        // Push each department data
-        result.departments.push({
-            department: deptName,
-            months: monthData
-        });
+    targetArray.push({
+        department: department,
+        months: months
     });
+});
+
+console.log(targetArray);
 
     console.log("Collected Data:", result);
-
-    // Optional: Send to server
-    /*
+    /*const payload = JSON.stringify({ auditPayload : result });
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);
+    xhr.open("POST", "/AuditReport/control/createAuditPlan", true);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.onreadystatechange = function () {
         if(xhr.readyState === 4){
@@ -364,8 +453,6 @@ document.getElementById("submitbtn").addEventListener('click', (event) => {
             }
         }
     }
-    xhr.send(JSON.stringify(result));
-    */
-
+    xhr.send(payload);*/
 })
 </script>

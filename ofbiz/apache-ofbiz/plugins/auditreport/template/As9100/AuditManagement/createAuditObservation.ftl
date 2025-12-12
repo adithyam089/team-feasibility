@@ -311,9 +311,9 @@ document.getElementById("submitBtn").addEventListener("click", function () {
     const dept   = document.querySelector("input[name='dept']").value.trim();
     const auditorName   = document.querySelector("input[name='auditorName']").value.trim();
     const auditeeName   = document.querySelector("input[name='auditeeName']").value.trim();
-
+    /*
     const auditeeSign   = document.querySelector("input[name='auditeeSign']").value.trim();
-    const auditorSign   = document.querySelector("input[name='auditorSign']").value.trim();
+    const auditorSign   = document.querySelector("input[name='auditorSign']").value.trim();*/
     const preparedBy    = document.querySelector("input[name='preparedBy']").value.trim();
     const reviewedBy    = document.querySelector("input[name='reviewedBy']").value.trim();
     const approvedBy    = document.querySelector("input[name='approvedBy']").value.trim();
