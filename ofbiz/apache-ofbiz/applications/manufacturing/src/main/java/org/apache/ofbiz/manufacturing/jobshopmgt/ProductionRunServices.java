@@ -359,8 +359,11 @@ public class ProductionRunServices {
                         startDate, totalTime);
                 Long estimateTime = null;
                 String machineId = routingTask.getString("fixedAssetId");
-                if (routingTask.get("workEffortPurposeTypeId").equals("ROU_SUBCONTRACTING")) {
-                    machineId = "";
+                String purposeTypeId = routingTask.getString("workEffortPurposeTypeId");
+                if (UtilValidate.isNotEmpty(purposeTypeId)) {
+                    if ("ROU_SUBCONTRACTING".equals(purposeTypeId)) {
+                        machineId = "";
+                    }
                 }
                 if (UtilValidate.isNotEmpty(machineId)) {
                     EntityCondition conditions = EntityCondition.makeCondition(
