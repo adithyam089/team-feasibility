@@ -430,7 +430,6 @@ public class ProductionRunServices {
                     } else {
                         // Compare requested vs available time
                         if (userConfirmed.equals(false)) {
-                            
                             long diffMillis = machineFreeFrom.getTime() - startDate.getTime();
                             long diffDays = TimeUnit.MILLISECONDS.toHours(diffMillis);
                             if (thresHoldDays == null) {
