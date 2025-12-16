@@ -505,6 +505,10 @@ input {
 
 <div class="mop-wrapper">
 <div class="table-scroll freeze-enabled">
+<form id="mopForm" method="post"
+      action="<@ofbizUrl>saveMop</@ofbizUrl>">
+
+<input type="hidden" name="financialYear" value="2024-25"/>
 <table width="100%">
   <thead>
     <tr>
@@ -641,8 +645,8 @@ input {
   <td>Monthly</td>
   <td>%</td>
   <td>90</td>
-  <#list 0..11 as i>
-    <td><input id="productionPlan[${i}]" name="productionPlan[${i}]" /></td>
+  <#list productionPlanVsActual![] as v>
+    <td><input id="productionPlanVsActual[${v?index}]" name="productionPlanVsActual[${v?index}]" value="${safeNum(v)?string('0.00')}" /></td>
   </#list>
 </tr>
 
@@ -713,8 +717,8 @@ input {
   <td>Monthly</td>
   <td>%</td>
   <td>2</td>
-  <#list 0..11 as i>
-    <td><input id="rejection[${i}]" name="rejection[${i}]" /></td>
+  <#list inhouseRejection![] as v>
+    <td><input id="inhouseRejection[${v?index}]" name="inhouseRejection[${v?index}]" value="${safeNum(v)?string('0.00')}" /></td>
   </#list>
 </tr>
 
@@ -724,8 +728,8 @@ input {
   <td>Monthly</td>
   <td>%</td>
   <td>1</td>
-  <#list 0..11 as i>
-    <td><input id="rework[${i}]" name="rework[${i}]" /></td>
+  <#list inhouseRework![] as v>
+    <td><input id="inhouseRework[${v?index}]" name="inhouseRework[${v?index}]" value="${safeNum(v)?string('0.00')}" /></td>
   </#list>
 </tr>
 
@@ -746,8 +750,8 @@ input {
   <td>Monthly</td>
   <td>Nos</td>
   <td>0</td>
-  <#list 0..11 as i>
-    <td><input id="customerComplaints[${i}]" name="customerComplaints[${i}]" /></td>
+  <#list customerComplaints![] as v>
+    <td><input id="customerComplaints[${v?index}]" name="customerComplaints[${v?index}]" value="${safeNum(v)?string('0.00')}" /></td>
   </#list>
 </tr>
 
@@ -843,5 +847,12 @@ input {
 
   </tbody>
 </table>
+<div style="text-align:center;margin:20px;">
+  <button type="submit" class="btn btn-primary">
+    Save MOP
+  </button>
+</div>
+
+</form>
 </div>
 </div>

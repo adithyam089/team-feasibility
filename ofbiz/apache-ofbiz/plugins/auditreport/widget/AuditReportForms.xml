@@ -314,7 +314,7 @@
     <field name="mrmRefNo" title="MRM Ref No" widget-style="buttontext">
         <hyperlink description="${mrmRefNo}" target="viewMRM">
             <parameter param-name="mrmId" value="${mrmId}"/>
-            <parameter param-name="mode" value="view"/>
+            <parameter param-name="printdoc" value="done"/>
         </hyperlink>
     </field>
     <field name="revision" title="Revision No"><display/></field>

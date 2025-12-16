@@ -45,7 +45,7 @@
                     <!--<set field="pageLayoutName" value="simple-landscape"/>-->
                     <set field="ender" value="ender"/>
                     <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
-                   <script location="component://AuditReport/groovyScripts/Audit/IRIS/SaveMRM.groovy"/>
+                   <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMrmDetails.groovy"/>
                     <set field="viewSize" value="99999"/>
                    <set field="headerFontSize" value="19pt" type="String"/>
                    <set field="pageLayoutWidth" value="30in" type="String"/>

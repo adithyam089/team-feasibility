@@ -315,7 +315,7 @@ button, .btn-submit {
         </section>
 
         <section class="card">
-    <div class="section-title">Root Cause – 5 WHY Analysis</div>
+    <div class="section-title">Root Cause</div>
     <div id="whyBox"> 
     <#list whyAnalysis as why>
         <div class="form-group" style="margin-top:10px;">

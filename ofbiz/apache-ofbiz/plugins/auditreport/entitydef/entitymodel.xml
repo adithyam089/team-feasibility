@@ -482,6 +482,38 @@
         </relation>
     </entity>
 
+<entity entity-name="MopHeader" package-name="org.apache.ofbiz.AuditReport">
+    <field name="mopId" type="id"/>
+    <field name="financialYear" type="name"/>
+    <field name="statusId" type="id"/>
+    <field name="createdDate" type="date-time"/>
+    <field name="createdByUserLogin" type="id"/>
+    <prim-key field="mopId"/>
+</entity>
+
+<entity entity-name="MopDetail" package-name="org.apache.ofbiz.AuditReport">
+    <field name="mopDetailId" type="id"/>
+    <field name="mopId" type="id"/>
+
+    <field name="processName" type="name"/>
+    <field name="parameterCode" type="name"/>
+    <field name="parameterName" type="name"/>
+
+    <field name="mopMonth" type="name"/>
+    <field name="mopYear" type="numeric"/>
+
+    <field name="targetValue" type="numeric"/>
+    <field name="actualValue" type="numeric"/>
+
+    <field name="createdDate" type="date-time"/>
+
+    <prim-key field="mopDetailId"/>
+
+    <relation type="one" rel-entity-name="MopHeader">
+        <key-map field-name="mopId"/>
+    </relation>
+</entity>
+
     <entity entity-name="QspMaster" package-name="org.example.qsp">
         <field name="qspId" type="id" />
         <field name="department" type="name" />
