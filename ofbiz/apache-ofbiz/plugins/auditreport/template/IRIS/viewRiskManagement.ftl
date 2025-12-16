@@ -451,7 +451,7 @@ under the License.
             <td><div >${group.riskAcceptability!" "}</div></td>
             <td><div >${group.actionPlan!" "}</div></td>
             <td><div >${group.responsibility!" "}</div></td>
-            <td><div >${group.targetDate!" "}</div></td>
+            <td><div >${(group.targetDate?string('yyyy-MM-dd'))!" "}</div></td>
         </tr>
       </#list>
       </tbody>
