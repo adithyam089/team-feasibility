@@ -788,7 +788,7 @@
         <field name="docId" type="id" />
         <field name="genId" type="id" />
         <field name="fileName" type="long-varchar" />
-        <field name="fileData" type="blob" />
+        <field name="fileData" type="byte-array" />
         <prim-key field="docId" />
         <relation type="one" fk-name="CM_AUDIT_DOC_FK"
             rel-entity-name="CmAuditTableData">
