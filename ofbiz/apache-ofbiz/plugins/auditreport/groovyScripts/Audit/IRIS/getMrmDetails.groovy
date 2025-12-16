@@ -9,7 +9,7 @@ import java.util.UUID
 // NOTE: This script expects 'parameters', 'context', 'delegator', 'dispatcher', and 'request' to be in scope
 // Typical usage: called from a controller event in OFBiz (run as a groovy event).
 
-logInfo("MRM Controller invoked with parameters: ${parameters}")
+logInfo("MRM Controller invoked with parameters: ${parameters.mrmRefNo}")
 
 /* Helper to generate an id (if you use UUIDs) */
 def genId() {
@@ -17,7 +17,7 @@ def genId() {
 }
 
 /* --- LOAD MODE: View / Edit / Print / Create --- */
-if (parameters.mrmRefNo || parameters.mrmId) {
+if ((parameters.mrmRefNo || parameters.mrmId) && parameters.printdoc) {
     def condField = parameters.mrmId ? ["mrmId": parameters.mrmId] : ["mrmRefNo": parameters.mrmRefNo]
     GenericValue header = EntityQuery.use(delegator).from("MRM_HEADER").where(condField).queryOne()
     if (header) {

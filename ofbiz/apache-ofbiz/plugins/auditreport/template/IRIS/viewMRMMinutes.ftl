@@ -456,92 +456,156 @@ textarea {
   </div>
 
   <div class="card">
-    <div class="card-header">Other Sections (Resources / Risk / Warranty / Improvement / Next Plan)</div>
-
+    <div class="card-header">9.3.2 (d) The adequacy of resources</div>
     <table>
-      <thead><tr><th>Section</th><th>Rows</th></tr></thead>
+      <thead><tr><th>Sl.No</th><th>Points</th><th>Actions</th><th>Responsibility</th><th>Target</th><th>Status</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Resources</td>
-          <td>
-            <#if resourcesList?? && resourcesList?size gt 0>
-              <#list resourcesList as r>
-                <div>
-                  <input type="text" style="width:60px" name="resr[${r_index}].slNo" value="${r.slNo!}"/>
-                  <input type="text" name="resr[${r_index}].points" value="${r.points!}"/>
-                  <input type="text" name="resr[${r_index}].actions" value="${r.actions!}"/>
-                </div>
-              </#list>
-            <#else>
-              <div style="color:gray">No resource entries</div>
-            </#if>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Risk & Opportunities</td>
-          <td>
-            <#if riskList?? && riskList?size gt 0>
-              <#list riskList as r>
-                <div>
-                  <input type="text" style="width:60px" name="addrRisk[${r_index}].slNo" value="${r.slNo!}"/>
-                  <input type="text" name="addrRisk[${r_index}].points" value="${r.points!}"/>
-                </div>
-              </#list>
-            <#else><div style="color:gray">No entries</div></#if>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Warranty</td>
-          <td>
-            <#if warrantyList?? && warrantyList?size gt 0>
-              <#list warrantyList as w>
-                <div><input type="text" style="width:60px" name="warr[${w_index}].slNo" value="${w.slNo!}"/> <input name="warr[${w_index}].points" value="${w.points!}"/></div>
-              </#list>
-            <#else><div style="color:gray">No entries</div></#if>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Improvement</td>
-          <td>
-            <#if improvementList?? && improvementList?size gt 0>
-              <#list improvementList as i>
-                <div><input type="text" style="width:60px" name="opprImp[${i_index}].slNo" value="${i.slNo!}"/> <input name="opprImp[${i_index}].points" value="${i.points!}"/></div>
-              </#list>
-            <#else><div style="color:gray">No entries</div></#if>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Next MRM Plan</td>
-          <td>
-            <#if nextPlanList?? && nextPlanList?size gt 0>
-              <#list nextPlanList as n>
-                <div><input type="text" style="width:60px" name="nxtMrm[${n_index}].slNo" value="${n.slNo!}"/> <input name="nxtMrm[${n_index}].points" value="${n.points!}"/></div>
-              </#list>
-            <#else><div style="color:gray">No entries</div></#if>
-          </td>
-        </tr>
+        <#if resourcesList?? && resourcesList?size gt 0>
+          <#list resourcesList as r>
+            <tr>
+              <td><input type="text" name="resr[${r_index}].slNo" value="${r.slNo!}"/></td>
+              <td><input type="text" name="resr[${r_index}].points" value="${r.points!}"/></td>
+              <td><input type="text" name="resr[${r_index}].actions" value="${r.actions!}"/></td>
+              <td><input type="text" name="resr[${r_index}].responsibility" value="${r.responsibility!}"/></td>
+              <td><input type="text" name="resr[${r_index}].target" value="${r.target!}"/></td>
+              <td>
+                <select name="resr[${r_index}].status">
+                  <option ${(r.status=="Open")?then("selected","")}>Open</option>
+                  <option ${(r.status=="In Progress")?then("selected","")}>In Progress</option>
+                  <option ${(r.status=="Closed")?then("selected","")}>Closed</option>
+                </select>
+              </td>
+            </tr>
+          </#list>
+        <#else>
+          <tr><td colspan="6" style="text-align:center;color:gray">No preventive action records</td></tr>
+        </#if>
       </tbody>
     </table>
   </div>
 
-
-
-  <div style="text-align:center; margin:18px;">
-    <#if parameter.mode == "view"> <button class="btn" type="submit" name="save" value="save">Save</button> </#if>
-    <button class="btn" type="button" onclick="window.print()">Print</button>
+  <div class="card">
+    <div class="card-header">9.3.2 (e) The effectiveness of actions taken to address risks and opportunities</div>
+    <table>
+      <thead><tr><th>Sl.No</th><th>Points</th><th>Actions</th><th>Responsibility</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        <#if riskList?? && riskList?size gt 0>
+          <#list riskList as r>
+            <tr>
+              <td><input type="text" name="addrRisk[${r_index}].slNo" value="${r.slNo!}"/></td>
+              <td><input type="text" name="addrRisk[${r_index}].points" value="${r.points!}"/></td>
+              <td><input type="text" name="addrRisk[${r_index}].actions" value="${r.actions!}"/></td>
+              <td><input type="text" name="addrRisk[${r_index}].responsibility" value="${r.responsibility!}"/></td>
+              <td><input type="text" name="addrRisk[${r_index}].target" value="${r.target!}"/></td>
+              <td>
+                <select name="addrRisk[${r_index}].status">
+                  <option ${(r.status=="Open")?then("selected","")}>Open</option>
+                  <option ${(r.status=="In Progress")?then("selected","")}>In Progress</option>
+                  <option ${(r.status=="Closed")?then("selected","")}>Closed</option>
+                </select>
+              </td>
+            </tr>
+          </#list>
+        <#else>
+          <tr><td colspan="6" style="text-align:center;color:gray">No preventive action records</td></tr>
+        </#if>
+      </tbody>
+    </table>
   </div>
 
-  <!-- debug (remove in production) -->
-  <pre>
-    HEADER: ${mrmHeader?if_exists}
-    CIRC: ${circulatedList?if_exists}
-    DISC: ${discussionList?if_exists}
-    NC: ${kpiList?if_exists}
-  </pre>
+  <div class="card">
+    <div class="card-header"> Review of Warrenty performance status</div>
+    <table>
+      <thead><tr><th>Sl.No</th><th>Points</th><th>Actions</th><th>Responsibility</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        <#if warrantyList?? && warrantyList?size gt 0>
+          <#list warrantyList as w>
+            <tr>
+              <td><input type="text" name="warr[${w_index}].slNo" value="${w.slNo!}"/></td>
+              <td><input type="text" name="warr[${w_index}].points" value="${w.points!}"/></td>
+              <td><input type="text" name="warr[${w_index}].actions" value="${w.actions!}"/></td>
+              <td><input type="text" name="warr[${w_index}].responsibility" value="${w.responsibility!}"/></td>
+              <td><input type="text" name="warr[${w_index}].target" value="${w.target!}"/></td>
+              <td>
+                <select name="warr[${w_index}].status">
+                  <option ${(w.status=="Open")?then("selected","")}>Open</option>
+                  <option ${(w.status=="In Progress")?then("selected","")}>In Progress</option>
+                  <option ${(w.status=="Closed")?then("selected","")}>Closed</option>
+                </select>
+              </td>
+            </tr>
+          </#list>
+        <#else>
+          <tr><td colspan="6" style="text-align:center;color:gray">No preventive action records</td></tr>
+        </#if>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">9.3.2 (f) opportunities for Improvement</div>
+    <table>
+      <thead><tr><th>Sl.No</th><th>Points</th><th>Actions</th><th>Responsibility</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        <#if improvementList?? && improvementList?size gt 0>
+          <#list improvementList as i>
+            <tr>
+              <td><input type="text" name="opprImp[${i_index}].slNo" value="${i.slNo!}"/></td>
+              <td><input type="text" name="opprImp[${i_index}].points" value="${i.points!}"/></td>
+              <td><input type="text" name="opprImp[${i_index}].actions" value="${i.actions!}"/></td>
+              <td><input type="text" name="opprImp[${i_index}].responsibility" value="${i.responsibility!}"/></td>
+              <td><input type="text" name="opprImp[${i_index}].target" value="${i.target!}"/></td>
+              <td>
+                <select name="opprImp[${i_index}].status">
+                  <option ${(i.status=="Open")?then("selected","")}>Open</option>
+                  <option ${(i.status=="In Progress")?then("selected","")}>In Progress</option>
+                  <option ${(i.status=="Closed")?then("selected","")}>Closed</option>
+                </select>
+              </td>
+            </tr>
+          </#list>
+        <#else>
+          <tr><td colspan="6" style="text-align:center;color:gray">No preventive action records</td></tr>
+        </#if>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Next MRM Plan</div>
+    <table>
+      <thead><tr><th>Sl.No</th><th>Points</th><th>Actions</th><th>Responsibility</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        <#if nextPlanList?? && nextPlanList?size gt 0>
+          <#list nextPlanList as n>
+            <tr>
+              <td><input type="text" name="nxtMrm[${n_index}].slNo" value="${n.slNo!}"/></td>
+              <td><input type="text" name="nxtMrm[${n_index}].points" value="${n.points!}"/></td>
+              <td><input type="text" name="nxtMrm[${n_index}].actions" value="${n.actions!}"/></td>
+              <td><input type="text" name="nxtMrm[${n_index}].responsibility" value="${n.responsibility!}"/></td>
+              <td><input type="text" name="nxtMrm[${n_index}].target" value="${n.target!}"/></td>
+              <td>
+                <select name="nxtMrm[${n_index}].status">
+                  <option ${(n.status=="Open")?then("selected","")}>Open</option>
+                  <option ${(n.status=="In Progress")?then("selected","")}>In Progress</option>
+                  <option ${(n.status=="Closed")?then("selected","")}>Closed</option>
+                </select>
+              </td>
+            </tr>
+          </#list>
+        <#else>
+          <tr><td colspan="6" style="text-align:center;color:gray">No preventive action records</td></tr>
+        </#if>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center; margin:18px;">
+    <button class="btn" type="submit" name="save" value="save">Edit</button>
+    <button ><a style="color:white;font-size:1.2rem;" href="MRMMinutesReport?printdoc=done&mrmId=${mrmHeader.mrmId}">Print Document</a></button>
+  </div>
+
+
 
 </form>
 </body>

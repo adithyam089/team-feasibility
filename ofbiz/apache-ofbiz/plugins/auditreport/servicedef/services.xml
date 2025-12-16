@@ -147,6 +147,17 @@
         auth="true"> 
         <attribute name="mrmData" type="java.util.List" mode="IN"/>
     </service>   
+<service name="saveMop"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"
+         auth="true"/>
+
+<service name="getMop"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"
+         invoke="getMop"
+         auth="true"/>
+
     <service name="createQSPdata"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"
