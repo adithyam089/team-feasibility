@@ -122,7 +122,7 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
                 .collect { it.invoiceId }
                 .unique()
             def invoice = from("Invoice")
-        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoiceIds))
+        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
         .queryList()
             traceResult.invoice = invoice.collect {
                 [
@@ -204,7 +204,7 @@ if (order && order.invoiceId) {
                 .collect { it.invoiceId }
                 .unique()
             def invoice = from("Invoice")
-        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoiceIds))
+        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
         .queryList()
             traceResult.invoice = invoice.collect {
                 [
@@ -295,7 +295,7 @@ if (order && order.invoiceId) {
                         .collect { it.invoiceId }
                         .unique()
                     def invoice = from("Invoice")
-                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoiceIds))
+                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
                 .queryList()
                     traceResult.invoice = invoice.collect {
                         [
@@ -342,7 +342,7 @@ if (order && order.invoiceId) {
                 .unique()
                 if(invoices){
                     def invoice = from("Invoice")
-                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoiceIds))
+                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
                 .queryList()
                     traceResult.invoice = invoice.collect {
                         [
@@ -430,7 +430,7 @@ if (order && order.invoiceId) {
                 .unique()
                 if(invoices){
                     def invoice = from("Invoice")
-                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoiceIds))
+                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
                 .queryList()
                     traceResult.invoice = invoice.collect {
                         [
