@@ -542,10 +542,10 @@
         <field name="originatorDate" type="date" />
         <field name="originatorSignature" type="long-varchar" />
 
-    <field name="approvalStatus" type="name"/>
-    <field name="mrRemarks" type="long-varchar"/>
-    <field name="approvedByMr" type="id"/>
-    <field name="approvedDate" type="date"/>
+        <field name="approvalStatus" type="name" />
+        <field name="mrRemarks" type="long-varchar" />
+        <field name="approvedByMr" type="id" />
+        <field name="approvedDate" type="date" />
 
         <field name="changeIncorporated" type="name" />
         <field name="finalRevNo" type="id" />
@@ -656,7 +656,7 @@
         <field name="approveBy" type="name"></field>
         <prim-key field="docId" />
         <relation type="many" rel-entity-name="InternalAuditHeader">
-            <key-map field-name="docId"/>
+            <key-map field-name="docId" />
         </relation>
     </entity>
     <entity entity-name="InternalAuditDepartment"
@@ -698,7 +698,7 @@
         </relation>
     </entity>
     <!-- Internal Audit Schedule -->
-     <entity entity-name="InternalAuditScheduleHeader"
+    <entity entity-name="InternalAuditScheduleHeader"
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
@@ -712,7 +712,7 @@
         <field name="additionalPreviewer" type="short-varchar" />
         <prim-key field="docId" />
         <relation type="many" rel-entity-name="InternalAuditScheduleHeader">
-            <key-map field-name="docId"/>
+            <key-map field-name="docId" />
         </relation>
     </entity>
     <entity entity-name="InternalAuditScheduleNotes"
@@ -728,11 +728,11 @@
         <field name="scopeAudit" type="very-long"></field>
         <prim-key field="noteId" />
         <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditScheduleHeader">
-            <key-map field-name="docId"/>
+            <key-map field-name="docId" />
         </relation>
     </entity>
     <!-- Internal Audit Observation -->
-     <entity entity-name="InternalAuditObservationHeader"
+    <entity entity-name="InternalAuditObservationHeader"
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
@@ -749,7 +749,7 @@
         <field name="approveBy" type="name"></field>
         <prim-key field="docId" />
         <relation type="many" rel-entity-name="InternalAuditObservationHeader">
-            <key-map field-name="docId"/>
+            <key-map field-name="docId" />
         </relation>
     </entity>
     <entity entity-name="InternalAuditObservationNotes"
@@ -762,108 +762,130 @@
         <field name="category" type="very-long"></field>
         <prim-key field="noteId" />
         <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditObservationHeader">
-            <key-map field-name="docId"/>
+            <key-map field-name="docId" />
         </relation>
     </entity>
 
 
- <entity entity-name="CmAuditHeader" package-name="org.apache.ofbiz.AuditReport"
+    <entity entity-name="CmAuditHeader" package-name="org.apache.ofbiz.AuditReport"
         title="CM Audit Header">
-
-    <field name="cmAuditId" type="id" />    
-    <field name="formatNo" type="id"/>
-    <field name="revision" type="id"/>
-    <field name="date" type="date"/>
-    <field name="projectName" type="name"/>
-    <field name="projectNo" type="name"/>
-    <field name="poNo" type="name"/>
-    <field name="woNo" type="name"/>
-    <field name="assemblyName" type="name"/>
-    <field name="drawingNo" type="name"/>
-    <field name="qcpNo" type="name"/>
-    <field name="serialNo" type="name"/>
-    <field name="qty" type="name"/>
-    <field name="assemblyNo" type="name"/>
-    <field name="note" type="long-varchar"/>
-    <field name="cftMember" type="name"/>
-    <field name="auditee" type="name"/>
-    <field name="projectManager" type="name"/>
-    <field name="auditor" type="name"/>
-    <field name="typeHeader" type="name"/>
-    <prim-key field="cmAuditId" />
-
-</entity>
-
-<entity entity-name="CmAuditTableData" package-name="org.apache.ofbiz.AuditReport"
+        <field name="cmAuditId" type="id" />
+        <field name="formatNo" type="id" />
+        <field name="revision" type="id" />
+        <field name="date" type="date" />
+        <field name="projectName" type="name" />
+        <field name="projectNo" type="name" />
+        <field name="poNo" type="name" />
+        <field name="woNo" type="name" />
+        <field name="assemblyName" type="name" />
+        <field name="drawingNo" type="name" />
+        <field name="qcpNo" type="name" />
+        <field name="serialNo" type="name" />
+        <field name="qty" type="name" />
+        <field name="assemblyNo" type="name" />
+        <field name="note" type="long-varchar" />
+        <field name="cftMember" type="name" />
+        <field name="auditee" type="name" />
+        <field name="projectManager" type="name" />
+        <field name="auditor" type="name" />
+        <field name="typeHeader" type="name" />
+        <prim-key field="cmAuditId" />
+    </entity>
+    <entity entity-name="CmAuditTableHeader" package-name="org.apache.ofbiz.AuditReport"
         title="CM Audit Table Data">
+        <field name="tableId" type="id" />
+        <field name="cmAuditId" type="id" />
+        <field name="partNo" type="long-varchar" />
+        <field name="partDescription" type="long-varchar" />
+        <prim-key field="tableId" />
+        <relation type="one" fk-name="CM_AUDIT_HDR_FK"
+            rel-entity-name="CmAuditHeader">
+            <key-map field-name="cmAuditId" />
+        </relation>
+    </entity>
+    <entity entity-name="CmAuditTableData" package-name="org.apache.ofbiz.AuditReport"
+        title="CM Audit Table Data">
+        <field name="genId" type="id" />
+        <field name="tableId" type="id" />
+        <field name="fieldName" type="long-varchar" />
+        <field name="fieldValue" type="long-varchar" />
+        <prim-key field="genId" />
+        <relation type="one" fk-name="CM_AUDIT_HDR_FK"
+            rel-entity-name="CmAuditHeader">
+            <key-map field-name="tableId" />
+        </relation>
+    </entity>
+    <entity entity-name="ConfigAuditDoc" package-name="org.apache.ofbiz.AuditReport"
+        title="CM Audit Table Data">
+        <field name="docId" type="id" />
+        <field name="genId" type="id" />
+        <field name="fileName" type="long-varchar" />
+        <field name="fileData" type="byte-array" />
+        <prim-key field="docId" />
+        <relation type="one" fk-name="CM_AUDIT_DOC_FK"
+            rel-entity-name="CmAuditTableData">
+            <key-map field-name="genId" />
+        </relation>
+    </entity>
 
-    <field name="genId" type="id"/>
-    <field name="cmAuditId" type="id"/>
-    <field name="fieldName" type="long-varchar" />
-    <field name="fieldValue" type="long-varchar" />
-    <prim-key field="genId" />
-    <relation type="one" fk-name="CM_AUDIT_HDR_FK"
-              rel-entity-name="CmAuditHeader">
-        <key-map field-name="cmAuditId"/>
-    </relation>
-</entity>
+    <entity entity-name="InternalAuditNCReport" package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit NC Report">
+        <field name="ncReportId" type="id" />
+        <field name="recNo" type="short-varchar" />
+        <field name="recDate" type="date" />
+        <field name="shift" type="short-varchar" />
 
-    <entity entity-name="InternalAuditNCReport" package-name="org.apache.ofbiz.AuditReport" title="Internal Audit NC Report">
-        <field name="ncReportId" type="id"/>
-        <field name="recNo" type="short-varchar"/>
-        <field name="recDate" type="date"/>
-        <field name="shift" type="short-varchar"/>
+        <field name="process" type="short-varchar" />
+        <field name="department" type="short-varchar" />
+        <field name="clause" type="short-varchar" />
+        <field name="auditor" type="short-varchar" />
+        <field name="auditee" type="short-varchar" />
+        <field name="criticality" type="short-varchar" />
+        <field name="section" type="very-long" />
 
-        <field name="process" type="short-varchar"/>
-        <field name="department" type="short-varchar"/>
-        <field name="clause" type="short-varchar"/>
-        <field name="auditor" type="short-varchar"/>
-        <field name="auditee" type="short-varchar"/>
-        <field name="criticality" type="short-varchar"/>
-        <field name="section" type="very-long"/>
-
-        <field name="auditFinding" type="very-long"/>
+        <field name="auditFinding" type="very-long" />
 
         <!-- Immediate Action -->
-        <field name="immediateAction" type="long-varchar"/>
-        <field name="immediateWho" type="short-varchar"/>
-        <field name="immediateTargetDate" type="date"/>
-        <field name="immediateCompletionDate" type="date"/>
+        <field name="immediateAction" type="long-varchar" />
+        <field name="immediateWho" type="short-varchar" />
+        <field name="immediateTargetDate" type="date" />
+        <field name="immediateCompletionDate" type="date" />
 
         <!-- Corrective Action -->
-        <field name="correctiveAction" type="long-varchar"/>
-        <field name="correctiveWho" type="short-varchar"/>
-        <field name="correctiveTargetDate" type="date"/>
-        <field name="correctiveCompletionDate" type="date"/>
+        <field name="correctiveAction" type="long-varchar" />
+        <field name="correctiveWho" type="short-varchar" />
+        <field name="correctiveTargetDate" type="date" />
+        <field name="correctiveCompletionDate" type="date" />
 
         <!-- Preventive Action -->
-        <field name="preventiveAction" type="long-varchar"/>
-        <field name="preventiveWho" type="short-varchar"/>
-        <field name="preventiveTargetDate" type="date"/>
-        <field name="preventiveCompletionDate" type="date"/>
+        <field name="preventiveAction" type="long-varchar" />
+        <field name="preventiveWho" type="short-varchar" />
+        <field name="preventiveTargetDate" type="date" />
+        <field name="preventiveCompletionDate" type="date" />
 
         <!-- Horizontal Deployment -->
-        <field name="horizontal" type="long-varchar"/>
-        <field name="horizontalWho" type="short-varchar"/>
-        <field name="horizontalTargetDate" type="date"/>
-        <field name="horizontalCompletionDate" type="date"/>
+        <field name="horizontal" type="long-varchar" />
+        <field name="horizontalWho" type="short-varchar" />
+        <field name="horizontalTargetDate" type="date" />
+        <field name="horizontalCompletionDate" type="date" />
 
-        <field name="verification" type="very-long"/>
+        <field name="verification" type="very-long" />
 
-        <prim-key field="ncReportId"/>
+        <prim-key field="ncReportId" />
     </entity>
 
-    <entity entity-name="InternalAuditNCWhy" package-name="org.apache.ofbiz.AuditReport" title="NC Report WHY Analysis">
-        <field name="whyId" type="id"/>
-        <field name="ncReportId" type="id"/>
-        <field name="whyLevel" type="numeric"/>  
-        <field name="whyText" type="long-varchar"/>
+    <entity entity-name="InternalAuditNCWhy" package-name="org.apache.ofbiz.AuditReport"
+        title="NC Report WHY Analysis">
+        <field name="whyId" type="id" />
+        <field name="ncReportId" type="id" />
+        <field name="whyLevel" type="numeric" />
+        <field name="whyText" type="long-varchar" />
 
-        <prim-key field="whyId"/>
+        <prim-key field="whyId" />
 
         <relation type="one" fk-name="NCWHY_NCREPORT" rel-entity-name="InternalAuditNCReport">
-            <key-map field-name="ncReportId" rel-field-name="ncReportId"/>
+            <key-map field-name="ncReportId" rel-field-name="ncReportId" />
         </relation>
-    </entity>    
+    </entity>
 
 </entitymodel>

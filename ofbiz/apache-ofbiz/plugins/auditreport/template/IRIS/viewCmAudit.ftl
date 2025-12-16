@@ -201,24 +201,49 @@ input[readonly], textarea[readonly] {
             </div>
         </div>
 
+<table class="cm-table">
+    <thead>
+        <tr>
+            <th>Part No</th>
+            <th>Description</th>
+            <#list cmAuditColumns as col>
+                <th>${col}</th>
+            </#list>
+        </tr>
+    </thead>
+    <tbody>
+    <#list cmAuditListDetail as row>
+        <tr>
+            <td>${row.partNo!""}</td>
+            <td>${row.partDescription!""}</td>
 
-        <table class="cm-table" id="auditTable">
-            <thead>
-                <tr id="headerRow">
-                    <#list cmAuditListDetail as row>
-                        <th>${row.fieldName}</th>
-                    </#list>
-                </tr>
-            </thead>
+            <#list cmAuditColumns as col>
+                <td>
+                    <#assign cell = row.fieldMap[col]!{}>
 
-            <tbody id="tableBody">
-                <tr>
-                    <#list cmAuditListDetail as row>
-                        <td>${row.fieldValue!''}</td>
-                    </#list>
-                </tr>
-            </tbody>
-        </table>
+                    <!-- Field Value -->
+                    <div class="cell-value">
+                        ${cell.value!""}
+                    </div>
+
+                    <!-- Documents under same column -->
+                    <#if cell.documents?has_content>
+                        <div class="cell-docs">
+                            <#list cell.documents as doc>
+                                <button class="btn btn-doc"
+                                    onclick="downloadPdf('${doc.fileBase64?js_string}', '${doc.fileName}',event)">
+                                    ${doc.fileName}
+                                </button>
+                            </#list>
+                        </div>
+                    </#if>
+                </td>
+            </#list>
+        </tr>
+    </#list>
+    </tbody>
+</table>
+
 
         <br>
 
@@ -259,7 +284,7 @@ input[readonly], textarea[readonly] {
         <a href="<@ofbizUrl>printCmAuditSheet?printDoc=done&formatNo=${cmAuditListTitle.formatNo}</@ofbizUrl>"
            class="btn">Print</a>
 
-        <button id="editBtn" type="button" class="btn">Edit</button>
+        <button id="editBtn" type="button" class="btn" style="display:none">Edit</button>
         <button id="saveBtn" type="button" class="btn" style="display:none;">Save</button>
 
     </form>
@@ -473,4 +498,26 @@ console.log("Audit Data",payload);
 
     xhr.send((JSON.stringify(payload)));
 });
+
+
+
+function downloadPdf(base64Data, fileName,event) {
+    if (event) event.preventDefault();
+    if (!base64Data || base64Data === "null") {
+        alert("PDF not available!");
+        return;
+    }
+    const byteCharacters = atob(base64Data);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: "application/pdf" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
 </script>

@@ -299,7 +299,14 @@
          auth="true">
     <auto-attributes include="all" mode="IN"/>
 </service>
-
+<service name="createNcReportService"
+         default-entity-name="InternalAuditNCReport"
+         engine="entity-auto"
+         invoke="create"
+         auth="true">
+    <auto-attributes include="pk" mode="IN" optional="false"/>
+    <auto-attributes include="nonpk" mode="IN" optional="true"/>
+</service>
 <service name="updateNcReport"
          default-entity-name="InternalAuditNCReport"
          engine="entity-auto"

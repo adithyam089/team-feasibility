@@ -430,121 +430,124 @@ button, .btn-submit {
 </div>
 
 <script>
-    (function(){
-        // keep track of next why index
-        let whyIndex = 6; // initial 1..5 already present
-        window.addWhyRow = function(){
-            const whyBox = document.getElementById('whyBox');
-            const div = document.createElement('div');
-            div.className = 'why-item';
-            const label = document.createElement('div');
-            label.style.width = 'var(--label-w)';
-            label.style.fontWeight = '600';
-            label.textContent = whyIndex + ' WHY';
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.name = 'why' + whyIndex;
-            input.placeholder = whyIndex + ' WHY';
-            div.appendChild(label);
-            div.appendChild(input);
-            whyBox.appendChild(div);
-            whyIndex++;
-        };
+(function(){
+    // Keep track of next WHY index
+    let whyIndex = 6; // initial 1..5 already present
 
-        window.handleSubmit = function(e){
-            e.preventDefault();
-            // For demo: collect form values and log
-            const form = document.getElementById('ncForm');
-            const data = new FormData(form);
-            const obj = {};
-            for(const [k,v] of data.entries()){
-                obj[k]=v;
-            }
-            console.log('Form submit (demo):', obj);
-            alert('Form captured in console (demo). Implement real submit as needed.');
-            return false;
-        };
-    })();
-    document.getElementById("submitBtn").addEventListener("click", function (e) {
-    e.preventDefault();
-
-    // Collect simple input fields
-    const formData = {
-        recNo: document.getElementById("rec_no").value.trim(),
-        recDate: document.getElementById("rec_date").value,
-        shift: document.getElementById("shift").value.trim(),
-
-        process: document.getElementById("process").value.trim(),
-        department: document.getElementById("dept").value.trim(),
-        clause: document.getElementById("clause").value.trim(),
-        auditor: document.getElementById("auditor").value.trim(),
-        auditee: document.getElementById("auditee").value.trim(),
-        criticality: document.getElementById("criticality").value,
-        section: document.getElementById("section").value.trim(),
-
-        auditFinding: document.querySelector("textarea[name='audit_finding']").value.trim(),
-
-        immediateAction: document.getElementById("immediate_action").value.trim(),
-        immediateWho: document.getElementById("immediate_who").value.trim(),
-        immediateTarget: document.getElementById("immediate_target").value,
-        immediateCompletion: document.getElementById("immediate_completion").value,
-
-        correctiveAction: document.getElementById("corrective_action").value.trim(),
-        correctiveWho: document.getElementById("corrective_who").value.trim(),
-        correctiveTarget: document.getElementById("corrective_target").value,
-        correctiveCompletion: document.getElementById("corrective_completion").value,
-
-        preventiveAction: document.getElementById("preventive_action").value.trim(),
-        preventiveWho: document.getElementById("preventive_who").value.trim(),
-        preventiveTarget: document.getElementById("preventive_target").value,
-        preventiveCompletion: document.getElementById("preventive_completion").value,
-
-        horizontal: document.getElementById("horizontal").value.trim(),
-        horizontalWho: document.getElementById("horizontal_who").value.trim(),
-        horizontalTarget: document.getElementById("horizontal_target").value,
-        horizontalCompletion: document.getElementById("horizontal_completion").value,
-
-        verification: document.querySelector("textarea[name='verification']").value.trim(),
+    window.addWhyRow = function(){
+        const whyBox = document.getElementById('whyBox');
+        const div = document.createElement('div');
+        div.className = 'why-item';
+        
+        const label = document.createElement('div');
+        label.style.width = 'var(--label-w)';
+        label.style.fontWeight = '600';
+        label.textContent = whyIndex + ' WHY';
+        
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = 'why' + whyIndex;
+        input.placeholder = whyIndex + ' WHY';
+        
+        div.appendChild(label);
+        div.appendChild(input);
+        whyBox.appendChild(div);
+        whyIndex++;
     };
 
-// Collect WHY rows as a LIST (not a map)
-const whyItems = document.querySelectorAll("#whyBox .why-item input");
-const whyData = [];
+    window.handleSubmit = function(e){
+        e.preventDefault();
+        submitNCReport();
+        return false;
+    };
 
-whyItems.forEach(input => {
-    const value = input.value.trim();
-    if (value) whyData.push(value);
-});
+    function submitNCReport() {
+        // Collect form values
+        const formData = {
+            recNo: document.getElementById("rec_no").value.trim(),
+            recDate: document.getElementById("rec_date").value,
+            shift: document.getElementById("shift").value.trim(),
+            process: document.getElementById("process").value.trim(),
+            department: document.getElementById("dept").value.trim(),
+            clause: document.getElementById("clause").value.trim(),
+            auditor: document.getElementById("auditor").value.trim(),
+            auditee: document.getElementById("auditee").value.trim(),
+            criticality: document.getElementById("criticality").value,
+            section: document.getElementById("section").value.trim(),
+            auditFinding: document.getElementById("audit_finding").value.trim(),
+            verification: document.getElementById("verification").value.trim(),
 
-// merge into main object
-formData["whyAnalysis"] = whyData;
-
-    // Basic validation example
-    if (!formData.recNo) {
-        alert("Rec No is required");
-        return;
-    }
-    console.log("FormData is", formData);
-
-    const payload = JSON.stringify({ ncReport: formData });
-
-    // ---- XHR REQUEST SECTION ---- //
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/createAuditNC", true); 
-    xhr.setRequestHeader("Content-Type", "application/json");
-
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                console.log("Success:", xhr.responseText);
-                alert("NC Report submitted successfully.");
-            } else {
-                console.error("Error:", xhr.status, xhr.statusText);
-                alert("Failed to submit NC report.");
+            // Nested structured maps
+            immediate: {
+                action: document.getElementById("immediate_action").value.trim(),
+                who: document.getElementById("immediate_who").value.trim(),
+                targetDate: document.getElementById("immediate_target").value,
+                completionDate: document.getElementById("immediate_completion").value
+            },
+            corrective: {
+                action: document.getElementById("corrective_action").value.trim(),
+                who: document.getElementById("corrective_who").value.trim(),
+                targetDate: document.getElementById("corrective_target").value,
+                completionDate: document.getElementById("corrective_completion").value
+            },
+            preventive: {
+                action: document.getElementById("preventive_action").value.trim(),
+                who: document.getElementById("preventive_who").value.trim(),
+                targetDate: document.getElementById("preventive_target").value,
+                completionDate: document.getElementById("preventive_completion").value
+            },
+            horizontal: {
+                action: document.getElementById("horizontal").value.trim(),
+                who: document.getElementById("horizontal_who").value.trim(),
+                targetDate: document.getElementById("horizontal_target").value,
+                completionDate: document.getElementById("horizontal_completion").value
             }
+        };
+
+        // Collect WHY rows as a list
+        const whyItems = document.querySelectorAll("#whyBox .why-item input");
+        const whyData = [];
+        whyItems.forEach(input => {
+            const value = input.value.trim();
+            if (value) whyData.push(value);
+        });
+        formData.whyAnalysis = whyData;
+
+        // Simple validation
+        if (!formData.recNo) {
+            alert("Rec No is required");
+            return;
         }
-    };
 
-    xhr.send(payload);
-});
+        console.log("FormData to send:", formData);
+
+        const payload = JSON.stringify({ ncReport: formData });
+        const recordN= document.getElementById("rec_no").value.trim()
+        // AJAX POST
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/AuditReport/control/createAuditNC", true); 
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    console.log("Success:", xhr.responseText);
+                    alert("NC Report submitted successfully.");
+                    document.getElementById("ncForm").reset();
+                    window.location.href = "ViewAuditNcReport?printDoc=done&recNo=" + encodeURIComponent(recordN);
+                } else {
+                    console.error("Error:", xhr.status, xhr.statusText);
+                    alert("Failed to submit NC report.");
+                }
+            }
+        };
+        xhr.send(payload);
+    }
+
+    // Attach submit button handler
+    document.getElementById("submitBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        submitNCReport();
+    });
+})();
 </script>
+

@@ -9,30 +9,32 @@ import java.text.SimpleDateFormat
  * Equivalent to saveCmAudit() logic
  */
 def createAuditNC() {
-
     logInfo("Saving Audit NC Report ...")
-    // -------------------------------
-    //     PARSE PAYLOAD
-    // -------------------------------
+
+    // ncReport is expected to be a Map, not a List
     def payload = parameters.ncReport
+
+    // If it's wrapped in a list accidentally, get first element
+    if (payload instanceof java.util.List) {
+        payload = payload[0]
+    }
+
     logInfo("Payload received: ${payload}")
     if (!payload) {
         logError("No payload received for Audit NC Report")
         return error("No data received")
     }
 
-    Map<String, Object> data = payload
-    List<Map<String, Object>> whyAnalysis = payload.whyAnalysis
+    Map<String, Object> data = payload as Map<String,Object>
+    List<String> whyAnalysis = data.whyAnalysis ?: []
 
     def ncReportId = delegator.getNextSeqId("InternalAuditNCReport")
 
-// Prepare service context
-Map ctx = [
+    Map ctx = [
         ncReportId            : ncReportId,
         recNo                 : data.recNo,
         recDate               : data.recDate,
         shift                 : data.shift,
-
         process               : data.process,
         department            : data.department,
         clause                : data.clause,
@@ -40,59 +42,47 @@ Map ctx = [
         auditee               : data.auditee,
         criticality           : data.criticality,
         section               : data.section,
-
         auditFinding          : data.auditFinding,
-
-        immediateAction       : data.immediateAction,
-        immediateWho          : data.immediateWho,
-        immediateTargetDate   : data.immediateTarget,
-        immediateCompletionDate   : data.immediateCompletion,
-
-        correctiveAction      : data.correctiveAction,
-        correctiveWho         : data.correctiveWho,
-        correctiveTargetDate      : data.correctiveTarget,
-        correctiveCompletionDate  : data.correctiveCompletion,
-
-        preventiveAction      : data.preventiveAction,
-        preventiveWho         : data.preventiveWho,
-        preventiveTargetDate      : data.preventiveTarget,
-        preventiveCompletionDate  : data.preventiveCompletion,
-
-        horizontal            : data.horizontal,
-        horizontalWho         : data.horizontalWho,
-        horizontalTargetDate      : data.horizontalTarget,
-        horizontalCompletionDate  : data.horizontalCompletion,
-
+        immediateAction       : data.immediate?.action,
+        immediateWho          : data.immediate?.who,
+        immediateTargetDate   : data.immediate?.targetDate,
+        immediateCompletionDate: data.immediate?.completionDate,
+        correctiveAction      : data.corrective?.action,
+        correctiveWho         : data.corrective?.who,
+        correctiveTargetDate  : data.corrective?.targetDate,
+        correctiveCompletionDate: data.corrective?.completionDate,
+        preventiveAction      : data.preventive?.action,
+        preventiveWho         : data.preventive?.who,
+        preventiveTargetDate  : data.preventive?.targetDate,
+        preventiveCompletionDate: data.preventive?.completionDate,
+        horizontal            : data.horizontal?.action,
+        horizontalWho         : data.horizontal?.who,
+        horizontalTargetDate  : data.horizontal?.targetDate,
+        horizontalCompletionDate: data.horizontal?.completionDate,
         verification          : data.verification,
         userLogin             : userLogin
-]
+    ]
 
-def result = dispatcher.runSync("createNcReport", ctx)
-
-if (result.errorMessage) {
-    request.setAttribute("error", result.errorMessage)
-    return "error"
-}
+    def result = dispatcher.runSync("createNcReportService", ctx)
+    if (result.errorMessage) {
+        request.setAttribute("error", result.errorMessage)
+        return "error"
+    }
 
     // -------------------------------
     //     CREATE NOTES ROWS
     // -------------------------------
     def index = 1
-    whyAnalysis.each { whyText  ->
-
+    whyAnalysis.each { whyText ->
         def whyId = delegator.getNextSeqId("InternalAuditObservationNotes")
-        def whydata = "why" + index
-
         Map<String, Object> whyRecord = [
-                whyId      : whyId,
-                ncReportId : ncReportId,
-                whyLevel   : index,
-                whyText    : whyText,
-                userLogin  : userLogin 
+            whyId      : whyId,
+            ncReportId : ncReportId,
+            whyLevel   : index,
+            whyText    : whyText,
+            userLogin  : userLogin
         ]
-
         def resultwhy = dispatcher.runSync("createNcAuditWhy", whyRecord)
-
         if (resultwhy.errorMessage) {
             request.setAttribute("error", resultwhy.errorMessage)
             return "error"
@@ -100,9 +90,6 @@ if (result.errorMessage) {
         index++
     }
 
-    // -------------------------------
-    //     RESPONSE
-    // -------------------------------
     context.success = "Audit NC Report saved successfully."
     return "success"
 }
@@ -123,7 +110,7 @@ def updateAuditNC() {
     runService("updateNcReport", [
         ncReportId            : data.ncReportId,
         recNo                 : data.recNo,
-        recDate               : data.recDate,
+        recDate               : data.recDate?: null,
         shift                 : data.shift,
 
         process               : data.process,
@@ -138,23 +125,23 @@ def updateAuditNC() {
 
         immediateAction       : data.immediateAction,
         immediateWho          : data.immediateWho,
-        immediateTargetDate       : data.immediateTarget,
-        immediateCompletionDate   : data.immediateCompletion,
+        immediateTargetDate       : data.immediateTarget?: null,
+        immediateCompletionDate   : data.immediateCompletion?: null,
 
         correctiveAction      : data.correctiveAction,
         correctiveWho         : data.correctiveWho,
-        correctiveTargetDate      : data.correctiveTarget,
-        correctiveCompletionDate  : data.correctiveCompletion,
+        correctiveTargetDate      : data.correctiveTarget?: null,
+        correctiveCompletionDate  : data.correctiveCompletion?: null,
 
         preventiveAction      : data.preventiveAction,
         preventiveWho         : data.preventiveWho,
-        preventiveTargetDate      : data.preventiveTarget,
-        preventiveCompletionDate  : data.preventiveCompletion,
+        preventiveTargetDate      : data.preventiveTarget?: null,
+        preventiveCompletionDate  : data.preventiveCompletion?: null,
 
         horizontal            : data.horizontal,
         horizontalWho         : data.horizontalWho,
-        horizontalTargetDate      : data.horizontalTarget,
-        horizontalCompletionDate  : data.horizontalCompletion,
+        horizontalTargetDate      : data.horizontalTarget?: null,
+        horizontalCompletionDate  : data.horizontalCompletion?: null,
 
         verification          : data.verification,
         userLogin             : userLogin
@@ -277,7 +264,7 @@ if (parameters.recNo && parameters.printDoc) {
 
     def header = from("InternalAuditNCReport")
             .where("recNo", parameters.recNo)
-            .queryOne()
+            .queryFirst()
 
     if (!header) {
         logError("No Internal Audit Header found for recNo=${parameters.recNo}")

@@ -102,7 +102,7 @@
 .cm-table td {
     border-bottom: 1px solid #e5e7f0;
     background: #f6f7ff;
-    padding: 10px;
+    padding: 20px;
 }
 .cm-table tr:hover td {
     background: #eef2ff;
@@ -245,6 +245,34 @@ div > label[for="note"] {
     font-size: 15px;
     color: var(--text-dark);
 }
+.file-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.file-wrap input[type="file"] {
+    font-size: 13px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px dashed var(--border);
+    background: #f9fafb;
+    cursor: pointer;
+}
+
+.file-wrap input[type="file"]::-webkit-file-upload-button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.file-wrap input[type="file"]::-webkit-file-upload-button:hover {
+    background: #2563eb;
+}
 </style>
 
 <div class="cm-container">
@@ -327,59 +355,28 @@ div > label[for="note"] {
 </div>
 
 <script>
-    function addRow() {
-        let table = document.getElementById("auditTable");
-        let tbody = document.getElementById("tableBody");
-        let rowCount = tbody.rows.length + 1;
-        let colCount = table.rows[0].cells.length;
-
-        let row = tbody.insertRow();
-
-        for (let i = 0; i < colCount; i++) {
-            let cell = row.insertCell(i);
-
-            if (i === 0) {
-                cell.innerHTML = rowCount;
-            } else {
-                cell.innerHTML = '<input name="col' + i + '[]" class="input-field"/>';
-            }
-        }
-    }
-
-function addColumn() {
-    let table = document.getElementById("auditTable");
-    let headerRow = document.getElementById("headerRow");
-    let tbody = document.getElementById("tableBody");
-
-    let newColIndex = headerRow.cells.length;
-
-    // ➤ If column index > 3 → make editable header
-    let th = document.createElement("th");
-
-    if (newColIndex > 3) {
-        th.innerHTML = '<input type="text" value="Column ' + newColIndex + '" class="header-edit">';
-    } else {
-        th.innerHTML = 'Column ' + newColIndex; // fallback
-    }
-
-    headerRow.appendChild(th);
-
-    // Add cells to all rows
-    for (let i = 0; i < tbody.rows.length; i++) {
-        let row = tbody.rows[i];
-        let td = document.createElement("td");
-        td.innerHTML = '<input name="col' + newColIndex + '[]" class="input-field"/>';
-        row.appendChild(td);
-    }
-}
-
  function updateFemaNumber(femano, rev) {
     let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
     return cleaned + "_R" + rev;
 }
+function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const base64String = e.target.result.split(",")[1];
+            resolve({
+                name: file.name,
+                type: file.type,
+                size: file.size,
+                base64: base64String
+            });
+        };
+        reader.onerror = () => reject("Failed to read file");
+        reader.readAsDataURL(file);
+    });
+}
+document.getElementById("saveBtn").addEventListener("click",  async function () {
 
-document.getElementById("saveBtn").addEventListener("click", function () {
-debugger;
     // ---------- HEADER INPUTS ----------
     const formatNo   = document.querySelector("input[name='formatNo']").value.trim();
     const revision     = document.querySelector("input[name='revision']").value.trim();
@@ -407,20 +404,40 @@ debugger;
     formatNoNew=updateFemaNumber(formatNo, revision);
     // ---------- TABLE DATA ----------
     const tableData = [];
+    const headers = getColumnHeaders();
     const rows = document.querySelectorAll("#auditTable tbody tr");
 
-    rows.forEach((row, index) => {
+    for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        const row = rows[rowIndex];
         const cells = row.querySelectorAll("td");
 
-        const rowObj = {
-            srNo: index + 1,
-            partNo: cells[1]?.querySelector("input")?.value || "",
-            description: cells[2]?.querySelector("input")?.value || "",
-            drawingNo: cells[3]?.querySelector("input")?.value || ""
-        };
+        const rowObj = { srNo: rowIndex + 1 };
+
+        for (let colIndex = 0; colIndex < headers.length; colIndex++) {
+            const header = headers[colIndex];
+            const cell = cells[colIndex + 1]; // skip Sr No
+            if (!cell) continue;
+
+            const key = header.replace(/\s+/g, "_").toLowerCase();
+            const textInput = cell.querySelector("input[type='text']");
+            const fileInput = cell.querySelector("input[type='file']");
+
+            let fileData = null;
+            if (fileInput && fileInput.files.length > 0) {
+                fileData = await readFileAsBase64(fileInput.files[0]);
+            }
+
+            rowObj[key] = {
+                value: textInput?.value || "",
+                file: fileData
+            };
+        }
 
         tableData.push(rowObj);
-    });
+    }
+
+
+
 // ---------- MERGING FORM PAYLOAD ----------
 const headerData = {
     formatNoNew,
@@ -478,6 +495,7 @@ console.log("Audit Data",payload);
 
             if (xhr.status === 200) {
                 alert("CM Audit Sheet saved successfully!");
+                 
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");
