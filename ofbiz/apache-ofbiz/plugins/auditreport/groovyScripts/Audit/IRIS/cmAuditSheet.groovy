@@ -18,12 +18,11 @@ import org.apache.ofbiz.entity.*
 import java.sql.Timestamp
 import java.util.List
 import java.text.SimpleDateFormat
+import java.util.Base64
 
 logInfo("Loading CM Audit for PRINT — FormatNo: ${parameters.formatNo} ${parameters.printDoc}")
 
 def saveCmAudit() {
-
-    // Parse incoming JSON
     def payload = parameters.cmAuditData
     if (!payload) {
         logError("No payload received for CM Audit Save")
@@ -33,7 +32,6 @@ def saveCmAudit() {
     Map<String, Object> header = payload.cmAuditHeader
     List<Map<String, Object>> rows = payload.cmAuditRows
 
-    logInfo("CM Audit Payload: " + payload)
 
     // -------------------------------
     //     CREATE HEADER RECORD
@@ -67,30 +65,38 @@ def saveCmAudit() {
     // -------------------------------
     //     CREATE TABLE ROWS
     // -------------------------------
+    rows.each { row ->
+    def tableId = delegator.getNextSeqId("CmAuditTableHeader")
+        delegator.create("CmAuditTableHeader", [
+            tableId         : tableId,
+            cmAuditId       : cmAuditId,
+            partNo          : row.part_no?.value,
+            partDescription : row.description?.value
+        ])
+        row.each { key, fieldObj ->
 
-rows.eachWithIndex { Map row, int rowIndex ->
+            if (key in ["srNo", "part_no", "description"]) return
 
-    row.each { key, value ->
+            def genId = delegator.getNextSeqId("CmAuditTableData")
 
-        def genId = delegator.getNextSeqId("CmAuditTableData")
-
-        Map<String, Object> newRow = [
-            "genId"     : genId,
-            "cmAuditId" : headerRecord.cmAuditId,   // FK to header
-            "fieldName" : key,
-            "fieldValue": value?.toString()
-        ]
-
-        delegator.create("CmAuditTableData", newRow)
-        logInfo("Saved Field: " + newRow)
+            delegator.create("CmAuditTableData", [
+                genId      : genId,
+                tableId   : tableId,
+                fieldName : key,
+                fieldValue: fieldObj?.value
+            ])
+            if (fieldObj?.file?.base64) {
+                byte[] fileBytes = Base64.decoder.decode(fieldObj.file.base64)
+                delegator.create("ConfigAuditDoc", [
+                    docId    : delegator.getNextSeqId("ConfigAuditDoc"),
+                    genId    : genId,
+                    fileName : fieldObj.file.name,
+                    fileData : fileBytes
+                ])
+            }
+            }
     }
-}
-
-    logInfo("Dynamic audit table created successfully.")    
-
-    // -------------------------------
-    //     RESPONSE BACK TO SCREEN
-    // -------------------------------
+    logInfo("Dynamic audit table created successfully.")
     context.success = "CM Audit Sheet Saved Successfully"
     return "success"
 }
@@ -171,13 +177,17 @@ if (parameters.approver == 'update') {
     }
 }
 
+
 if (parameters.formatNo && parameters.printDoc) {
 
     logInfo("Loading CM Audit for PRINT — FormatNo: ${parameters.formatNo}")
 
+    def delegator = context.delegator
+
+    /* ================= HEADER ================= */
     def header = from("CmAuditHeader")
             .where("formatNo", parameters.formatNo)
-            .queryOne()
+            .queryFirst()
 
     if (!header) {
         logError("No CM Audit Header found for formatNo=${parameters.formatNo}")
@@ -186,17 +196,63 @@ if (parameters.formatNo && parameters.printDoc) {
 
     context.cmAuditListTitle = header
 
-    // Load table rows using cmAuditId (CORRECT)
-    def detailRaw = from("CmAuditTableData")
+    /* ================= TABLE HEADERS ================= */
+    def tableHeaders = from("CmAuditTableHeader")
             .where("cmAuditId", header.cmAuditId)
             .queryList()
 
-    // Reconstruct rows into row-wise objects
+    def finalRows = []
+    def columnSet = new LinkedHashSet()   // preserves order
 
-    context.cmAuditListDetail = detailRaw
+    tableHeaders.each { rowHdr ->
 
-    logInfo("Loaded Table Rows: ${detailRaw}")
+        def fieldDataList = from("CmAuditTableData")
+                .where("tableId", rowHdr.tableId)
+                .queryList()
+
+        def fieldMap = [:]
+
+        fieldDataList.each { f ->
+            columnSet.add(f.fieldName)
+
+            /* ---- Fetch related docs ---- */
+            def docList = from("ConfigAuditDoc")
+                    .where("genId", f.genId)
+                    .queryList()
+
+            def docs = []
+
+            docList.each { d ->
+                byte[] bytes = d.fileData.getBytes(1L, (int) d.fileData.length())
+                docs << [
+                    docId      : d.docId,
+                    fileName   : d.fileName,
+                    fileBase64 : Base64.encoder.encodeToString(bytes)
+                ]
+            }
+
+            fieldMap[f.fieldName] = [
+                value     : f.fieldValue,
+                documents : docs
+            ]
+        }
+
+        finalRows << [
+            partNo          : rowHdr.partNo,
+            partDescription : rowHdr.partDescription,
+            fieldMap        : fieldMap
+        ]
+    }
+
+    context.cmAuditColumns   = columnSet as List
+    context.cmAuditListDetail = finalRows
+
+    logInfo("CM Audit loaded. Rows=${finalRows.size()}, Cols=${columnSet.size()}")
 }
+
+
+
+
 
 if (parameters.formatNo && parameters.create) {
 

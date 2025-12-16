@@ -103,7 +103,6 @@ listOfMachine.each { machine ->
         productionColorMap[productionId.workEffortId] = colorPalette[colorIndex]
         colorIndex++
     }
-logInfo('tester' + machineToWorkEfforts)
 machineToWorkEfforts.eachWithIndex { production, i ->
 
     def phase = [:]
@@ -126,7 +125,6 @@ machineToWorkEfforts.eachWithIndex { production, i ->
                 ], EntityOperator.AND))
         .orderBy('createdDate')
         .queryList()
-    logInfo('test Data' + routingTasks)
     routingTasks.eachWithIndex { task, index ->
         def taskMap = [:]
         def partyDetail=[:]
@@ -159,4 +157,3 @@ machineToWorkEfforts.eachWithIndex { production, i ->
 }
 
 context.phaseTaskList = ganttList
-logInfo('test Data' + ganttList)

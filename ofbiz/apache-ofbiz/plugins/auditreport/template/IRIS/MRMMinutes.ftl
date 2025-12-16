@@ -1,10 +1,5 @@
 
 <style>
-body {
-    font-family: "Inter", sans-serif;
-    padding: 20px;
-    background: #eef2f7;
-}
 
 .container {
     max-width: 1300px;
