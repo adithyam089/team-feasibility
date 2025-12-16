@@ -223,7 +223,7 @@ if (parameters.formatNo && parameters.printDoc) {
             def docs = []
 
             docList.each { d ->
-                byte[] bytes = d.fileData.getBytes(1L, (int) d.fileData.length())
+                byte[] bytes =d.fileData
                 docs << [
                     docId      : d.docId,
                     fileName   : d.fileName,
