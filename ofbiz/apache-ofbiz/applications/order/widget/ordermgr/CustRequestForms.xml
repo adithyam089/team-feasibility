@@ -329,6 +329,9 @@ under the License.
         <option key="RF_SERVICES" description="Request For Service"/>
     </drop-down>       
         </field>
+        <field name="fromPartyId" position="2">
+            <lookup target-form-name="LookupPartyName"/>
+        </field>
         <field name="custRequestName" encode-output="false" required-field="true"><text default-value="${communicationEvent.subject}"/></field>
         <field name="description" encode-output="false" required-field="true"><text/></field>
 
@@ -369,7 +372,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="60" rows="12" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="6" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
             <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
@@ -564,7 +567,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="60" rows="12" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="7" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
             <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
@@ -818,7 +821,6 @@ under the License.
         </field>
         <field name="custRequestName" title="${uiLabelMap.CommonName}" encode-output="false"><display/></field>
         <field name="referenceId" title="Reference ID"><display/></field>
-        <field name="referenceDate" title="Reference Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(referenceDate)}"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}"><display-entity entity-name="ProductStore" description="${storeName}"/></field>
         <field name="internalComment" title="${uiLabelMap.CommonInternalComment}"><display/></field>
@@ -962,8 +964,7 @@ under the License.
         <field name="actualHours" map-name="taskResult.taskInfo"><display/></field>
     </form>
     <form name="EditRequestCustomer" extends="EditSmallCustRequest">
-        <field name="story" title="${uiLabelMap.CommonContent}"><textarea cols="60" rows="15"/></field>
-        <field name="fromPartyId"><hidden value="${userLogin.partyId}"/></field>
+        <field name="story" title="${uiLabelMap.CommonContent}"><textarea cols="30" rows="10"/></field>
         <field name="custRequestDate"><ignored/></field>
         <field name="description"><ignored/></field>
         <field name="custRequestName"><ignored/></field>

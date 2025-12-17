@@ -442,7 +442,6 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
-                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
                             <platform-specific>
                                 <html><html-template location="component://order/template/quote/QuoteItemEntry.ftl"/></html>
@@ -470,7 +469,6 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
-                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
                             <platform-specific>
                                 <html><html-template location="component://order/template/quote/CompareItemList.ftl"/></html>

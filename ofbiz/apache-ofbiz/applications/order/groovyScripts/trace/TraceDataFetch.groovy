@@ -11,7 +11,8 @@ def quoteId       = parameters.quoteId ?: context.quoteId
 def workOrderId   = parameters.workOrderId ?: context.workOrderId
 def orderId       = parameters.orderId ?: context.orderId
 def shipmentId    = parameters.shipmentId ?: context.shipmentId
-def productionRunId = parameters.shipmentId ?: context.productionRunId
+def productionRunId = parameters.productionRunId ?: context.productionRunId
+def requirementId = parameters.requirementId ?: context.requirementId
 
 // Output container
 def traceResult = [
@@ -21,7 +22,9 @@ def traceResult = [
     shipments   : [],
     workOrders  : [],
     production  : [],
-    invoice   : []
+    invoice   : [],
+    requirement: [],
+    gsn : [],
 ]
 
 // ---------- Helper Methods ----------
@@ -33,6 +36,7 @@ def fetchWorkOrder(id)   { id ? delegator.findOne("WorkOrderHeader", [workOrderI
 def fetchProduction(id)   { id ? delegator.findOne("WorkEffort", [workEffortId: id], false) : null }
 def fetchProductionWO(id)   { id ? delegator.findOne("partyOrder", [productionRunId: id], false) : null }
 def fetchInvoice(id)   { id ? delegator.findOne("Invoice", [invoiceId: id], false) : null }
+def fetchRequirement(id)   { id ? delegator.findOne("Requirement", [requirementId: id], false) : null }
 
 def getStatusDesc(entity) {
     if (!entity) return "Unknown"
@@ -86,7 +90,16 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
             statusId        : cr.statusId,
             statusDesc      : getStatusDesc(cr)
         ]
-
+        if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         // CustRequest → QuoteItem → Quote
         def quoteItems = from("QuoteItem").where("custRequestId", custRequestId).queryList()
         def quoteIds = quoteItems.collect { it.quoteId }.unique()
@@ -182,6 +195,16 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Quote → Orders
@@ -234,7 +257,6 @@ if (order && order.invoiceId) {
         traceResult.workOrders = fetchWorkOrdersForQuotes([quoteId])
     }
 
-// 🟠 CASE 3: Start from WorkOrder
 } else if (UtilValidate.isNotEmpty(workOrderId)) {
     def wo = fetchWorkOrder(workOrderId)
     if (wo) {
@@ -273,6 +295,16 @@ if (order && order.invoiceId) {
                     statusId        : cr.statusId,
                     statusDesc      : getStatusDesc(cr)
                 ]
+                if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
             }
 
             // Quote → Orders
@@ -379,6 +411,16 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Order → Shipment
@@ -467,13 +509,116 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Quote → WorkOrders
         traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
     }
 
-}  else if (UtilValidate.isNotEmpty(productionRunId)) {
+}  else if(UtilValidate.isNotEmpty(requirementId)) {
+        def pr = fetchRequirement(requirementId)
+        if (pr) {
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.requirementStartDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            cr=from("CustRequest").where("requirementId",pr.requirementId).queryFirst()
+            if (cr) {
+            traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+
+            // CustRequest → QuoteItem → Quote
+            def quoteItems = from("QuoteItem").where("custRequestId", cr.custRequestId).queryList()
+            def quoteIds = quoteItems.collect { it.quoteId }.unique()
+            traceResult.quotes = quoteIds.collect { qid ->
+                def q = fetchQuote(qid)
+                q ? [
+                    quoteId   : q.quoteId,
+                    issueDate : q.issueDate,
+                    statusId  : q.statusId,
+                    statusDesc: getStatusDesc(q)
+                ] : null
+            }.findAll { it }
+
+            // Quotes → Orders
+            def orderItems = from("OrderItem")
+                .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+                .queryList()
+            def orderIds = orderItems.collect { it.orderId }.unique()
+            traceResult.orders = orderIds.collect { oid ->
+                def o = fetchOrder(oid)
+                o ? [
+                    orderId   : o.orderId,
+                    orderType : o.orderTypeId,
+                    orderDate : o.orderDate,
+                    statusId  : o.statusId,
+                    statusDesc: getStatusDesc(o)
+                ] : null
+            }.findAll { it }
+            if(orderIds){
+            def invoices = from("OrderItemBilling")
+                    .where("orderId", orderIds)
+                    .queryList()
+                    .collect { it.invoiceId }
+                    .unique()
+                def invoice = from("Invoice")
+            .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
+            .queryList()
+                traceResult.invoice = invoice.collect {
+                    [
+                        invoiceId           : it.invoiceId,
+                        invoiceDate    : it.invoiceDate,
+                        statusId             : it.statusId,
+                        statusDesc           : getStatusDescfromDb(it)
+                    ]
+                }
+            }
+            // Orders → Shipments
+            def shipments = from("Shipment")
+        .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, orderIds))
+        .queryList()
+            traceResult.shipments = shipments.collect {
+                [
+                    shipmentId           : it.shipmentId,
+                    estimatedShipDate    : it.estimatedShipDate,
+                    estimatedArrivalDate : it.estimatedArrivalDate,
+                    shipmentTypeId       : it.shipmentTypeId,
+                    statusId             : it.statusId,
+                    statusDesc           : getStatusDescfromDb(it)
+                ]
+            }
+
+    order=from('OrderItemBilling').where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds)).queryFirst()
+    context.customerPo=from('customerPoRecord').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
+    if (order && order.invoiceId) {
+        context.invoice = from('Invoice')
+                            .where("invoiceId", order.invoiceId)
+                            .queryFirst()
+    }        
+        logInfo("Invoice ${context.invoice} ${context.customerPo}")
+            
+            // Quotes → WorkOrders
+            traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+            }
+            logInfo("trace" + traceResult)
+        }
+} else if (UtilValidate.isNotEmpty(productionRunId)) {
     def s = fetchProduction(productionRunId)
     def m = from('partyOrder').where("productionRunId",productionRunId).queryFirst()
     logInfo("po" + m)

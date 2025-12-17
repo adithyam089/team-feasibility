@@ -134,6 +134,7 @@ under the License.
                 </entity-and>
             </actions>
             <widgets>
+                <include-menu name="RequestSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                 <container style="lefthalf">
                     <screenlet title="${uiLabelMap.OrderRequest} ${custRequest.custRequestId} ${uiLabelMap.CommonInformation}">
                         <include-form name="RequestInfo" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
@@ -205,37 +206,24 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.OrderRequest}">
+                        
                             <section>
-                                <condition>
-                                    <if-compare field="parameters.small" operator="equals" value="Y"/>
-                                </condition>
                                 <widgets>
-                <container id="split50">
-                    <container style="lefthalf">
-                        <include-form name="EditSmallCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </container>
-                    <container style="righthalf">
-                        <include-form name="EditSmallCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </container>
-                </container>                                
-                                    </widgets>
-                                <fail-widgets>
-                <container id="split50">
-                    <container style="lefthalf">
-                    <screenlet title="Purchase Request">
-                        <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
-                                </screenlet>
-                                </container>
-                    <container style="righthalf">
-                    <screenlet title="Customer Enquiry">
-                        <include-form name="EditCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
-                               </screenlet>
-                                </container>
-                </container>                                
-                                    </fail-widgets>
+                                   <container id="split50">
+                                        <container style="lefthalf">
+                                            <screenlet title="Purchase Request">
+                                                <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                                            </screenlet>
+                                        </container>
+                                        <container style="righthalf">
+                                            <screenlet title="Customer Enquiry">
+                                                <include-form name="EditCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                                            </screenlet>
+                                        </container>
+                                    </container>                               
+                                </widgets>
+                                
                             </section>
-                        </screenlet>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

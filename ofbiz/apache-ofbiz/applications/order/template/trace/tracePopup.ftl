@@ -197,9 +197,30 @@
 <div id="tracePopup">
   <h3>Document Trace</h3>
   <div class="steps">
-
+    <#if traceResult.requirement??>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Requirement</div>
+        <div class="sub-item">
+          <#if traceResult.requirement.requirementId??>
+            <span>${traceResult.requirement.requirementId}</span>
+          </#if>
+          <#if traceResult.requirement.requirementStartDate??>
+            <span>${traceResult.requirement.requirementStartDate?string("dd/MM/yyyy")}</span>
+          </#if>
+          <#if traceResult.requirement.statusDesc??>
+            <span>${traceResult.requirement.statusDesc}</span>
+          </#if>
+        </div>
+          <a href="<@ofbizUrl>EditRequirement?requirementId=${traceResult.requirement.requirementId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>
+      </div>
+    </#if>
     <!-- REQUEST -->
     <#if traceResult.custRequest??>
+    <div class="arrow"></div>
       <div class="step-card" onclick="selectStep(this)">
         <div class="title">Request</div>
         <div class="sub-item">

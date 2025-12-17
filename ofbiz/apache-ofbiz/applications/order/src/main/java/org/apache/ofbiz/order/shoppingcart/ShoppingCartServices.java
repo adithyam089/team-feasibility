@@ -749,9 +749,13 @@ public class ShoppingCartServices {
         if ("PURCHASE_QUOTE".equals(quote.getString("quoteTypeId"))) {
             cart.setOrderType("PURCHASE_ORDER");
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
+        } else if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))) {
+            cart.setOrderType("PURCHASE_ORDER");
+            cart.setBillFromVendorPartyId(quote.getString("partyId"));
         } else {
             cart.setOrderType("SALES_ORDER");
             cart.setBillFromVendorPartyId("Company");
+            cart.setPoNumber(customerPo.getString("customerPONumber"));
         }
         try {
             cart.setUserLogin(userLogin, dispatcher);
@@ -763,7 +767,6 @@ public class ShoppingCartServices {
         cart.setQuoteId(quoteId);
         cart.setOrderName(quote.getString("quoteName"));
         cart.setChannelType(quote.getString("salesChannelEnumId"));
-        cart.setPoNumber(customerPo.getString("customerPONumber"));
         List<GenericValue> quoteItems = null;
         List<GenericValue> quoteAdjs = null;
         List<GenericValue> quoteRoles = null;
