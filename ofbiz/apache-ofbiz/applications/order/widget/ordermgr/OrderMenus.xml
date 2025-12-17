@@ -145,7 +145,6 @@ under the License.
             <link target="CreateAllocationPlan"/>
         </menu-item>
     </menu>
-
     <menu name="OrderShortcutAppBar" title="${uiLabelMap.OrderManager}">
         <menu-item name="request" title="${uiLabelMap.OrderRequests}">
             <condition>

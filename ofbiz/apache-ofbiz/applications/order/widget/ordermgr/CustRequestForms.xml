@@ -48,6 +48,24 @@ under the License.
         <field name="fromPartyId" position="2">
             <lookup target-form-name="LookupPartyName"/>
         </field>
+        <field name="priority">
+            <ignored/>
+        </field>
+        <field name="requirementDate">
+            <ignored/>
+        </field>
+        <field name="referenceDate">
+            <ignored/>
+        </field>
+        <field name="openDateTime">
+            <ignored/>
+        </field>
+        <field name="billed">
+            <ignored/>
+        </field>
+        <field name="custSequenceNum">
+            <ignored/>
+        </field>
         <field name="currencyUomId">
             <ignored/>
         </field>
@@ -91,7 +109,7 @@ under the License.
             <ignored/>
         </field>
         <field name="closedDateTime" >
-            <date-find/>
+            <hidden />
         </field>
         <field name="responseRequiredDate" >
             <date-find/>
