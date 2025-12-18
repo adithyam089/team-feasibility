@@ -880,12 +880,89 @@
         <field name="ncReportId" type="id" />
         <field name="whyLevel" type="numeric" />
         <field name="whyText" type="long-varchar" />
-
         <prim-key field="whyId" />
-
         <relation type="one" fk-name="NCWHY_NCREPORT" rel-entity-name="InternalAuditNCReport">
             <key-map field-name="ncReportId" rel-field-name="ncReportId" />
         </relation>
     </entity>
-
+    <entity entity-name="SkillMatricHeader"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="skillDocId" type="id-long" />
+        <field name="department" type="id-long" />
+        <field name="quality" type="date" />
+        <field name="everyQuarter" type="very-long"></field>
+        <field name="reviewedOn" type="very-long"></field>
+        <field name="nextReviewOn" type="very-long"></field>
+        <field name="updateNo" type="date"></field>
+        <field name="preparedBy" type="very-long"></field>
+        <field name="reviewedBy" type="very-long"></field>
+        <field name="approvedBy" type="very-long"></field>
+        <field name="addtionalDetail" type="very-long" />
+        <field name="additionalPreviewer" type="short-varchar" />
+        <prim-key field="skillDocId" />
+        <relation type="many" rel-entity-name="SkillMatricHeader">
+            <key-map field-name="skillDocId" />
+        </relation>
+    </entity>
+    <entity entity-name="SkillMatricDocAndEmployee"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="docId" type="id-long" />
+        <field name="skillDocId" type="id-long" />
+        <field name="emplId" type="very-long" />
+        <prim-key field="docId" />
+    </entity>
+    <entity entity-name="SkillMatricEmployee"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="emplId" type="id-long" />
+        <field name="position" type="id-long" />
+        <field name="empName" type="very-long" />
+        <field name="empId" type="very-long"></field>
+        <prim-key field="emplId" />
+    </entity>
+    <entity entity-name="EmployeeSkillRecord"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="skillId" type="id-long" />
+        <field name="emplId" type="id-long" />
+        <field name="should" type="id-long" />
+        <field name="actual" type="very-long" />
+        <field name="trainingPlan" type="very-long"></field>
+        <field name="skillTitleId" type="id-long"></field>
+        <prim-key field="skillId" />
+        <relation type="one" fk-name="SKIL_RECORD" rel-entity-name="SkillMatricEmployee">
+            <key-map field-name="emplId" />
+        </relation>
+    </entity>
+    <entity entity-name="SkillMatricTemplate"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="templateId" type="id-long" />
+        <field name="templateName" type="id-long" />
+        <prim-key field="templateId" />
+    </entity>
+    <entity entity-name="SkillMatricTopic"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="skillTitleId" type="id-long" />
+        <field name="templateId" type="id-long" />
+        <field name="skillName" type="long-varchar" />
+        <prim-key field="skillTitleId" />
+         <relation type="one" fk-name="SKIL_TOPIC" rel-entity-name="SkillMatricTemplate">
+            <key-map field-name="templateId" />
+        </relation>
+    </entity>
+    <entity entity-name="SkillMatricSubTopic"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="skillSubTitleId" type="id-long" />
+        <field name="skillTitleId" type="id-long" />
+        <field name="subTitleName" type="long-comment" />
+        <prim-key field="skillSubTitleId" />
+         <relation type="one" fk-name="SKIL_SUBTOP" rel-entity-name="SkillMatricTopic">
+            <key-map field-name="skillTitleId" />
+        </relation>
+    </entity>
 </entitymodel>

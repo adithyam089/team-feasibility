@@ -13,7 +13,8 @@ def orderId       = parameters.orderId ?: context.orderId
 def shipmentId    = parameters.shipmentId ?: context.shipmentId
 def productionRunId = parameters.productionRunId ?: context.productionRunId
 def requirementId = parameters.requirementId ?: context.requirementId
-
+def invoiceId = parameters.invoiceId ?: context.invoiceId
+def paymentId = parameters.paymentId ?: context.paymentId
 // Output container
 def traceResult = [
     custRequest : null,
@@ -24,6 +25,7 @@ def traceResult = [
     production  : [],
     invoice   : [],
     requirement: [],
+    payment :[],
     gsn : [],
 ]
 
@@ -37,6 +39,7 @@ def fetchProduction(id)   { id ? delegator.findOne("WorkEffort", [workEffortId: 
 def fetchProductionWO(id)   { id ? delegator.findOne("partyOrder", [productionRunId: id], false) : null }
 def fetchInvoice(id)   { id ? delegator.findOne("Invoice", [invoiceId: id], false) : null }
 def fetchRequirement(id)   { id ? delegator.findOne("Requirement", [requirementId: id], false) : null }
+def fetchPayment(id)   { id ? delegator.findOne("Payment", [paymentId: id], false) : null }
 
 def getStatusDesc(entity) {
     if (!entity) return "Unknown"
@@ -137,6 +140,24 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
             def invoice = from("Invoice")
         .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
         .queryList()
+            if(invoice){
+                def papp =from("PaymentApplication")
+                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
+                .queryList()
+                if(papp){
+                    papp.each{data ->
+                        def py=fetchPayment(data.paymentId)
+                        if(py){
+                            traceResult.payment << [
+                                paymentId           : py.paymentId,
+                                paymentDate    : py.createdStamp,
+                                statusId             : py.statusId,
+                                statusDesc           : getStatusDescfromDb(py)
+                            ]
+                        }
+                    }
+                }
+            }
             traceResult.invoice = invoice.collect {
                 [
                     invoiceId           : it.invoiceId,
@@ -229,6 +250,24 @@ if (order && order.invoiceId) {
             def invoice = from("Invoice")
         .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
         .queryList()
+            if(invoice){
+                def papp =from("PaymentApplication")
+                .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
+                .queryList()
+                if(papp){
+                    papp.each{data ->
+                        def py=fetchPayment(data.paymentId)
+                        if(py){
+                            traceResult.payment << [
+                                paymentId           : py.paymentId,
+                                paymentDate    : py.createdStamp,
+                                statusId             : py.statusId,
+                                statusDesc           : getStatusDescfromDb(py)
+                            ]
+                        }
+                    }
+                }
+            }
             traceResult.invoice = invoice.collect {
                 [
                     invoiceId           : it.invoiceId,
@@ -329,6 +368,24 @@ if (order && order.invoiceId) {
                     def invoice = from("Invoice")
                 .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
                 .queryList()
+                    if(invoice){
+                        def papp =from("PaymentApplication")
+                        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
+                        .queryList()
+                        if(papp){
+                            papp.each{data ->
+                                def py=fetchPayment(data.paymentId)
+                                if(py){
+                                    traceResult.payment << [
+                                        paymentId           : py.paymentId,
+                                        paymentDate    : py.createdStamp,
+                                        statusId             : py.statusId,
+                                        statusDesc           : getStatusDescfromDb(py)
+                                    ]
+                                }
+                            }
+                        }
+                    }
                     traceResult.invoice = invoice.collect {
                         [
                             invoiceId           : it.invoiceId,
@@ -376,6 +433,24 @@ if (order && order.invoiceId) {
                     def invoice = from("Invoice")
                 .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
                 .queryList()
+                    if(invoice){
+                        def papp =from("PaymentApplication")
+                        .where(EntityCondition.makeCondition("invoiceId", EntityOperator.IN, invoices))
+                        .queryList()
+                        if(papp){
+                            papp.each{data ->
+                                def py=fetchPayment(data.paymentId)
+                                if(py){
+                                    traceResult.payment << [
+                                        paymentId           : py.paymentId,
+                                        paymentDate    : py.createdStamp,
+                                        statusId             : py.statusId,
+                                        statusDesc           : getStatusDescfromDb(py)
+                                    ]
+                                }
+                            }
+                        }
+                    }
                     traceResult.invoice = invoice.collect {
                         [
                             invoiceId           : it.invoiceId,
@@ -443,7 +518,187 @@ if (order && order.invoiceId) {
     }
 
 // 🔵 CASE 4: Start from Shipment
-} else if (UtilValidate.isNotEmpty(shipmentId)) {
+} else if (UtilValidate.isNotEmpty(invoiceId)) {
+    def it=fetchInvoice(invoiceId)
+    if (it) {
+        traceResult.invoice << [
+                        invoiceId           : it.invoiceId,
+                        invoiceDate    : it.invoiceDate,
+                        statusId             : it.statusId,
+                        statusDesc           : getStatusDescfromDb(it)
+                    ]
+        papp=from("PaymentApplication").where("invoiceId",invoiceId).queryFirst()
+        if(papp){
+            def py=fetchPayment(papp.paymentId)
+             if(py){
+            traceResult.payment << [
+                            paymentId           : py.paymentId,
+                            paymentDate    : py.createdStamp,
+                            statusId             : py.statusId,
+                            statusDesc           : getStatusDescfromDb(py)
+                        ]}}
+        vi=from("OrderItemBilling").where('invoiceId',invoiceId).queryFirst();
+        if(vi){
+            def o = fetchOrder(vi.orderId)
+            traceResult.orders << [
+                orderId   : o.orderId,
+                orderType : o.orderTypeId,
+                orderDate : o.orderDate,
+                statusId  : o.statusId,
+                statusDesc: getStatusDesc(o)
+            ]
+        
+        // Order → Quote
+            def orderItems = from("OrderItem").where("orderId", orderId).queryList()
+            def quoteIds = orderItems.collect { it.quoteId }.unique()
+            traceResult.quotes = quoteIds.collect { qid ->
+                def q = fetchQuote(qid)
+                q ? [
+                    quoteId   : q.quoteId,
+                    issueDate : q.issueDate,
+                    statusId  : q.statusId,
+                    statusDesc: getStatusDesc(q)
+                ] : null
+            }.findAll { it }
+
+        // Quote → CustRequest
+            def qi = from("QuoteItem")
+                .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+                .queryFirst()
+        if (qi?.custRequestId) {
+            def cr = fetchCustRequest(qi.custRequestId)
+            if (cr) traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
+        }
+
+        // Order → Shipment
+        def shipments = from("Shipment")
+    .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, [orderId]))
+    .queryList()
+        traceResult.shipments = shipments.collect {
+            [
+                shipmentId           : it.shipmentId,
+                estimatedShipDate    : it.estimatedShipDate,
+                estimatedArrivalDate : it.estimatedArrivalDate,
+                shipmentTypeId       : it.shipmentTypeId,
+                statusId             : it.statusId,
+                statusDesc           : getStatusDescfromDb(it)
+            ]
+        }
+
+        // Quote → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+    }
+    }
+
+// 🔵 CASE 4: Start from Shipment
+}
+else if (UtilValidate.isNotEmpty(paymentId)) {
+    def py=fetchPayment(paymentId)
+    if(py){
+        traceResult.payment << [
+                        paymentId           : py.paymentId,
+                        paymentDate    : py.createdStamp,
+                        statusId             : py.statusId,
+                        statusDesc           : getStatusDescfromDb(py)
+                    ]
+        papp=from("PaymentApplication").where("paymentId",paymentId).queryFirst()
+        if(papp){
+            def it=fetchInvoice(papp.invoiceId)
+    if (it) {
+        traceResult.invoice << [
+                        invoiceId           : it.invoiceId,
+                        invoiceDate    : it.invoiceDate,
+                        statusId             : it.statusId,
+                        statusDesc           : getStatusDescfromDb(it)
+                    ]
+                
+        vi=from("OrderItemBilling").where('invoiceId',it.invoiceId).queryFirst();
+        logInfo("test" + vi)
+        if(vi){
+            def o = fetchOrder(vi.orderId)
+            traceResult.orders << [
+                orderId   : o.orderId,
+                orderType : o.orderTypeId,
+                orderDate : o.orderDate,
+                statusId  : o.statusId,
+                statusDesc: getStatusDesc(o)
+            ]
+        
+        // Order → Quote
+            def orderItems = from("OrderItem").where("orderId", orderId).queryList()
+            def quoteIds = orderItems.collect { it.quoteId }.unique()
+            traceResult.quotes = quoteIds.collect { qid ->
+                def q = fetchQuote(qid)
+                q ? [
+                    quoteId   : q.quoteId,
+                    issueDate : q.issueDate,
+                    statusId  : q.statusId,
+                    statusDesc: getStatusDesc(q)
+                ] : null
+            }.findAll { it }
+
+        // Quote → CustRequest
+            def qi = from("QuoteItem")
+                .where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds))
+                .queryFirst()
+        if (qi?.custRequestId) {
+            def cr = fetchCustRequest(qi.custRequestId)
+            if (cr) traceResult.custRequest = [
+                custRequestId   : cr.custRequestId,
+                custRequestDate : cr.custRequestDate,
+                statusId        : cr.statusId,
+                statusDesc      : getStatusDesc(cr)
+            ]
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
+        }
+
+        // Order → Shipment
+        def shipments = from("Shipment")
+    .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, [orderId]))
+    .queryList()
+        traceResult.shipments = shipments.collect {
+            [
+                shipmentId           : it.shipmentId,
+                estimatedShipDate    : it.estimatedShipDate,
+                estimatedArrivalDate : it.estimatedArrivalDate,
+                shipmentTypeId       : it.shipmentTypeId,
+                statusId             : it.statusId,
+                statusDesc           : getStatusDescfromDb(it)
+            ]
+        }
+
+        // Quote → WorkOrders
+        traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+    }
+    }}}
+
+// 🔵 CASE 4: Start from Shipment
+}
+else if (UtilValidate.isNotEmpty(shipmentId)) {
     def s = fetchShipment(shipmentId)
     if (s) {
         traceResult.shipments << [

@@ -85,7 +85,6 @@ under the License.
          </tr>
        </#if>
      <#else>
-
      <#-- order payment status -->
      <tr>
        <td class="label">&nbsp;${uiLabelMap.OrderStatusHistory}</td>

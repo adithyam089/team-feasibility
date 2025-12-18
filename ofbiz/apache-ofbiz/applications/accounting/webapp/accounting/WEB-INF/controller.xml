@@ -1634,7 +1634,10 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="GlAccountNrPaymentMethod"/>
     </request-map>
-
+    <request-map uri="PrintPaymentReceipt">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="PrintPaymentReceipt"/>
+    </request-map>
     <request-map uri="createGlAccountTypeDefault">
         <security https="true" auth="true"/>
         <event type="service" invoke="createGlAccountTypeDefault"/>
@@ -2953,6 +2956,6 @@ under the License.
     <view-map name="CostCenters" type="screen" page="component://accounting/widget/GlobalGlAccountsScreens.xml#CostCenters"/>
     <view-map name="GlAccountBalanceByCostCenter" type="screen" page="component://accounting/widget/ReportFinancialSummaryScreens.xml#GlAccountBalanceByCostCenter"/>
     <view-map name="GlAccountBalanceByCostCenterPdf" type="screenfop" page="component://accounting/widget/ReportFinancialSummaryScreens.xml#GlAccountBalanceByCostCenterPdf" content-type="application/pdf" encoding="none"/>
-
+<view-map name="PrintPaymentReceipt" type="screenfop" page="component://accounting/widget/PaymentScreens.xml#PrintReceipt" content-type="application/pdf" encoding="none"/>
     <!-- end of view mappings -->
 </site-conf>

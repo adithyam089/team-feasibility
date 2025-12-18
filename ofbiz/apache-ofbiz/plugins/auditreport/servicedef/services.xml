@@ -333,4 +333,33 @@
     <auto-attributes include="nonpk" mode="IN" optional="true"/>
 </service>
 
+<!-- skill matrix -->
+    <service name="createSkillMatrixTemplate"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"
+        invoke="createSkillMatrixTemplate"
+        auth="true">
+        <attribute name="TemplateList" type="java.util.List" mode="IN"/>   
+    </service>
+    <service name="updateSkillMatrixTemplate"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"
+        invoke="updateSkillMatrixTemplate"
+        auth="true">
+        <attribute name="TemplateUpdateList" type="java.util.List" mode="IN"/>   
+    </service>
+    <service name="createSkillMatrix"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"
+        invoke="createSkillMatrix"
+        auth="true">
+        <attribute name="skillMatrixList" type="java.util.List" mode="IN"/>   
+    </service>
+    <service name="updateSkillMatrix"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"
+        invoke="updateSkillMatrix"
+        auth="true">
+        <attribute name="updateSkillMatrixList" type="java.util.List" mode="IN"/>   
+    </service>
 </services>

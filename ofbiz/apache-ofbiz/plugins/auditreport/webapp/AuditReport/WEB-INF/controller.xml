@@ -646,6 +646,17 @@ under the License.
         <response name="error" type="view" value="internalAuditNCSummary"/>
     </request-map>
 
+<!-- skill Matrix -->
+     <request-map uri="SkillTemplateSearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="SkillTemplateSearch"/>
+        <response name="error" type="view" value="SkillTemplateSearch"/>
+    </request-map>
+    <request-map uri="CreateSKillTemplate">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="CreateSKillTemplate"/>
+            <response name="error" type="view" value="CreateSKillTemplate"/>
+    </request-map>
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -797,4 +808,7 @@ under the License.
     <view-map name="internalAuditNCSummary" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#internalAuditNCSummary"/>
     <view-map name="printInternalAuditNCSummary" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#printInternalAuditNCSummary" content-type="application/pdf" encoding="none"/>
 
+    <!-- skill matrix -->
+    <view-map name="SkillTemplateSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#SkillTemplateSearch" />
+    <view-map name="CreateSKillTemplate" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateSKillTemplate" />
 </site-conf>

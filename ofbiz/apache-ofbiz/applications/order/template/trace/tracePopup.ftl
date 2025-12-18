@@ -197,7 +197,7 @@
 <div id="tracePopup">
   <h3>Document Trace</h3>
   <div class="steps">
-    <#if traceResult.requirement??>
+    <#if traceResult.requirement?has_content>
       <div class="step-card" onclick="selectStep(this)">
         <div class="title">Requirement</div>
         <div class="sub-item">
@@ -353,8 +353,6 @@
         </#list>
                       </div>
     </#if>
-
-     <!-- Add PDF Print Link for approved sales orders -->
     <#if traceResult.orders?has_content>
         <#list traceResult.orders as orderdetail>
         <#if (orderdetail.statusId?? && orderdetail.statusId == "ORDER_APPROVED") && (orderdetail.orderType?? && orderdetail.orderType == "SALES_ORDER")>
@@ -410,32 +408,6 @@
         </#list>
       </div>
 
-    <#if traceResult.invoice?has_content>
-        <div class="arrow"></div>
-        <div class="quotes-container">
-          <#list traceResult.invoice as orderdetail>
-        <div class="step-card" onclick="selectStep(this)">
-          <div class="title">Invoice</div>
-            <div class="sub-item">
-              <#if orderdetail.invoiceId??>
-                <span>${orderdetail.invoiceId}</span>
-              </#if>
-              <#if orderdetail.invoiceDate??>
-                <span>${orderdetail.invoiceDate?string("dd/MM/yyyy")}</span>
-              </#if>
-              <#if orderdetail.statusDesc??>
-                <span>${orderdetail.statusDesc}</span>
-              </#if>
-            </div>
-            <a href="<@ofbizUrl controlPath="/accounting/control">invoiceOverview?invoiceId=${orderdetail.invoiceId}</@ofbizUrl>"
-                target="_BLANK"
-                class="pdf-btn">
-                Open this
-            </a>            
-        </div>
-          </#list>
-        </div>
-    </#if>
     <#list traceResult.shipments as shipmentdetail>
     <#if (shipmentdetail.shipmentTypeId?? && shipmentdetail.shipmentTypeId == "SALES_SHIPMENT")>    
     <div class="arrow"></div>
@@ -454,6 +426,7 @@
         </#if>
       </div>
   </div>
+  
     </#if>  
     </#list>
 
@@ -481,6 +454,64 @@
 
 </#if>
 
+    <#if traceResult.invoice??>
+        <div class="arrow"></div>
+        <div class="quotes-container">
+          <#list traceResult.invoice as orderdetail>
+        <div class="step-card" onclick="selectStep(this)">
+          <div class="title">Invoice</div>
+            <div class="sub-item">
+              <#if orderdetail.invoiceId??>
+                <span>${orderdetail.invoiceId}</span>
+              </#if>
+              <#if orderdetail.invoiceDate??>
+                <span>${orderdetail.invoiceDate?string("dd/MM/yyyy")}</span>
+              </#if>
+              <#if orderdetail.statusDesc??>
+                <span>${orderdetail.statusDesc}</span>
+              </#if>
+            </div>
+            <a href="<@ofbizUrl controlPath="/accounting/control">invoiceOverview?invoiceId=${orderdetail.invoiceId}</@ofbizUrl>"
+                target="_BLANK"
+                class="pdf-btn">
+                Open this
+            </a>            
+        </div>
+          </#list>
+        </div>
+    </#if>
+
+     <#if traceResult.payment??>
+        <div class="arrow"></div>
+        <div class="quotes-container">
+          <#list traceResult.payment as orderdetail>
+        <div class="step-card" onclick="selectStep(this)">
+          <div class="title">Payment</div>
+            <div class="sub-item">
+              <#if orderdetail.paymentId??>
+                <span>${orderdetail.paymentId}</span>
+              </#if>
+              <#if orderdetail.invoiceDate??>
+                <span>${orderdetail.paymentDate?string("dd/MM/yyyy")}</span>
+              </#if>
+              <#if orderdetail.statusDesc??>
+                <span>${orderdetail.statusDesc}</span>
+              </#if>
+            </div>
+            <a href="<@ofbizUrl controlPath="/accounting/control">paymentOverview?paymentId=${orderdetail.paymentId}</@ofbizUrl>"
+                target="_BLANK"
+                class="pdf-btn">
+                Open this
+            </a>
+            <a href="<@ofbizUrl controlPath="/accounting/control">PrintPaymentReceipt?paymentId=${orderdetail.paymentId}</@ofbizUrl>"
+                target="_BLANK"
+                class="pdf-btn">
+                View PDF
+            </a>        
+        </div>
+          </#list>
+        </div>
+    </#if>
 
   </div>
 
@@ -492,6 +523,12 @@
 </div>
 
 <script>
+document.querySelectorAll('a.buttonchange.new').forEach(function (el) {
+        el.addEventListener("click", function (e) {
+            e.preventDefault();   // stop page refresh
+            openTracePopup();     // call function
+        });
+    });
 function openTracePopup() {
   document.getElementById('traceOverlay').style.display = 'block';
   document.getElementById('tracePopup').style.display = 'block';

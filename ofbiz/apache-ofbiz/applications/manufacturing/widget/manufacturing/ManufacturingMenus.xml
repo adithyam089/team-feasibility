@@ -158,6 +158,7 @@ under the License.
              </condition>
              <link target="EditRoutingTask"/>
          </menu-item> -->
+         
      </menu>
       <menu name="AuditTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="productionPlantDocumentation" title="${uiLabelMap.ProductionPlantDocumentation}">
@@ -276,6 +277,11 @@ under the License.
         <menu-item name="costs" title="${uiLabelMap.ManufacturingActualCosts}">
             <link target="ProductionRunCosts">
                 <parameter param-name="productionRunId"/>
+            </link>
+        </menu-item>
+        <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  id="test"  style="buttonchange new">
+                <parameter param-name="onclick" value="openTracePopup();"/>
             </link>
         </menu-item>
     </menu>
