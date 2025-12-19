@@ -1,115 +1,161 @@
-<#escape x as x?xml>
-<fo:table  table-layout="fixed" width="100%"  border="1pt solid black" >
-           <fo:table-column column-width="1.1in"/>
-            <fo:table-column column-width="4.5in"/>
-            <fo:table-column column-width="2in"/>
-   <fo:table-body>
-            <fo:table-row height="40pt">
-                <fo:table-cell padding="2pt" display-align="center">
-                    <fo:block text-align="left" padding="4pt">
-                        <fo:external-graphic 
-                            src="<@ofbizContentUrl>/helveticus/images/companyLogo.png</@ofbizContentUrl>" 
-                            content-width="0.8in" 
-                            content-height="scale-to-fit" 
-                            scaling="uniform"/>
-                    </fo:block>
-                </fo:table-cell>
+            <fo:table width="100%" table-layout="fixed" border="1pt solid black">
+                <fo:table-column column-width="15%"/>
+                <fo:table-column column-width="70%"/>
+                <fo:table-column column-width="15%"/>
+
+                <fo:table-body>
+                    <fo:table-row height="40pt">
+            <!-- Logo -->
+            <fo:table-cell padding="6pt" display-align="center">
+                <fo:block>
+                    <fo:external-graphic 
+                        src="<@ofbizContentUrl>/helveticus/images/companyLogo.png</@ofbizContentUrl>" 
+                        content-width="1.0in"
+                        scaling="uniform"/>
+                </fo:block>
+            </fo:table-cell>
+
                 <fo:table-cell  display-align="center" border="1pt solid black" font-family="NotoSans">
                         <fo:block text-align="center"
                             font-size="13pt" padding-bottom="4pt" padding-top="6pt"
                             font-weight="bold"  
                             letter-spacing="0.5pt" font-family="Helvetica">
-                            Internal Audit Schedule
-                        </fo:block>
-                </fo:table-cell>
-                <fo:table-cell border="1pt solid black">
-                    <fo:block >
-                      <fo:table font-size="10pt" >
-                        <fo:table-column column-width="100%"/>
-                        <fo:table-body>
-                          <fo:table-row >
-                            <fo:table-cell padding="3pt" >
-                              <fo:block >
-                                Record No : ${auditSchedule.docId!""}
-                              </fo:block>
-                            </fo:table-cell>
-                          </fo:table-row>
-                        </fo:table-body>
-                      </fo:table>
-                    </fo:block>
-                </fo:table-cell>
-            </fo:table-row>
-    </fo:table-body>
-</fo:table>
-<fo:table  table-layout="fixed" width="100%"  border="1pt solid black" >
-           <fo:table-column column-width="5in"/>
-           <fo:table-column column-width="2.6in"/>
-   <fo:table-body>
-    <fo:table-row height="25pt">
-        <fo:table-cell padding="2pt" display-align="center" border="1pt solid black">
-            <fo:block >
-                IQA No :  ${auditSchedule.iqaNo!""}
-            </fo:block>
-        </fo:table-cell>
-        <fo:table-cell padding="2pt" display-align="center" border="1pt solid black">
-            <fo:block >
-                Schedule Date : ${auditSchedule.scheduleDate!""}
-            </fo:block>
-        </fo:table-cell>
-    </fo:table-row>
-   </fo:table-body>
-</fo:table>
-<#if auditScheduleNotes?has_content>
+                                INTERNAL AUDIT PLAN
+                            </fo:block>
+                        </fo:table-cell>
 
-<fo:table width="100%" margin-top="10pt" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" >
-  <fo:table-header>
-    <fo:table-row>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Process / Department</fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Audit Date </fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Time</fo:block></fo:table-cell>
-       <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Auditee Name </fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Auditor Name </fo:block></fo:table-cell>
-      <fo:table-cell border="1pt solid black" padding="5pt"><fo:block font-weight="bold" text-align="center">Scope of Audit</fo:block></fo:table-cell>
-    </fo:table-row>
-  </fo:table-header>
-  <fo:table-body>
-    <#if auditScheduleNotes?has_content>
-        <#list auditScheduleNotes as data>
-            <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.department}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditDate}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.time}</fo:block></fo:table-cell>
-                 <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.auditeeName}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditorName}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.scopeAudit}</fo:block></fo:table-cell>
-            </fo:table-row>
-        </#list>
-    </#if>
-  </fo:table-body>
-</fo:table>
-<fo:table width="100%" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" >
-  <fo:table-body>
-            <fo:table-row>
-                <fo:table-cell  padding="4pt"><fo:block text-align="left" font-weight="bold" number-columns-spanned="2">Acknowledgement:</fo:block></fo:table-cell>
-                <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold"></fo:block></fo:table-cell>
-                <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold">Management Representative:</fo:block></fo:table-cell>
-            </fo:table-row>
-             <fo:table-row>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" number-columns-spanned="2">${auditSchedule.addtionalDetail!""}</fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">${auditSchedule.additionalPreviewer!""}</fo:block></fo:table-cell>
-            </fo:table-row>
-             <fo:table-row>
-                <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>
-                <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
-                 <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.approveBy!""}</fo:block></fo:table-cell>
-            </fo:table-row>
-            <fo:table-row>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" >Prepared By</fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Reviewed By</fo:block></fo:table-cell>
-                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Approved By</fo:block></fo:table-cell>
-            </fo:table-row>
-  </fo:table-body>
-</fo:table>
-</#if>
-</#escape>
+                        <fo:table-cell text-align="center" padding="6pt">
+                    <fo:block >
+                                Doc No : ${docId!""}
+                    </fo:block>
+                        </fo:table-cell>
+                    </fo:table-row>
+                </fo:table-body>
+            </fo:table>
+
+            <fo:block space-after="10pt"/>
+
+            <!-- ================= MAIN TABLE ================= -->
+            <fo:table width="100%" table-layout="fixed" border="1pt solid black" font-size="9pt">
+
+<fo:table-column column-width="3%"/>
+<fo:table-column column-width="10%"/>
+<#list 1..12 as i>
+    <fo:table-column column-width="7.25%"/>
+</#list>
+
+                <!-- ================= TABLE HEADER ================= -->
+                <fo:table-header>
+                    <fo:table-row>
+                        <fo:table-cell number-rows-spanned="2" border="1pt solid black">
+                            <fo:block text-align="center" font-weight="bold">S.NO</fo:block>
+                        </fo:table-cell>
+                        <fo:table-cell number-rows-spanned="2" border="1pt solid black">
+                            <fo:block text-align="center" font-weight="bold">Department</fo:block>
+                        </fo:table-cell>
+                        <fo:table-cell number-columns-spanned="12" border="1pt solid black">
+                            <fo:block text-align="center" font-weight="bold">
+                                YEAR - ${year}
+                            </fo:block>
+                        </fo:table-cell>
+                    </fo:table-row>
+
+                    <fo:table-row >
+                        <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
+                            <fo:table-cell border="1pt solid black">
+                                <fo:block text-align="center" font-weight="bold">${m}</fo:block>
+                            </fo:table-cell>
+                        </#list>
+                    </fo:table-row>
+                </fo:table-header>
+
+                <!-- ================= TABLE BODY ================= -->
+                <fo:table-body>
+                    <#list departments![] as dept>
+
+                        <!-- ===== PLAN ROW ===== -->
+                        <fo:table-row>
+                            <fo:table-cell number-rows-spanned="2" border="1pt solid black">
+                                <fo:block text-align="center">${dept_index + 1}</fo:block>
+                            </fo:table-cell>
+
+                            <fo:table-cell number-rows-spanned="2" border="1pt solid black">
+                                <fo:block>${dept.departmentName!}</fo:block>
+                            </fo:table-cell>
+
+                            <#list 0..11 as i>
+                                <fo:table-cell border="1pt solid black">
+                                    <fo:block text-align="center">
+                                        <#if dept.planned?? && (dept.planned?size > i)>
+                <#if i == 0>
+                    <fo:inline font-weight="bold">P </fo:inline>
+                </#if>
+
+                <fo:inline>
+                    ${(dept.planned[i].plannedDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                </fo:inline>
+                                        </#if>
+                                    </fo:block>
+                                </fo:table-cell>
+                            </#list>
+                        </fo:table-row>
+
+                        <!-- ===== ACTUAL ROW ===== -->
+                        <fo:table-row>
+                            <#list 0..11 as i>
+                                <fo:table-cell border="1pt solid black">
+                                    <fo:block text-align="center">
+                                        <#if dept.actual?? && (dept.actual?size > i)>
+                <#if i == 0>
+                    <fo:inline font-weight="bold">A </fo:inline>
+                </#if>
+
+                <fo:inline>
+                    ${(dept.actual[i].actualDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                </fo:inline>
+                                        </#if>
+                                    </fo:block>
+                                </fo:table-cell>
+                            </#list>
+                        </fo:table-row>
+
+                    </#list>
+                </fo:table-body>
+            </fo:table>
+
+            <fo:block space-after="14pt"/>
+
+            <!-- ================= LEGEND ================= -->
+            <fo:block>
+                PLAN : <fo:inline font-weight="bold">P</fo:inline>
+                <fo:leader leader-length="30pt"/>
+                ACTUAL : <fo:inline font-weight="bold">A</fo:inline>
+            </fo:block>
+
+            <fo:block space-after="20pt"/>
+
+            <!-- ================= SIGNATURE SECTION ================= -->
+            <fo:table width="100%" table-layout="fixed">
+                <fo:table-column column-width="33%"/>
+                <fo:table-column column-width="33%"/>
+                <fo:table-column column-width="34%"/>
+
+                <fo:table-body>
+                    <fo:table-row>
+                        <fo:table-cell>
+                            <fo:block>Prepared By</fo:block>
+                            <fo:block margin-top="20pt">${preparedBy}</fo:block>
+                        </fo:table-cell>
+
+                        <fo:table-cell text-align="center">
+                            <fo:block>Reviewed By</fo:block>
+                            <fo:block margin-top="20pt">${reviewBy}</fo:block>
+                        </fo:table-cell>
+
+                        <fo:table-cell text-align="right">
+                            <fo:block>Approved By</fo:block>
+                            <fo:block margin-top="20pt">${approveBy}</fo:block>
+                        </fo:table-cell>
+                    </fo:table-row>
+                </fo:table-body>
+            </fo:table>

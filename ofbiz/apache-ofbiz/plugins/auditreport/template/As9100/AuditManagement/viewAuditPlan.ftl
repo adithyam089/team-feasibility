@@ -182,6 +182,14 @@ td .cell-editable:focus {
 }
 
 </style>
+
+<#function getMonthSafe dateStr>
+    <#if dateStr?? && dateStr?length >= 7>
+        <#return dateStr?substring(5,7)?number>
+    </#if>
+    <#return -1>
+</#function>
+
 <div class="app-container">
     <header class="app-header" >
       <h1 style="color:white">Internal Audit Plan</h1>
@@ -191,7 +199,7 @@ td .cell-editable:focus {
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Record No:</label><input type="text" id="formateId" ></div>        
+          <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div>        
         </div>
       </section>
       <section class="card">
@@ -209,36 +217,37 @@ td .cell-editable:focus {
             </#list>
         </tr>
     </thead>
-    <tbody>
-        <#list departments as dept>
-            <tr>
-                <td rowspan="2">${dept_index + 1}</td>
-                    <td rowspan="2">${dept.departmentName}</td>
-                    <td colspan="12"><b>PLAN</b></td>
-                </tr>
-                <tr>
-                    <#list 1..12 as monthNum>
-                        <td>
-                            <#assign planItem = dept.planned?filter(p -> p.month == monthNum)>
-                            <#if planItem?has_content>
-                                ${planItem[0].plannedDate?substring(0,10)}
-                            </#if>
-                        </td>
-                    </#list>
-                </tr>
-                <tr>
-                    <td colspan="2"><b>ACTUAL</b></td>
-                    <#list 1..12 as monthNum>
-                        <td>
-                            <#assign actualItem = dept.actual?filter(a -> a.month == monthNum)>
-                            <#if actualItem?has_content>
-                                ${actualItem[0].actualDate?substring(0,10)}
-                            </#if>
-                        </td>
-                    </#list>
-                </tr>
-            </#list>
-        </tbody>
+<tbody>
+<#list departments![] as dept>
+
+    <!-- ================= PLAN ROW ================= -->
+    <tr>
+        <td rowspan="2">${dept_index + 1}</td>
+        <td rowspan="2" class="dept">${dept.departmentName!}</td>
+
+        <#list 0..11 as i>
+            <td>
+                <#if dept.planned?? && (dept.planned?size > i)>
+                    ${dept.planned[i].plannedDate!""}
+                </#if>
+            </td>
+        </#list>
+    </tr>
+
+    <!-- ================= ACTUAL ROW ================= -->
+    <tr>
+        <#list 0..11 as i>
+            <td>
+                <#if dept.actual?? && (dept.actual?size > i)>
+                    ${dept.actual[i].actualDate!""}
+                </#if>
+            </td>
+        </#list>
+    </tr>
+
+</#list>
+</tbody>
+
     </table>
 
     </section>
@@ -246,14 +255,15 @@ td .cell-editable:focus {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
+          <div class="form-group"><label>Prepared By:</label><input type="text" value=${preparedBy} id="prepare" ></div>
+          <div class="form-group"><label>Review By:</label><input type="text" value=${reviewBy}  id="review"></div> 
+          <div class="form-group"><label>Approve By</label><input type="text" value=${approveBy} id="approve"></div>          
         </div>
       </section>
-      <div class="form-actions">
-       <button id="submitbtn">Submit</button>
-      </div>
+
+        <button ><a style="color:white; font-size:1.2rem;" href="AuditPlanReport?docId=${docId}">Print Document</a></button>
+
+
     </main>
   </div>
 

@@ -65,18 +65,23 @@ def createAuditPlan() {
     def delegator = delegator
     def dispatcher = dispatcher
 
+    logInfo("Input JSON: ${inputJson}")
+
     // Safe timestamp converter — declare once here
-    def toTimestampSafe = { str ->
-        if (str && str.trim()) {
-            try {
-                return UtilDateTime.toTimestamp(str)
-            } catch (Exception e) {
-                Debug.log("Invalid date string passed: ${str}", "AuditMangementRegister")
-                return null
-            }
+def toTimestampSafe = { str ->
+    if (str && str.trim()) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd")
+            sdf.setLenient(false)
+            java.util.Date d = sdf.parse(str)
+            return new Timestamp(d.getTime())
+        } catch (Exception e) {
+            Debug.log("Invalid date string passed: ${str}", "AuditMangementRegister")
+            return null
         }
-        return null
     }
+    return null
+}
 
     // 1. Store document header
     def docId = inputJson.document.docId ?: delegator.getNextSeqId("InternalAuditHeader")
@@ -103,17 +108,18 @@ def createAuditPlan() {
     dept.months.each { monthData ->
         def plannedTs = toTimestampSafe(monthData.planned)
         def actualTs = toTimestampSafe(monthData.actual)
+        Calendar cal = Calendar.getInstance()
+        cal.setTime(plannedTs)
 
         if (plannedTs) {
             GenericValue planGV = delegator.makeValue("InternalAuditPlan")
             planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
             planGV.departmentId = departmentId
-            planGV.planYear = UtilDateTime.getYear(plannedTs)
-            planGV.planMonth = UtilDateTime.getMonth(plannedTs) + 1
+            planGV.planYear = cal.get(Calendar.YEAR)
+            planGV.planMonth = cal.get(Calendar.MONTH) + 1
             planGV.plannedDate = plannedTs
             delegator.createOrStore(planGV)
         }
-
         if (actualTs) {
             GenericValue actualGV = delegator.makeValue("InternalAuditActual")
             actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")

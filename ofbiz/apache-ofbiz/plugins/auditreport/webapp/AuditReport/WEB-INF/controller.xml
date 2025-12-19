@@ -434,11 +434,19 @@ under the License.
       <response name="success" type="view" value="createMOPForm"/>
     </request-map>
 
-    <request-map uri="viewMop">
+    <request-map uri="ViewMOPDoc">
       <security https="true" auth="true"/>
-      <event type="service" path="" invoke="getMop"/>
       <response name="success" type="view" value="viewMop"/>
-    </request-map>     
+        <response name="error" type="view" value="viewMop"/>
+    </request-map> 
+    <request-map uri="MopReportPdf">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="MopReportPdf"/>
+        <response name="error" type="view" value="MopReportPdf"/>
+    </request-map>
+
     <request-map uri="configSearch">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->
@@ -757,6 +765,8 @@ under the License.
     <view-map name="printChangeRequest" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#printChangeRequest" content-type="application/pdf" encoding="none"/>
     <view-map name="mopSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#mopSearch"/>
     <view-map name="createMOPForm" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createMOPDoc"/>
+    <view-map name="viewMop" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#viewMop"/>
+    <view-map name="MopReportPdf" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#MopReportPdf" content-type="application/pdf" encoding="none"/>
     <view-map name="KpiDashBoard" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#KpiDashBoard" />
 
     <!-- ConfigManagement -->

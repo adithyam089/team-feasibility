@@ -147,12 +147,15 @@
         auth="true"> 
         <attribute name="mrmData" type="java.util.List" mode="IN"/>
     </service>   
-<service name="saveMop"
+    <service name="saveMop"
          engine="groovy"
          location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"
-         auth="true"/>
+         invoke="saveMop"
+         auth="true">
+        <attribute name="mopData" type="Map" mode="IN"/>
+    </service>         
 
-<service name="getMop"
+    <service name="getMop"
          engine="groovy"
          location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"
          invoke="getMop"

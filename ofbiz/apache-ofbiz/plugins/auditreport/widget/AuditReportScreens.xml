@@ -1190,8 +1190,8 @@
         <section>
                 <actions>
                     <set field="docId" from-field="parameters.docId"/>
-                    <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
-                    <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
+                    <set field="pageLayoutName" value="main-page-landscape"/>
+                    <script location="component://AuditReport/groovyScripts/Audit/IRIS/Auditplan.groovy"/>
                     <set field="qsp" value="qps"/>
                     <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
                 </actions>

@@ -416,31 +416,36 @@ const targetArray = [];
 
 const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 
-tbody.querySelectorAll("tr").forEach(row => {
-    const cells = row.querySelectorAll("td");
-    if(cells.length < 13) return; // 1 dept + 12 months
+const rows = tbody.querySelectorAll("tr");
 
-    const department = cells[0].innerText.trim();
-    if(!department) return; // skip empty rows
+for (let i = 0; i < rows.length; i += 2) {
 
-    const months = [];
-    for(let i = 1; i <= 12; i++){
-        months.push({
-            month: monthNames[i-1],
-            value: cells[i].innerText.trim() || "" // get value or empty
+    const planRow = rows[i];
+    const actualRow = rows[i + 1];
+
+    const department = planRow.cells[0].innerText.trim();
+
+       const months = [];
+
+        for (let m = 2; m < planRow.cells.length; m++) {
+
+            const plannedInput = planRow.cells[m].querySelector("input");
+            const actualInput  = actualRow.cells[m - 1].querySelector("input");
+
+            months.push({
+                planned: plannedInput ? plannedInput.value : "",
+                actual: actualInput ? actualInput.value : ""
+            });
+        }
+
+        result.departments.push({
+            department,
+            months
         });
     }
 
-    targetArray.push({
-        department: department,
-        months: months
-    });
-});
-
-console.log(targetArray);
-
     console.log("Collected Data:", result);
-    /*const payload = JSON.stringify({ auditPayload : result });
+    const payload = JSON.stringify({ auditPayload : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditPlan", true);
     xhr.setRequestHeader("Content-Type", "application/json");
@@ -453,6 +458,7 @@ console.log(targetArray);
             }
         }
     }
-    xhr.send(payload);*/
+    xhr.send(payload);
 })
+
 </script>
