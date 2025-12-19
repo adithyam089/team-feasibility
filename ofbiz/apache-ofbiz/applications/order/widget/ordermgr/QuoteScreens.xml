@@ -82,17 +82,35 @@ under the License.
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
-                    <decorator-section name="pre-body">
+                    <!-- <decorator-section name="pre-body">
                         <include-menu name="MainActionMenu" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                    </decorator-section>
+                    </decorator-section> -->
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.OrderOrderQuotes}">
-                            <platform-specific>
-                                <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
-                            </platform-specific>
-                            <include-form name="FindQuotes" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="menu-bar">
+                                <container style="button-bar">
+                                    <section>
+                                        <condition>
+                                            <or>
+                                                <if-has-permission permission="ORDERMGR" action="_CREATE"/>
+                                            </or>
+                                        </condition>
+                                        <widgets>
+                                            <link target="EditQuote" text="Create" style="buttontext create"/>
+                                            <platform-specific>
+                                                <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
+                                            </platform-specific>
+                                        </widgets>
+                                    </section>
+                                </container>
+                            </decorator-section>
+                            <decorator-section name="search-options">
+                                <include-form name="FindQuotes" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                            </decorator-section>
+                                <decorator-section name="search-results">
                             <include-form name="ListQuotes" location="component://order/widget/ordermgr/QuoteForms.xml"/>
-                        </screenlet>
+                        </decorator-section>
+                        </decorator-screen>
                     </decorator-section>
                 </decorator-screen>
             </widgets>
@@ -424,7 +442,6 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
-                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
                             <platform-specific>
                                 <html><html-template location="component://order/template/quote/QuoteItemEntry.ftl"/></html>
@@ -452,7 +469,6 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
-                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
                             <platform-specific>
                                 <html><html-template location="component://order/template/quote/CompareItemList.ftl"/></html>

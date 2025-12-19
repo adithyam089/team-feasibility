@@ -46,6 +46,9 @@ under the License.
                                 </container>
                                 
                                 <decorator-section-include name="body"/>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                                </platform-specific>
                             </widgets>
                         </section>
                     </decorator-section>

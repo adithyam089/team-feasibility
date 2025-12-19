@@ -29,3 +29,12 @@
 .trumbowyg-button-pane button {
     color: #000;
 }
+.required, input.required {
+    /* required style for <input> elements */
+    border: 2px solid green;
+}
+.buttonchange .new {
+    cursor: pointer;
+    background-color: blue;
+    border: 1px solid black;
+}

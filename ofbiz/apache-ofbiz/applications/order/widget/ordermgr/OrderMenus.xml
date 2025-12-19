@@ -145,7 +145,6 @@ under the License.
             <link target="CreateAllocationPlan"/>
         </menu-item>
     </menu>
-
     <menu name="OrderShortcutAppBar" title="${uiLabelMap.OrderManager}">
         <menu-item name="request" title="${uiLabelMap.OrderRequests}">
             <condition>
@@ -273,6 +272,11 @@ under the License.
                 <parameter param-name="requirementId" from-field="requirement.requirementId"/>
             </link>
         </menu-item>
+        <menu-item name="Trace" title="Trace">
+            <link target="javascript:void(0);"  style="buttonchange">
+                <parameter param-name="onclick" value="openTracePopup();"/>
+            </link>
+        </menu-item>
     </menu>
     <menu name="orderTraceTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
        <menu-item name="Trace" title="Trace">
@@ -344,7 +348,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ViewQuoteProfit" title="${uiLabelMap.CommonProfit}">
+        <!-- <menu-item name="ViewQuoteProfit" title="${uiLabelMap.CommonProfit}">
             <condition>
                 <and>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
@@ -354,7 +358,7 @@ under the License.
             <link target="ViewQuoteProfit">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="QuoteWorkEfforts" title="${uiLabelMap.CommonWorkEfforts}">
             <condition>
                 <and>
@@ -478,6 +482,7 @@ under the License.
                 <and>
                     <not><if-empty field="quote"/></not>
                     <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
                 </and>
             </condition>
             <link target="createWorkOrderFromQuote">

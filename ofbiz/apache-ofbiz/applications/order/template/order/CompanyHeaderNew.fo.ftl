@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
 
-<fo:table  table-layout="fixed" width="100%"  <#if invoicehas?has_content> border="0pt" <#else>border="<#if delivery?has_content>
+<fo:table  table-layout="fixed" width="100%"  <#if invoicehas?has_content> border="0pt" <#else>border="<#if delivery?has_content><#elseif payment?has_content>
             <#else>1pt solid grey</#if>" </#if>>
            <#if invoicehas?has_content>
            <fo:table-column column-width="0.7in"/>
@@ -85,9 +85,14 @@ under the License.
                         <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
                             
                         </fo:block>
-                </fo:table-cell>
+                    </fo:table-cell>
+                <#elseif payment?has_content>
+                    <fo:table-cell padding="4pt" display-align="center">
+                        <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
+                            IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
+                        </fo:block>
+                    </fo:table-cell>
                 <#else>
-                <!-- Middle Column (Company Info) -->
                     <fo:table-cell padding="4pt" display-align="center" font-family="NotoSans">
                         <fo:block text-align="center" font-weight="bold" font-family="Helvetica" line-height="13pt"  font-size="13pt" >
                             IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
