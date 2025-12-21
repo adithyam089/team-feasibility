@@ -90,7 +90,8 @@ document.addEventListener("DOMContentLoaded", function () {
 document.getElementById("submitBtn").addEventListener("click", function () {
 
     const result = [];
-
+    const templateName=document.getElementById("templateName").value;
+    result.push(templateName);
     const rows = document.querySelectorAll("#skillsTable tbody tr");
 
     rows.forEach(row => {
@@ -116,7 +117,22 @@ document.getElementById("submitBtn").addEventListener("click", function () {
 
     console.log("Final Object Array:", result);
 
-    // OPTIONAL: send to server
-    // sendData(result);
+    const payload = JSON.stringify({ TemplateList : result });
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/AuditReport/control/createSKillTemplate", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    setTimeout
+    xhr.onreadystatechange = function () {
+        if (xhr.status === 200) {
+            console.log("Success:", xhr.responseText);
+
+            alert("Data Stored successfully.");
+            // window.location.href = "/AuditReport/control/ViewAuditSchedule?docId=" + encodeURIComponent(formateId);
+        } else {
+            console.error("Error:", xhr.status, xhr.statusText);
+            alert("Failed to submit data.");
+        }
+    }
+    xhr.send(payload);
 });
 });

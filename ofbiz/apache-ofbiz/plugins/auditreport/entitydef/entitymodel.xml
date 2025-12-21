@@ -909,6 +909,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="templateId" type="id-long" />
         <field name="skillDocId" type="id-long" />
         <field name="emplId" type="very-long" />
         <prim-key field="docId" />
@@ -920,6 +921,7 @@
         <field name="position" type="id-long" />
         <field name="empName" type="very-long" />
         <field name="empId" type="very-long"></field>
+        <field name="functionEmp" type="very-long" />
         <prim-key field="emplId" />
     </entity>
     <entity entity-name="EmployeeSkillRecord"
@@ -959,7 +961,7 @@
         title="Internal Audit Department">
         <field name="skillSubTitleId" type="id-long" />
         <field name="skillTitleId" type="id-long" />
-        <field name="subTitleName" type="long-comment" />
+        <field name="subTitleName" type="very-long" />
         <prim-key field="skillSubTitleId" />
          <relation type="one" fk-name="SKIL_SUBTOP" rel-entity-name="SkillMatricTopic">
             <key-map field-name="skillTitleId" />

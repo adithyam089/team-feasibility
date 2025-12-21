@@ -657,6 +657,28 @@ under the License.
             <response name="success" type="view" value="CreateSKillTemplate"/>
             <response name="error" type="view" value="CreateSKillTemplate"/>
     </request-map>
+    <request-map uri="createSKillTemplate">  
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createSkillMatrixTemplate"/>
+        <response name="success" type="view" value="CreateSKillTemplate"/>
+        <response name="error" type="view" value="CreateSKillTemplate"/>
+    </request-map>
+    <request-map uri="SkillMatrixSearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="SkillMatrixSearch"/>
+        <response name="error" type="view" value="SkillMatrixSearch"/>
+    </request-map>
+    <request-map uri="CreateSKillMatrix">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="CreateSKillMatrix"/>
+            <response name="error" type="view" value="CreateSKillMatrix"/>
+    </request-map>
+    <request-map uri="createSKillMatrix">  
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createSkillMatrix"/>
+        <response name="success" type="view" value="SkillMatrixSearch"/>
+        <response name="error" type="view" value="SkillMatrixSearch"/>
+    </request-map>
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -811,4 +833,7 @@ under the License.
     <!-- skill matrix -->
     <view-map name="SkillTemplateSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#SkillTemplateSearch" />
     <view-map name="CreateSKillTemplate" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateSKillTemplate" />
+    <view-map name="CreateSKillMatrix" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateSkillMatrix" />
+    <view-map name="SkillMatrixSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#SkillMatrixSearch" />
+
 </site-conf>

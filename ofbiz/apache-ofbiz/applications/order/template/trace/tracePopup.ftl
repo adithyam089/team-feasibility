@@ -344,7 +344,7 @@
               <span>${orderdetail.statusDesc}</span>
             </#if>
           </div>
-          <a href="<@ofbizUrl>orderview?orderId=${orderdetail.orderId}</@ofbizUrl>"
+          <a href="<@ofbizUrl controlPath="/ordermgr/control">orderview?orderId=${orderdetail.orderId}</@ofbizUrl>"
                target="_BLANK"
                class="pdf-btn">
               Open this
