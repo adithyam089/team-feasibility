@@ -393,6 +393,88 @@
 
     </form> 
 
+    <form name="resultMOP" type="list" use-row-submit="true" target=""  title="" list-name="mopList"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="">
+
+    <field name="mopId" widget-style="buttontext">
+        <hyperlink description="${mopId}" target="ViewMOPDoc">
+            <parameter param-name="mopId"/>
+            <parameter param-name="printdoc" value="done"/>
+        </hyperlink>
+    </field>
+
+    <field name="financialYear" title="Financial Year">
+        <display/>
+    </field>
+
+    <field name="statusId" title="Status">
+        <display/>
+    </field>
+
+    <field name="createdDate" title="Created Date">
+        <display/>
+    </field>
+
+    <field name="createdByUserLogin" title="Created By">
+        <display/>
+    </field>
+
+</form>
+
+
+    <form name="findMOP" target="mopSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+
+    <field name="mopId" title="MOP ID">
+        <text/>
+    </field>
+
+    <field name="financialYear" title="Financial Year">
+        <text/>
+    </field>
+
+    <field name="createdByUserLogin" title="Created By">
+        <text/>
+    </field>
+
+    <field name="createdDate" title="Created Date">
+        <date-find type="date"/>
+    </field>
+
+    <!-- Mop Detail Filters -->
+    <field name="processName" title="Process">
+        <text/>
+    </field>
+
+    <field name="mopMonth" title="Month">
+        <drop-down allow-empty="true">
+            <option key="Apr" description="Apr"/>
+            <option key="May" description="May"/>
+            <option key="Jun" description="Jun"/>
+            <option key="Jul" description="Jul"/>
+            <option key="Aug" description="Aug"/>
+            <option key="Sep" description="Sep"/>
+            <option key="Oct" description="Oct"/>
+            <option key="Nov" description="Nov"/>
+            <option key="Dec" description="Dec"/>
+            <option key="Jan" description="Jan"/>
+            <option key="Feb" description="Feb"/>
+            <option key="Mar" description="Mar"/>
+        </drop-down>
+    </field>
+
+    <field name="mopYear" title="Year">
+        <text/>
+    </field>
+    <field name="approver" ><hidden value="update"/></field>
+
+    <field name="submitButton" title="${uiLabelMap.CommonFind}">
+        <submit/>
+    </field>
+
+</form>
+
+
 <form name="resultChangeRequest" type="list"
       list-name="changeRequestList"
       use-row-submit="true"

@@ -502,11 +502,9 @@ input {
   </#if>
 </#function>
 
-
+<form id="mopForm">
 <div class="mop-wrapper">
 <div class="table-scroll freeze-enabled">
-<form id="mopForm" method="post"
-      action="<@ofbizUrl>saveMop</@ofbizUrl>">
 
 <input type="hidden" name="financialYear" value="2024-25"/>
 <table width="100%">
@@ -703,7 +701,7 @@ input {
   <td>Hours</td>
   <td>4</td>
   <#list 0..11 as i>
-    <td><input id="preventive[${i}]" name="preventive[${i}]" /></td>
+    <td><input id="breakdownHrs[${i}]" name="breakdownHrs[${i}]" /></td>
   </#list>
 </tr>
 
@@ -848,11 +846,53 @@ input {
   </tbody>
 </table>
 <div style="text-align:center;margin:20px;">
-  <button type="submit" class="btn btn-primary">
-    Save MOP
-  </button>
+<button type="button" class="btn btn-primary" onclick="saveMOP()">
+  Save MOP
+</button>
 </div>
 
+</div>
+</div>
 </form>
-</div>
-</div>
+
+<script>
+function saveMOP() {
+
+    let formData = {};
+
+    // 1) Collect all header + normal fields (no [ ])
+    document.querySelectorAll("#mopForm [id]").forEach(el => {
+        if (!el.id.includes("[")) {
+            formData[el.id] = el.value;
+        }
+    });
+
+    // 2) Collect all array-style inputs (month-wise etc.)
+    document.querySelectorAll("#mopForm input[id*='[']").forEach(el => {
+        formData[el.id] = el.value;
+    });
+
+    console.log("MOP formData:", formData);
+
+    const payload = JSON.stringify({ mopData: formData });
+    console.log("Payload:", payload);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "<@ofbizUrl>saveMop</@ofbizUrl>", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                console.log("Success:", xhr.responseText);
+                alert("MOP Data saved successfully.");
+            } else {
+                console.error("Error:", xhr.status, xhr.statusText);
+                alert("Failed to save MOP data.");
+            }
+        }
+    };
+
+    xhr.send(payload);
+}
+</script>
