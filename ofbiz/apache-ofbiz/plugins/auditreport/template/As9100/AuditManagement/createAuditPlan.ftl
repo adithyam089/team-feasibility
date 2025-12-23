@@ -375,8 +375,8 @@ tbody tr:hover {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
+          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
+          <div class="form-group"><label>Review By</label><input type="text"  id="review"></div> 
           <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
         </div>
     </section>

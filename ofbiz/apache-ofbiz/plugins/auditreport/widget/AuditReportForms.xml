@@ -700,8 +700,8 @@
             </hyperlink>
         </field>
         <field name="iqaNo" title="IQA No"><display/></field>
-        <field name="reviewBy" ><display/></field>
         <field name="preparedBy" ><display/></field>
+        <field name="reviewBy" ><display/></field>
         <field name="approveBy" ><display/></field>
         <field name="scheduleDate" ><display/></field>
         <field name="addtionalDetail"><hidden /></field>
@@ -786,9 +786,9 @@
             </hyperlink>
         </field>
         <field name="departmentName" ><display/></field>
-        <field name="reviewBy" ><display/></field>
-        <field name="preparedBy" ><display/></field>
-        <field name="approveBy" ><display/></field>
+        <field name="reviewBy" title="REVIEWED BY"><display/></field>
+        <field name="preparedBy" title="PREPARED BY"><display/></field>
+        <field name="approveBy" title="APPROVED BY" ><display/></field>
         <field name="departmentId"><hidden /></field>
     </form>
     <form name="findAuditPlan" target="AuditPlanSearch" title="" type="single" 

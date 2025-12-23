@@ -239,8 +239,8 @@ td .cell-editable:focus {
         <div class="grid">
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
-          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
+          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
+          <div class="form-group"><label>Review By</label><input type="text"  id="review"></div> 
           <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
         </div>
       </section>
@@ -279,35 +279,6 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 management:management,
                 acknowledge:acknowledge,
             };
-     const tbody = document.getElementById("tableBody");
-    const auditData = [];
-
-    const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-    const rows = Array.from(tbody.querySelectorAll("tr"));
-
-    for (let i = 0; i < rows.length; i += 2) { // Planned + Actual rows
-        const deptCell = rows[i].querySelector("td[rowspan='2']");
-        if (!deptCell) continue;
-
-        const department = deptCell.innerText.trim();
-
-        const plannedCells = rows[i].querySelectorAll("td:not([rowspan])");
-        const actualCells = rows[i+1]?.querySelectorAll("td:not([rowspan])");
-
-        if (!plannedCells || !actualCells) continue;
-
-        const months = monthNames.map((month, idx) => ({
-            month: month,
-            planned: plannedCells[idx+1]?.querySelector("input")?.value || "",
-            actual: actualCells[idx+1]?.querySelector("input")?.value || ""
-        }));
-
-        auditData.push({
-            department: department,
-            months: months
-        });
-    }
-    console.log(auditData)
     const payload = JSON.stringify({ auditScheduleList : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);

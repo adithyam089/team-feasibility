@@ -1120,7 +1120,7 @@
     <screen name="AuditPlanSearch">
         <section>
             <actions>
-                <set field="titleProperty" value="Internal Plan Schedule"/>  
+                <set field="titleProperty" value="Internal Audit Plan"/>  
                  <set field="tabButtonItem" value=""/>
             </actions>
             <widgets>

@@ -248,8 +248,8 @@ td .cell-editable:focus {
         <div class="grid">
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail}</textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer}"></div>
-          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" value="${auditSchedule.preparedBy}"></div>
-          <div class="form-group"><label>Review By:</label><input type="text"  id="review" value="${auditSchedule.reviewBy}" ></div> 
+          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy}"></div>
+          <div class="form-group"><label>Review By</label><input type="text"  id="review" value="${auditSchedule.reviewBy}" ></div> 
           <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy}"></div>          
         </div>
       </section>
