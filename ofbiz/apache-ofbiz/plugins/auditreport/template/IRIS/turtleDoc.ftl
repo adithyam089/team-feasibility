@@ -57,12 +57,13 @@ under the License.
       margin-top: 10px;
       min-width: 1800px;
     }
-
-    th, td {
+    th{
       border: 1px solid #000;
-      padding: 8px;
+      padding:1rem;
+    }
+    td {
+      border: 1px solid #000;
       text-align: left;
-      
     }
 
     .footer {
@@ -89,15 +90,22 @@ under the License.
     }
 
     .cell-editable {
-      padding: 0.7rem;
-      min-height: 30px;
+      min-height:5rem;
+      max-height:200rem;
       cursor: pointer;
     }
 .cell-editable-table{
   padding: 0.7rem;
       min-height: 30px;
       cursor: pointer;
-      te
+}
+.close-btn {
+
+  background: transparent;
+  color:black;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
 }
     /* Popup Editor */
     #editorModal {
@@ -183,7 +191,7 @@ under the License.
       resize: vertical;
       
     }
-
+    
     .editor-buttons {
       display: flex;
       justify-content: flex-end;
@@ -296,9 +304,9 @@ under the License.
         <h1 style="color:white;">Turtle Diagram</h1>
         
         <div class="header-info">
-            <div>Doc No: <input id="docId" /></div>
-            <div>Rev No: <input id="revision" /></div>
-            <div style="margin-top:1rem;">Date: <input type="date" id="saveDate" /></div>
+            <div>Doc No: <input id="docId" required/></div>
+            <div>Rev No: <input id="revision" required/></div>
+            <div style="margin-top:1rem;">Date: <input type="date" id="saveDate" required/></div>
         </div>
       
     </header>
@@ -353,6 +361,10 @@ under the License.
 <!-- Popup Editor -->
 <div id="editorModal">
   <div id="editorBox">
+    <div class="editor-buttons">
+      <button class="close-btn" onclick="closeEditor(false)">X</button>
+    </div>
+    
     <textarea id="editorTextarea"></textarea>
     <div class="editor-buttons">
       <button onclick="closeEditor(true)">Save</button>
@@ -385,5 +397,3 @@ under the License.
     
   </div>
 </div>
-
-

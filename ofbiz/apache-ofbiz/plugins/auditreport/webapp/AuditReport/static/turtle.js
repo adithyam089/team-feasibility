@@ -1,9 +1,4 @@
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    let currentCell = null;
-
-  function openEditor(cell) {
+function openEditor(cell) {
         currentCell = cell;
         document.getElementById('editorTextarea').value = cell.innerText.trim();
         const modal = document.getElementById('editorModal');
@@ -35,6 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.style.display = 'none';
         }, 300); // match transition time
     }
+document.addEventListener("DOMContentLoaded", () => {
+
+    let currentCell = null;
+
+  
     document.getElementById('addrowButton').addEventListener('click',function addrRow(){
         const dataTable = document.getElementById('editorTable')
             const newRow = `
@@ -113,7 +113,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const approve = document.getElementById("approver").value.trim();
             const prepare = document.getElementById("preparer").value;
             const data = [];
-        console.log('inside work')
+            if (docId == ""){
+                
+                alert('Enter the Document No:')
+                return;
+            } else if (saveDate == "") {
+                alert('Enter the Date Field')
+                return;
+            }
+            console.log('inside work')
             docIdNew=updateFemaNumber(docId, revision);
             const rows = document.querySelector("table tbody tr");
            
@@ -170,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     document.getElementById("loadingOverlay").style.display = "none";
                     document.getElementById("SaveBtn").style.display="none";
                     document.getElementById("turtleBtn").style.display="block";
-                    document.getElementById("turtleNewBtn").href=`TurtleReport?printdoc=done&docId=${docIdNew}`
+                    document.getElementById("turtleNewBtn").href=`TurtleReport?turtle=done&docId=${docIdNew}`
                     if (xhr.status === 200) {
                     
                         console.log("Success:", xhr.responseText);

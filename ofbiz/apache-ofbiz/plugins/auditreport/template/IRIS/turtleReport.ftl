@@ -4,11 +4,13 @@
 
 <style>
     .container {
+      font-weight:600;
       border: 1px solid #000;
       padding: 20px;
-      max-width: 120rem;
+      max-width: auto;
       margin: auto;
       background: white;
+      overflow:auto;
     }
 
     .header {
@@ -112,8 +114,7 @@
       background-color: white;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      justify-content: flex-start;
       color: black;
       border:4px solid #0c2d7c;
       font-weight: bold;
@@ -190,7 +191,7 @@ table {
      <#list ramsOutputDetails as group>
      <div id="kpiDataDiv" style="display:none;">${group.kpi!" "}
 </div>
-
+  
   <div class="grid-container">
   <div id="supplier" class="arrow"></div>
  <div id="input" class="arrow"></div>
@@ -203,28 +204,64 @@ table {
  <div id="output" class="arrow lefter"></div>
  <div id="customer" class="arrow lefter" ></div>
  
-    <div class="box" id="lg-sb-lf">
-        <h4  style="font-size:1.4rem;padding-top:1rem;color:black;color:black;">Supplier</h4>
-        <div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.supplier!" "}</div>
+    <div class="box" style="justify-content:center;align-items:center;" id="lg-sb-lf">
+        <h4  style="background:#4A6CF7;font-size:1.4rem;padding:1rem;color:white;border-radius:10px">Supplier</h4>
+        <div style="padding: 1rem;margin: 1rem 0rem;"  class="cell-editable">${group.supplier!" "}</div>
     </div>
-    <div class="box" id="tp-lf"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Resources</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.resources!" "}</div>    </div>
-    <div class="box" id="tp-md"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Risk</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.risk!" "}</div>    </div>
-    <div class="box" id="tp-rg"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Personnel</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.personnel!" "}</div>    </div>
-    <div class="box" id="md-lf"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Inputs</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.inputData!" "}</div>    </div>
+    <div class="box" id="tp-lf"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Resources</h4>
+      <ul>
+        <#list group.resources?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+        
+      </ul>    
+    </div>
+    <div class="box" id="tp-md"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Risk</h4>
+      <ul>
+        <#list group.resources?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul> 
+    </div>
+    <div class="box" id="tp-rg"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Personnel</h4>
+      <ul>
+        <#list group.personnel?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul>
+    </div>
+    <div class="box" id="md-lf"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Inputs</h4>
+      <ul>
+        <#list group.inputData?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul>
+    </div>
     <div class="box hexagon" id="md-md"><h4 style="font-size:1.4rem;padding-top:1rem;color:white;">Process</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.process!" "}</div>
+        <div style="padding: 1rem;margin: 1rem 0rem;"  class="cell-editable">${group.process!" "}</div>
     </div>
-    <div class="box" id="md-rg"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Outputs</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable" >${group.outputData!" "}</div>    </div>
-    <div class="box" id="bt-lf"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Content/Work Instruction</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.content!" "}</div>    </div>
-    <div class="box" id="bt-md"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Opportunites</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.oppurtunities!" "}</div>    </div>
-    <div class="box" id="bt-rg"><h4>KPI 's</h4>      
+    <div class="box" id="md-rg"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Outputs</h4>
+    <ul>
+        <#list group.outputData?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul>
+    </div>
+    <div class="box" id="bt-lf"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Content/Work Instruction</h4>
+      <ul>
+        <#list group.content?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul>
+    </div>
+    <div class="box" id="bt-md"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;margin-bottom:1rem;color:white;">Opportunites</h4>
+      <ul>
+        <#list group.oppurtunities?split(".") as item>
+          <li style="margin-bottom:1.2rem;padding-left:10px;">&nbsp;&nbsp;&nbsp;&bull;&nbsp;${item?trim}.</li>
+        </#list>
+      </ul>
+    </div>
+    <div class="box" id="bt-rg" ><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;color:white;margin-bottom:1rem;">KPI 's</h4>      
         <table id="kpiTable">
             <thead>
                 <th>KPI / Objective</th>
@@ -237,9 +274,9 @@ table {
             </tbody>
         </table>  
     </div>
-    <div class="box" id="lg-sb-rg"><h4 style="font-size:1.4rem;padding-top:1rem;color:black;">Customer</h4>
-<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid #0c2d7c;"  class="cell-editable">${group.customer!" "}</div>    </div>
-</#list>
+    <div class="box" style="justify-content:center;align-items:center;" id="lg-sb-rg"><h4 style="background:#4A6CF7;font-size:1.4rem;padding:1rem;color:white;border-radius:10px">Customer</h4>
+<div style="padding: 1rem;margin: 1rem 0rem;border: 3px solid white;"  class="cell-editable">${group.customer!" "}</div>    </div>
+</#list> 
   </div>
 
 
@@ -319,8 +356,4 @@ document.getElementById("SaveBtn").addEventListener("click", () => {
   pdf.save("turtle-diagram.pdf");
 });
 });
-
-
-
-  
 </script>

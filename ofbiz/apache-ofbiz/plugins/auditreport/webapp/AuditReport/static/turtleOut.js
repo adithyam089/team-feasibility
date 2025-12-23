@@ -63,7 +63,7 @@
       
       const dx = x2 - x1;
       const dy = y2 - y1;
-      const length = Math.sqrt(dx * dx + dy * dy);
+      const length = Math.sqrt(dx * dx + dy * dy) - 3;
       const angle = Math.atan2(dy, dx) * 180 / Math.PI;
 
       arrow.style.left = `${x1}px`;
