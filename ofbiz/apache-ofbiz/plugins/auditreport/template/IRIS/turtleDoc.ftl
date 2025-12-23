@@ -232,14 +232,30 @@ under the License.
     }
 
     .scroll-wrapper {
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 6px;
+  }
 
-    .scroll-wrapper::-webkit-scrollbar {
-      display: none;
-    }
+  /* Smooth scroll & modern scrollbar */
+  .scroll-wrapper::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #1a3fa3;
+    border-radius: 5px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1a3fa3;
+  }
   .loading-overlay {
     display: none; /* Hidden by default */
     position: fixed;

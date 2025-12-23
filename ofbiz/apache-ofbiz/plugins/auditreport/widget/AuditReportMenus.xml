@@ -69,11 +69,11 @@
             </condition>
             <link target="ListOfReport"/>
         </menu-item>
-        <menu-item name="riskRegister" title="Risk Management" >
+        <menu-item name="riskRegister" title="Risk Assessment" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="RiskMangement"/>
+            <link target="riskManagementSearch"/>
         </menu-item>
         
         <menu-item name="kpiIris" title="KPI" >

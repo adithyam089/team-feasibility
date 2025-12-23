@@ -79,7 +79,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
-                <set field="titleProperty" value="Find Risk Register"/>
+                <set field="titleProperty" value="Risk Register"/>
                  <set field="tabButtonItem" value="riskRegister"/>
             </actions>
             <widgets>
@@ -176,7 +176,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
-                <set field="titleProperty" value="Find Risk Management"/>
+                <set field="titleProperty" value="Risk Assessment"/>
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
@@ -273,7 +273,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
-                <set field="titleProperty" value="Find Turtle Doc"/>
+                <set field="titleProperty" value="Turtle Doc"/>
                  <set field="tabButtonItem" value="turtleDiagram"/>
             </actions>
             <widgets>
@@ -343,7 +343,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeManagement.groovy"/>
-                <set field="titleProperty" value="Find Change Control Matrix Doc"/>
+                <set field="titleProperty" value="Change Control Matrix Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -447,7 +447,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
-                <set field="titleProperty" value="Find Change Register Doc"/>
+                <set field="titleProperty" value="Change Register Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -552,7 +552,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMrmDetails.groovy"/>
-            <set field="titleProperty" value="Find MRM Minutes of Meeting"/>
+            <set field="titleProperty" value="MRM Minutes of Meeting"/>
                  <set field="tabButtonItem" value="mrmMinutes"/>
             </actions>
             <widgets>
@@ -585,7 +585,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
-            <set field="titleProperty" value="Find Quality System Procedure"/>
+            <set field="titleProperty" value="Quality System Procedure"/>
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>
@@ -681,7 +681,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
-                <set field="titleProperty" value="Find Engineering Change Note"/>
+                <set field="titleProperty" value="Engineering Change Note"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -842,7 +842,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"/>
-            <set field="titleProperty" value="Find Quality System Procedure"/>
+            <set field="titleProperty" value="Quality System Procedure"/>
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>

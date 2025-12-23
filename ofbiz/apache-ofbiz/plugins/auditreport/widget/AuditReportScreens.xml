@@ -898,7 +898,7 @@
     <section>
         <actions>
             <script location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"/>
-            <set field="titleProperty" value="Find Configuration Management Audit Sheet"/>
+            <set field="titleProperty" value="Configuration Management Audit Sheet"/>
             <set field="tabButtonItem" value="qps"/>
         </actions>
 
@@ -1313,7 +1313,7 @@
     <section>
         <actions>
             <script location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"/>
-            <set field="titleProperty" value="Find INTERNAL AUDIT NC REPORT"/>
+            <set field="titleProperty" value="INTERNAL AUDIT NC REPORT"/>
             <set field="tabButtonItem" value="qps"/>
         </actions>
 
@@ -1461,7 +1461,7 @@
     <section>
         <actions>
             <script location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"/>
-            <set field="titleProperty" value="Find INTERNAL AUDIT NC REPORT"/>
+            <set field="titleProperty" value="INTERNAL AUDIT NC REPORT"/>
             <set field="tabButtonItem" value="qps"/>
         </actions>
 
@@ -1521,7 +1521,7 @@
     <section>
         <actions>
             <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrixSearch.groovy"/>
-            <set field="titleProperty" value="Find INTERNAL AUDIT NC REPORT"/>
+            <set field="titleProperty" value="INTERNAL AUDIT NC REPORT"/>
             <set field="tabButtonItem" value="qps"/>
         </actions>
 
