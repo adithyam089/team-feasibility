@@ -506,7 +506,10 @@ under the License.
             <response name="success" type="view" value="config"/> -->
             <security https="true" auth="true"/>
             <event type="service" path="" invoke="createAuditCheckListData"/>
-            <response name="success" type="view" value="AuditCheckList"/>
+            <response name="success" type="request-redirect" value="ViewAuditCheckList">
+                <redirect-parameter name="printDoc" value="print"/>
+                <redirect-parameter name="formateId"/>
+            </response>
             <response name="error" type="view" value="AuditCheckList"/>
     </request-map>
     <request-map uri="ViewAuditCheckList"><security https="true" auth="true"/><response name="success" type="view" value="ViewAuditCheckList"/></request-map>

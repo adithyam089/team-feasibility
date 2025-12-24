@@ -163,13 +163,13 @@ if (parameters.approver == 'update') {
 
 // --- FOR PRINT DOCUMENT (PDF GENERATION) ---
 if (parameters.docId && parameters.printdoc) {
+    logInfo("It is working here" + parameters.docId)
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
     context.date = fematitle?.date
 
     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
 
-    // ✅ ensure data fields match new table columns
     context.ramsOutputDetails = femaDetail.collect { record ->
         return [
             serialNo: record.serialNo,

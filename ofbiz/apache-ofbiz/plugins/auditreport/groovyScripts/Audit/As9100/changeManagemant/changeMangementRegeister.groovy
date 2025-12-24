@@ -111,6 +111,13 @@ def createPhysicalAuditCheck(){
 
 
 if(parameters.printDoc) {
+    logInfo("tets here")
+    formateId=parameters.formateId
+    context.auditCheckList=from("AuditCheckList").where('formateId',formateId).queryFirst()
+    logInfo("tets" + context.auditCheckList)
+}
+if(parameters.genId) {
+    logInfo("tets there")
     genId=parameters.genId
     context.auditCheckList=from("AuditCheckList").where('genId',genId).queryFirst()
     logInfo("tets" + context.auditCheckList)
@@ -158,6 +165,49 @@ if(parameters.printDocPhysical) {
     logInfo("tets" + physicalauditCheckListHeader)
     logInfo("tets" + context.physicalauditCheckListData)
 }
+if(parameters.docId) {
+    docId=parameters.docId
+    physicalauditCheckListHeader=from("PhysicalAuditCheckHeader").where('docId',docId).queryFirst()
+    physicalauditCheckListData=from("PhysicalAuditCheckData").where('docId',physicalauditCheckListHeader.docId).queryList();
+    def result = [
+        versionControl: [],
+        baseline: [],
+        configurationStatusReporting: [],
+        labelling: [],
+        release: []
+    ]
+    physicalauditCheckListData.each { row ->
+            def obj = [
+                description: row.congigDescreption,
+                status: row.status,
+                remarks: row.Remarks
+            ]
+            
+            switch(row.fieldType) {
+                case "versionControl":
+                    result.versionControl << obj
+                    break
+                case "baseline":
+                    result.baseline << obj
+                    break
+                case "configurationStatusReporting":
+                    result.configurationStatusReporting << obj
+                    break
+                case "labelling":
+                    result.labelling << obj
+                    break
+                case "release":
+                    result.release << obj
+                    break
+            }
+        }
+        logInfo("tets" + result)
+    context.physicalauditCheckListHeader=physicalauditCheckListHeader
+    context.physicalauditCheckListData=result
+    logInfo("tets" + physicalauditCheckListHeader)
+    logInfo("tets" + context.physicalauditCheckListData)
+}
+
 
 def createAuditSchedule(){
     auditScheduleDatas=parameters.auditScheduleList;

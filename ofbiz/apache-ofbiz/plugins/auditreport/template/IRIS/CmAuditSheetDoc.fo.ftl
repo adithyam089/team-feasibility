@@ -136,7 +136,7 @@
         <fo:table-row font-weight="bold">
             <#list cmAuditListDetail as head>
                 <fo:table-cell padding="4pt" border="0.5pt solid black">
-                    <fo:block>${head.fieldName}</fo:block>
+                    <fo:block>${head.fieldName!""}</fo:block>
                 </fo:table-cell>
             </#list>
         </fo:table-row>

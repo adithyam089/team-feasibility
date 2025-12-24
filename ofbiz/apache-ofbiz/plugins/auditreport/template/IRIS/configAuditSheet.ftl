@@ -1,4 +1,4 @@
-<#-- ========= CSS FOR MODERN LOOK ========= -->
+
 <style>
 :root {
     --primary: #1e3a8a; 
@@ -495,7 +495,7 @@ console.log("Audit Data",payload);
 
             if (xhr.status === 200) {
                 alert("CM Audit Sheet saved successfully!");
-                 
+                window.location.href = "/AuditReport/control/ViewCmAudit?printDoc=it&formatNo=" + encodeURIComponent(formatNoNew);
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");

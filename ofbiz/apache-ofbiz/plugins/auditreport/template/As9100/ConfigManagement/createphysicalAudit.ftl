@@ -580,6 +580,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                     if (xhr.status === 200) {
                         console.log("Success:", xhr.responseText);
                         alert("Data Stored successfully.");
+                        window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?formatNo=" + encodeURIComponent(formateId);
+
                     } else {
                         console.error("Error:", xhr.status, xhr.statusText);
                         alert("Failed to submit data.");

@@ -19,13 +19,6 @@ under the License.
 
 
 <style>
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f7f8fa;
-    margin: 0;
-    padding: 0;
-  }
-
   .container {
     border: 1px solid #d1d1d1;
     border-radius: 8px;
@@ -67,7 +60,7 @@ under the License.
   }
 
   .header-info label {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 500;
     color: #dfe6ff;
   }
@@ -78,7 +71,7 @@ under the License.
     border-radius: 5px;
     padding: 4px 8px;
     font-size: 1.4rem;
-    width: 8.5rem;
+    width: 12rem;
   }
 
   .scroll-wrapper {
@@ -425,25 +418,46 @@ under the License.
       <tbody>
 
          <tr>
-          <td><div class="cell-editable" contenteditable="true"></div></td>
+          <td><div class="cell-editable" contenteditable="true">1</div></td>
           <td><div><input type="date"/></div></td>
-          <#list 1..9 as i>
+          <#list 1..4 as i>
+            <td><div class="cell-editable" contenteditable="true"></div></td>
+          </#list>
+          <td><select>
+          <option value="Temporary">Temporary</option>
+          <option value="Permanent">Permanent</option>
+          </select></td>
+          <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
         </tr> 
 
          <tr>
-          <td><div class="cell-editable" contenteditable="true"></div></td>
+          <td><div class="cell-editable" contenteditable="true">2</div></td>
           <td><div><input type="date"/></div></td>
-          <#list 1..9 as i>
+          <#list 1..4 as i>
+            <td><div class="cell-editable" contenteditable="true"></div></td>
+          </#list>
+          <td><select>
+          <option value="Temporary">Temporary</option>
+          <option value="Permanent">Permanent</option>
+          </select></td>
+          <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
         </tr> 
 
          <tr>
-          <td><div class="cell-editable" contenteditable="true"></div></td>
+          <td><div class="cell-editable" contenteditable="true">3</div></td>
           <td><div><input type="date"/></div></td>
-          <#list 1..9 as i>
+          <#list 1..4 as i>
+            <td><div class="cell-editable" contenteditable="true"></div></td>
+          </#list>
+          <td><select>
+          <option value="Temporary">Temporary</option>
+          <option value="Permanent">Permanent</option>
+          </select></td>
+          <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
         </tr>         
@@ -547,14 +561,18 @@ document.getElementById('editorModal').addEventListener('click', function (e) {
 });
 let rowNo=9;
 document.getElementById("addRowBtn").addEventListener("click", function () {
+  const lastRow = document.querySelector("table tbody tr:last-child");
+  var firstElement=document.querySelector("table tbody tr:last-child td:first-child").innerText.trim();
   const tbody = document.querySelector("table tbody");
   const newRow = document.createElement("tr");
  {
+    firstElement ++;
     const td = document.createElement("td");
     const div = document.createElement("div");
     div.className = "cell-editable";
     div.contentEditable = "true";
     div.style.padding = "0.7rem";
+    div.innerText = firstElement;
     div.addEventListener("click", () => openEditor(div));
     td.appendChild(div);
     newRow.appendChild(td);
@@ -569,7 +587,7 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
     newRow.appendChild(td);
   }
    // 9 editable divs
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 4; i++) {
     const td = document.createElement("td");
     const div = document.createElement("div");
     div.className = "cell-editable";
@@ -579,6 +597,28 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
     td.appendChild(div);
     newRow.appendChild(td);
   } 
+  {
+    const td = document.createElement("td");
+    const select = document.createElement("select");
+    ["Permanent","Temporary"].forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      select.appendChild(opt);
+    });
+    td.appendChild(select);
+    newRow.appendChild(td);
+  }
+  for (let i = 0; i < 4; i++) {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+    div.addEventListener("click", () => openEditor(div));
+    td.appendChild(div);
+    newRow.appendChild(td);
+  }
   tbody.appendChild(newRow);
 });
 
@@ -614,13 +654,14 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
       return "text";
     });
     const serialNo = cells[0].innerText.trim();
+    const rowConfrom= cells[2]?.innerText.trim() || "";
     // Map column values
-    if(serialNo){    
+    if(rowConfrom){    
     rowData["changeDate"]    = cells[1]?.querySelector("input")?.value || "";
     rowData["changeMan"]       = cells[2]?.innerText.trim() || "";   
     rowData["changeMachine"] = cells[3]?.innerText.trim() || "";   
     rowData["changeMaterial"]           = cells[4]?.innerText.trim() || ""; 
-    rowData["changeMethod"]  = cells[5]?.innerText.trim() || "";
+    rowData["changeMethod"]  = cells[5]?.value || "";
     rowData["changeType"]  = cells[6]?.innerText.trim() || "";
     rowData["requestBy"]            = cells[7]?.innerText.trim() || "";
     rowData["approveBy"]     = cells[8]?.innerText.trim() || "";
@@ -669,6 +710,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/ViewChangeRegister?printdoc=done&docId=" + encodeURIComponent(docIdNew);
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
