@@ -622,7 +622,7 @@
         <field name="audited" type="short-varchar" />
         <field name="projectNo" type="id-long" />
         <field name="partId" type="long-varchar" />
-        <field name="auditees" type="long-varchar" />
+        <field name="auditees" type="very-long" />
         <prim-key field="genId" />
     </entity>
     <entity entity-name="PhysicalAuditCheckHeader" package-name="org.apache.ofbiz.AuditReport"
