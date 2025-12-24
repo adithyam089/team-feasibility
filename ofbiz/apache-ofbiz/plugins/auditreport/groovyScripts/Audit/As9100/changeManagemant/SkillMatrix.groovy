@@ -100,18 +100,16 @@ def createSkillMatrix() {
             templateId : header.templateId,
             emplId     : emplId
         ]))
-
-        /* ============== SKILLS ================= */
-
         emp.skills.each { s ->
-
-            delegator.create(delegator.makeValue("EmployeeSkillRecord", [
+            s.each{m ->
+                 delegator.create(delegator.makeValue("EmployeeSkillRecord", [
                 skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
                 emplId       : emp.employeeId,
-                should       : s.should ?: "0",
-                actual       : s.actual ?: "0",
-                trainingPlan : s.trainingPlan ?: ""
+                should       : m.should ?: "0",
+                actual       : m.actual ?: "0",
+                trainingPlan : m.trainingPlan ?: ""
             ]))
+            }
         }
     }
 }

@@ -187,7 +187,7 @@
     </entity>
     <entity entity-name="TurtleData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="id-vlong" />
         <field name="inputData" type="url" />
         <field name="resources" type="url" />
         <field name="risk" type="url" />
@@ -703,6 +703,7 @@
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
         <field name="doctype" type="id" />
+        <field name="status" type="very-long" />
         <field name="scheduleDate" type="date" />
         <field name="iqaNo" type="name"></field>
         <field name="reviewBy" type="name"></field>
@@ -934,9 +935,6 @@
         <field name="trainingPlan" type="very-long"></field>
         <field name="skillTitleId" type="id-long"></field>
         <prim-key field="skillId" />
-        <relation type="one" fk-name="SKIL_RECORD" rel-entity-name="SkillMatricEmployee">
-            <key-map field-name="emplId" />
-        </relation>
     </entity>
     <entity entity-name="SkillMatricTemplate"
         package-name="org.apache.ofbiz.AuditReport"

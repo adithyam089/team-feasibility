@@ -343,17 +343,17 @@ under the License.
             </thead>
             <tbody>
                 <tr>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td></td>
+                    <td contenteditable="true" class="cell-editable"></td></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
                     <td style="width:24rem;"><div class="cell-editable-table" id="cell-editable-table" style=" text-wrap:wrap" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
                 </tr>
             </tbody>
         </table>
@@ -399,10 +399,10 @@ under the License.
       </thead>
       <tbody>
       <tr>
-        <td  contenteditable="true" >Hello</td>
-        <td  contenteditable="true" >89</td>
-        <td  contenteditable="true" >80</td>
-        <td  contenteditable="true" >it will done</td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
       </tr>
       </tbody>
     </table>
