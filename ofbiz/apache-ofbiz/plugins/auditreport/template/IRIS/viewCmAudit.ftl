@@ -281,7 +281,7 @@ input[readonly], textarea[readonly] {
 
         <br>
 
-        <a href="<@ofbizUrl>printCmAuditSheet?printDoc=done&formatNo=${cmAuditListTitle.formatNo}</@ofbizUrl>"
+        <a href="<@ofbizUrl>printCmAuditSheet?printDocument=done&formatNo=${cmAuditListTitle.formatNo}</@ofbizUrl>"
            class="btn">Print</a>
 
         <button id="editBtn" type="button" class="btn" style="display:none">Edit</button>

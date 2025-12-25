@@ -56,11 +56,7 @@
             </fo:table-row>
     </fo:table-body>
 </fo:table>
-
-<!-- ===== TOP INFO GRID ===== -->
 <#if cmAuditListTitle??>
-
-<!-- ===== PROJECT INFO GRID ===== -->
 <fo:table table-layout="fixed" width="100%" border-collapse="collapse" space-after="10pt">
     <fo:table-column column-width="50%"/>
     <fo:table-column column-width="50%"/>
@@ -122,35 +118,56 @@
     </fo:table-body>
 </fo:table>
 
-<!-- ===== MAIN AUDIT TABLE ===== -->
 <#if cmAuditListDetail?? && cmAuditListDetail?size gt 0>
+
 <fo:table table-layout="fixed" width="100%" border-collapse="collapse" space-after="10pt">
 
-    <!-- Dynamically create column definitions -->
-    <#list cmAuditListDetail as col>
-        <fo:table-column column-width="${100 / cmAuditListDetail?size}%"/>
+    <!-- ===== COLUMNS ===== -->
+    <fo:table-column column-width="1.2in"/>   <!-- Part No -->
+    <fo:table-column column-width="2.5in"/>   <!-- Description -->
+    <#list cmAuditColumns as col>
+        <fo:table-column column-width="${(100 / (cmAuditColumns?size + 2))}%"/>
     </#list>
 
-    <!-- HEADER -->
+    <!-- ===== HEADER ===== -->
     <fo:table-header>
         <fo:table-row font-weight="bold">
-            <#list cmAuditListDetail as head>
-                <fo:table-cell padding="4pt" border="0.5pt solid black">
-                    <fo:block>${head.fieldName!""}</fo:block>
+            <fo:table-cell border="0.5pt solid black" padding="4pt">
+                <fo:block>Part No</fo:block>
+            </fo:table-cell>
+            <fo:table-cell border="0.5pt solid black" padding="4pt">
+                <fo:block>Description</fo:block>
+            </fo:table-cell>
+
+            <#list cmAuditColumns as col>
+                <fo:table-cell border="0.5pt solid black" padding="4pt">
+                    <fo:block>${col}</fo:block>
                 </fo:table-cell>
             </#list>
         </fo:table-row>
     </fo:table-header>
 
-    <!-- BODY -->
+    <!-- ===== BODY ===== -->
     <fo:table-body>
-        <fo:table-row>
-            <#list cmAuditListDetail as row>
-                <fo:table-cell padding="4pt" border="0.5pt solid black">
-                    <fo:block>${row.fieldValue!''}</fo:block>
+        <#list cmAuditListDetail as row>
+            <fo:table-row>
+                <fo:table-cell border="0.5pt solid black" padding="4pt">
+                    <fo:block>${row.partNo!""}</fo:block>
                 </fo:table-cell>
-            </#list>
-        </fo:table-row>
+
+                <fo:table-cell border="0.5pt solid black" padding="4pt">
+                    <fo:block>${row.partDescription!""}</fo:block>
+                </fo:table-cell>
+
+                <#list cmAuditColumns as col>
+                    <fo:table-cell border="0.5pt solid black" padding="4pt">
+                        <fo:block>
+                            ${row.fieldMap[col].value!""}
+                        </fo:block>
+                    </fo:table-cell>
+                </#list>
+            </fo:table-row>
+        </#list>
     </fo:table-body>
 
 </fo:table>
@@ -159,7 +176,7 @@
 
 <!-- ===== NOTE BOX ===== -->
 <fo:block font-weight="bold" space-after="4pt">Note:</fo:block>
-<fo:block border="0.5pt solid black" padding="6pt" space-after="10pt">
+<fo:block  padding="6pt" space-after="10pt">
     ${cmAuditListTitle.note!'' }
 </fo:block>
 

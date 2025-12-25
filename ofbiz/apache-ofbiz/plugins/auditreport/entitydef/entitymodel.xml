@@ -187,7 +187,7 @@
     </entity>
     <entity entity-name="TurtleData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id-vlong" />
+        <field name="docId" type="long-varchar" />
         <field name="inputData" type="url" />
         <field name="resources" type="url" />
         <field name="risk" type="url" />
@@ -611,7 +611,7 @@
     <entity entity-name="AuditCheckList" package-name="org.apache.ofbiz.AuditReport"
         title="AuditCheckList Entity">
         <field name="genId" type="id" />
-        <field name="formateId" type="id-long" />
+        <field name="formateId" type="long-varchar" />
         <field name="revision" type="id" />
         <field name="date" type="date" />
         <field name="docId" type="short-varchar" />
@@ -628,7 +628,7 @@
     <entity entity-name="PhysicalAuditCheckHeader" package-name="org.apache.ofbiz.AuditReport"
         title="PhysicalAuditCheck Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="configType" type="name" />
@@ -637,7 +637,7 @@
     <entity entity-name="PhysicalAuditCheckData" package-name="org.apache.ofbiz.AuditReport"
         title="PhysicalAuditCheck List Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="headerType" type="name" />
         <field name="congigDescreption" type="name" />
         <field name="fieldType" type="long-varchar" />

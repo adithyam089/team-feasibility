@@ -570,7 +570,7 @@
             </service>
         </actions>
         <auto-fields-entity entity-name="AuditCheckList" default-field-type="display"/>
-        <field name="formateId" title="Formate Number" widget-style="buttontext">
+        <field name="formateId" title="Format Number" widget-style="buttontext">
             <hyperlink description="${formateId}" target="ViewAuditCheckList" also-hidden="false">
                 <parameter param-name="formateId" from-field="formateId"/>
                 <parameter param-name="genId" from-field="genId"/>
@@ -595,7 +595,7 @@
     <form name="findAuditCheck" target="AuditCheckSearch" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="AuditCheckList" default-field-type="find"/>
-        <field name="formateId" title="Formte Number" position="1" ><text/></field>
+        <field name="formateId" title="Format Number" position="1" ><text/></field>
         <field name="revision"  position="2" title="Revision No"><text></text></field>
         <field name="docId" position="1"><text></text></field>
         <field name="docVersion" position="2"><text></text></field>
@@ -623,7 +623,7 @@
             </service>
         </actions>
         <auto-fields-entity entity-name="PhysicalAuditCheckHeader" default-field-type="display"/>
-        <field name="docId" title="Formate Number" widget-style="buttontext">
+        <field name="docId" title="Format Number" widget-style="buttontext">
             <hyperlink description="${docId}" target="ViewPhysicalAuditCheckList" also-hidden="false">
                 <parameter param-name="docId" from-field="docId"/>
                 <parameter param-name="genId" from-field="genId"/>
@@ -638,7 +638,7 @@
     <form name="findPhysicalAudit" target="PhysicalAuditCheckSearch" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="PhysicalAuditCheckHeader" default-field-type="display"/>
-        <field name="docId" title="Formate Number" position="1" ><text/></field>
+        <field name="docId" title="Format Number" position="1" ><text/></field>
         <field name="revision" position="2" title="Revision No"><text></text></field>
         <field name="date" position="1"><date-find  type="date"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
@@ -646,7 +646,7 @@
         <field name="genId"><hidden /></field>
         <field name="configType"><hidden /></field>
     </form>
-    <form name="resultCmAudit" list-name="cmAuditList" title="" type="list" paginate-target="ViewCmAudit"
+    <form name="resultCmAudit" list-name="cmAuditList" title="" type="list" paginate-target="configSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
         <field name="formatNo" title="Format Number" widget-style="buttontext">
             <hyperlink description="${formatNo}" target="ViewCmAudit">

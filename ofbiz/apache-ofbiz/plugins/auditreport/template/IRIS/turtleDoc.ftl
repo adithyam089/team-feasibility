@@ -298,7 +298,7 @@ under the License.
         display:none;
     }
 #editorTable th, td {
-      border: 1px solid #ddd;
+      border: 1px solid #000000ff;
       padding: 8px;
       text-align: left;
       

@@ -24,9 +24,7 @@ under the License.
     <form name="LookupParty" type="single" target="findparty" focus-field-name="partyId">
         <actions>
             <set field="states" value="${groovy: org.apache.ofbiz.common.CommonWorkers.getStateList(delegator)}"/>
-            <!-- Here is some alternate code to get states limited to a region
-                <set field="states" value="${groovy: org.apache.ofbiz.common.CommonWorkers.getAssociatedStateList(delegator,requestParameters.CUSTOMER_COUNTRY)}"/>
-            -->
+          
         </actions>
         <field name="statusId"><hidden value="PARTY_ENABLED"/></field>
         <field name="noConditionFind"><hidden value="Y"/></field>
@@ -52,7 +50,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="partyTypeId" title="${uiLabelMap.CommonType}">
+        <!-- <field name="partyTypeId" title="${uiLabelMap.CommonType}">
             <drop-down allow-empty="true">
                 <entity-options entity-name="PartyType"/>
             </drop-down>
@@ -87,7 +85,7 @@ under the License.
         </field>
         <field name="inventoryItemId"><text size="15"/></field>
         <field name="serialNumber"><text size="15"/></field>
-        <field name="softIdentifier"><text size="15"/></field>
+        <field name="softIdentifier"><text size="15"/></field> -->
         <field name="searchButton" widget-style="search"><submit/></field>
         <sort-order>
             <sort-field name="extInfo"/>
@@ -100,7 +98,7 @@ under the License.
             <sort-field name="roleTypeId"/>
             <sort-field name="partyTypeId"/>
             <sort-field name="partyClassificationGroupId"/>
-            <field-group title="${uiLabelMap.PartyPartyIdentification}" initially-collapsed="true">
+            <!-- <field-group title="${uiLabelMap.PartyPartyIdentification}" initially-collapsed="true">
                 <sort-field name="idValue"/>
                 <sort-field name="partyIdentificationTypeId"/>
             </field-group>
@@ -123,7 +121,7 @@ under the License.
                 <sort-field name="inventoryItemId"/>
                 <sort-field name="serialNumber"/>
                 <sort-field name="softIdentifier"/>
-            </field-group>
+            </field-group> -->
             <sort-field name="searchButton"/>
         </sort-order>
     </form>
