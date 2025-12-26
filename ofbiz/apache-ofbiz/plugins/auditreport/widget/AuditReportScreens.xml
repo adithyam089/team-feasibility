@@ -1561,7 +1561,6 @@
             <actions>
                 <set field="titleProperty" value="INTERNAL AUDIT NC REPORTt"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/template.js" global="true"/>
               <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"/>
             </actions>
             <widgets>
@@ -1575,5 +1574,50 @@
             </widgets>
         </section>
     </screen>
-
+    <screen name="viewSkillMatrix">
+        <section>
+            <actions>
+                <set field="titleProperty" value=""/>  
+                 <set field="tabButtonItem" value="changeMangement"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/template.js" global="true"/>
+              <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">  
+                    <decorator-section name="body">                   
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/As9100/SkillManagement/viewSkillMatric.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+     <screen name="skillMatrixReport">
+        <section>
+                <actions>
+                    <set field="qsp" value="qps"/>
+                    <set field="pageLayoutName" value="simple-landscape"/>
+                    <set field="logoImageUrl" value="/helveticus/images/companyLogo.png"/>
+                    <set field="test" value="ender"/>
+                    <set field="headerFontSize" value="19pt" type="String"/>
+                    <set field="footerFontSize" value="17pt" type="String"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                    <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrix.groovy"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                        <decorator-section name="body">
+                            <container>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://AuditReport/template/As9100/SkillManagement/skillMatrixReport.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                            </container>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
+    </screen>
 </screens>

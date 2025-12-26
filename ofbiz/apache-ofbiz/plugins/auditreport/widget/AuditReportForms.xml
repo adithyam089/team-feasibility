@@ -842,7 +842,7 @@
         </actions>
         <auto-fields-entity entity-name="SkillMatricHeader" default-field-type="display"/>
         <field name="skillDocId" title="Document Number" widget-style="buttontext">
-            <hyperlink description="${skillDocId}" target="ViewAuditSchedule" also-hidden="false">
+            <hyperlink description="${skillDocId}" target="viewSkillMatrix" also-hidden="false">
                 <parameter param-name="skillDocId" from-field="skillDocId"/>
             </hyperlink>
         </field>

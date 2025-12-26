@@ -25,42 +25,63 @@ under the License.
       margin: auto;
       background: white;
     }
-
     .header {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 420px;
       align-items: center;
-      border-bottom: 2px solid #000;
-      padding-bottom: 10px;
+      gap: 20px;
+      border-bottom: 2px solid #1a3fa3;
+      padding-bottom: 16px;
     }
-
     .header h1 {
-      background: #0c2d7c;
-      padding: 10px;
-      color:white;
+      background: linear-gradient(135deg, #0c2d7c, #1a3fa3);
+      color: white;
+      padding: 16px 24px;
+      font-size: 28px;
+      border-radius: 8px;
       margin: 0;
-      height:9rem;
-      vertical-align:center;
-      flex-grow: 1;
-         
     }
 
     .header-info {
-      text-align: right;
-      padding-left: 10px;
+      background: #f7f9fc;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e0e6f0;
+      font-size: 14px;
+    }
+
+    .header-info div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
     table {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      min-width: 1800px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
     }
 
-    th, td {
-      border: 1px solid #000;
+    th {
+      background: #0c2d7c;
+      color: white;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #1a3fa3;
+    }
+
+    td {
+      border: 1px solid #e0e6f0;
       padding: 8px;
-      text-align: left;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f4f7ff;
     }
 
     .footer {
@@ -68,18 +89,20 @@ under the License.
       justify-content: space-between;
       margin-top: 20px;
     }
-
-    input {
-      border: 0px;
-      margin-left: 1rem;
-      padding: 1rem;
-      border-bottom: 1px dashed black;
+    input,
+    select {
+      border: none;
+      border-bottom: 2px solid #1a3fa3;
+      padding: 6px 8px;
+      font-size: 14px;
+      background: transparent;
+      outline: none;
     }
 
-    input[type="date"] {
-      width: 16rem;
+    input:focus,
+    select:focus {
+      border-bottom-color: #0c2d7c;
     }
-
     button {
       margin-top: 3rem;
       padding: 0.6rem 1.2rem;
@@ -162,15 +185,31 @@ under the License.
       font-size: 14px;
     }
 
-    .scroll-wrapper {
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
+     .scroll-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 6px;
+  }
 
-    .scroll-wrapper::-webkit-scrollbar {
-      display: none;
-    }
+  /* Smooth scroll & modern scrollbar */
+  .scroll-wrapper::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #1a3fa3;
+    border-radius: 5px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1a3fa3;
+  }
   .loading-overlay {
     display: none; /* Hidden by default */
     position: fixed;
@@ -210,10 +249,20 @@ under the License.
     color: #0c2d7c;
   }
 .rotate {
-    width:1rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+height: 19rem;
+  /* ✅ allow wrap to next line */
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  /* visual control */
+  max-height: 120px;      /* controls when next line starts */
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 6px 4px;
 }
 td input{
     width:3rem;
@@ -522,11 +571,11 @@ const saveDate = document.getElementById("saveDate").value;
 const prepareview = document.getElementById("previewer").value.trim();
 const approve = document.getElementById("approver").value.trim();
 const prepare = document.getElementById("preparer").value.trim();
-const templateId = document.getElementById("templateId").value;
+const templateId = document.getElementById("templateId").innerText.trim();
 const assement = document.getElementById("assement").value.trim();
 const rows = document.querySelectorAll("table tbody tr");
 const skillTitles = getSkillTitles();
-
+console.log(templateId)
 /* 🔹 Header (Title) */
 const header = {
   templateId,
@@ -548,12 +597,11 @@ for (let i = 0; i < rows.length; i += 3) {
   const trainingRow = rows[i + 2];
 
   if (!shouldRow || !actualRow || !trainingRow) continue;
-
   const employee = {
   employeeId: shouldRow.cells[0].innerText.trim(),
   employeeName: actualRow.cells[0].innerText.trim(),
   designation: trainingRow.cells[0].innerText.trim(),
-  function: shouldRow.cells[1].value,
+  function: shouldRow.cells[1].querySelector("select").value,
   skills: []
 };
 

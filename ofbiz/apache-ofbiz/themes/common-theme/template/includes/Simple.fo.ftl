@@ -156,10 +156,14 @@ under the License.
           <fo:table-row>
             <fo:table-cell>
               <fo:block>
-                <#if logoImageUrl??>
-                  <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
-                      content-height="scale-to-fit"/>
-                </#if>
+              <#if test??>
+                
+              <#else>
+                  <#if logoImageUrl??>
+                    <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
+                        content-height="scale-to-fit"/>
+                  </#if>
+              </#if>
               </fo:block>
             </fo:table-cell>
           <!--  <fo:table-cell >

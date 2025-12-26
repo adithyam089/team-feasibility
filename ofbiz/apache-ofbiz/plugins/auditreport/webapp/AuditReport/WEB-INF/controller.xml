@@ -690,6 +690,16 @@ under the License.
         <response name="success" type="view" value="SkillMatrixSearch"/>
         <response name="error" type="view" value="SkillMatrixSearch"/>
     </request-map>
+    <request-map uri="viewSkillMatrix">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="viewSkillMatrix"/>
+            <response name="error" type="view" value="viewSkillMatrix"/>
+    </request-map>
+     <request-map uri="skillMatrixReport">
+            <security https="true" auth="true"/>
+            <response name="success" type="view" value="skillMatrixReport"/>
+            <response name="error" type="view" value="skillMatrixReport"/>
+    </request-map>
 
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -848,5 +858,7 @@ under the License.
     <view-map name="CreateSKillTemplate" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateSKillTemplate" />
     <view-map name="CreateSKillMatrix" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#CreateSkillMatrix" />
     <view-map name="SkillMatrixSearch" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#SkillMatrixSearch" />
+    <view-map name="viewSkillMatrix" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#viewSkillMatrix" />
+    <view-map name="skillMatrixReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#skillMatrixReport" content-type="application/pdf" encoding="none"/>
 
 </site-conf>

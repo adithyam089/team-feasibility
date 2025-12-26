@@ -105,7 +105,7 @@
     </entity>
     <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="approve" type="name" />
@@ -615,7 +615,7 @@
         <field name="revision" type="id" />
         <field name="date" type="date" />
         <field name="docId" type="short-varchar" />
-        <field name="docVersion" type="id" />
+        <field name="docVersion" type="long-varchar" />
         <field name="configType" type="long-varchar" />
         <field name="projectName" type="long-varchar" />
         <field name="projectManager" type="short-varchar" />

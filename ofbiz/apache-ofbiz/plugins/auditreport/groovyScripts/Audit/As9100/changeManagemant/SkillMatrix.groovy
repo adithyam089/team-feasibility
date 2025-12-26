@@ -56,32 +56,34 @@ Timestamp toTimestampSafe(def dateStr) {
 def createSkillMatrix() {
 
     def skillMatrixList = parameters.skillMatrixList
-    def header = skillMatrixList.header
-
+    def headers = skillMatrixList.header
 
     def skillDocId = delegator.getNextSeqId("SkillMatricHeader")
 
-    Timestamp saveTs = toTimestampSafe(header.saveDate)
-
-    GenericValue headerGV = delegator.makeValue("SkillMatricHeader", [
-        skillDocId           : skillDocId,
-        reviewedOn           : header.review ?: "",
-        nextReviewOn         : header.nextreview ?: "",
-        updateNo             : saveTs,
-        preparedBy           : header.prepare ?: "",
-        reviewedBy           : header.prepareview ?: "",
-        approvedBy           : header.approve ?: "",
-        addtionalDetail      : "",
-        additionalPreviewer : "",
-        everyQuarter         :header.assement,
-    ])
+    Timestamp saveTs = toTimestampSafe(headers.saveDate)
+    template=""
+    headers.each{header -> 
+    template=header.templateId
+        GenericValue headerGV = delegator.makeValue("SkillMatricHeader", [
+            skillDocId           : skillDocId,
+            reviewedOn           : header.review ?: "",
+            nextReviewOn         : header.nextreview ?: "",
+            updateNo             : saveTs,
+            preparedBy           : header.prepare ?: "",
+            reviewedBy           : header.prepareview ?: "",
+            approvedBy           : header.approve ?: "",
+            addtionalDetail      : "",
+            additionalPreviewer : "",
+            everyQuarter         :header.assement,
+        ])
 
     delegator.create(headerGV)
-
+    }
     /* ================= EMPLOYEES ================= */
 
-    skillMatrixList.employees.each { emp ->
-
+    skillMatrixList.employees.each { emps ->
+        emps.each{ emp ->
+        logInfo("test" + emp)
         def emplId = delegator.getNextSeqId("SkillMatricEmployee")
 
         GenericValue empGV = delegator.makeValue("SkillMatricEmployee", [
@@ -97,19 +99,18 @@ def createSkillMatrix() {
         delegator.create(delegator.makeValue("SkillMatricDocAndEmployee", [
             docId      : delegator.getNextSeqId("SkillMatricDocAndEmployee"),
             skillDocId : skillDocId,
-            templateId : header.templateId,
+            templateId : template,
             emplId     : emplId
         ]))
-        emp.skills.each { s ->
-            s.each{m ->
-                 delegator.create(delegator.makeValue("EmployeeSkillRecord", [
-                skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
-                emplId       : emp.employeeId,
-                should       : m.should ?: "0",
-                actual       : m.actual ?: "0",
-                trainingPlan : m.trainingPlan ?: ""
-            ]))
-            }
+        emp.skills.each { m ->
+        delegator.create(delegator.makeValue("EmployeeSkillRecord", [
+            skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
+            emplId       : emplId,
+            should       : m.should ?: "0",
+            actual       : m.actual ?: "0",
+            trainingPlan : m.trainingPlan ?: ""
+        ]))
+        }
         }
     }
 }
@@ -129,5 +130,36 @@ if(templateId){
         topicDetails.add(topicsubDetails)
     }
     context.templateId=templateId
+    context.topicDetails=topicDetails
+}
+
+skillDocId=parameters.skillDocId
+if(skillDocId){
+    skillHeader=from('SkillMatricHeader').where("skillDocId",skillDocId).queryFirst()
+    context.header=skillHeader
+    logInfo("header" + skillHeader)
+    skillDocDetails=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryList()
+    skillDoctemp=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryFirst()
+    skillOutDetails=[]
+    skillDetails=[:]
+    skillDocDetails.each{data ->
+        employee=from("SkillMatricEmployee").where("emplId",data.emplId).queryFirst()
+        skillDetails.put("employe",employee)
+        employeeSkill=from("EmployeeSkillRecord").where("emplId",data.emplId).queryList()
+        skillDetails.put("skill",employeeSkill)
+        skillOutDetails.add(skillDetails)
+    }
+    context.skillOutDetails=skillOutDetails
+    topics=from("SkillMatricTopic").where('templateId',skillDoctemp.templateId).queryList()
+    logInfo("test" +skillDoctemp)
+    topicDetails=[]
+    topics.each{topic->
+        topicsubDetails=[:]
+        subtitle=from('SkillMatricSubTopic').where('skillTitleId',topic.skillTitleId).queryList()
+        topicsubDetails.put('Header',topic)
+        topicsubDetails.put('SubHeader',subtitle)
+        topicDetails.add(topicsubDetails)
+    }
+    logInfo("test" +skillOutDetails)
     context.topicDetails=topicDetails
 }
