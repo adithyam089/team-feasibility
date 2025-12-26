@@ -312,7 +312,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/turtleDoc.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/IRIS/turtle.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>

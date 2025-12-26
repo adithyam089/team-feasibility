@@ -105,7 +105,7 @@
     </entity>
     <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
-        <field name="docId" type="long-varchar" />
+        <field name="docId" type="id-long" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="approve" type="name" />
@@ -116,7 +116,7 @@
     </entity>
     <entity entity-name="RiskData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="id-long" />
         <field name="riskId" type="id" />
         <field name="description" type="name" />
         <field name="owner" type="url" />

@@ -1,90 +1,36 @@
 
-function openEditor(cell) {
-        currentCell = cell;
-        document.getElementById('editorTextarea').value = cell.innerText.trim();
-        const modal = document.getElementById('editorModal');
-        modal.classList.add('show');
-        setTimeout(() => {
-            document.getElementById('editorTextarea').focus();
-        }, 150);
-    }
-    function openTableEditor(cell) {
-        currentCell = cell;
-        console.log(cell)
-        document.getElementById('editorTable').value = cell.innerText.trim();
-        const modal = document.getElementById('editorModalTable');
-        modal.classList.add('show');
-        console.log(modal)
-        setTimeout(() => {
-            document.getElementById('editorTable').focus();
-        }, 150);
-    }
-
-    function closeEditor(save) {
-        const modal = document.getElementById('editorModal');
-        const text = document.getElementById('editorTextarea').value;
-        if (save && currentCell) {
-            currentCell.innerText = text;
-        }
-        modal.classList.remove('show');
-        setTimeout(() => {
-            modal.style.display = 'none';
-        }, 300); // match transition time
-    }
 document.addEventListener("DOMContentLoaded", () => {
-
-    let currentCell = null;
-
-  
-    document.getElementById('addrowButton').addEventListener('click',function addrRow(){
-        const dataTable = document.getElementById('editorTable')
-            const newRow = `
-        <tr>
-            <td  contenteditable="true" ></td>
-            <td  contenteditable="true" ></td>
-            <td  contenteditable="true" ></td>
-            <td  contenteditable="true" ></td>
-        </tr>
-    `;
-    dataTable.innerHTML += newRow;
-    });
-    
-        document.getElementById('cell-editable-table').addEventListener('click', function () {
-            console.log("working")    
-            const modal = document.getElementById('editorModalTable');
-                modal.style.display = 'flex';
-                openTableEditor(this);
-            });
-// Apply to each cell
-    document.querySelectorAll('.cell-editable').forEach(cell => {
-        cell.addEventListener('click', function () {
-            const modal = document.getElementById('editorModal');
-            modal.style.display = 'flex';
-            openEditor(this);
-        });
-    });
-    document.getElementById('editorModal').addEventListener('click', function (e) {
-        const editorBox = document.getElementById('editorBox');
-        if (!editorBox.contains(e.target)) {
-            closeEditor(true);
-        }
-    });
-     document.getElementById('editorModalTable').addEventListener('click', function (e) {
-        const editorBoxTable = document.getElementById('editorBoxTable');
-        if (!editorBoxTable.contains(e.target)) {
-            closeEditorTable(true);
-        }
-    });
-
         function updateFemaNumber(femano, rev) {
             let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
             return cleaned + "_R" + rev;
         }
+        function collectKpiTableData() {
+            const data = [];
+            const table = document.getElementById("editorTable");
+
+             let i=0;
+        for (let row of table.rows) {
+                let rowData = [];
+                if(i > 0){
+                // Loop through cells in each row
+                if(row.cells[0].textContent !=""){
+                for (let cell of row.cells) {
+
+                    rowData.push(cell.textContent.trim());
+                }
+                data.push(rowData);}}
+                i++;
+            }
+
+
+            return JSON.stringify(data);
+        }
+
         document.getElementById("SaveBtn").addEventListener("click", function () {
             const docId = document.getElementById("docId").value.trim();
-            const revision = document.getElementById("revision").value.trim();
-            const saveDate = document.getElementById("saveDate").value;
-            const prepareview = document.getElementById("previewer").value.trim();
+            const revision = document.getElementById("saveDate").value.trim();
+            const saveDate = document.getElementById("issueDate").value;
+            const prepareview = document.getElementById("reviewer").value.trim();
             const approve = document.getElementById("approver").value.trim();
             const prepare = document.getElementById("preparer").value;
             const data = [];
@@ -108,17 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (cell.querySelector("div.cell-editable")) return "editable";
                 return "text";
                 });
-                    rowData["supplier"] = cells[0].textContent.trim();
-                    rowData["input"] = cells[1].textContent.trim();
-                    rowData["resources"] = cells[2].textContent.trim();
-                    rowData["risk"] = cells[3].textContent.trim();
-                    rowData["content"] = cells[4].textContent.trim();
-                    rowData["personnel"] = cells[5].textContent.trim();
-                    rowData["oppurtunities"] = cells[6].textContent.trim();
-                    rowData["process"] = cells[7].textContent.trim();
-                    rowData["kpi"] = document.getElementById("kpiData").textContent.trim();
-                    rowData["output"] = cells[9].textContent.trim();
-                    rowData["customer"] = cells[10].textContent.trim();
+                    rowData["supplier"] = document.getElementById("supplier")?.value.trim() || "";
+                    rowData["input"] = document.getElementById("inputData")?.value.trim() || "";
+                    rowData["resources"] = document.getElementById("resources")?.value.trim() || "";
+                    rowData["risk"] = document.getElementById("risk")?.value.trim() || "";
+                    rowData["content"] = document.getElementById("content")?.value.trim() || "";
+                    rowData["personnel"] = document.getElementById("personnel")?.value.trim() || "";
+                    rowData["oppurtunities"] = document.getElementById("opportunities")?.value.trim() || "";
+                    rowData["process"] =  document.getElementById("process")?.value.trim() || "";
+                    rowData["kpi"] = collectKpiTableData();
+                    rowData["output"] = document.getElementById("outputData")?.value.trim() || "";
+                    rowData["customer"] = document.getElementById("customer")?.value.trim() || "";
                     data.push(rowData);
          
 
@@ -136,11 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log(docId)
             data.push(rowDataHeader);
             console.log(data)
-            if (docIdNew == docId) {
-                    alert("The Revision number needs to be changed");
-                    return;
-                }
-            const payload = JSON.stringify({ TurtleDetails : data });
+             const payload = JSON.stringify({ TurtleDetails : data });
                 document.getElementById("loadingOverlay").style.display = "flex";
 
                 // Prepare the XHR request
@@ -167,5 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
             
                 // Send the request
                 xhr.send(payload);
+           
         });
     })

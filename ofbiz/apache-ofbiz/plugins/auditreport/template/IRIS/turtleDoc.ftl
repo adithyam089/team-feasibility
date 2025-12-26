@@ -435,7 +435,7 @@ function closeEditorTable(save) {
         i++;
     }
         console.log(data)
-        document.getElementById("kpiData").textContent = JSON.stringify(data, null, 2);
+        document.getElementById("cell-editable-table").textContent = JSON.stringify(data, null, 2);
         renderKpiTable("cell-editable-table", data);
          console.log(document.getElementById("cell-editable-table").textContent)
        
