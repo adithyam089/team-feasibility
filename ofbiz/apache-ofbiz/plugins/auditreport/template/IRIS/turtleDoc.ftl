@@ -22,7 +22,7 @@ under the License.
     .container {
       border: 1px solid #000;
       padding: 20px;
-      max-width: 120rem;
+      width:95%;
       margin: auto;
       background: white;
     }
@@ -313,6 +313,7 @@ under the License.
   #editorTable  tr:hover {
       background: #f1f1f1;
     }
+    
 </style>
 
 <div class="container">
@@ -351,7 +352,7 @@ under the License.
                     <td contenteditable="true" class="cell-editable"></td>
                     <td contenteditable="true" class="cell-editable"></td>
                     <td contenteditable="true" class="cell-editable"></td>
-                    <td style="width:24rem;"><div class="cell-editable-table" id="cell-editable-table" style=" text-wrap:wrap" contenteditable="true"></div></td>
+                    <td style="width:24rem;"><div id="kpiData" style="display:none;"></div><div class="cell-editable-table" id="cell-editable-table" style=" text-wrap:wrap" contenteditable="true"></div></td>
                     <td contenteditable="true" class="cell-editable"></td>
                     <td contenteditable="true" class="cell-editable"></td>
                 </tr>
@@ -413,3 +414,82 @@ under the License.
     
   </div>
 </div>
+
+<script>
+function closeEditorTable(save) {
+        const modal = document.getElementById('editorModalTable');
+        const text = document.getElementById('editorTable').value;
+        let data = [];
+        const table = document.getElementById("editorTable");
+       let i=0;
+        for (let row of table.rows) {
+        let rowData = [];
+        if(i > 0){
+        // Loop through cells in each row
+        if(row.cells[0].textContent !=""){
+        for (let cell of row.cells) {
+
+            rowData.push(cell.textContent.trim());
+        }
+        data.push(rowData);}}
+        i++;
+    }
+        console.log(data)
+        document.getElementById("kpiData").textContent = JSON.stringify(data, null, 2);
+        renderKpiTable("cell-editable-table", data);
+         console.log(document.getElementById("cell-editable-table").textContent)
+       
+        modal.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+function renderKpiTable(containerId, data) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = ""; // clear old content
+
+  const table = document.createElement("table");
+  table.className = "kpi-table";
+  table.style.width = "100%";      // fill parent cell
+  table.style.maxWidth = "20rem";  // set max width
+  table.style.tableLayout = "fixed"; // fix column widths
+  table.style.borderCollapse = "collapse";
+
+  const headers = ["KPI / Objective", "Target", "Achieved", "Period"];
+  const thead = document.createElement("thead");
+  const trHead = document.createElement("tr");
+
+  headers.forEach(h => {
+    const th = document.createElement("th");
+    th.textContent = h;
+    th.style.border = "1px solid black";
+    th.style.padding = "6px";
+    th.style.wordWrap = "break-word"; // wrap text
+    th.style.whiteSpace = "normal";   // allow wrapping
+    trHead.appendChild(th);
+  });
+
+  thead.appendChild(trHead);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  data.forEach(row => {
+    const tr = document.createElement("tr");
+    row.forEach(cellVal => {
+      const td = document.createElement("td");
+      td.textContent = cellVal;
+      td.style.border = "1px solid black";
+      td.style.padding = "6px";
+      td.style.wordWrap = "break-word";
+      td.style.whiteSpace = "normal"; // wrap text
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
+</script>

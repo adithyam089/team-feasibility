@@ -1,3 +1,4 @@
+
 function openEditor(cell) {
         currentCell = cell;
         document.getElementById('editorTextarea').value = cell.innerText.trim();
@@ -47,33 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     dataTable.innerHTML += newRow;
     });
-    function closeEditorTable(save) {
-        const modal = document.getElementById('editorModalTable');
-        const text = document.getElementById('editorTable').value;
-        let data = [];
-        const table = document.getElementById("editorTable");
-       let i=0;
-        for (let row of table.rows) {
-        let rowData = [];
-        if(i > 0){
-        // Loop through cells in each row
-        if(row.cells[0].textContent !=""){
-        for (let cell of row.cells) {
-
-            rowData.push(cell.textContent.trim());
-        }
-        data.push(rowData);}}
-        i++;
-    }
-        console.log(data)
-        document.getElementById("cell-editable-table").textContent = JSON.stringify(data, null, 2);
-         console.log(document.getElementById("cell-editable-table").textContent)
-       
-        modal.classList.remove('show');
-        setTimeout(() => {
-            modal.style.display = 'none';
-        }, 300); // match transition time
-    }
+    
         document.getElementById('cell-editable-table').addEventListener('click', function () {
             console.log("working")    
             const modal = document.getElementById('editorModalTable');
@@ -141,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     rowData["personnel"] = cells[5].textContent.trim();
                     rowData["oppurtunities"] = cells[6].textContent.trim();
                     rowData["process"] = cells[7].textContent.trim();
-                    rowData["kpi"] = cells[8].textContent.trim();
+                    rowData["kpi"] = document.getElementById("kpiData").textContent.trim();
                     rowData["output"] = cells[9].textContent.trim();
                     rowData["customer"] = cells[10].textContent.trim();
                     data.push(rowData);
