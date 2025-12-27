@@ -1,7 +1,4 @@
-
-    
-   document.addEventListener("DOMContentLoaded", () => {
- 
+document.addEventListener("DOMContentLoaded", () => {
    console.log("It will work")
     const sideBoxLeft = document.getElementById("lg-sb-lf");
     const TopBoxLeft = document.getElementById("tp-lf");
@@ -24,12 +21,9 @@
     const kpi = document.getElementById("kpi");
     const output = document.getElementById("output");
     const customer = document.getElementById("customer");
-
-    
     function sideToside(box1,box2,start,end,arrow) {
       const rect1 = box1.getBoundingClientRect();
       const rect2 = box2.getBoundingClientRect();
-
       let x1, y1, x2, y2;
       if(start == "middle" && end == "middle"){
        x1 = rect1.right;
@@ -59,8 +53,6 @@
          x2 =  rect2.right ;
          y2 = rect2.top;
       }
-
-      
       const dx = x2 - x1;
       const dy = y2 - y1;
       const length = Math.sqrt(dx * dx + dy * dy) - 3;
@@ -71,7 +63,6 @@
       arrow.style.width = `${length}px`;
       arrow.style.transform = `rotate(${angle}deg)`;
     }
-   
     window.addEventListener('DOMContentLoaded', ()=>{
         sideToside(sideBoxLeft,box1,"middle",'middle',supplier)
         sideToside(box1,box2,"middle",'middle',input)
@@ -84,8 +75,6 @@
         sideToside(BottomBoxLeft,box2,"topcorner",'bottomcorner',work)
         sideToside(TopBoxRight,box2,"",'',personel)
     });
-
-   
  });
 
 

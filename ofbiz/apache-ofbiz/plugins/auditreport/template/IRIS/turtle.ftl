@@ -47,7 +47,7 @@
     border: none;
     padding: 8px 12px;
     border-radius: 8px;
-    //width: 9rem;
+    width: 19rem;
     font-size: 1.3rem;
     background: #f3f4f6;
     outline: none;
@@ -61,6 +61,7 @@
 
 /* single row, full width */
 .header-row {
+    justify-content: space-between;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -377,18 +378,17 @@ button:hover, .submit-btn:hover {
           <label>Doc No:</label>
           <input type="text" id="docId" >
         </div>
-        <div class="header-inline">
-          <div>
+        <div class="header-row">
+          
             <label>Date:</label>
-           
             <input type="date" id="issueDate" >
-          </div>
+          
         </div>
-        <div class="header-inline">
-          <div>
-            <label>Rev No</label>
+        <div class="header-row">
+          
+            <label>Rev No:</label>
             <input type="text"  id="saveDate" >
-          </div>
+          
         </div>
       </div>
   </header>
@@ -451,14 +451,6 @@ button:hover, .submit-btn:hover {
         </div>
         <div class="section-body">
             <textarea name="objectives" id="opportunities" ></textarea>
-        </div>
-    </div>
-    <div class="section-card">
-        <div class="section-title" onclick="toggleSection(this)">
-             Personnel
-        </div>
-        <div class="section-body">
-            <textarea name="objectives" id="personnel" ></textarea>
         </div>
     </div>
     <div class="section-card">

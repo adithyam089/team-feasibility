@@ -324,10 +324,11 @@
                 <actions>
                         <set field="titleProperty" value="create Turtle Doc"/>  
                         <set field="tabButtonItem" value="turtleDiagram"/>
-                        <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>                        <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtleOut.js" global="true"/>
+                        <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>                       
+                         <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtleOut.js" global="true"/>
                 </actions>
                 <widgets>
-                   <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                   <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                         <decorator-section name="body">
                             <container>
                                 <platform-specific>

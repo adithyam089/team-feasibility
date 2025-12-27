@@ -965,4 +965,15 @@
             <key-map field-name="skillTitleId" />
         </relation>
     </entity>
+    <entity entity-name="TurtleHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="long-varchar" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
+    </entity>
 </entitymodel>
