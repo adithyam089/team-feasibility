@@ -967,7 +967,7 @@
     </entity>
     <entity entity-name="TurtleHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
-        <field name="docId" type="value" />
+        <field name="docId" type="description" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="approve" type="name" />
@@ -977,8 +977,8 @@
         <prim-key field="docId" />
     </entity>
     <entity entity-name="TurtleEntityData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
-        <field name="genId" type="id" />
-        <field name="docId" type="value" />
+        <field name="genId" type="id-long" />
+        <field name="docId" type="description" />
         <field name="inputData" type="url" />
         <field name="resources" type="url" />
         <field name="risk" type="url" />

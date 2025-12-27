@@ -123,45 +123,63 @@ def createRiskRegister(){
     }
 }
 
-def createTurtleDoc(){
+def createTurtleDoc() {
+    // Get the list of TurtleDetails passed as parameters
     List<Map<String, Object>> partiesDetails = parameters.TurtleDetails
-        
-    logInfo('Uploaded file found; processing sub-content'+partiesDetails)
-    def docId=partiesDetails[-1].docId
-    Map<String,Object> newHeader =[
-        docId:partiesDetails[-1].docId,
-        revision:partiesDetails[-1].revision,
-        date:partiesDetails[-1].saveDate,
-        approve:partiesDetails[-1].approver ,
-        previewer:partiesDetails[-1].previewer,
-        prepared:partiesDetails[-1].preparer,
-        typeHeader:partiesDetails[-1].type,
+
+    if (!partiesDetails || partiesDetails.isEmpty()) {
+        return error("No TurtleDetails provided")
+    }
+
+    logInfo("Uploaded file found; processing sub-content: ${partiesDetails}")
+
+    // Use the last entry for header info
+    def headerData = partiesDetails[-1]
+    def docId = headerData.docId  // keep as String
+
+    // Prepare TurtleHeader entity
+    Map<String, Object> newHeader = [
+        docId: docId,
+        revision: headerData.revision,
+        date: headerData.saveDate,
+        approve: headerData.approver,
+        previewer: headerData.previewer,
+        prepared: headerData.preparer,
+        typeHeader: headerData.type
     ]
-    delegator.create("TurtleHeader",newHeader)
-    (0..<partiesDetails.size()-1).each{ i ->
+
+    // Create header
+    delegator.create("TurtleHeader", newHeader)
+
+    // Loop through all entries except the last one (header)
+    (0..<(partiesDetails.size() - 1)).each { i ->
         def parties = partiesDetails[i]
-   if (parties != null && parties instanceof Map) {
-                    def genId = delegator.getNextSeqId("TurtleData")
-                    Map<String, Object> newTable = [
-                        genId: genId,
-                        docId: partiesDetails[-1].docId,
-                        supplier: parties.supplier,
-                        customer: parties.customer,
-                        inputData:parties.input,
-                        resources: parties.resources,
-                        risk: parties.risk,
-                        content: parties.content,
-                        personnel:parties.personnel,
-                        oppurtunities: parties.oppurtunities,
-                        process: parties.process,
-                        kpi: parties.kpi,
-                        outputData:parties.output,
-                    ]
 
-                    delegator.create("TurtleEntityData", newTable)
+        if (parties != null && parties instanceof Map) {
+            // Generate numeric ID for TurtleEntityData
+            def genId = delegator.getNextSeqId("TurtleData")
 
-    }}
-    logInfo("Document No"+docId)
+            Map<String, Object> newTable = [
+                genId: genId,
+                docId: docId,  // reference to header
+                supplier: parties.supplier,
+                customer: parties.customer,
+                inputData: parties.input,
+                resources: parties.resources,
+                risk: parties.risk,
+                content: parties.content,
+                personnel: parties.personnel,
+                oppurtunities: parties.oppurtunities,
+                process: parties.process,
+                kpi: parties.kpi,
+                outputData: parties.output
+            ]
+
+            delegator.create("TurtleEntityData", newTable)
+        }
+    }
+
+    logInfo("Document created successfully: ${docId}")
     return success([docId: docId])
 }
 
