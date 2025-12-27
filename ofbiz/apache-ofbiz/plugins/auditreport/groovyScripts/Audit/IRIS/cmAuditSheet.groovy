@@ -245,7 +245,8 @@ if (parameters.formatNo && parameters.printDoc) {
     logInfo("test" + finalRows)
     context.cmAuditColumns   = columnSet as List
     context.cmAuditListDetail = finalRows
-
+    context.pageLayoutWidth=columnSet.size() + 10 +"in";
+    logInfo("width" + context.pageLayoutWidth)
     logInfo("CM Audit loaded. Rows=${finalRows.size()}, Cols=${columnSet.size()}")
 }
 
@@ -338,7 +339,9 @@ if (parameters.formatNo && parameters.printDocument) {
 
     context.cmAuditColumns    = columnSet as List
     context.cmAuditListDetail = rows
-
+     context.pageLayoutWidth=columnSet.size() +6 +"in";
+    logInfo("width" + context.pageLayoutWidth)
+    logInfo("CM Audit loaded. Rows=${rows.size()}, Cols=${columnSet.size()}")
     logInfo("CM Audit loaded. Rows=${rows.size()}, Cols=${columnSet.size()}")
 }
 

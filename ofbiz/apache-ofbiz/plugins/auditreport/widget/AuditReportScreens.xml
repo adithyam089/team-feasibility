@@ -962,7 +962,8 @@
                 <set field="titleProperty" value="View Change Request"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"/>
-                
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/cmAudit.js" global="true"/>
+
             </actions>
             <widgets>
                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
@@ -979,12 +980,18 @@
     <screen name="printCmAuditSheet">
         <section>
                 <actions>
-                    <set field="qsp" value="qps"/>
-                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                    <set field="pageLayoutName" value="simple-landscape"/>
+                    <set field="logoImageUrl" value="/helveticus/images/companyLogo.png"/>
+                    <set field="test" value="ender"/>
+                    <set field="topMargin" value="0in"/>
+                    <set field="leftMargin" value="0.6in"/>
                     <script location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"/>
+                    <set field="headerFontSize" value="19pt" type="String"/>
+                    <set field="footerFontSize" value="17pt" type="String"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
                 </actions>
                 <widgets>
-                    <decorator-screen name="FoReportDecorator" location="component://common/widget/CommonScreens.xml">
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
                         <decorator-section name="body">
                             <container>
                                 <platform-specific>

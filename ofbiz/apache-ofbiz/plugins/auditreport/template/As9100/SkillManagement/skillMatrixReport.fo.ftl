@@ -1,5 +1,11 @@
 <#escape x as x?xml>
 <fo:table table-layout="fixed" width="100%" >
+<fo:table-column column-width="7%"/>
+<fo:table-column column-width="7%"/>
+<fo:table-column column-width="20%"/>
+<fo:table-column column-width="20%"/>
+<fo:table-column column-width="20%"/>
+<fo:table-column column-width="13%"/>
     <fo:table-body>
         <fo:table-row>
           <fo:table-cell border="1pt solid black">
@@ -9,7 +15,7 @@
               </#if>
             </fo:block> 
           </fo:table-cell>
-          <fo:table-cell border="1pt solid black">
+          <fo:table-cell border="1pt solid black" text-align="center" vertical-align="bottom">
             <fo:block>
               Department
             </fo:block> 
