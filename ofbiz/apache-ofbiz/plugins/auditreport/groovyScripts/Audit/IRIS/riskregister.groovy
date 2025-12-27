@@ -158,7 +158,7 @@ def createTurtleDoc(){
                         outputData:parties.output,
                     ]
 
-                    delegator.create("TurtleData", newTable)
+                    delegator.create("TurtleEntityData", newTable)
 
     }}
     logInfo("Document No"+docId)
@@ -254,12 +254,12 @@ if(parameters.docId && parameters.create){
 }
 logInfo("Work for Turtle")
 if(parameters.docId && parameters.turtle){
-   fematitle=from( 'RiskHeader').where('docId',parameters.docId).queryOne()
+   fematitle=from( 'TurtleHeader').where('docId',parameters.docId).queryOne()
     context.date=fematitle.date
     logInfo("Work for Turtle")
     logInfo("dt"+ context.date)
     context.ramsOutputTitle=fematitle
-    femaDetail=from('TurtleData').where('docId',parameters.docId).queryList()
+    femaDetail=from('TurtleEntityData').where('docId',parameters.docId).queryList()
     context.ramsOutputDetails=femaDetail
     context.printdoc=fematitle.date 
 }
