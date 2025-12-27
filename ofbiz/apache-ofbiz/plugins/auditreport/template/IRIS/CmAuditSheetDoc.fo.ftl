@@ -19,7 +19,7 @@
                             font-size="13pt" padding-bottom="4pt" padding-top="6pt"
                             font-weight="bold"  
                             letter-spacing="0.5pt" font-family="Helvetica">
-                            Configuration Management Audit Sheet
+                            Configuration Management Audit
                         </fo:block>
                 </fo:table-cell>
                 <fo:table-cell border="1pt solid black">
