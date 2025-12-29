@@ -305,7 +305,21 @@ td input{
             <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.position}</div></td>
             <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
             <#list data.skill as i> 
-              <td style="border-right:3px solid black;">${i.trainingPlan}</td>
+              <#if "0" == i.trainingPlan>
+                <td style="border-right:3px solid black;">
+              <#elseif '1' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:Red;color:white;">H1
+              <#elseif '2' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:yello;color:white;">H1
+              <#elseif '3' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:green;color:white;">H1
+              <#elseif '4' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:Red;color:white;">H2
+              <#elseif '5' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:yellow;color:white;">H2
+              <#elseif '6' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:green;color:white;">H2
+              </#if></td>
         </#list>
         </tr>
         </#list>

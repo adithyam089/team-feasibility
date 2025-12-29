@@ -1528,7 +1528,7 @@
     <section>
         <actions>
             <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/SkillMatrixSearch.groovy"/>
-            <set field="titleProperty" value="INTERNAL AUDIT NC REPORT"/>
+            <set field="titleProperty" value="Skill Matrix"/>
             <set field="tabButtonItem" value="qps"/>
         </actions>
 
@@ -1538,15 +1538,22 @@
                 <decorator-section name="body">
                     
                     <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-
+                        
                        <decorator-section name="menu-bar">
+                            
+                        </decorator-section>
+                        <decorator-section name="menu-bar">
+                            <container style="button-bar">
+                                <link target="CreateSKillTemplate" 
+                                      text="Create Skill Matrix Template" 
+                                      style="buttontext create"/>
+                            </container>
                             <container style="button-bar">
                                 <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/createTemplateForm.ftl"/></html>
                                 </platform-specific>                                   
                             </container>
                         </decorator-section>
-
                         <decorator-section name="search-options">
                             <include-form name="findSkillMatrix" location="component://AuditReport/widget/AuditReportForms.xml"/>
                         </decorator-section>

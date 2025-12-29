@@ -109,8 +109,9 @@
 <fo:table table-layout="fixed" width="100%" border-collapse="collapse" space-after="10pt">
 
     <!-- ===== COLUMNS ===== -->
+    <fo:table-column column-width="0.4in"/> 
     <fo:table-column column-width="1.367in"/>   <!-- Part No -->
-    <fo:table-column column-width="2.5in"/>   <!-- Description -->
+    <fo:table-column column-width="2.1in"/>   <!-- Description -->
     <#list cmAuditColumns as col>
         <fo:table-column column-width="${(100 / (cmAuditColumns?size + 2))}%"/>
     </#list>
@@ -118,6 +119,9 @@
     <!-- ===== HEADER ===== -->
     <fo:table-header>
         <fo:table-row font-weight="bold">
+            <fo:table-cell border="1pt solid black" padding="4pt">
+                <fo:block>S.No</fo:block>
+            </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt">
                 <fo:block>Part No</fo:block>
             </fo:table-cell>
@@ -135,8 +139,13 @@
 
     <!-- ===== BODY ===== -->
     <fo:table-body>
+    <#assign n=1>
         <#list cmAuditListDetail as row>
             <fo:table-row>
+                <fo:table-cell border="1pt solid black" padding="4pt">
+                    <fo:block>${n}</fo:block>
+                    <#assign n=n+1>
+                </fo:table-cell>
                 <fo:table-cell border="1pt solid black" padding="4pt">
                     <fo:block>${row.partNo!""}</fo:block>
                 </fo:table-cell>

@@ -114,6 +114,16 @@ def createSkillMatrix() {
         }
     }
 }
+String numberToAlpha(int num) {
+    String result = ""
+    while (num > 0) {
+        num--
+        int letterCode = ((int) 'A') + (num % 26)
+        result = ((char) letterCode).toString() + result
+        num = num / 26
+    }
+    return result
+}
 
 
 templateId=parameters.templateId
@@ -137,7 +147,6 @@ skillDocId=parameters.skillDocId
 if(skillDocId){
     skillHeader=from('SkillMatricHeader').where("skillDocId",skillDocId).queryFirst()
     context.header=skillHeader
-    logInfo("header" + skillHeader)
     skillDocDetails=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryList()
     skillDoctemp=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryFirst()
     skillOutDetails=[]
@@ -149,17 +158,22 @@ if(skillDocId){
         skillDetails.put("skill",employeeSkill)
         skillOutDetails.add(skillDetails)
     }
+    lenghtDetect = 0;
+    letter=1;
     context.skillOutDetails=skillOutDetails
     topics=from("SkillMatricTopic").where('templateId',skillDoctemp.templateId).queryList()
-    logInfo("test" +skillDoctemp)
     topicDetails=[]
     topics.each{topic->
         topicsubDetails=[:]
         subtitle=from('SkillMatricSubTopic').where('skillTitleId',topic.skillTitleId).queryList()
+        topicsubDetails.put('letter',numberToAlpha(letter))
         topicsubDetails.put('Header',topic)
         topicsubDetails.put('SubHeader',subtitle)
+        lenghtDetect=lenghtDetect+subtitle.size()
         topicDetails.add(topicsubDetails)
+        letter++
     }
-    logInfo("test" +skillOutDetails)
     context.topicDetails=topicDetails
+    logInfo("lenghtDetect" + lenghtDetect)
+    context.pageLayoutWidth=lenghtDetect - 1.7 + "in";
 }

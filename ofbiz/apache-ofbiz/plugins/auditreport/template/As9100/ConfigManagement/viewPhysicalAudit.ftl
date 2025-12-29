@@ -191,9 +191,11 @@ td .cell-editable:focus {
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Formate Number</label><input type="text" id="formateId" value="${physicalauditCheckListHeader.docId}" readOnly></div>
-          <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision" value="${physicalauditCheckListHeader.revision}" readOnly></div> 
-          <div class="form-group"><label>Date</label><input type="date" id="date" value="${physicalauditCheckListHeader.date}" readOnly></div>          
+          <div class="form-group"><label>Formate Number</label><input type="text" id="formateId" value="${physicalauditCheckListHeader.docId}"></div>
+          <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision" value="${physicalauditCheckListHeader.revision}"></div> 
+          <div class="form-group"><label>Date</label><input type="date" id="date" value="${physicalauditCheckListHeader.date}"></div>  
+          <input type="hidden" id="genId" value="${physicalauditCheckListHeader.genId}">
+        
         </div>
       </section>
       <#if physicalauditCheckListData.versionControl?has_content>
@@ -217,9 +219,13 @@ td .cell-editable:focus {
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                                <select>
-                                    <option value="${data.remarks}" >${data.status}</option>
-                                </select>
+                               <select>
+    <option value="">-- Select --</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+</select>
+
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -254,9 +260,13 @@ td .cell-editable:focus {
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                                <select>
-                                    <option value="${data.remarks}" >${data.status}</option>
-                                </select>
+                               <select>
+    <option value="">-- Select --</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+</select>
+
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -291,9 +301,13 @@ td .cell-editable:focus {
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                                <select>
-                                    <option value="${data.remarks}" >${data.status}</option>
-                                </select>
+                               <select>
+    <option value="">-- Select --</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+</select>
+
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -328,9 +342,13 @@ td .cell-editable:focus {
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                                <select>
-                                    <option value="${data.remarks}" >${data.status}</option>
-                                </select>
+                               <select>
+    <option value="">-- Select --</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+</select>
+
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -365,9 +383,13 @@ td .cell-editable:focus {
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                                <select>
-                                    <option value="${data.remarks}" >${data.status}</option>
-                                </select>
+                             <select>
+    <option value="">-- Select --</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+</select>
+
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -443,23 +465,32 @@ for (let j = 0; j < addButton.length; j++) {
 }
 document.getElementById("submitbtn").addEventListener('click',(event) =>{
     event.preventDefault();
+
     const result = {
-        document:[],
+        document: [],
         versionControl: [],
         baseline: [],
         configurationStatusReporting: [],
         labelling: [],
         release: []
     };
-    const formateId= document.getElementById("formateId").value;
-    const revision= document.getElementById("revision").value;
-    const date= document.getElementById("date").value;
-    const sections = document.querySelectorAll("section.card");
+
+    const formateId = document.getElementById("formateId").value;
+    const revision  = document.getElementById("revision").value;
+    const date      = document.getElementById("date").value;
+    const genId     = document.getElementById("genId").value; // ✅ READ GENID
+
+    console.log(" Sending genId:", genId); // ✅ FRONTEND LOG
+
     result.document.push({
-                formateId: formateId,
-                revision: revision,
-                date: date
-            });
+        genId: genId,          // ✅ SEND GENID
+        formateId: formateId,
+        revision: revision,
+        date: date
+    });
+
+    const sections = document.querySelectorAll("section.card");
+
     sections.forEach(section => {
         const title = section.querySelector(".card-title").innerText.trim();
         const rows = section.querySelectorAll("tbody tr");
@@ -478,31 +509,62 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
             const description = row.querySelector("td:nth-child(1) div").innerText.trim();
             const status = row.querySelector("td:nth-child(2) select").value.trim();
             const remarks = row.querySelector("td:nth-child(3) div").innerText.trim();
-            if (description === "" || remarks === ""||  status === "") {
-                return;
-            }
-            targetArray.push({
-                description: description,
-                status: status,
-                remarks: remarks
-            });
+
+            if (!description || !status || !remarks) return;
+
+            targetArray.push({ description, status, remarks });
         });
     });
-     const payload = JSON.stringify({ PhysicalAuditCheck : result });
-                const xhr = new XMLHttpRequest();
-                xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
-                xhr.setRequestHeader("Content-Type", "application/json");
-                setTimeout
-                xhr.onreadystatechange = function () {
-                    if (xhr.status === 200) {
-                        console.log("Success:", xhr.responseText);
-                        alert("Data Stored successfully.");
-                    } else {
-                        console.error("Error:", xhr.status, xhr.statusText);
-                        alert("Failed to submit data.");
-                    }
-                    }
-          
-                xhr.send(payload);
-})
+
+    const payload = JSON.stringify({ PhysicalAuditCheck: result });
+
+    console.log("Final Payload:", payload); // ✅ FULL PAYLOAD LOG
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            console.log("Backend Response:", xhr.responseText); // ✅ RESPONSE LOG
+            if (xhr.status === 200) {
+                alert("Data Stored successfully.");
+            } else {
+                alert("Failed to submit data.");
+            }
+        }
+    };
+
+    xhr.send(payload);
+});
+
+document.querySelectorAll("select").forEach(sel => {
+    sel.disabled = true;
+});
+
+document.getElementById("editBtn").addEventListener("click", function () {
+
+    // Enable editable text fields
+    document.querySelectorAll(".cell-editable").forEach(el => {
+        el.contentEditable = "true";
+        el.style.background = "#fff";
+        el.style.border = "1px solid #ccc";
+    });
+
+    // Enable all selects
+    document.querySelectorAll("select").forEach(sel => {
+        sel.disabled = false;
+    });
+
+    // Show Add Row buttons
+    document.querySelectorAll(".addRowBtn").forEach(btn => {
+        btn.style.display = "inline-block";
+    });
+
+    // Show Submit button
+    document.getElementById("submitbtn").style.display = "inline-block";
+
+    // Hide Edit button
+    this.style.display = "none";
+});
 </script>

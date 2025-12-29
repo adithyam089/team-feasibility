@@ -249,19 +249,12 @@ under the License.
     color: #0c2d7c;
   }
 .rotate {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  
 height: 19rem;
-  /* ✅ allow wrap to next line */
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-
-  /* visual control */
-  max-height: 120px;      /* controls when next line starts */
+ 
+  width:100%;
   text-align: center;
   font-size: 12px;
-  line-height: 1.2;
   padding: 6px 4px;
 }
 td input{
@@ -274,6 +267,60 @@ td input{
       padding: 1rem;
       border-bottom: 1px dashed black;
     }
+
+    /* ===== Legend Styles ===== */
+.legend-box {
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  min-width: 60%;
+}
+
+.legend-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #0c2d7c;
+}
+
+.legend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.legend-table td {
+  padding: 6px 8px;
+  text-align:left;
+}
+
+/* Skill Levels */
+.lvl {
+  width: 34px;
+  text-align: center;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 4px;
+}
+.lvl-0 { background:#b71c1c; }
+.lvl-1 { background:#e53935; }
+.lvl-2 { background:#fbc02d; color:#000; }
+.lvl-3 { background:#43a047; }
+.lvl-4 { background:#1b5e20; }
+
+/* Training Status */
+.status {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 4px;
+  color: #fff;
+}
+.trained { background:#2e7d32; }
+.planned { background:#f9a825; color:#000; }
+.na { background:#757575; }
+
   </style>
 
 
@@ -290,7 +337,37 @@ td input{
         <option value="Half Yearly">Half Yearly</option></select></div>
       </div>
   </header>
-    
+  <!-- ===== Skill Matrix Legends ===== -->
+<div style="display:flex; gap:24px; margin:20px 0;">
+
+  <!-- Skill Level Legend -->
+  <div class="legend-box">
+    <h4>Skill Level</h4>
+    <table class="legend-table">
+      <tr><td class="lvl lvl-0">0</td><td>Not Applicable</td></tr>
+      <tr><td class="lvl lvl-1">1</td><td>The Employee has a basic knowledge can do the task independently (Basic level)</td></tr>
+      <tr><td class="lvl lvl-2">2</td><td>The Employee has the skill for independent task completion and quality that go beyond the basic(Advance level)</td></tr>
+      <tr><td class="lvl lvl-3">3</td><td>The Employee has the skill for independent and qualitative task(Expert)</td></tr>
+      <tr><td class="lvl lvl-4">4</td><td>The Employee has the skill for independent and qualitative task completion and may initiate optimization approaches,sources of error fix and work out solutions(specialist)</td></tr>
+    </table>
+  </div>
+
+  <!-- Training Status Legend -->
+  <div class="legend-box">
+    <h4>Training Status</h4>
+    <table class="legend-table">
+      <tr><td class="status lvl-0">H1</td><td>Training Identified &mdash; First Half</td></tr>
+      <tr><td class="status planned">H1</td><td>Training Planned &mdash; First Half</td></tr>
+      <tr><td class="status trained">H1</td><td>Training Completed &mdash; First Half</td></tr>
+      <tr><td class="status lvl-0">H2</td><td>Training Identified &mdash; Second Half</td></tr>
+      <tr><td class="status trained">H2</td><td>Training Planned &mdash; Second Half</td></tr>
+      <tr><td class="status planned">H2</td><td>Training Completed &mdash; Second Half</td></tr>
+    </table>
+  </div>
+
+</div>
+<!-- ===== End Legends ===== -->
+
   <div class="scroll-wrapper">
     <table>
       <thead>
@@ -319,9 +396,9 @@ td input{
             <#assign totalSubHeaders = totalSubHeaders + (item.SubHeader?size)>
         </#list>
       <tbody>
-        <tr style="border:3px solid black;border-bottom:0px;">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">EmployeeId</div></td>
-            <td style="border-right:3px solid black;" rowspan="3"><div  ><select>
+        <tr style="border:1px solid black;border-bottom:0px;">
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">EmployeeId</div></td>
+            <td style="border-right:1px solid black;" rowspan="3"><div  ><select>
             <option value="Marketing">Marketing</option>
             <option value="NPD">NPD</option>
             <option value="PDC">PDC</option>
@@ -334,9 +411,9 @@ td input{
             <option value="QC">QC</option>
             <option value="Subcontract">Subcontract</option>
             </select></div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Should</div></td>
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Should</div></td>
         <#list 0..totalSubHeaders-1 as i> 
-             <td style="border-right:3px solid black;"><select>
+             <td style="border-right:1px solid black;"><select>
              <option value="0">0</option>
              <option value="1">1</option>
              <option value="2">2</option>
@@ -345,11 +422,11 @@ td input{
              </select></td>
         </#list>
         </tr>
-        <tr style="border-left:3px solid black;border-right:3px solid black">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Employee Name</div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Actual</div></td>
+        <tr style="border-left:1px solid black;border-right:1px solid black">
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Employee Name</div></td>
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Actual</div></td>
         <#list 0..totalSubHeaders-1 as i> 
-              <td style="border-right:3px solid black;"><select>
+              <td style="border-right:1px solid black;"><select>
               <option value="0">0</option>
              <option value="1">1</option>
              <option value="2">2</option>
@@ -358,16 +435,18 @@ td input{
              </select></td>
         </#list>
         </tr>
-        <tr style="border:3px solid black;border-top:0px;">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Desigination</div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
+        <tr style="border:1px solid black;border-top:0px;">
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Desigination</div></td>
+            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
             <#list 0..totalSubHeaders-1 as i> 
-                 <td style="border-right:3px solid black;"><select>
-                 <option value="0">0</option>
-             <option value="1">1</option>
-             <option value="2">2</option>
-             <option value="3">3</option>
-             <option value="4">4</option>
+                 <td style="border-right:1px solid black;"><select>
+                  <option value="0"></option>
+                  <option value="1" style="background-color:red;">H1</option>
+                  <option value="2" style="background-color:yellow;">H1</option>
+                  <option value="3" style="background-color:green;">H1</option>
+                  <option value="4" style="background-color:red;">H2</option>
+                  <option value="5" style="background-color:yellow;">H2</option>
+                  <option value="6" style="background-color:green;">H2</option>
              </select></td>
             </#list>
         </tr>
@@ -444,20 +523,20 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
 
     /* Outer border logic */
     if (rowType === "top") {
-      td.style.borderTop = "3px solid black";
-      td.style.borderLeft = "3px solid black";
-      td.style.borderRight = "3px solid black";
+      td.style.borderTop = "1px solid black";
+      td.style.borderLeft = "1px solid black";
+      td.style.borderRight = "1px solid black";
     }
 
     if (rowType === "middle") {
-      td.style.borderLeft = "3px solid black";
-      td.style.borderRight = "3px solid black";
+      td.style.borderLeft = "1px solid black";
+      td.style.borderRight = "1px solid black";
     }
 
     if (rowType === "bottom") {
-      td.style.borderBottom = "3px solid black";
-      td.style.borderLeft = "3px solid black";
-      td.style.borderRight = "3px solid black";
+      td.style.borderBottom = "1px solid black";
+      td.style.borderLeft = "1px solid black";
+      td.style.borderRight = "1px solid black";
     }
 
     const div = document.createElement("div");
@@ -473,7 +552,7 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
      const td = document.createElement("td");
      td.rowSpan=3;
      
-      td.style.border = "3px solid black";
+      td.style.border = "1px solid black";
     
 
     const select = document.createElement("select");
@@ -499,19 +578,39 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
     const td = document.createElement("td");
 
     if (rowType === "top") {
-      td.style.borderTop = "3px solid black";
+      td.style.borderTop = "1px solid black";
     }
     if (rowType === "bottom") {
-      td.style.borderBottom = "3px solid black";
+      td.style.borderBottom = "1px solid black";
     }
-    td.style.borderLeft = "3px solid black";
-    td.style.borderRight = "3px solid black";
+    td.style.borderLeft = "1px solid black";
+    td.style.borderRight = "1px solid black";
 
     const select = document.createElement("select");
-    [0,1, 2, 3, 4].forEach(v => {
+    [0,1, 2, 3, 4,5,6].forEach(v => {
       const opt = document.createElement("option");
-      opt.value = v;
-      opt.textContent = v;
+      if(1 == v) {
+        opt.style.background='red';
+        opt.textContent = 'H1';
+      } else if (2 == v) {
+        opt.style.background='yellow';
+        opt.textContent = 'H1';
+      } else if (3 == v) {
+        opt.style.background='green';
+        opt.textContent = 'H1';
+      } else if (4 == v) {
+        opt.style.background='red';
+        opt.textContent = 'H2';
+      } else if (5 == v) {
+        opt.style.background='yellow';
+        opt.textContent = 'H2';
+      } else if (6 == v) {
+        opt.style.background='green';
+        opt.textContent = 'H2';
+      } else {
+        opt.value = v;
+        opt.textContent = v;
+      }
       select.appendChild(opt);
     });
 
