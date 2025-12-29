@@ -335,6 +335,7 @@ td input{
         <div>Assessment Period : <select  id="assement">
         <option value="Every quarter">Every quarter</option>
         <option value="Half Yearly">Half Yearly</option></select></div>
+        <div style="margin-top:1rem;">Department: <input type="text" id="department" /></div>
       </div>
   </header>
   <!-- ===== Skill Matrix Legends ===== -->
@@ -369,7 +370,7 @@ td input{
 <!-- ===== End Legends ===== -->
 
   <div class="scroll-wrapper">
-    <table>
+    <table id="skillTable">
       <thead>
         <tr>
             <th style="width:15rem">Staff</th>
@@ -653,7 +654,7 @@ document.getElementById('editorModal').addEventListener('click', function (e) {
 });
 
 document.getElementById("addRowBtn").addEventListener("click", function () {
-  const tbody = document.querySelector("table tbody");
+  const tbody = document.querySelector("#skillTable tbody");
 
 tbody.appendChild(createSkillRow("EmployeeId", "Should", "top" ,"Y"));
 tbody.appendChild(createSkillRow("Employee Name", "Actual", "middle","N"));
@@ -665,6 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
   const review = document.getElementById("docId").value.trim();
+  department=document.getElementById("department").value.trim();
 const nextreview = document.getElementById("revision").value.trim();
 const saveDate = document.getElementById("saveDate").value;
 const prepareview = document.getElementById("previewer").value.trim();
@@ -672,12 +674,13 @@ const approve = document.getElementById("approver").value.trim();
 const prepare = document.getElementById("preparer").value.trim();
 const templateId = document.getElementById("templateId").innerText.trim();
 const assement = document.getElementById("assement").value.trim();
-const rows = document.querySelectorAll("table tbody tr");
+const rows = document.querySelectorAll("#skillTable tbody tr");
 const skillTitles = getSkillTitles();
 console.log(templateId)
 /* 🔹 Header (Title) */
 const header = {
   templateId,
+  department,
   review,
   nextreview,
   saveDate,
@@ -694,7 +697,7 @@ for (let i = 0; i < rows.length; i += 3) {
   const shouldRow = rows[i];
   const actualRow = rows[i + 1];
   const trainingRow = rows[i + 2];
-
+  console.log(shouldRow)
   if (!shouldRow || !actualRow || !trainingRow) continue;
   const employee = {
   employeeId: shouldRow.cells[0].innerText.trim(),

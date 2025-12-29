@@ -66,6 +66,7 @@ def createSkillMatrix() {
     template=header.templateId
         GenericValue headerGV = delegator.makeValue("SkillMatricHeader", [
             skillDocId           : skillDocId,
+            department           : header.department ?: "",
             reviewedOn           : header.review ?: "",
             nextReviewOn         : header.nextreview ?: "",
             updateNo             : saveTs,

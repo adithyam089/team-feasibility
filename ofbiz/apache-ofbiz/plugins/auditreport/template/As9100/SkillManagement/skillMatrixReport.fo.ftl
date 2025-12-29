@@ -538,8 +538,24 @@
   </fo:table-cell>
 
   <#list data.skill as i>
-    <fo:table-cell border="1pt solid black" text-align="center" padding="5pt">
-      <fo:block>${i.trainingPlan}</fo:block>
+    <fo:table-cell border="1pt solid black" text-align="center">
+              <#if "0" == i.trainingPlan>
+                <fo:block padding="5pt">0</fo:block>
+              <#elseif '1' == i.trainingPlan>
+                <fo:block background-color="red" color="white" padding="5pt">H1</fo:block>
+              <#elseif '2' == i.trainingPlan>
+                <fo:block background-color="yellow" color="black" padding="5pt">H1</fo:block>
+              <#elseif '3' == i.trainingPlan>
+                <fo:block background-color="green" color="white" padding="5pt">H1</fo:block>
+              <#elseif '4' == i.trainingPlan>
+                <fo:block background-color="red" color="white" padding="5pt">H2</fo:block>
+              <#elseif '5' == i.trainingPlan>
+                <fo:block background-color="yellow" color="black" padding="5pt">H2</fo:block>
+              <#elseif '6' == i.trainingPlan>
+                <fo:block background-color="green" color="white" padding="5pt">H2</fo:block>
+                <#else>
+                <fo:block padding="5pt">0</fo:block>
+              </#if>
     </fo:table-cell>
   </#list>
 </fo:table-row>

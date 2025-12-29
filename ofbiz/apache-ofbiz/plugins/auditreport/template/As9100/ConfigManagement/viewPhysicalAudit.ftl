@@ -57,6 +57,7 @@
     font-size: 14px;
     border: 1px solid #aaa;
     border-radius: 4px;
+    color:black;
     background-color: #fff;
     }
 
@@ -220,7 +221,7 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                                <select>
-    <option value="">-- Select --</option>
+                             
     <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
     <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
     <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
@@ -256,12 +257,11 @@ td .cell-editable:focus {
                     </tr>
                     </thead>
                     <tbody>
-                        <#list physicalauditCheckListData.versionControl as data>
+                        <#list physicalauditCheckListData.baseline as data>
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                                <select>
-    <option value="">-- Select --</option>
     <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
     <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
     <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
@@ -297,12 +297,11 @@ td .cell-editable:focus {
                     </tr>
                     </thead>
                     <tbody>
-                        <#list physicalauditCheckListData.versionControl as data>
+                        <#list physicalauditCheckListData.configurationStatusReporting as data>
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                                <select>
-    <option value="">-- Select --</option>
     <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
     <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
     <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
@@ -338,17 +337,15 @@ td .cell-editable:focus {
                     </tr>
                     </thead>
                     <tbody>
-                        <#list physicalauditCheckListData.versionControl as data>
+                        <#list physicalauditCheckListData.labelling as data>
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                               <select>
-    <option value="">-- Select --</option>
-    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
-    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
-    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
-</select>
-
+                             <select>
+                                <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+                                <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+                                <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+                            </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
                         </tr>
@@ -379,13 +376,12 @@ td .cell-editable:focus {
                     </tr>
                     </thead>
                     <tbody>
-                        <#list physicalauditCheckListData.versionControl as data>
+                        <#list physicalauditCheckListData.release as data>
                         <tr>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                              <select>
-    <option value="">-- Select --</option>
-    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+    <option value="YES" <#if data.status == "YES">selected</#if>>Yes</option>
     <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
     <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
 </select>
@@ -404,7 +400,7 @@ td .cell-editable:focus {
         </section>
       </#if>
       <div class="form-actions">
-      <button ><a style="color:white; font-size:1.2rem;" href="PhysicalAuditCheckListReport?printDocPhysical=done&genId=${physicalauditCheckListHeader.genId}">Print Document</a></button>
+      <button id="printBtn"><a style="color:white; font-size:1.2rem;" href="PhysicalAuditCheckListReport?printDocPhysical=done&genId=${physicalauditCheckListHeader.genId}">Print Document</a></button>
         <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
        <button style="display:none" id="submitbtn">Submit</button>
       </div>
@@ -463,34 +459,36 @@ for (let j = 0; j < addButton.length; j++) {
         tbody.appendChild(newRow);
     });
 }
+function updateFemaNumber(femano, rev) {
+            let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
+            return cleaned + "_R" + rev;
+        }
 document.getElementById("submitbtn").addEventListener('click',(event) =>{
-    event.preventDefault();
 
+event.preventDefault();
     const result = {
-        document: [],
+        document:{},
         versionControl: [],
         baseline: [],
         configurationStatusReporting: [],
         labelling: [],
         release: []
     };
-
-    const formateId = document.getElementById("formateId").value;
-    const revision  = document.getElementById("revision").value;
-    const date      = document.getElementById("date").value;
-    const genId     = document.getElementById("genId").value; // ✅ READ GENID
-
-    console.log(" Sending genId:", genId); // ✅ FRONTEND LOG
-
-    result.document.push({
-        genId: genId,          // ✅ SEND GENID
-        formateId: formateId,
-        revision: revision,
-        date: date
-    });
-
+    const formateId= document.getElementById("formateId").value;
+    const revision= document.getElementById("revision").value;
+    const date= document.getElementById("date").value;
     const sections = document.querySelectorAll("section.card");
-
+    docIdNew=updateFemaNumber(formateId, revision);
+    console.log(docIdNew)
+    if(formateId == docIdNew){
+        alert("The Revesion Number need to change")
+        return
+    }
+    result.document={
+                formateId: docIdNew,
+                revision: revision,
+                date: date
+            };
     sections.forEach(section => {
         const title = section.querySelector(".card-title").innerText.trim();
         const rows = section.querySelectorAll("tbody tr");
@@ -509,33 +507,35 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
             const description = row.querySelector("td:nth-child(1) div").innerText.trim();
             const status = row.querySelector("td:nth-child(2) select").value.trim();
             const remarks = row.querySelector("td:nth-child(3) div").innerText.trim();
-
-            if (!description || !status || !remarks) return;
-
-            targetArray.push({ description, status, remarks });
+            if (description === "" || remarks === ""||  status === "") {
+                return;
+            }
+            targetArray.push({
+                description: description,
+                status: status,
+                remarks: remarks
+            });
         });
     });
+    console.log(result)
+      const payload = JSON.stringify({ PhysicalAuditCheck : result });
+                const xhr = new XMLHttpRequest();
+                xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
+                xhr.setRequestHeader("Content-Type", "application/json");
+                setTimeout
+                xhr.onreadystatechange = function () {
+                    if (xhr.status === 200) {
+                        console.log("Success:", xhr.responseText);
+                        alert("Data Stored successfully.");
+                        window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?docId=" + encodeURIComponent(docIdNew);
 
-    const payload = JSON.stringify({ PhysicalAuditCheck: result });
-
-    console.log("Final Payload:", payload); // ✅ FULL PAYLOAD LOG
-
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
-    xhr.setRequestHeader("Content-Type", "application/json");
-
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            console.log("Backend Response:", xhr.responseText); // ✅ RESPONSE LOG
-            if (xhr.status === 200) {
-                alert("Data Stored successfully.");
-            } else {
-                alert("Failed to submit data.");
-            }
-        }
-    };
-
-    xhr.send(payload);
+                    } else {
+                        console.error("Error:", xhr.status, xhr.statusText);
+                        alert("Failed to submit data.");
+                    }
+                    }
+          
+                xhr.send(payload);
 });
 
 document.querySelectorAll("select").forEach(sel => {
@@ -543,7 +543,7 @@ document.querySelectorAll("select").forEach(sel => {
 });
 
 document.getElementById("editBtn").addEventListener("click", function () {
-
+    document.getElementById("printBtn").style.display="none";
     // Enable editable text fields
     document.querySelectorAll(".cell-editable").forEach(el => {
         el.contentEditable = "true";

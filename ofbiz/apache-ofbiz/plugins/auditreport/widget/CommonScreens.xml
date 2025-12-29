@@ -28,8 +28,8 @@
 
                 <set field="layoutSettings.companyName" from-field="uiLabelMap.AuditReportCompanyName" global="true"/>
                 <set field="layoutSettings.companySubtitle" from-field="uiLabelMap.AuditReportCompanySubtitle" global="true"/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditreport.js" global="true"/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/kpi.js" global="true"/>
+                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditreport.js" global="true"/>
+                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/kpi.js" global="true"/> -->
 
                 <set field="activeApp" value="AuditReport" global="true"/>
                 <set field="applicationMenuName" value="MainAppBar" global="true"/>
