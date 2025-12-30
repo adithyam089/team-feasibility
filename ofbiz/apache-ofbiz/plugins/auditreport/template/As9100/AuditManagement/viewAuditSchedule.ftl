@@ -192,7 +192,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId}"></div>
-          <div class="form-group"><label>IQA No:</label><input type="text" value="0" id="iqa" value="${auditSchedule.iqaNo}"></div> 
+          <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo}"></div> 
           <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate!""}"></div>          
         </div>
       </section>

@@ -193,7 +193,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Formate Number</label><input type="text" id="formateId" value="${physicalauditCheckListHeader.docId}"></div>
-          <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision" value="${physicalauditCheckListHeader.revision}"></div> 
+          <div class="form-group"><label>Revision</label><input type="text" id="revision" value="${physicalauditCheckListHeader.revision}"></div> 
           <div class="form-group"><label>Date</label><input type="date" id="date" value="${physicalauditCheckListHeader.date}"></div>  
           <input type="hidden" id="genId" value="${physicalauditCheckListHeader.genId}">
         

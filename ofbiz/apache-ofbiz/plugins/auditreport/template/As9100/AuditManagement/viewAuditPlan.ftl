@@ -221,29 +221,37 @@ td .cell-editable:focus {
 <#list departments![] as dept>
 
     <!-- ================= PLAN ROW ================= -->
-    <tr>
-        <td rowspan="2">${dept_index + 1}</td>
-        <td rowspan="2" class="dept">${dept.departmentName!}</td>
+   <tr>
+    <td rowspan="2">${dept_index + 1}</td>
+    <td rowspan="2" class="dept">${dept.departmentName!}</td>
 
-        <#list 0..11 as i>
-            <td>
-                <#if dept.planned?? && (dept.planned?size > i)>
-                    ${dept.planned[i].plannedDate!""}
-                </#if>
-            </td>
-        </#list>
-    </tr>
+    <#list 0..11 as i>
+        <td>
+            <input type="date"
+                   class="table-input planned"
+                   name="planned_${dept_index}_${i}"
+                   value="<#if dept.planned?? && (dept.planned?size > i)>
+                              ${dept.planned[i].plannedDate!}
+                          </#if>"
+                   readonly>
+        </td>
+    </#list>
+</tr>
 
     <!-- ================= ACTUAL ROW ================= -->
-    <tr>
-        <#list 0..11 as i>
-            <td>
-                <#if dept.actual?? && (dept.actual?size > i)>
-                    ${dept.actual[i].actualDate!""}
-                </#if>
-            </td>
-        </#list>
-    </tr>
+   <tr>
+    <#list 0..11 as i>
+        <td>
+            <input type="date"
+                   class="table-input actual"
+                   name="actual_${dept_index}_${i}"
+                   value="<#if dept.actual?? && (dept.actual?size > i)>
+                              ${dept.actual[i].actualDate!}
+                          </#if>"
+                   readonly>
+        </td>
+    </#list>
+</tr>
 
 </#list>
 </tbody>
@@ -262,9 +270,61 @@ td .cell-editable:focus {
       </section>
 
         <button ><a style="color:white; font-size:1.2rem;" href="AuditPlanReport?docId=${docId}">Print Document</a></button>
-
+        <button ><a style="color:white; font-size:1.2rem;" id="EditBtn">Edit</a></button>
 
     </main>
   </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
 
+    let editMode = false;
+    const editBtn = document.getElementById("EditBtn");
+
+    document.getElementById("EditBtn").addEventListener("click", () => {
+        editMode = !editMode;
+        editBtn.textContent = editMode ? "Save" : "Edit";
+
+        document.querySelectorAll(".cell-editable").forEach(cell => {
+
+            if (editMode) {
+                // Convert text → input
+                const value = cell.textContent.trim();
+                const input = document.createElement("input");
+
+                input.type = "text";
+                input.value = value;
+                input.style.width = "100%";
+                input.className = "table-input";
+
+                cell.innerHTML = "";
+                cell.appendChild(input);
+            } else {
+                // Convert input → text
+                const input = cell.querySelector("input");
+                if (input) {
+                    cell.textContent = input.value.trim();
+                }
+            }
+        });
+
+        if (!editMode) {
+            collectTableData();
+        }
+    });
+
+    function collectTableData() {
+        const data = [];
+
+        document.querySelectorAll("tbody tr").forEach(row => {
+            const rowData = [];
+            row.querySelectorAll(".cell-editable").forEach(cell => {
+                rowData.push(cell.textContent.trim());
+            });
+            if (rowData.length) data.push(rowData);
+        });
+
+        console.log("Edited Table Data:", data);
+    }
+});
+</script>
