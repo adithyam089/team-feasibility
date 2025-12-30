@@ -59,15 +59,6 @@ def createAuditSchedule(){
         } 
     }
 }
-
-def createAuditPlan() {
-    def inputJson = parameters.auditPayload
-    def delegator = delegator
-    def dispatcher = dispatcher
-
-    logInfo("Input JSON: ${inputJson}")
-
-    // Safe timestamp converter — declare once here
 def toTimestampSafe = { str ->
     if (str && str.trim()) {
         try {
@@ -83,7 +74,11 @@ def toTimestampSafe = { str ->
     return null
 }
 
-    // 1. Store document header
+def createAuditPlan() {
+    def inputJson = parameters.auditPayload
+    def delegator = delegator
+    def dispatcher = dispatcher
+
     def docId = inputJson.document.docId ?: delegator.getNextSeqId("InternalAuditHeader")
     GenericValue header = delegator.makeValue("InternalAuditHeader")
     header.docId = docId
@@ -92,10 +87,8 @@ def toTimestampSafe = { str ->
     header.approveBy = inputJson.document.approve
     delegator.createOrStore(header)
 
-    // 2. Iterate departments
     inputJson.departments.each { dept ->
     def departmentId = delegator.getNextSeqId("InternalAuditDepartment")
-
     GenericValue deptGV = delegator.makeValue("InternalAuditDepartment")
     deptGV.departmentId = departmentId
     deptGV.docId = docId
@@ -104,23 +97,29 @@ def toTimestampSafe = { str ->
     deptGV.reviewBy = inputJson.document.review
     deptGV.approveBy = inputJson.document.approve
     delegator.createOrStore(deptGV)
-
+    logInfo("tetsing here" )
     dept.months.each { monthData ->
-        def plannedTs = toTimestampSafe(monthData.planned)
-        def actualTs = toTimestampSafe(monthData.actual)
+        logInfo("inside here" )
+        def plannedTs = monthData.planned
+        def actualTs = monthData.actual
+        logInfo("tetsing here" )
         Calendar cal = Calendar.getInstance()
-        cal.setTime(plannedTs)
-
+      
         if (plannedTs) {
+            logInfo("tetsing here"   )
             GenericValue planGV = delegator.makeValue("InternalAuditPlan")
             planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
             planGV.departmentId = departmentId
+            logInfo("tetsing here" )
             planGV.planYear = cal.get(Calendar.YEAR)
+            logInfo("tetsing here" )
             planGV.planMonth = cal.get(Calendar.MONTH) + 1
+            logInfo("tetsing here" )
             planGV.plannedDate = plannedTs
             delegator.createOrStore(planGV)
         }
         if (actualTs) {
+            logInfo("tetsing here" )
             GenericValue actualGV = delegator.makeValue("InternalAuditActual")
             actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
             actualGV.departmentId = departmentId

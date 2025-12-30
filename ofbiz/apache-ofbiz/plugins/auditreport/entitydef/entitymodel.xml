@@ -766,7 +766,19 @@
             <key-map field-name="docId" />
         </relation>
     </entity>
-
+    <entity entity-name="InternalAuditObservation"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="noteId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="clause" type="short-varchar" />
+        <field name="observation" type="very-long" />
+        <field name="category" type="very-long"></field>
+        <prim-key field="noteId" />
+        <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditObservationHeader">
+            <key-map field-name="docId" />
+        </relation>
+    </entity>
 
     <entity entity-name="CmAuditHeader" package-name="org.apache.ofbiz.AuditReport"
         title="CM Audit Header">

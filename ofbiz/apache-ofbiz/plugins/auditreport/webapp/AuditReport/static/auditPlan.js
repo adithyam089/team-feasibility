@@ -18,24 +18,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    let deptrow = `<tr rowspan="2"><td>${department}</td>`;
+    let deptrow = `<tr ><td style="border="0pt"">${department}</td>`;
     let planRow ="<td >Planned</td>";
-    let actRow ="<td >Actual</td>";
+    let actRow ="<td ></td>";
+    actRow+="<td >Actual</td>";
     months.forEach(m => {
-        let planValue = document.getElementById(`${m}_plan`).value || "";
-        let actualValue = document.getElementById(`${m}_actual`).value || "";
+    let planInput = document.querySelector(`input[name="${m}_plan"]`);
+    let actualInput = document.querySelector(`input[name="${m}_actual"]`);
 
-        planRow += `<td><input type="date" id="${m}_plan" value="${planValue}"/></td>`;
-        actRow += `<td><input type="date" id="${m}_actual" value="${actualValue}"/></td>`;
-    });
+    let planValue = planInput ? planInput.value : "";
+    let actualValue = actualInput ? actualInput.value : "";
+
+    planRow += `<td><input type="date" value="${planValue}"/></td>`;
+    actRow += `<td><input type="date" value="${actualValue}"/></td>`;
+});
 
     planRow += "</td>";
     actRow += "</td>";
-    deptrow += planRow + "</tr>" + "<tr>" + actRow + "</tr>";
-
+    deptrow += planRow + "</tr>"  ;
+    newRow = "<tr >" + actRow + "</tr>";
     document
   .getElementById("tableBody")
   .insertAdjacentHTML("beforeend", deptrow);
+  document
+  .getElementById("tableBody")
+  .insertAdjacentHTML("beforeend", newRow);
 
 });
 

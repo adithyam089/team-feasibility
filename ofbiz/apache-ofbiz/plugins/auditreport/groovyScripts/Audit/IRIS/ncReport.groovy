@@ -74,7 +74,7 @@ def createAuditNC() {
     // -------------------------------
     def index = 1
     whyAnalysis.each { whyText ->
-        def whyId = delegator.getNextSeqId("InternalAuditObservationNotes")
+        def whyId = delegator.getNextSeqId("InternalAuditObservation")
         Map<String, Object> whyRecord = [
             whyId      : whyId,
             ncReportId : ncReportId,
