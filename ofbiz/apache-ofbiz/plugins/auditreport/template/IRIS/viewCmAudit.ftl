@@ -489,6 +489,7 @@ console.log("Audit Data",payload);
         alert("The Revision number needs to be changed");
         return;
     }
+    formatNo.value=formatNoNew
     if(formatNo.length == 0){
         alert("The Revision number needs to be changed");
         return;

@@ -76,12 +76,12 @@
     <#if auditScheduleNotes?has_content>
         <#list auditScheduleNotes as data>
             <fo:table-row>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.department}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditDate}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.time}</fo:block></fo:table-cell>
-                 <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.auditeeName}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditorName}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.scopeAudit}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.department!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditDate!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.time!""}</fo:block></fo:table-cell>
+                 <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.auditeeName!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="center">${data.auditorName!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.5pt solid black" padding="4pt"><fo:block text-align="left" >${data.scopeAudit!""}</fo:block></fo:table-cell>
             </fo:table-row>
         </#list>
     </#if>
