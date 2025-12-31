@@ -1115,7 +1115,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/As9100/AuditManagement/AuditPlanReport.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/AuditManagement/AuditScheduleReport.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>
