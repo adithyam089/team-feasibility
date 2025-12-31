@@ -97,7 +97,7 @@
              <fo:table-row>
                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" number-columns-spanned="2">${auditSchedule.additionalPreviewer!""}</fo:block></fo:table-cell>
                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">${auditSchedule.addtionalDetailadditionalPreviewer!""}</fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">${auditSchedule.addtionalDetail!""}</fo:block></fo:table-cell>
             </fo:table-row>
              <fo:table-row>
                 <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>

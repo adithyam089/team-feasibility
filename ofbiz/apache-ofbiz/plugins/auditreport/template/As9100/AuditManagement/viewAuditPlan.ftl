@@ -333,7 +333,6 @@ td .cell-editable:focus {
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-
     let editMode = false;
     const editBtn = document.getElementById("EditBtn");
     const viewTable = document.getElementById("viewTable");
@@ -447,6 +446,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
         xhr.send(payload);
+        printBtn.style.display="none";
+        saveBtn.style.display = "none";
     });
 });
 </script>
