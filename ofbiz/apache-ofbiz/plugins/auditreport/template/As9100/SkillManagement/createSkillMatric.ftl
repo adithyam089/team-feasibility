@@ -373,17 +373,17 @@ td input{
     <table id="skillTable">
       <thead>
         <tr>
-            <th style="width:15rem">Staff</th>
-            <th style="width:15rem">Functions</th>
-            <th style="width:5rem">Skill Level</th>
+            <th style="width:15rem"></th>
+            <th style="width:15rem"></th>
+            <th style="width:5rem"></th>
             <#list topicDetails as topic>
                 <th colspan="${topic.SubHeader ?size}" style="text-align:center">${topic.Header.skillName}</th>
             </#list>
         </tr>
         <tr>
-            <th ></th>
-            <th ></th>
-            <th ></th>
+            <th >Staff</th>
+            <th >Functions</th>
+            <th >Skill Level</th>
             <#list topicDetails as topic>
             <#list topic.SubHeader as sub>
                 <th class="rotate">${sub.subTitleName}</th>

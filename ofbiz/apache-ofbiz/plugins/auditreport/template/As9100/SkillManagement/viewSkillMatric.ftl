@@ -18,49 +18,70 @@ under the License.
 -->
 
   <style>
-    .container {
+ .container {
       border: 1px solid #000;
       padding: 20px;
       max-width: 120rem;
       margin: auto;
       background: white;
     }
-
     .header {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 420px;
       align-items: center;
-      border-bottom: 2px solid #000;
-      padding-bottom: 10px;
+      gap: 20px;
+      border-bottom: 2px solid #1a3fa3;
+      padding-bottom: 16px;
     }
-
     .header h1 {
-      background: #0c2d7c;
-      padding: 10px;
-      color:white;
+      background: linear-gradient(135deg, #0c2d7c, #1a3fa3);
+      color: white;
+      padding: 16px 24px;
+      font-size: 28px;
+      border-radius: 8px;
       margin: 0;
-      height:9rem;
-      vertical-align:center;
-      flex-grow: 1;
-         
     }
 
     .header-info {
-      text-align: right;
-      padding-left: 10px;
+      background: #f7f9fc;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e0e6f0;
+      font-size: 14px;
+    }
+
+    .header-info div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
     table {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      min-width: 1800px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
     }
 
-    th, td {
-      border: 1px solid #000;
+    th {
+      background: #0c2d7c;
+      color: white;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #1a3fa3;
+    }
+
+    td {
+      border: 1px solid #e0e6f0;
       padding: 8px;
-      text-align: left;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f4f7ff;
     }
 
     .footer {
@@ -68,18 +89,20 @@ under the License.
       justify-content: space-between;
       margin-top: 20px;
     }
-
-    input {
-      border: 0px;
-      margin-left: 1rem;
-      padding: 1rem;
-      border-bottom: 1px dashed black;
+    input,
+    select {
+      border: none;
+      border-bottom: 2px solid #1a3fa3;
+      padding: 6px 8px;
+      font-size: 14px;
+      background: transparent;
+      outline: none;
     }
 
-    input[type="date"] {
-      width: 16rem;
+    input:focus,
+    select:focus {
+      border-bottom-color: #0c2d7c;
     }
-
     button {
       margin-top: 3rem;
       padding: 0.6rem 1.2rem;
@@ -226,10 +249,13 @@ under the License.
     color: #0c2d7c;
   }
 .rotate {
-    width:1rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    white-space: nowrap;
+  
+height: 19rem;
+ 
+  width:100%;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px 4px;
 }
 td input{
     width:3rem;
@@ -241,6 +267,60 @@ td input{
       padding: 1rem;
       border-bottom: 1px dashed black;
     }
+
+    /* ===== Legend Styles ===== */
+.legend-box {
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  min-width: 60%;
+}
+
+.legend-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #0c2d7c;
+}
+
+.legend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.legend-table td {
+  padding: 6px 8px;
+  text-align:left;
+}
+
+/* Skill Levels */
+.lvl {
+  width: 34px;
+  text-align: center;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 4px;
+}
+.lvl-0 { background:#b71c1c; }
+.lvl-1 { background:#e53935; }
+.lvl-2 { background:#fbc02d; color:#000; }
+.lvl-3 { background:#43a047; }
+.lvl-4 { background:#1b5e20; }
+
+/* Training Status */
+.status {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 4px;
+  color: #fff;
+}
+.trained { background:#2e7d32; }
+.planned { background:#f9a825; color:#000; }
+.na { background:#757575; }
+
   </style>
 
 
@@ -254,22 +334,49 @@ td input{
         <div>Assessment Period : <input  value="${header.everyQuarter!""}"/></div>
       </div>
   </header>
-    
+    <div style="display:flex; gap:24px; margin:20px 0;">
+
+  <!-- Skill Level Legend -->
+  <div class="legend-box">
+    <h4>Skill Level</h4>
+    <table class="legend-table">
+      <tr><td class="lvl lvl-0">0</td><td>Not Applicable</td></tr>
+      <tr><td class="lvl lvl-1">1</td><td>The Employee has a basic knowledge can do the task independently (Basic level)</td></tr>
+      <tr><td class="lvl lvl-2">2</td><td>The Employee has the skill for independent task completion and quality that go beyond the basic(Advance level)</td></tr>
+      <tr><td class="lvl lvl-3">3</td><td>The Employee has the skill for independent and qualitative task(Expert)</td></tr>
+      <tr><td class="lvl lvl-4">4</td><td>The Employee has the skill for independent and qualitative task completion and may initiate optimization approaches,sources of error fix and work out solutions(specialist)</td></tr>
+    </table>
+  </div>
+
+  <!-- Training Status Legend -->
+  <div class="legend-box">
+    <h4>Training Status</h4>
+    <table class="legend-table">
+      <tr><td class="status lvl-0">H1</td><td>Training Identified &mdash; First Half</td></tr>
+      <tr><td class="status planned">H1</td><td>Training Planned &mdash; First Half</td></tr>
+      <tr><td class="status trained">H1</td><td>Training Completed &mdash; First Half</td></tr>
+      <tr><td class="status lvl-0">H2</td><td>Training Identified &mdash; Second Half</td></tr>
+      <tr><td class="status trained">H2</td><td>Training Planned &mdash; Second Half</td></tr>
+      <tr><td class="status planned">H2</td><td>Training Completed &mdash; Second Half</td></tr>
+    </table>
+  </div>
+
+</div>
   <div class="scroll-wrapper">
     <table>
       <thead>
         <tr>
-            <th style="width:15rem">Staff</th>
-            <th style="width:15rem">Functions</th>
-            <th style="width:5rem">Skill Level</th>
+            <th style="width:15rem"></th>
+            <th style="width:15rem"></th>
+            <th style="width:5rem"></th>
             <#list topicDetails as topic>
                 <th colspan="${topic.SubHeader ?size}" style="text-align:center">${topic.Header.skillName}</th>
             </#list>
         </tr>
         <tr>
-            <th ></th>
-            <th ></th>
-            <th ></th>
+            <th >Staff</th>
+            <th >Functions</th>
+            <th >Skill Level</th>
             <#list topicDetails as topic>
             <#list topic.SubHeader as sub>
                 <th class="rotate">${sub.subTitleName}</th>

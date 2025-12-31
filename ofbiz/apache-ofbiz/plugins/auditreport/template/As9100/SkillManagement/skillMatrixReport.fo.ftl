@@ -29,7 +29,7 @@
                   <fo:table-row padding="6pt">
                      <fo:table-cell >
                       <fo:block padding="10pt">
-                        ${header.nextReviewOn}
+                        ${header.department!""}
                       </fo:block> 
                     </fo:table-cell>
                   </fo:table-row>
