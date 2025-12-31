@@ -191,8 +191,8 @@ td .cell-editable:focus {
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId}"></div>
-          <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo}"></div> 
+          <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId!""}"></div>
+          <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo!""}"></div> 
           <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate!""}"></div>          
         </div>
       </section>
@@ -229,12 +229,12 @@ td .cell-editable:focus {
                     <tbody>
                         <#list auditScheduleNotes as note>
                             <tr>
-                                <td>${note.department}</td>
-                                <td>${note.auditDate}</td>
-                                <td>${note.time}</td>
-                                <td>${note.auditeeName}</td>
-                                <td>${note.auditorName}</td>
-                                <td>${note.scopeAudit}</td>
+                                <td>${note.department!""}</td>
+                                <td>${note.auditDate!""}</td>
+                                <td>${note.time!""}</td>
+                                <td>${note.auditeeName!""}</td>
+                                <td>${note.auditorName!""}</td>
+                                <td>${note.scopeAudit!""}</td>
                             </tr>
                         </#list>
                     </tbody>
@@ -246,11 +246,11 @@ td .cell-editable:focus {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail}</textarea></div>
-         <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer}"></div>
-          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy}"></div>
-          <div class="form-group"><label>Review By</label><input type="text"  id="review" value="${auditSchedule.reviewBy}" ></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy}"></div>          
+        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail!""}</textarea></div>
+         <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer!""}"></div>
+          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
+          <div class="form-group"><label>Review By</label><input type="text"  id="review" value="${auditSchedule.reviewBy!""}" ></div> 
+          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>          
         </div>
       </section>
       <div class="form-actions">

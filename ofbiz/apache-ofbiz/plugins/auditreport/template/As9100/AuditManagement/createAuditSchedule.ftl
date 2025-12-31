@@ -215,7 +215,7 @@ td .cell-editable:focus {
                 <div class="section-title" onclick="toggleSection(this)">
                 </div>
                 <div class="section-body">
-                <table>
+                <table id="data_table">
                     <thead>
                     <tr>
                         <th>Process/Department</th>
@@ -249,7 +249,10 @@ td .cell-editable:focus {
       </div>
     </main>
   </div>
-
+<div style="position:absolute;">
+    <h2>Data Save Successfully</h2>
+    <button>Continue</button>
+</div>
 
 <script>
 
@@ -268,8 +271,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     const approve= document.getElementById("approve").value;
     const management= document.getElementById("management").value;
     const acknowledge= document.getElementById("acknowledge").value;
-    const sections = document.querySelectorAll("section.card");
-    result.document={
+    const section = document.getElementById("data_table");
+   result.document={
                 docId: formateId,
                 iqa: revision,
                 date: date,
@@ -279,6 +282,24 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 management:management,
                 acknowledge:acknowledge,
             };
+    
+        const rows = section.querySelectorAll("tbody tr");
+        rows.forEach(row => {
+            const process = row.querySelector("td:nth-child(1) div").innerText.trim();
+            const auditDate = row.querySelector("td:nth-child(2) div").innerText.trim();
+            const auditTime = row.querySelector("td:nth-child(3) div").innerText.trim();
+            const auditName = row.querySelector("td:nth-child(4) div").innerText.trim();
+            const auditeeName = row.querySelector("td:nth-child(5) div").innerText.trim();
+            const scope = row.querySelector("td:nth-child(6) div").innerText.trim();
+            result.versionControl.push({
+                process: process,
+                auditDate: auditDate,
+                auditTime: auditTime,
+                AuditName : auditName,
+                AuditeeName : auditeeName,
+                scope : scope,
+            });
+    console.log(result)
     const payload = JSON.stringify({ auditScheduleList : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);
@@ -297,4 +318,5 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     }
     xhr.send(payload);
 })
+});
 </script>

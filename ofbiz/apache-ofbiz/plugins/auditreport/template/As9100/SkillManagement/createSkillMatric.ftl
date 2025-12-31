@@ -588,6 +588,14 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
     td.style.borderRight = "1px solid black";
 
     const select = document.createElement("select");
+    if(rowType === "middle" || rowType === "top"){
+    [0,1, 2, 3, 4].forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      select.appendChild(opt);
+    })
+    }else{
     [0,1, 2, 3, 4,5,6].forEach(v => {
       const opt = document.createElement("option");
       if(1 == v) {
@@ -614,6 +622,7 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
       }
       select.appendChild(opt);
     });
+    }
 
     td.appendChild(select);
     tr.appendChild(td);
