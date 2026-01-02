@@ -249,10 +249,6 @@ td .cell-editable:focus {
       </div>
     </main>
   </div>
-<div style="position:absolute;">
-    <h2>Data Save Successfully</h2>
-    <button>Continue</button>
-</div>
 
 <script>
 
@@ -295,8 +291,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 process: process,
                 auditDate: auditDate,
                 auditTime: auditTime,
-                AuditName : auditName,
-                AuditeeName : auditeeName,
+                auditName : auditName,
+                auditeeName : auditeeName,
                 scope : scope,
             });
     console.log(result)

@@ -89,17 +89,44 @@
 </fo:table>
 <fo:table width="100%" border="solid 1pt black" border-collapse="collapse" font-size="10.5pt" table-layout="auto" >
   <fo:table-body>
+            <fo:table-row >
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" ></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+            </fo:table-row>
+            
             <fo:table-row>
                 <fo:table-cell  padding="4pt"><fo:block text-align="left" font-weight="bold" number-columns-spanned="2">Acknowledgement:</fo:block></fo:table-cell>
                 <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold"></fo:block></fo:table-cell>
                 <fo:table-cell  padding="4pt"><fo:block text-align="center" font-weight="bold">Management Representative:</fo:block></fo:table-cell>
             </fo:table-row>
-             <fo:table-row>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" number-columns-spanned="2">${auditSchedule.additionalPreviewer!""}</fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">${auditSchedule.addtionalDetail!""}</fo:block></fo:table-cell>
+            <fo:table-row >
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" ></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
             </fo:table-row>
+            
              <fo:table-row>
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" number-columns-spanned="2">${auditSchedule.additionalPreviewer!""}</fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.addtionalDetail!""}</fo:block></fo:table-cell>
+            </fo:table-row>
+            <fo:table-row >
+                <fo:table-cell border-bottom="0.5pt solid black"  padding="4pt"><fo:block text-align="left" ></fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black"  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                 <fo:table-cell border-bottom="0.5pt solid black"  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+            </fo:table-row>
+            <fo:table-row >
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" ></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+            </fo:table-row>
+             <fo:table-row >
+                <fo:table-cell  padding="4pt"><fo:block text-align="left" ></fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center"></fo:block></fo:table-cell>
+            </fo:table-row>
+             <fo:table-row >
                 <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>
                 <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
                  <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.approveBy!""}</fo:block></fo:table-cell>
