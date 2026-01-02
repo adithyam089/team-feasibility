@@ -23,13 +23,6 @@ under the License.
    GLOBAL THEME
 -------------------------------------- */
 
-body {
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    background-color: #f4f6f9;
-    margin: 0;
-    padding: 0;
-    color: #1f2937;
-}
 
 /* -------------------------------------
    CONTAINER / LAYOUT
@@ -37,7 +30,6 @@ body {
 
 .container {
     background: #fff;
-    max-width: 1200px;
     margin: 2rem auto;
     padding: 2rem 2.5rem;
     border-radius: 16px;
@@ -442,8 +434,7 @@ button:hover, .submit-btn:hover {
 
         <div class="header-inline">
           <div>
-            <label>Issue No./Date:</l
-            abel>
+            <label>Issue No./Date:</label>
             <input type="text" class="small-input" id="issueNo" value="${ramsOutputTitle.issueNo!""}">
             <input type="date" id="issueDate" value="${ramsOutputTitle.issueDate!""}">
           </div>
@@ -568,7 +559,11 @@ button:hover, .submit-btn:hover {
 
         <div class="sub-block">
           <label>Supplier Performance Monitoring</label>
-          <textarea name="po_supplierPerformance" id="po_supplierPerformance" readonly>${qspMap.PROCEDURE_PO_SUPPLIER!""}</textarea>
+          <textarea name="po_supplierPerformance" id="po_supplierPerformance" readonly>
+          <#list (qspMap.PROCEDURE_PO_SUPPLIER!"")?split("\\s(?=\\d+\\.)") as line>
+${line}
+</#list>
+         </textarea>
         </div>
       </#if>
 
@@ -879,6 +874,13 @@ button:hover, .submit-btn:hover {
     function toggleSection(el) {
         debugger;
         el.parentElement.classList.toggle("active");
+        if ( el.parentElement.classList.contains("active")) {
+        setTimeout(() => {
+            el.parentElement.querySelectorAll("textarea").forEach(t => {
+                autoResizeTextarea(t);
+            });
+        }, 10);
+    }
     }
 
   function openEditor(cell) {
@@ -959,6 +961,7 @@ document.getElementById("editBtn").addEventListener("click", function () {
     t.removeAttribute("readonly");
     t.style.background = "#ffffff";
     t.style.border = "1px solid #2563eb";
+    document.getElementById("editBtn").style.display="none";
   });
 
   // Enable header inputs
@@ -989,9 +992,33 @@ document.getElementById("editBtn").addEventListener("click", function () {
   });
 
 });
+function autoResizeTextarea(textarea) {
+    if (!textarea) return;
+
+    textarea.style.height = "auto";
+    textarea.style.height = textarea.scrollHeight + "px";
+}
 
 document.addEventListener("DOMContentLoaded", () => {
+const textareaIds = [
+        "stores_receipt",
+        "stores_storage",
+        "stores_handling",
+        "stores_identification",
+        "po_supplierPerformance",
+        "po_issuing",
+        "po_input",
+        "mkt_output","mkt_activity","mkt_input","prd_procedure",
+        "outs_control","outs_incoming","outs_ppr","outs_input",
+        "mp_procedure","npd_engineeringChange","npd_phase2","npd_phase1"
+    ];
 
+    textareaIds.forEach(id => {
+        const ta = document.getElementById(id);
+        if (ta) {
+            ta.value = normalizeTextareaContent(ta.value);
+        }
+    });
 function collectQSPData() {
     
     const dataObj = {};
@@ -1098,8 +1125,24 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
       };
   
       xhr.send(payload); 
-});})
+});
+})
+function normalizeTextareaContent(text) {
+    if (!text) return "";
 
+    // If NO numbered points → return as-is
+    if (!/\d+\./.test(text)) {
+        return text;
+    }
+
+    // If numbered points exist → format into new lines
+    return text
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(/\s(?=\d+\.)/)
+        .map(line => line.trim())
+        .join("\n\n");
+}
 </script>
 
 

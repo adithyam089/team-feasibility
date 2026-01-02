@@ -560,8 +560,8 @@
 
 
     <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
-        <field name="docId" type="id" />
-        <field name="parenDocId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="parenDocId" type="id-long" />
         <field name="issueNo" type="long-varchar" />
         <field name="issueDate" type="long-varchar" />
         <field name="revision" type="long-varchar" />
@@ -569,6 +569,7 @@
         <field name="saveDate" type="long-varchar" />
         <field name="preparedBy" type="long-varchar" />
         <field name="approvedBy" type="long-varchar" />
+        <field name="reviewedBy" type="long-varchar" />
         <field name="purpose" type="very-long" />
         <field name="scope" type="very-long" />
         <field name="responsibility" type="very-long" />
@@ -581,8 +582,8 @@
     </entity>
     <entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport"
         title="QSP_PROCEDURE">
-        <field name="procedureId" type="id" />
-        <field name="docId" type="id" />
+        <field name="procedureId" type="id-long" />
+        <field name="docId" type="id-long" />
         <field name="department" type="long-varchar" />
         <field name="stepNo" type="long-varchar" />
         <field name="stepTitle" type="url" />
@@ -595,8 +596,8 @@
     </entity>
     <entity entity-name="QSPDocument" package-name="org.apache.ofbiz.AuditReport"
         title="QSP_DOCUMENT">
-        <field name="docRowId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docRowId" type="id-long" />
+        <field name="docId" type="id-long" />
         <field name="department" type="long-varchar" />
         <field name="slNo" type="numeric" />
         <field name="document" type="long-varchar" />
