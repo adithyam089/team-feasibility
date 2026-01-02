@@ -168,7 +168,7 @@
         auth="true">
         <attribute name="qspData" type="java.util.List" mode="IN"/>   
     </service>         
-    <service name="createAuditSchedule"
+    <service name="createAuditScheduleData"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
         invoke="createAuditSchedule"
