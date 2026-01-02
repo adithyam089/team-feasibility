@@ -295,6 +295,7 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 auditeeName : auditeeName,
                 scope : scope,
             });
+        })
     console.log(result)
     const payload = JSON.stringify({ auditScheduleList : result });
     const xhr = new XMLHttpRequest();
@@ -302,6 +303,7 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     xhr.setRequestHeader("Content-Type", "application/json");
     setTimeout
     xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
         if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
 
@@ -312,7 +314,7 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
             alert("Failed to submit data.");
         }
     }
+    }
     xhr.send(payload);
 })
-});
 </script>

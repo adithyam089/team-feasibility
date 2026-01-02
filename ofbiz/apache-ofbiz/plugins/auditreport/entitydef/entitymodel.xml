@@ -712,9 +712,6 @@
         <field name="addtionalDetail" type="very-long" />
         <field name="additionalPreviewer" type="short-varchar" />
         <prim-key field="docId" />
-        <relation type="many" rel-entity-name="InternalAuditScheduleHeader">
-            <key-map field-name="docId" />
-        </relation>
     </entity>
     <entity entity-name="InternalAuditScheduleNotes"
         package-name="org.apache.ofbiz.AuditReport"
