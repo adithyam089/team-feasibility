@@ -1,4 +1,4 @@
-<#-- ========= CSS FOR MODERN LOOK ========= -->
+
 <style>
 :root {
     --primary: #1e3a8a; 
@@ -51,7 +51,7 @@
 }
 
 /* Inputs */
-.input-field, textarea {
+.input-field, textarea,input {
     width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
@@ -59,6 +59,16 @@
     font-size: 14px;
     transition: 0.2s;
     background: white;
+}
+input[type="text"]{
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    transition: 0.2s;
+    background: white;
+
 }
 
 .input-field:focus, textarea:focus {
@@ -316,9 +326,9 @@ div > label[for="note"] {
                 <tbody id="tableBody">
                     <tr>
                         <td>1</td>
-                        <td><input name="partNo[]" class="input-field"/></td>
-                        <td><input name="description[]" class="input-field"/></td>
-                        <td><input name="drawingNoRow[]" class="input-field"/></td>
+                        <td><input name="partNo[]" type="text" class="input-field"/></td>
+                        <td><input name="description[]" type="text" class="input-field"/></td>
+                        <td><input name="drawingNoRow[]" type="text" class="input-field"/></td>
                     </tr>
                 </tbody>
             </table>
@@ -495,7 +505,7 @@ console.log("Audit Data",payload);
 
             if (xhr.status === 200) {
                 alert("CM Audit Sheet saved successfully!");
-                 
+                window.location.href = "/AuditReport/control/ViewCmAudit?printDoc=it&formatNo=" + encodeURIComponent(formatNoNew);
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");

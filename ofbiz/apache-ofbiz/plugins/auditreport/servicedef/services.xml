@@ -160,7 +160,7 @@
         invoke="createTurtleDoc"
         auth="true">
         <attribute name="TurtleDetails" type="java.util.List" mode="IN"/> 
-         <attribute mode="OUT" name="docId" optional="false" type="Long"/>  
+         <attribute mode="OUT" name="docId" optional="false" type="String"/>  
     </service>
     <service name="createChangeRegister"
         engine="groovy"
@@ -197,7 +197,7 @@
         auth="true">
         <attribute name="qspData" type="java.util.List" mode="IN"/>   
     </service>         
-    <service name="createAuditSchedule"
+    <service name="createAuditScheduleData"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
         invoke="createAuditSchedule"

@@ -214,6 +214,10 @@ td .cell-editable:focus {
 
             <div class="grid">
                 <div class="form-group full">
+                    <label>Template Name</label>
+                    <input type="text" id="templateName">
+                </div>
+                <div class="form-group full">
                     <label>Main Skill</label>
                     <input type="text" id="mainSkillInput">
                 </div>

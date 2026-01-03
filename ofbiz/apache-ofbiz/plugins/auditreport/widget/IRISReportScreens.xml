@@ -79,7 +79,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
-                <set field="titleProperty" value="Find Risk Register"/>
+                <set field="titleProperty" value="Risk Register"/>
                  <set field="tabButtonItem" value="riskRegister"/>
             </actions>
             <widgets>
@@ -176,7 +176,11 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
+<<<<<<< HEAD
                 <set field="titleProperty" value="Find Risk Assessment"/>
+=======
+                <set field="titleProperty" value="Risk Assessment"/>
+>>>>>>> 1f9b73ab6428fb973d57c0b3032d18eafa40ba8b
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
@@ -319,7 +323,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
-                <set field="titleProperty" value="Find Turtle Doc"/>
+                <set field="titleProperty" value="Turtle Doc"/>
                  <set field="tabButtonItem" value="turtleDiagram"/>
             </actions>
             <widgets>
@@ -358,7 +362,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/turtleDoc.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/IRIS/turtle.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -370,10 +374,11 @@
                 <actions>
                         <set field="titleProperty" value="create Turtle Doc"/>  
                         <set field="tabButtonItem" value="turtleDiagram"/>
-                        <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>                        <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtleOut.js" global="true"/>
+                        <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>                       
+                         <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtleOut.js" global="true"/>
                 </actions>
                 <widgets>
-                   <decorator-screen name="IsoDecorator" location="${parameters.mainDecoratorLocation}"> 
+                   <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                         <decorator-section name="body">
                             <container>
                                 <platform-specific>
@@ -389,7 +394,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeManagement.groovy"/>
-                <set field="titleProperty" value="Find Change Control Matrix Doc"/>
+                <set field="titleProperty" value="Change Control Matrix Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -397,13 +402,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet   >
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>
+                        
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
@@ -493,7 +492,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
-                <set field="titleProperty" value="Find Change Register Doc"/>
+                <set field="titleProperty" value="Change Register Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -501,13 +500,6 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet   >
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
@@ -598,7 +590,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/getMrmDetails.groovy"/>
-            <set field="titleProperty" value="Find MRM Minutes of Meeting"/>
+            <set field="titleProperty" value="MRM Minutes of Meeting"/>
                  <set field="tabButtonItem" value="mrmMinutes"/>
             </actions>
             <widgets>
@@ -631,7 +623,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
-            <set field="titleProperty" value="Find Quality System Procedure"/>
+            <set field="titleProperty" value="Quality System Procedure"/>
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>
@@ -727,7 +719,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
-                <set field="titleProperty" value="Find Engineering Change Note"/>
+                <set field="titleProperty" value="Engineering Change Note"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -735,13 +727,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet>
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>
+                       
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
@@ -773,13 +759,7 @@
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet>
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>                    
+                                           
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/createChangeRequest.ftl"/></html>
                         </platform-specific>
@@ -799,13 +779,7 @@
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet>
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>                    
+                                        
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/approveIncorporate.ftl"/></html>
                         </platform-specific>
@@ -825,13 +799,7 @@
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
-                        <section>
-                            <widgets>
-                             <screenlet>
-                                <include-menu name="changeManagementExtendBar" location="component://AuditReport/widget/AuditReportMenus.xml"/>
-                            </screenlet>
-                            </widgets>
-                        </section>                    
+                                    
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/changeSuccess.ftl"/></html>
                         </platform-specific>
@@ -888,7 +856,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"/>
-            <set field="titleProperty" value="Find Quality System Procedure"/>
+            <set field="titleProperty" value="Quality System Procedure"/>
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>

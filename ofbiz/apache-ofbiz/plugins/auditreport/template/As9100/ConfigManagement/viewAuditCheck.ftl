@@ -109,7 +109,7 @@
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Formate Number</label><input value="${auditCheckList.formateId!" "}" type="text" name="formateId" readonly></div>
-          <div class="form-group"><label>Revision</label><input type="text" value="${auditCheckList.revision!" "}" value="0" name="revision" readonly></div> 
+          <div class="form-group"><label>Revision</label><input type="text" value="${auditCheckList.revision!" "}"  name="revision" readonly></div> 
           <div class="form-group"><label>Audit Date</label><input type="date" value="${auditCheckList.date!" "}" name="date" readonly></div>          
         </div>
       </section>

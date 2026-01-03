@@ -215,7 +215,7 @@ td .cell-editable:focus {
                 <div class="section-title" onclick="toggleSection(this)">
                 </div>
                 <div class="section-body">
-                <table>
+                <table id="data_table">
                     <thead>
                     <tr>
                         <th>Process/Department</th>
@@ -239,8 +239,8 @@ td .cell-editable:focus {
         <div class="grid">
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
-          <div class="form-group"><label>Prepared By:</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text"  id="review"></div> 
+          <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
+          <div class="form-group"><label>Review By</label><input type="text"  id="review"></div> 
           <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
         </div>
       </section>
@@ -249,7 +249,6 @@ td .cell-editable:focus {
       </div>
     </main>
   </div>
-
 
 <script>
 
@@ -268,8 +267,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     const approve= document.getElementById("approve").value;
     const management= document.getElementById("management").value;
     const acknowledge= document.getElementById("acknowledge").value;
-    const sections = document.querySelectorAll("section.card");
-    result.document={
+    const section = document.getElementById("data_table");
+   result.document={
                 docId: formateId,
                 iqa: revision,
                 date: date,
@@ -279,41 +278,32 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                 management:management,
                 acknowledge:acknowledge,
             };
-     const tbody = document.getElementById("tableBody");
-    const auditData = [];
-
-    const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-    const rows = Array.from(tbody.querySelectorAll("tr"));
-
-    for (let i = 0; i < rows.length; i += 2) { // Planned + Actual rows
-        const deptCell = rows[i].querySelector("td[rowspan='2']");
-        if (!deptCell) continue;
-
-        const department = deptCell.innerText.trim();
-
-        const plannedCells = rows[i].querySelectorAll("td:not([rowspan])");
-        const actualCells = rows[i+1]?.querySelectorAll("td:not([rowspan])");
-
-        if (!plannedCells || !actualCells) continue;
-
-        const months = monthNames.map((month, idx) => ({
-            month: month,
-            planned: plannedCells[idx+1]?.querySelector("input")?.value || "",
-            actual: actualCells[idx+1]?.querySelector("input")?.value || ""
-        }));
-
-        auditData.push({
-            department: department,
-            months: months
-        });
-    }
-    console.log(auditData)
+    
+        const rows = section.querySelectorAll("tbody tr");
+        rows.forEach(row => {
+            const process = row.querySelector("td:nth-child(1) div").innerText.trim();
+            const auditDate = row.querySelector("td:nth-child(2) div").innerText.trim();
+            const auditTime = row.querySelector("td:nth-child(3) div").innerText.trim();
+            const auditName = row.querySelector("td:nth-child(4) div").innerText.trim();
+            const auditeeName = row.querySelector("td:nth-child(5) div").innerText.trim();
+            const scope = row.querySelector("td:nth-child(6) div").innerText.trim();
+            result.versionControl.push({
+                process: process,
+                auditDate: auditDate,
+                auditTime: auditTime,
+                auditName : auditName,
+                auditeeName : auditeeName,
+                scope : scope,
+            });
+        })
+    console.log(result)
     const payload = JSON.stringify({ auditScheduleList : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditSchedule", true);
     xhr.setRequestHeader("Content-Type", "application/json");
     setTimeout
     xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
         if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
 
@@ -323,6 +313,7 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
         }
+    }
     }
     xhr.send(payload);
 })

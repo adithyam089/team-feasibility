@@ -19,12 +19,6 @@ under the License.
 
 
 <style>
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f7f8fa;
-    margin: 0;
-    padding: 0;
-  }
 
   .container {
     border: 1px solid #d1d1d1;
@@ -67,7 +61,7 @@ under the License.
   }
 
   .header-info label {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 500;
     color: #dfe6ff;
   }

@@ -181,13 +181,28 @@ td .cell-editable:focus {
     outline: none;
 }
 
+.edit-table-wrapper {
+    max-height: 400px;          /* vertical scroll */
+    overflow-y: auto;
+    overflow-x: auto;           /* horizontal scroll */
+    border: 1px solid #d0d7e2;
+    border-radius: 8px;
+}
+
+/* Optional: keep header sticky */
+.edit-table-wrapper thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
 </style>
 
-<#function getMonthSafe dateStr>
-    <#if dateStr?? && dateStr?length >= 7>
-        <#return dateStr?substring(5,7)?number>
+<#function safeDate list index field>
+    <#if list?? && list?size gt index && list[index][field]??>
+        <#return list[index][field]?string("yyyy-MM-dd")>
     </#if>
-    <#return -1>
+    <#return "">
 </#function>
 
 <div class="app-container">
@@ -204,6 +219,7 @@ td .cell-editable:focus {
       </section>
       <section class="card">
     <h2 class="card-title">Department Monthly Plan </h2>
+    <div id="viewTable">
     <table border="1" cellspacing="0" cellpadding="5">
     <thead>
         <tr>
@@ -249,7 +265,54 @@ td .cell-editable:focus {
 </tbody>
 
     </table>
+</div>
 
+<div id="editTable" style="display:none;">
+<div class="edit-table-wrapper">
+    <table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+        <tr>
+            <th rowspan="2">S.NO</th>
+            <th rowspan="2">Department</th>
+            <th colspan="12">YEAR - ${year}</th>
+        </tr>
+        <tr>
+            <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
+                <th>${m}</th>
+            </#list>
+        </tr>
+    </thead>
+<tbody>
+<#list departments![] as dept>
+        <tr>
+            <td rowspan="2">${dept_index + 1}</td>
+            <td rowspan="2">${dept.departmentName!}</td>
+
+            <#list 0..11 as i>
+                <td>
+                   <input type="date"
+                   class="table-input"
+                   name="planned_${dept_index}_${i}"
+                   <#if dept.planned[i]?has_content>value="${dept.planned[i].plannedDate!" "}"</#if>>
+                </td>
+            </#list>
+        </tr>
+
+        <tr>
+            <#list 0..11 as i>
+                <td>
+                    <input type="date"
+                   class="table-input"
+                   name="actual_${dept_index}_${i}"
+                   <#if dept.actual[i]?has_content>value="${dept.actual[i].actualDate!" "}"</#if>>
+                </td>
+            </#list>
+        </tr>
+    </#list>
+    </tbody>
+    </table>
+    </div>
+</div>
     </section>
 </section>
     <section class="card">
@@ -261,10 +324,130 @@ td .cell-editable:focus {
         </div>
       </section>
 
-        <button ><a style="color:white; font-size:1.2rem;" href="AuditPlanReport?docId=${docId}">Print Document</a></button>
-
-
+        <button id="printBtn"><a style="color:white; font-size:1.2rem;"  href="AuditPlanReport?docId=${docId}">Print Document</a></button>
+        <button id="EditBtn"><a style="color:white; font-size:1.2rem;" >Edit</a></button>
+        <button id="saveBtn" style="display:none"><a style="color:white; font-size:1.2rem;" >Save</a></button>
     </main>
   </div>
 
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    let editMode = false;
+    const editBtn = document.getElementById("EditBtn");
+    const viewTable = document.getElementById("viewTable");
+    const editTable = document.getElementById("editTable");
+    const printBtn = document.getElementById("printBtn");
+    const saveBtn =document.getElementById("saveBtn");
+    editBtn.addEventListener("click", () => {
+        editMode = !editMode;
+        printBtn.style.display="none";
+        editBtn.style.display = "none";
+        saveBtn.style.display = "block";
+        if (editMode) {
+            viewTable.style.display = "none";
+            editTable.style.display = "block";
+            
+        } else {
+            collectData();
+            editTable.style.display = "none";
+            viewTable.style.display = "block";
+            editBtn.textContent = "Edit";
+        }
+    });
+
+    function collectData() {
+        const data = [];
+
+        document.querySelectorAll(".table-input").forEach(input => {
+            data.push({
+                name: input.name,
+                value: input.value
+            });
+        });
+
+        console.log("Edited Data:", data);
+
+        // 👉 Call OFBiz service / AJAX here
+    }
+    saveBtn.addEventListener("click", () => {
+
+        const result = {
+            document: {},
+            departments: []
+        };
+
+        result.document = {
+            docId: document.getElementById("formateId")?.value || "",
+            prepare: document.getElementById("prepare")?.value || "",
+            review: document.getElementById("review")?.value || "",
+            approve: document.getElementById("approve")?.value || ""
+        };
+
+        const editTable = document.getElementById("editTable");
+        if (!editTable) {
+            console.error("editTable not found");
+            return;
+        }
+
+        const tbody = editTable.querySelector("tbody");
+        if (!tbody) {
+            console.error("tbody not found");
+            return;
+        }
+
+        const rows = tbody.querySelectorAll("tr");
+        if (rows.length === 0) {
+            console.warn("No department rows found");
+            return;
+        }
+
+        // Each department = 2 rows
+        for (let i = 0; i < rows.length; i += 2) {
+
+            const planRow = rows[i];
+            const actualRow = rows[i + 1];
+
+            if (!planRow || !actualRow) continue;
+
+            const department = planRow.cells[1]?.innerText.trim() || "";
+
+            const months = [];
+
+            for (let m = 2; m < planRow.cells.length; m++) {
+
+                const plannedInput = planRow.cells[m]?.querySelector("input");
+                const actualInput  = actualRow.cells[m]?.querySelector("input");
+
+                months.push({
+                    monthIndex: m - 2,
+                    planned: plannedInput?.value || "",
+                    actual: actualInput?.value || ""
+                });
+            }
+
+            result.departments.push({
+                department,
+                months
+            });
+        }
+        console.log("Collected Data:", result);
+        const payload = JSON.stringify({ auditPayload : result });
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/AuditReport/control/createAuditPlan", true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if(xhr.readyState === 4){
+                if(xhr.status === 200){
+                    alert("Data stored successfully!");
+                } else {
+                    alert("Failed to store data.");
+                }
+            }
+        }
+        xhr.send(payload);
+        printBtn.style.display="none";
+        saveBtn.style.display = "none";
+    });
+});
+</script>

@@ -78,7 +78,7 @@ under the License.
     border-radius: 5px;
     padding: 4px 8px;
     font-size: 1.4rem;
-    width: 8.5rem;
+    width: 14rem;
   }
 
   .scroll-wrapper {
@@ -1013,6 +1013,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/viewriskManagement?printdoc=done&docId=" + encodeURIComponent(docIdNew);
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");

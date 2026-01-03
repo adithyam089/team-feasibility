@@ -20,7 +20,6 @@ import java.util.List
 import java.text.SimpleDateFormat
 import java.util.Base64
 
-logInfo("Loading CM Audit for PRINT — FormatNo: ${parameters.formatNo} ${parameters.printDoc}")
 
 def saveCmAudit() {
     def payload = parameters.cmAuditData
@@ -31,7 +30,7 @@ def saveCmAudit() {
 
     Map<String, Object> header = payload.cmAuditHeader
     List<Map<String, Object>> rows = payload.cmAuditRows
-
+    logInfo("Test" + rows)
 
     // -------------------------------
     //     CREATE HEADER RECORD
@@ -209,7 +208,7 @@ if (parameters.formatNo && parameters.printDoc) {
         def fieldDataList = from("CmAuditTableData")
                 .where("tableId", rowHdr.tableId)
                 .queryList()
-
+        
         def fieldMap = [:]
 
         fieldDataList.each { f ->
@@ -243,10 +242,11 @@ if (parameters.formatNo && parameters.printDoc) {
             fieldMap        : fieldMap
         ]
     }
-
+    logInfo("test" + finalRows)
     context.cmAuditColumns   = columnSet as List
     context.cmAuditListDetail = finalRows
-
+    context.pageLayoutWidth=columnSet.size() + 10 +"in";
+    logInfo("width" + context.pageLayoutWidth)
     logInfo("CM Audit loaded. Rows=${finalRows.size()}, Cols=${columnSet.size()}")
 }
 
@@ -272,4 +272,77 @@ if (parameters.formatNo && parameters.create) {
 
     logInfo("Data loaded for create mode.")
 }
+
+if (parameters.formatNo && parameters.printDocument) {
+
+    logInfo("Loading CM Audit for PRINT — FormatNo: ${parameters.formatNo}")
+
+    def delegator = context.delegator
+
+    /* ================= HEADER ================= */
+    def header = from("CmAuditHeader")
+            .where("formatNo", parameters.formatNo)
+            .queryFirst()
+
+    if (!header) {
+        logError("No CM Audit Header found for formatNo=${parameters.formatNo}")
+        return
+    }
+
+    context.cmAuditListTitle = header
+
+    /* ================= TABLE DATA ================= */
+    def tableHeaders = from("CmAuditTableHeader")
+            .where("cmAuditId", header.cmAuditId)
+            .queryList()
+
+    def rows = []
+    def columnSet = new LinkedHashSet()   // preserve order
+
+    tableHeaders.each { rowHdr ->
+
+        def fieldDataList = from("CmAuditTableData")
+                .where("tableId", rowHdr.tableId)
+                .queryList()
+
+        def fieldMap = [:]
+
+        fieldDataList.each { f ->
+            columnSet.add(f.fieldName)
+
+            def docList = from("ConfigAuditDoc")
+                    .where("genId", f.genId)
+                    .queryList()
+
+            def docs = docList.collect { d ->
+                [
+                    docId    : d.docId,
+                    fileName : d.fileName,
+                    base64   : d.fileData
+                                ? Base64.encoder.encodeToString(d.fileData)
+                                : null
+                ]
+            }
+
+            fieldMap[f.fieldName] = [
+                value     : f.fieldValue ?: "",
+                documents : docs
+            ]
+        }
+
+        rows << [
+            partNo          : rowHdr.partNo,
+            partDescription : rowHdr.partDescription,
+            fieldMap        : fieldMap
+        ]
+    }
+
+    context.cmAuditColumns    = columnSet as List
+    context.cmAuditListDetail = rows
+     context.pageLayoutWidth=columnSet.size() +6 +"in";
+    logInfo("width" + context.pageLayoutWidth)
+    logInfo("CM Audit loaded. Rows=${rows.size()}, Cols=${columnSet.size()}")
+    logInfo("CM Audit loaded. Rows=${rows.size()}, Cols=${columnSet.size()}")
+}
+
 

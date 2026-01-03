@@ -123,45 +123,63 @@ def createRiskRegister(){
     }
 }
 
-def createTurtleDoc(){
+def createTurtleDoc() {
+    // Get the list of TurtleDetails passed as parameters
     List<Map<String, Object>> partiesDetails = parameters.TurtleDetails
-        
-    logInfo('Uploaded file found; processing sub-content'+partiesDetails)
-    def docId=partiesDetails[-1].docId
-    Map<String,Object> newHeader =[
-        docId:partiesDetails[-1].docId,
-        revision:partiesDetails[-1].revision,
-        date:partiesDetails[-1].saveDate,
-        approve:partiesDetails[-1].approver ,
-        previewer:partiesDetails[-1].previewer,
-        prepared:partiesDetails[-1].preparer,
-        typeHeader:partiesDetails[-1].type,
+
+    if (!partiesDetails || partiesDetails.isEmpty()) {
+        return error("No TurtleDetails provided")
+    }
+
+    logInfo("Uploaded file found; processing sub-content: ${partiesDetails}")
+
+    // Use the last entry for header info
+    def headerData = partiesDetails[-1]
+    def docId = headerData.docId  // keep as String
+
+    // Prepare TurtleHeader entity
+    Map<String, Object> newHeader = [
+        docId: docId,
+        revision: headerData.revision,
+        date: headerData.saveDate,
+        approve: headerData.approver,
+        previewer: headerData.previewer,
+        prepared: headerData.preparer,
+        typeHeader: headerData.type
     ]
-    delegator.create("RiskHeader",newHeader)
-    (0..<partiesDetails.size()-1).each{ i ->
+
+    // Create header
+    delegator.create("TurtleHeader", newHeader)
+
+    // Loop through all entries except the last one (header)
+    (0..<(partiesDetails.size() - 1)).each { i ->
         def parties = partiesDetails[i]
-   if (parties != null && parties instanceof Map) {
-                    def genId = delegator.getNextSeqId("TurtleData")
-                    Map<String, Object> newTable = [
-                        genId: genId,
-                        docId: partiesDetails[-1].docId,
-                        supplier: parties.supplier,
-                        customer: parties.customer,
-                        inputData:parties.input,
-                        resources: parties.resources,
-                        risk: parties.risk,
-                        content: parties.content,
-                        personnel:parties.personnel,
-                        oppurtunities: parties.oppurtunities,
-                        process: parties.process,
-                        kpi: parties.kpi,
-                        outputData:parties.output,
-                    ]
 
-                    delegator.create("TurtleData", newTable)
+        if (parties != null && parties instanceof Map) {
+            // Generate numeric ID for TurtleEntityData
+            def genId = delegator.getNextSeqId("TurtleData")
 
-    }}
-    logInfo("Document No"+docId)
+            Map<String, Object> newTable = [
+                genId: genId,
+                docId: docId,  // reference to header
+                supplier: parties.supplier,
+                customer: parties.customer,
+                inputData: parties.input,
+                resources: parties.resources,
+                risk: parties.risk,
+                content: parties.content,
+                personnel: parties.personnel,
+                oppurtunities: parties.oppurtunities,
+                process: parties.process,
+                kpi: parties.kpi,
+                outputData: parties.output
+            ]
+
+            delegator.create("TurtleEntityData", newTable)
+        }
+    }
+
+    logInfo("Document created successfully: ${docId}")
     return success([docId: docId])
 }
 
@@ -254,12 +272,79 @@ if(parameters.docId && parameters.create){
 }
 logInfo("Work for Turtle")
 if(parameters.docId && parameters.turtle){
-   fematitle=from( 'RiskHeader').where('docId',parameters.docId).queryOne()
+   fematitle=from( 'TurtleHeader').where('docId',parameters.docId).queryOne()
     context.date=fematitle.date
     logInfo("Work for Turtle")
     logInfo("dt"+ context.date)
     context.ramsOutputTitle=fematitle
-    femaDetail=from('TurtleData').where('docId',parameters.docId).queryList()
+    femaDetail=from('TurtleEntityData').where('docId',parameters.docId).queryList()
     context.ramsOutputDetails=femaDetail
     context.printdoc=fematitle.date 
+}
+
+if(parameters.typer == 'TURTLE'){
+if(parameters.docId || parameters.revision||parameters.approve||parameters.previewer||parameters.date_fld0_value || parameters.prepared || parameters.typer){
+    def conditions = []
+
+        if (parameters.revision) {
+            conditions << EntityCondition.makeCondition("system", EntityOperator.LIKE,"%" + parameters.revision+ "%")
+        }
+        if (parameters.approve) {
+            conditions << EntityCondition.makeCondition("subsystem", EntityOperator.LIKE,"%" + parameters.approve+ "%")
+        }
+        if (parameters.previewer) {
+            conditions << EntityCondition.makeCondition("subsubsystem", EntityOperator.LIKE,"%" + parameters.previewer+ "%")
+        }
+        if (parameters.docId) {
+            conditions << EntityCondition.makeCondition("docId", EntityOperator.LIKE, "%" + parameters.docId + "%")
+        }
+        if (parameters.prepared) {
+            conditions << EntityCondition.makeCondition("prepared", EntityOperator.LIKE, "%" + parameters.prepared + "%")
+        }
+        if(parameters.typer){
+            conditions << EntityCondition.makeCondition("typeHeader", EntityOperator.LIKE, "%" + parameters.typer + "%")
+        }
+        if (parameters.date_fld0_value) {
+            try {
+                def sdf = new SimpleDateFormat("yyyy-MM-dd")
+                sdf.setLenient(false) // enforce strict format parsing
+                def utilDate = sdf.parse(parameters.date_fld0_value.trim())
+                def startTimestamp = new Timestamp(utilDate.getTime())
+                Calendar cal = Calendar.getInstance()
+                cal.setTime(utilDate)
+                cal.add(Calendar.DAY_OF_MONTH, 1)
+                def endTimestamp = new Timestamp(cal.getTimeInMillis())
+
+                logInfo("Searching between: ${startTimestamp} and ${endTimestamp}")
+                
+                // Add to query condition
+                conditions << EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.GREATER_THAN_EQUAL_TO, startTimestamp),
+                    EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.LESS_THAN, endTimestamp)
+                ], EntityOperator.AND)
+            } catch (Exception e) {
+                logError("Failed to parse date_fld0_value: ${parameters.date_fld0_value}, Error: ${e.message}")
+            }
+        }
+
+        if (conditions) {
+            condition = EntityCondition.makeCondition(conditions, EntityOperator.AND)
+    }
+
+// Now query only with .where(condition) if condition is not null:
+
+    def query = from("TurtleHeader")
+    if (condition != null) {
+        query = query.where(condition)
+    }
+    def ramsList = query.queryList()
+    context.ramsList = ramsList
+    logInfo("It will run on the condition" +ramsList )
+}
+else{
+    def query = from("TurtleHeader")
+    def ramsList = query.queryList()
+    context.ramsList = ramsList
+    logInfo("It will run out of condition")
+}
 }

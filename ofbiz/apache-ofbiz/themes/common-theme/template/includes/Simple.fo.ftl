@@ -31,8 +31,8 @@ under the License.
     </fo:simple-page-master>
     <fo:simple-page-master master-name="simple-landscape"
         page-width="${pageLayoutWidth?default("27in")}" page-height="${pageLayoutHeight?default("11.5in")}"
-        margin-top="0.3in" margin-bottom="0.3in"
-        margin-left="0.4in" margin-right="0.6in">
+        margin-top="${topMargin?default("0.3in")}" margin-bottom="0.3in"
+        margin-left="${leftMargin?default("0.4in")}" margin-right="0.6in">
       <fo:region-body margin-top="1in" margin-bottom="0.5in"/>
       <fo:region-before extent="1in"/>
       <fo:region-after extent="0.5in"/>
@@ -156,10 +156,14 @@ under the License.
           <fo:table-row>
             <fo:table-cell>
               <fo:block>
-                <#if logoImageUrl??>
-                  <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
-                      content-height="scale-to-fit"/>
-                </#if>
+              <#if test??>
+                
+              <#else>
+                  <#if logoImageUrl??>
+                    <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
+                        content-height="scale-to-fit"/>
+                  </#if>
+              </#if>
               </fo:block>
             </fo:table-cell>
           <!--  <fo:table-cell >

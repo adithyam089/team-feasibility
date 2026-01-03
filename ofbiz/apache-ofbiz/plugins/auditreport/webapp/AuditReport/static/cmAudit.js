@@ -48,12 +48,9 @@ function addRow() {
     for (let i = 0; i < colCount; i++) {
         const cell = row.insertCell(i);
 
-        // Sr No column
-        if (i === 0) {
-            cell.textContent = rowCount;
-        }
+        
         // Fixed columns (Part No, Description, Drawing No)
-        else if (i <= 3) {
+        if (i <= 3) {
             cell.innerHTML = `
                 <input type="text"
                        name="col${i}_text"
@@ -90,7 +87,18 @@ function getColumnHeaders() {
 
     return headers;
 }
+function getColumnHeader() {
+    const headers = [];
+    const ths = document.querySelectorAll("#headerRow th");
 
+    ths.forEach((th, index) => { // skip Sr No
+
+        const input = th.querySelector("input");
+        headers.push(input ? input.value.trim() : th.innerText.trim());
+    });
+
+    return headers;
+}
 const tableData = [];
 const headers = getColumnHeaders();
 const rows = document.querySelectorAll("#auditTable tbody tr");

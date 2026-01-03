@@ -1,0 +1,1 @@
+context.listOfTemplate=from("SkillMatricTemplate").queryList()

@@ -213,34 +213,40 @@ td .cell-editable:focus {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Is the Version Control procedure followed as defined in the plan?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
                                     <option>No</option>
                                 </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                            <td><div class="cell-editable" contentEditable="true">No change in Customer documents </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Is the version numbering scheme and incremental scheme defined in the plan implemented?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
                                     <option>No</option>
                                 </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                            <td><div class="cell-editable" contentEditable="true">Customer identified </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Are the change requests handled as per the procedure defined in the plan?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
                                     <option>No</option>
                                 </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                            <td><div class="cell-editable" contentEditable="true"> No change</div></td>
                         </tr>
                     </tbody>
                 </table>
@@ -267,7 +273,9 @@ td .cell-editable:focus {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Have the CIs comprising each baseline been identified?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -277,7 +285,9 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Are the baselines established as per SCMP?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -287,7 +297,45 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Have the CI’s of the phases completed so far been properly labeled and
+                             baselined?
+(Refer CMP for the CI’s identified to be baselined, verify that naming conventions, engraving,
+ labelling and version control is being followed for all the CI’s)</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Is the integrity between the software baselines maintained?</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">Do base lines contain all the necessary CI’s?
+(e.g. baseline to contain Requirement Traceability, Approved Test Procedure, Process Flow Diagram, Potential Failure Mode Effect Analysis, Control Plan, Standard Operating Procedure, Drawings, etc.)
+</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                        </tr>
+                         <tr>
+                            <td><div class="cell-editable" contentEditable="true">
+                            During baselining and after are check-in / check-outs controlled?
+                            </div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -321,14 +369,14 @@ td .cell-editable:focus {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Is configuration status made available to the concerned stakeholders (either through tool or by status reports)?</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
                                     <option>No</option>
                                 </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                            <td><div class="cell-editable" contentEditable="true">Reporting to Top Management </div></td>
                         </tr>
                         <tr>
                             <td><div class="cell-editable" contentEditable="true"></div></td>
@@ -375,7 +423,17 @@ td .cell-editable:focus {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Evidence of labels on the version-controlled sources</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true">Identifications / Versions / Revisions</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">Is the baseline label applied to all files?</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -385,7 +443,7 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Label is locked</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -395,7 +453,18 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">All latest changes to the branch merged to the release branch before labeling
+</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true">No changes implemented </div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">Is there any private file present in official view apart from the build generated files</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -429,7 +498,7 @@ td .cell-editable:focus {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Does the release document defines the scope of the release?</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -439,7 +508,19 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">
+                            Are all known deficiencies been documented?
+                            </div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true">No deficiencies in documents </div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">Is there adequate documentation that identifies the environment to recreate the release?</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -449,7 +530,17 @@ td .cell-editable:focus {
                             <td><div class="cell-editable" contentEditable="true"> </div></td>
                         </tr>
                         <tr>
-                            <td><div class="cell-editable" contentEditable="true"></div></td>
+                            <td><div class="cell-editable" contentEditable="true">Has the release been created by using the right versions of the right components from the right repositories?</div></td>
+                            <td style="width:1rem">
+                                <select>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </td>
+                            <td><div class="cell-editable" contentEditable="true"> </div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="cell-editable" contentEditable="true">Is the correct version of User Documentation delivered along with the System?</div></td>
                             <td style="width:1rem">
                                 <select>
                                     <option>Yes</option>
@@ -580,6 +671,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                     if (xhr.status === 200) {
                         console.log("Success:", xhr.responseText);
                         alert("Data Stored successfully.");
+                        window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?docId=" + encodeURIComponent(formateId);
+
                     } else {
                         console.error("Error:", xhr.status, xhr.statusText);
                         alert("Failed to submit data.");

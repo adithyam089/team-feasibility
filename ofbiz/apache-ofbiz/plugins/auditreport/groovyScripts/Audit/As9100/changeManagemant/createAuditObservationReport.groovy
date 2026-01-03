@@ -50,7 +50,7 @@ def createAuditObservation() {
     // -------------------------------
     notesList.each { Map row ->
 
-        def noteId = delegator.getNextSeqId("InternalAuditObservationNotes")
+        def noteId = delegator.getNextSeqId("InternalAuditObservation")
 
         Map<String, Object> noteRecord = [
                 noteId     : noteId,
@@ -60,7 +60,7 @@ def createAuditObservation() {
                 category   : row.category
         ]
 
-        delegator.create("InternalAuditObservationNotes", noteRecord)
+        delegator.create("InternalAuditObservation", noteRecord)
         logInfo("Saved Note Row: ${noteRecord}")
     }
 
@@ -94,7 +94,7 @@ def updateInternalAudit() {
     ])
 
     // -------- LOAD EXISTING NOTES --------
-    def existingNotes = from("InternalAuditObservationNotes")
+    def existingNotes = from("InternalAuditObservation")
             .where("docId", header.recordNo)
             .queryList()
 
@@ -105,7 +105,7 @@ def updateInternalAudit() {
     def toDelete = existingNoteIds - sentNoteIds
 
     toDelete.each { noteId ->
-        delegator.removeByAnd("InternalAuditObservationNotes", [noteId: noteId])
+        delegator.removeByAnd("InternalAuditObservation", [noteId: noteId])
     }
 
     // -------- UPDATE OR CREATE ROWS --------
@@ -123,7 +123,7 @@ def updateInternalAudit() {
         } else {
             // --- CREATE NEW ROW ---
             runService("createInternalAuditNote", [
-                    noteId     : delegator.getNextSeqId("InternalAuditObservationNotes"),
+                    noteId     : delegator.getNextSeqId("InternalAuditObservation"),
                     docId      : header.recordNo,
                     clause     : r.clause,
                     observation: r.observation,
@@ -217,7 +217,7 @@ if (parameters.docId && parameters.printDoc) {
     context.auditHeader = header
 
   
-    def detailRaw = from("InternalAuditObservationNotes")
+    def detailRaw = from("InternalAuditObservation")
             .where("docId", header.docId)
             .queryList()
 
@@ -238,7 +238,7 @@ if (parameters.docId && parameters.create) {
 
     context.auditHeader = header
 
-    def detailRaw = from("InternalAuditObservationNotes")
+    def detailRaw = from("InternalAuditObservation")
             .where("docId", header.docId)
             .queryList()
 

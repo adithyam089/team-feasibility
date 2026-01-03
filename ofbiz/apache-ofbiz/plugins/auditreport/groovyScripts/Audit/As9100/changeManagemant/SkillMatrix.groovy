@@ -1,0 +1,180 @@
+import org.apache.ofbiz.base.util.UtilDateTime
+import org.apache.ofbiz.base.util.UtilProperties
+import org.apache.ofbiz.base.util.UtilValidate
+import org.apache.ofbiz.entity.condition.EntityConditionBuilder
+import org.apache.ofbiz.entity.GenericValue
+import org.apache.ofbiz.service.*
+import org.apache.ofbiz.base.util.*
+import org.apache.ofbiz.entity.*
+import java.sql.Timestamp
+import java.util.List
+import java.sql.Time
+import java.text.SimpleDateFormat
+
+def createSkillMatrixTemplate(){
+    templateList=parameters.TemplateList;
+    logInfo("Data" + templateList)
+    if(templateList){
+        templateId= delegator.getNextSeqId("SkillMatricTemplate")
+        GenericValue template = makeValue("SkillMatricTemplate", parameters)
+        template.templateId= templateId
+        template.templateName =  templateList[0]
+        template.create()
+        
+        templateList.drop(1).each{data ->
+           skillTitleId=delegator.getNextSeqId("SkillMatricTopic")
+           GenericValue skillTopic = makeValue("SkillMatricTopic", parameters)
+           skillTopic.skillTitleId=skillTitleId
+           skillTopic.templateId=templateId
+           skillTopic.skillName=data.mainSkill
+           skillTopic.create()
+           data.subSkills.each{subskill->
+            GenericValue skillSubTopic = makeValue("SkillMatricSubTopic", parameters)
+            skillSubTopic.skillSubTitleId=delegator.getNextSeqId("SkillMatricSubTopic")
+            skillSubTopic.skillTitleId=skillTitleId
+            skillSubTopic.subTitleName=subskill
+            skillSubTopic.create()
+           }
+        } 
+    }
+}
+Timestamp toTimestampSafe(def dateStr) {
+    if (!dateStr) {
+        return null
+    }
+
+    dateStr = dateStr.toString().trim()
+
+    if (!dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
+        Debug.logWarning("Invalid date format received: " + dateStr, "SkillMatrix")
+        return null
+    }
+
+    return UtilDateTime.toTimestamp(dateStr)
+}
+
+def createSkillMatrix() {
+
+    def skillMatrixList = parameters.skillMatrixList
+    def headers = skillMatrixList.header
+
+    def skillDocId = delegator.getNextSeqId("SkillMatricHeader")
+
+    Timestamp saveTs = toTimestampSafe(headers.saveDate)
+    template=""
+    headers.each{header -> 
+    template=header.templateId
+        GenericValue headerGV = delegator.makeValue("SkillMatricHeader", [
+            skillDocId           : skillDocId,
+            department           : header.department ?: "",
+            reviewedOn           : header.review ?: "",
+            nextReviewOn         : header.nextreview ?: "",
+            updateNo             : saveTs,
+            preparedBy           : header.prepare ?: "",
+            reviewedBy           : header.prepareview ?: "",
+            approvedBy           : header.approve ?: "",
+            addtionalDetail      : "",
+            additionalPreviewer : "",
+            everyQuarter         :header.assement,
+        ])
+
+    delegator.create(headerGV)
+    }
+    /* ================= EMPLOYEES ================= */
+
+    skillMatrixList.employees.each { emps ->
+        emps.each{ emp ->
+        logInfo("test" + emp)
+        def emplId = delegator.getNextSeqId("SkillMatricEmployee")
+
+        GenericValue empGV = delegator.makeValue("SkillMatricEmployee", [
+            emplId   : emplId,
+            empId    : emp.employeeId,
+            empName  : emp.employeeName,
+            position : emp.designation,
+            functionEmp : emp.function,
+        ])
+
+        delegator.create(empGV)
+
+        delegator.create(delegator.makeValue("SkillMatricDocAndEmployee", [
+            docId      : delegator.getNextSeqId("SkillMatricDocAndEmployee"),
+            skillDocId : skillDocId,
+            templateId : template,
+            emplId     : emplId
+        ]))
+        emp.skills.each { m ->
+        delegator.create(delegator.makeValue("EmployeeSkillRecord", [
+            skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
+            emplId       : emplId,
+            should       : m.should ?: "0",
+            actual       : m.actual ?: "0",
+            trainingPlan : m.trainingPlan ?: ""
+        ]))
+        }
+        }
+    }
+}
+String numberToAlpha(int num) {
+    String result = ""
+    while (num > 0) {
+        num--
+        int letterCode = ((int) 'A') + (num % 26)
+        result = ((char) letterCode).toString() + result
+        num = num / 26
+    }
+    return result
+}
+
+
+templateId=parameters.templateId
+if(templateId){
+    topics=from("SkillMatricTopic").where('templateId',templateId).queryList()
+    logInfo("test" + topics)
+    topicDetails=[]
+    
+    topics.each{topic->
+        topicsubDetails=[:]
+        subtitle=from('SkillMatricSubTopic').where('skillTitleId',topic.skillTitleId).queryList()
+        topicsubDetails.put('Header',topic)
+        topicsubDetails.put('SubHeader',subtitle)
+        topicDetails.add(topicsubDetails)
+    }
+    context.templateId=templateId
+    context.topicDetails=topicDetails
+}
+
+skillDocId=parameters.skillDocId
+if(skillDocId){
+    skillHeader=from('SkillMatricHeader').where("skillDocId",skillDocId).queryFirst()
+    context.header=skillHeader
+    skillDocDetails=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryList()
+    skillDoctemp=from("SkillMatricDocAndEmployee").where("skillDocId",skillDocId).queryFirst()
+    skillOutDetails=[]
+    skillDetails=[:]
+    skillDocDetails.each{data ->
+        employee=from("SkillMatricEmployee").where("emplId",data.emplId).queryFirst()
+        skillDetails.put("employe",employee)
+        employeeSkill=from("EmployeeSkillRecord").where("emplId",data.emplId).queryList()
+        skillDetails.put("skill",employeeSkill)
+        skillOutDetails.add(skillDetails)
+    }
+    lenghtDetect = 0;
+    letter=1;
+    context.skillOutDetails=skillOutDetails
+    topics=from("SkillMatricTopic").where('templateId',skillDoctemp.templateId).queryList()
+    topicDetails=[]
+    topics.each{topic->
+        topicsubDetails=[:]
+        subtitle=from('SkillMatricSubTopic').where('skillTitleId',topic.skillTitleId).queryList()
+        topicsubDetails.put('letter',numberToAlpha(letter))
+        topicsubDetails.put('Header',topic)
+        topicsubDetails.put('SubHeader',subtitle)
+        lenghtDetect=lenghtDetect+subtitle.size()
+        topicDetails.add(topicsubDetails)
+        letter++
+    }
+    context.topicDetails=topicDetails
+    logInfo("lenghtDetect" + lenghtDetect)
+    context.pageLayoutWidth=lenghtDetect - 1.7 + "in";
+}

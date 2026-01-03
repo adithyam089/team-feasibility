@@ -687,10 +687,18 @@ button:hover, .submit-btn:hover {
   }
   let currentCell = null;
 
-    function toggleSection(el) {
+    
+function toggleSection(el) {
+        debugger;
         el.parentElement.classList.toggle("active");
+        if ( el.parentElement.classList.contains("active")) {
+        setTimeout(() => {
+            el.parentElement.querySelectorAll("textarea").forEach(t => {
+                autoResizeTextarea(t);
+            });
+        }, 10);
     }
-
+    }
   function openEditor(cell) {
   currentCell = cell;
   document.getElementById('editorTextarea').value = cell.innerText.trim();
@@ -807,7 +815,12 @@ document.getElementById("editBtn").addEventListener("click", function () {
   document.getElementById("editBtn").style.display = "none";
 
 });
+function autoResizeTextarea(textarea) {
+    if (!textarea) return;
 
+    textarea.style.height = "auto";
+    textarea.style.height = textarea.scrollHeight + "px";
+}
 document.addEventListener("DOMContentLoaded", () => {
   let docIdOld;
   let docIdNew;
@@ -952,9 +965,5 @@ document.getElementById("editBtn").style.display = "inline-block";
       // Send the request
       xhr.send(payload);
 });})
-
-  const normal = new jsstats.NormalDistribution(0, 1);
-  console.log(normal.cdf(3.16));
-
 </script>
 

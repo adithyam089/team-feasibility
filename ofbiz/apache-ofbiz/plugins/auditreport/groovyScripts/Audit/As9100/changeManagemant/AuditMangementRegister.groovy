@@ -59,43 +59,39 @@ def createAuditSchedule(){
         } 
     }
 }
+Timestamp toTimestampSafe(String dateStr) {
+    if (UtilValidate.isEmpty(dateStr)) {
+        return null
+    }
+    try {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd")
+        sdf.setLenient(false)
+        return new Timestamp(sdf.parse(dateStr).time)
+    } catch (Exception e) {
+        Debug.logError("Invalid date format: ${dateStr}", "AuditMangementRegister")
+        return null
+    }
+}
 
 def createAuditPlan() {
     def inputJson = parameters.auditPayload
     def delegator = delegator
     def dispatcher = dispatcher
+    tester = from('InternalAuditHeader').where('docId',inputJson.document.docId).queryFirst()
+    if(tester){
+        updateInternalAuditPlan()
 
-    logInfo("Input JSON: ${inputJson}")
-
-    // Safe timestamp converter — declare once here
-def toTimestampSafe = { str ->
-    if (str && str.trim()) {
-        try {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd")
-            sdf.setLenient(false)
-            java.util.Date d = sdf.parse(str)
-            return new Timestamp(d.getTime())
-        } catch (Exception e) {
-            Debug.log("Invalid date string passed: ${str}", "AuditMangementRegister")
-            return null
-        }
-    }
-    return null
-}
-
-    // 1. Store document header
-    def docId = inputJson.document.docId ?: delegator.getNextSeqId("InternalAuditHeader")
+    } else {
+        def docId = inputJson.document.docId ?: delegator.getNextSeqId("InternalAuditHeader")
     GenericValue header = delegator.makeValue("InternalAuditHeader")
     header.docId = docId
     header.preparedBy = inputJson.document.prepare
     header.reviewBy = inputJson.document.review
     header.approveBy = inputJson.document.approve
-    delegator.createOrStore(header)
+    delegator.create(header)
 
-    // 2. Iterate departments
     inputJson.departments.each { dept ->
     def departmentId = delegator.getNextSeqId("InternalAuditDepartment")
-
     GenericValue deptGV = delegator.makeValue("InternalAuditDepartment")
     deptGV.departmentId = departmentId
     deptGV.docId = docId
@@ -103,31 +99,118 @@ def toTimestampSafe = { str ->
     deptGV.preparedBy = inputJson.document.prepare
     deptGV.reviewBy = inputJson.document.review
     deptGV.approveBy = inputJson.document.approve
-    delegator.createOrStore(deptGV)
-
+    delegator.create(deptGV)
+    logInfo("tetsing here" )
     dept.months.each { monthData ->
-        def plannedTs = toTimestampSafe(monthData.planned)
-        def actualTs = toTimestampSafe(monthData.actual)
+        logInfo("inside here" )
+        def plannedTs = monthData.planned
+        def actualTs = monthData.actual
+        logInfo("tetsing here" )
         Calendar cal = Calendar.getInstance()
-        cal.setTime(plannedTs)
-
+      
         if (plannedTs) {
+            logInfo("tetsing here"   )
             GenericValue planGV = delegator.makeValue("InternalAuditPlan")
             planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
             planGV.departmentId = departmentId
+            logInfo("tetsing here" )
             planGV.planYear = cal.get(Calendar.YEAR)
+            logInfo("tetsing here" )
             planGV.planMonth = cal.get(Calendar.MONTH) + 1
+            logInfo("tetsing here" )
             planGV.plannedDate = plannedTs
-            delegator.createOrStore(planGV)
+            delegator.create(planGV)
         }
         if (actualTs) {
+            logInfo("tetsing here" )
             GenericValue actualGV = delegator.makeValue("InternalAuditActual")
             actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
             actualGV.departmentId = departmentId
             actualGV.actualDate = actualTs
-            delegator.createOrStore(actualGV)
+            delegator.create(actualGV)
         }
     }
 }
-    return ["success": true, "docId": docId]
+    }
+    
+    return ["success": true]
+}
+
+
+def updateInternalAuditPlan() {
+    def inputJson = parameters.auditPayload
+    def docId = inputJson?.document?.docId
+    logInfo("Working: " + inputJson)
+
+    if (!docId) {
+        return error("docId is required for update")
+    }
+
+    department = from("InternalAuditDepartment").where("docId", docId).queryList()
+    
+    .each { deptGV ->
+        delegator.removeByAnd("InternalAuditPlan", [departmentId: deptGV.departmentId])
+        delegator.removeByAnd("InternalAuditActual", [departmentId: deptGV.departmentId])
+    }
+
+    delegator.removeByAnd("InternalAuditDepartment", [docId: docId])
+    
+    GenericValue headerGV = from("InternalAuditHeader").where("docId", docId).queryFirst()
+    if (!headerGV) {
+        headerGV = delegator.makeValue("InternalAuditHeader")
+        headerGV.docId = docId
+    }
+
+    headerGV.preparedBy = inputJson.document.prepare
+    headerGV.reviewBy = inputJson.document.review
+    headerGV.approveBy = inputJson.document.approve
+    headerGV.lastUpdatedStamp = UtilDateTime.nowTimestamp()
+    delegator.store(headerGV)
+
+    /* =========================
+     * 3️⃣ INSERT NEW DEPARTMENTS, PLANS, ACTUALS
+     * ========================= */
+    inputJson.departments.each { dept ->
+    def departmentId = delegator.getNextSeqId("InternalAuditDepartment")
+    GenericValue deptGV = delegator.makeValue("InternalAuditDepartment")
+    deptGV.departmentId = departmentId
+    deptGV.docId = docId
+    deptGV.departmentName = dept.department
+    deptGV.preparedBy = inputJson.document.prepare
+    deptGV.reviewBy = inputJson.document.review
+    deptGV.approveBy = inputJson.document.approve
+    delegator.create(deptGV)
+    logInfo("tetsing here" )
+    dept.months.each { monthData ->
+        logInfo("inside here" )
+        def plannedTs = monthData.planned
+        def actualTs = monthData.actual
+        logInfo("tetsing here" )
+        Calendar cal = Calendar.getInstance()
+      
+        if (plannedTs) {
+            logInfo("tetsing here"   )
+            GenericValue planGV = delegator.makeValue("InternalAuditPlan")
+            planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
+            planGV.departmentId = departmentId
+            logInfo("tetsing here" )
+            planGV.planYear = cal.get(Calendar.YEAR)
+            logInfo("tetsing here" )
+            planGV.planMonth = cal.get(Calendar.MONTH) + 1
+            logInfo("tetsing here" )
+            planGV.plannedDate = plannedTs
+            delegator.create(planGV)
+        }
+        if (actualTs) {
+            logInfo("tetsing here" )
+            GenericValue actualGV = delegator.makeValue("InternalAuditActual")
+            actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
+            actualGV.departmentId = departmentId
+            actualGV.actualDate = actualTs
+            delegator.create(actualGV)
+        }
+    }
+    }
+
+    return success("Internal Audit Plan fully replaced successfully", [docId: docId])
 }

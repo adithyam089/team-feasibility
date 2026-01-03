@@ -1,0 +1,450 @@
+<#--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+  <style>
+ .container {
+      border: 1px solid #000;
+      padding: 20px;
+      max-width: 120rem;
+      margin: auto;
+      background: white;
+    }
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 2px solid #1a3fa3;
+      padding-bottom: 16px;
+    }
+    .header h1 {
+      background: linear-gradient(135deg, #0c2d7c, #1a3fa3);
+      color: white;
+      padding: 16px 24px;
+      font-size: 28px;
+      border-radius: 8px;
+      margin: 0;
+    }
+
+    .header-info {
+      background: #f7f9fc;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e0e6f0;
+      font-size: 14px;
+    }
+
+    .header-info div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+    }
+
+    th {
+      background: #0c2d7c;
+      color: white;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #1a3fa3;
+    }
+
+    td {
+      border: 1px solid #e0e6f0;
+      padding: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f4f7ff;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    input,
+    select {
+      border: none;
+      border-bottom: 2px solid #1a3fa3;
+      padding: 6px 8px;
+      font-size: 14px;
+      background: transparent;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-bottom-color: #0c2d7c;
+    }
+    button {
+      margin-top: 3rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+    }
+
+    .cell-editable {
+      padding: 0.7rem;
+      min-height: 30px;
+      cursor: pointer;
+    }
+
+    /* Popup Editor */
+    #editorModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#editorModal.show {
+  display: flex;
+  opacity: 1;
+}
+
+#editorBox {
+  background: white;
+  padding: 20px;
+  width: 60%;
+  max-width: 600px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transform: scale(0.9);
+  animation: popupZoom 0.3s ease forwards;
+}
+
+@keyframes popupZoom {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+    #editorTextarea {
+      height: 200px;
+      font-size: 16px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+    }
+
+    .editor-buttons {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .editor-buttons button {
+      padding: 8px 16px;
+      background-color: #0c2d7c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+     .scroll-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 6px;
+  }
+
+  /* Smooth scroll & modern scrollbar */
+  .scroll-wrapper::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #1a3fa3;
+    border-radius: 5px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1a3fa3;
+  }
+  .loading-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loading-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px #00000088;
+  }
+
+  .spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #0c2d7c;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .loading-text {
+    font-size: 1.2rem;
+    color: #0c2d7c;
+  }
+.rotate {
+  
+height: 19rem;
+ 
+  width:100%;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px 4px;
+}
+td input{
+    width:3rem;
+}
+.header-info select {
+      width:18rem;
+      border: 0px;
+      margin-left: 1rem;
+      padding: 1rem;
+      border-bottom: 1px dashed black;
+    }
+
+    /* ===== Legend Styles ===== */
+.legend-box {
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  min-width: 60%;
+}
+
+.legend-box h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #0c2d7c;
+}
+
+.legend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.legend-table td {
+  padding: 6px 8px;
+  text-align:left;
+}
+
+/* Skill Levels */
+.lvl {
+  width: 34px;
+  text-align: center;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 4px;
+}
+.lvl-0 { background:#b71c1c; }
+.lvl-1 { background:#e53935; }
+.lvl-2 { background:#fbc02d; color:#000; }
+.lvl-3 { background:#43a047; }
+.lvl-4 { background:#1b5e20; }
+
+/* Training Status */
+.status {
+  width: 40px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 4px;
+  color: #fff;
+}
+.trained { background:#2e7d32; }
+.planned { background:#f9a825; color:#000; }
+.na { background:#757575; }
+
+  </style>
+
+
+<div class="container">
+  <header class="header">
+    <h1 style="color:white;">Skill Matrix</h1>
+      <div class="header-info">
+        <div>Reviewed on: <input  id="docId" value="${header.reviewedOn}"/></div>
+        <div style="margin-top:1rem;">Next Review on: <input  id="revision" value="${header.nextReviewOn}"/></div>
+        <div style="margin-top:1rem;">Update on: <input  id="saveDate" value="${header.updateNo!""}"/></div>
+        <div>Assessment Period : <input  value="${header.everyQuarter!""}"/></div>
+      </div>
+  </header>
+    <div style="display:flex; gap:24px; margin:20px 0;">
+
+  <!-- Skill Level Legend -->
+  <div class="legend-box">
+    <h4>Skill Level</h4>
+    <table class="legend-table">
+      <tr><td class="lvl lvl-0">0</td><td>Not Applicable</td></tr>
+      <tr><td class="lvl lvl-1">1</td><td>The Employee has a basic knowledge can do the task independently (Basic level)</td></tr>
+      <tr><td class="lvl lvl-2">2</td><td>The Employee has the skill for independent task completion and quality that go beyond the basic(Advance level)</td></tr>
+      <tr><td class="lvl lvl-3">3</td><td>The Employee has the skill for independent and qualitative task(Expert)</td></tr>
+      <tr><td class="lvl lvl-4">4</td><td>The Employee has the skill for independent and qualitative task completion and may initiate optimization approaches,sources of error fix and work out solutions(specialist)</td></tr>
+    </table>
+  </div>
+
+  <!-- Training Status Legend -->
+  <div class="legend-box">
+    <h4>Training Status</h4>
+    <table class="legend-table">
+      <tr><td class="status lvl-0">H1</td><td>Training Identified &mdash; First Half</td></tr>
+      <tr><td class="status planned">H1</td><td>Training Planned &mdash; First Half</td></tr>
+      <tr><td class="status trained">H1</td><td>Training Completed &mdash; First Half</td></tr>
+      <tr><td class="status lvl-0">H2</td><td>Training Identified &mdash; Second Half</td></tr>
+      <tr><td class="status trained">H2</td><td>Training Planned &mdash; Second Half</td></tr>
+      <tr><td class="status planned">H2</td><td>Training Completed &mdash; Second Half</td></tr>
+    </table>
+  </div>
+
+</div>
+  <div class="scroll-wrapper">
+    <table>
+      <thead>
+        <tr>
+            <th style="width:15rem"></th>
+            <th style="width:15rem"></th>
+            <th style="width:5rem"></th>
+            <#list topicDetails as topic>
+                <th colspan="${topic.SubHeader ?size}" style="text-align:center">${topic.Header.skillName}</th>
+            </#list>
+        </tr>
+        <tr>
+            <th >Staff</th>
+            <th >Functions</th>
+            <th >Skill Level</th>
+            <#list topicDetails as topic>
+            <#list topic.SubHeader as sub>
+                <th class="rotate">${sub.subTitleName}</th>
+                </#list>
+            </#list>
+        </tr>
+        
+      </thead>
+      <#assign totalSubHeaders = 0>
+      <#list topicDetails as item>
+            <#assign totalSubHeaders = totalSubHeaders + (item.SubHeader?size)>
+        </#list>
+      <tbody>
+      <#list skillOutDetails as data>
+        <tr style="border:3px solid black;border-bottom:0px;">
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.empId}</div></td>
+            <td style="border-right:3px solid black;" rowspan="3"><div  >${data.employe.functionEmp}</div></td>
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Should</div></td>
+        <#list data.skill as i> 
+            
+              <td style="border-right:3px solid black;">${i.should}</td>
+            
+        </#list>
+        </tr>
+        <tr style="border-left:3px solid black;border-right:3px solid black">
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.empName}</div></td>
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Actual</div></td>
+         <#list data.skill as i> 
+              <td style="border-right:3px solid black;">${i.actual}</td>
+        </#list>
+        </tr>
+        <tr style="border:3px solid black;border-top:0px;">
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.position}</div></td>
+            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
+            <#list data.skill as i> 
+              <#if "0" == i.trainingPlan>
+                <td style="border-right:3px solid black;">
+              <#elseif '1' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:Red;color:white;">H1
+              <#elseif '2' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:yello;color:white;">H1
+              <#elseif '3' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:green;color:white;">H1
+              <#elseif '4' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:Red;color:white;">H2
+              <#elseif '5' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:yellow;color:white;">H2
+              <#elseif '6' == i.trainingPlan>
+                <td style="border-right:3px solid black;background-color:green;color:white;">H2
+              </#if></td>
+        </#list>
+        </tr>
+        </#list>
+      </tbody>
+    </table>
+  </div>
+    <footer class="footer">
+      <div>Prepared By:<input  id="preparer" value="${header.preparedBy}"/></div>
+      <div>Preview By:<input id="previewer" value="${header.reviewedBy}"/></div>
+      <div>Approved By:<input id="approver" value="${header.approvedBy}"/></div>
+    </footer>
+    <button ><a style="color:white; font-size:1.2rem;" href="skillMatrixReport?skillDocId=${header.skillDocId}">Print Document</a></button>
+
+</div>
+
+
+
+
+
+
+

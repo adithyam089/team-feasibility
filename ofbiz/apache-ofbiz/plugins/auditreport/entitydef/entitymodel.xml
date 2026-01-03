@@ -156,7 +156,7 @@
 
     <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
-        <field name="docId" type="id" />
+        <field name="docId" type="id-long" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="approve" type="name" />
@@ -167,7 +167,7 @@
     </entity>
     <entity entity-name="RiskData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="id-long" />
         <field name="riskId" type="id" />
         <field name="description" type="name" />
         <field name="owner" type="url" />
@@ -242,7 +242,7 @@
     </entity>
     <entity entity-name="TurtleData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="inputData" type="url" />
         <field name="resources" type="url" />
         <field name="risk" type="url" />
@@ -627,8 +627,8 @@
 
 
     <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
-        <field name="docId" type="id" />
-        <field name="parenDocId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="parenDocId" type="id-long" />
         <field name="issueNo" type="long-varchar" />
         <field name="issueDate" type="long-varchar" />
         <field name="revision" type="long-varchar" />
@@ -636,6 +636,7 @@
         <field name="saveDate" type="long-varchar" />
         <field name="preparedBy" type="long-varchar" />
         <field name="approvedBy" type="long-varchar" />
+        <field name="reviewedBy" type="long-varchar" />
         <field name="purpose" type="very-long" />
         <field name="scope" type="very-long" />
         <field name="responsibility" type="very-long" />
@@ -648,8 +649,8 @@
     </entity>
     <entity entity-name="QSPProcedure" package-name="org.apache.ofbiz.AuditReport"
         title="QSP_PROCEDURE">
-        <field name="procedureId" type="id" />
-        <field name="docId" type="id" />
+        <field name="procedureId" type="id-long" />
+        <field name="docId" type="id-long" />
         <field name="department" type="long-varchar" />
         <field name="stepNo" type="long-varchar" />
         <field name="stepTitle" type="url" />
@@ -662,8 +663,8 @@
     </entity>
     <entity entity-name="QSPDocument" package-name="org.apache.ofbiz.AuditReport"
         title="QSP_DOCUMENT">
-        <field name="docRowId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docRowId" type="id-long" />
+        <field name="docId" type="id-long" />
         <field name="department" type="long-varchar" />
         <field name="slNo" type="numeric" />
         <field name="document" type="long-varchar" />
@@ -678,24 +679,24 @@
     <entity entity-name="AuditCheckList" package-name="org.apache.ofbiz.AuditReport"
         title="AuditCheckList Entity">
         <field name="genId" type="id" />
-        <field name="formateId" type="id-long" />
+        <field name="formateId" type="long-varchar" />
         <field name="revision" type="id" />
         <field name="date" type="date" />
         <field name="docId" type="short-varchar" />
-        <field name="docVersion" type="id" />
+        <field name="docVersion" type="long-varchar" />
         <field name="configType" type="long-varchar" />
         <field name="projectName" type="long-varchar" />
         <field name="projectManager" type="short-varchar" />
         <field name="audited" type="short-varchar" />
         <field name="projectNo" type="id-long" />
         <field name="partId" type="long-varchar" />
-        <field name="auditees" type="long-varchar" />
+        <field name="auditees" type="very-long" />
         <prim-key field="genId" />
     </entity>
     <entity entity-name="PhysicalAuditCheckHeader" package-name="org.apache.ofbiz.AuditReport"
         title="PhysicalAuditCheck Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="revision" type="id" />
         <field name="date" type="name" />
         <field name="configType" type="name" />
@@ -704,7 +705,7 @@
     <entity entity-name="PhysicalAuditCheckData" package-name="org.apache.ofbiz.AuditReport"
         title="PhysicalAuditCheck List Entity">
         <field name="genId" type="id" />
-        <field name="docId" type="id" />
+        <field name="docId" type="long-varchar" />
         <field name="headerType" type="name" />
         <field name="congigDescreption" type="name" />
         <field name="fieldType" type="long-varchar" />
@@ -770,6 +771,7 @@
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
         <field name="doctype" type="id" />
+        <field name="status" type="very-long" />
         <field name="scheduleDate" type="date" />
         <field name="iqaNo" type="name"></field>
         <field name="reviewBy" type="name"></field>
@@ -778,9 +780,6 @@
         <field name="addtionalDetail" type="very-long" />
         <field name="additionalPreviewer" type="short-varchar" />
         <prim-key field="docId" />
-        <relation type="many" rel-entity-name="InternalAuditScheduleHeader">
-            <key-map field-name="docId" />
-        </relation>
     </entity>
     <entity entity-name="InternalAuditScheduleNotes"
         package-name="org.apache.ofbiz.AuditReport"
@@ -832,7 +831,19 @@
             <key-map field-name="docId" />
         </relation>
     </entity>
-
+    <entity entity-name="InternalAuditObservation"
+        package-name="org.apache.ofbiz.AuditReport"
+        title="Internal Audit Department">
+        <field name="noteId" type="id" />
+        <field name="docId" type="id-long" />
+        <field name="clause" type="short-varchar" />
+        <field name="observation" type="very-long" />
+        <field name="category" type="very-long"></field>
+        <prim-key field="noteId" />
+        <relation type="one" fk-name="IAS_NOTE" rel-entity-name="InternalAuditObservationHeader">
+            <key-map field-name="docId" />
+        </relation>
+    </entity>
 
     <entity entity-name="CmAuditHeader" package-name="org.apache.ofbiz.AuditReport"
         title="CM Audit Header">
@@ -979,6 +990,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="templateId" type="id-long" />
         <field name="skillDocId" type="id-long" />
         <field name="emplId" type="very-long" />
         <prim-key field="docId" />
@@ -990,6 +1002,7 @@
         <field name="position" type="id-long" />
         <field name="empName" type="very-long" />
         <field name="empId" type="very-long"></field>
+        <field name="functionEmp" type="very-long" />
         <prim-key field="emplId" />
     </entity>
     <entity entity-name="EmployeeSkillRecord"
@@ -1002,9 +1015,6 @@
         <field name="trainingPlan" type="very-long"></field>
         <field name="skillTitleId" type="id-long"></field>
         <prim-key field="skillId" />
-        <relation type="one" fk-name="SKIL_RECORD" rel-entity-name="SkillMatricEmployee">
-            <key-map field-name="emplId" />
-        </relation>
     </entity>
     <entity entity-name="SkillMatricTemplate"
         package-name="org.apache.ofbiz.AuditReport"
@@ -1029,10 +1039,37 @@
         title="Internal Audit Department">
         <field name="skillSubTitleId" type="id-long" />
         <field name="skillTitleId" type="id-long" />
-        <field name="subTitleName" type="long-comment" />
+        <field name="subTitleName" type="very-long" />
         <prim-key field="skillSubTitleId" />
          <relation type="one" fk-name="SKIL_SUBTOP" rel-entity-name="SkillMatricTopic">
             <key-map field-name="skillTitleId" />
         </relation>
+    </entity>
+    <entity entity-name="TurtleHeader" package-name="org.apache.ofbiz.AuditReport"
+        title="AuditReport Entity">
+        <field name="docId" type="description" />
+        <field name="revision" type="id" />
+        <field name="date" type="name" />
+        <field name="approve" type="name" />
+        <field name="previewer" type="name" />
+        <field name="typeHeader" type="name" />
+        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <prim-key field="docId" />
+    </entity>
+    <entity entity-name="TurtleEntityData" package-name="org.apache.ofbiz.PanguAi" title="Fema Entity">
+        <field name="genId" type="id-long" />
+        <field name="docId" type="description" />
+        <field name="inputData" type="url" />
+        <field name="resources" type="url" />
+        <field name="risk" type="url" />
+        <field name="content" type="url" />
+        <field name="personnel" type="url" />
+        <field name="oppurtunities" type="url" />
+        <field name="process" type="url" />
+        <field name="kpi" type="url" />
+        <field name="outputData" type="url" />
+        <field name="supplier" type="url" />
+        <field name="customer" type="url" />
+        <prim-key field="genId" />
     </entity>
 </entitymodel>

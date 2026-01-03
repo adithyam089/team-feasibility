@@ -69,11 +69,11 @@
             </condition>
             <link target="ListOfReport"/>
         </menu-item>
-        <menu-item name="riskRegister" title="Risk Management" >
+        <menu-item name="riskRegister" title="Risk Assessment" >
             <condition>
                 <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="RiskMangement"/>
+            <link target="riskManagementSearch"/>
         </menu-item>
         
         <menu-item name="kpiIris" title="KPI" >
@@ -172,7 +172,13 @@
                      <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
             <link target="internalAuditNCSummary"/>
-        </menu-item>   
+        </menu-item> 
+        <menu-item name="skillMatrix" title="Skill Matrix" >
+            <condition>
+                     <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
+            </condition>
+            <link target="SkillMatrixSearch"/>
+        </menu-item>  
     </menu>
     <menu name="AuditIso9001Bar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
           menu-container-style="button-bar button-style-2">

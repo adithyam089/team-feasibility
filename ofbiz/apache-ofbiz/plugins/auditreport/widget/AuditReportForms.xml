@@ -646,7 +646,7 @@
         <field name="genId"><hidden /></field>
         <field name="configType"><hidden /></field>
     </form>
-    <form name="resultCmAudit" list-name="cmAuditList" title="" type="list" paginate-target="ViewCmAudit"
+    <form name="resultCmAudit" list-name="cmAuditList" title="" type="list" paginate-target="configSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
         <field name="formatNo" title="Format Number" widget-style="buttontext">
             <hyperlink description="${formatNo}" target="ViewCmAudit">
@@ -700,8 +700,8 @@
             </hyperlink>
         </field>
         <field name="iqaNo" title="IQA No"><display/></field>
-        <field name="reviewBy" ><display/></field>
         <field name="preparedBy" ><display/></field>
+        <field name="reviewBy" ><display/></field>
         <field name="approveBy" ><display/></field>
         <field name="scheduleDate" ><display/></field>
         <field name="addtionalDetail"><hidden /></field>
@@ -774,28 +774,27 @@
         <actions>
             <service service-name="performFind" result-map="result" result-map-list="listIt">
                 <field-map field-name="inputFields" from-field="requestParameters"/>
-                <field-map field-name="entityName" value="InternalAuditDepartment"/>
+                <field-map field-name="entityName" value="InternalAuditHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
             </service>
         </actions>
-        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <auto-fields-entity entity-name="InternalAuditHeader" default-field-type="display"/>
         <field name="docId" title="Document Number" widget-style="buttontext">
             <hyperlink description="${docId}" target="ViewAuditPlan" also-hidden="false">
                 <parameter param-name="docId" from-field="docId"/>
             </hyperlink>
         </field>
-        <field name="departmentName" ><display/></field>
-        <field name="reviewBy" ><display/></field>
-        <field name="preparedBy" ><display/></field>
-        <field name="approveBy" ><display/></field>
+        <field name="reviewBy" title="REVIEWED BY"><display/></field>
+        <field name="preparedBy" title="PREPARED BY"><display/></field>
+        <field name="approveBy" title="APPROVED BY" ><display/></field>
         <field name="departmentId"><hidden /></field>
     </form>
     <form name="findAuditPlan" target="AuditPlanSearch" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
-        <auto-fields-entity entity-name="InternalAuditDepartment" default-field-type="display"/>
+        <auto-fields-entity entity-name="InternalAuditHeader" default-field-type="display"/>
         <field name="docId" title="Document Number" position="1" ><text/></field>
-        <field name="departmentName"><text/></field>
+        
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="noConditionFind"><hidden value="Y"/></field>
         <field name="departmentId"><hidden /></field>
@@ -830,5 +829,48 @@
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
     <field name="approver" ><hidden value="update"/></field>
     </form>
-
+    <form name="ListFindSkillMatrix" list-name="listIt" title="" type="list" paginate-target="SkillMatrixSearch"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
+        <actions>
+            <service service-name="performFind" result-map="result" result-map-list="listIt">
+                <field-map field-name="inputFields" from-field="requestParameters"/>
+                <field-map field-name="entityName" value="SkillMatricHeader"/>
+                <field-map field-name="viewIndex" from-field="viewIndex"/>
+                <field-map field-name="viewSize" from-field="viewSize"/>
+            </service>
+        </actions>
+        <auto-fields-entity entity-name="SkillMatricHeader" default-field-type="display"/>
+        <field name="skillDocId" title="Document Number" widget-style="buttontext">
+            <hyperlink description="${skillDocId}" target="viewSkillMatrix" also-hidden="false">
+                <parameter param-name="skillDocId" from-field="skillDocId"/>
+            </hyperlink>
+        </field>
+        <field name="department" ><display/></field>
+        <field name="everyQuarter" title="Assessment Period"><display/></field>
+        <field name="preparedBy" ><display/></field>
+        <field name="reviewedBy" ><display/></field>
+        <field name="approveBy" ><display/></field>
+        <field name="reviewedOn" ><hidden /></field>
+        <field name="updateNo"><hidden /></field>
+        <field name="addtionalDetail"><hidden /></field>
+        <field name="nextReviewOn"><hidden /></field>
+        <field name="additionalPreviewer"><hidden /></field>
+    </form>
+    <form name="findSkillMatrix" target="SkillMatrixSearch" title="" type="single" 
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="SkillMatricHeader" default-field-type="display"/>
+        <field name="skillDocId" title="Document Number" position="1" ><text/></field>
+        <field name="department" title="IQA Number" position="2"><text></text></field>
+        <field name="everyQuarter" title="Assessment Period" position="2"><text></text></field>
+        <field name="scheduleDate" position="1"><date-find  type="date"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
+        <field name="noConditionFind"><hidden value="Y"/></field>
+        <field name="reviewedOn"><hidden /></field>
+        <field name="nextReviewOn"><hidden /></field>
+        <field name="preparedBy"><hidden /></field>
+        <field name="reviewedBy"><hidden /></field>
+        <field name="approvedBy"><hidden /></field>
+        <field name="addtionalDetail"><hidden /></field>
+        <field name="additionalPreviewer"><hidden /></field>
+    </form>
 </forms>

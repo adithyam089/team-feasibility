@@ -30,12 +30,21 @@ under the License.
             </drop-down>
         </field>
         <field name="salesChannelEnumId" title="${uiLabelMap.OrderSalesChannel}">
-            <drop-down allow-empty="true">
+            <!-- <drop-down allow-empty="true">
                 <entity-options entity-name="Enumeration" key-field-name="enumId">
                     <entity-constraint name="enumTypeId" value="ORDER_SALES_CHANNEL"/>
                     <entity-order-by field-name="sequenceId"/>
                 </entity-options>
-            </drop-down>
+            </drop-down> -->
+            <hidden />
+        </field>
+        <field name="referenceId" title="${uiLabelMap.OrderSalesChannel}">
+            
+            <hidden />
+        </field>
+        <field name="referenceDate" title="${uiLabelMap.OrderSalesChannel}">
+            
+            <hidden />
         </field>
         <field name="partyId" title="${uiLabelMap.PartyPartyId}">
             <lookup target-form-name="LookupPartyName"/>

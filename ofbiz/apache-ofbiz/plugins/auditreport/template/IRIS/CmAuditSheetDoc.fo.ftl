@@ -1,8 +1,8 @@
 <#escape x as x?xml>
-<fo:table  table-layout="fixed" width="100%"  border="1pt solid black" space-after="10pt">
-           <fo:table-column column-width="1.1in"/>
-            <fo:table-column column-width="4.5in"/>
-            <fo:table-column column-width="2in"/>
+<fo:table  table-layout="fixed" width="100%"  border="1pt solid black" >
+           <fo:table-column column-width="15%"/>
+            <fo:table-column column-width="60%"/>
+            <fo:table-column column-width="25%"/>
    <fo:table-body>
             <fo:table-row height="40pt">
                 <fo:table-cell padding="2pt" display-align="center">
@@ -19,7 +19,7 @@
                             font-size="13pt" padding-bottom="4pt" padding-top="6pt"
                             font-weight="bold"  
                             letter-spacing="0.5pt" font-family="Helvetica">
-                            Configuration Management Audit Sheet
+                            Configuration Management Audit
                         </fo:block>
                 </fo:table-cell>
                 <fo:table-cell border="1pt solid black">
@@ -56,101 +56,113 @@
             </fo:table-row>
     </fo:table-body>
 </fo:table>
-
-<!-- ===== TOP INFO GRID ===== -->
 <#if cmAuditListTitle??>
-
-<!-- ===== PROJECT INFO GRID ===== -->
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse" space-after="10pt">
-    <fo:table-column column-width="50%"/>
-    <fo:table-column column-width="50%"/>
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" border="1pt solid black" >
+    <fo:table-column column-width="25%"/>
+    <fo:table-column column-width="25%"/>
+    <fo:table-column column-width="25%"/>
+    <fo:table-column column-width="25%"/>
     <fo:table-body>
-        <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Project Name : </fo:inline>
-                <fo:inline>${cmAuditListTitle.projectName!'' }</fo:inline></fo:block>
+        <fo:table-row >
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block>Project Name : </fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Drawing No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.drawingNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" number-columns-spanned="3" text-align="center" border="1pt solid black">
+                <fo:block font-weight="bold">${cmAuditListTitle.projectName!'' }</fo:block>
             </fo:table-cell>
         </fo:table-row>
 
         <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Project No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.projectNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block>Project No :</fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">QCP No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.qcpNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block font-weight="bold">${cmAuditListTitle.projectNo!'' }</fo:block>
             </fo:table-cell>
-        </fo:table-row>
-
-        <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">PO No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.poNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block>Part No:</fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Serial No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.serialNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block font-weight="bold">${cmAuditListTitle.projectNo!'' }</fo:block>
             </fo:table-cell>
         </fo:table-row>
 
         <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">WO No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.woNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block>PO No :</fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">QTY : </fo:inline>
-                <fo:inline>${cmAuditListTitle.qty!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block font-weight="bold">${cmAuditListTitle.poNo!'' }</fo:block>
             </fo:table-cell>
-        </fo:table-row>
-
-        <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Assembly Name : </fo:inline>
-                <fo:inline>${cmAuditListTitle.assemblyName!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block>WO No :</fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Assembly No : </fo:inline>
-                <fo:inline>${cmAuditListTitle.assemblyNo!'' }</fo:inline></fo:block>
+            <fo:table-cell padding="4pt" border="1pt solid black">
+                <fo:block font-weight="bold">${cmAuditListTitle.woNo!'' }</fo:block>
             </fo:table-cell>
         </fo:table-row>
     </fo:table-body>
 </fo:table>
 
-<!-- ===== MAIN AUDIT TABLE ===== -->
 <#if cmAuditListDetail?? && cmAuditListDetail?size gt 0>
+
 <fo:table table-layout="fixed" width="100%" border-collapse="collapse" space-after="10pt">
 
-    <!-- Dynamically create column definitions -->
-    <#list cmAuditListDetail as col>
-        <fo:table-column column-width="${100 / cmAuditListDetail?size}%"/>
+    <!-- ===== COLUMNS ===== -->
+    <fo:table-column column-width="0.4in"/> 
+    <fo:table-column column-width="1.367in"/>   <!-- Part No -->
+    <fo:table-column column-width="2.1in"/>   <!-- Description -->
+    <#list cmAuditColumns as col>
+        <fo:table-column column-width="${(100 / (cmAuditColumns?size + 2))}%"/>
     </#list>
 
-    <!-- HEADER -->
+    <!-- ===== HEADER ===== -->
     <fo:table-header>
         <fo:table-row font-weight="bold">
-            <#list cmAuditListDetail as head>
-                <fo:table-cell padding="4pt" border="0.5pt solid black">
-                    <fo:block>${head.fieldName}</fo:block>
+            <fo:table-cell border="1pt solid black" padding="4pt">
+                <fo:block>S.No</fo:block>
+            </fo:table-cell>
+            <fo:table-cell border="1pt solid black" padding="4pt">
+                <fo:block>Part No</fo:block>
+            </fo:table-cell>
+            <fo:table-cell border="1pt solid black" padding="4pt">
+                <fo:block>Description</fo:block>
+            </fo:table-cell>
+
+            <#list cmAuditColumns as col>
+                <fo:table-cell border="1pt solid black" padding="4pt">
+                    <fo:block>${col}</fo:block>
                 </fo:table-cell>
             </#list>
         </fo:table-row>
     </fo:table-header>
 
-    <!-- BODY -->
+    <!-- ===== BODY ===== -->
     <fo:table-body>
-        <fo:table-row>
-            <#list cmAuditListDetail as row>
-                <fo:table-cell padding="4pt" border="0.5pt solid black">
-                    <fo:block>${row.fieldValue!''}</fo:block>
+    <#assign n=1>
+        <#list cmAuditListDetail as row>
+            <fo:table-row>
+                <fo:table-cell border="1pt solid black" padding="4pt">
+                    <fo:block>${n}</fo:block>
+                    <#assign n=n+1>
                 </fo:table-cell>
-            </#list>
-        </fo:table-row>
+                <fo:table-cell border="1pt solid black" padding="4pt">
+                    <fo:block>${row.partNo!""}</fo:block>
+                </fo:table-cell>
+
+                <fo:table-cell border="1pt solid black" padding="4pt">
+                    <fo:block>${row.partDescription!""}</fo:block>
+                </fo:table-cell>
+
+                <#list cmAuditColumns as col>
+                    <fo:table-cell border="1pt solid black" padding="4pt">
+                        <fo:block>
+                            ${row.fieldMap[col].value!""}
+                        </fo:block>
+                    </fo:table-cell>
+                </#list>
+            </fo:table-row>
+        </#list>
     </fo:table-body>
 
 </fo:table>
@@ -159,7 +171,7 @@
 
 <!-- ===== NOTE BOX ===== -->
 <fo:block font-weight="bold" space-after="4pt">Note:</fo:block>
-<fo:block border="0.5pt solid black" padding="6pt" space-after="10pt">
+<fo:block  padding="6pt" space-after="10pt">
     ${cmAuditListTitle.note!'' }
 </fo:block>
 
@@ -174,27 +186,7 @@
                 <fo:block><fo:inline font-weight="bold">CFT Members : </fo:inline>
                 <fo:inline>${cmAuditListTitle.cftMember!'' }</fo:inline></fo:block>
             </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Auditee : </fo:inline>
-                <fo:inline>${cmAuditListTitle.auditee!'' }</fo:inline></fo:block>
-            </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Project Manager : </fo:inline>
-                <fo:inline>${cmAuditListTitle.projectManager!'' }</fo:inline></fo:block>
-            </fo:table-cell>
-        </fo:table-row>
-
-        <fo:table-row>
-            <fo:table-cell padding="4pt">
-                <fo:block/>
-            </fo:table-cell>
-            <fo:table-cell padding="4pt">
-                <fo:block/>
-            </fo:table-cell>          
-            <fo:table-cell padding="4pt">
-                <fo:block><fo:inline font-weight="bold">Auditor : </fo:inline>
-                <fo:inline>${cmAuditListTitle.auditor!'' }</fo:inline></fo:block>
-            </fo:table-cell>
+           
         </fo:table-row>
     </fo:table-body>
 </fo:table>

@@ -22,7 +22,7 @@ under the License.
     .container {
       border: 1px solid #000;
       padding: 20px;
-      max-width: 120rem;
+      width:95%;
       margin: auto;
       background: white;
     }
@@ -57,12 +57,13 @@ under the License.
       margin-top: 10px;
       min-width: 1800px;
     }
-
-    th, td {
+    th{
       border: 1px solid #000;
-      padding: 8px;
+      padding:1rem;
+    }
+    td {
+      border: 1px solid #000;
       text-align: left;
-      
     }
 
     .footer {
@@ -89,15 +90,22 @@ under the License.
     }
 
     .cell-editable {
-      padding: 0.7rem;
-      min-height: 30px;
+      min-height:5rem;
+      max-height:200rem;
       cursor: pointer;
     }
 .cell-editable-table{
   padding: 0.7rem;
       min-height: 30px;
       cursor: pointer;
-      te
+}
+.close-btn {
+
+  background: transparent;
+  color:black;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
 }
     /* Popup Editor */
     #editorModal {
@@ -183,7 +191,7 @@ under the License.
       resize: vertical;
       
     }
-
+    
     .editor-buttons {
       display: flex;
       justify-content: flex-end;
@@ -224,14 +232,30 @@ under the License.
     }
 
     .scroll-wrapper {
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 6px;
+  }
 
-    .scroll-wrapper::-webkit-scrollbar {
-      display: none;
-    }
+  /* Smooth scroll & modern scrollbar */
+  .scroll-wrapper::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #1a3fa3;
+    border-radius: 5px;
+  }
+
+  .scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1a3fa3;
+  }
   .loading-overlay {
     display: none; /* Hidden by default */
     position: fixed;
@@ -274,7 +298,7 @@ under the License.
         display:none;
     }
 #editorTable th, td {
-      border: 1px solid #ddd;
+      border: 1px solid #000000ff;
       padding: 8px;
       text-align: left;
       
@@ -289,6 +313,7 @@ under the License.
   #editorTable  tr:hover {
       background: #f1f1f1;
     }
+    
 </style>
 
 <div class="container">
@@ -296,9 +321,9 @@ under the License.
         <h1 style="color:white;">Turtle Diagram</h1>
         
         <div class="header-info">
-            <div>Doc No: <input id="docId" /></div>
-            <div>Rev No: <input id="revision" /></div>
-            <div style="margin-top:1rem;">Date: <input type="date" id="saveDate" /></div>
+            <div>Doc No: <input id="docId" required/></div>
+            <div>Rev No: <input id="revision" required/></div>
+            <div style="margin-top:1rem;">Date: <input type="date" id="saveDate" required/></div>
         </div>
       
     </header>
@@ -319,17 +344,17 @@ under the License.
             </thead>
             <tbody>
                 <tr>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td style="width:24rem;"><div class="cell-editable-table" id="cell-editable-table" style=" text-wrap:wrap" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
-                    <td><div class="cell-editable" contenteditable="true"></div></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td></td>
+                    <td contenteditable="true" class="cell-editable"></td></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td style="width:24rem;"><div id="kpiData" style="display:none;"></div><div class="cell-editable-table" id="cell-editable-table" style=" text-wrap:wrap" contenteditable="true"></div></td>
+                    <td contenteditable="true" class="cell-editable"></td>
+                    <td contenteditable="true" class="cell-editable"></td>
                 </tr>
             </tbody>
         </table>
@@ -353,6 +378,10 @@ under the License.
 <!-- Popup Editor -->
 <div id="editorModal">
   <div id="editorBox">
+    <div class="editor-buttons">
+      <button class="close-btn" onclick="closeEditor(false)">X</button>
+    </div>
+    
     <textarea id="editorTextarea"></textarea>
     <div class="editor-buttons">
       <button onclick="closeEditor(true)">Save</button>
@@ -371,10 +400,10 @@ under the License.
       </thead>
       <tbody>
       <tr>
-        <td  contenteditable="true" >Hello</td>
-        <td  contenteditable="true" >89</td>
-        <td  contenteditable="true" >80</td>
-        <td  contenteditable="true" >it will done</td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
+        <td  contenteditable="true" ></td>
       </tr>
       </tbody>
     </table>
@@ -386,4 +415,81 @@ under the License.
   </div>
 </div>
 
+<script>
+function closeEditorTable(save) {
+        const modal = document.getElementById('editorModalTable');
+        const text = document.getElementById('editorTable').value;
+        let data = [];
+        const table = document.getElementById("editorTable");
+       let i=0;
+        for (let row of table.rows) {
+        let rowData = [];
+        if(i > 0){
+        // Loop through cells in each row
+        if(row.cells[0].textContent !=""){
+        for (let cell of row.cells) {
 
+            rowData.push(cell.textContent.trim());
+        }
+        data.push(rowData);}}
+        i++;
+    }
+        console.log(data)
+        document.getElementById("cell-editable-table").textContent = JSON.stringify(data, null, 2);
+        renderKpiTable("cell-editable-table", data);
+         console.log(document.getElementById("cell-editable-table").textContent)
+       
+        modal.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+function renderKpiTable(containerId, data) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = ""; // clear old content
+
+  const table = document.createElement("table");
+  table.className = "kpi-table";
+  table.style.width = "100%";      // fill parent cell
+  table.style.maxWidth = "20rem";  // set max width
+  table.style.tableLayout = "fixed"; // fix column widths
+  table.style.borderCollapse = "collapse";
+
+  const headers = ["KPI / Objective", "Target", "Achieved", "Period"];
+  const thead = document.createElement("thead");
+  const trHead = document.createElement("tr");
+
+  headers.forEach(h => {
+    const th = document.createElement("th");
+    th.textContent = h;
+    th.style.border = "1px solid black";
+    th.style.padding = "6px";
+    th.style.wordWrap = "break-word"; // wrap text
+    th.style.whiteSpace = "normal";   // allow wrapping
+    trHead.appendChild(th);
+  });
+
+  thead.appendChild(trHead);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  data.forEach(row => {
+    const tr = document.createElement("tr");
+    row.forEach(cellVal => {
+      const td = document.createElement("td");
+      td.textContent = cellVal;
+      td.style.border = "1px solid black";
+      td.style.padding = "6px";
+      td.style.wordWrap = "break-word";
+      td.style.whiteSpace = "normal"; // wrap text
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
+</script>
