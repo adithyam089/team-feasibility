@@ -3,6 +3,14 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.security.Security
+
+def security = context.security
+def userLogin = context.userLogin
+
+context.showApproveBtn =
+        security.hasPermission("DOC_REVIEW", userLogin) ||
+        security.hasPermission("DOC_APPROVE", userLogin)
 
 def createRiskManagement(){
     List<Map<String, Object>> partiesDetails = parameters.riskManagement
@@ -13,11 +21,10 @@ def createRiskManagement(){
     Map<String,Object> newHeader =[
         docId:partiesDetails[-1].docId,
         revision:partiesDetails[-1].revision,
+        statusId     : "DRAFT",
         date:partiesDetails[-1].saveDate,
-        approve:partiesDetails[-1].approver ,
         incharge:partiesDetails[-1].incharge,
-        prepared:partiesDetails[-1].preparer,
-        hod:partiesDetails[-1].hod,
+        prepared:userLogin.userLoginId,
         typeHeader:partiesDetails[-1].type,
     ]
     delegator.create("RiskManagementHeader",newHeader)
@@ -88,6 +95,29 @@ def createRiskManagement(){
     } 
     }
 }
+
+def submitRiskForApproval() {
+
+    logInfo("Submitting Risk Management Document for Approval: docId=${parameters.docId}, revision=${parameters.revision}")
+    def header = delegator.findOne(
+        "RiskManagementHeader",
+        [docId: parameters.docId, revision: parameters.revision],
+        false
+    )
+
+    header.set("statusId", "UNDER_REVIEW")
+    delegator.store(header)
+
+    dispatcher.runSync("startApprovalWorkflow", [
+        documentId        : header.docId,
+        documentVersionId: header.revision.toString(),
+        docCategoryId    : "RISK_ASSESSMENT",
+        userLogin        : userLogin
+    ])
+
+    return success()
+}
+
 if (parameters.approver == 'update') {
     if (parameters.docId || parameters.revision || parameters.approve || parameters.incharge || 
         parameters.date_fld0_value || parameters.prepared || parameters.typer || parameters.hod) {
@@ -204,6 +234,106 @@ if (parameters.docId && parameters.create) {
     context.ramsOutputTitle = fematitle
     context.ramsOutputDetails = femaDetail
     logInfo("Create/View data loaded for docId: ${parameters.docId}")
+}
+
+// --- FOR APPROVE ---
+if (context.approveDoc) {
+
+    def partyId = userLogin?.partyId
+    if (!partyId) {
+        logError("No logged-in user")
+        return
+    }
+
+    def userRoles = delegator.findList(
+        "PartyRole",
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, partyId),
+        null,
+        null,
+        null,
+        false
+    )*.roleTypeId
+
+    logInfo("Logged-in user roles: ${userRoles}")
+
+    if (!userRoles) {
+        context.approvalTasks = []
+        return
+    }
+
+    def pendingSteps = delegator.findList(
+        "AsWorkflowStep",
+        EntityCondition.makeCondition("stepStatus", EntityOperator.EQUALS, "PENDING"),
+        null,
+        ["stepSeqId"],
+        null,
+        false
+    )
+
+    def approvalTasks = []
+
+    pendingSteps.each { step ->
+
+    if (!userRoles.contains(step.roleTypeId)) {
+        return
+    }
+
+    def instance = delegator.findOne(
+        "AsWorkflowInstance",
+        [workflowInstanceId: step.workflowInstanceId],
+        false
+    )
+
+    if (!instance) return
+
+    approvalTasks << [
+        workflowStepId: step.workflowStepId,
+        documentId: instance.documentId,
+        documentVersionId: instance.documentVersionId,
+        stepTypeId: step.roleTypeId,
+        createdStamp: instance.createdDate,
+        statusId: instance.statusId
+    ]
+    }
+
+    context.approvalTasks = approvalTasks 
+    logInfo("Approve data loaded: ${approvalTasks}")
+}
+
+// --- FOR PRINT DOCUMENT (PDF GENERATION) ---
+if (parameters.docId && parameters.workflowStepId) {
+    def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
+    context.ramsOutputTitle = fematitle
+    context.date = fematitle?.date
+
+    def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
+
+    // ✅ ensure data fields match new table columns
+    context.ramsOutputDetails = femaDetail.collect { record ->
+        return [
+            serialNo: record.serialNo,
+            interestedParties: record.interestedParties,
+            riskIdentified: record.riskIdentified,
+            consequences: record.consequences,
+            opportunities: record.opportunities,
+            O1: record.o1, // O1
+            C1: record.c1, // C1
+            rpn1: record.rpn1,
+            controlsMitigation: record.controlsMitigation,
+            O2: record.o2, // O2
+            C2: record.c2, // C2
+            rpn2: record.rpn2,
+            riskAcceptability: record.riskAcceptability,
+            actionPlan: record.actionPlan,
+            responsibility: record.responsibility,
+            targetDate: record.targetDate
+        ]
+    }
+    
+    context.step = from("AsWorkflowStep")
+        .where("workflowStepId", parameters.workflowStepId)
+        .queryOne()
+    logInfo("Risk document loaded for approval: ${context.ramsOutputDetails} with step ${context.step}")
 }
 
 // --- FOR TURTLE DIAGRAM ---

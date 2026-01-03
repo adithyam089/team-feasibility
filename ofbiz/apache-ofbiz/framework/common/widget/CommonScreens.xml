@@ -155,6 +155,7 @@ under the License.
         <section>
             <actions>
                 <script location="component://order/groovyScripts/GetPendingOrders.groovy"/>
+                <script location="component://AuditReport/groovyScripts/Audit/GetPendingApproval.groovy"/>
             </actions>
             <widgets>
                 <include-screen name="GlobalActions" />

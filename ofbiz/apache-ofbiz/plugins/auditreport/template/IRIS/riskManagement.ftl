@@ -664,6 +664,7 @@ under the License.
 
   <button id="addRowBtn" style="color:white; font-size:1.4rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+  <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
 </div>
 
 <#--  loading  -->
@@ -918,6 +919,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Apply to existing rows on page load
 document.querySelectorAll("table tbody tr").forEach(setupRiskCalculations);
+let riskDocId;
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
   const docId = document.getElementById("docId").value.trim();
@@ -981,7 +983,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     preparer:prepare,
     hod:hod,
     type:"IRIS"
-}
+  }
   console.log("running")
   console.log(docIdNew)
   console.log(docId)
@@ -991,6 +993,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
         alert("The Revision number needs to be changed");
         return;
     }
+  riskDocId = docIdNew;
 
   const payload = JSON.stringify({ riskManagement : data });
     document.getElementById("loadingOverlay").style.display = "flex";
@@ -1005,6 +1008,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            document.getElementById("loadingOverlay").style.display = "none";
            document.getElementById("SaveBtn").style.display="none";
            document.getElementById("addRowBtn").style.display="none";
+           document.getElementById("submitForApproval").style.display="inline-block";
           if (xhr.status === 200) {
            
             console.log("Success:", xhr.responseText);
@@ -1018,7 +1022,35 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   
       // Send the request
       xhr.send(payload);
-});})
+});
+
+document.getElementById("submitForApproval").addEventListener("click", function () {
+    document.getElementById("loadingOverlay").style.display = "flex";
+  fetch("/AuditReport/control/submitRiskForApproval", {
+    method: "POST",
+    headers: {"Content-Type":"application/x-www-form-urlencoded"},
+    body: new URLSearchParams({
+    docId: riskDocId,
+    revision: document.getElementById("revision").value
+  })
+  }).then(response => {
+    document.getElementById("loadingOverlay").style.display = "none";
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    document.getElementById("submitForApproval").style.display = "none";
+    alert("Document Submitted successfully.");
+    })
+    .catch(error => {
+      document.getElementById("loadingOverlay").style.display = "none";
+      console.error(error);
+      alert("Failed to submit document.");
+    });
+  });
+
+})
 
 </script>
 

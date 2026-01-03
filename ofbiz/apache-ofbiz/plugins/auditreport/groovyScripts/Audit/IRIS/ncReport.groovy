@@ -43,6 +43,7 @@ def createAuditNC() {
         criticality           : data.criticality,
         section               : data.section,
         auditFinding          : data.auditFinding,
+        status               : "DRAFT",
         immediateAction       : data.immediate?.action,
         immediateWho          : data.immediate?.who,
         immediateTargetDate   : data.immediate?.targetDate,

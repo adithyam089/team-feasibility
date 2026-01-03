@@ -176,7 +176,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
-                <set field="titleProperty" value="Find Risk Management"/>
+                <set field="titleProperty" value="Find Risk Assessment"/>
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
@@ -187,6 +187,14 @@
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
                             <link target="createriskManagement" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+        <section>
+            <condition>
+                <if-compare field="showApproveBtn" operator="equals" value="true"/>
+            </condition>
+            <widgets>
+                <link target="approveriskManagement" text="Approve Document Dashboard" />
+            </widgets>
+        </section>
                         </container>
                     </decorator-section>
                     <decorator-section name="search-options">
@@ -216,6 +224,44 @@
                     <decorator-section name="body">
                         <platform-specific>
                                     <html><html-template location="component://AuditReport/template/IRIS/riskManagement.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+     <screen name="approveriskManagement">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Approve Risk Management"/>  
+                <set field="tabButtonItem" value="riskManagement"/>
+                <set field="approveDoc" value="done"/>
+                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/approveRiskAssessment.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+     <screen name="approveRiskDetail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Approve Risk Management"/>  
+                <set field="tabButtonItem" value="riskManagement"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/approveRiskDetail.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>

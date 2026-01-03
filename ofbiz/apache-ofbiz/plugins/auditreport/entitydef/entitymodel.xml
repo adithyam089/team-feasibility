@@ -103,6 +103,57 @@
         <field name="remark" type="long-varchar" /> <!-- Field to store Base64-encoded string -->
         <prim-key field="genId" />
     </entity>
+
+<!-- Workflow Entities -->
+
+<entity entity-name="AsDocCategory" package-name="org.apache.ofbiz.AuditReport">
+    <field name="docCategoryId" type="id"/>
+    <field name="docCategoryName" type="name"/>
+    <field name="description" type="long-varchar"/>
+    <field name="isActive" type="name"/>
+
+    <prim-key field="docCategoryId"/>
+</entity>
+
+<entity entity-name="AsWorkflowConfig" package-name="org.apache.ofbiz.AuditReport">
+    <field name="workflowConfigId" type="id"/>
+    <field name="docCategoryId" type="id"/>
+    <field name="stepSeqId" type="numeric"/>
+    <field name="stepType" type="name"/> 
+    <field name="roleTypeId" type="id"/>
+    <field name="isMandatory" type="name"/>
+    <field name="parallelAllowed" type="name"/>
+
+    <prim-key field="workflowConfigId"/>
+</entity>
+
+<entity entity-name="AsWorkflowInstance" package-name="org.apache.ofbiz.AuditReport">
+    <field name="workflowInstanceId" type="id"/>
+    <field name="documentId" type="id"/>
+    <field name="documentVersionId" type="id"/>
+    <field name="currentStepSeqId" type="numeric"/>
+    <field name="statusId" type="id"/>
+    <field name="createdDate" type="date-time"/>
+
+    <prim-key field="workflowInstanceId"/>
+</entity>
+
+<entity entity-name="AsWorkflowStep" package-name="org.apache.ofbiz.AuditReport">
+    <field name="workflowStepId" type="id"/>
+    <field name="workflowInstanceId" type="id"/>
+    <field name="stepSeqId" type="numeric"/>
+    <field name="roleTypeId" type="id"/>
+    <field name="partyId" type="id"/>
+    <field name="departmentId" type="id"/>
+    <field name="stepStatus" type="id"/> <!-- PENDING / APPROVED / REJECTED -->
+    <field name="actionDate" type="date-time"/>
+    <field name="comments" type="long-varchar"/>
+
+    <prim-key field="workflowStepId"/>
+</entity>
+
+<!-- Workflow Entities -->
+
     <entity entity-name="RiskHeader" package-name="org.apache.ofbiz.AuditReport"
         title="AuditReport Entity">
         <field name="docId" type="id" />
@@ -143,6 +194,8 @@
         title="Risk Management Header">
         <field name="docId" type="id" />
         <field name="revision" type="id" />
+        <field name="statusId" type="id"/> 
+        <field name="effectiveDate" type="date-time"/>        
         <field name="date" type="name" />
         <field name="approve" type="name" />
         <field name="incharge" type="name" />
@@ -151,11 +204,13 @@
         <field name="hod" type="name" />
         <field name="department" type="name" />
         <prim-key field="docId" />
+        <prim-key field="revision"/>
     </entity>
     <entity entity-name="RiskManagementData" package-name="org.apache.ofbiz.PanguAi"
         title="Risk Management Data">
         <field name="genId" type="id" />
         <field name="docId" type="id" />
+        <field name="revision" type="id"/>
 
         <!-- Basic Risk Information -->
         <field name="serialNo" type="id" />
@@ -260,6 +315,12 @@
         <field name="mrmId" type="id" />
         <field name="mrmRefNo" type="long-varchar" />
         <field name="mrmDate" type="date-time" />
+        <field name="docNo" type="id" />
+        <field name="revNo" type="id" />
+        <field name="revDate" type="date" />
+        <field name="checkedBy" type="long-varchar" />
+        <field name="reviewedBy" type="long-varchar" />
+        <field name="approvedBy" type="long-varchar" />
         <field name="reviewPeriod" type="long-varchar" />
         <field name="time" type="long-varchar" />
         <field name="venue" type="long-varchar" />
@@ -486,6 +547,12 @@
     <field name="mopId" type="id"/>
     <field name="financialYear" type="name"/>
     <field name="statusId" type="id"/>
+    <field name="refNo" type="id" />
+    <field name="revNo" type="id" />
+    <field name="revDate" type="date" />
+    <field name="checkedBy" type="long-varchar" />
+    <field name="reviewedBy" type="long-varchar" />
+    <field name="approvedBy" type="long-varchar" />
     <field name="createdDate" type="date-time"/>
     <field name="createdByUserLogin" type="id"/>
     <prim-key field="mopId"/>
@@ -844,6 +911,9 @@
         <field name="section" type="very-long" />
 
         <field name="auditFinding" type="very-long" />
+
+        <field name="status" type="id"/>
+        <field name="remarks" type="long-varchar"/>
 
         <!-- Immediate Action -->
         <field name="immediateAction" type="long-varchar" />

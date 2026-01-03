@@ -164,6 +164,35 @@ under the License.
             <response name="success" type="view" value="createriskManagement"/>
             <response name="error" type="view" value="createriskManagement"/>
     </request-map>
+    <request-map uri="submitRiskForApproval">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="submitRiskForApproval"/>
+            <response name="success" type="view" value="createriskManagement"/>
+            <response name="error" type="view" value="createriskManagement"/>
+    </request-map>
+    <request-map uri="approveriskManagement">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="approveriskManagement"/>
+        <response name="error" type="view" value="classFour"/>
+    </request-map>
+    <request-map uri="approveRiskDetail">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="approveRiskDetail"/>
+        <response name="error" type="view" value="classFour"/>
+    </request-map>
+    <request-map uri="performWorkflowAction">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="performWorkflowAction"/>
+            <response name="success" type="text"/>
+    </request-map>
     <request-map uri="viewriskManagement">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->
@@ -653,6 +682,24 @@ under the License.
         <response name="success" type="view" value="printInternalAuditNCSummary"/>
         <response name="error" type="view" value="internalAuditNCSummary"/>
     </request-map>
+    <request-map uri="submitNcReport">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="submitNcReport"/>
+            <response name="success" type="view" value="CreateAuditNcReport"/>
+            <response name="error" type="view" value="CreateAuditNcReport"/>
+    </request-map>
+    <request-map uri="approveNcReport">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="approveNcReport"/>
+            <response name="success" type="view" value="CreateAuditNcReport"/>
+            <response name="error" type="view" value="CreateAuditNcReport"/>
+    </request-map>
+    <request-map uri="rejectNcReport">
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="rejectNcReport"/>
+            <response name="success" type="view" value="CreateAuditNcReport"/>
+            <response name="error" type="view" value="CreateAuditNcReport"/>
+    </request-map>
 
 <!-- skill Matrix -->
      <request-map uri="SkillTemplateSearch">
@@ -743,6 +790,8 @@ under the License.
     <view-map name="RiskRegisterReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#RiskRegisterReport" content-type="application/pdf" encoding="none"/>
     <view-map name="riskManagementSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#riskManagementSearch" />
     <view-map name="createriskManagement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#createriskManagement" />
+    <view-map name="approveriskManagement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#approveriskManagement" />
+    <view-map name="approveRiskDetail" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#approveRiskDetail" />
     <view-map name="viewriskManagement" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#viewriskManagement" />
     <view-map name="RiskManagementReport" type="screenfop" page="component://AuditReport/widget/IRISReportScreens.xml#RiskManagementReport" content-type="application/pdf" encoding="none"/>
     <view-map name="turtleSearch" type="screen" page="component://AuditReport/widget/IRISReportScreens.xml#turtleSearch" />

@@ -474,6 +474,29 @@ under the License.
     </footer>
   </#if>
 
+    <footer class="footer">
+      <div><label>Document Status:</label><input type="text"  id="status" value="${ramsOutputTitle.statusId}"/></div>
+    </footer>
+
+  <#if ramsOutputTitle.statusId == "DRAFT">
+    <button id="submitForApproval">Submit for Approval</button>
+  </#if>
+  <#if ramsOutputTitle.statusId == "REVISION_REQUIRED">
+    <button id="submitForApproval">
+     <a style="color:white;font-size:1.2rem;" href="createriskManagement?create=done&docId=${ramsOutputTitle.docId}">Revise</a>
+    </button>
+  </#if>
+
     <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
 
 </div>
+
+<#--  loading  -->
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text">Submitting data...</div>
+  </div>
+</div>
+
+

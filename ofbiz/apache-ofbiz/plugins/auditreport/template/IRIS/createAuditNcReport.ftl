@@ -327,7 +327,7 @@ button, .btn-submit {
         </section>
 
         <section class="card">
-        <div class="section-title">Root Cause (5 WHY Analysis)
+        <div class="section-title">Root Cause
             <button type="button" class="btn-add-row" onclick="addWhyRow()">Add Row</button>
         </div>
         <div class="why-box" id="whyBox">
@@ -425,6 +425,7 @@ button, .btn-submit {
         </section>
 
         <button class="btn-submit" id="submitBtn" type="submit">Submit</button>
+        <button class="btn-submit" id="submitApproval" style="display: none;">Submit for Approval</button>
     </form>
     </main>
 </div>
@@ -548,6 +549,14 @@ button, .btn-submit {
         e.preventDefault();
         submitNCReport();
     });
+
+
+    document.getElementById("submitApproval").addEventListener("click", function () {
+
+        
+      
+    });
+
 })();
 </script>
 

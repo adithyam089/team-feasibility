@@ -111,6 +111,27 @@
         auth="true">
         <attribute name="requirementDetail" type="java.util.List" mode="IN"/>   
     </service>
+<!-- Workflow Services -->
+<service name="startApprovalWorkflow"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/WorkflowServices.groovy"
+         invoke="startWorkflow"
+         auth="true">
+    <attribute name="documentId" type="String" mode="IN" required="true"/>
+    <attribute name="documentVersionId" type="String" mode="IN" required="true"/>
+    <attribute name="docCategoryId" type="String" mode="IN" required="true"/>
+</service>
+
+<service name="performWorkflowAction"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/WorkflowServices.groovy"
+         invoke="performAction"
+         auth="true">
+    <attribute name="workflowStepId" type="String" mode="IN" required="true"/>
+    <attribute name="action" type="String" mode="IN" required="true"/> 
+    <attribute name="comments" type="String" mode="IN"/>
+</service>
+<!-- Workflow Services -->
     <service name="createRiskRegister"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"
@@ -124,6 +145,14 @@
         invoke="createRiskManagement"
         auth="true">
         <attribute name="riskManagement" type="java.util.List" mode="IN"/>   
+    </service>
+    <service name="submitRiskForApproval"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
+        invoke="submitRiskForApproval"
+        auth="true">
+        <attribute name="docId" type="String" mode="IN" required="true"/>
+        <attribute name="revision" type="String" mode="IN" required="true"/>
     </service>    
     <service name="createTurtleDoc"
         engine="groovy"
@@ -294,6 +323,24 @@
     <description>Update Audit NC Report</description>
     <attribute name="ncReport" type="java.util.List" mode="IN"/>
 </service>
+
+<service name="submitNcReport"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/NcServices.groovy"
+         invoke="submitNcReport"
+         auth="true"/>
+
+<service name="approveNcReport"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/NcServices.groovy"
+         invoke="approveNcReport"
+         auth="true"/>
+
+<service name="rejectNcReport"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/NcServices.groovy"
+         invoke="rejectNcReport"
+         auth="true"/>
 
 <service name="createNcReport"
          default-entity-name="InternalAuditNCReport"
