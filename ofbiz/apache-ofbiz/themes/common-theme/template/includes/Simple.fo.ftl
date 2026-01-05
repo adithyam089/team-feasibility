@@ -25,14 +25,14 @@ under the License.
         page-width="8.5in" page-height="11in"
         margin-top="0.3in" margin-bottom="0.3in"
         margin-left="0.4in" margin-right="0.3in">
-      <fo:region-body margin-top="1in" margin-bottom="0.5in"/>
+      <fo:region-body margin-left="<#if isQspDoc?? && isQspDoc == "Y">0.2in</#if>" margin-top="<#if isQspDoc?? && isQspDoc == "Y">1.2in<#else>1in</#if>" margin-bottom="0.5in"/>
       <fo:region-before extent="1in"/>
       <fo:region-after extent="0.5in"/>
     </fo:simple-page-master>
     <fo:simple-page-master master-name="simple-landscape"
         page-width="${pageLayoutWidth?default("27in")}" page-height="${pageLayoutHeight?default("11.5in")}"
-        margin-top="${topMargin?default("0.3in")}" margin-bottom="0.3in"
-        margin-left="${leftMargin?default("0.4in")}" margin-right="0.6in">
+        margin-top="0.3in" margin-bottom="0.3in"
+        margin-left="0.4in" margin-right="0.6in">
       <fo:region-body margin-top="1in" margin-bottom="0.5in"/>
       <fo:region-before extent="1in"/>
       <fo:region-after extent="0.5in"/>
@@ -52,16 +52,16 @@ under the License.
 
     <!--  QSP CUSTOM HEADER -->
     <fo:block>
-  <fo:table width="100%" table-layout="fixed" border="1pt solid black">
+  <fo:table width="100%" table-layout="fixed" border="1pt solid black" >
     <fo:table-column column-width="18%"/>
     <fo:table-column column-width="52%"/>
     <fo:table-column column-width="30%"/>
 
     <fo:table-body>
-      <fo:table-row>
+      <fo:table-row >
 
         <!-- LOGO -->
-        <fo:table-cell padding="6pt" display-align="center">
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
           <fo:block text-align="center">
             <#if logoImageUrl??>
               <fo:external-graphic src="${logoImageUrl}"
@@ -72,7 +72,7 @@ under the License.
         </fo:table-cell>
 
         <!-- TITLE -->
-        <fo:table-cell padding="6pt" display-align="center">
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
           <fo:block text-align="center"
                     font-size="13pt"
                     font-weight="bold"
@@ -88,7 +88,7 @@ under the License.
 
         <!-- DOCUMENT DETAILS -->
         <fo:table-cell padding="6pt">
-<fo:table width="100%" table-layout="fixed">
+<fo:table width="100%" table-layout="fixed" >
 
   <fo:table-column column-width="45%"/>
   <fo:table-column column-width="55%"/>
@@ -156,14 +156,10 @@ under the License.
           <fo:table-row>
             <fo:table-cell>
               <fo:block>
-              <#if test??>
-                
-              <#else>
-                  <#if logoImageUrl??>
-                    <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
-                        content-height="scale-to-fit"/>
-                  </#if>
-              </#if>
+                <#if logoImageUrl??>
+                  <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
+                      content-height="scale-to-fit"/>
+                </#if>
               </fo:block>
             </fo:table-cell>
           <!--  <fo:table-cell >

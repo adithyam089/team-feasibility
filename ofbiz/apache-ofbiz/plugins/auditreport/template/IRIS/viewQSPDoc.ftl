@@ -3,21 +3,7 @@
 
 
 <style>
-/* -------------------------------------
-   GLOBAL THEME
--------------------------------------- */
 
-body {
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    background-color: #f4f6f9;
-    margin: 0;
-    padding: 0;
-    color: #1f2937;
-}
-
-/* -------------------------------------
-   CONTAINER / LAYOUT
--------------------------------------- */
 
 .container {
     background: #fff;
@@ -629,26 +615,12 @@ button:hover, .submit-btn:hover {
   </div>
 </footer>
 
-     <button id="testButton">Print Document</button> 
+     <button ><a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}">Print Document</a></button> 
      <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
      <button id="SaveBtn" style="color:white; font-size:1.4rem; display:none;">Save</button>
 
 </div>
-<div class="overlay"id="overlayTest" style="display:none" >
-    <div class="popup">
-        <h2>Select Print Doument</h2>
 
-        <div class="checkbox-group">
-        <#if revisionHistoryList?has_content>
-          <#list revisionHistoryList as r>
-              <label><input type="checkbox" class="revCheck" value=" ${r.docId!""}">  ${r.docId!""}</label>
-          </#list>
-        </#if>
-        </div>
-
-        <button onclick="submitOptions()">Submit</button>
-    </div>
-</div>
 <#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
   <div class="loading-box">
@@ -735,9 +707,7 @@ function closeEditor(save) {
     modal.style.display = 'none';
   }, 300); // match transition time
 }
-document.getElementById("testButton").addEventListener("click", function () {
-    document.getElementById("overlayTest").style.display = "flex";
-});
+
 // Apply to each cell
 document.querySelectorAll('.cell-editable').forEach(cell => {
   cell.addEventListener('click', function () {
@@ -822,6 +792,9 @@ function autoResizeTextarea(textarea) {
     textarea.style.height = textarea.scrollHeight + "px";
 }
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("textarea").forEach(t => {
+                autoResizeTextarea(t);
+            })
   let docIdOld;
   let docIdNew;
  function updateFemaNumber(femano, rev) {

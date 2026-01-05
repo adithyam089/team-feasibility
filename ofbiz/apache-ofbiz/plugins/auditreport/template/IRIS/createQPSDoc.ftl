@@ -1000,6 +1000,7 @@ function autoResizeTextarea(textarea) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  
 const textareaIds = [
         "stores_receipt",
         "stores_storage",
@@ -1014,6 +1015,7 @@ const textareaIds = [
     ];
 
     textareaIds.forEach(id => {
+      console.log("it is working")
         const ta = document.getElementById(id);
         if (ta) {
             ta.value = normalizeTextareaContent(ta.value);
@@ -1117,6 +1119,8 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/ViewQSPDoc?printDoc=done&docId=" + encodeURIComponent(docIdNew);
+
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
