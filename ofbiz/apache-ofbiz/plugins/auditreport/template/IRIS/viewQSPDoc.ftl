@@ -459,13 +459,13 @@ button:hover, .submit-btn:hover {
 
       <div class="header-inline">
         <label>Issue No./Date:</label>
-        <input type="text" id="issueNo" value="${qspOutputTitle.issueNo!""}">
+        <input type="text" id="issueNo" style="width:3rem;" value="${qspOutputTitle.issueNo!""}">
         <input type="date" id="issueDate" value="${qspOutputTitle.issueDate!""}">
       </div>
 
       <div class="header-inline">
         <label>Rev No./Date:</label>
-        <input type="text" id="revision" value="${qspOutputTitle.revision!""}">
+        <input type="text" id="revision" style="width:3rem;" value="${qspOutputTitle.revision!""}">
         <input type="date" id="saveDate" value="${qspOutputTitle.saveDate!""}">
       </div>
 

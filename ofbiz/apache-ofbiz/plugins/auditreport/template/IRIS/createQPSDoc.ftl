@@ -1119,7 +1119,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
-            window.location.href = "/AuditReport/control/ViewQSPDoc?printDoc=done&docId=" + encodeURIComponent(docIdNew);
+            window.location.href = "/AuditReport/control/ViewQSPDoc?printdoc=done&docId=" + encodeURIComponent(docIdNew);
 
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
