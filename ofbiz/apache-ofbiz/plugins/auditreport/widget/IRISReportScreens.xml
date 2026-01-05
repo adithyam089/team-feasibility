@@ -176,11 +176,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
-<<<<<<< HEAD
-                <set field="titleProperty" value="Find Risk Assessment"/>
-=======
                 <set field="titleProperty" value="Risk Assessment"/>
->>>>>>> 1f9b73ab6428fb973d57c0b3032d18eafa40ba8b
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>

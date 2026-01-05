@@ -500,3 +500,30 @@ under the License.
 </div>
 
 
+<script>
+document.getElementById("submitForApproval").addEventListener("click", function () {
+  const docId = document.getElementById("docId").value.trim();
+    document.getElementById("loadingOverlay").style.display = "flex";
+  fetch("/AuditReport/control/submitRiskForApproval", {
+    method: "POST",
+    headers: {"Content-Type":"application/x-www-form-urlencoded"},
+    body: new URLSearchParams({
+    docId: docId,
+    revision: document.getElementById("revision").value
+  })
+  }).then(response => {
+    document.getElementById("loadingOverlay").style.display = "none";
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    document.getElementById("submitForApproval").style.display = "none";
+    alert("Document Submitted successfully.");
+    })
+    .catch(error => {
+      document.getElementById("loadingOverlay").style.display = "none";
+      console.error(error);
+      alert("Failed to submit document.");
+    });
+  });</script>
