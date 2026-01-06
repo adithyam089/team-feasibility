@@ -222,7 +222,58 @@ button, .btn-submit {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
+.table-wrapper {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+}
 
+.action-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.action-table th {
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    padding: 10px 8px;
+    background: #f6f8fb;
+}
+
+.action-table td {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.action-type {
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+.action-table tr:not(:last-child) td {
+    padding-bottom: 14px;
+}
+
+.action-table input:read-only {
+    color: #333;
+}
+
+.action-table input:focus {
+    outline: none;
+    background: #eef4ff;
+}
+.action-table input {
+    width: 100%;
+    min-height: 38px;       /* 🔥 prevents collapse */
+    line-height: 38px;      /* vertical centering */
+    padding: 0 10px;
+    border: none;
+    background: #f9fafc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
 
     </style>
 
@@ -355,64 +406,75 @@ button, .btn-submit {
         </section>
 
         <section class="card">
-        <div class="section-title">Corrective Action Report</div>
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="corrective_action">Corrective Action</label>
-                <input id="corrective_action" type="text" name="corrective_action" value="${corrective_action!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_who">Who</label>
-                <input id="corrective_who" type="text" name="corrective_who" value="${corrective_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_target">Target Date</label>
-                <input id="corrective_target" type="date" name="corrective_target" value="${corrective_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_completion">Completion Date</label>
-                <input id="corrective_completion" type="date" name="corrective_completion" value="${corrective_completion!}" />
-            </div>
-        </div>    
+        <div class="section-title">Corrective Action</div>
+        <div class="table-wrapper">
+            <table class="action-table" width="100%">
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Description</th>
+                        <th>Who</th>
+                        <th>Target Date</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="preventive_action">Preventive Action</label>
-                <input id="preventive_action" type="text" name="preventive_action" value="${preventive_action!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_who">Who</label>
-                <input id="preventive_who" type="text" name="preventive_who" value="${preventive_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_target">Target Date</label>
-                <input id="preventive_target" type="date" name="preventive_target" value="${preventive_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_completion">Completion Date</label>
-                <input id="preventive_completion" type="date" name="preventive_completion" value="${preventive_completion!}" />
-            </div>
-        </div>    
+                    <!-- Corrective Action -->
+                    <tr>
+                        <td class="action-type">Corrective Action</td>
+                        <td>
+                            <input id="correctiveAction" />
+                        </td>
+                        <td>
+                            <input id="correctiveWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveTargetDate"  />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveCompletionDate" />
+                        </td>
+                    </tr>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="horizontal">Horizontal Deployment</label>
-                <input id="horizontal" type="text" name="horizontal" value="${horizontal!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_who">Who</label>
-                <input id="horizontal_who" type="text" name="horizontal_who" value="${horizontal_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_target">Target Date</label>
-                <input id="horizontal_target" type="date" name="horizontal_target" value="${horizontal_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_completion">Completion Date</label>
-                <input id="horizontal_completion" type="date" name="horizontal_completion" value="${horizontal_completion!}" />
-            </div>
+                    <!-- Preventive Action -->
+                    <tr>
+                        <td class="action-type">Preventive Action</td>
+                        <td>
+                            <input id="preventiveAction"/>
+                        </td>
+                        <td>
+                            <input id="preventiveWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveTargetDate"  />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveCompletionDate" />
+                        </td>
+                    </tr>
+
+                    <!-- Horizontal Deployment -->
+                    <tr>
+                        <td class="action-type">Horizontal Deployment</td>
+                        <td>
+                            <input id="horizontal"  />
+                        </td>
+                        <td>
+                            <input id="horizontalWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalTargetDate"/>
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalCompletionDate"  />
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
         </div>
-        </section>
+    </section>
 
         <section class="card">
         <div class="section-title">Verification of Implementation & Effectiveness</div>

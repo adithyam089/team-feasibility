@@ -223,7 +223,58 @@ button, .btn-submit {
     to { opacity: 1; transform: translateY(0); }
 }
 
+.table-wrapper {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+}
 
+.action-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.action-table th {
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    padding: 10px 8px;
+    background: #f6f8fb;
+}
+
+.action-table td {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.action-type {
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+.action-table tr:not(:last-child) td {
+    padding-bottom: 14px;
+}
+
+.action-table input:read-only {
+    color: #333;
+}
+
+.action-table input:focus {
+    outline: none;
+    background: #eef4ff;
+}
+.action-table input {
+    width: 100%;
+    min-height: 38px; 
+    line-height: 38px;      
+    padding: 0 10px;
+    border: none;
+    background: #f9fafc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
     </style>
 
 <div class="app-container">
@@ -328,64 +379,87 @@ button, .btn-submit {
     </div>
         </section>
 
-        <section class="card">
-    <div class="section-title">Corrective Action</div>
-    <div class="grid-2">
-        <div class="form-group">
-            <label>Corrective Action</label>
-            <input id="correctiveAction" readonly value="${ncReportHeader.correctiveAction!}"/>
-        </div>
-        <div class="form-group">
-            <label>Who</label>
-            <input id="correctiveWho" readonly value="${ncReportHeader.correctiveWho!}"/>
-        </div>
-        <div class="form-group">
-            <label>Target Date</label>
-            <input type="date" id="correctiveTargetDate" readonly value="${(ncReportHeader.correctiveTargetDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-        <div class="form-group">
-            <label>Completion</label>
-            <input type="date" id="correctiveCompletionDate" readonly value="${(ncReportHeader.correctiveCompletionDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-    </div>
+    <section class="card">
+        <div class="section-title">Corrective Action</div>
+        <div class="table-wrapper">
+            <table class="action-table" width="100%">
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Description</th>
+                        <th>Who</th>
+                        <th>Target Date</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-    <div class="grid-2">
-        <div class="form-group">
-            <label>Preventive Action</label>
-            <input id="preventiveAction" readonly value="${ncReportHeader.preventiveAction!}"/>
-        </div>
-        <div class="form-group">
-            <label>Who</label>
-            <input id="preventiveWho" readonly value="${ncReportHeader.preventiveWho!}"/>
-        </div>
-        <div class="form-group">
-            <label>Target Date</label>
-            <input type="date" id="preventiveTargetDate" readonly value="${(ncReportHeader.preventiveTargetDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-        <div class="form-group">
-            <label>Completion</label>
-            <input type="date" id="preventiveCompletionDate" readonly value="${(ncReportHeader.preventiveCompletionDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-    </div>
+                    <!-- Corrective Action -->
+                    <tr>
+                        <td class="action-type">Corrective Action</td>
+                        <td>
+                            <input id="correctiveAction" readonly
+                                value="${ncReportHeader.correctiveAction!}" />
+                        </td>
+                        <td>
+                            <input id="correctiveWho" readonly
+                                value="${ncReportHeader.correctiveWho!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveTargetDate" readonly
+                                value="${(ncReportHeader.correctiveTargetDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveCompletionDate" readonly
+                                value="${(ncReportHeader.correctiveCompletionDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                    </tr>
 
-    <div class="grid-2">
-        <div class="form-group">
-            <label>Horizontal Deployment</label>
-            <input id="horizontal" readonly value="${ncReportHeader.horizontal!}"/>
+                    <!-- Preventive Action -->
+                    <tr>
+                        <td class="action-type">Preventive Action</td>
+                        <td>
+                            <input id="preventiveAction" readonly
+                                value="${ncReportHeader.preventiveAction!}" />
+                        </td>
+                        <td>
+                            <input id="preventiveWho" readonly
+                                value="${ncReportHeader.preventiveWho!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveTargetDate" readonly
+                                value="${(ncReportHeader.preventiveTargetDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveCompletionDate" readonly
+                                value="${(ncReportHeader.preventiveCompletionDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                    </tr>
+
+                    <!-- Horizontal Deployment -->
+                    <tr>
+                        <td class="action-type">Horizontal Deployment</td>
+                        <td>
+                            <input id="horizontal" readonly
+                                value="${ncReportHeader.horizontal!}" />
+                        </td>
+                        <td>
+                            <input id="horizontalWho" readonly
+                                value="${ncReportHeader.horizontalWho!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalTargetDate" readonly
+                                value="${(ncReportHeader.horizontalTargetDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalCompletionDate" readonly
+                                value="${(ncReportHeader.horizontalCompletionDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
         </div>
-        <div class="form-group">
-            <label>Who</label>
-            <input id="horizontalWho" readonly value="${ncReportHeader.horizontalWho!}"/>
-        </div>
-        <div class="form-group">
-            <label>Target Date</label>
-            <input type="date" id="horizontalTargetDate" readonly value="${ncReportHeader.horizontalTargetDate!}"/>
-        </div>
-        <div class="form-group">
-            <label>Completion</label>
-            <input type="date" id="horizontalCompletionDate" readonly value="${(ncReportHeader.horizontalCompletionDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-    </div>
     </section>
 
         <section class="card">

@@ -1369,7 +1369,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">  
                     <decorator-section name="body">                   
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/createAuditNcReport.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/NcReport/createAuditNcReport.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -1389,7 +1389,7 @@
                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/viewAuditNcReport.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/NcReport/viewAuditNcReport.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -1410,7 +1410,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/IRIS/AuditNCReport.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/NcReport/AuditNCReport.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>
@@ -1432,7 +1432,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">  
                     <decorator-section name="body">                   
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/InternalAuditNCSummary.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/NcReport/InternalAuditNCSummary.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -1453,7 +1453,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/IRIS/InternalAuditNCSummaryPdf.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/NcReport/InternalAuditNCSummaryPdf.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>
