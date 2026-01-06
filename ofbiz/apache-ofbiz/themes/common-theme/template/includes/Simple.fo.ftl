@@ -87,7 +87,7 @@ under the License.
         </fo:table-cell>
 
         <!-- DOCUMENT DETAILS -->
-        <fo:table-cell padding="6pt">
+        <fo:table-cell >
 <fo:table width="100%" table-layout="fixed" >
 
   <fo:table-column column-width="45%"/>
@@ -97,20 +97,20 @@ under the License.
 
     <!-- Doc No -->
     <fo:table-row>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt" font-weight="bold">Doc No</fo:block>
       </fo:table-cell>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt">: ${qspOutputTitle.docId!""}</fo:block>
       </fo:table-cell>
     </fo:table-row>
 
     <!-- Issue No / Date -->
     <fo:table-row>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt" font-weight="bold">Issue No / Date</fo:block>
       </fo:table-cell>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt">
           : ${qspOutputTitle.issueNo!""} / ${qspOutputTitle.issueDate!""}
         </fo:block>
@@ -119,10 +119,10 @@ under the License.
 
     <!-- Rev No / Date -->
     <fo:table-row>
-      <fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
         <fo:block font-size="8.5pt" font-weight="bold">Rev No / Date</fo:block>
       </fo:table-cell>
-      <fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
         <fo:block font-size="8.5pt">
           : ${qspOutputTitle.revision!""} / ${qspOutputTitle.saveDate!""}
         </fo:block>
@@ -243,31 +243,61 @@ under the License.
   <#if isQspDoc?? && isQspDoc == "Y">
 
     <!-- QSP CUSTOM FOOTER -->
-    <fo:block border-top="0.75pt solid black" padding="4pt">
-      <fo:table width="100%" table-layout="fixed">
+      <fo:table width="100%" table-layout="fixed" border="0.75pt solid black">
         <fo:table-column column-width="20%"/>
         <fo:table-column column-width="60%"/>
         <fo:table-column column-width="20%"/>
 
         <fo:table-body>
-          <fo:table-row>
+          <fo:table-row >
             <fo:table-cell>
-              <fo:block font-weight="bold">Prepared By</fo:block>
-              <fo:block>${qspOutputTitle.preparedBy!""}</fo:block>
+            <fo:table width="100%" table-layout="fixed" border="1pt solid black">
+              <fo:table-body>
+                <fo:table-row >
+                <fo:table-cell border="1pt solid black" padding="2pt">
+                    <fo:block font-weight="bold">Prepared By</fo:block>
+                </fo:table-cell>
+                </fo:table-row>
+                <fo:table-row >
+                <fo:table-cell border="1pt solid black">
+                <#if qspOutputTitle.preparedBy?has_content>
+                  <fo:block >${qspOutputTitle.preparedBy!" "}</fo:block>
+                <#else>
+                  <fo:block visibility="hidden">demo</fo:block>
+                </#if>
+                </fo:table-cell>
+                </fo:table-row>
+              </fo:table-body>
+              </fo:table>
+            </fo:table-cell>
+
+            <fo:table-cell padding="6pt">
+              <fo:block font-weight="bold" text-align="center">IYAPPAN ENGINEERING INDUSTRIES PVT LTD</fo:block>
             </fo:table-cell>
 
             <fo:table-cell>
-              <fo:block font-weight="bold">IYAPPAN ENGINEERING INDUSTRIES PVT LTD</fo:block>
-            </fo:table-cell>
-
-            <fo:table-cell>
-              <fo:block font-weight="bold">Approved By</fo:block>
-              <fo:block>${qspOutputTitle.approvedBy!""}</fo:block>
+            <fo:table width="100%" table-layout="fixed" border="0.75pt solid black">
+              <fo:table-body>
+                <fo:table-row >
+                  <fo:table-cell border="1pt solid black" padding="2pt">
+                    <fo:block font-weight="bold">Approved By</fo:block>
+                  </fo:table-cell>
+                </fo:table-row>
+                <fo:table-row >
+                  <fo:table-cell border="1pt solid black">
+                    <#if qspOutputTitle.approvedBy?has_content>
+                  <fo:block >${qspOutputTitle.approvedBy!" "}</fo:block>
+                <#else>
+                  <fo:block visibility="hidden">demo</fo:block>
+                </#if>
+                  </fo:table-cell>
+                </fo:table-row>
+              </fo:table-body>
+              </fo:table>
             </fo:table-cell>
           </fo:table-row>
         </fo:table-body>
       </fo:table>
-    </fo:block>
   <#else>
       <fo:block text-align="center" border-top="thin solid black" padding="3pt">${uiLabelMap.CommonPage}
         <fo:page-number/> ${uiLabelMap.CommonOf}

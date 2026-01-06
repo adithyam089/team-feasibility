@@ -159,11 +159,12 @@
 </#if>
 
 <!-- ================= DOCUMENTS / RECORDS ================= -->
+
+<#assign secNo = secNo + 1 />
+<#if qspOutputDocuments?has_content>
 <fo:block font-size="13pt" font-weight="bold" space-before="13pt" space-after="6pt">
   ${secNo}. Documents / Records
 </fo:block>
-<#assign secNo = secNo + 1 />
-
 <fo:table width="100%" table-layout="fixed" border="0.75pt solid black" space-after="14pt" font-size="12pt">
   <fo:table-column column-width="10%"/>
   <fo:table-column column-width="30%"/>
@@ -178,7 +179,6 @@
     </fo:table-row>
   </fo:table-header>
   <fo:table-body>
-    <#if qspOutputDocuments?has_content>
       <#list qspOutputDocuments as d>
         <fo:table-row>
           <fo:table-cell padding="5pt" border="0.75pt solid black"><fo:block>${d.slNo!""}</fo:block></fo:table-cell>
@@ -187,15 +187,10 @@
           <fo:table-cell padding="5pt" border="0.75pt solid black"><fo:block>${d.traceability!""}</fo:block></fo:table-cell>
         </fo:table-row>
       </#list>
-    <#else>
-      <fo:table-row>
-        <fo:table-cell number-columns-spanned="4" padding="6pt">
-          <fo:block text-align="center">No Documents Found</fo:block>
-        </fo:table-cell>
-      </fo:table-row>
-    </#if>
+    
   </fo:table-body>
 </fo:table>
+</#if>
 <fo:block id="qspEnd"/>
 
 </#escape>
