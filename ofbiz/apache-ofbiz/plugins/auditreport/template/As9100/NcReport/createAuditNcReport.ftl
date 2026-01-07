@@ -357,23 +357,36 @@ button, .btn-submit {
 
         <section class="card">
         <div class="section-title">Immediate Disposition of Non-Conformity</div>
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="immediate_action">Action</label>
-                <input id="immediate_action" type="text" name="immediate_action" value="${immediate_action!}" />
-            </div>
-            <div class="form-group">
-                <label for="immediate_who">Who</label>
-                <input id="immediate_who" type="text" name="immediate_who" value="${immediate_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="immediate_target">Target Date</label>
-                <input id="immediate_target" type="date" name="immediate_target" value="${immediate_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="immediate_completion">Completion Date</label>
-                <input id="immediate_completion" type="date" name="immediate_completion" value="${immediate_completion!}" />
-            </div>
+        <div class="table-wrapper">
+            <table class="action-table" width="100%">
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Description</th>
+                        <th>Who</th>
+                        <th>Target Date</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="action-type">Immediate disposition of Non-Conformity				</td>
+                        <td>
+                            <input id="immediate_action"  />
+                        </td>
+                        <td>
+                            <input id="immediate_who" />
+                        </td>
+                        <td>
+                            <input type="date" id="immediate_target"/>
+                        </td>
+                        <td>
+                            <input type="date" id="immediate_completion"  />
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
         </div>
         </section>
 
@@ -408,62 +421,71 @@ button, .btn-submit {
         <section class="card">
         <div class="section-title">Corrective Action</div>
         <div class="table-wrapper">
-                    <div class="section-title">Corrective Action Report</div>
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="corrective_action">Corrective Action</label>
-                <input id="corrective_action" type="text" name="corrective_action" value="${corrective_action!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_who">Who</label>
-                <input id="corrective_who" type="text" name="corrective_who" value="${corrective_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_target">Target Date</label>
-                <input id="corrective_target" type="date" name="corrective_target" value="${corrective_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="corrective_completion">Completion Date</label>
-                <input id="corrective_completion" type="date" name="corrective_completion" value="${corrective_completion!}" />
-            </div>
-        </div>    
+            <table class="action-table" width="100%">
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Description</th>
+                        <th>Who</th>
+                        <th>Target Date</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="preventive_action">Preventive Action</label>
-                <input id="preventive_action" type="text" name="preventive_action" value="${preventive_action!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_who">Who</label>
-                <input id="preventive_who" type="text" name="preventive_who" value="${preventive_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_target">Target Date</label>
-                <input id="preventive_target" type="date" name="preventive_target" value="${preventive_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="preventive_completion">Completion Date</label>
-                <input id="preventive_completion" type="date" name="preventive_completion" value="${preventive_completion!}" />
-            </div>
-        </div>    
+                    <!-- Corrective Action -->
+                    <tr>
+                        <td class="action-type">Corrective Action</td>
+                        <td>
+                            <input id="correctiveAction" />
+                        </td>
+                        <td>
+                            <input id="correctiveWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveTargetDate"  />
+                        </td>
+                        <td>
+                            <input type="date" id="correctiveCompletionDate" />
+                        </td>
+                    </tr>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label for="horizontal">Horizontal Deployment</label>
-                <input id="horizontal" type="text" name="horizontal" value="${horizontal!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_who">Who</label>
-                <input id="horizontal_who" type="text" name="horizontal_who" value="${horizontal_who!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_target">Target Date</label>
-                <input id="horizontal_target" type="date" name="horizontal_target" value="${horizontal_target!}" />
-            </div>
-            <div class="form-group">
-                <label for="horizontal_completion">Completion Date</label>
-                <input id="horizontal_completion" type="date" name="horizontal_completion" value="${horizontal_completion!}" />
-            </div>
+                    <!-- Preventive Action -->
+                    <tr>
+                        <td class="action-type">Preventive Action</td>
+                        <td>
+                            <input id="preventiveAction"/>
+                        </td>
+                        <td>
+                            <input id="preventiveWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveTargetDate"  />
+                        </td>
+                        <td>
+                            <input type="date" id="preventiveCompletionDate" />
+                        </td>
+                    </tr>
+
+                    <!-- Horizontal Deployment -->
+                    <tr>
+                        <td class="action-type">Horizontal Deployment</td>
+                        <td>
+                            <input id="horizontal"  />
+                        </td>
+                        <td>
+                            <input id="horizontalWho" />
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalTargetDate"/>
+                        </td>
+                        <td>
+                            <input type="date" id="horizontalCompletionDate"  />
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
         </div>
     </section>
 
@@ -539,22 +561,22 @@ button, .btn-submit {
                 completionDate: document.getElementById("immediate_completion").value
             },
             corrective: {
-                action: document.getElementById("corrective_action").value.trim(),
-                who: document.getElementById("corrective_who").value.trim(),
-                targetDate: document.getElementById("corrective_target").value,
-                completionDate: document.getElementById("corrective_completion").value
+                action: document.getElementById("correctiveAction").value.trim(),
+                who: document.getElementById("correctiveWho").value.trim(),
+                targetDate: document.getElementById("correctiveTargetDate").value,
+                completionDate: document.getElementById("correctiveCompletionDate").value
             },
             preventive: {
-                action: document.getElementById("preventive_action").value.trim(),
-                who: document.getElementById("preventive_who").value.trim(),
-                targetDate: document.getElementById("preventive_target").value,
-                completionDate: document.getElementById("preventive_completion").value
+                action: document.getElementById("preventiveAction").value.trim(),
+                who: document.getElementById("preventiveWho").value.trim(),
+                targetDate: document.getElementById("preventiveTargetDate").value,
+                completionDate: document.getElementById("preventiveCompletionDate").value
             },
             horizontal: {
                 action: document.getElementById("horizontal").value.trim(),
-                who: document.getElementById("horizontal_who").value.trim(),
-                targetDate: document.getElementById("horizontal_target").value,
-                completionDate: document.getElementById("horizontal_completion").value
+                who: document.getElementById("horizontalWho").value.trim(),
+                targetDate: document.getElementById("horizontalTargetDate").value,
+                completionDate: document.getElementById("horizontalCompletionDate").value
             }
         };
 

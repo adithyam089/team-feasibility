@@ -345,24 +345,40 @@ button, .btn-submit {
 
         <section class="card">
     <div class="section-title">Immediate Disposition</div>
-    <div class="grid-2">
-        <div class="form-group">
-            <label>Action</label>
-            <input id="immediateAction" readonly value="${ncReportHeader.immediateAction!}"/>
-        </div>
-        <div class="form-group">
-            <label>Who</label>
-            <input id="immediateWho" readonly value="${ncReportHeader.immediateWho!}"/>
-        </div>
-        <div class="form-group">
-            <label>Target Date</label>
-            <input type="date" id="immediateTargetDate" readonly value="${(ncReportHeader.immediateTargetDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-        <div class="form-group">
-            <label>Completion</label>
-            <input type="date" id="immediateCompletionDate" readonly value="${(ncReportHeader.immediateCompletionDate?string('yyyy-MM-dd'))!}"/>
-        </div>
-    </div>
+    <div class="table-wrapper">
+            <table class="action-table" width="100%">
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Description</th>
+                        <th>Who</th>
+                        <th>Target Date</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="action-type">Immediate disposition of Non-Conformity</td>
+                        <td>
+                            <input id="immediateAction" readonly
+                                value="${ncReportHeader.immediateAction!}" />
+                        </td>
+                        <td>
+                            <input id="immediateWho" readonly
+                                value="${ncReportHeader.immediateWho!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="immediateTargetDate" readonly
+                                value="${(ncReportHeader.immediateTargetDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                        <td>
+                            <input type="date" id="immediateCompletionDate" readonly
+                                value="${(ncReportHeader.immediateCompletionDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
         </section>
 
         <section class="card">
