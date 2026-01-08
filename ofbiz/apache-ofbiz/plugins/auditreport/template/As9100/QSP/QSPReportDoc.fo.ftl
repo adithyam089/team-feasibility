@@ -133,11 +133,18 @@
 
 <#if qspOutputProcedures?has_content>
   <#list qspOutputProcedures as p>
-    <fo:block space-before="10pt" >
+    <fo:block space-before="10pt">
       <fo:block font-weight="bold" line-height="16pt" font-size="12pt">
         ${p.stepNo}. ${p.stepTitle}
       </fo:block>
-      <@bulletBlock text=p.stepDescription!"" />
+
+      <#-- Loop over the description array -->
+      <#list p.stepDescriptionList as item>
+        <fo:block margin-left="12pt" line-height="20pt" font-size="12pt">
+          ${item!""}
+        </fo:block>
+      </#list>
+
     </fo:block>
   </#list>
 </#if>

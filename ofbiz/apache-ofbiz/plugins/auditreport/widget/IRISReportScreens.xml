@@ -659,7 +659,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/createQPSDoc.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/QSP/createQPSDoc.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -679,7 +679,7 @@
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/viewQSPDoc.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/QSP/viewQSPDoc.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -706,7 +706,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/IRIS/QSPReportDoc.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/QSP/QSPReportDoc.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>

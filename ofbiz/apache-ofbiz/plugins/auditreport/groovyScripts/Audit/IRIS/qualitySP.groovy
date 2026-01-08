@@ -204,15 +204,45 @@ if (parameters.docId && parameters.printdoc) {
     context.qspOutputTitle = qspHeader
     context.date = qspHeader?.issueDate
 
-    def qspProcedure = from("QSPProcedure")
-                        .where("docId", parameters.docId)
-                        .queryList()
+    // 1️⃣ Fetch procedures for the given docId
+def qspProcedures = from("QSPProcedure")
+        .where("docId", parameters.docId)
+        .queryList()
+
+// 2️⃣ Prepare output list to send to FreeMarker
+def qspOutputProcedures = []
+
+qspProcedures.each { qspProcedure ->
+    def stepDescription = qspProcedure.stepDescription
+
+    if(stepDescription) {
+        // Split correctly on start-of-line numbers
+        def steps = stepDescription
+                .split(/(?m)^\d+\.\s+/) // split at numbers at line start
+                .collect { it.trim() }   // remove extra spaces
+                .findAll { it }          // remove empty entries
+
+        // Number each step properly (Groovy 2.5 compatible)
+        def numberedSteps = []
+        steps.eachWithIndex { step, idx ->
+            numberedSteps << "${idx + 1}. ${step}"
+        }
+
+        // Build map for this procedure
+        qspOutputProcedures << [
+            stepNo: qspProcedure.stepNo ?: "",
+            stepTitle: qspProcedure.stepTitle ?: "",
+            stepDescriptionList: numberedSteps// <-- array of steps
+        ]
+    }
+}
+logInfo("Print document loaded for docId: ${qspOutputProcedures}")
 
     def qspDocuments = from("QSPDocument")
                         .where("docId", parameters.docId)
                         .queryList()
 
-    context.qspOutputProcedures = qspProcedure
+    context.qspOutputProcedures = qspOutputProcedures
     context.qspOutputDocuments  = qspDocuments
 
     context.printdoc = qspHeader?.issueDate

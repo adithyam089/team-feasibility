@@ -261,9 +261,9 @@ under the License.
                 <fo:table-row >
                 <fo:table-cell border="1pt solid black">
                 <#if qspOutputTitle.preparedBy?has_content>
-                  <fo:block >${qspOutputTitle.preparedBy!" "}</fo:block>
+                  <fo:block padding="8pt">${qspOutputTitle.preparedBy!" "}</fo:block>
                 <#else>
-                  <fo:block visibility="hidden">demo</fo:block>
+                  <fo:block padding="8pt" visibility="hidden">demo</fo:block>
                 </#if>
                 </fo:table-cell>
                 </fo:table-row>
@@ -286,9 +286,9 @@ under the License.
                 <fo:table-row >
                   <fo:table-cell border="1pt solid black">
                     <#if qspOutputTitle.approvedBy?has_content>
-                  <fo:block >${qspOutputTitle.approvedBy!" "}</fo:block>
+                  <fo:block padding="8pt">${qspOutputTitle.approvedBy!" "}</fo:block>
                 <#else>
-                  <fo:block visibility="hidden">demo</fo:block>
+                  <fo:block visibility="hidden" padding="8pt">demo</fo:block>
                 </#if>
                   </fo:table-cell>
                 </fo:table-row>

@@ -868,7 +868,7 @@ ${line}
   </div>
 </div>
 <script>
-
+editEnable();
   let currentCell = null;
 
     function toggleSection(el) {
@@ -954,7 +954,7 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
   tbody.appendChild(newRow);
 });
 
-document.getElementById("editBtn").addEventListener("click", function () {
+function editEnable() {
  debugger;
   // Enable all textareas
   document.querySelectorAll("textarea").forEach(t => {
@@ -991,7 +991,7 @@ document.getElementById("editBtn").addEventListener("click", function () {
     td.style.background = "#eef2ff";
   });
 
-});
+};
 function autoResizeTextarea(textarea) {
     if (!textarea) return;
 
@@ -1097,7 +1097,13 @@ document.querySelectorAll(".procedure-body textarea").forEach(t => {
 }
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
-
+    let department = document.getElementById("docId")?.value.trim() || "";
+    let departmentChecker = document.getElementById("docId")
+    if (department == ""){
+    departmentChecker.focus();
+    departmentChecker.style.outline = "2px solid red"; // optional visual cue
+    return ;
+  }
     const finalData = collectQSPData();
 
     console.log("Final Payload ", finalData);
@@ -1150,6 +1156,6 @@ function normalizeTextareaContent(text) {
 </script>
 
 
-
+ 
 
 
