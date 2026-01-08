@@ -10,14 +10,12 @@
                    space-before="4pt"
                    space-after="10pt">
 
-      <#assign rawText = text!"" />
       <#assign stepCounter = 1 />
 
-      <#-- Split main steps by numbers followed by dot -->
-      <#list rawText?split("(?<=\\n|^)(\\d+)\\.", "r") as point>
-        <#assign cleanPoint = point?trim>
-        <#if cleanPoint?length gt 0>
-
+      <#-- Split main steps by numbers at start of line -->
+      <#list text?split("(?m)^\\d+\\.") as mainStep>
+        <#assign cleanMainStep = mainStep?trim>
+        <#if cleanMainStep?length gt 0>
           <fo:list-item space-after="4pt" keep-together.within-page="always">
             <fo:list-item-label end-indent="label-end()">
               <fo:block font-weight="bold">${stepCounter?string}. </fo:block>
@@ -25,51 +23,38 @@
             <fo:list-item-body start-indent="body-start()">
               <fo:block line-height="15pt" text-align="justify">
 
-                <#-- Handle lettered sub-steps -->
-                <#if cleanPoint?matches(".*[a-z]\\..*")>
-                  <fo:list-block provisional-distance-between-starts="0pt"
-                                 provisional-label-separation="6pt"
-                                 margin-left="13pt"
-                                 space-before="2pt" space-after="2pt">
-
-                    <#assign letters = ["a","b","c","d","e","f","g","h","i","j","k"]>
-                    <#assign letterCounter = 0>
-                    <#list cleanPoint?split("(?<=[a-z])\\.", "r") as sub>
-                      <#assign subText = sub?trim>
-                      <#if subText?length gt 0>
+                <#-- Split lettered sub-steps a), b), c) -->
+                <#list cleanMainStep?split("(?m)(?<=\\n)[a-z]\\)") as subStep>
+                  <#assign subText = subStep?trim>
+                  <#if subText?length gt 0>
+                    <#if subText?matches("^[a-z]\\).*")>
+                      <fo:list-block provisional-distance-between-starts="8pt"
+                                     provisional-label-separation="6pt"
+                                     margin-left="12pt"
+                                     space-before="2pt"
+                                     space-after="2pt">
                         <fo:list-item space-after="2pt">
                           <fo:list-item-label end-indent="label-end()">
-                            <fo:block font-weight="bold">
-                            
-                            </fo:block>
+                            <fo:block font-weight="bold">${subText?substring(0,1)})</fo:block>
                           </fo:list-item-label>
                           <fo:list-item-body start-indent="body-start()">
-                            <#-- Split sub-step into sentences -->
-                            <#list subText?replace("^[a-z]\\.", "", "r")?split("(?<=[.!?])\\s+") as sentence>
-                              <fo:block line-height="14pt" text-align="justify">
-                                ${sentence?trim}
-                              </fo:block>
-                            </#list>
+                            <fo:block line-height="14pt" text-align="justify">
+                              ${subText?substring(2)?trim}
+                            </fo:block>
                           </fo:list-item-body>
                         </fo:list-item>
-                        <#assign letterCounter = letterCounter + 1>
-                      </#if>
-                    </#list>
-
-                  </fo:list-block>
-                <#else>
-                  <#-- Split main step into sentences -->
-                  <#list cleanPoint?split("(?<=[.!?])\\s+") as sentence>
-                    <fo:block line-height="15pt" text-align="justify">
-                      ${sentence?trim}
-                    </fo:block>
-                  </#list>
-                </#if>
+                      </fo:list-block>
+                    <#else>
+                      <fo:block line-height="15pt" text-align="justify">
+                        ${subText}
+                      </fo:block>
+                    </#if>
+                  </#if>
+                </#list>
 
               </fo:block>
             </fo:list-item-body>
           </fo:list-item>
-
           <#assign stepCounter = stepCounter + 1>
         </#if>
       </#list>
@@ -77,6 +62,8 @@
     </fo:list-block>
   </#if>
 </#macro>
+
+
 
 <#-- ========================================= -->
 <#assign department = {
@@ -95,6 +82,7 @@
 <fo:block font-size="13pt" font-weight="bold" space-before="2in" space-after="6pt">
   ${secNo}. Purpose
 </fo:block>
+
 <#assign secNo = secNo + 1 />
 <fo:block font-size="12pt" line-height="16pt" space-after="10pt">
   ${qspOutputTitle.purpose!""}
@@ -137,14 +125,12 @@
       <fo:block font-weight="bold" line-height="16pt" font-size="12pt">
         ${p.stepNo}. ${p.stepTitle}
       </fo:block>
-
-      <#-- Loop over the description array -->
-      <#list p.stepDescriptionList as item>
-        <fo:block margin-left="12pt" line-height="20pt" font-size="12pt">
-          ${item!""}
-        </fo:block>
-      </#list>
-
+      <#assign steps = p.stepDescription?split("(?=(\\d+\\.|[a-zA-Z]\\)))", "r")>
+    <#list steps as item>
+      <fo:block start-indent="20pt" line-height="13pt" font-size="10pt">
+        ${item?trim}
+      </fo:block>
+    </#list>
     </fo:block>
   </#list>
 </#if>

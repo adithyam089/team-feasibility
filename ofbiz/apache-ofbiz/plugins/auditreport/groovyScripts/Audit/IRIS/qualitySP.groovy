@@ -194,7 +194,6 @@ if (parameters.approver == 'update') {
     }
 }
 logInfo("Print document loaded for docId: ${parameters.docId}")
-
 if (parameters.docId && parameters.printdoc) {
 
     def qspHeader = from("QSPHeader")
@@ -209,40 +208,74 @@ def qspProcedures = from("QSPProcedure")
         .where("docId", parameters.docId)
         .queryList()
 
-// 2️⃣ Prepare output list to send to FreeMarker
-def qspOutputProcedures = []
 
-qspProcedures.each { qspProcedure ->
-    def stepDescription = qspProcedure.stepDescription
-
-    if(stepDescription) {
-        // Split correctly on start-of-line numbers
-        def steps = stepDescription
-                .split(/(?m)^\d+\.\s+/) // split at numbers at line start
-                .collect { it.trim() }   // remove extra spaces
-                .findAll { it }          // remove empty entries
-
-        // Number each step properly (Groovy 2.5 compatible)
-        def numberedSteps = []
-        steps.eachWithIndex { step, idx ->
-            numberedSteps << "${idx + 1}. ${step}"
-        }
-
-        // Build map for this procedure
-        qspOutputProcedures << [
-            stepNo: qspProcedure.stepNo ?: "",
-            stepTitle: qspProcedure.stepTitle ?: "",
-            stepDescriptionList: numberedSteps// <-- array of steps
-        ]
-    }
-}
-logInfo("Print document loaded for docId: ${qspOutputProcedures}")
+logInfo("Print document loaded for docId: ")
 
     def qspDocuments = from("QSPDocument")
                         .where("docId", parameters.docId)
                         .queryList()
 
-    context.qspOutputProcedures = qspOutputProcedures
+    context.qspOutputProcedures = qspProcedures
+    context.qspOutputDocuments  = qspDocuments
+
+    context.printdoc = qspHeader?.issueDate
+
+    logInfo("Print document loaded for docId: ${parameters.docId}")
+
+    // ========= ADD REVISION HISTORY HERE =========
+    String selectedDocId = parameters.docId
+    String baseDocId = selectedDocId.contains("_R") ?
+            selectedDocId.substring(0, selectedDocId.lastIndexOf("_R")) :
+            selectedDocId
+
+    def revisionList = from("QSPHeader")
+            .where(EntityCondition.makeCondition(
+                    "docId", EntityOperator.LIKE, baseDocId + "_R%"))
+            .orderBy("revision")
+            .queryList()
+
+    List revisionHistoryList = []
+    int slNo = 1
+
+    revisionList.each { row ->
+        Map m = [:]
+        m.slNo = slNo++
+        m.docId = row.docId
+        m.revisionNo = row.revision
+        m.revisionDate = row.saveDate
+        m.revisionDetails = row.purpose
+        m.preparedBy = row.preparedBy
+        m.approvedBy = row.approvedBy
+        revisionHistoryList.add(m)
+    }
+
+    context.revisionHistoryList = revisionHistoryList
+
+    logInfo("Revision history loaded: ${revisionHistoryList}")
+
+}
+if (parameters.docId && parameters.printDoc) {
+
+    def qspHeader = from("QSPHeader")
+                     .where("docId", parameters.docId)
+                     .queryOne()
+
+    context.qspOutputTitle = qspHeader
+    context.date = qspHeader?.issueDate
+
+    // 1️⃣ Fetch procedures for the given docId
+def qspProcedures = from("QSPProcedure")
+        .where("docId", parameters.docId)
+        .queryList()
+
+
+logInfo("Print document loaded for docId: ${qspProcedures}")
+
+    def qspDocuments = from("QSPDocument")
+                        .where("docId", parameters.docId)
+                        .queryList()
+
+    context.qspOutputProcedures = qspProcedures
     context.qspOutputDocuments  = qspDocuments
 
     context.printdoc = qspHeader?.issueDate
