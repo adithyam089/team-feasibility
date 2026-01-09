@@ -691,9 +691,9 @@
     <screen name="CongifMangement">
             <section>
                 <actions>
-                    <set field="titleProperty" value="AuditAs9100"/>     
+                    <set field="titleProperty" value="Configuration Management"/>
                 </actions>
-                <widgets>
+                <!-- <widgets>
                     <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                         <decorator-section name="body">
                             <section>
@@ -705,15 +705,7 @@
                         </section>
                         </decorator-section>
                     </decorator-screen>
-                </widgets>
-            </section>
-    </screen>
-    <screen name="AuditCheckSearch">
-        <section>
-            <actions>
-                <set field="titleProperty" value="Configuration Management Audit CheckList"/>  
-                 <set field="tabButtonItem" value=""/>
-            </actions>
+                </widgets> -->
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
@@ -736,8 +728,8 @@
                         </section>
                     </decorator-section>
                 </decorator-screen>
-            </widgets>
-        </section>
+            </widgets>                
+            </section>
     </screen>
     <screen name="AuditCheckList">
         <section>
@@ -765,13 +757,9 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
-                    <decorator-section name="body">
-                        <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewAuditCheck.ftl"/></html>
-                        </platform-specific>
-                    </decorator-section>
-                </decorator-screen>
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewAuditCheck.ftl"/></html>
+                </platform-specific>
             </widgets>
         </section>
     </screen>
@@ -800,43 +788,12 @@
                 </widgets>
             </section>
     </screen>
-    <screen name="PhysicalAuditCheckSearch">
-        <section>
-            <actions>
-                <set field="titleProperty" value="Configuration Management Physical Audit CheckList"/>  
-                 <set field="tabButtonItem" value=""/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
-                    <decorator-section name="body">
-                        <section>
-                            <widgets>
-                                <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-                                    <decorator-section name="menu-bar">
-                                        <container style="button-bar">
-                                            <link target="PhysicalAuditCheckList" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
-                                        </container>
-                                    </decorator-section>
-                                    <decorator-section name="search-options">
-                                        <include-form name="findPhysicalAudit" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                                    </decorator-section>
-                                    <decorator-section name="search-results">
-                                        <include-form name="ListFindPhysicalAudit" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                                    </decorator-section>
-                                </decorator-screen>
-                            </widgets>
-                        </section>
-                    </decorator-section>
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>
     <screen name="PhysicalAuditCheckList">
         <section>
             <actions>
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="turtleDiagram"/>
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
@@ -857,13 +814,9 @@
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
-                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
-                    <decorator-section name="body">
-                        <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewPhysicalAudit.ftl"/></html>
-                        </platform-specific>
-                    </decorator-section>
-                </decorator-screen>
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewPhysicalAudit.ftl"/></html>
+                </platform-specific>
             </widgets>
         </section>
     </screen>
@@ -893,48 +846,6 @@
             </section>
     </screen>
 
-
-    <screen name="configSearch">
-    <section>
-        <actions>
-            <script location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"/>
-            <set field="titleProperty" value="Configuration Management Audit Sheet"/>
-            <set field="tabButtonItem" value="qps"/>
-        </actions>
-
-        <widgets>
-            <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
-                
-                <decorator-section name="body">
-                    
-                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-
-                        <decorator-section name="menu-bar">
-                            <container style="button-bar">
-                                <link target="CreateCmAuditSheet" 
-                                      text="${uiLabelMap.CommonCreate}" 
-                                      style="buttontext create"/>
-                            </container>
-                        </decorator-section>
-
-                        <decorator-section name="search-options">
-                            <include-form name="findCmAudit" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                        </decorator-section>
-
-                        <decorator-section name="search-results">
-                            <include-form name="resultCmAudit" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                        </decorator-section>
-
-                    </decorator-screen>
-
-                </decorator-section>
-
-            </decorator-screen>
-        </widgets>
-    </section>
-</screen>
-
-
     <screen name="CreateCmAuditSheet">
         <section>
             <actions>
@@ -955,7 +866,6 @@
             </widgets>
         </section>
     </screen>
-
     <screen name="ViewCmAudit">
         <section>
             <actions>
@@ -966,13 +876,9 @@
 
             </actions>
             <widgets>
-               <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
-                    <decorator-section name="body">
-                        <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/viewCmAudit.ftl"/></html>
-                        </platform-specific>
-                    </decorator-section>
-                </decorator-screen>
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/IRIS/viewCmAudit.ftl"/></html>
+                </platform-specific>
             </widgets>
         </section>
     </screen>
@@ -1005,6 +911,76 @@
                 </widgets>
             </section>
     </screen>
+    <screen name="ViewCmAuditCombined">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Configuration Management Audit"/>
+                <set field="tabButtonItem" value="cmAudit"/>
+            
+                <!-- Common script if needed -->
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/cmAuditCommon.groovy"/>
+            </actions>
+
+            <widgets>
+                <decorator-screen name="As9100Decorator"
+                              location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewAuditCheck.ftl"/></html>
+                </platform-specific>
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/As9100/ConfigManagement/viewPhysicalAudit.ftl"/></html>
+                </platform-specific>
+                <platform-specific>
+                    <html><html-template location="component://AuditReport/template/IRIS/viewCmAudit.ftl"/></html>
+                </platform-specific>
+
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>    
+
+    <screen name="printCombinedCmAuditSheet">
+        <section>
+                <actions>
+                    <set field="pageLayoutName" value="simple-landscape"/>
+                    <set field="logoImageUrl" value="/helveticus/images/companyLogo.png"/>
+                    <set field="test" value="ender"/>
+                    <set field="topMargin" value="0in"/>
+                    <set field="leftMargin" value="0.6in"/>
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/cmAuditCommon.groovy"/>
+                    <set field="headerFontSize" value="19pt" type="String"/>
+                    <set field="footerFontSize" value="17pt" type="String"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                        <decorator-section name="body">
+                            <container>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://AuditReport/template/As9100/ConfigManagement/AuditCheckListReport.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://AuditReport/template/As9100/ConfigManagement/PhysicalAuditCheckListReport.fo.ftl"/>
+                                    </xsl-fo>    
+                                </platform-specific>                        
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://AuditReport/template/IRIS/CmAuditSheetDoc.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                            </container>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
+    </screen>
+
     <screen name="AuditManagement">
             <section>
                 <actions>

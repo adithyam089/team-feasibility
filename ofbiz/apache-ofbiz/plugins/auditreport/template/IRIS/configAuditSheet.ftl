@@ -290,15 +290,21 @@ div > label[for="note"] {
         <div class="cm-title">Configuration Management Audit Sheet</div>
 
         <div class="header-grid">
+        <#if auditCheckList?has_content>
+            <div><label>Format No:</label><input type="text" name="formatNo" class="input-field" value="${auditCheckList.formateId!""}"/></div>
+            <div><label>Rev No:</label><input type="text" name="revision" class="input-field" value="${auditCheckList.revision!""}"/></div>
+            <div><label>Date:</label><input type="date" name="saveDate" class="input-field" value="${(auditCheckList.date?string('yyyy-MM-dd'))!""}"/></div>
+        <#else>
             <div><label>Format No:</label><input type="text" name="formatNo" class="input-field"/></div>
             <div><label>Rev No:</label><input type="text" name="revision" class="input-field"/></div>
             <div><label>Date:</label><input type="date" name="saveDate" class="input-field"/></div>
+        </#if>
         </div>
 
         <div class="two-column">
             <div class="col-box">
-                <div class="field-item"><label>Project Name</label><input type="text" name="projectName" class="input-field"/></div>
-                <div class="field-item"><label>Project No</label><input type="text" name="projectNo" class="input-field"/></div>
+                <div class="field-item"><label>Project Name</label><input type="text" name="projectName" value="${auditCheckList.projectName!" "}" class="input-field"/></div>
+                <div class="field-item"><label>Project No</label><input type="text" name="projectNo" value="${auditCheckList.projectNo!" "}" class="input-field"/></div>
                 <div class="field-item"><label>PO No</label><input type="text" name="poNo" class="input-field"/></div>
                 <div class="field-item"><label>WO No</label><input type="text" name="woNo" class="input-field"/></div>
                 <div class="field-item"><label>Assembly Name</label><input type="text" name="assemblyName" class="input-field"/></div>
@@ -346,8 +352,8 @@ div > label[for="note"] {
 
         <div class="footer-grid">
             <div><label>CFT Members</label><input type="text" name="cftMember" class="input-field"/></div>
-            <div><label>Auditee</label><input type="text" name="auditee" class="input-field"/></div>
-            <div><label>Project Manager</label><input type="text" name="projectManager" class="input-field"/></div>
+            <div><label>Auditee</label><input type="text" name="auditee" value="${auditCheckList.auditees!" "}" class="input-field"/></div>
+            <div><label>Project Manager</label><input type="text" name="projectManager" value="${auditCheckList.projectManager!" "}" class="input-field"/></div>
             <div><label>Auditor</label><input type="text" name="auditor" class="input-field"/></div>
         </div>
 
@@ -505,7 +511,7 @@ console.log("Audit Data",payload);
 
             if (xhr.status === 200) {
                 alert("CM Audit Sheet saved successfully!");
-                window.location.href = "/AuditReport/control/ViewCmAudit?printDoc=it&formatNo=" + encodeURIComponent(formatNoNew);
+                window.location.href = "/AuditReport/control/ViewCmAuditCombined?printDoc=print&formateId=" + encodeURIComponent(formatNo); 
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");

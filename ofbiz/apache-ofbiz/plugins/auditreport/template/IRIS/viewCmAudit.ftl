@@ -120,15 +120,72 @@ input[readonly], textarea[readonly] {
     background: #eef2f7 !important;
     cursor: default;
 }
+    .accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: #0078d7;
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-body {
+    display: none;
+    padding: 1.5rem;
+    background: #f9fafc;
+}
+
+.accordion-item.active .accordion-body {
+    display: block;
+}
+
+
+  .loading-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loading-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px #00000088;
+  }
+
+  .spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #0c2d7c;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+  }
 </style>
 
 
 
 <div class="view-container">
-
-    <div class="view-title">Configuration Management Audit Sheet</div>
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">Configuration Management Audit Sheet</div>
 
     <form id="cmAuditForm">
+    <div class="accordion-body">
 
         <div class="view-grid">
             <div>
@@ -281,13 +338,14 @@ input[readonly], textarea[readonly] {
 
         <br>
 
-        <a href="<@ofbizUrl>printCmAuditSheet?printDocument=done&formatNo=${cmAuditListTitle.formatNo}</@ofbizUrl>"
+        <a href="<@ofbizUrl>printCombinedCmAuditSheet?printDoc=done&formateId=${cmAuditListTitle.formatNo}</@ofbizUrl>"
            class="btn">Print</a>
 
         <button id="editBtn" type="button" class="btn" >Edit</button>
         <button id="saveBtn" type="button" class="btn" style="display:none;">Save</button>
-
+    </div>
     </form>
+</div>
 </div>
 
 <div id="loadingOverlay" class="loading-overlay">
@@ -299,6 +357,17 @@ input[readonly], textarea[readonly] {
 
 <script>
 
+function toggleAccordion(header) {
+    const item = header.parentElement;
+
+    // Close all others
+    document.querySelectorAll(".accordion-item").forEach(el => {
+        if (el !== item) el.classList.remove("active");
+    });
+
+    // Toggle current
+    item.classList.toggle("active");
+}
    
 /* Enable/Disable Edit Mode */
 function setEditableMode(enable) {

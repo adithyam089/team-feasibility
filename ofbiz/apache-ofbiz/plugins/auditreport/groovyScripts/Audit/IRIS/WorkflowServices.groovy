@@ -211,7 +211,7 @@ def sendWorkflowNotification(fromPartyId, toPartyId, subject, message, note) {
 
     delegator.create("CommunicationEvent", [
         communicationEventId : commId,
-        communicationEventTypeId : "AUTO_EMAIL_COMM",
+        communicationEventTypeId : "COMMENT_NOTE",
         subject : subject,
         content : message,
         statusId : "COM_IN_PROGRESS",
