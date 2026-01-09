@@ -2,9 +2,9 @@
 <!-- ================= HEADER ================= -->
 
 <fo:table width="100%" table-layout="fixed" border="0.7pt solid black">
-    <fo:table-column column-width="3cm"/>
-    <fo:table-column column-width="11cm"/>
-    <fo:table-column column-width="5cm"/>
+    <fo:table-column column-width="20%"/>
+    <fo:table-column column-width="60%"/>
+    <fo:table-column column-width="20%"/>
 
     <fo:table-body>
         <fo:table-row height="2.2cm">
@@ -89,7 +89,7 @@
     <fo:table-column column-width="9%"/>
     <fo:table-column column-width="9%"/>
     <fo:table-column column-width="9%"/>
-    <fo:table-column column-width="7%"/>
+    <fo:table-column column-width="8%"/>
     <fo:table-column column-width="9%"/>
     <fo:table-column column-width="12%"/>
     <fo:table-column column-width="9%"/>
@@ -99,7 +99,7 @@
     <fo:table-header>
         <fo:table-row font-weight="bold">
             <#list [
-                "#","NC Rec No","Date","Process","Dept","Clause",
+                "S.No","NC Rec No","Date","Process","Dept","Clause",
                 "NC Description","Root Cause","Corrective Action",
                 "Responsibility / Date","Status"
             ] as head>
@@ -142,13 +142,48 @@
 </fo:table>
 
 <!-- ================= SIGNATURE ================= -->
-
-<fo:block space-before="18pt" border="0.7pt solid black" padding="12pt">
-    <fo:block space-after="28pt"/>
-    <fo:block text-align="right" font-weight="bold">MR SIGNATURE</fo:block>
-</fo:block>
-
-<fo:block space-before="14pt"/>
+<fo:table width="100%" table-layout="fixed" border="0.7pt solid black">
+    <fo:table-column column-width="50%"/>
+    <fo:table-column column-width="50%"/>
+    <fo:table-body>
+        <fo:table-row>
+            <fo:table-cell padding="8pt" >
+                <fo:block space-before="6pt"></fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="8pt" >
+                <fo:block font-weight="bold"></fo:block>
+                
+            </fo:table-cell>
+        </fo:table-row>
+        <fo:table-row>
+            <fo:table-cell padding="8pt" >
+                <fo:block space-before="6pt"></fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="8pt" >
+                <fo:block font-weight="bold"></fo:block>
+                
+            </fo:table-cell>
+        </fo:table-row>
+        <fo:table-row>
+            <fo:table-cell padding="8pt" >
+                <fo:block space-before="6pt"></fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="8pt" >
+                <fo:block font-weight="bold"></fo:block>
+                
+            </fo:table-cell>
+        </fo:table-row>
+        <fo:table-row>
+            <fo:table-cell padding="8pt" >
+                <fo:block space-before="6pt"></fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="8pt" >
+                <fo:block font-weight="bold"></fo:block>
+                <fo:block space-before="6pt" text-align="right">MR SIGNATURE</fo:block>
+            </fo:table-cell>
+        </fo:table-row>
+    </fo:table-body>
+</fo:table>
 
 <!-- ================= FOOTER ================= -->
 

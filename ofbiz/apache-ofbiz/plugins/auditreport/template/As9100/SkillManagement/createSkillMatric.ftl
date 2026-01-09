@@ -274,7 +274,7 @@ td input{
   padding: 10px 14px;
   border-radius: 6px;
   background: #fff;
-  min-width: 60%;
+  width: 50%;
 }
 
 .legend-box h4 {
@@ -440,7 +440,7 @@ td input{
             <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Desigination</div></td>
             <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
             <#list 0..totalSubHeaders-1 as i> 
-                 <td style="border-right:1px solid black;"><select>
+                 <td style="border-right:1px solid black;"><select onchange="updateSelectColor(this)">
                   <option value="0"></option>
                   <option value="1" style="background-color:red;">H1</option>
                   <option value="2" style="background-color:yellow;">H1</option>
@@ -483,7 +483,19 @@ td input{
 </div>
 <script>
   let currentCell = null;
+function updateSelectColor(sel) {
+  const colorMap = {
+    "1": "red",
+    "2": "yellow",
+    "3": "green",
+    "4": "red",
+    "5": "yellow",
+    "6": "green"
+  };
 
+  sel.style.backgroundColor = colorMap[sel.value] || "";
+  sel.style.color = (sel.value === "2" || sel.value === "5") ? "black" : "white";
+}
   function openEditor(cell) {
   currentCell = cell;
   document.getElementById('editorTextarea').value = cell.innerText.trim();
@@ -588,6 +600,9 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
     td.style.borderRight = "1px solid black";
 
     const select = document.createElement("select");
+    select.addEventListener("change", function () {
+      updateSelectColor(this);
+    });
     if(rowType === "middle" || rowType === "top"){
     [0,1, 2, 3, 4].forEach(v => {
       const opt = document.createElement("option");
@@ -599,26 +614,32 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
     [0,1, 2, 3, 4,5,6].forEach(v => {
       const opt = document.createElement("option");
       if(1 == v) {
+        opt.value = v;
         opt.style.background='red';
         opt.textContent = 'H1';
       } else if (2 == v) {
+        opt.value = v;
         opt.style.background='yellow';
         opt.textContent = 'H1';
       } else if (3 == v) {
+        opt.value = v;
         opt.style.background='green';
         opt.textContent = 'H1';
       } else if (4 == v) {
+        opt.value = v;
         opt.style.background='red';
         opt.textContent = 'H2';
       } else if (5 == v) {
+        opt.value = v;
         opt.style.background='yellow';
         opt.textContent = 'H2';
       } else if (6 == v) {
+        opt.value = v;
         opt.style.background='green';
         opt.textContent = 'H2';
       } else {
         opt.value = v;
-        opt.textContent = v;
+        opt.textContent = "";
       }
       select.appendChild(opt);
     });
@@ -675,7 +696,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
   const review = document.getElementById("docId").value.trim();
-  department=document.getElementById("department").value.trim();
+   const departmentChecker=document.getElementById("department");
+  const department=document.getElementById("department").value.trim();
 const nextreview = document.getElementById("revision").value.trim();
 const saveDate = document.getElementById("saveDate").value;
 const prepareview = document.getElementById("previewer").value.trim();
@@ -686,6 +708,11 @@ const assement = document.getElementById("assement").value.trim();
 const rows = document.querySelectorAll("#skillTable tbody tr");
 const skillTitles = getSkillTitles();
 console.log(templateId)
+if (department == ""){
+  departmentChecker.focus();
+    departmentChecker.style.outline = "2px solid red"; // optional visual cue
+    return ;
+  }
 /* 🔹 Header (Title) */
 const header = {
   templateId,
@@ -755,6 +782,7 @@ const payload = JSON.stringify({ skillMatrixList : data });
            
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
+            
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");

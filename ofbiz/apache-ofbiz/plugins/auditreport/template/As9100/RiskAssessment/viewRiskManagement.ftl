@@ -1,30 +1,5 @@
-<#--
-Licensed to the Apache Software Foundation (ASF) under one
-or more contributor license agreements.  See the NOTICE file
-distributed with this work for additional information
-regarding copyright ownership.  The ASF licenses this file
-to you under the Apache License, Version 2.0 (the
-"License"); you may not use this file except in compliance
-with the License.  You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing,
-software distributed under the License is distributed on an
-"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, either express or implied.  See the License for the
-specific language governing permissions and limitations
-under the License.
--->
-
 
 <style>
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f7f8fa;
-    margin: 0;
-    padding: 0;
-  }
 
   .container {
     border: 1px solid #d1d1d1;
@@ -500,3 +475,30 @@ under the License.
 </div>
 
 
+<script>
+document.getElementById("submitForApproval").addEventListener("click", function () {
+  const docId = document.getElementById("docId").value.trim();
+    document.getElementById("loadingOverlay").style.display = "flex";
+  fetch("/AuditReport/control/submitRiskForApproval", {
+    method: "POST",
+    headers: {"Content-Type":"application/x-www-form-urlencoded"},
+    body: new URLSearchParams({
+    docId: docId,
+    revision: document.getElementById("revision").value
+  })
+  }).then(response => {
+    document.getElementById("loadingOverlay").style.display = "none";
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    document.getElementById("submitForApproval").style.display = "none";
+    alert("Document Submitted successfully.");
+    })
+    .catch(error => {
+      document.getElementById("loadingOverlay").style.display = "none";
+      console.error(error);
+      alert("Failed to submit document.");
+    });
+  });</script>

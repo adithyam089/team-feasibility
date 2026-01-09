@@ -25,14 +25,14 @@ under the License.
         page-width="8.5in" page-height="11in"
         margin-top="0.3in" margin-bottom="0.3in"
         margin-left="0.4in" margin-right="0.3in">
-      <fo:region-body margin-top="1in" margin-bottom="0.5in"/>
+      <fo:region-body margin-left="<#if isQspDoc?? && isQspDoc == "Y">0.2in</#if>" margin-top="<#if isQspDoc?? && isQspDoc == "Y">1.2in<#else>1in</#if>" margin-bottom="0.5in"/>
       <fo:region-before extent="1in"/>
       <fo:region-after extent="0.5in"/>
     </fo:simple-page-master>
     <fo:simple-page-master master-name="simple-landscape"
         page-width="${pageLayoutWidth?default("27in")}" page-height="${pageLayoutHeight?default("11.5in")}"
-        margin-top="${topMargin?default("0.3in")}" margin-bottom="0.3in"
-        margin-left="${leftMargin?default("0.4in")}" margin-right="0.6in">
+        margin-top="0.3in" margin-bottom="0.3in"
+        margin-left="0.4in" margin-right="0.6in">
       <fo:region-body margin-top="1in" margin-bottom="0.5in"/>
       <fo:region-before extent="1in"/>
       <fo:region-after extent="0.5in"/>
@@ -52,16 +52,16 @@ under the License.
 
     <!--  QSP CUSTOM HEADER -->
     <fo:block>
-  <fo:table width="100%" table-layout="fixed" border="1pt solid black">
+  <fo:table width="100%" table-layout="fixed" border="1pt solid black" >
     <fo:table-column column-width="18%"/>
     <fo:table-column column-width="52%"/>
     <fo:table-column column-width="30%"/>
 
     <fo:table-body>
-      <fo:table-row>
+      <fo:table-row >
 
         <!-- LOGO -->
-        <fo:table-cell padding="6pt" display-align="center">
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
           <fo:block text-align="center">
             <#if logoImageUrl??>
               <fo:external-graphic src="${logoImageUrl}"
@@ -72,7 +72,7 @@ under the License.
         </fo:table-cell>
 
         <!-- TITLE -->
-        <fo:table-cell padding="6pt" display-align="center">
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
           <fo:block text-align="center"
                     font-size="13pt"
                     font-weight="bold"
@@ -87,8 +87,8 @@ under the License.
         </fo:table-cell>
 
         <!-- DOCUMENT DETAILS -->
-        <fo:table-cell padding="6pt">
-<fo:table width="100%" table-layout="fixed">
+        <fo:table-cell >
+<fo:table width="100%" table-layout="fixed" >
 
   <fo:table-column column-width="45%"/>
   <fo:table-column column-width="55%"/>
@@ -97,20 +97,20 @@ under the License.
 
     <!-- Doc No -->
     <fo:table-row>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt" font-weight="bold">Doc No</fo:block>
       </fo:table-cell>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt">: ${qspOutputTitle.docId!""}</fo:block>
       </fo:table-cell>
     </fo:table-row>
 
     <!-- Issue No / Date -->
     <fo:table-row>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt" font-weight="bold">Issue No / Date</fo:block>
       </fo:table-cell>
-      <fo:table-cell padding-after="2pt">
+      <fo:table-cell padding="4pt" border="1pt solid black">
         <fo:block font-size="8.5pt">
           : ${qspOutputTitle.issueNo!""} / ${qspOutputTitle.issueDate!""}
         </fo:block>
@@ -119,10 +119,10 @@ under the License.
 
     <!-- Rev No / Date -->
     <fo:table-row>
-      <fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
         <fo:block font-size="8.5pt" font-weight="bold">Rev No / Date</fo:block>
       </fo:table-cell>
-      <fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
         <fo:block font-size="8.5pt">
           : ${qspOutputTitle.revision!""} / ${qspOutputTitle.saveDate!""}
         </fo:block>
@@ -156,14 +156,10 @@ under the License.
           <fo:table-row>
             <fo:table-cell>
               <fo:block>
-              <#if test??>
-                
-              <#else>
-                  <#if logoImageUrl??>
-                    <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
-                        content-height="scale-to-fit"/>
-                  </#if>
-              </#if>
+                <#if logoImageUrl??>
+                  <fo:external-graphic src="${logoImageUrl}" overflow="hidden" height="60px"
+                      content-height="scale-to-fit"/>
+                </#if>
               </fo:block>
             </fo:table-cell>
           <!--  <fo:table-cell >
@@ -247,31 +243,61 @@ under the License.
   <#if isQspDoc?? && isQspDoc == "Y">
 
     <!-- QSP CUSTOM FOOTER -->
-    <fo:block border-top="0.75pt solid black" padding="4pt">
-      <fo:table width="100%" table-layout="fixed">
+      <fo:table width="100%" table-layout="fixed" border="0.75pt solid black">
         <fo:table-column column-width="20%"/>
         <fo:table-column column-width="60%"/>
         <fo:table-column column-width="20%"/>
 
         <fo:table-body>
-          <fo:table-row>
+          <fo:table-row >
             <fo:table-cell>
-              <fo:block font-weight="bold">Prepared By</fo:block>
-              <fo:block>${qspOutputTitle.preparedBy!""}</fo:block>
+            <fo:table width="100%" table-layout="fixed" border="1pt solid black">
+              <fo:table-body>
+                <fo:table-row >
+                <fo:table-cell border="1pt solid black" padding="2pt">
+                    <fo:block font-weight="bold">Prepared By</fo:block>
+                </fo:table-cell>
+                </fo:table-row>
+                <fo:table-row >
+                <fo:table-cell border="1pt solid black">
+                <#if qspOutputTitle.preparedBy?has_content>
+                  <fo:block padding="8pt">${qspOutputTitle.preparedBy!" "}</fo:block>
+                <#else>
+                  <fo:block padding="8pt" visibility="hidden">demo</fo:block>
+                </#if>
+                </fo:table-cell>
+                </fo:table-row>
+              </fo:table-body>
+              </fo:table>
+            </fo:table-cell>
+
+            <fo:table-cell padding="6pt">
+              <fo:block font-weight="bold" text-align="center">IYAPPAN ENGINEERING INDUSTRIES PVT LTD</fo:block>
             </fo:table-cell>
 
             <fo:table-cell>
-              <fo:block font-weight="bold">IYAPPAN ENGINEERING INDUSTRIES PVT LTD</fo:block>
-            </fo:table-cell>
-
-            <fo:table-cell>
-              <fo:block font-weight="bold">Approved By</fo:block>
-              <fo:block>${qspOutputTitle.approvedBy!""}</fo:block>
+            <fo:table width="100%" table-layout="fixed" border="0.75pt solid black">
+              <fo:table-body>
+                <fo:table-row >
+                  <fo:table-cell border="1pt solid black" padding="2pt">
+                    <fo:block font-weight="bold">Approved By</fo:block>
+                  </fo:table-cell>
+                </fo:table-row>
+                <fo:table-row >
+                  <fo:table-cell border="1pt solid black">
+                    <#if qspOutputTitle.approvedBy?has_content>
+                  <fo:block padding="8pt">${qspOutputTitle.approvedBy!" "}</fo:block>
+                <#else>
+                  <fo:block visibility="hidden" padding="8pt">demo</fo:block>
+                </#if>
+                  </fo:table-cell>
+                </fo:table-row>
+              </fo:table-body>
+              </fo:table>
             </fo:table-cell>
           </fo:table-row>
         </fo:table-body>
       </fo:table>
-    </fo:block>
   <#else>
       <fo:block text-align="center" border-top="thin solid black" padding="3pt">${uiLabelMap.CommonPage}
         <fo:page-number/> ${uiLabelMap.CommonOf}

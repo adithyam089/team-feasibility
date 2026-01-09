@@ -3,21 +3,7 @@
 
 
 <style>
-/* -------------------------------------
-   GLOBAL THEME
--------------------------------------- */
 
-body {
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    background-color: #f4f6f9;
-    margin: 0;
-    padding: 0;
-    color: #1f2937;
-}
-
-/* -------------------------------------
-   CONTAINER / LAYOUT
--------------------------------------- */
 
 .container {
     background: #fff;
@@ -277,7 +263,8 @@ button, .submit-btn {
 }
 
 button:hover, .submit-btn:hover {
-    background: #1e40af;
+    color: #fff;
+    background: #2563eb;
 }
 
 #addRowBtn {
@@ -473,13 +460,13 @@ button:hover, .submit-btn:hover {
 
       <div class="header-inline">
         <label>Issue No./Date:</label>
-        <input type="text" id="issueNo" value="${qspOutputTitle.issueNo!""}">
+        <input type="text" id="issueNo" style="width:3rem;" value="${qspOutputTitle.issueNo!""}">
         <input type="date" id="issueDate" value="${qspOutputTitle.issueDate!""}">
       </div>
 
       <div class="header-inline">
         <label>Rev No./Date:</label>
-        <input type="text" id="revision" value="${qspOutputTitle.revision!""}">
+        <input type="text" id="revision" style="width:3rem;" value="${qspOutputTitle.revision!""}">
         <input type="date" id="saveDate" value="${qspOutputTitle.saveDate!""}">
       </div>
 
@@ -629,26 +616,12 @@ button:hover, .submit-btn:hover {
   </div>
 </footer>
 
-     <button id="testButton">Print Document</button> 
+     <a style="color:white;font-size:1.2rem;" href="createQSPReportDoc?printdoc=done&docId=${qspOutputTitle.docId}"><button id="printBtn">Print Document</button></a> 
      <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
      <button id="SaveBtn" style="color:white; font-size:1.4rem; display:none;">Save</button>
 
 </div>
-<div class="overlay"id="overlayTest" style="display:none" >
-    <div class="popup">
-        <h2>Select Print Doument</h2>
 
-        <div class="checkbox-group">
-        <#if revisionHistoryList?has_content>
-          <#list revisionHistoryList as r>
-              <label><input type="checkbox" class="revCheck" value=" ${r.docId!""}">  ${r.docId!""}</label>
-          </#list>
-        </#if>
-        </div>
-
-        <button onclick="submitOptions()">Submit</button>
-    </div>
-</div>
 <#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
   <div class="loading-box">
@@ -735,9 +708,7 @@ function closeEditor(save) {
     modal.style.display = 'none';
   }, 300); // match transition time
 }
-document.getElementById("testButton").addEventListener("click", function () {
-    document.getElementById("overlayTest").style.display = "flex";
-});
+
 // Apply to each cell
 document.querySelectorAll('.cell-editable').forEach(cell => {
   cell.addEventListener('click', function () {
@@ -813,6 +784,7 @@ document.getElementById("editBtn").addEventListener("click", function () {
   document.getElementById("SaveBtn").style.display = "inline-block";
   document.getElementById("addRowBtn").style.display = "inline-block";
   document.getElementById("editBtn").style.display = "none";
+  document.getElementById("printBtn").style.display = "none";
 
 });
 function autoResizeTextarea(textarea) {
@@ -822,12 +794,18 @@ function autoResizeTextarea(textarea) {
     textarea.style.height = textarea.scrollHeight + "px";
 }
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("textarea").forEach(t => {
+                autoResizeTextarea(t);
+            })
   let docIdOld;
   let docIdNew;
  function updateFemaNumber(femano, rev) {
     let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
     return cleaned + "_R" + rev;
 }
+document.querySelectorAll("textarea").forEach(ta => {
+    ta.value = normalizeTextareaContent(ta.value);
+});
 
 function collectQSPData() {
     
@@ -955,6 +933,8 @@ document.getElementById("SaveBtn").style.display = "none";
 document.getElementById("editBtn").style.display = "inline-block";
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/ViewQSPDoc?printdoc=done&docId=" + encodeURIComponent(docIdNew);
+
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
@@ -965,5 +945,24 @@ document.getElementById("editBtn").style.display = "inline-block";
       // Send the request
       xhr.send(payload);
 });})
+function normalizeTextareaContent(text) {
+    if (!text) return "";
+
+    // Remove encoded newlines and actual line breaks
+    text = text
+        .replace(/&#10;/g, " ")        // normalize multiple spaces
+        .trim();
+
+    // If no numbered points → return as-is
+    if (!/\d+\./.test(text)) {
+        return text;
+    }
+
+    // If numbered points exist → format into new lines
+    return text
+        .split(/\s(?=\d+\.)/)       // split before numbers like 1. 2. 3.
+        .map(line => line.trim())
+        .join("\n\n");
+}
 </script>
 

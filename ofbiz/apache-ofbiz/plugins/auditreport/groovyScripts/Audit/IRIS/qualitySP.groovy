@@ -194,7 +194,6 @@ if (parameters.approver == 'update') {
     }
 }
 logInfo("Print document loaded for docId: ${parameters.docId}")
-
 if (parameters.docId && parameters.printdoc) {
 
     def qspHeader = from("QSPHeader")
@@ -204,15 +203,79 @@ if (parameters.docId && parameters.printdoc) {
     context.qspOutputTitle = qspHeader
     context.date = qspHeader?.issueDate
 
-    def qspProcedure = from("QSPProcedure")
-                        .where("docId", parameters.docId)
-                        .queryList()
+    // 1️⃣ Fetch procedures for the given docId
+def qspProcedures = from("QSPProcedure")
+        .where("docId", parameters.docId)
+        .queryList()
+
+
+logInfo("Print document loaded for docId: ")
 
     def qspDocuments = from("QSPDocument")
                         .where("docId", parameters.docId)
                         .queryList()
 
-    context.qspOutputProcedures = qspProcedure
+    context.qspOutputProcedures = qspProcedures
+    context.qspOutputDocuments  = qspDocuments
+
+    context.printdoc = qspHeader?.issueDate
+
+    logInfo("Print document loaded for docId: ${parameters.docId}")
+
+    // ========= ADD REVISION HISTORY HERE =========
+    String selectedDocId = parameters.docId
+    String baseDocId = selectedDocId.contains("_R") ?
+            selectedDocId.substring(0, selectedDocId.lastIndexOf("_R")) :
+            selectedDocId
+
+    def revisionList = from("QSPHeader")
+            .where(EntityCondition.makeCondition(
+                    "docId", EntityOperator.LIKE, baseDocId + "_R%"))
+            .orderBy("revision")
+            .queryList()
+
+    List revisionHistoryList = []
+    int slNo = 1
+
+    revisionList.each { row ->
+        Map m = [:]
+        m.slNo = slNo++
+        m.docId = row.docId
+        m.revisionNo = row.revision
+        m.revisionDate = row.saveDate
+        m.revisionDetails = row.purpose
+        m.preparedBy = row.preparedBy
+        m.approvedBy = row.approvedBy
+        revisionHistoryList.add(m)
+    }
+
+    context.revisionHistoryList = revisionHistoryList
+
+    logInfo("Revision history loaded: ${revisionHistoryList}")
+
+}
+if (parameters.docId && parameters.printDoc) {
+
+    def qspHeader = from("QSPHeader")
+                     .where("docId", parameters.docId)
+                     .queryOne()
+
+    context.qspOutputTitle = qspHeader
+    context.date = qspHeader?.issueDate
+
+    // 1️⃣ Fetch procedures for the given docId
+def qspProcedures = from("QSPProcedure")
+        .where("docId", parameters.docId)
+        .queryList()
+
+
+logInfo("Print document loaded for docId: ${qspProcedures}")
+
+    def qspDocuments = from("QSPDocument")
+                        .where("docId", parameters.docId)
+                        .queryList()
+
+    context.qspOutputProcedures = qspProcedures
     context.qspOutputDocuments  = qspDocuments
 
     context.printdoc = qspHeader?.issueDate
