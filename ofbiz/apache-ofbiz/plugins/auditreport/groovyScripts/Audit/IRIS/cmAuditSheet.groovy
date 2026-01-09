@@ -251,7 +251,11 @@ if (parameters.formatNo && parameters.printDoc) {
 }
 
 
-
+if(parameters.createNext && parameters.createNext == "print") {
+    formateId=parameters.formateId
+    context.auditCheckList=from("AuditCheckList").where('formateId',formateId).queryFirst()
+    logInfo("tets" + context.auditCheckList)
+}
 
 
 if (parameters.formatNo && parameters.create) {

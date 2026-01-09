@@ -98,12 +98,40 @@
         margin-bottom:1rem;
         font-size:1.4rem;
     }
+    .accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: #0078d7;
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-body {
+    display: none;
+    padding: 1.5rem;
+    background: #f9fafc;
+}
+
+.accordion-item.active .accordion-body {
+    display: block;
+}
 </style>
 <div class="app-container">
-    <header class="app-header" >
-      <h1 style="color:white">Configuration Management Audit CheckList</h1>
-    </header>
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      Configuration Management Audit CheckList
+    </div>
 <form name="questionAddForm" action="<@ofbizUrl>createAuditCheckList</@ofbizUrl>" method="post">
+    <div class="accordion-body">
     <main class="form-wrapper">
       <section class="card">
         <h2 class="card-title">Document Details</h2>
@@ -127,15 +155,27 @@
         </div>
       </section>
       <div class="form-actions">
-        <button ><a style="color:white; font-size:1.2rem;" href="AuditCheckListReport?printDoc=done&genId=${auditCheckList.genId}">Print Document</a></button>
         <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
         <input class="btn btn-primary" style="display:none" type="submit" id ="submitBtn"/>
       </div>
     </main>
+    </div>
     </form>
+  </div>
   </div>
 
 <script>
+function toggleAccordion(header) {
+    const item = header.parentElement;
+
+    // Close all others
+    document.querySelectorAll(".accordion-item").forEach(el => {
+        if (el !== item) el.classList.remove("active");
+    });
+
+    // Toggle current
+    item.classList.toggle("active");
+}
 document.addEventListener("DOMContentLoaded", () => {
 document.getElementById("editBtn").addEventListener("click", function (e) {
  debugger;

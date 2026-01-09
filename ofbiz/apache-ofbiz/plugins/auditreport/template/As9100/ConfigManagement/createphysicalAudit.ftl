@@ -180,7 +180,32 @@ td .cell-editable:focus {
     background: #e0e7ff;
     outline: none;
 }
+.accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
 
+.accordion-header {
+    background: #0078d7;
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-body {
+    display: none;
+    padding: 1.5rem;
+    background: #f9fafc;
+}
+
+.accordion-item.active .accordion-body {
+    display: block;
+}
 </style>
 <div class="app-container">
     <header class="app-header" >
@@ -191,9 +216,15 @@ td .cell-editable:focus {
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Formate Number</label><input type="text" id="formateId" ></div>
+        <#if auditCheckList?has_content>
+          <div class="form-group"><label>Format Number</label><input type="text" id="formateId" value="${auditCheckList.formateId!""}" ></div>
+          <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision" value="${auditCheckList.revision!""}"></div> 
+          <div class="form-group"><label>Date</label><input type="date" id="date" value="${(auditCheckList.date?string('yyyy-MM-dd'))!""}"></div> 
+        <#else>
+          <div class="form-group"><label>Format Number</label><input type="text" id="formateId" ></div>
           <div class="form-group"><label>Revision</label><input type="text" value="0" id="revision"></div> 
-          <div class="form-group"><label>Date</label><input type="date" id="date"></div>          
+          <div class="form-group"><label>Date</label><input type="date" id="date"></div>        
+        </#if>         
         </div>
       </section>
       <section class="card">
@@ -565,6 +596,17 @@ td .cell-editable:focus {
 
 
 <script>
+function toggleAccordion(header) {
+    const item = header.parentElement;
+
+    // Close all others
+    document.querySelectorAll(".accordion-item").forEach(el => {
+        if (el !== item) el.classList.remove("active");
+    });
+
+    // Toggle current
+    item.classList.toggle("active");
+}
 const addButton=document.getElementsByClassName("addRowBtn");
 for (let j = 0; j < addButton.length; j++) {
     addButton[j].addEventListener("click", function () {
@@ -671,7 +713,8 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
                     if (xhr.status === 200) {
                         console.log("Success:", xhr.responseText);
                         alert("Data Stored successfully.");
-                        window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?docId=" + encodeURIComponent(formateId);
+                        window.location.href = "/AuditReport/control/CreateCmAuditSheet?createNext=print&formateId=" + encodeURIComponent(${auditCheckList.formateId});
+                        //window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?docId=" + encodeURIComponent(formateId);
 
                     } else {
                         console.error("Error:", xhr.status, xhr.statusText);

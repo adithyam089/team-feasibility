@@ -182,12 +182,40 @@ td .cell-editable:focus {
     outline: none;
 }
 
+    .accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: #0078d7;
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-body {
+    display: none;
+    padding: 1.5rem;
+    background: #f9fafc;
+}
+
+.accordion-item.active .accordion-body {
+    display: block;
+}
 </style>
 <div class="app-container">
-    <header class="app-header" >
-      <h1 style="color:white">Configuration Management Physical Audit CheckList</h1>
-    </header>
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      Configuration Management Physical Audit CheckList
+    </div>
 
+    <div class="accordion-body">
     <main class="form-wrapper">
       <section class="card">
         <h2 class="card-title">Document Details</h2>
@@ -400,15 +428,28 @@ td .cell-editable:focus {
         </section>
       </#if>
       <div class="form-actions">
-      <button id="printBtn"><a style="color:white; font-size:1.2rem;" href="PhysicalAuditCheckListReport?printDocPhysical=done&genId=${physicalauditCheckListHeader.genId}">Print Document</a></button>
         <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
        <button style="display:none" id="submitbtn">Submit</button>
       </div>
     </main>
+    </div>
+  </div>
   </div>
 
 
 <script>
+
+function toggleAccordion(header) {
+    const item = header.parentElement;
+
+    // Close all others
+    document.querySelectorAll(".accordion-item").forEach(el => {
+        if (el !== item) el.classList.remove("active");
+    });
+
+    // Toggle current
+    item.classList.toggle("active");
+}
 const addButton=document.getElementsByClassName("addRowBtn");
 for (let j = 0; j < addButton.length; j++) {
     addButton[j].addEventListener("click", function () {

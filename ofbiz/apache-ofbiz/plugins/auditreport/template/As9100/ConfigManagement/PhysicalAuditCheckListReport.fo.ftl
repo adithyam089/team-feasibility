@@ -131,4 +131,5 @@
   </fo:table-body>
 </fo:table>
 </#if>
+<fo:block break-after="page"/>
 </#escape>

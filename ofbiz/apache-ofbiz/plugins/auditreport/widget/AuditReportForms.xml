@@ -559,7 +559,7 @@
 </form>
 
 
-    <form name="ListFindAuditCheck" list-name="listIt" title="" type="list" paginate-target="ViewAuditCheckList"
+    <form name="ListFindAuditCheck" list-name="listIt" title="" type="list" paginate-target="ViewCmAuditCombined"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar">
         <actions>
             <service service-name="performFind" result-map="result" result-map-list="listIt">
@@ -571,7 +571,7 @@
         </actions>
         <auto-fields-entity entity-name="AuditCheckList" default-field-type="display"/>
         <field name="formateId" title="Format Number" widget-style="buttontext">
-            <hyperlink description="${formateId}" target="ViewAuditCheckList" also-hidden="false">
+            <hyperlink description="${formateId}" target="ViewCmAuditCombined" also-hidden="false">
                 <parameter param-name="formateId" from-field="formateId"/>
                 <parameter param-name="genId" from-field="genId"/>
                 <parameter param-name="printDoc" value="formateId"/>
@@ -592,7 +592,7 @@
         <field name="date"><hidden /></field>
         <field name="configType"><hidden /></field>
     </form>
-    <form name="findAuditCheck" target="AuditCheckSearch" title="" type="single" 
+    <form name="findAuditCheck" target="CongifMangement" title="" type="single" 
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="AuditCheckList" default-field-type="find"/>
         <field name="formateId" title="Format Number" position="1" ><text/></field>
