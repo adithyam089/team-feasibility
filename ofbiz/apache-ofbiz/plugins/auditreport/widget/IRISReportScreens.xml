@@ -19,8 +19,9 @@
 -->
 
 <screens xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xmlns="http://ofbiz.apache.org/Widget-Screen" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
-        
+    xmlns="http://ofbiz.apache.org/Widget-Screen"
+    xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
+
     <screen name="irismenu">
             <section>
                 <actions>
@@ -105,13 +106,14 @@
             </widgets>
         </section>
     </screen>
-     <screen name="createriskRegister">
+    <screen name="createriskRegister">
         <section>
             <actions>
                 <set field="titleProperty" value="create Risk Register"/>  
                  <set field="tabButtonItem" value="riskRegister"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
  <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
             </actions>
             <widgets>
@@ -131,7 +133,8 @@
                 <set field="titleProperty" value="create Risk Register"/>  
                  <set field="tabButtonItem" value="riskRegister"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskregister.groovy"/>
             </actions>
             <widgets>
@@ -175,68 +178,65 @@
     <screen name="riskManagementSearch">
         <section>
             <actions>
+                <set field="list" value="riskManagement"/>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
                 <set field="titleProperty" value="Risk Assessment"/>
+
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
-                    
-                    <decorator-section name="body">
-                   <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-                    <decorator-section name="menu-bar">
-                        <container style="button-bar">
-                            <link target="createriskManagement" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
-        <section>
-            <condition>
-                <if-compare field="showApproveBtn" operator="equals" value="true"/>
-            </condition>
-            <widgets>
-                <link target="approveriskManagement" text="Approve Document Dashboard" />
-            </widgets>
-        </section>
-                        </container>
+                            <decorator-section name="menu-bar">
+                                <container style="button-bar">
+                                    <link target="createriskManagement" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
+                                    <section>
+                                        <condition>
+                                            <if-compare field="showApproveBtn" operator="equals" value="true"/>
+                                        </condition>
+                                        <widgets>
+                                            <link target="approveriskManagement" text="Approve Document Dashboard" />
+                                        </widgets>
+                                    </section>
+                                </container>
+                            </decorator-section>
+                            <decorator-section name="body">
+                                    <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/As9100/RiskAssessment/searchListRiskManagement.ftl"/></html>
+                            </platform-specific>
                     </decorator-section>
-                    <decorator-section name="search-options">
-                            <include-form name="findRiskManagement" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>
-                    <decorator-section name="search-results">
-                            <include-form name="resultRiskManagement" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>
-                    </decorator-screen>
-                    </decorator-section>
-                    
                 </decorator-screen>
             </widgets>
         </section>
     </screen>
-     <screen name="createriskManagement">
+    <screen name="createriskManagement">
         <section>
             <actions>
                 <set field="titleProperty" value="create Risk Management"/>  
                  <set field="tabButtonItem" value="riskManagement"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/riskManagement.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/RiskAssessment/riskManagement.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
             </widgets>
         </section>
     </screen>
-     <screen name="approveriskManagement">
+    <screen name="approveriskManagement">
         <section>
             <actions>
                 <set field="titleProperty" value="Approve Risk Management"/>  
                 <set field="tabButtonItem" value="riskManagement"/>
                 <set field="approveDoc" value="done"/>
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
             </actions>
             <widgets>
@@ -250,7 +250,7 @@
             </widgets>
         </section>
     </screen>
-     <screen name="approveRiskDetail">
+    <screen name="approveRiskDetail">
         <section>
             <actions>
                 <set field="titleProperty" value="Approve Risk Management"/>  
@@ -274,14 +274,15 @@
                 <set field="titleProperty" value="create Risk Management"/>  
                  <set field="tabButtonItem" value="riskManagement"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
                     <decorator-section name="body">
                         <platform-specific>
-                                    <html><html-template location="component://AuditReport/template/IRIS/viewRiskManagement.ftl"/></html>
+                                    <html><html-template location="component://AuditReport/template/As9100/RiskAssessment/viewRiskManagement.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
@@ -306,7 +307,7 @@
                             <container>
                                 <platform-specific>
                                     <xsl-fo>
-                                        <html-template location="component://AuditReport/template/IRIS/RiskManagementReport.fo.ftl"/>
+                                        <html-template location="component://AuditReport/template/As9100/RiskAssessment/RiskManagementReport.fo.ftl"/>
                                     </xsl-fo>
                                 </platform-specific>
                             </container>
@@ -351,7 +352,8 @@
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="turtleDiagram"/>
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/turtle.groovy"/>
             </actions>
             <widgets>
@@ -443,7 +445,8 @@
                 <set field="titleProperty" value="View Change Control Matrix"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeManagement.groovy"/>
             </actions>
             <widgets>
@@ -540,7 +543,8 @@
                 <set field="titleProperty" value="View Change Control Matrix"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
             </actions>
             <widgets>
@@ -557,7 +561,8 @@
     <screen name="ChangeRegisterReport">
         <section>
                 <actions>
-                    <!--<set field="pageLayoutName" value="simple-landscape"/>-->
+                <!--<set
+                field="pageLayoutName" value="simple-landscape"/>-->
                     <set field="ender" value="ender"/>
                     <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
                    <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeRegister.groovy"/>
@@ -580,7 +585,7 @@
                     </decorator-screen>
                 </widgets>
             </section>
-    </screen>   
+    </screen>
 
     <screen name="MRMMinutesSearch">
         <section>
@@ -614,7 +619,7 @@
             </widgets>
         </section>
     </screen>
-    
+
     <screen name="qpsSearch">
         <section>
             <actions>
@@ -646,8 +651,8 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen> 
-     <screen name="createQSPReport">
+    </screen>
+    <screen name="createQSPReport">
         <section>
             <actions>
                 <set field="titleProperty" value="Create QSP Doc"/>  
@@ -665,14 +670,15 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>    
+    </screen>
     <screen name="ViewQSPDoc">
         <section>
             <actions>
                 <set field="titleProperty" value="View Quality System Procedure"/>  
                  <set field="tabButtonItem" value="qps"/>
 
-                <!-- <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/class83.js" global="true"/> -->
+                <!-- <set field="layoutSettings.javaScripts[]"
+                value="/AuditReport/static/class83.js" global="true"/> -->
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/qualitySP.groovy"/>
             </actions>
             <widgets>
@@ -687,7 +693,7 @@
         </section>
     </screen>
 
-          <screen name="createQSPReportDoc">
+    <screen name="createQSPReportDoc">
         <section>
                 <actions>
                     <set field="pageLayoutName" value="simple-portrait"/>
@@ -788,7 +794,7 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>    
+    </screen>
 
     <screen name="ChangeSuccess">
         <section>
@@ -808,7 +814,7 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>    
+    </screen>
 
     <screen name="ViewChangeRequest">
         <section>
@@ -830,7 +836,7 @@
         </section>
     </screen>
 
-     <screen name="printChangeRequest">
+    <screen name="printChangeRequest">
         <section>
                 <actions>
                     <set field="qsp" value="qps"/>
@@ -884,8 +890,8 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>  
-     <screen name="createMOPDoc">
+    </screen>
+    <screen name="createMOPDoc">
         <section>
             <actions>
                 <set field="titleProperty" value="Create MOP Doc"/>  
@@ -902,9 +908,9 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen> 
+    </screen>
 
-     <screen name="viewMop">
+    <screen name="viewMop">
         <section>
             <actions>
                 <set field="titleProperty" value="View MOP Doc"/>  
@@ -921,9 +927,9 @@
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>    
+    </screen>
 
-     <screen name="MopReportPdf">
+    <screen name="MopReportPdf">
         <section>
                 <actions>
                     <set field="pageLayoutName" value="main-page-landscape"/>

@@ -193,6 +193,7 @@
     <entity entity-name="RiskManagementHeader" package-name="org.apache.ofbiz.AuditReport"
         title="Risk Management Header">
         <field name="docId" type="id" />
+        <field name="parentDocId" type="id" />
         <field name="revision" type="id" />
         <field name="statusId" type="id"/> 
         <field name="effectiveDate" type="date-time"/>        
@@ -204,7 +205,6 @@
         <field name="hod" type="name" />
         <field name="department" type="name" />
         <prim-key field="docId" />
-        <prim-key field="revision"/>
     </entity>
     <entity entity-name="RiskManagementData" package-name="org.apache.ofbiz.PanguAi"
         title="Risk Management Data">
