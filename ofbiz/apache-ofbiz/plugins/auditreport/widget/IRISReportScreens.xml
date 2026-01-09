@@ -181,28 +181,14 @@
                 <set field="list" value="riskManagement"/>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"/>
                 <set field="titleProperty" value="Risk Assessment"/>
-
                  <set field="tabButtonItem" value="riskManagement"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
-                            <decorator-section name="menu-bar">
-                                <container style="button-bar">
-                                    <link target="createriskManagement" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
-                                    <section>
-                                        <condition>
-                                            <if-compare field="showApproveBtn" operator="equals" value="true"/>
-                                        </condition>
-                                        <widgets>
-                                            <link target="approveriskManagement" text="Approve Document Dashboard" />
-                                        </widgets>
-                                    </section>
-                                </container>
-                            </decorator-section>
-                            <decorator-section name="body">
-                                    <platform-specific>
+                    <decorator-section name="body">
+                                <platform-specific>
                                     <html><html-template location="component://AuditReport/template/As9100/RiskAssessment/searchListRiskManagement.ftl"/></html>
-                            </platform-specific>
+                                </platform-specific>
                     </decorator-section>
                 </decorator-screen>
             </widgets>

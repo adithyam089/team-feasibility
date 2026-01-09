@@ -358,21 +358,86 @@
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .flow-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.flow-item {
+    display: flex;
+    align-items: center;
+}
+
+.flow-circle {
+    width: 120px;
+    height: 120px;
+    border: 3px solid #000;
+    border-radius: 5%;
+    display: flex;
+    padding:10px;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-align: center;
+    background: #fff;
+}
+
+.flow-line {
+    width: 120px;
+    height: 3px;
+    background: #000;
+    position: relative;
+    margin: 0 10px;
+}
+
+.flow-text {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    padding: 0 6px;
+}
+
+.remarks-box {
+  margin-top: 8px;
+  width: 220px;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #f1f3f8;
+  border-left: 4px solid #0c2d7c;
+  font-size: 1.2rem;
+}
+
+.remarks-text {
+  margin-top: 4px;
+  color: #333;
+}
+
 </style>
-  
+<#if approval?has_content>
+  <div class="top-title-container">
+    
+  </div>
+</#if>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">Risk Register</h1>
     <#if ramsOutputTitle?has_content>
       <div class="header-info">
-        <div><label>Ref No: </label><input type="text" id="docId" value="${ramsOutputTitle.docId!""}"/></div>
-        <div><label>Rev No: </label><input type="text" id="revision" value="${ramsOutputTitle.revision!""}"/></div>
         <div style="margin-top:1rem;"><label>Date: </label><input type="date" id="saveDate" value="${ramsOutputTitle.date!""}"/></div>
       </div>
       <#else>
             <div class="header-info">
-        <div><label>Ref No: </label><input type="text" id="docId" /></div>
-        <div><label>Rev No: </label><input type="text" id="revision" /></div>
         <div style="margin-top:1rem;"><label>Date: </label><input type="date" id="saveDate" /></div>
       </div>
       </#if>
@@ -452,16 +517,86 @@
     <footer class="footer">
       <div><label>Document Status:</label><input type="text"  id="status" value="${ramsOutputTitle.statusId}"/></div>
     </footer>
+    <#if approval?has_content>
+ <form id="actionForm"
+      method="post"
+      action="viewriskManagement">
+  <input type="hidden" name="flowId" value="${approval.genId}" />  
+  <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
+  <input type="hidden" name="printdoc" value="done" />
+  <input type="hidden" name="approved" id="approvedFlag" />
 
-  <#if ramsOutputTitle.statusId == "DRAFT">
-    <button id="submitForApproval">Submit for Approval</button>
-  </#if>
-  <#if ramsOutputTitle.statusId == "REVISION_REQUIRED">
-    <button id="submitForApproval">
-     <a style="color:white;font-size:1.2rem;" href="createriskManagement?create=done&docId=${ramsOutputTitle.docId}">Revise</a>
-    </button>
-  </#if>
+  <footer class="footer">
+    <div>
+      <label>Remarks</label>
+      <input type="text" name="remarks" required />
+    </div>
 
+    <div>
+      <label>Send To Document</label>
+      <select name="senderApprover">
+        <#list userLoginList as login>
+          <option value="${login.userLoginId}">
+            ${login.partyId}
+          </option>
+        </#list>
+      </select>
+    </div>
+    <div>
+      <label>
+        Need Any Acknowledgement
+        <input type="checkbox" name="needAck" />
+      </label>
+    </div>
+    <div>
+      <label>Change Status</label>
+      <input type="text" name="status" required id="statusNew"/>
+    </div>
+  </footer>
+</form>
+
+      <button type="button" id="approveBtn">Approve</button>
+
+    
+      <button type="button" id="rejectBtn">Reject</button>
+</#if>
+<div class="flow-container">
+    <#if ramsOutputTitle.prepared?has_content>
+      <div class="flow-item">
+          <div class="flow-circle">Prepared on    ${ramsOutputTitle.date!""}</div>
+      </div>
+    </#if>
+    <#if approvalList?has_content>
+  <#list approvalList as approval>
+
+    <div class="flow-line">
+      <span class="flow-text">Send To -</span>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-circle">
+        ${approval.partyId}
+        <br/>
+        <#if approval.shiftStatusId?has_content>
+          ${approval.shiftStatusId}
+        <#else>
+          ${approval.statusId}
+        </#if>
+      
+      <#if approval.remarksContent?has_content>
+        <div class="remarks-box">
+          <strong>Remarks:</strong>
+          <div class="remarks-text">
+            ${approval.remarksContent!""}
+          </div>
+        </div>
+      </#if>
+      </div>
+    </div>
+
+  </#list>
+    </#if>
+</div>
     <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
 
 </div>
@@ -476,29 +611,23 @@
 
 
 <script>
-document.getElementById("submitForApproval").addEventListener("click", function () {
-  const docId = document.getElementById("docId").value.trim();
-    document.getElementById("loadingOverlay").style.display = "flex";
-  fetch("/AuditReport/control/submitRiskForApproval", {
-    method: "POST",
-    headers: {"Content-Type":"application/x-www-form-urlencoded"},
-    body: new URLSearchParams({
-    docId: docId,
-    revision: document.getElementById("revision").value
-  })
-  }).then(response => {
-    document.getElementById("loadingOverlay").style.display = "none";
-
-    if (!response.ok) {
-      throw new Error("Submission failed");
+document.getElementById("approveBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "ti";
+  console.log("work here")
+    const statusEl = document.getElementById("statusNew");
+console.log(statusEl.value)
+    if (statusEl.value == "") {
+      console.log("work here")
+        alert("Please enter change status");
+        statusEl?.focus();
+        return;
     }
+    document.getElementById("actionForm").submit();
 
-    document.getElementById("submitForApproval").style.display = "none";
-    alert("Document Submitted successfully.");
-    })
-    .catch(error => {
-      document.getElementById("loadingOverlay").style.display = "none";
-      console.error(error);
-      alert("Failed to submit document.");
-    });
-  });</script>
+});
+
+document.getElementById("rejectBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "re"; // reject
+    document.getElementById("actionForm").submit();
+});
+</script>

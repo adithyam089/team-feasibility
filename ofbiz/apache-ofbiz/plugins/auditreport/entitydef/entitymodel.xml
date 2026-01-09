@@ -195,7 +195,7 @@
         <field name="docId" type="id" />
         <field name="parentDocId" type="id" />
         <field name="revision" type="id" />
-        <field name="statusId" type="id"/> 
+        <field name="statusId" type="id-long"/> 
         <field name="effectiveDate" type="date-time"/>        
         <field name="date" type="name" />
         <field name="approve" type="name" />
@@ -1070,6 +1070,19 @@
         <field name="outputData" type="url" />
         <field name="supplier" type="url" />
         <field name="customer" type="url" />
+        <prim-key field="genId" />
+    </entity>
+    <entity entity-name="DocumentApprovel" package-name="org.apache.ofbiz.PanguAi" title="Audit Document Approval Flow">
+        <field name="genId" type="id-long" />
+        <field name="docId" type="id-long" />
+        <field name="levelOfEdit" type="url"/>
+        <field name="acknoweldge" type="url"/>
+        <field name="statusAcknoweldge" type="url"/>
+        <field name="partyId" type="url" />
+        <field name="remarksContent" type="url" />
+        <field name="statusId" type="url" />
+        <field name="shiftStatusId" type="url" />
+        <field name="dateOfApproval" type="url" />
         <prim-key field="genId" />
     </entity>
 </entitymodel>
