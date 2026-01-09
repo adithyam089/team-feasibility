@@ -1,10 +1,11 @@
 import java.sql.Timestamp
 import java.text.SimpleDateFormat
 import java.util.Calendar
+
 import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
 import org.apache.ofbiz.security.Security
-
+import org.apache.ofbiz.base.util.UtilDateTime
 def security = context.security
 def userLogin = context.userLogin
 
@@ -15,26 +16,33 @@ context.showApproveBtn =
 def createRiskManagement(){
     List<Map<String, Object>> partiesDetails = parameters.riskManagement
     def type=partiesDetails[-1].type   
+    docId = delegator.getNextSeqId("RiskManagementHeader")
     logInfo('Uploaded file found; processing sub-content'+partiesDetails)
-    if(type == "IRIS"){
-    def docId=partiesDetails[-1].docId
+    if(type == "As9100"){
+    
     Map<String,Object> newHeader =[
-        docId:partiesDetails[-1].docId,
-        revision:partiesDetails[-1].revision,
-        statusId     : "DRAFT",
+        docId:docId,
+        statusId     : "Send Approval to HOD",
         date:partiesDetails[-1].saveDate,
-        incharge:partiesDetails[-1].incharge,
         prepared:userLogin.userLoginId,
         typeHeader:partiesDetails[-1].type,
     ]
     delegator.create("RiskManagementHeader",newHeader)
+    Map<String,Object> newApproval =[
+        genId : delegator.getNextSeqId("DocumentApprovel"),
+        docId:docId,
+        statusId     : "Send Approval to HOD",
+        acknoweldge:partiesDetails[-1].acknolwedge,
+        partyId:partiesDetails[-1].nextSender,
+    ]
+    delegator.create("DocumentApprovel",newApproval)
     (0..<partiesDetails.size()-1).each{ i ->
         def parties = partiesDetails[i]
     if (parties != null && parties instanceof Map) {
                         def genId = delegator.getNextSeqId("DesignDatas")
                         Map<String, Object> newTable = [
                     genId                : genId,
-                    docId                : partiesDetails[-1].docId,
+                    docId                : docId,
                     serialNo             : parties.serialNo,
                     interestedParties    : parties.interestedParties,
                     riskIdentified       : parties.riskIdentified,
@@ -52,9 +60,7 @@ def createRiskManagement(){
                     responsibility       : parties.responsibility,
                     targetDate           : parties.targetDate
                         ]
-
                         delegator.create("RiskManagementData", newTable)
-
         }
     }
     }
@@ -94,6 +100,7 @@ def createRiskManagement(){
         }
     } 
     }
+    return [docId : docId]
 }
 
 def submitRiskForApproval() {
@@ -191,13 +198,50 @@ if (parameters.approver == 'update') {
     }
 }
 
+if(parameters.createRisk){
+    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+}
 
 if (parameters.docId && parameters.printdoc) {
     logInfo("It is working here" + parameters.docId)
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
     context.date = fematitle?.date
-
+    if(parameters.approved == "ti"){
+        logInfo("It is working capprove condition" + parameters.flowId)
+        documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+        if(documentFlow){
+            def acknoweldge = false
+            if(parameters.needAck){
+                acknoweldge = true
+            }
+            logInfo("status" + parameters.status)
+            documentFlow.shiftStatusId=parameters.status
+            documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent=parameters.remarks
+            documentFlow.store()
+            fematitle.status=parameters.status
+            fematitle.store()
+            Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docId:parameters.docId,
+                statusId     : parameters.status,
+                acknoweldge:acknoweldge,
+                partyId:parameters.senderApprover,
+            ]
+            delegator.create("DocumentApprovel",newApproval)        }
+    }
+    if(parameters.approved == "re"){
+        documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+        if(documentFlow){
+            documentFlow.shiftStatusId="Rejected"
+            documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent=parameters.remarks
+            documentFlow.store()
+            fematitle.status="Rejected"
+            fematitle.store()
+        }
+    }
     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
 
     context.ramsOutputDetails = femaDetail.collect { record ->
@@ -220,10 +264,26 @@ if (parameters.docId && parameters.printdoc) {
             targetDate: record.targetDate
         ]
     }
-    logInfo("Print document loaded: ${context.ramsOutputDetails}")
+    logInfo("It is working here" + parameters.docId)
+    def shiftCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+], EntityOperator.OR)
 
+def statusCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+    EntityCondition.makeCondition("shiftStatusId",EntityOperator. NOT_EQUAL, "Rejected"),
+    shiftCond
+], EntityOperator.AND)
+    approval=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is working here" + parameters.docId)
+        context.approval=approval
+    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+    logInfo("It is working here" + parameters.docId)
+        context.approvalList=approvalList
+    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
     context.printdoc = fematitle?.date
-    logInfo("Print document loaded for docId: ${parameters.docId}")
 }
 
 // --- FOR CREATE / VIEW ---

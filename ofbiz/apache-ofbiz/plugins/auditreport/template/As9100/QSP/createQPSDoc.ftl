@@ -1122,7 +1122,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            document.getElementById("SaveBtn").style.display="none";
            document.getElementById("addRowBtn").style.display="none";
           if (xhr.status === 200) {
-           
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
             window.location.href = "/AuditReport/control/ViewQSPDoc?printdoc=done&docId=" + encodeURIComponent(docIdNew);

@@ -358,13 +358,25 @@
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
-  
+  <div class="top-title-container">
+    <h1>Risk Assessment</h1>
+    <a style="color:white;font-size:1.2rem;" href="createriskManagement?createRisk=test"><button id="printBtn">Create</button></a> 
+  </div>
 <div class="container">
   <div class="scroll-wrapper">
     <table>
       <thead>
   <tr>
+    
     <th rowspan="2">Si No.</th>
     <th rowspan="2">Int. Parties</th>
     <th rowspan="2">Risk Identified</th>
@@ -380,6 +392,8 @@
     <th rowspan="2">Responsibility</th>
     <th rowspan="2">Target date</th>
     <th rowspan="2">Prepared By</th>
+    <th rowspan="2">Status</th>
+    <th rowspan="2"></th>
   </tr>
   <tr>
     <th>O1</th>
@@ -395,6 +409,7 @@
       <#assign s=1>
       <#list ramsOutputDetails as group>
         <tr>
+            
             <td><div >${s}</div></td>
              <td><div >${group.riskData.interestedParties!" "}</div></td>
               <td><div >${group.riskData.riskIdentified!" "}</div></td>
@@ -412,6 +427,9 @@
             <td><div >${group.riskData.responsibility!" "}</div></td>
             <td><div >${(group.riskData.targetDate?string('yyyy-MM-dd'))!" "}</div></td>
             <td><div >${group.riskheader.prepared!" "}</div></td>
+            <td><div >${group.riskheader.statusId!" "}</div></td>
+            <td><div ><a style="color:white;font-size:1.2rem;" href="viewriskManagement?printdoc=done&docId=${group.riskheader.docId}"><button id="printBtn">Open</button></a> 
+</div></td>
         </tr>
         <#assign s=s+1>
       </#list>

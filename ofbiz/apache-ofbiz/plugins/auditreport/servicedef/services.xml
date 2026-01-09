@@ -144,7 +144,8 @@
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
         invoke="createRiskManagement"
         auth="true">
-        <attribute name="riskManagement" type="java.util.List" mode="IN"/>   
+        <attribute name="riskManagement" type="java.util.List" mode="IN"/>
+        <attribute name="docId" type="String" mode="OUT"/>
     </service>
     <service name="submitRiskForApproval"
         engine="groovy"

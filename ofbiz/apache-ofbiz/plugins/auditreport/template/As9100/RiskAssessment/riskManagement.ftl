@@ -402,8 +402,7 @@ under the License.
       </div>
       <#else>
             <div class="header-info">
-        <div><label for="docId">Ref No: </label><input id="docId" type="text" /></div>
-        <div><label for="revision">Rev No: </label><input id="revision" type="text" /></div>
+        
         <div style="margin-top:1rem;"><label for="saveDate">Date: </label>
         <input type="date" id="saveDate" /></div>
       </div>
@@ -642,20 +641,14 @@ under the License.
     <#else>
     <footer class="footer">
   <div>
-    <label for="preparer">Prepared By</label>
-    <input id="preparer" type="text" placeholder="Name" />
-  </div>
-  <div>
-    <label for="incharge">Incharge - Dept.</label>
-    <input id="incharge" type="text" placeholder="Name" />
-  </div>
-  <div>
-    <label for="approver">Approved By</label>
-    <input id="approver" type="text" placeholder="Name" />
-  </div>
-  <div>
-    <label for="hod">HOD</label>
-    <input id="hod" type="text" placeholder="Name" />
+      <label for="preparer">Send To Document</label>
+      <select id="senderApprover">
+        <#list userLoginList as login>
+          <option value="${login.userLoginId}">${login.partyId}</option>
+        </#list>
+      </select>
+      <label for="preparer">Need Any Acknolwedgement <input type="checkbox" id="mergeCheckbox"></label>
+      
   </div>
     </footer>
   </#if>
@@ -920,18 +913,13 @@ document.addEventListener("DOMContentLoaded", () => {
 // Apply to existing rows on page load
 document.querySelectorAll("table tbody tr").forEach(setupRiskCalculations);
 let riskDocId;
-
 document.getElementById("SaveBtn").addEventListener("click", function () {
-  const docId = document.getElementById("docId").value.trim();
-  const revision = document.getElementById("revision").value.trim();
+  const acknolwedge = document.getElementById("mergeCheckbox").checked;
+  const sender = document.getElementById("senderApprover").value;
   const saveDate = document.getElementById("saveDate").value;
-  const incharge = document.getElementById("incharge").value.trim();
-  const approve = document.getElementById("approver").value.trim();
-  const prepare = document.getElementById("preparer").value;
-  const hod = document.getElementById("hod").value.trim();
   const data = [];
 
-  docIdNew=updateFemaNumber(docId, revision);
+ ;
   const rows = document.querySelectorAll("table tbody tr");
   rows.forEach(row => {
     const rowData = {};
@@ -975,27 +963,15 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   });
 
   rowDataHeader={
-    docId :docIdNew,
-    revision:revision,
+    nextSender:sender,
+    acknolwedge:acknolwedge,
     saveDate:saveDate,
-    incharge:incharge,
-    approver:approve,
-    preparer:prepare,
-    hod:hod,
-    type:"IRIS"
+    type:"As9100"
   }
   console.log("running")
-  console.log(docIdNew)
-  console.log(docId)
    data.push(rowDataHeader);
    console.log(data)
-   if (docIdNew == docId) {
-        alert("The Revision number needs to be changed");
-        return;
-    }
-  riskDocId = docIdNew;
-
-  const payload = JSON.stringify({ riskManagement : data });
+const payload = JSON.stringify({ riskManagement : data });
     document.getElementById("loadingOverlay").style.display = "flex";
 
       // Prepare the XHR request
@@ -1008,9 +984,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
            document.getElementById("loadingOverlay").style.display = "none";
            document.getElementById("SaveBtn").style.display="none";
            document.getElementById("addRowBtn").style.display="none";
-           document.getElementById("submitForApproval").style.display="inline-block";
           if (xhr.status === 200) {
-           
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
             window.location.href = "/AuditReport/control/viewriskManagement?printdoc=done&docId=" + encodeURIComponent(docIdNew);

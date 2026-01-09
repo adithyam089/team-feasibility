@@ -98,16 +98,16 @@ under the License.
       <fo:table-body>
         <fo:table-row>
           <fo:table-cell>
-            <fo:block text-align="left">Prepared By: ${ramsOutputTitle.prepared}</fo:block>
+            <fo:block text-align="left">Prepared By: ${ramsOutputTitle.prepared!""}</fo:block>
           </fo:table-cell>
           <fo:table-cell>
-            <fo:block text-align="center">Incharge - Dept.: ${ramsOutputTitle.incharge} </fo:block>
+            <fo:block text-align="center">Incharge - Dept.: ${ramsOutputTitle.incharge!""} </fo:block>
           </fo:table-cell>
           <fo:table-cell>
-            <fo:block text-align="right">Approved By: ${ramsOutputTitle.approve}</fo:block>
+            <fo:block text-align="right">Approved By: ${ramsOutputTitle.approve!""}</fo:block>
           </fo:table-cell>
           <fo:table-cell>
-            <fo:block text-align="right">HOD: ${ramsOutputTitle.hod}</fo:block>
+            <fo:block text-align="right">HOD: ${ramsOutputTitle.hod!""}</fo:block>
           </fo:table-cell>          
         </fo:table-row>
       </fo:table-body>
