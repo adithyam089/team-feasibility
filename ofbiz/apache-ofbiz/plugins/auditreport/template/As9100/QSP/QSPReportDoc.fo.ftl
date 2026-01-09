@@ -125,12 +125,20 @@
       <fo:block font-weight="bold" line-height="16pt" font-size="12pt">
         ${p.stepNo}. ${p.stepTitle}
       </fo:block>
-      <#assign steps = p.stepDescription?split("(?=(\\d+\\.|[a-zA-Z]\\)))", "r")>
-    <#list steps as item>
-      <fo:block start-indent="20pt" line-height="13pt" font-size="10pt">
-        ${item?trim}
-      </fo:block>
-    </#list>
+      <#if p.stepDescription?? && p.stepDescription?trim?length gt 0>
+        <#assign cleanText = p.stepDescription?replace("&#10;", " ", "r")?replace("\\r\\n|\\r|\\n", " ", "r")?trim>
+        <#assign steps = cleanText?split("(?=(\\d+\\.|[a-zA-Z]\\)))", "r")>
+
+        <#list steps as item>
+          <fo:block start-indent="${item?matches('^[a-zA-Z]\\).*')?string('20pt','10pt')}" font-size="10pt">
+            ${item?trim}
+          </fo:block>
+        </#list>
+      <#else>
+        <fo:block>
+          No procedure description available.
+        </fo:block>
+      </#if>
     </fo:block>
   </#list>
 </#if>
