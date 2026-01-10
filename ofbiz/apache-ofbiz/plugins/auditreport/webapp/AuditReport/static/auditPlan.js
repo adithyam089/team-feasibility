@@ -24,8 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
     actRow+="<td >Actual</td>";
     months.forEach(m => {
         console.log(m)
-    let planInput = document.querySelector(`input[name="${m}_plan"]`);
-    let actualInput = document.querySelector(`input[name="${m}_actual"]`);
+    let planInput = document.querySelector(`input[id="${m}_plan"]`);
+    let actualInput = document.querySelector(`input[id="${m}_actual"]`);
 
     let planValue = planInput ? planInput.value : "";
     let actualValue = actualInput ? actualInput.value : "";

@@ -414,17 +414,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const months = [];
 
-            for (let m = 2; m < planRow.cells.length; m++) {
+        for (let m = 0; m < 12; m++) {
 
-                const plannedInput = planRow.cells[m]?.querySelector("input");
-                const actualInput  = actualRow.cells[m]?.querySelector("input");
+            const plannedCellIndex = m + 2; // skip S.NO + Department
+            const actualCellIndex  = m;     // actual row starts from JAN
 
-                months.push({
-                    monthIndex: m - 2,
-                    planned: plannedInput?.value || "",
-                    actual: actualInput?.value || ""
-                });
-            }
+            const plannedInput = planRow.cells[plannedCellIndex]?.querySelector("input");
+            const actualInput  = actualRow.cells[actualCellIndex]?.querySelector("input");
+
+            months.push({
+                monthIndex: m,
+                planned: plannedInput?.value || "",
+                actual: actualInput?.value || ""
+            });
+        }
 
             result.departments.push({
                 department,

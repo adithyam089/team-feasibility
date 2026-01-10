@@ -286,62 +286,50 @@ tbody tr:hover {
                 <!-- Generate for all 12 months -->
                 <div class="month-card"><h4>January</h4>
                     <div class="month-row">Plan: <input type="date" id="Jan_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Jan_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>February</h4>
                     <div class="month-row">Plan: <input type="date" id="Feb_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Feb_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>March</h4>
                     <div class="month-row">Plan: <input type="date" id="Mar_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Mar_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>April</h4>
                     <div class="month-row">Plan: <input type="date" id="Apr_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Apr_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>May</h4>
                     <div class="month-row">Plan: <input type="date" id="May_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="May_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>June</h4>
                     <div class="month-row">Plan: <input type="date" id="Jun_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Jun_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>July</h4>
                     <div class="month-row">Plan: <input type="date" id="Jul_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Jul_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>August</h4>
                     <div class="month-row">Plan: <input type="date" id="Aug_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Aug_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>September</h4>
                     <div class="month-row">Plan: <input type="date" id="Sep_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Sep_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>October</h4>
                     <div class="month-row">Plan: <input type="date" id="Oct_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Oct_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>November</h4>
                     <div class="month-row">Plan: <input type="date" id="Nov_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Nov_actual"></div>
                 </div>
 
                 <div class="month-card"><h4>December</h4>
                     <div class="month-row">Plan: <input type="date" id="Dec_plan"></div>
-                    <div class="month-row">Actual: <input type="date" id="Dec_actual"></div>
                 </div>
             </div>
             <button id="addBtn">Add</button>
