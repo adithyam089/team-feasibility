@@ -409,7 +409,7 @@
 }
 
 .remarks-box {
-  margin-top: 8px;
+  margin-top: 8px
   width: 220px;
   padding: 8px;
   border-radius: 6px;
@@ -423,6 +423,9 @@
   color: #333;
 }
 
+.flex{
+  flex-direction:column;
+}
 </style>
 <#if approval?has_content>
   <div class="top-title-container">
@@ -574,7 +577,8 @@
     </div>
 
     <div class="flow-item">
-      <div class="flow-circle">
+      <div class="flow-circle flex">
+        <p>
         ${approval.partyId}
         <br/>
         <#if approval.shiftStatusId?has_content>
@@ -582,6 +586,8 @@
         <#else>
           ${approval.statusId}
         </#if>
+        </p>
+        
       
       <#if approval.remarksContent?has_content>
         <div class="remarks-box">
