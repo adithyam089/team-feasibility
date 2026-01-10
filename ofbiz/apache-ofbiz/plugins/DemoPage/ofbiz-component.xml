@@ -49,5 +49,5 @@ under the License.
         server="default-server"
         location="webapp/DemoPage"
         base-permission="OFBTOOLS,DEMOPAGE"
-        mount-point="/DemoPage"/>
+        mount-point="/Home"/>
 </ofbiz-component>

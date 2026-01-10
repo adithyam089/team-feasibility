@@ -49,8 +49,8 @@ under the License.
         <#assign alreadySelected = false>
     <div id="main-navigation-bar">
         <div id="main-nav-bar-left">
-            <a id="homeButton" style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>border-radius:1rem</#if>" href="<@ofbizUrl controlPath="/DemoPage/control" >main</@ofbizUrl>"><div style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>top:0.7rem</#if>" id="company-logo"></div></a>
-            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("DemoPage")>
+            <a id="homeButton" style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>border-radius:1rem</#if>" href="<@ofbizUrl controlPath="/Home/control" >main</@ofbizUrl>"><div style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>top:0.7rem</#if>" id="company-logo"></div></a>
+            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("Home")>
             
             <#else>
             <ul id="app-bar-list">
@@ -171,7 +171,7 @@ under the License.
             <#assign appCount = 0>
             <#assign moreApp = false>
     
-            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("DemoPage")>
+            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("Home")>
             
             <#else>
             
