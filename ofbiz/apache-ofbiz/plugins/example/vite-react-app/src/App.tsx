@@ -4,7 +4,6 @@ import { useApi } from "./ApiContext";
 import { pipe } from "fp-ts/lib/function";
 import * as E from "fp-ts/lib/Either";
 import TopBar from "./TopBar";
-import Preloader from "./Preloader";
 import Greeting from "./Greeting";
 import QuoteItemAmounts from "./QuoteItemAmountStats";
 import OrderAmountStats from "./OrderAmountStats";
@@ -499,14 +498,8 @@ const [activeTab, setActiveTab] = useState("ALL");
     return () => clearInterval(interval);
   }, [fetchApiData, fetchChartData, fetchExtraPieData, fetchMonthlyExtraCharts]);
 
-  // --- Preloader Finish ---
-  const handlePreloaderFinish = () => {
-    setLoading(false);
-    setTimeout(() => setFadeIn(true), 50);
-  };
+  
 
-  // --- Render ---
-  if (loading) return <Preloader onFinish={handlePreloaderFinish} />;
 
   return (
     <div className={`App ${fadeIn ? "fade-in" : ""}`}>

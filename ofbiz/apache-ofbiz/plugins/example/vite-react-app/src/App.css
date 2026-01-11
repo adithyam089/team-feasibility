@@ -1,16 +1,7 @@
 /* =====================================================
    GLOBAL STYLES
 ===================================================== */
-body {
-  font-family: "Poppins", sans-serif;
-  background: linear-gradient(135deg, #f3f4f6, #bbd0fd);
-  color: #1f2937;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  min-height: 100vh;
-}
+
 
 #root {
   max-width: 1280px;
@@ -65,7 +56,7 @@ body {
   border-radius: 0 0 20px 20px; /* curved bottom edges */
   backdrop-filter: blur(5px);
   transition: all 0.5s ease; /* smooth transitions */
-  animation: topbarSlide 0.7s ease forwards;
+  /* animation: topbarSlide 0.7s ease forwards; */
 }
 
 /* --- Topbar Buttons --- */
@@ -234,7 +225,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start; /* keep content aligned to top */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
   opacity: 1;
   flex: none;                 /* IMPORTANT: prevent flex growth/shrink */
 }
@@ -244,7 +235,7 @@ body {
 }
 
 .chart-card.fade-in {
-  animation: fadeInUp 0.5s ease forwards;
+  /* animation: fadeInUp 0.5s ease forwards; */
 }
 
 @keyframes fadeInUp {
@@ -300,7 +291,7 @@ body {
   align-items: center;
   z-index: 1000;
   overflow: auto;
-  animation: fadeInOverlay 0.4s ease forwards;
+  /* animation: fadeInOverlay 0.4s ease forwards; */
 }
 
 @keyframes fadeInOverlay {
@@ -317,7 +308,7 @@ body {
   overflow-y: auto;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
   text-align: center;
-  animation: popIn 0.4s ease forwards;
+  /* animation: popIn 0.4s ease forwards; */
   transform-origin: center;
 }
 

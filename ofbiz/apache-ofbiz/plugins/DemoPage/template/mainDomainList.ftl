@@ -186,6 +186,14 @@
       css="pink"
     />
 
+    <@secureTile
+      perm="EXAMPLE"
+      controlPath="/example/control"
+      img="/Home/images/aset.png"
+      label="Dashboard"
+      css="magenta"
+    />
+
   </div>
 </div>
 

@@ -35,6 +35,7 @@ under the License.
                             <condition>
                                 <if-has-permission permission="EXAMPLE" action="_VIEW"/>
                             </condition>
+                            
                             <widgets>
                                 <!-- NOTE: this is the main container for the React app. The ID should be unique within the page. -->
                                 <container id="ReactExamplesRootContainer"/>
