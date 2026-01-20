@@ -137,7 +137,7 @@ under the License.
             package-name="org.apache.ofbiz.security.securitygroup"
             default-resource-name="SecurityEntityLabels"
             title="Security Component - Security Group">
-      <field name="groupId" type="id"></field>
+      <field name="groupId" type="id-long"></field>
       <field name="groupName" type="value"></field>
       <field name="description" type="description"></field>
       <prim-key field="groupId"/>
@@ -146,7 +146,7 @@ under the License.
             package-name="org.apache.ofbiz.security.securitygroup"
             title="Security Component - Security Group Permission">
       <description>Defines a permission available to a security group; there is no FK to SecurityPermission because we want to leave open the possibility of ad-hoc permissions, especially for the Entity Data Maintenance pages which have TONS of permissions</description>
-      <field name="groupId" type="id"></field>
+      <field name="groupId" type="id-long"></field>
       <field name="permissionId" type="id-long"></field>
       <field name="fromDate" type="date-time"></field>
       <field name="thruDate" type="date-time"></field>
@@ -204,7 +204,7 @@ under the License.
             title="Security Component - User Login Security Group">
       <description>Maps a UserLogin to a security group</description>
       <field name="userLoginId" type="id-vlong"></field>
-      <field name="groupId" type="id"></field>
+      <field name="groupId" type="id-long"></field>
       <field name="fromDate" type="date-time"></field>
       <field name="thruDate" type="date-time"></field>
       <prim-key field="userLoginId"/>
