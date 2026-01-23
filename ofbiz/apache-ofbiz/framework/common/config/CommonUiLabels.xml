@@ -3878,6 +3878,25 @@
         <value xml:lang="zh">发生下列错误</value>
         <value xml:lang="zh-TW">發生下列錯誤</value>
     </property>
+    <property key="CommonErrorSupportMessage">
+        <value xml:lang="ar">يرجى الاتصال بفريق دعم بانغون</value>
+        <value xml:lang="cs">Kontaktujte prosím tým podpory Pangun</value>
+        <value xml:lang="de">Bitte wenden Sie sich an das Pangun-Supportteam</value>
+        <value xml:lang="en">Please contact the Pangun Support Team</value>
+        <value xml:lang="es">Por favor, póngase en contacto con el equipo de soporte de Pangun</value>
+        <value xml:lang="fr">Veuillez contacter l’équipe d’assistance Pangun</value>
+        <value xml:lang="hi-IN">कृपया पंगुन सहायता टीम से संपर्क करें</value>
+        <value xml:lang="it">Contattare il team di supporto Pangun</value>
+        <value xml:lang="ja">Pangunサポートチームにお問い合わせください</value>
+        <value xml:lang="pt">Entre em contacto com a equipa de suporte da Pangun</value>
+        <value xml:lang="pt-BR">Entre em contato com a equipe de suporte da Pangun</value>
+        <value xml:lang="ro">Vă rugăm să contactați echipa de suport Pangun</value>
+        <value xml:lang="ru">Пожалуйста, свяжитесь с командой поддержки Pangun</value>
+        <value xml:lang="th">กรุณาติดต่อทีมสนับสนุน Pangun</value>
+        <value xml:lang="vi">Vui lòng liên hệ với đội ngũ hỗ trợ Pangun</value>
+        <value xml:lang="zh">请联系Pangun支持团队</value>
+        <value xml:lang="zh-TW">請聯絡 Pangun 支援團隊</value>
+    </property>    
     <property key="CommonErrorNoStatusValidChange">
         <value xml:lang="ar">خطأ: تحويل الحالة من [${lookedUpValue.statusId}] إلى [${parameters.statusId}] غير مسموح به</value>
         <value xml:lang="cs">Chyba: změna stavu z [${lookedUpValue.statusId}] na [${parameters.statusId}] není povolena.</value>

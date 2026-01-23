@@ -96,7 +96,7 @@ var rawdata = [
             type: 'POST',
             data: {"contentId" : contentId},
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : " + msg);
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 jQuery('#Document').html(msg);
@@ -110,7 +110,7 @@ var rawdata = [
             url: url,
             type: 'POST',
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : " + msg);
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 jQuery('#Document').html(msg);
