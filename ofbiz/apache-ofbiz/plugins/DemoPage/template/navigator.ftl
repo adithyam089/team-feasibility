@@ -128,7 +128,7 @@ a{
     
 <div class="header-main">
 <header class="header">
- <a id="homeButton" style="border-radius:1rem;background:white;" href="<@ofbizUrl controlPath="/DemoPage/control" >main</@ofbizUrl>"><div  id="company-logo">
+ <a id="homeButton" style="border-radius:1rem;background:white;" href="<@ofbizUrl controlPath="/Home/control" >main</@ofbizUrl>"><div  id="company-logo">
  </div></a>  
   </header>
   
@@ -137,9 +137,9 @@ a{
     <p>Experience Our Services to Increase your productivity</p>
   </footer>
   <main class="menu-container">
-    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/DemoPage/control">EditCustomer</@ofbizUrl>"><img src="/DemoPage/images/erp.png">AI Integrated ERP</a></div>
-    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/DemoPage/control">IsoMenu</@ofbizUrl>"><img src="/DemoPage/images/iso.png">ISO Audit Pro</a></div>
-    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/DemoPage/control">ReliabilityMenu</@ofbizUrl>"><img src="/DemoPage/images/relai.jpg">Reliability  Tools</a></div>
+    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/Home/control">EditCustomer</@ofbizUrl>"><img src="/Home/images/erp.png">AI Integrated ERP</a></div>
+    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/Home/control">IsoMenu</@ofbizUrl>"><img src="/Home/images/iso.png">ISO Audit Pro</a></div>
+    <div ><a class="menu-item" href="<@ofbizUrl controlPath="/Home/control">ReliabilityMenu</@ofbizUrl>"><img src="/Home/images/relai.jpg">Reliability  Tools</a></div>
   </main>
 
  

@@ -58,8 +58,11 @@ if (productionRunId) {
         context.inventoryItems = inventoryItems
         if(inventoryItems){
         inventoryItems.each {inventory ->
-          context.invDate= inventory.createdStamp.toLocalDate().toString()
-
+            if(inventory.createdStamp){
+                context.invDate= inventory.createdStamp.toLocalDate().toString()
+            }else{
+                context.invDate=null
+            }
         }
         }
        logInfo("task"+ context.productionRunRoutingTasks.estimatedMilliSeconds)

@@ -1,127 +1,79 @@
+<#-- ========================================================= -->
+<#--  Secure Tile Macro (OFBiz Standard Security)              -->
+<#-- ========================================================= -->
+<#macro secureTile perm controlPath img label css>
+  <#if security.hasEntityPermission(perm, "_VIEW", session)>
+    <div>
+      <a href="<@ofbizUrl controlPath=controlPath>main</@ofbizUrl>"
+         class="tile-link ${css}">
+        <img src="${img}" alt="${label}">
+        <div>${label}</div>
+      </a>
+    </div>
+  </#if>
+</#macro>
+
 <style>
 .tile-scroll-wrapper {
   overflow-x: auto;
-  
   overflow-y: hidden;
   padding: 20px;
-  -ms-overflow-style: none;      /* IE/Edge */
-  scrollbar-width: none;         /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .tile-scroll-wrapper::-webkit-scrollbar {
-  display: none;                 /* Chrome/Safari */
+  display: none;
 }
-
 .tile-grid {
   display: flex;
-  flex-wrap:wrap;
-  gap:20px;
-  flex-direction:row;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
   justify-content: center;
-  <#--  grid-auto-flow: column;
-  grid-template-rows: repeat(3, 140px); /* 2 rows */
-  grid-auto-columns: 280px;
-  gap: 22px;  -->
-img{
-    width:3rem;
-    height:3rem;
-  }
 }
-
-/* Tile styles */
-
 .tile-link {
   border: 1px solid #2a38b6ff;
-    background-color: #fff;
-    padding: 16px 40px;
-    border-radius: 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    padding: 3.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    gap: 8px;
-    width:30rem;
-    font-size: 18px;
-    color: #000;
-    font-weight: 600;
-
+  background-color: #fff;
+  padding: 3.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 30rem;
+  font-size: 18px;
+  color: #000;
+  font-weight: 600;
+  transition: all 0.3s;
 }
 .tile-link:hover {
- 
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  border:0px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   transform: scale(1.03);
-
+  border: 0;
 }
-.tile-link small {
-  font-weight: normal;
-  font-size: 12px;
+.tile-link img {
+  width: 3rem;
+  height: 3rem;
 }
-/* Colors */
-.blue    { background-color: #f4f3f0; }
-.orange  { background-color: #f4f3f0; }
-.red     { background-color: #f4f3f0; }
-.magenta { background-color: #f4f3f0; }
-.pink    { background-color: #f4f3f0; }
-.purple  { background-color: #f4f3f0; }
-.teal    { background-color: #f4f3f0; }
-.header h1{
-    margin:0px;
-    text-align:center;
-    padding:2%;
-    color:white;
+.blue,.orange,.red,.magenta,.pink,.purple,.teal {
+  background-color: #f4f3f0;
 }
 
-.link{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    color:black;
-    width: 10rem;
-    background-color: #264387ff;
-    /* height: 5rem; */
-    padding: 19px;
-    border-radius: 100px;
-    margin-left:2rem;
-    color:white;
-}
-.link:hover{
-  color:white;
-}
-
-.header {
-  background-color: #0c2d7c;
-  color: white;
-  padding: 0px;
+.footer {
+  margin-top: 2%;
   text-align: center;
-  font-size: 1em;
-  width:100%;
-  height:70px;
-  border-top-right-radius:8px;
-  border-top-left-radius:8px;
+  padding: 20px;
+  font-size: 18px;
+  color: rgb(95,99,104);
 }
-#company-logo {
-      background: url("/helveticus/images/main.jpg") no-repeat center center / cover;
-      // min-height: 50px;
-      // min-width: 50px;
-      border-radius: 0.5rem 0.5rem 0rem 0rem;
-      position: relative;
-      top: 1.8rem;
-      left:1rem;
-    
-        height:5.2rem;
-        width:10rem;
-        
-      
-    }
-    .contentarea{
-  padding:0px;
-  margin:0px
+.link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 10rem;
+  background-color: #264387ff;
+  padding: 19px;
+  border-radius: 100px;
+  margin: 4rem auto;
+  color: white;
 }
 .screenlet > .screenlet-body > div{
   margin:0px;
@@ -129,44 +81,128 @@ img{
 .screenlet > .screenlet-body{
   padding: 0rem;
 }
-.footer {
-  margin-top:2%;
-  text-align: center;
-  padding: 20px;
-  font-size: 18px;
-  bottom:0%;
-  color:rgb(95, 99, 104);
-}
-.header-main{
-      background: #f2f3f7
-}
-</style>
-<div class="header-main">
-  <header class="header">
-  <a id="homeButton" style="border-radius:1rem;background:white;" href="<@ofbizUrl controlPath="/DemoPage/control" >main</@ofbizUrl>"><div  id="company-logo">
-  </div></a>  
-    </header>
-    <footer class="footer">
-   <h2 class="landing" style="font-size:36px;">Ai Intergated ERP</h2>
-    
-  </footer>
-  <div class="tile-scroll-wrapper">
-    <div class="tile-grid">
-    <div ><a href="<@ofbizUrl controlPath="/manufacturing/control">main</@ofbizUrl>" class="tile-link blue"><img src="/DemoPage/images/manufacturing.jpg"> <div > Manufacturing</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/accounting/control">main</@ofbizUrl>" class="tile-link purple"><img src="/DemoPage/images/accunitiong.png"> <div >Accounting</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/ordermgr/control">main</@ofbizUrl>" class="tile-link orange"><img src="/DemoPage/images/order.png"> <div >Order Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/catalog/control">main</@ofbizUrl>" class="tile-link red"> <img src="/DemoPage/images/product.jpg"><div >Product Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/facility/control">main</@ofbizUrl>" class="tile-link magenta"><img src="/DemoPage/images/inventory.png"> <div >Inventory Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/partymgr/control">main</@ofbizUrl>" class="tile-link pink"><img src="/DemoPage/images/organisation.png"> <div>Organisation Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/sfa/control">main</@ofbizUrl>" class="tile-link purple"> <img src="/DemoPage/images/sale.jpg"><div >Sales Force Automation</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/humanres/control">main</@ofbizUrl>" class="tile-link teal"><img src="/DemoPage/images/hr.png"> <div >Hr Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/marketing/control">main</@ofbizUrl>" class="tile-link magenta"> <img src="/DemoPage/images/marketting.png"><div >Marketing</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/projectmgr/control">main</@ofbizUrl>" class="tile-link orange"><img src="/DemoPage/images/project.png"> <div >Project Management</div></a></div>
-    <div ><a href="<@ofbizUrl controlPath="/assetmaint/control">main</@ofbizUrl>" class="tile-link pink"><img src="/DemoPage/images/aset.png"> <div>Asset Management</div></a>
-    
-      <!-- Add more tiles -->
-    </div>
-  </div>
 
-<a style="margin-top:4rem;" href="<@ofbizUrl controlPath="/DemoPage/control">main</@ofbizUrl>" class="link blue"> <div > Back To Menu</div></a>
+</style>
+
+<#-- ========================================================= -->
+<#--  Render only if user is logged in                         -->
+<#-- ========================================================= -->
+<#if userLogin?has_content>
+
+
+
+<div class="footer">
+  <h2 style="font-size:36px;">AI Integrated ERP</h2>
 </div>
+
+<div class="tile-scroll-wrapper">
+  <div class="tile-grid">
+
+    <@secureTile
+      perm="MANUFACTURING"
+      controlPath="/manufacturing/control"
+      img="/Home/images/manufacturing.jpg"
+      label="Manufacturing"
+      css="blue"
+    />
+
+    <@secureTile
+      perm="ACCOUNTING"
+      controlPath="/accounting/control"
+      img="/Home/images/accunitiong.png"
+      label="Accounting"
+      css="purple"
+    />
+
+    <@secureTile
+      perm="ORDERMGR"
+      controlPath="/ordermgr/control"
+      img="/Home/images/order.png"
+      label="Order Management"
+      css="orange"
+    />
+
+    <@secureTile
+      perm="CATALOG"
+      controlPath="/catalog/control"
+      img="/Home/images/product.jpg"
+      label="Product Management"
+      css="red"
+    />
+
+    <@secureTile
+      perm="FACILITY"
+      controlPath="/facility/control"
+      img="/Home/images/inventory.png"
+      label="Inventory Management"
+      css="magenta"
+    />
+
+    <@secureTile
+      perm="PARTYMGR"
+      controlPath="/partymgr/control"
+      img="/Home/images/organisation.png"
+      label="Organisation Management"
+      css="pink"
+    />
+
+    <@secureTile
+      perm="SFA"
+      controlPath="/sfa/control"
+      img="/Home/images/sale.jpg"
+      label="Sales Force Automation"
+      css="purple"
+    />
+
+    <@secureTile
+      perm="HUMANRES"
+      controlPath="/humanres/control"
+      img="/Home/images/hr.png"
+      label="HR Management"
+      css="teal"
+    />
+
+    <@secureTile
+      perm="MARKETING"
+      controlPath="/marketing/control"
+      img="/Home/images/marketting.png"
+      label="Marketing"
+      css="magenta"
+    />
+
+    <@secureTile
+      perm="PROJECTMGR"
+      controlPath="/projectmgr/control"
+      img="/Home/images/project.png"
+      label="Project Management"
+      css="orange"
+    />
+
+    <@secureTile
+      perm="ASSETMAINT"
+      controlPath="/assetmaint/control"
+      img="/Home/images/aset.png"
+      label="Asset Management"
+      css="pink"
+    />
+
+    <@secureTile
+      perm="EXAMPLE"
+      controlPath="/example/control"
+      img="/Home/images/aset.png"
+      label="Dashboard"
+      css="magenta"
+    />
+
+  </div>
+</div>
+
+<a href="<@ofbizUrl controlPath='/Home/control'>main</@ofbizUrl>" class="link">
+  Back To Menu
+</a>
+
+<#else>
+<div style="text-align:center; padding:40px;">
+  Please login to access the system.
+</div>
+</#if>

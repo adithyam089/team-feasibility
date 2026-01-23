@@ -106,24 +106,7 @@ img{
   border-top-right-radius:8px;
   border-top-left-radius:8px;
 }
-#company-logo {
-      background: url("/helveticus/images/main.jpg") no-repeat center center / cover;
-      // min-height: 50px;
-      // min-width: 50px;
-      border-radius: 0.5rem 0.5rem 0rem 0rem;
-      position: relative;
-      top: 1.8rem;
-      left:1rem;
-    
-        height:5.2rem;
-        width:10rem;
-        
-      
-    }
-    .contentarea{
-  padding:0px;
-  margin:0px
-}
+
 .screenlet > .screenlet-body > div{
   margin:0px;
 }
@@ -143,25 +126,22 @@ img{
 }
 </style>
 <div class="header-main">
-<header class="header">
-  <a id="homeButton" style="border-radius:1rem;background:white;" href="<@ofbizUrl controlPath="/DemoPage/control" >main</@ofbizUrl>"><div  id="company-logo">
-  </div></a>  
-    </header>
+
     <footer class="footer">
    <h2 class="landing" style="font-size:36px;">Relaiblity Software Tools</h2>
     
   </footer>
 <div class="tile-scroll-wrapper">
   <div class="tile-grid">
-  <a href="<@ofbizUrl controlPath="/PanguAi/control">findfracas</@ofbizUrl>" class="tile-link blue"><img src="/DemoPage/images/manufacturing.jpg"> <div >FRACAS</div></a>
-   <a href="<@ofbizUrl controlPath="/PanguAi/control">main</@ofbizUrl>" class="tile-link purple"><img src="/DemoPage/images/manufacturing.jpg"> <div >Root Case Analysis-8D</div></a>
-    <a href="<@ofbizUrl controlPath="/PanguAi/control">selector</@ofbizUrl>" class="tile-link orange"> <img src="/DemoPage/images/manufacturing.jpg"><div >FMEA</div></a>
+  <a href="<@ofbizUrl controlPath="/PanguAi/control">findfracas</@ofbizUrl>" class="tile-link blue"><img src="/Home/images/manufacturing.jpg"> <div >FRACAS</div></a>
+   <a href="<@ofbizUrl controlPath="/PanguAi/control">main</@ofbizUrl>" class="tile-link purple"><img src="/Home/images/manufacturing.jpg"> <div >Root Case Analysis-8D</div></a>
+    <a href="<@ofbizUrl controlPath="/PanguAi/control">selector</@ofbizUrl>" class="tile-link orange"> <img src="/Home/images/manufacturing.jpg"><div >FMEA</div></a>
   
 
     <!-- Add more tiles -->
   </div>
 
 </div>
-  <a style="margin-top:15rem;" href="<@ofbizUrl controlPath="/DemoPage/control">main</@ofbizUrl>" class="link blue"> <div > Back To Menu</div></a>
+  <a style="margin-top:15rem;" href="<@ofbizUrl controlPath="/Home/control">main</@ofbizUrl>" class="link blue"> <div > Back To Menu</div></a>
 
 </div>

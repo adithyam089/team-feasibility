@@ -313,7 +313,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ListQuoteCoefficients" title="${uiLabelMap.OrderOrderQuoteCoefficients}">
+        <!-- <menu-item name="ListQuoteCoefficients" title="${uiLabelMap.OrderOrderQuoteCoefficients}">
             <condition>
                 <and>
                     <if-has-permission permission="ORDERMGR" action="_QUOTE_PRICE"/>
@@ -324,7 +324,7 @@ under the License.
             <link target="ListQuoteCoefficients">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="ManageQuotePrices" title="${uiLabelMap.CommonPrices}">
             <condition>
                 <and>
@@ -359,7 +359,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item> -->
-        <menu-item name="QuoteWorkEfforts" title="${uiLabelMap.CommonWorkEfforts}">
+        <!-- <menu-item name="QuoteWorkEfforts" title="${uiLabelMap.CommonWorkEfforts}">
             <condition>
                 <and>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
@@ -369,7 +369,7 @@ under the License.
             <link target="ListQuoteWorkEfforts">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item> -->
          <menu-item name="QuoteComparsionItem" title="Quote Compare Item Entry">
             <condition>
                 <if-compare operator="equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
@@ -441,11 +441,13 @@ under the License.
             </link>
         </menu-item>
         <menu-item name="approveOrder" title="Approve Quote">
+
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
-                    <if-compare operator="equals" value="admin" field="userLogin.userLoginId"/>
+                    
+                    <if-has-permission permission="ORDERMGR" action="_ADMIN"/>
                 </and>
             </condition>
             <link target="updateQuote">
@@ -785,6 +787,7 @@ under the License.
                 <and>
                     <not><if-empty field="workorder"/></not>
                     <if-compare operator="equals" value="WO_CREATED" field="workorder.statusId"/>
+                    <if-has-permission permission="ORDERMGR" action="_ADMIN"/>
                 </and>
             </condition>
             <link target="updateWorkOrder">

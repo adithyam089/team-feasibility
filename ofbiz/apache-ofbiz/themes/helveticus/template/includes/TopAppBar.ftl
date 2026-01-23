@@ -49,8 +49,8 @@ under the License.
         <#assign alreadySelected = false>
     <div id="main-navigation-bar">
         <div id="main-nav-bar-left">
-            <a id="homeButton" style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>border-radius:1rem</#if>" href="<@ofbizUrl controlPath="/DemoPage/control" >main</@ofbizUrl>"><div style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>top:0.7rem</#if>" id="company-logo"></div></a>
-            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("DemoPage")>
+            <a id="homeButton" style="<#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi")>border-radius:1rem</#if>" href="<@ofbizUrl controlPath="/Home/control" >main</@ofbizUrl>"><div id="company-logo"></div></a>
+            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("Home")>
             
             <#else>
             <ul id="app-bar-list">
@@ -96,7 +96,8 @@ under the License.
                                 <#else>
                                 
                                     <#if appCount<=appMax>
-                                    
+                                            <#if display.name == "content"||display.name == 'AuditReport'||display.name == "PanguAi"||display.name == "MyPortal"  >  
+                            <#else>
                                             <li class="app-btn<#if selected> selected</#if>">
                                                 <#if selected>
                                                 <div id="app-selected">
@@ -107,7 +108,7 @@ under the License.
                                                 </div>
                                                 </#if>
                                             </li>
-                                        
+                                        </#if>
                                     <#else>
                                         <#break>
                                     </#if>
@@ -141,7 +142,8 @@ under the License.
                                 <#assign thisURL = thisURL + "/control/main">
                             </#if>
                             <#if appCount<=appMax>
-                                
+                                <#if display.name == "content"||display.name == 'AuditReport'||display.name == "PanguAi"||display.name == "MyPortal"  >  
+                            <#else>
                                 <li class="app-btn<#if selected> selected</#if>">
                                     <#if selected>
                                     <div id="app-selected">
@@ -152,7 +154,7 @@ under the License.
                                     </div>
                                     </#if>
                                 </li>
-                                
+                                </#if>
                             <#else>
                                 <#break>
                             </#if>
@@ -171,7 +173,7 @@ under the License.
             <#assign appCount = 0>
             <#assign moreApp = false>
     
-            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("DemoPage")>
+            <#if contextPath?contains("AuditReport") || contextPath?contains("PanguAi") || contextPath?contains("Home")>
             
             <#else>
             
@@ -179,7 +181,7 @@ under the License.
             <#if displayApps??>
             
             <#list displayApps as display>
-            
+                
                 <#assign thisApp = display.getContextRoot()>
                 <#assign permission = true>
                 <#assign selected = false>
@@ -212,8 +214,10 @@ under the License.
                             </span>                        
                             <ul id="more-app-list">
                                 <#assign moreApp = true>
+                                
                             </#if>
-                            <#if display.name == "content"||display.name == 'AuditReport'||display.name == "PanguAi">  
+                            <#if display.name == "content"||display.name == 'AuditReport'||display.name == "PanguAi"||display.title == "MyPortal"||display.title == "IS Mgr"||display.name == "DemoPage"||display.name == "scrum"
+                            ||display.name == "rest-api" ||display.name == "firstdata">  
                             <#else>
                                 <li class="app-btn-sup<#if selected> selected</#if>">
                                 <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
@@ -232,6 +236,7 @@ under the License.
         
             <#if displaySecondaryApps??>
             <#list displaySecondaryApps as display>
+            
                 <#assign thisApp = display.getContextRoot()>
                 <#assign permission = true>
                 <#assign selected = false>
@@ -262,12 +267,15 @@ under the License.
                             <ul id="more-app-list">
                             <#assign moreApp = true>
                         </#if>
+                        <#if display.name == "solr"||display.name == 'ebay'||display.name == 'webpos'||display.name == 'exampleext'|display.name == 'bi'>  
+                            <#else>
                         <li class="app-btn-sup<#if selected> selected</#if>">
                             <a class="more-app-a" href="${thisURL}${StringUtil.wrapString(externalKeyParam)}"<#if uiLabelMap?exists> title="${uiLabelMap[display.description]}">${uiLabelMap[display.title]}<#else> title="${display.description}">${display.title}</#if></a>
                             <#if selected>
                                 <#assign currentMoreApp = display>
                             </#if>
                         </li>
+                        </#if>
                     </#if>
                     <#assign appCount = appCount + 1>
                 </#if>

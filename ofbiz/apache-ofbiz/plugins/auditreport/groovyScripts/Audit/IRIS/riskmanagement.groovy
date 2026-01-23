@@ -9,6 +9,7 @@ import org.apache.ofbiz.base.util.UtilDateTime
 def security = context.security
 def userLogin = context.userLogin
 
+logInfo("userName" + userLogin)
 context.showApproveBtn =
         security.hasPermission("DOC_REVIEW", userLogin) ||
         security.hasPermission("DOC_APPROVE", userLogin)
@@ -220,7 +221,7 @@ if (parameters.docId && parameters.printdoc) {
             documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
             documentFlow.remarksContent=parameters.remarks
             documentFlow.store()
-            fematitle.status=parameters.status
+            fematitle.statusId=parameters.status
             fematitle.store()
             Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
@@ -238,7 +239,7 @@ if (parameters.docId && parameters.printdoc) {
             documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
             documentFlow.remarksContent=parameters.remarks
             documentFlow.store()
-            fematitle.status="Rejected"
+            fematitle.statusId="Rejected"
             fematitle.store()
         }
     }
@@ -273,11 +274,10 @@ if (parameters.docId && parameters.printdoc) {
 def statusCond = EntityCondition.makeCondition([
     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
     EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-    EntityCondition.makeCondition("shiftStatusId",EntityOperator. NOT_EQUAL, "Rejected"),
     shiftCond
 ], EntityOperator.AND)
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + parameters.docId)
+    logInfo("It is working here" + approval)
         context.approval=approval
     approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
     logInfo("It is working here" + parameters.docId)

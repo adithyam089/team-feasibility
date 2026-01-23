@@ -49,12 +49,12 @@ under the License.
 
     <!-- web applications; will be mounted when using the embedded container -->
     <webapp name="example"
-        title="Example"
+        title="Dashboard"
         position="26"
         menu-name="secondary"
         server="default-server"
         location="webapp/example"
-        base-permission="OFBTOOLS,EXAMPLE"
+        base-permission="EXAMPLE"
         mount-point="/example"/>
 
 </ofbiz-component>

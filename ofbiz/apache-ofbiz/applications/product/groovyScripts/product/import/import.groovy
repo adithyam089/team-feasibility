@@ -2,7 +2,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.apache.poi.ss.usermodel.CellType
 import java.nio.ByteBuffer
 import org.apache.ofbiz.service.ServiceUtil;
-
+import org.apache.ofbiz.base.util.UtilValidate
 import java.io.ByteArrayInputStream
 import org.apache.poi.ss.usermodel.WorkbookFactory
 import org.apache.poi.ss.usermodel.Cell
@@ -16,7 +16,6 @@ def uploadExcelAndPrint() {
     final module = "import.groovy"
     try{
     Map<String, Object> result = ServiceUtil.returnSuccess();
-        // ✅ Get the uploaded file from multiPartMap
         def uploadedFile = parameters.uploadFile
         logInfo("It is get" + uploadedFile)
         uploadedFile.rewind()
@@ -27,7 +26,7 @@ def uploadExcelAndPrint() {
         def workbook = new XSSFWorkbook(new ByteArrayInputStream(bytes))
         def sheet = workbook.getSheetAt(0)
       
-    List<String> headers = ["productId", "internalName", "facilityId", "productTypeId","brandName","quantityUomId","productName","price","productPriceTypeId","introductionDate","description"]
+    List<String> headers = ["productId","internalName","productTypeId","quantityUomId","productName","partDescription"]
     permUserLogin = from("UserLogin").where("userLoginId", "system").queryOne();
    List availableList=[]
     List<Map> dataList = []
@@ -35,7 +34,7 @@ def uploadExcelAndPrint() {
   
     for (int i = 1; i <= sheet.getLastRowNum(); i++) {
         Row row = sheet.getRow(i)
-        if (row == null) continue
+        if (row == null) break
 
         Map rowMap = [:]
         headers.eachWithIndex { header, index ->
@@ -80,17 +79,31 @@ def uploadExcelAndPrint() {
             }
 
             rowMap[header] = value
-            
-                def typeMap = [
-                    "Finished components collection": "FINISHED_GOOD",
-                    "Raw Material": "RAW_MATERIAL",
-                    "GEAR WHEEL":"GEAR_WHEEL",
-                ]
-                if (typeMap.containsKey(rowMap.productTypeId)) {
-                    rowMap.productTypeId = typeMap[rowMap.productTypeId]
-                }
-       
+            if (rowMap.productTypeId) {
+    def productType = from("ProductType")
+            .where("description", rowMap.productTypeId)
+            .queryFirst()
+    logInfo("tested" + productType)
+    if (productType) {
+        rowMap.productTypeId = productType.productTypeId
+    } else {
+        logWarning("No ProductType found for description: ${rowMap.productTypeId}")
+        rowMap.productTypeId = "FINISHED_GOOD"
+    }
+}
+
+def typeMapQuantity = [
+        "Each": "OTH_ea"
+]
+
+if (typeMapQuantity.containsKey(rowMap.quantityUomId)) {
+    rowMap.quantityUomId = typeMapQuantity[rowMap.quantityUomId]
+}else{
+    rowMap.quantityUomId = "OTH_ea"
+}
         }
+        if(rowMap.productId){
+        logInfo("product list " + rowMap)
          product=from('Product').where('internalName',rowMap.internalName).queryOne()
         if(product){
              logInfo("Available product +${product}")
@@ -98,31 +111,27 @@ def uploadExcelAndPrint() {
             logInfo("It are create from available list")
         }
         else{
-        rowMap["userLogin"] = permUserLogin
-        if(rowMap.productTypeId){
-                    
-        }
-        else{
-            rowMap.productTypeId = "FINISHED_GOOD"
-        }
+            rowMap["userLogin"] = permUserLogin
+             newEntity = makeValue("Product", rowMap)
+            if (!newEntity.productId) {
+                newEntity.productId = delegator.getNextSeqId("Product")
+            } else {
+                String errorMessage = UtilValidate.checkValidDatabaseId(newEntity.productId)
+                if (errorMessage) {
+                    return error(errorMessage)
+                }
+                 dummyProduct = from("Product").where(parameters).queryOne()
+                if (dummyProduct) {
+                    return error(UtilProperties.getMessage("CommonErrorUiLabels", "CommonErrorDuplicateKey", parameters.locale))
+                }
+            }
+        newEntity.create()
         dataList.add(rowMap)
-        Map serviceResult = dispatcher.runSync("createProduct", rowMap)
-        assert ServiceUtil.isSuccess(serviceResult)
-        String productId = serviceResult.get("productId")
-        logInfo("Created productId: $productId")
-        if(rowMap.price){
-            Map createDefaultPriceMap = [
-                productId: productId,
-                currencyUomId: "INR",
-                price:rowMap.price ,
-                productStoreGroupId: "_NA_",
-                productPriceTypeId: rowMap.productPriceTypeId?: "DEFAULT_PRICE",
-                productPricePurposeId: "PURCHASE",
-            ]
-            run service: "createProductPrice", with: createDefaultPriceMap
+        logInfo("Created productId: $rowMap")
         }
         }
     }
+
     dataList.each { row ->
                 logInfo("Row map: ${row}")
             
@@ -136,6 +145,5 @@ def uploadExcelAndPrint() {
     }
     catch (Exception e) {
         logError(e, "Error in uploadExcelAndPrint service")
-        return ServiceUtil.returnError("The Following Errors Occurred: Error calling event: org.apache.ofbiz.webapp.event.EventHandlerException: Service invocation error (Could not commit transaction for service [createProductionRunsForProductBom] call: Roll back error, could not commit transaction, was rolled back instead because of: Error in Service [createProductionRun]:Machine conflicts detected:<br/>YOKE Process MARKING (YOKE) Sequence -20 Machine IEIPL_FIT_MARKR_MC04 has busy until 2025-12-03 10:50:26.0will you go for SubContract or fix this production on machine available time)")
     }
 }
