@@ -1,0 +1,55 @@
+
+<div class="screenlet">
+    <div class="screenlet-title-bar">
+        <div class="boxlink">
+            <#if "Y" == maySelectItems?default("N")>
+                <a href="javascript:document.addCommonToCartForm.add_all.value='true';document.addCommonToCartForm.submit()" class="buttontext">${uiLabelMap.OrderAddAllToCart}</a>
+            </#if>
+        </div>
+        <div class="h3">Work Order Items</div>
+    </div>
+    <div class="screenlet-body">
+        <table cellspacing="0" class="basic-table">
+            <tr valign="bottom" class="header-row">
+                <td width="15%">${uiLabelMap.ProductItem}</td>
+                <td width="20%">${uiLabelMap.ProductProduct}</td>
+                <td width="10%" align="center">${uiLabelMap.ProductQuantity}</td>
+                <td width="10%" align="center">Estimated Delivery Date</td>
+            </tr>
+            
+            <#assign alt_row = false/>
+            <#list workorderItems as workorderItem>
+            <#if workorderItem.productId?has_content>
+                <tr <#if alt_row>class="alternate-row" </#if>>
+                    <td >
+                        <div>
+                        
+                            <a href="<@ofbizUrl>EditWorkOrderItem?workOrderId=${workorderItem.workOrderId}&amp;workorderItemSeqId=${workorderItem.workorderItemSeqId}</@ofbizUrl>" class="buttontext">${workorderItem.workorderItemSeqId!}</a>
+                      
+                        </div>
+                    </td>
+                    <td valign="top">
+                        <div>
+                            <#if workorderItem.productId??>
+                              <#assign product = workorderItem.getRelatedOne("Product", false)/>
+                              ${(product.internalName)!}&nbsp;
+                            </#if>
+                            <#if showQuoteManagementLinks??>
+                                <a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${workorderItem.productId!}</@ofbizUrl>" class="buttontext">
+                                 
+                                    ${workorderItem.productId}
+                                  
+                                </a>
+                            <#else>
+                                <a href="<@ofbizUrl>product?product_id=${workorderItem.productId!}</@ofbizUrl>" class="buttontext">${workorderItem.productId!}</a>
+                            </#if>
+                        </div>
+                    </td>
+                    <td align="center" valign="top">${workorderItem.quantity!}</td>
+                    <td align="center" valign="top">${(workorderItem.estimatedDeliveryDate?string("dd/MM/yyyy"))!}</td>
+                </tr>
+            </#if>
+            </#list>
+        </table>
+    </div>
+</div>

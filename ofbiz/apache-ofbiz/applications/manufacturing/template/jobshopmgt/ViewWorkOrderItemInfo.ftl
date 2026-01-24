@@ -55,7 +55,7 @@
                         </#if>
                     </#list>
                     <#else>
-                        <td><a href="<@ofbizUrl>/runBomSimulation?lookupFlag=Y&amp;productId=${workorderItem.productId}&amp;quantity=${workorderItem.quantity}&amp;bomType=MANUF_COMPONENT&amp;type=0</@ofbizUrl>" class="buttontext">View Bom</a></td>
+                        <td><a href="<@ofbizUrl>/runBomSimulation?lookupFlag=Y&amp;productId=${workorderItem.productId}&amp;quantity=${workorderItem.quantity}&amp;bomType=MANUF_COMPONENT&amp;type=0</@ofbizUrl>" class="buttontext">Create Bom</a></td>
                     </#if>
                 </tr>
             </#if>

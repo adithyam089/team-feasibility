@@ -5,7 +5,10 @@ quantity=parameters.quantity
 logInfo("it is working")
 
 dhecker=from("BomWorkOrder").where([workorderNumber:workOrder,productId:productId,quantity:quantity]).queryFirst()
-context.bomId=dhecker.bomId
+if(dhecker){
+    context.bomId=dhecker.bomId
+}
+
 if(dhecker || (facilityId == null)){
 logInfo("it is working")
 }else{

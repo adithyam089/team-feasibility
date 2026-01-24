@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<screens xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://ofbiz.apache.org/Widget-Screen"
+    xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
+    <screen name="CommonWorkOrderDecorator">
+        <section>
+            <actions>
+                <set field="headerItem" value="workOrder"/>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                    <decorator-section name="body">
+                         <section>
+                            <!-- do check for ORDERMGR, _VIEW permission -->
+                            <condition>
+                                <if-has-permission permission="ORDERMGR" action="_VIEW"/>
+                            </condition>
+                            <widgets>
+                                <section>
+                                    <condition>
+                                        <not><if-empty field="workorder"/></not>
+                                    </condition>
+                                    <widgets>
+                                        <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                                        <platform-specific>
+                            <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                        </platform-specific>
+                                        <container style="page-title">
+                                            <!-- <label>${uiLabelMap[titleProperty]}
+                                            [${uiLabelMap.CommonId}:${quote.quoteId}]
+                                            ${quote.description}</label> -->
+                                              <label>${uiLabelMap[titleProperty]}
+                                                : ${workorder.workOrderId} </label>
+                                        </container>
+                                    </widgets>
+                                </section>
+                                <decorator-section-include name="body"/>
+                            </widgets>
+                            <fail-widgets>
+                                <label style="h3">
+                                    ${uiLabelMap.OrderViewPermissionError}</label>
+                            </fail-widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="LookupPoNumber">
+    <section>
+        <condition>
+            <if-has-permission permission="MANUFACTURING" action="_VIEW"/>
+        </condition>
+        <actions>
+            <property-map resource="PartyUiLabels" map-name="uiLabelMap" global="true"/>
+                <set field="title" from-field="uiLabelMap.PartyLookupPartyByName"/>
+                <set field="queryString" from-field="result.queryString"/>
+                <set field="requestParameters.orderId" to-scope="screen" default-value=""/>
+                <set field="requestParameters.orderDate" to-scope="screen" default-value=""/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer" default-value="0"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <set field="entityName" value="OrderHeader"/>
+                <set field="searchFields" value="[orderId]"/>
+                <set field="conditionFields.orderTypeId" value="SALES_ORDER" />
+        </actions>
+        <widgets>
+            <decorator-screen name="LookupDecorator" location="component://common/widget/CommonScreens.xml">
+                <decorator-section name="search-options">
+                    <include-form name="LookupPoNumber" location="component://manufacturing/widget/manufacturing/FieldLookupForms.xml"/>
+                </decorator-section>
+                <decorator-section name="search-results">
+                    <include-form name="ListLookupPoNumber" location="component://manufacturing/widget/manufacturing/FieldLookupForms.xml"/>
+                </decorator-section>
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
+    <screen name="FindWorkOrder">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Find Work Order"/>
+                <set field="headerItem" value="workOrder"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <set field="asm_multipleSelectForm" value="FindWorkOrder"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                    <!-- <decorator-section name="pre-body">
+                        <include-menu name="MainActionMenu" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                    </decorator-section> -->
+                    <decorator-section name="body">
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="menu-bar">
+                                <container style="button-bar">
+                                    <section>
+                                        <condition>
+                                            <or>
+                                                <if-has-permission permission="ORDERMGR" action="_CREATE"/>
+                                            </or>
+                                        </condition>
+                                        <widgets>
+                                            <link target="EditWorkOrder" text="Create" style="buttontext create"/>
+                                            <platform-specific>
+                                                <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
+                                            </platform-specific>
+                                        </widgets>
+                                    </section>
+                                </container>
+                            </decorator-section>
+                            <decorator-section name="search-options">
+                                <include-form name="FindWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                            </decorator-section>
+                                <decorator-section name="search-results">
+                            <include-form name="ListWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+         </section>
+    </screen>
+    <screen name="EditWorkOrder">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Create Work Order"/>
+                <set field="headerItem" value="workOrder"/>
+                <set field="tabButtonItem" value="EditWorkOrder"/>
+                <set field="OrderOrderWorkEdit" value="Edit Work Order"/>
+                <set field="OrderNewWorkOrder" value="New Work Order"/>
+                <set field="workorderId" from-field="parameters.workorderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+
+                <property-to-field field="defaultCurrencyUomId" resource="general" property="currency.uom.id.default" default="INR"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                   
+                    <decorator-section name="body">
+                        
+                        <screenlet title="${groovy: parameters.workorderId ? OrderOrderWorkEdit : OrderNewWorkOrder}">
+                            <include-form name="EditWorkOrder" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ViewWorkOrder">
+        <section>
+            <actions>
+                <set field="titleProperty" value="View Work Order"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+                <set field="showQuoteManagementLinks" value="Y"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="workorderType"/>
+
+                <set field="listOrderBy[]" value="workorderItemSeqId"/>
+                <get-related value-field="workorder" relation-name="WorkOrderItem" list="workorderItems" order-by-list="listOrderBy"/>
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                        <container>
+                            <include-menu name="WorkOrderSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        </container>
+                        <include-screen name="ViewWorkOrderTemplate"/>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ViewWorkOrderTemplate">
+        <section>
+            <condition>
+                <not><if-empty field="workorder"/></not>
+            </condition>
+            <widgets>
+                <label text="${note}"/>
+                <include-screen name="ViewWorkOrderInfo"/>
+                <container style="clear"/>
+                   
+            </widgets>
+            <fail-widgets>
+                <label style="h3">NO
+                    Work Order Found</label>
+            </fail-widgets>
+        </section>
+    </screen>
+    <screen name="ViewWorkOrderInfo">
+        <section>
+            <actions>
+               
+            </actions>
+            <widgets>
+                <container style="lefthalf">
+                    <include-screen name="workorderInfo"/>
+                </container>
+                <container style="righthalf">
+                    <include-screen name="workOrderDate"/>
+                     <include-screen name="ViewWorkOrderItemInfo"/>
+                </container>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="workorderInfo">
+        <section>
+            <actions>
+                <entity-one entity-name="PartyNameView" value-field="toParty">
+                    <field-map field-name="partyId"  from-field="workorder.partyId"/>
+                </entity-one>
+            </actions>
+            <widgets>
+                <platform-specific>
+                    <html><html-template location="component://order/template/workorder/WorkOrderInfo.ftl"/></html>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="workOrderDate">
+        <section>
+            <widgets>
+                <platform-specific>
+                    <html><html-template location="component://order/template/workorder/WorkOrderDate.ftl"/></html>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ViewWorkOrderItemInfo">
+        <section>
+            <condition>
+                <not><if-empty field="workorderItems"/></not>
+            </condition>
+            <actions>
+                <entity-and entity-name="WorkOrderItem" list="workorderItems">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-and>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-one>
+                
+            </actions>
+            <widgets>
+                <platform-specific>
+                    <html><html-template location="component://order/template/workorder/ViewWorkOrderItemInfo.ftl"/></html>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditWorkOrderTerm">
+        <section>
+            <actions>
+                <set field="titleProperty" from-field="Edit Work Order Terms"/>
+                <set field="tabButtonItem" value="WorkOrderTerms"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <set field="termTypeId" from-field="parameters.termTypeId"/>
+                <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
+                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
+                <set field="target" from-field="parameters.target"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    
+                    <decorator-section name="body">
+                        <screenlet title="Edit Work Order Term">
+                            <include-form name="EditWorkOrderTerm" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ListWorkOrderTerms">
+        <section>
+            <actions>
+                <set field="titleProperty" from-field="Work Order terms"/>
+                <set field="tabButtonItem" value="WorkOrderTerms"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <set field="termTypeId" from-field="parameters.termTypeId"/>
+                <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
+                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
+                <entity-and entity-name="WorkOrderTermNew" list="workorderTerms">
+                    <field-map field-name="workOrderId"  from-field="parameters.workOrderId"/>
+                </entity-and>
+                <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                         <container style="button-bar button-style-1">
+                            <link target="ListWorkOrderTerms" text="Add Default Terms">
+                                <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
+                                <parameter param-name="sender" value="it is work"/>
+                            </link>
+                        </container>
+                        <include-menu name="WorkOrderTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        <screenlet title="Edit Work Order Term List">
+                            <include-form name="ListWorkOrderTerms" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditWorkOrderItem">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Edit Work Order Item"/>
+                <set field="tabButtonItem" value="ListWorkOrderItems"/>
+
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
+
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
+                <entity-one entity-name="WorkOrderItem" value-field="workorderItem"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                        <!-- <container>
+                            <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        </container> -->
+                        <container >
+                            <screenlet title="Edit Work Order Item" >
+                                <include-form name="EditWorkOrderItem" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                            </screenlet>
+                        </container>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ListWorkOrderItems">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Work Order Items"/>
+                <set field="tabButtonItem" value="ListWorkOrderItems"/>
+
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
+                <entity-and entity-name="WorkOrderItem" list="workorderItems">
+                    <field-map field-name="workOrderId" from-field="workorder.workOrderId"/>
+                    <order-by field-name="workorderItemSeqId"/>
+                </entity-and>
+
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                        <!-- <container>
+                            <include-menu name="WorkOrderTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        </container> -->
+                        <include-menu name="WorkOrderItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        <screenlet title="Work Order Items List">
+                            <include-form name="ListWorkOrderItems" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="WorkOrderReport">
+          <section>
+             <actions>
+                <set field="defaultTemplateLocation" value="component://order/widget/ordermgr/QuoteScreens.xml"/>
+                <set field="defaultTemplateName" value="DefaultQuotePDF"/>
+                <script location="component://commonext/groovyScripts/template/DocTypeTemplate.groovy"/>
+            </actions>
+            <widgets>
+                <include-screen name="DefaultWorkOrderPDF" />
+            </widgets>
+        </section>
+    </screen>
+
+    <!-- Generate email for workorder -->
+    <screen name="ViewWorkOrderEmail">
+        <section>
+            <actions>
+                <set field="showQuoteManagementLinks" value="N"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                 <entity-and entity-name="WorkOrderItem" list="workorderItems">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-and>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder">
+                    <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+                </entity-one>
+                <entity-one entity-name="PartyNameView" value-field="toParty">
+                    <field-map field-name="partyId"  from-field="workorder.partyId"/>
+                </entity-one>
+                <set field="workOrderStatusId" from-field="workOrder.statusId"/>
+                <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="WorkOrderType"/>
+                
+                <get-related value-field="workorder" relation-name="WorkOrderItem" list="workorderItems"/>
+                
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+            </actions>
+            <widgets>
+                <section>
+                            <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/scriptworkorder.ftl"/></html>
+                                </platform-specific>
+                            </widgets>
+                        </section>
+            </widgets>
+        </section>
+    </screen>
+
+    <screen name="DefaultWorkOrderPDF">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Work Order PDF"/>
+
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="ProductUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <get-related-one value-field="workorder" relation-name="WorkOrderType" to-value-field="workorderType"/>
+                <get-related-one value-field="workorder" relation-name="Party" to-value-field="party"/>
+                <get-related value-field="workorder" relation-name="WorkOrderTermNew" list="workorderTerms"/>
+                 <entity-one entity-name="PartyNameView" value-field="toParty">
+                    <field-map field-name="partyId"  from-field="workorder.partyId"/>
+                </entity-one>
+                <set field="listOrderBy[]" value="workorderItemSeqId"/>
+                <get-related value-field="workorder" relation-name="WorkOrderItem" list="workorderItems" order-by-list="listOrderBy"/>
+
+                <script location="component://order/groovyScripts/quote/GetPartyAddress.groovy"/>
+                <!--
+                <get-related value-name="quote" relation-name="QuoteRole" list-name="quoteRoles"/>
+                <get-related value-name="quote" relation-name="QuoteAttribute" list-name="quoteAttributes"/>
+                <get-related value-name="quote" relation-name="QuoteCoefficient" list-name="quoteCoefficients"/>
+                -->
+            </actions>
+            <widgets>
+                <decorator-screen name="FoReportDecorator" location="component://common/widget/CommonScreens.xml">
+                    <!-- at the top left of every page we put the logo and company information -->
+                    <decorator-section name="topLeft">
+                        <section>
+                            <widgets>
+                                <include-screen name="CompanyLogoNew" location="component://order/widget/ordermgr/OrderPrintScreens.xml"/>
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                    <!-- at the top right of every page we put the order information -->
+                   
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrderReportHeaderInfo.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                               
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrdeReportBody.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+
+                                 <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrdeReportContactMechs.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                                <platform-specific>
+                                    <xsl-fo><html-template location="component://order/template/workorder/WorkOrderTerm.fo.ftl"/></xsl-fo>
+                                </platform-specific>
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditWorkOrderReportMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <get-related-one value-field="workorder" relation-name="Party" to-value-field="party"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                            <include-form name="EditWorkOrderReportMail" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditWorkOrderContent">
+        <section>
+            <actions>
+                <set field="titleProperty" value="Edit Work Order Content"/>
+                <set field="tabButtonItem" value="workOrderContent"/>
+                <set field="headerItem" value="request"/>
+                <set field="workOrderId" from-field="parameters.workOrderId"/>
+                <entity-one entity-name="WorkOrderHeader" value-field="workorder"/>
+                <entity-condition entity-name="WorkOrderAndContent" list="WorkOrderAndContents">
+                    <condition-list combine="and">
+                        <condition-expr field-name="workOrderId" from-field="workOrderId"/>
+                        <condition-expr field-name="fromDate" operator="less-equals" from-field="nowTimestamp"/>                        
+                        <condition-list combine="or">
+                            <condition-expr field-name="thruDate" operator="greater-equals" from-field="nowTimestamp"/>
+                            <condition-expr field-name="thruDate" from-field="null"/>
+                        </condition-list>
+                    </condition-list>
+                    <order-by field-name="fromDate"/>
+                </entity-condition>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/uploadValidation.js" global="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonWorkOrderDecorator" >
+                    <decorator-section name="body">
+                        <screenlet id="AddCustRequestContentsPanel" title="Add Attachments" collapsible="true">
+                            <include-form name="AddCustRequestContent" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                        </screenlet>
+                        <include-form name="ListWorkOrderContent" location="component://order/widget/ordermgr/workorderForms.xml"/>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+</screens>

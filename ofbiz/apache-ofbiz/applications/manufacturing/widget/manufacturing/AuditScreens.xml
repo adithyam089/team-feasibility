@@ -801,7 +801,7 @@ under the License.
               
             </actions>
             <widgets>
-                <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
                     <decorator-section name="body">
                         <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
                             <include-form name="EditRequirementReportMail" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>

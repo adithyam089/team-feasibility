@@ -979,6 +979,15 @@ under the License.
         <event type="service" invoke="deleteRequirementAndRelated"/>
         <response name="success" type="view" value="FindRequirements"/>
     </request-map>
+    <request-map uri="EditRequirementReportMail"><security https="true" auth="true"/><response name="success" type="view" value="EditRequirementReportMail"/></request-map>
+    <request-map uri="sendRequirementReportMail">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="sendRequirementReportMail"/>
+         <response name="success" type="request-redirect" value="EditRequirement">
+            <redirect-parameter name="requirementId"/>
+        </response>
+        <response name="error" type="view" value="EditRequirement"/>
+    </request-map>  
     <request-map uri="createStockRequestBulk">
         <security auth="false" https="true"/>
         <event type="groovy" path="component://manufacturing/groovyScripts/bom/createReuirement.groovy" invoke="createStockRequestBulk"/>
@@ -995,6 +1004,8 @@ under the License.
     <view-map name="errorScreen" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#ErrorUpload"/>
     <view-map name="viewWorkEffortContent" type="screen" page="component://manufacturing/widget/manufacturing/JobshopScreens.xml#ViewWorkEffortContent"/>
     <!-- Routing view mappings -->
+        
+
     <view-map name="FindCalendar" type="screen" page="component://manufacturing/widget/manufacturing/CalendarScreens.xml#FindCalendar"/>
     <view-map name="EditCalendar" type="screen" page="component://manufacturing/widget/manufacturing/CalendarScreens.xml#EditCalendar"/>
     <view-map name="EditCalendarWeek" type="screen" page="component://manufacturing/widget/manufacturing/CalendarScreens.xml#EditCalendarWeek"/>
@@ -1089,6 +1100,6 @@ under the License.
     <view-map name="EditRequirement" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#EditRequirement"/>
     <view-map name="ListRequirementProduct" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#ListRequirementProduct"/>
     <view-map name="EditRequirementProduct" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#EditRequirementProduct"/>
-    
+     <view-map name="EditRequirementReportMail" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#EditRequirementReportMail"/>
 
 </site-conf>
