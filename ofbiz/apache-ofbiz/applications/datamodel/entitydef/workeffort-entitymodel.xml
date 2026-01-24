@@ -967,5 +967,14 @@ under the License.
     <field name="statusId" type="id" />
     <prim-key field="subContractId"/>
 </entity>
-
+<entity entity-name="BomWorkOrder" package-name="org.apache.ofbiz.workeffort.workeffort"
+        title="Subcontract Detector Entity">
+    <field name="bomId" type="id"/>
+    <field name="productId" type="id"></field>
+    <field name="facilityId" type="id"></field>
+    <field name="workorderId" type="id-long"></field>
+    <field name="workorderNumber" type="id-long"></field>
+    <field name="quantity" type="id"></field>
+    <prim-key field="bomId"/>
+</entity>
 </entitymodel>

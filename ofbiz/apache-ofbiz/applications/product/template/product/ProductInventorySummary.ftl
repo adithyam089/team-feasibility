@@ -30,9 +30,12 @@ under the License.
         <table cellspacing="0" class="basic-table">
             <tr class="header-row">
                 <td><b>${uiLabelMap.ProductFacility}</b></td>
-                <td><b>${uiLabelMap.ProductAtp}</b></td>
-                <td><b>${uiLabelMap.ProductQoh}</b></td>
-                <td><b>${uiLabelMap.ProductAqt}</b></td>
+                <#--  <td><b>${uiLabelMap.ProductAtp}</b></td>  -->
+                <td><b>Booked Stock</b></td>
+                <#--  <td><b>${uiLabelMap.ProductQoh}</b></td>  -->
+                <td><b>Available Stock</b></td> 
+                <#--  <td><b>${uiLabelMap.ProductAqt}</b></td>  -->
+                <td><b>Free Stock</b></td>
                 <#if "true" == isMarketingPackage>
                 <td><b>${uiLabelMap.ProductMarketingPackageATP}</b></td>
                 <td><b>${uiLabelMap.ProductMarketingPackageQOH}</b></td>
@@ -49,8 +52,10 @@ under the License.
                     <#assign manufacturingInQuantitySummary = manufacturingInQuantitySummaryByFacility.get(facilityId)!>
                     <#assign manufacturingOutQuantitySummary = manufacturingOutQuantitySummaryByFacility.get(facilityId)!>
                     <#assign totalQuantityOnHand = quantitySummary.totalQuantityOnHand!>
-                    <#assign accountingQuantityTotal = quantitySummary.accountingQuantityTotal!>
+                    <#--  <#assign accountingQuantityTotal = quantitySummary.accountingQuantityTotal!>  -->
+                    
                     <#assign totalAvailableToPromise = quantitySummary.totalAvailableToPromise!>
+                    <#assign accountingQuantityTotal = totalQuantityOnHand-totalAvailableToPromise>
                     <#assign mktgPkgATP = quantitySummary.mktgPkgATP!>
                     <#assign mktgPkgQOH = quantitySummary.mktgPkgQOH!>
                     <#assign incomingShipmentAndItemList = quantitySummary.incomingShipmentAndItemList!>

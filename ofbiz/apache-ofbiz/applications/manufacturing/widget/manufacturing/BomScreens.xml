@@ -117,6 +117,7 @@ under the License.
                     <field-map field-name="productFeatureApplTypeId" from-field="productFeatureApplTypeId"/>
                     <order-by field-name="sequenceNum"/>
                 </entity-and>
+                <script location="component://manufacturing/groovyScripts/bom/BomSimulationWorkOrder.groovy"/>
                 <script location="component://manufacturing/groovyScripts/bom/BomSimulation.groovy"/>
             </actions>
             <widgets>

@@ -42,6 +42,9 @@ under the License.
         <field name="amount" title="${uiLabelMap.CommonAmount}">
             <text default-value="0"/>
         </field>
+        <field name="workOrderNumber" title="Work Order Number">
+            <lookup target-form-name="lookupWorkOrder"/>
+        </field>
         <field name="type">
             <drop-down>
                 <option key="0" description="${uiLabelMap.ManufacturingExplosion}"/>
@@ -50,7 +53,7 @@ under the License.
                 <option key="3" description="${uiLabelMap.ManufacturingImplosion}"/>
             </drop-down>
         </field>
-        <field name="facilityId" title="${uiLabelMap.ProductFacilityId}">
+        <field name="facilityId" title="${uiLabelMap.ProductFacilityId}" required-field="true">
             <drop-down allow-empty="true">
                 <entity-options entity-name="Facility" key-field-name="facilityId" description="${facilityName} [${facilityId}]">
                     <entity-constraint name="facilityTypeId" value="WAREHOUSE"/>

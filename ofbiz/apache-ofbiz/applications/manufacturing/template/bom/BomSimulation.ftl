@@ -95,42 +95,152 @@ under the License.
         </#if>
       </table>
       <br />
-      <table class="basic-table" cellspacing="0">
-        <tr class="header-row">
-          <td width="20%">${uiLabelMap.ProductProductId}</td>
-          <td width="50%">${uiLabelMap.ProductProductName}</td>
-          <td width="6%" align="right">${uiLabelMap.CommonQuantity}</td>
-          <td width="6%" align="right">${uiLabelMap.ProductQoh}</td>
-          <td width="6%" align="right">${uiLabelMap.ProductWeight}</td>
-          <td width="6%" align="right">${uiLabelMap.FormFieldTitle_cost}</td>
-          <td width="6%" align="right">${uiLabelMap.CommonTotalCost}</td>
-        </tr>
-        <#if productsData?has_content>
-          <#assign alt_row = false>
-          <#list productsData as productData>
-            <#assign node = productData.node>
-            <tr valign="middle"<#if alt_row> class="alternate-row"</#if>>
-              <td><a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${node.product.productId}</@ofbizUrl>" class="buttontext">${node.product.productId}</a></td>
-              <td>${node.product.internalName?default("&nbsp;")}</td>
-              <td align="right">${node.quantity}</td>
-              <td align="right">${productData.qoh!}</td>
-              <td align="right">${node.product.productWeight!}</td>
-              <#if productData.unitCost?? && (productData.unitCost > 0)>
-              <td align="right">${productData.unitCost!}</td>
-              <#else>
-              <td align="right"><a href="<@ofbizUrl controlPath="/catalog/control">EditProductCosts?productId=${node.product.productId}</@ofbizUrl>" class="buttontext">NA</a></td>
-              </#if>
-              <td align="right">${productData.totalCost!}</td>
-            </tr>
-            <#-- toggle the row color -->
-            <#assign alt_row = !alt_row>
-          </#list>
+      <form method="post"
+      action="<@ofbizUrl>createStockRequestBulk?lookupFlag=Y&productId=${productId}&quantity=${quantity}&bomType=${bomType}&type=${type}</@ofbizUrl>"
+      id="stockRequestForm">
+<table class="basic-table" cellspacing="0">
+  <tr class="header-row">
+    <td width="10%">${uiLabelMap.ProductProductId}</td>
+    <td width="10%">Part Name</td>
+    <td width="25%">${uiLabelMap.ProductProductName}</td>
+    <td width="8%" align="right">${uiLabelMap.CommonQuantity}</td>
+    <td width="10%" align="right">Available Stock</td>
+    <td width="6%" align="right">${uiLabelMap.ProductWeight}</td>
+    <td width="6%" align="right">${uiLabelMap.FormFieldTitle_cost}</td>
+    <td width="10%" align="right">${uiLabelMap.CommonTotalCost}</td>
+    <td width="15%" align="center">Request (If Stock = 0)</td>
+  </tr>
+
+  <#if productsData?has_content>
+    <#assign alt_row = false>
+    <#list productsData as productData>
+      <#assign node = productData.node>
+
+      <tr valign="middle"<#if alt_row> class="alternate-row"</#if>>
+        <td>
+          <a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${node.product.productId}</@ofbizUrl>" 
+             class="buttontext">${node.product.productId}</a>
+        </td>
+
+        <td>${node.product.internalName?default("&nbsp;")}</td>
+        <td>${node.product.productName?default("&nbsp;")}</td>
+        <td align="right">${node.quantity}</td>
+
+        <!-- Available Stock -->
+        <td align="right"
+          <#if productData.qoh?has_content>
+            style="color:<#if (node.quantity < productData.qoh)>green<#else>red</#if>;
+                   font-weight:bold;font-size:1.4rem;"
+          </#if>>
+          <#if productData.qoh?has_content && (productData.qoh > 0)>
+            ${productData.qoh!}
+          <#else>
+            0
+          </#if>
+        </td>
+
+        <td align="right">${node.product.productWeight!}</td>
+
+        <#if productData.unitCost?? && (productData.unitCost > 0)>
+          <td align="right">${productData.unitCost!}</td>
         <#else>
-          <tr>
-            <td colspan="6">${uiLabelMap.CommonNoElementFound}.</td>
-          </tr>
+          <td align="right">
+            <a href="<@ofbizUrl controlPath="/catalog/control">EditProductCosts?productId=${node.product.productId}</@ofbizUrl>" 
+               class="buttontext">NA</a>
+          </td>
         </#if>
-      </table>
+
+        <td align="right">${productData.totalCost!}</td>
+
+        <!-- Request Column -->
+        <td align="center">
+        <#if productData.qoh?has_content>
+          <#-- Show checkbox + qty only when stock is zero -->
+          <#if (node.quantity > productData.qoh)>
+            <input type="checkbox"
+                   id="cb_${node.product.productId}"
+                   name="productIds"
+                   value="${node.product.productId}"
+                   onclick="toggleQty('${node.product.productId}')" />
+
+            <input type="text"
+                   name="requiredQty_${node.product.productId}"
+                   id="qty_${node.product.productId}"
+                   size="4"
+                   placeholder="Qty"
+                   style="display:none;margin-left:5px;" />
+          </#if>
+          </#if>
+        </td>
+      </tr>
+
+      <#assign alt_row = !alt_row>
+    </#list>
+  <#else>
+    <tr>
+      <td colspan="9">${uiLabelMap.CommonNoElementFound}.</td>
+    </tr>
+  </#if>
+</table>
+
+<br/>
+
+<div align="right">
+  <input type="submit" class="submitButton" value="Send Stock Request"/>
+  <input type="hidden" name="bomId" value="${bomId}"/>
+</div>
+<input type="hidden" name="requestData" id="requestData"/>
+</form>
   </div>
 </div>
 </#if>
+
+
+<script>
+function toggleQty(productId) {
+  var cb = document.getElementById("cb_" + productId);
+  var qty = document.getElementById("qty_" + productId);
+
+  if (cb.checked) {
+    qty.style.display = "";
+  } else {
+    qty.style.display = "none";
+    qty.value = "";
+  }
+}
+document.getElementById("stockRequestForm").onsubmit = function () {
+
+  var checkboxes = document.getElementsByName("productIds");
+  var dataList = [];
+
+  for (var i = 0; i < checkboxes.length; i++) {
+    if (checkboxes[i].checked) {
+
+      var productId = checkboxes[i].value;
+      var qtyInput = document.getElementById("qty_" + productId);
+      var qty = qtyInput.value;
+
+      if (!qty || qty <= 0) {
+        alert("Please enter quantity for product " + productId);
+        return false;
+      }
+
+      // Build one object per product
+      dataList.push(productId + ":" + qty);
+    }
+  }
+
+  if (dataList.length === 0) {
+    alert("Please select at least one product");
+    return false;
+  }
+
+  // Join all into ONE STRING (single variable)
+  // Example: GZ-BASKET:4,GZ-1000:5,GZ-1001:6
+  document.getElementById("requestData").value = dataList.join(",");
+  
+  return true; // allow form submit
+};
+</script>
+
+

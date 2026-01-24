@@ -101,7 +101,7 @@ under the License.
         <field name="customerPo" title="Customer Po Number" required-field="true"></field> 
         <field name="customerPoDate"  required-field="true"></field>
         <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}" ><hidden /></field>
-        <field name="quoteId" title="Quote Id" ></field>
+        <field name="quoteId" title="Quote Id" ><lookup target-form-name="LookupQuote"/></field>
         <field name="workOrderDate" required-field="true"></field>
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>

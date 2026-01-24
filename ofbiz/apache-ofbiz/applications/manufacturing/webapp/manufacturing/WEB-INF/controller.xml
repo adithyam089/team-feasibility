@@ -117,6 +117,10 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="LookupRouting"/>
     </request-map>
+    <request-map uri="lookupWorkOrder">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="lookupWorkOrder"/>
+    </request-map>
     <request-map uri="lookupWorkOrderTask">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="lookupWorkOrderTask"/>
@@ -925,6 +929,64 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="viewWorkEffortContent"/>
     </request-map>
+
+    <request-map uri="maufacturingRequirement">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="FindRequirements"/>
+    </request-map>
+    <request-map uri="FindRequirements">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="FindRequirements"/>
+    </request-map>
+    <request-map uri="EditRequirement">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditRequirement"/>
+    </request-map>
+    <request-map uri="createRequirementProduct">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://order/groovyScripts/requirement/createProductRequirement.groovy" invoke="createRequirementProductSingle"/>
+        <response name="success" type="view" value="ListRequirementProduct">
+            <redirect-parameter name="requirementId"/>
+        </response>
+    </request-map>
+    <request-map uri="updateRequirementProduct">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateRequirementProduct"/>
+        <response name="success" type="view" value="EditRequirementProduct"/>
+    </request-map>
+
+    <request-map uri="EditRequirementProduct">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditRequirementProduct"/>
+    </request-map>
+    <request-map uri="ListRequirementProduct">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ListRequirementProduct"/>
+    </request-map>
+    
+    <request-map uri="createRequirement">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createRequirement"/>
+        <response name="success" type="view" value="EditRequirement"/>
+    </request-map>
+    <request-map uri="updateRequirement">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateRequirement"/>
+        <response name="success" type="view" value="EditRequirement"/>
+    </request-map>
+    <request-map uri="deleteRequirement">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="deleteRequirementAndRelated"/>
+        <response name="success" type="view" value="FindRequirements"/>
+    </request-map>
+    <request-map uri="createStockRequestBulk">
+        <security auth="false" https="true"/>
+        <event type="groovy" path="component://manufacturing/groovyScripts/bom/createReuirement.groovy" invoke="createStockRequestBulk"/>
+        <response name="success" type="view" value="EditRequirement">
+            <redirect-parameter name="requirementId" from="requirementId"/>
+        </response>
+        <response name="error" type="request" value="runBomSimulation"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -966,6 +1028,7 @@ under the License.
     <view-map name="LookupProductFeature" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProductFeature"/>
     <view-map name="LookupFacilityLocation" type="screen" page="component://product/widget/facility/LookupScreens.xml#LookupFacilityLocation"/>
     <view-map name="LookupFixedAsset" type="screen" page="component://accounting/widget/LookupScreens.xml#LookupFixedAsset"/>
+    <view-map name="lookupWorkOrder" type="screen" page="component://manufacturing/widget/manufacturing/LookupScreens.xml#lookupWorkOrder"/>
 
     <!-- BOM view mappings -->
     <view-map name="EditProductBom" type="screen" page="component://manufacturing/widget/manufacturing/BomScreens.xml#EditProductBom"/>
@@ -1021,4 +1084,11 @@ under the License.
     <!-- end of view mappings -->
     <view-map name="ReportPdf" type="screenfop" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#ReportPdf" content-type="application/pdf" encoding="none"/>
     <view-map name="json" type="json" page="org.apache.ofbiz.common.CommonEvents#jsonResponseFromRequestAttributes"/>
+
+    <view-map name="FindRequirements" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#FindRequirements"/>
+    <view-map name="EditRequirement" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#EditRequirement"/>
+    <view-map name="ListRequirementProduct" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#ListRequirementProduct"/>
+    <view-map name="EditRequirementProduct" type="screen" page="component://manufacturing/widget/manufacturing/AuditScreens.xml#EditRequirementProduct"/>
+    
+
 </site-conf>

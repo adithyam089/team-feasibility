@@ -303,6 +303,55 @@
         </#list>
           </div>
     </#if>
+    <#if bo?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list bo as production>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">BOM</div>
+          <div class="sub-item">
+            <#if production.bomId??>
+              <span>${production.bomId}</span>
+            </#if>
+            <#if production.productId??>
+              <span>${production.productId}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl controlPath="/manufacturing/control">runBomSimulation?lookupFlag=Y&amp;productId=${production.productId}&amp;quantity=${production.quantity}&amp;bomType=MANUF_COMPONENT&amp;type=0&amp;facilityId=${production.facilityId}&amp;workOrderNumber=${production.workorderNumber}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>          
+      </div>
+        </#list>
+          </div>
+    </#if>
+    <#if requ?has_content>
+      <div class="arrow"></div>
+      <div class="quotes-container">
+        <#list requ as production>
+      <div class="step-card" onclick="selectStep(this)">
+        <div class="title">Manufacturing Requirement</div>
+          <div class="sub-item">
+            <#if production.requirementId??>
+              <span>${production.requirementId}</span>
+            </#if>
+            <#if production.requirementTypeId??>
+              <span>${production.requirementTypeId}</span>
+            </#if>
+            <#if production.requiredByDate??>
+              <span>${production.requiredByDate}</span>
+            </#if>
+          </div>
+          <a href="<@ofbizUrl >EditRequirement?requirementId=${production.requirementId}</@ofbizUrl>"
+               target="_BLANK"
+               class="pdf-btn">
+              Open this
+          </a>          
+      </div>
+        </#list>
+          </div>
+    </#if>
     <#if traceResult.production?has_content>
       <div class="arrow"></div>
       <div class="quotes-container">
@@ -453,8 +502,8 @@
     </#list>
 
 </#if>
-
-    <#if traceResult.invoice??>
+<#--  invoice  -->
+    <#if traceResult.invoice?has_content>
         <div class="arrow"></div>
         <div class="quotes-container">
           <#list traceResult.invoice as orderdetail>
@@ -480,8 +529,8 @@
           </#list>
         </div>
     </#if>
-
-     <#if traceResult.payment??>
+    <#--  payment  -->
+     <#if traceResult.payment?has_content>
         <div class="arrow"></div>
         <div class="quotes-container">
           <#list traceResult.payment as orderdetail>
