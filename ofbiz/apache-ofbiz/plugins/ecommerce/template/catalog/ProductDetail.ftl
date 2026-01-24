@@ -193,7 +193,7 @@ ${virtualVariantJavaScript!}
     }
 
     function showAlert(msg) {
-        showErrorAlert("${uiLabelMap.CommonErrorMessage2}", msg);
+        showErrorAlert("${uiLabelMap.CommonErrorMessage2}", "${uiLabelMap.CommonErrorSupportMessage}");
     }
 
     function additemSubmit(){

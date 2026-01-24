@@ -118,7 +118,8 @@ under the License.
         </div>
     <div class="content">
         <p class="error-500"><span>ERROR MESSAGE</span></p>
-        <p>${(request.getAttribute("_ERROR_MESSAGE_")!)?replace("\n", "<br/>")}</p>
+        <!-- <p>${(request.getAttribute("_ERROR_MESSAGE_")!)?replace("\n", "<br/>")}</p> -->
+        <p> An unexpected error has occurred. Please contact the Pangun Support Team. </p>
         <div class="img">
             <svg
                     xmlns:dc="http://purl.org/dc/elements/1.1/"

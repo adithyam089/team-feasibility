@@ -351,12 +351,12 @@ var contextmenu = { 'items': {
             data: ctx,
             error: function(msg) {
                 jQuery.jstree.rollback(data.rlbk);
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}", "${uiLabelMap.ErrorMovingContent} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}", "${uiLabelMap.ErrorMovingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 if (msg._ERROR_MESSAGE_) {
                     jQuery.jstree.rollback(data.rlbk);
-                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}", "${uiLabelMap.ErrorMovingContent} : " + msg._ERROR_MESSAGE_);
+                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}", "${uiLabelMap.ErrorMovingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
                 } else {
                     var result = JSON.parse(msg);
                     node.attr('fromDate', result.attr.fromDate);
@@ -388,7 +388,7 @@ var contextmenu = { 'items': {
             type: 'POST',
             data: ctx,
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorDeletingContent} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorDeletingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
                 jQuery.jstree.rollback(data.rlbk);
             },
             success: function(msg) {
@@ -428,7 +428,7 @@ var contextmenu = { 'items': {
             type: 'POST',
             data: ctx,
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 jQuery('#cmscontent').html(msg);
@@ -479,7 +479,7 @@ function callMetaInfo(contentId) {
             type: 'POST',
             data: ctx,
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 jQuery('#cmscontent').html(msg);
@@ -497,7 +497,7 @@ function callMetaInfo(contentId) {
             type: 'POST',
             data: ctx,
             error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.ErrorLoadingContent} : ", "${uiLabelMap.CommonErrorSupportMessage}");
             },
             success: function(msg) {
                 jQuery('#cmscontent').html(msg);
@@ -534,7 +534,7 @@ function callMetaInfo(contentId) {
                 type: 'POST',
                 data: jQuery(form).serialize(),
                 error: function(msg) {
-                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonUnspecifiedErrorOccurred}");
+                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonUnspecifiedErrorOccurred}", "${uiLabelMap.CommonErrorSupportMessage}");
                 },
                 success: function(msg) {
                     callPathAlias(contentId);
@@ -552,7 +552,7 @@ function callMetaInfo(contentId) {
                 type: 'POST',
             data: { "webSiteId" : webSiteId, "pathAlias" : pathAlias, "fromDate": fromDate},
                 error: function(msg) {
-                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonUnspecifiedErrorOccurred} : " + JSON.stringify(msg));
+                showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonUnspecifiedErrorOccurred} : ", "${uiLabelMap.CommonErrorSupportMessage}");
                 },
                 success: function(msg) {
                     callPathAlias(contentId);
@@ -577,7 +577,7 @@ function callMetaInfo(contentId) {
                     }
                 },
                 error: function(msg) {
-                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonErrorSubmittingForm} : " + JSON.stringify(msg));
+                    showErrorAlert("${uiLabelMap.CommonErrorMessage2}","${uiLabelMap.CommonErrorSubmittingForm}", "${uiLabelMap.CommonErrorSupportMessage}");
                 }
             });
         }
