@@ -8,7 +8,7 @@ dhecker=from("BomWorkOrder").where([workorderNumber:workOrder,productId:productI
 if(dhecker){
     context.bomId=dhecker.bomId
 }
-
+logInfo("BOM" + dhecker)
 if(dhecker || (facilityId == null)){
 logInfo("it is working")
 }else{

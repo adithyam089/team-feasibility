@@ -795,8 +795,9 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
                 statusDesc      : getStatusDesc(pr)
             ]
             workOrderId=pr.description
+            logInfo("wo orders" + workOrderId)
             if(workOrderId){
-                def ms = from('partyOrder').where("poNumber",wo.workOrderId).queryList()
+                def ms = from('partyOrder').where("poNumber",workOrderId).queryList()
                 if(ms){
                     ms.each{m ->
                         def s = fetchProduction(m.productionRunId)
@@ -890,6 +891,16 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
             
             // Quotes → WorkOrders
             traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+            if(traceResult.workOrders == null){
+                def wo = fetchWorkOrder(workOrderId)
+                traceResult.workOrders << [
+                workOrderId       : wo.workOrderId,
+                quoteId           : wo.quoteId,
+                workOrderDate     : wo.workOrderDate ?: wo.issueDate,
+                statusId          : wo.statusId,
+                statusDesc        : getStatusDescfromDb(wo)
+            ]
+            }
             }
             logInfo("trace" + traceResult)
         }
