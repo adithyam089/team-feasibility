@@ -262,15 +262,22 @@ under the License.
         </section>
     </screen>
     <screen name="ViewWorkOrderTemplate">
+        
         <section>
+            <actions>
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
+            </actions>
             <condition>
                 <not><if-empty field="workorder"/></not>
             </condition>
             <widgets>
                 <label text="${note}"/>
                 <include-screen name="ViewWorkOrderInfo"/>
+                <platform-specific>
+                                    <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                                </platform-specific>
                 <container style="clear"/>
-                   
+                
             </widgets>
             <fail-widgets>
                 <label style="h3">NO Work Order Found</label>
@@ -283,6 +290,11 @@ under the License.
                
             </actions>
             <widgets>
+                 <section>
+                                    <widgets>
+                                        <include-menu name="WorkOrderTabBar" location="component://manufacturing/widget/manufacturing/ManufacturingMenus.xml"/>
+                                    </widgets>
+                                </section>
                 <container style="lefthalf">
                     <include-screen name="workorderInfo"/>
                 </container>
@@ -328,13 +340,501 @@ under the License.
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder">
                     <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
                 </entity-one>
-                
+                <script location="component://manufacturing/groovyScripts/bom/workOrder.groovy"/>
             </actions>
             <widgets>
                 <platform-specific>
-                    <html><html-template location="component://order/template/workorder/ViewWorkOrderItemInfo.ftl"/></html>
+                    <html><html-template location="component://manufacturing/template/jobshopmgt/ViewWorkOrderItemInfo.ftl"/></html>
                 </platform-specific>
             </widgets>
         </section>
     </screen>
+<screen name="CommonRequirementDecorator">
+        <section>
+            <actions>
+                
+                <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                    <!-- <decorator-section name="pre-body">
+                        <include-menu name="MainActionMenu" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                    </decorator-section> -->
+                    <decorator-section name="body">
+                        <section>
+                            <!-- do check for ORDERMGR, _VIEW permission -->
+                            <condition>
+                                <if-has-permission permission="ORDERMGR" action="_VIEW"/>
+                            </condition>
+                            <widgets>
+                                <section>
+                                    <condition><not><if-empty field="requirement"/></not></condition>
+                                    <widgets>
+                                        <include-menu name="RequirementTabBar" location="component://manufacturing/widget/manufacturing/ManufacturingMenus.xml"/>
+                                    </widgets>
+                                </section>
+                                <container>
+                                    <label style="h1">${uiLabelMap.OrderRequirement} [${requirementId}]</label>
+                                </container>
+                                <decorator-section-include name="body"/>
+                                 <platform-specific>
+                                    <html><html-template location="component://order/template/trace/tracePopup.ftl"/></html>
+                                </platform-specific>
+                            </widgets>
+                            <fail-widgets>
+                                <label style="h3">${uiLabelMap.OrderViewPermissionError}</label>
+                            </fail-widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="CommonRequirementsDecorator">
+        <section>
+            <widgets>
+                <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
+                    <!-- <decorator-section name="pre-body">
+                        <include-menu name="MainActionMenu" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                    </decorator-section> -->
+                    <decorator-section name="body">
+                        <section>
+                            <!-- do check for ORDERMGR, _VIEW permission -->
+                            <condition>
+                                <if-has-permission permission="ORDERMGR" action="_VIEW"/>
+                            </condition>
+                            <widgets>
+                                <include-menu name="RequirementsTabBar" location="component://manufacturing/widget/manufacturing/ManufacturingMenus.xml"/>
+                                <decorator-section-include name="body"/>
+                            </widgets>
+                            <fail-widgets>
+                                <label style="h3">${uiLabelMap.OrderViewPermissionError}</label>
+                            </fail-widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="FindRequirements">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleFindRequirements"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="FindRequirements"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <set field="asm_multipleSelectForm" value="FindRequirements"/>
+                <set field="statusId.asm_multipleSelect" value="FindRequirements_statusId"/>
+                <set field="statusId.asm_sortable" value="true"/>
+                <set field="statusId.asm_title" value=" "/>
+                <set field="asm_listField[]" from-field="statusId"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementsDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="menu-bar">
+                                <container style="button-bar">
+                                    <section>
+                                        <condition>
+                                            <or>
+                                                <if-has-permission permission="ORDERMGR" action="_CREATE"/>
+                                            </or>
+                                        </condition>
+                                        <widgets>
+                                            <link target="EditRequirement" text="Create" style="buttontext create"/>
+                                            <platform-specific>
+                                                <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
+                                            </platform-specific>
+                                        </widgets>
+                                    </section>
+                                </container>
+                            </decorator-section>
+                            <decorator-section name="search-options">
+                                <platform-specific>
+                                    <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
+                                </platform-specific>
+                                <include-form name="FindRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                            </decorator-section>
+                            <decorator-section name="search-results">
+                                <include-form name="ListRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                            </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ApproveRequirements">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleFindNotApprovedRequirements"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ApproveRequirements"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <script location="component://order/groovyScripts/requirement/SelectCreatedProposed.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementsDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
+                            <decorator-section name="search-options">
+                                <include-form name="FindNotApprovedRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                            </decorator-section>
+                            <decorator-section name="search-results">
+                                <include-form name="ApproveRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                            </decorator-section>
+                        </decorator-screen>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ApprovedProductRequirements">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleFindApprovedProductRequirements"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ApprovedProductRequirements"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <set field="_rowSubmit" value="Y"/>
+                <script location="component://order/groovyScripts/requirement/ApprovedProductRequirements.groovy"/>
+        </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementsDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleFindApprovedProductRequirements}">
+                            <include-form name="FindApprovedProductRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                        <section>
+                            <actions>
+                                <set field="genericLinkName" value="print"/>
+                                <set field="genericLinkText" from-field="uiLabelMap.CommonPrint"/>
+                                <set field="genericLinkTarget" value="ApprovedProductRequirementsReport"/>
+                                <set field="genericLinkStyle" value="buttontext"/>
+                                <set field="genericLinkWindow" value="reportWindow"/>
+                            </actions>
+                            <widgets>
+                                <include-screen name="genericLink" location="component://common/widget/CommonScreens.xml"/>
+                            </widgets>
+                        </section>
+                        <section>
+                            <condition>
+                                <not><if-empty field="parameters.partyId"/></not>
+                            </condition>
+                            <widgets>
+                                <screenlet title="${uiLabelMap.OrderRequirementsList}">
+                                    <include-form name="ApprovedProductRequirements" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                                    <screenlet>
+                                        <include-form name="ApprovedProductRequirementsSummary" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                                    </screenlet>
+                                    <include-form name="ApprovedProductRequirementsSubmit" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                                </screenlet>
+                            </widgets>
+                            <fail-widgets>
+                                <screenlet title="${uiLabelMap.PageTitleFindApprovedProductRequirements}">
+                                    <include-form name="ApprovedProductRequirementsList" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                                </screenlet>
+                            </fail-widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ApprovedProductRequirementsReport">
+        <section>
+            <actions>
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                <set field="pageLayoutName" value="simple-landscape"/>
+                <set field="titleProperty" value="PageTitleApprovedProductRequirements"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                    <decorator-section name="body">
+                        <include-form name="ApprovedProductRequirementsList" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ApprovedProductRequirementsByVendor">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleFindApprovedRequirementsBySupplier"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ApprovedProductRequirementsByVendor"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <script location="component://order/groovyScripts/requirement/ApprovedProductRequirementsByVendor.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementsDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleFindApprovedRequirementsBySupplier}">
+                            <include-form name="ApprovedProductRequirementsByVendor" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ApprovedProductRequirementsByVendorReport">
+        <section>
+            <actions>
+                <property-map resource="OrderUiLabels" map-name="uiLabelMap" global="true"/>
+                <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                <set field="pageLayoutName" value="simple-landscape"/>
+                <set field="titleProperty" value="PageTitleApprovedProductRequirementsByVendor"/>
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                    <decorator-section name="body">
+                        <include-form name="ApprovedProductRequirementsByVendor" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditRequirement">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleEditRequirement"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="EditRequirement"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleEditRequirement}">
+                            <include-form name="EditRequirement" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ListRequirementCustRequests">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleListRequirementCustRequests"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementCustRequests"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+
+                <entity-and entity-name="RequirementCustRequest" list="requirementCustRequests">
+                    <field-map field-name="requirementId" from-field="requirementId"/>
+                </entity-and>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleListRequirementCustRequests}">
+                            <include-form name="ListRequirementCustRequests" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <!-- screen listing orders related to a given requirement -->
+    <screen name="ListRequirementOrders">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleListRequirementOrders"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementOrdersTab"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-and entity-name="OrderRequirementCommitment" list="orderRequirements">
+                    <field-map field-name="requirementId" from-field="requirementId"/>
+                </entity-and>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleListRequirementOrders}">
+                            <include-form name="ListRequirementOrders" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+
+    <!-- screen listing orders related to a given requirement -->
+    <screen name="ListRequirementRoles">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleListRequirementRoles"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementRolesTab"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-and entity-name="RequirementRole" list="requirementRoles">
+                    <field-map field-name="requirementId" from-field="requirementId"/>
+                </entity-and>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleListRequirementRoles}">
+                            <container>
+                                <link target="EditRequirementRole" text="${uiLabelMap.CommonNew}" style="buttontext">
+                                    <parameter param-name="requirementId"/>
+                                </link>
+                                <link target="autoAssignRequirementToSupplier" text="${uiLabelMap.OrderAutoAssign}" style="buttontext">
+                                    <parameter param-name="requirementId"/>
+                                </link>
+                            </container>
+                            <include-form name="ListRequirementRoles" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                   </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditRequirementRole">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleEditRequirementRole"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementRolesTab"/>
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-one entity-name="RequirementRole" value-field="requirementRole" auto-field-map="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleEditRequirementRole}">
+                            <include-form name="EditRequirementRole" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditRequirementProduct">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleEditRequirement"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementProduct"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleEditRequirement}">
+                            <include-form name="EditRequirementProduct" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="ListRequirementProduct">
+        <section>
+            <actions>
+                <set field="titleProperty" value="PageTitleEditRequirement"/>
+                <set field="headerItem" value="requirement"/>
+                <set field="tabButtonItem" value="ListRequirementProduct"/>
+
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-and entity-name="RequirementProduct" list="ProductReqList">
+                    <field-map field-name="requirementId"  from-field="parameters.requirementId"/>
+                </entity-and>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.PageTitleEditRequirement}">
+                            <container>
+                                <link target="EditRequirementProduct" text="Add Requirement Product" style="buttontext">
+                                    <parameter param-name="requirementId"/>
+                                </link>
+                            </container>
+                            <include-form name="ListRequirementProduct" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+    <screen name="EditRequirementReportMail">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
+                <set field="tabButtonItem" value="ViewWorkOrder"/>
+
+               
+                  <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <script location="component://order/groovyScripts/request.groovy"/>
+              
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonRequirementDecorator" location="${parameters.commonRequirementsDecoratorLocation}">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                            <include-form name="EditRequirementReportMail" location="component://manufacturing/widget/manufacturing/AuditForms.xml"/>
+
+                            <!-- <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/EmailBodyRequirement.ftl"/></html>
+                                </platform-specific> -->
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+     <screen name="ViewRequirementEmail">
+        <section>
+            <actions>
+                <set field="requirementId" from-field="parameters.requirementId"/>
+                <entity-one entity-name="Requirement" value-field="requirement" auto-field-map="true"/>
+                <entity-and entity-name="RequirementProduct" list="ProductReqList">
+                    <field-map field-name="requirementId"  from-field="parameters.requirementId"/>
+                </entity-and>
+                <script location="component://order/groovyScripts/request.groovy"/>
+            </actions>
+            <widgets>
+                <section>
+                        <widgets>
+                                <platform-specific>
+                                    <html><html-template location="component://order/template/workorder/EmailBodyRequirement.ftl"/></html>
+                                </platform-specific>
+                        </widgets>
+                </section>
+            </widgets>
+        </section>
+    </screen>
+
 </screens>

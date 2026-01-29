@@ -39,6 +39,7 @@ if (tree) {
         unitCost = null
         totalCost = null
         qoh = null
+        atp=null
         // The standard cost is retrieved
         try {
             outMap = [:]
@@ -56,11 +57,13 @@ if (tree) {
                                                                                               facilityId : facilityId,
                                                                                               userLogin : userLogin])
                 qoh = outMap.quantityOnHandTotal
+                atp=outMap.availableToPromiseTotal
             }
         } catch (Exception e) {
             logError("Error retrieving bom simulation data: " + e.getMessage())
         }
-        productsData.add([node : node, unitCost : unitCost, totalCost : totalCost, qoh : qoh])
+        logInfo("atp" + atp)
+        productsData.add([node : node, unitCost : unitCost, totalCost : totalCost, qoh : qoh,atp:atp])
     }
     context.productsData = productsData
     context.grandTotalCost = grandTotalCost

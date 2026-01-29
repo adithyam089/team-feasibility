@@ -19,8 +19,8 @@ under the License.
 -->
 
 <screens xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://ofbiz.apache.org/Widget-Screen"
-         xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
+    xmlns="http://ofbiz.apache.org/Widget-Screen"
+    xsi:schemaLocation="http://ofbiz.apache.org/Widget-Screen http://ofbiz.apache.org/dtds/widget-screen.xsd">
     <screen name="FindRequest">
         <section>
             <actions>
@@ -170,7 +170,7 @@ under the License.
             </widgets>
         </section>
     </screen>
-    
+
     <screen name="ViewRequest">
         <section>
             <actions>
@@ -230,67 +230,125 @@ under the License.
         </section>
     </screen>
     <screen name="ViewEditRequest">
-        <section>
-            <actions>
-                <set field="titleProperty" value="OrderRequest"/>
-                <set field="tabButtonItem" value="editRequest"/>
-                <set field="headerItem" value="request"/>
-                <set field="custRequestId" from-field="parameters.custRequestId"/>
-                <entity-one entity-name="CustRequest" value-field="custRequest"/>
-                <set field="statusId" from-field="custRequest.statusId"/>
-                <entity-one entity-name="StatusItem" value-field="currentStatus"/>
-                <entity-one entity-name="CommunicationEvent" value-field="communicationEvent"/>
-                <script location="component://order/groovyScripts/entry/setterRequired.groovy"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
-                    <decorator-section name="body">
-                        <screenlet>
-                            <section>
-                                <condition>
-                                    <if-compare field="parameters.small" operator="equals" value="Y"/>
-                                </condition>
-                                <widgets>
-                <section>
-                                <condition>
-                                    <if-compare field="parameters.formType" operator="equals" value="customerEnquiry"/>
-                                </condition>
-                    <widgets>
-                    <screenlet title="Customer Enquiry">
-                        <include-form name="EditSmallCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </screenlet>
-                    </widgets>
-                    <fail-widgets>
-                    <screenlet title="Purchase Request">
-                        <include-form name="EditSmallCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </screenlet>
-                    </fail-widgets>                    
-                </section>                                
+    <section>
+        <actions>
+            <set field="titleProperty" value="OrderRequest"/>
+            <set field="tabButtonItem" value="editRequest"/>
+            <set field="headerItem" value="request"/>
+            <set field="custRequestId" from-field="parameters.custRequestId"/>
+            <entity-one entity-name="CustRequest" value-field="custRequest"/>
+            <set field="statusId" from-field="custRequest.statusId"/>
+            <entity-one entity-name="StatusItem" value-field="currentStatus"/>
+            <entity-one entity-name="CommunicationEvent" value-field="communicationEvent"/>
+            <script location="component://order/groovyScripts/entry/setterRequired.groovy"/>
+        </actions>
+
+        <widgets>
+            <decorator-screen name="CommonRequestDecorator"
+                              location="${parameters.mainDecoratorLocation}">
+                <decorator-section name="body">
+                    <screenlet>
+                        <section>
+
+                            <!-- SMALL FORM FLOW -->
+                            <condition>
+                                <if-compare field="parameters.small" operator="equals" value="Y"/>
+                            </condition>
+
+                            <widgets>
+                                <section>
+                                    <condition>
+                                        <if-compare field="parameters.formType"
+                                                    operator="equals"
+                                                    value="customerEnquiry"/>
+                                    </condition>
+
+                                    <!-- SMALL CUSTOMER ENQUIRY (SALES PERMISSION) -->
+                                    <widgets>
+                                        <section>
+                                            <condition>
+                                                <if-has-permission permission="ORDERMGR" action="_SALES_ENTRY"/>                                           
+                                             </condition>
+                                            <widgets>
+                                                <screenlet title="Customer Enquiry">
+                                                    <include-form name="EditSmallCustRequest_enquiry"
+                                                                  location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                                                </screenlet>
+                                            </widgets>
+                                        </section>
                                     </widgets>
-                                <fail-widgets>
-                <section>
-                                <condition>
-                                    <if-compare field="parameters.formType" operator="equals" value="customerEnquiry"/>
-                                </condition>
-                    <widgets>
-                    <screenlet title="Customer Enquiry">
-                        <include-form name="EditCustRequest_enquiry" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </screenlet>
-                    </widgets>
-                    <fail-widgets>
-                    <screenlet title="Purchase Request">
-                        <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </screenlet>
-                    </fail-widgets>                    
-                </section>                               
+
+                                    <!-- SMALL PURCHASE REQUEST (PURCHASE PERMISSION) -->
+                                    <fail-widgets>
+                                        <section>
+                                            <condition>
+                                                <if-has-permission permission="ORDERMGR" action="_PURCHASE_CREATE"/>                                           
+                                             </condition>
+
+                                            <widgets>
+                                                <screenlet title="Purchase Request">
+                                                    <include-form name="EditSmallCustRequest"
+                                                                  location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                                                </screenlet>
+                                            </widgets>
+                                        </section>
                                     </fail-widgets>
-                            </section>
-                        </screenlet>
-                    </decorator-section>
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>    
+
+                                </section>
+                            </widgets>
+
+                            <!-- NORMAL FORM FLOW -->
+                            <fail-widgets>
+                                <section>
+                                    <condition>
+                                        <if-compare field="parameters.formType"
+                                                    operator="equals"
+                                                    value="customerEnquiry"/>
+                                    </condition>
+
+                                    <!-- NORMAL CUSTOMER ENQUIRY (SALES PERMISSION) -->
+                                    <widgets>
+                                        <section>
+                                            <condition>
+                                                <if-has-permission permission="ORDERMGR" action="_SALES_ENTRY"/>                                           
+                                             </condition>
+
+                                            <widgets>
+                                                <screenlet title="Customer Enquiry">
+                                                    <include-form name="EditCustRequest_enquiry"
+                                                                  location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                                                </screenlet>
+                                            </widgets>
+                                        </section>
+                                    </widgets>
+
+                                    <!-- NORMAL PURCHASE REQUEST (PURCHASE PERMISSION) -->
+                                    <fail-widgets>
+                                        <section>
+                                            <condition>
+                                                <if-has-permission permission="ORDERMGR" action="_PURCHASE_CREATE"/>                                           
+                                             </condition>
+
+                                            <widgets>
+                                                <screenlet title="Purchase Request">
+                                                    <include-form name="EditCustRequest"
+                                                                  location="component://order/widget/ordermgr/CustRequestForms.xml"/>
+                                                </screenlet>
+                                            </widgets>
+                                        </section>
+                                    </fail-widgets>
+
+                                </section>
+                            </fail-widgets>
+
+                        </section>
+                    </screenlet>
+                </decorator-section>
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
+
     <screen name="EditRequestCustomer">
         <section>
             <actions>
@@ -773,7 +831,9 @@ under the License.
                         </screenlet>
                     </widgets>
                     <fail-widgets>
-                        <section><!-- only show open requests from other people in the company if there are any to show -->
+                        <section><!--
+                            only show open requests from other people in the company if there are
+                            any to show -->
                             <condition>
                                 <not><if-empty field="custRequests"/></not>
                             </condition>
@@ -919,7 +979,7 @@ under the License.
             </widgets>
         </section>
     </screen>
-        <screen name="EditRequestReportMail">
+    <screen name="EditRequestReportMail">
         <section>
             <actions>
                 <set field="titleProperty" value="OrderWorkOrderEditReportMail"/>
@@ -930,10 +990,12 @@ under the License.
                 <set field="custRequestItemSeqId" from-field="parameters.custRequestItemSeqId"/>
                 <entity-one entity-name="CustRequest" value-field="custRequest"/>
                 <entity-one entity-name="CustRequestItem" value-field="custRequestItem"/>
-                <!-- <get-related-one value-field="custRequest" relation-name="Party" to-value-field="party"/> -->
+                <!-- <get-related-one value-field="custRequest" relation-name="Party"
+                to-value-field="party"/> -->
                 <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
-                
-                <!-- <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/> -->
+
+                <!-- <script
+                location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/> -->
             </actions>
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
@@ -945,7 +1007,7 @@ under the License.
                 </decorator-screen>
             </widgets>
         </section>
-    </screen>   
+    </screen>
     <!-- Generate email for Customer Request -->
     <screen name="ViewRequestEmail">
         <section>
@@ -976,5 +1038,5 @@ under the License.
             </widgets>
         </section>
     </screen>
-   
+
 </screens>

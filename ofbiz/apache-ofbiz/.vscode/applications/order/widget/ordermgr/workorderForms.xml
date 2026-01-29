@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xmlns="http://ofbiz.apache.org/Widget-Form" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Form http://ofbiz.apache.org/dtds/widget-form.xsd">
+
+    <form name="FindWorkOrder" target="FindWorkOrder" title="" type="single" default-map-name="parameters"
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="find"/>
+        <field name="workOrderId" title="Work Order Id"></field>
+        <field name="workOrderTypeId" title="Work Order Type">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="WorkOrderType" key-field-name="workOrderTypeId"/>
+            </drop-down>
+        </field>
+        <field name="quoteId" title="Quote"><hidden/></field>
+        <field name="customerPo" title="Customer PO Number"></field>
+        <field name="customerPoDate" title="Customer PO Date"></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}">
+            <lookup target-form-name="LookupPartyName"/>
+        </field>
+      <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}"><hidden/></field>
+        <!--<field name="statusId" title="${uiLabelMap.CommonStatus}">
+            <drop-down allow-multiple="true">
+                <entity-options entity-name="StatusItem">
+                    <entity-constraint name="statusTypeId" operator="equals" value="QUOTE_STATUS"/>
+                    <entity-order-by field-name="sequenceId"/>
+                </entity-options>
+            </drop-down>
+        </field> -->
+
+        <field name="workOrderName" title="Work Order Name"></field>
+        <field name="description"><hidden/></field>
+        <field name="project"><hidden/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
+            <submit button-type="button"/>
+        </field>
+        <field name="noConditionFind"><hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done --></field>
+    </form>
+    <form name="ListWorkOrder" list-name="listIt" target="" title="" type="list"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="FindWorkOrder">
+          <actions>
+              <service service-name="performFind" result-map="result" result-map-list="listIt">
+                  <field-map field-name="inputFields" from-field="parameters"/>
+                  <field-map field-name="entityName" value="WorkOrderHeader"/>
+                  <field-map field-name="viewIndex" from-field="viewIndex"/>
+                  <field-map field-name="viewSize" from-field="viewSize"/>
+              </service>
+          </actions>
+        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="display"/>
+        <field name="workOrderId" title="Work Order Id" widget-style="buttontext">
+            <hyperlink description="${workOrderId}" target="ViewWorkOrder" also-hidden="false">
+                <parameter param-name="workOrderId"/>
+            </hyperlink>
+        </field>
+        <field name="approver" ><hidden/></field>
+        <field name="workOrderTypeId" title="Work Order Type"><display-entity entity-name="WorkOrderType"/></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}"></field>
+        <field name="workOrderName" title="Work Order Name"></field>
+        <field name="description" title="${uiLabelMap.CommonDescription}"><hidden /></field>
+        <field name="workOrderDate" title="Date" ><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(workOrderDate)}"/></field>
+        <field name="statusId" title="${uiLabelMap.CommonStatus}"></field>
+        <field name="project" ><hidden /></field>
+        <field name="issueDate" ><hidden /></field>
+        <field name="customerPo" ></field>
+        <field name="customerPoDate" ><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(customerPoDate)}"/></field>
+    </form>
+    <form name="EditWorkOrder" type="single" target="updateWorkOrder" title="" default-map-name="workorder"
+        header-row-style="header-row" default-table-style="basic-table">
+        <alt-target use-when="workorder==null" target="createWorkOrder"/>
+        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="edit"/>
+        <field name="workOrderId" use-when="workorder!=null" title="Work Order Id"><display/></field>
+        <field name="workOrderId" use-when="workorder==null" title="Work Order Id"><hidden/></field>
+        <field name="workOrderTypeId" title="Work Order Type" required-field="true">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="WorkOrderType" key-field-name="workOrderTypeId">
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="approver" ><hidden/></field>
+        <field name="statusId" ><hidden/></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}" required-field="true"><lookup target-form-name="LookupPartyName"/></field>
+        <field name="customerPo" title="Customer Po Number" required-field="true"></field> 
+        <field name="customerPoDate"  required-field="true"></field>
+        <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}" ><hidden /></field>
+        <field name="quoteId" title="Quote Id" ><lookup target-form-name="LookupQuote"/></field>
+        <field name="workOrderDate" required-field="true"></field>
+        <field name="workOrderName" title="Work Order Name"></field>
+        <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
+    <form name="ListWorkOrderItems" list-name="workorderItems" target="" title="" type="list"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListWorkOrderItems">
+        <auto-fields-entity entity-name="WorkOrderItem" default-field-type="display"/>
+        
+        <field name="workOrderId"><hidden/></field>
+        <field name="workorderItemSeqId"><hidden/></field>
+        <field name="quoteId"  title="" widget-style="buttontext">
+            <hyperlink description="${quoteId}-${quoteItemSeqId}" also-hidden="false">
+                <parameter param-name="quoteId"/>
+                <parameter param-name="quoteItemSeqId"/>
+            </hyperlink>
+        </field>
+        <field name="workorderItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}" widget-style="buttontext" >
+            <hyperlink description="${workorderItemSeqId}" target="EditWorkOrderItem" also-hidden="false">
+                <parameter param-name="workOrderId"/>
+                <parameter param-name="workorderItemSeqId"/>
+            </hyperlink>
+        </field>
+        <field name="productId" title="${uiLabelMap.ProductProductId}">
+            <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
+        </field>
+        <field name="comments" title="Comments"></field>   
+        <field name="reservStart" title="Comments"><hidden /></field>     
+        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><hidden /></field>        
+        <field name="quantity" title="${uiLabelMap.CommonQuantity}"></field>
+        <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(estimatedDeliveryDate)}"/></field>        
+        <field name="uomId"><display-entity entity-name="Uom" key-field-name="uomId"></display-entity></field>
+        <field name="deleteLink" title=" " widget-style="buttontext">
+            <hyperlink description="${uiLabelMap.CommonRemove}" target="removeWorkOrderItem" also-hidden="false">
+                <parameter param-name="workorderItemSeqId"/>
+                <parameter param-name="workOrderId"/>
+            </hyperlink>
+        </field>
+    </form>
+    <form name="EditWorkOrderItem" type="single" target="updateWorkOrderItem" title="" default-map-name="workorderItem"
+        header-row-style="header-row" default-table-style="basic-table">
+        <alt-target use-when="workorderItem==null" target="createWorkOrderItem"/>
+        <auto-fields-entity entity-name="WorkOrderItem" default-field-type="edit"/>
+        <field name="workOrderId"><hidden/></field>
+        <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProductAndPrice"/></field>
+        <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
+            <drop-down allow-empty="true">
+                <entity-options description="${uomId} - ${description}" entity-name="Uom" key-field-name="uomId">
+                    <!--<entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>-->
+                    <entity-order-by field-name="uomId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="quantity" title="${uiLabelMap.CommonQuantity}" required-field="true"></field>
+        <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}" required-field="true"></field>
+        <field name="comments" title="Comments"></field>
+        <!--
+        <field name="isPromo" title="${uiLabelMap.OrderOrderIsPromo}">
+            <drop-down allow-empty="true">
+                <option key="N" description="${uiLabelMap.CommonN}"/>
+                <option key="Y" description="${uiLabelMap.CommonY}"/>
+            </drop-down>
+        </field>
+         -->
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
+    <form name="EditWorkOrderReportMail" type="single" target="sendWorkOrderReportMail" title=""
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="workOrderId"><hidden/></field>
+        <field name="emailType"><hidden/></field>
+        <field name="sendTo"><text/></field>
+        <field name="sendCc"><text/></field>
+        <field name="note"><textarea default-value="${defaultBody}"/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>    
+     <form name="ListWorkOrderTerms" type="list" list-name="workorderTerms"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListWorkOrderTerms">
+        <auto-fields-entity entity-name="WorkOrderTermNew" default-field-type="display"/>
+        <field name="termTypeId" >
+            <display-entity entity-name="TermType" key-field-name="termTypeId"/>
+        </field>
+        <!-- <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
+            <display-entity entity-name="Uom" key-field-name="uomId"/>
+        </field> -->
+        <field name="workOrderId"><hidden/></field>
+        <field name="editLink" title=" " widget-style="buttontext">
+            <hyperlink description="${uiLabelMap.CommonEdit}" target="EditWorkOrderTerm" also-hidden="false">
+                <parameter param-name="termTypeId"/>
+                <parameter param-name="workOrderId"/>
+                <parameter param-name="target" value="updateWorkOrderTerm"/>
+                <parameter param-name="tabButtonItems" value="WorkOrderTerms"/>
+            </hyperlink>
+        </field>
+        <field name="deleteLink" title=" " widget-style="buttontext">
+            <hyperlink description="${uiLabelMap.CommonRemove}" target="deleteWorkOrderTerm" also-hidden="false">
+                <parameter param-name="termTypeId"/>
+                <parameter param-name="workorderItemSeqId"/>
+                <parameter param-name="workOrderId"/>
+            </hyperlink>
+        </field>
+    </form>
+    <form name="EditWorkOrderTerm" type="single" target="updateWorkOrderTerm" title="" default-map-name="WorkOrderTermNew"
+        header-row-style="header-row" default-table-style="basic-table">
+        <actions>
+            <set field="tabButtonItem" from-field="parameters.tabButtonItems"/>
+        </actions>
+        <alt-target use-when="workorderTerm==null" target="createWorkOrderTerm"/>
+        <auto-fields-entity entity-name="WorkOrderTermNew" default-field-type="edit"/>
+        <field name="tabButtonItems"><hidden value="${tabButtonItem}"/></field>
+        <field name="workorderItemSeqId" tooltip="${uiLabelMap.OrderQuoteEmpty}">
+            <drop-down allow-empty="true">
+                <entity-options description="${workorderItemSeqId}" entity-name="WorkOrderItem">
+                    <entity-constraint name="workOrderId" operator="equals" value="${workOrderId}"/>
+                    <entity-order-by field-name="workorderItemSeqId"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field name="workorderItemSeqId" use-when="workorderItemSeqId!=null"><display/></field>
+        <field name="termTypeId" required-field="true">
+            <drop-down current-description="">
+                <entity-options entity-name="TermType" key-field-name="termTypeId"/>
+            </drop-down>
+        </field>
+        <field name="termTypeId" use-when="termTypeId!=null">
+            <display-entity entity-name="TermType" description="${description} [${termTypeId}]" key-field-name="termTypeId"/>
+        </field>
+        <field name="workOrderId"><hidden/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
+    <form name="AddCustRequestContent" type="upload" default-map-name="content"
+        focus-field-name="contentId" header-row-style="header-row" default-table-style="basic-table" target="createWorkOrderContent?workOrderId=${parameters.workOrderId}">
+        <actions>
+            <set field="workOrderId" from-field="parameters.workOrderId"/>
+            <entity-one entity-name="StatusItem" value-field="currentStatus" auto-field-map="false">
+                <field-map field-name="statusId" from-field="content.statusId"/>
+            </entity-one>
+            <entity-one entity-name="DataResource" value-field="dataResource" auto-field-map="false">
+                <field-map field-name="dataResourceId" from-field="content.dataResourceId"/>
+            </entity-one>
+        </actions>
+        <field name="workOrderId" map-name="parameters"><hidden/></field>
+        <field name="contentId" title="Existing Content Id">
+           <hidden/>
+        </field>
+        <field name="contentTypeId">
+           <hidden/>
+        </field>
+        <field name="statusId" use-when="contentId==void">
+            <hidden/>
+        </field>
+       
+        <field name="mimeTypeId" >
+            <hidden/>
+        </field>
+        <field name="dataResourceName" title="${uiLabelMap.CommonUpload}" required-field="true"><file/></field>
+       <field name="dataCategoryId" use-when="dataResource==null">
+           <hidden/>
+        </field>
+        <field name="dataCategoryId" use-when="dataResource!=null"  parameter-name="dataCategoryId">
+            <hidden/>
+            </field>
+        <field name="contentIdFrom" title="${uiLabelMap.ContentParentContentId}"><hidden/></field>
+        <field name="createButton"><submit button-type="button"/></field>
+    </form>
+    <form name="ListWorkOrderContent" type="list" list-name="WorkOrderAndContents"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="EditWorkOrderContent">
+        <field name="workOrderId"><hidden/></field>
+        <field name="contentId">
+            <display-entity entity-name="Content" key-field-name="contentId" description="${contentName}" also-hidden="true">
+                <sub-hyperlink target="/content/control/ViewSimpleContent" description="[${contentId}]" link-style="buttontext" target-type="inter-app">
+                    <parameter param-name="contentId"/>
+                </sub-hyperlink>
+            </display-entity>
+        </field>
+        <field name="mimeTypeId"><display/></field>
+        <field name="fromDate"><display/></field>
+        <field name="deleteLink" title=" " widget-style="buttontext" use-when="tabButtonItem!=void&amp;&amp;tabButtonItem.equals(&quot;custRequestContent&quot;)">
+           <hyperlink description="${uiLabelMap.CommonDelete}" target="deleteQuoteContent" also-hidden="false">
+                <parameter param-name="quoteId"/>
+                <parameter param-name="contentId"/>
+                <parameter param-name="fromDate"/>
+                </hyperlink>
+        </field>
+    </form>
+</forms>

@@ -71,14 +71,18 @@ if (productionRunId) {
     workorder=from("partyOrder").where('productionRunId',productionRunId).queryOne()
     if(workorder){
     partyDetail=from("WorkOrder").where('workOrderNumber',workorder.poNumber).queryOne()
-    context.workDate=UtilDateTime.toDateString(partyDetail.createdStamp , "MM/dd/yyyy")
-    context.customer=partyDetail.customerName
-    context.order=partyDetail.orderNumber
-    context.workOrderNumber=partyDetail.workOrderNumber
-    context.orderDate=UtilDateTime.toDateString(partyDetail.orderDate, "MM/dd/yyyy")
-    context.productType=partyDetail.productType
-    logInfo('party changes'+ partyDetail)
-    context.partyDetail=partyDetail
+    if(partyDetail.createdStamp){
+        context.workDate=UtilDateTime.toDateString(partyDetail.createdStamp , "MM/dd/yyyy")
+    }else{
+        context.workDate=null
+    }
+        context.customer=partyDetail.customerName
+        context.order=partyDetail.orderNumber
+        context.workOrderNumber=partyDetail.workOrderNumber
+        context.orderDate=UtilDateTime.toDateString(partyDetail.orderDate, "MM/dd/yyyy")
+        context.productType=partyDetail.productType
+        logInfo('party changes'+ partyDetail)
+        context.partyDetail=partyDetail
     }
     String masterProductionId = productionRunId
 logInfo("Master production: " + masterProductionId)

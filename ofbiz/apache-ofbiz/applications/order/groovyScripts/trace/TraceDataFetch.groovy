@@ -306,14 +306,18 @@ if (order && order.invoiceId) {
             statusId          : wo.statusId,
             statusDesc        : getStatusDescfromDb(wo)
         ]
-        def m = from('partyOrder').where("poNumber",wo.workOrderId).queryFirst()
-        if(m){
-            def s = fetchProduction(m.productionRunId)
+        def ms = from('partyOrder').where("poNumber",wo.workOrderId).queryList()
+        if(ms){
+            ms.each{m ->
+                def s = fetchProduction(m.productionRunId)
             traceResult.production << [
             workEffortId         : s.workEffortId,
             createDate           : s.createdDate,
         ]
+            }  
         }
+        context.bo=from("BomWorkOrder").where('workorderNumber',workOrderId).queryList()
+        context.requ=from("Requirement").where('description',workOrderId).queryList()
         // WorkOrder → Quote
         if (wo.quoteId) {
             def q = fetchQuote(wo.quoteId)
@@ -399,6 +403,7 @@ if (order && order.invoiceId) {
             def shipments = from("Shipment")
                 .where(EntityCondition.makeCondition("primaryOrderId", EntityOperator.IN, orderIds))
                 .queryList()
+                logInfo("shippent" + shipments)
             traceResult.shipments = shipments.collect {
                 [
                     shipmentId           : it.shipmentId,
@@ -789,6 +794,22 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
                 statusId        : pr.statusId,
                 statusDesc      : getStatusDesc(pr)
             ]
+            workOrderId=pr.description
+            logInfo("wo orders" + workOrderId)
+            if(workOrderId){
+                def ms = from('partyOrder').where("poNumber",workOrderId).queryList()
+                if(ms){
+                    ms.each{m ->
+                        def s = fetchProduction(m.productionRunId)
+                    traceResult.production << [
+                    workEffortId         : s.workEffortId,
+                    createDate           : s.createdDate,
+                ]
+                    }  
+                }
+                context.bo=from("BomWorkOrder").where('workorderNumber',workOrderId).queryList()
+                context.requ=null
+            }
             cr=from("CustRequest").where("requirementId",pr.requirementId).queryFirst()
             if (cr) {
             traceResult.custRequest = [
@@ -870,6 +891,16 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
             
             // Quotes → WorkOrders
             traceResult.workOrders = fetchWorkOrdersForQuotes(quoteIds)
+            if(traceResult.workOrders == null){
+                def wo = fetchWorkOrder(workOrderId)
+                traceResult.workOrders << [
+                workOrderId       : wo.workOrderId,
+                quoteId           : wo.quoteId,
+                workOrderDate     : wo.workOrderDate ?: wo.issueDate,
+                statusId          : wo.statusId,
+                statusDesc        : getStatusDescfromDb(wo)
+            ]
+            }
             }
             logInfo("trace" + traceResult)
         }
@@ -892,6 +923,8 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
                 statusId          : wo.statusId,
                 statusDesc        : getStatusDescfromDb(wo)
             ]
+        context.bo=from("BomWorkOrder").where('workorderNumber',m.poNumber).queryList()
+        context.requ=from("Requirement").where('description',workOrderId).queryList()
         
         // WorkOrder → Quote
         if (wo.quoteId) {

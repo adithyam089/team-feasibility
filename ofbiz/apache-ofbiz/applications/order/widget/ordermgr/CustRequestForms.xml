@@ -396,7 +396,7 @@ under the License.
             <!-- <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/> -->
              <hidden/>
         </field>
-        <field name="requirementId" required-field="true"></field>
+        <field name="requirementId" required-field="true"><lookup target-form-name="LookupRequirement"/></field>
         <field name="requirementDate" required-field="true"></field>         
         <field name="referenceId"><hidden/></field>
         <field name="referenceDate"><hidden/></field>

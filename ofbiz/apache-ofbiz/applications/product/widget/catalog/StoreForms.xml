@@ -223,11 +223,12 @@ under the License.
         
         <!-- visualThemeId must be replaced by ecomThemeId because of Entity.field names conflict. See OFBIZ-10567 -->
         <field name="ecomThemeId" entry-name="visualThemeId" title="${uiLabelMap.ProductStoreEcomThemeId}">
-            <drop-down allow-empty="true">
+            <!-- <drop-down allow-empty="true">
                 <entity-options key-field-name="visualThemeId" description="${visualThemeId} - ${description}" entity-name="VisualTheme">
                     <entity-constraint name="visualThemeSetId" operator="equals" value="ECOMMERCE"/>
                 </entity-options>
-            </drop-down>
+            </drop-down> -->
+            <hidden />
         </field>
         <field name="storeCreditAccountEnumId">
             <drop-down allow-empty="false">
@@ -325,7 +326,7 @@ under the License.
                 <sort-field name="subtitle"/>
                 <sort-field name="companyName"/>
                 <sort-field name="isDemoStore"/>
-                <sort-field name="ecomThemeId"/>
+                <!-- <sort-field name="ecomThemeId"/> -->
             </field-group>
             <field-group title="${uiLabelMap.CommonInventory}" collapsible="true">
                 <sort-field name="inventoryFacilityId"/>
