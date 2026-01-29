@@ -43,17 +43,46 @@ under the License.
   </#if>
   <#assign unsafeEventMessage = requestAttributes._UNSAFE_EVENT_MESSAGE_!>
 
+<#-- Always-safe error sanitizer -->
+<#function sanitizeError msg>
+  <#-- fallback message -->
+  <#assign fallback = "An unexpected error occurred. Please contact Pangun Support Team.">
+
+  <#-- if message is missing or null -->
+  <#if !msg?? || !msg?has_content>
+    <#return fallback>
+  </#if>
+
+  <#-- convert to string explicitly -->
+  <#assign text = (uiLabelMap.CommonFollowingErrorsOccurred!"Error") + ": " + (msg?string)>
+
+  <#-- detect technical / stack trace patterns -->
+  <#if text?contains("Exception")
+    || text?contains("org.apache.ofbiz")
+    || text?contains("java.")
+    || text?contains("Caused by")
+    || text?contains("at ")
+    || text?contains("SQL")
+    || text?contains("Entity")
+    || text?contains("Service")
+  >
+    <#return fallback>
+  </#if>
+
+  <#-- safe user message -->
+  <#return text>
+</#function>
+
   <#-- display the error messages -->
   <#if (errorMessage?has_content || errorMessageList?has_content)>
     <div id="content-messages" class="content-messages errorMessage"
         onclick="document.getElementById('content-messages').parentNode.removeChild(this)">
-      <#noescape><p>${uiLabelMap.CommonFollowingErrorsOccurred}:</p></#noescape>
       <#if errorMessage?has_content>
-        <p>${StringUtil.wrapString(errorMessage)}</p>
+        <p>${sanitizeError(errorMessage)}</p>
       </#if>
       <#if errorMessageList?has_content>
         <#list errorMessageList as errorMsg>
-          <p>${StringUtil.wrapString(errorMsg)}</p>
+          <p>${sanitizeError(errorMsg)}</p>
         </#list>
       </#if>
     </div>
@@ -84,11 +113,11 @@ under the License.
         onclick="document.getElementById('content-messages').parentNode.removeChild(this)">
     <#noescape><p>${uiLabelMap.CommonFollowingErrorsOccurred}:</p></#noescape>
     <#if warningMessage?has_content>
-      <p>${StringUtil.wrapString(warningMessage)}</p>
+      <p>${sanitizeError(warningMessage)}</p>
     </#if>
       <#if warningMessageList?has_content>
         <#list warningMessageList as warningMsg>
-          <p>${StringUtil.wrapString(warningMsg)}</p>
+          <p>${sanitizeError(warningMsg)}</p>
         </#list>
       </#if>
     </div>
