@@ -1458,6 +1458,38 @@ public class ProductionRunServices {
                     Debug.logInfo("Run inside the rework section" + workEffortPrevious, MODULE);
                     if (workEffortPrevious != null) {
                         Debug.logInfo("Run her: " + workEffortPrevious, MODULE);
+                        GenericValue workEffortReworkPre = null;
+                    try {
+                        String prevTaskId = String.valueOf(Long.parseLong(newTaskId) - 1);
+                        workEffortReworkPre = EntityQuery.use(delegator).from("WorkEffort")
+                                .where(
+                                        EntityCondition.makeCondition("workEffortId", EntityOperator.EQUALS, prevTaskId),
+                                        EntityCondition.makeCondition("workEffortParentId", EntityOperator.EQUALS,
+                                                preTaskId),
+                                        EntityCondition.makeCondition("workEffortTypeId", EntityOperator.EQUALS,
+                                                "PROD_ORDER_TASK"))
+                                .queryOne();
+                    } catch (GenericEntityException ex) {
+                        return ServiceUtil.returnError(ex.getMessage());
+                    } 
+        Debug.logInfo("Previous Worfkeffort " + workEffortReworkPre, MODULE);
+    BigDecimal prevRejectedQty =
+        workEffortReworkPre.getBigDecimal("quantityRejected");
+        Debug.logInfo("Quantity rejected " + prevRejectedQty, MODULE);
+
+    if (prevRejectedQty == null) {
+        prevRejectedQty = BigDecimal.ZERO;
+    }
+
+    if (prevRejectedQty.compareTo(BigDecimal.ZERO) > 0) {
+        quantityToProducePre = quantityToProducePre.subtract(prevRejectedQty);
+        Debug.logInfo("Quantity after rejected " + quantityToProducePre, MODULE);
+
+        // Safety: never allow negative quantity
+        if (quantityToProducePre.compareTo(BigDecimal.ZERO) < 0) {
+            quantityToProducePre = BigDecimal.ZERO;
+        }
+    }                                           
                         workEffortPrevious.set("quantityToProduce", quantityToProducePre);
                         try {
                             workEffortPrevious.store();
@@ -3197,19 +3229,20 @@ public class ProductionRunServices {
                 return ServiceUtil.returnError(e.getMessage());
             }
             Debug.logInfo("Parent task : " + workEffortParent, MODULE);
-            if (workEffortPrevoius != null) {
-                Debug.logInfo(" inside if condition: " + totalQuantityProduced, MODULE);
-                if (totalQuantityProduced.compareTo(BigDecimal.ZERO) > 0) {
-                    workEffortPrevoius.set("quantityToProduce", totalQuantityProduced);
-                }
-                try {
-                    workEffortPrevoius.store();
-                } catch (GenericEntityException e) {
-                    return ServiceUtil.returnError(e.getMessage());
-                }
-            } else {
-                Debug.logInfo("No previous task found for ID: " + newTaskId, MODULE);
-            }
+            /*commented by Bhavani for rework issue */
+            // if (workEffortPrevoius != null) {
+            //     Debug.logInfo(" inside if condition: " + totalQuantityProduced, MODULE);
+            //     if (totalQuantityProduced.compareTo(BigDecimal.ZERO) > 0) {
+            //         workEffortPrevoius.set("quantityToProduce", totalQuantityProduced);
+            //     }
+            //     try {
+            //         workEffortPrevoius.store();
+            //     } catch (GenericEntityException e) {
+            //         return ServiceUtil.returnError(e.getMessage());
+            //     }
+            // } else {
+            //     Debug.logInfo("No previous task found for ID: " + newTaskId, MODULE);
+            // }
             Debug.logInfo(" task quantityToProduce: " + totalQuantityProduced, MODULE);
             Debug.logInfo(" task totalQuantityRejected: " + totalQuantityRejected, MODULE);
             Debug.logInfo("Previous parrent found: " + workEffortPrevoius, MODULE);

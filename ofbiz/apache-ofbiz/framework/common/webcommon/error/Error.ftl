@@ -36,7 +36,7 @@ under the License.
     <h1>ERROR MESSAGE</h1>
     <hr>
     <!--<p>${request.getAttribute('_ERROR_MESSAGE_')?replace("\n", "<br/>")}</p>-->
-    <p> An unexpected error has occurred. Please contact the Pangun Support Team. </p>
+    <p> An unexpected error has occurred. Please contact Pangun Support Team. </p>
 </div>
 </body>
 </html>

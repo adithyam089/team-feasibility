@@ -1,0 +1,106 @@
+/* ===============================
+   Modern jGrowl Notification UI
+   =============================== */
+
+#jGrowl {
+    z-index: 9999 !important;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Base notification card */
+.jGrowl-notification {
+    width: auto !important;
+    max-width: 520px;
+    min-width: 320px;
+    padding: 16px 22px !important;
+    margin-bottom: 12px !important;
+
+    background: #ffffff !important;
+    color: #333 !important;
+
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15) !important;
+
+    border-left: 6px solid #0d6efd;
+
+    animation: slideFadeIn 0.35s ease-out;
+}
+
+/* Header text */
+.jGrowl-header {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Message body */
+.jGrowl-notification p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+/* Close button */
+.jGrowl-close {
+    color: #888 !important;
+    font-size: 20px;
+    top: 0.1rem !important;
+    right: 14px !important;
+    opacity: 0.7;
+}
+
+.jGrowl-close:hover {
+    opacity: 1;
+    color: #000 !important;
+}
+
+/* -------------------------------
+   SUCCESS
+-------------------------------- */
+.eventMessageJGrowl {
+    border-left-color: #198754 !important;
+    background: linear-gradient(145deg, #ecfff3, #ffffff) !important;
+    color: #0f5132 !important;
+}
+
+/* -------------------------------
+   ERROR
+-------------------------------- */
+.errorMessageJGrowl {
+    border-left-color: #dc3545 !important;
+    background: linear-gradient(145deg, #fff0f0, #ffffff) !important;
+    color: #842029 !important;
+}
+
+/* -------------------------------
+   WARNING
+-------------------------------- */
+.warningMessageJGrowl {
+    border-left-color: #ffc107 !important;
+    background: linear-gradient(145deg, #fff8e1, #ffffff) !important;
+    color: #664d03 !important;
+}
+
+/* -------------------------------
+   Animations
+-------------------------------- */
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* -------------------------------
+   Mobile Optimization
+-------------------------------- */
+@media (max-width: 576px) {
+    .jGrowl-notification {
+        min-width: auto;
+        width: calc(100vw - 40px) !important;
+    }
+}
