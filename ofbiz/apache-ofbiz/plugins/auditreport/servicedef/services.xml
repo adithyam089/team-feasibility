@@ -147,6 +147,14 @@
         <attribute name="riskManagement" type="java.util.List" mode="IN"/>
         <attribute name="docId" type="String" mode="OUT"/>
     </service>
+    <service name="updateRiskManagement"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
+        invoke="UpdateRiskManagement"
+        auth="true">
+        <attribute name="riskManagement" type="java.util.List" mode="IN"/>
+        <attribute name="docId" type="String" mode="OUT"/>
+    </service>
     <service name="submitRiskForApproval"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/riskmanagement.groovy"
@@ -413,4 +421,5 @@
         auth="true">
         <attribute name="updateSkillMatrixList" type="java.util.List" mode="IN"/>   
     </service>
+    
 </services>

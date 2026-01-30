@@ -383,9 +383,20 @@ under the License.
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
 
-
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="container">
   <header class="header">
    <div class="header-left">
@@ -600,6 +611,7 @@ under the License.
              <td><div class="rpn1 risk-sum" ></div></td>
              <td><div class="cell-editable" contenteditable="true"></div></td>
             <td><select class="select-risk o2">
+            <option value=" "></option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -607,6 +619,7 @@ under the License.
                     <option value="5">5</option>
                 </select></td>
             <td><select class="select-risk c2">
+            <option value=" "></option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -631,10 +644,6 @@ under the License.
       <div>
       <label for="preparer">Prepared By:</label>
       <input  id="preparer" type="text" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label for="incharge">Incharge - Dept.</label>
-      <input id="incharge" type="text" value="${ramsOutputTitle.incharge!""}"/></div>
-      <div><label for="approver">Approved By</label>
-      <input id="approver" type="text" value="${ramsOutputTitle.approve!""}"/></div>
       <div><label for="hod">HOD</label>
       <input id="hod" type="text" value="${ramsOutputTitle.hod!""}"/></div>
     </footer>
@@ -655,7 +664,7 @@ under the License.
 
 <div id="toast" class="toast"></div>
 
-  <button id="addRowBtn" style="color:white; font-size:1.4rem;">Add Row</button>
+  <button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
   <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
 </div>
@@ -884,7 +893,7 @@ function setupRiskCalculations(row) {
   const c2 = row.querySelector(".select-risk.c2");
   const rpn1 = row.querySelector(".rpn1");
   const rpn2 = row.querySelector(".rpn2");
-
+  console.log("it is calling")
   function updateRPN1() {
     if (rpn1) rpn1.textContent = (parseInt(o1?.value) || 0) * (parseInt(c1?.value) || 0);
   }
@@ -933,9 +942,9 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     });
     
     let index = 0;
-    const serialNo = cells[0].innerText.trim();
-    // Map column values
-    if(serialNo){
+    const interestedParties = cells[1].innerText.trim();
+
+    if(interestedParties){
     rowData["serialNo"] = cells[0].innerText.trim();
     rowData["interestedParties"] = cells[1].innerText.trim();
     rowData["riskIdentified"] = cells[2].innerText.trim();

@@ -34,6 +34,7 @@
         color: #fff;
         font-size: 14px;
         cursor: pointer;
+        margin:0pt !important;
         transition: 0.3s ease;
     }
 
@@ -58,7 +59,7 @@
         } />
 
 <div class="mop-form-container">
-    <form method="get" action="<@ofbizUrl>createMOPForm</@ofbizUrl>">
+    <form method="get" action="<@ofbizUrl>createMOPForm</@ofbizUrl>" style="display:flex;align-item:center;gap:3rem;">
         <div>
         <label>Month</label>
         <select name="startMon" class="mop-select">
@@ -67,10 +68,16 @@
                 </#list>
         </select>
         </div>
-        <div>
-        <label>Year</label>
-        <input type="text" name="startYear" id="startYear"/>
+        <div style="gap:1rem">
+            <#assign currentYear = .now?string("yyyy")?number>
+            <#assign startYear = 2015>
+            <label>Year</label>
+            <select name="startYear" class="mop-select" id="startYear">
+                <#list startYear..currentYear as y>
+                    <option value="${y}">${y}</option>
+                </#list>
+            </select>
         </div>
-        <input type="submit" value="${uiLabelMap.CommonCreate}" class="mop-button"/>
+        <input type="submit" value="${uiLabelMap.CommonCreate}"  class="mop-button"/>
     </form>
 </div>

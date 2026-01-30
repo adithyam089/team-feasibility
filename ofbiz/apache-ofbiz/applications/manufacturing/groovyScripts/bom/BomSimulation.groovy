@@ -52,6 +52,9 @@ if (tree) {
                 totalCost = unitCost * node.getQuantity()
                 grandTotalCost = grandTotalCost + totalCost ?: 0
             }
+            productId=node.getProduct()
+            logInfo("productI"+productId)
+
             if (facilityId) {
                 outMap = runService('getInventoryAvailableByFacility', [productId : node.getProduct().productId,
                                                                                               facilityId : facilityId,

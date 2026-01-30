@@ -1085,4 +1085,11 @@
         <field name="dateOfApproval" type="url" />
         <prim-key field="genId" />
     </entity>
+    <entity entity-name="updateDocuments" package-name="org.apache.ofbiz.PanguAi" title="Audit Document Approval Flow">
+        <field name="genId" type="id-long" />
+        <field name="docId" type="id-long" />
+        <field name="userLogin" type="url"/>
+        <field name="dateOfUserChange" type="url"/>
+        <prim-key field="genId" />
+    </entity>
 </entitymodel>

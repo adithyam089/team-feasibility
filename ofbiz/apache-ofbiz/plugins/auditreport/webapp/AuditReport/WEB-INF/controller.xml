@@ -167,6 +167,17 @@ under the License.
             </response>
             <response name="error" type="view" value="createriskManagement"/>
     </request-map>
+    <request-map uri="updateRiskManagement">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updateRiskManagement"/>
+            <response name="success" type="request-redirect" value="viewriskManagement">
+                <redirect-parameter name="printdoc" value="print"/>
+                <redirect-parameter name="docId"/>
+            </response>
+            <response name="error" type="view" value="createriskManagement"/>
+    </request-map>
     <request-map uri="submitRiskForApproval">
             <!-- <event type="service" invoke="createQuestion"/>
             <response name="success" type="view" value="config"/> -->

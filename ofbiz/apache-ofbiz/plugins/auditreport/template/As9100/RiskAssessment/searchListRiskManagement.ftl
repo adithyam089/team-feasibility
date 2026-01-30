@@ -436,13 +436,4 @@
       </tbody>
     </table>
   </div>
-
-  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>Incharge - Dept.</label><input type="text" id="incharge" value="${ramsOutputTitle.incharge!""}"/></div>
-      <div><label>Approved By</label><input type="text" id="approver" value="${ramsOutputTitle.approve!""}"/></div>
-      <div><label>HOD</label><input type="text" id="hod" value="${ramsOutputTitle.hod!""}"/></div>    
-    </footer>
-  </#if>
 </div>

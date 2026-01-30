@@ -849,7 +849,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/MopServices.groovy"/>
-            <set field="titleProperty" value="Quality System Procedure"/>
+            <set field="titleProperty" value="Measure Of Performance"/>
                  <set field="tabButtonItem" value="qps"/>
             </actions>
             <widgets>

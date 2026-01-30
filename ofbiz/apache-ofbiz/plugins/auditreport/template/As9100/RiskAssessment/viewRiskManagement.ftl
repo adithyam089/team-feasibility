@@ -160,7 +160,6 @@
     border: 1px solid #aaa;
     border-radius: 4px;
     padding: 4px;
-    width: 70%;
     font-size: 1.4rem;
   }
 
@@ -426,18 +425,32 @@
 .flex{
   flex-direction:column;
 }
+.top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
 <#if approval?has_content>
   <div class="top-title-container">
     
   </div>
 </#if>
+
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">Risk Register</h1>
     <#if ramsOutputTitle?has_content>
       <div class="header-info">
         <div style="margin-top:1rem;"><label>Date: </label><input type="date" id="saveDate" value="${ramsOutputTitle.date!""}"/></div>
+        <div style="margin-top:1rem;display:none;"><label>Date: </label><input  id="docId" value="${ramsOutputTitle.docId!""}"/></div>
       </div>
       <#else>
             <div class="header-info">
@@ -482,19 +495,37 @@
             <td><div >${group.serialNo!" "}</div></td>
              <td><div >${group.interestedParties!" "}</div></td>
               <td><div >${group.riskIdentified!" "}</div></td>
-             <td><div >${group.consequences!" "}</div></td>
+             <td><div>${group.consequences!" "}</div></td>
             <td><div >${group.opportunities!" "}</div></td>
-            <td><div >${group.O1!" "}</div></td>
-            <td><div >${group.C1!" "}</div></td>
-            <td><div >${group.rpn1!" "}</div></td>
-            <td><div >${group.controlsMitigation!" "}</div></td>
-            <td><div >${group.O2!" "}</div></td>
-            <td><div >${group.C2!" "}</div></td>
-            <td><div >${group.rpn2!" "}</div></td>
-            <td><div >${group.riskAcceptability!" "}</div></td>
-            <td><div >${group.actionPlan!" "}</div></td>
-            <td><div >${group.responsibility!" "}</div></td>
-            <td><div >${(group.targetDate?string('yyyy-MM-dd'))!" "}</div></td>
+            <td><div class="o1Select o1 ">${group.O1!" "}</div></td>
+            <td><div class="c1Select c1 ">${group.C1!" "}</div></td>
+            <td><div class="rpn1 risk-sum ">${group.rpn1!" "}</div></td>
+            <td><div class="cell-editable" contenteditable="true">${group.controlsMitigation!" "}</div></td>
+            <td><select class="select-risk o2">
+            <#if group.O2?has_content>
+                    <option value="${group.O2!" "}" selected>${group.O2!" "}</option>
+                    </#if>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select></td>
+            <td><select class="select-risk C2">
+            <#if group.C2?has_content>
+                    <option value="${group.C2!" "}" selected>${group.C2!" "}</option>
+                    </#if>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select></td>
+             <td><div class="rpn2 risk-sum" >${group.rpn2!" "}</div></td>
+            <td><div class="cell-editable" contenteditable="true">${group.riskAcceptability!" "}</div></td>
+            <td><div class="cell-editable" contenteditable="true">${group.actionPlan!" "}</div></td>
+            <td><div class="cell-editable" contenteditable="true">${group.responsibility!" "}</div></td>
+            <td><div><input type="date" value="${(group.targetDate?string('yyyy-MM-dd'))!" "}"/></div></td>
         </tr>
       </#list>
       </tbody>
@@ -504,15 +535,11 @@
   <#if ramsOutputTitle?has_content>  
     <footer class="footer">
       <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>Incharge - Dept.</label><input type="text" id="incharge" value="${ramsOutputTitle.incharge!""}"/></div>
-      <div><label>Approved By</label><input type="text" id="approver" value="${ramsOutputTitle.approve!""}"/></div>
       <div><label>HOD</label><input type="text" id="hod" value="${ramsOutputTitle.hod!""}"/></div>    
     </footer>
     <#else>
     <footer class="footer">
       <div><label>Prepared By:</label><input type="text"  id="preparer" /></div>
-      <div><label>Incharge - Dept.</label><input type="text" id="incharge" /></div>
-      <div><label>Approved By</label><input type="text" id="approver" /></div>
       <div><label>HOD</label><input type="text" id="hod" /></div>
     </footer>
   </#if>
@@ -603,15 +630,27 @@
   </#list>
     </#if>
 </div>
+<button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
+<#if approval?has_content>
+<button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+</#if>
     <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
 
 </div>
-
-<#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
   <div class="loading-box">
     <div class="spinner"></div>
-    <div class="loading-text">Submitting data...</div>
+    <div class="loading-text">Saving data...</div>
+  </div>
+</div>
+
+<!-- Popup Editor -->
+<div id="editorModal">
+  <div id="editorBox">
+    <textarea id="editorTextarea"></textarea>
+    <div class="editor-buttons">
+      <button onclick="closeEditor(true)">Save</button>
+    </div>
   </div>
 </div>
 
@@ -636,4 +675,349 @@ document.getElementById("rejectBtn")?.addEventListener("click", function () {
     document.getElementById("approvedFlag").value = "re"; // reject
     document.getElementById("actionForm").submit();
 });
+let currentCell = null;
+
+  function openEditor(cell) {
+  currentCell = cell;
+  document.getElementById('editorTextarea').value = cell.innerText.trim();
+  const modal = document.getElementById('editorModal');
+  modal.classList.add('show');
+  setTimeout(() => {
+    document.getElementById('editorTextarea').focus();
+  }, 150);
+}
+
+function closeEditor(save) {
+  const modal = document.getElementById('editorModal');
+  const text = document.getElementById('editorTextarea').value;
+  if (save && currentCell) {
+    currentCell.innerText = text;
+  }
+  modal.classList.remove('show');
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 300); // match transition time
+}
+
+// Apply to each cell
+document.querySelectorAll('.cell-editable').forEach(cell => {
+  cell.addEventListener('click', function () {
+    console.log("it is working")
+    const modal = document.getElementById('editorModal');
+    modal.style.display = 'flex';
+    openEditor(this);
+  });
+});
+
+// Close on outside click
+document.getElementById('editorModal').addEventListener('click', function (e) {
+  const editorBox = document.getElementById('editorBox');
+  if (!editorBox.contains(e.target)) {
+    closeEditor(true);
+  }
+});
+
+document.getElementById("addRowBtn").addEventListener("click", function () {
+  const tbody = document.querySelector("table tbody");
+  const newRow = document.createElement("tr");
+
+  // 1..5 editable divs
+  for (let i = 0; i < 5; i++) {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+    div.addEventListener("click", () => openEditor(div));
+    td.appendChild(div);
+    newRow.appendChild(td);
+  }
+
+
+  // Entry Level Risk Analysis — O1, C1, RPN1
+  const o1Td = document.createElement("td");
+  const o1Select = document.createElement("select");
+  o1Select.className = "select-risk o1";
+  for (let v = 1; v <= 5; v++) {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    o1Select.appendChild(opt);
+  }
+  o1Td.appendChild(o1Select);
+  newRow.appendChild(o1Td);
+
+  const c1Td = document.createElement("td");
+  const c1Select = document.createElement("select");
+  c1Select.className = "select-risk c1";
+  for (let v = 1; v <= 5; v++) {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    c1Select.appendChild(opt);
+  }
+  c1Td.appendChild(c1Select);
+  newRow.appendChild(c1Td);
+
+  const rpn1Td = document.createElement("td");
+  const rpn1Div = document.createElement("div");
+  rpn1Div.className = "cell-editable risk-sum rpn1";
+  rpn1Div.style.padding = "0.7rem";
+  rpn1Div.textContent = "1";
+  rpn1Td.appendChild(rpn1Div);
+  newRow.appendChild(rpn1Td);
+
+
+ {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+    div.addEventListener("click", () => openEditor(div));
+    td.appendChild(div);
+    newRow.appendChild(td);
+  } 
+
+  // 🔹 Residual Risk Analysis — O2, C2, RPN2
+  const o2Td = document.createElement("td");
+  const o2Select = document.createElement("select");
+  o2Select.className = "select-risk o2";
+  for (let v = 1; v <= 5; v++) {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    o2Select.appendChild(opt);
+  }
+  o2Td.appendChild(o2Select);
+  newRow.appendChild(o2Td);
+
+  const c2Td = document.createElement("td");
+  const c2Select = document.createElement("select");
+  c2Select.className = "select-risk c2";
+  for (let v = 1; v <= 5; v++) {
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    c2Select.appendChild(opt);
+  }
+  c2Td.appendChild(c2Select);
+  newRow.appendChild(c2Td);
+
+  const rpn2Td = document.createElement("td");
+  const rpn2Div = document.createElement("div");
+  rpn2Div.className = "cell-editable risk-sum rpn2";
+  rpn2Div.style.padding = "0.7rem";
+  rpn2Div.textContent = "1";
+  rpn2Td.appendChild(rpn2Div);
+  newRow.appendChild(rpn2Td);
+
+  // 6 more editable divs
+  for (let i = 0; i < 3; i++) {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+    div.addEventListener("click", () => openEditor(div));
+    td.appendChild(div);
+    newRow.appendChild(td);
+  }
+  {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+    const input = document.createElement("input");
+    input.type = "date";
+    div.appendChild(input);
+    td.appendChild(div);
+    newRow.appendChild(td);
+  }
+
+  tbody.appendChild(newRow);
+
+// ---- Calculation logic for this new row ----
+  function updateRPN1() {
+    console.log("inside hte ")
+    const a = parseInt(o1Select.value, 10) || 0;
+    const b = parseInt(c1Select.value, 10) || 0;
+    rpn1Div.textContent = a * b || "";
+    // optional: add classes low/medium/high
+    rpn1Div.classList.remove("low","medium","high");
+    const v1 = a * b;
+    if (v1 >= 9) rpn1Div.classList.add("high");
+    else if (v1 >= 4) rpn1Div.classList.add("medium");
+    else rpn1Div.classList.add("low");
+  }
+
+  function updateRPN2() {
+    console.log("RPN2")
+    const a = parseInt(o2Select.value, 10) || 0;
+    const b = parseInt(c2Select.value, 10) || 0;
+    rpn2Div.textContent = a * b || "";
+    rpn2Div.classList.remove("low","medium","high");
+    const v2 = a * b;
+    if (v2 >= 9) rpn2Div.classList.add("high");
+    else if (v2 >= 4) rpn2Div.classList.add("medium");
+    else rpn2Div.classList.add("low");
+  }
+
+  // Attach listeners
+  o1Select.addEventListener("change", updateRPN1);
+  c1Select.addEventListener("change", updateRPN1);
+  o2Select.addEventListener("change", updateRPN2);
+  c2Select.addEventListener("change", updateRPN2);
+
+  // Initial calculation
+  updateRPN1();
+  updateRPN2();
+
+  // Safety: enable calculations for this row using your shared setup function (if present)
+  if (typeof setupRiskCalculations === "function") setupRiskCalculations(newRow);
+  document.getElementById("o2").addEventListener("change",updateRPN2)
+  document.getElementById("c2").addEventListener("change",updateRPN2)
+});
+
+function setupRiskCalculations(row) {
+  const o1 = row.querySelector(".select-risk.o1");
+  const c1 = row.querySelector(".select-risk.c1");
+  const o2 = row.querySelector(".select-risk.o2");
+  const c2 = row.querySelector(".select-risk.c2");
+  const rpn1 = row.querySelector(".rpn1");
+  const rpn2 = row.querySelector(".rpn2");
+
+  function updateRPN1() {
+    if (rpn1) rpn1.textContent = (parseInt(o1?.value) || 0) * (parseInt(c1?.value) || 0);
+  }
+  function updateRPN2() {
+    if (rpn2) rpn2.textContent = (parseInt(o2?.value) || 0) * (parseInt(c2?.value) || 0);
+  }
+
+  if (o1 && c1) {
+    o1.addEventListener("change", updateRPN1);
+    c1.addEventListener("change", updateRPN1);
+    updateRPN1();
+  }
+  if (o2 && c2) {
+    o2.addEventListener("change", updateRPN2);
+    c2.addEventListener("change", updateRPN2);
+    updateRPN2();
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  function calculateRPN(row) {
+
+        const o2 = parseInt(row.querySelector(".o2")?.value || 0);
+        const c2 = parseInt(row.querySelector(".C2")?.value || 0);
+
+        const rpn2 = o2 * c2;
+
+        row.querySelector(".rpn2").innerText = rpn2 || "";
+    }
+
+    // ---- Trigger calculation on change ----
+    document.querySelectorAll(".o2, .C2").forEach(select => {
+
+        select.addEventListener("change", function () {
+
+            const row = this.closest("tr");
+            calculateRPN(row);
+
+        });
+
+    });
+
+ function updateFemaNumber(femano, rev) {
+    let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
+    return cleaned + "_R" + rev;
+}
+document.querySelectorAll("table tbody tr").forEach(setupRiskCalculations);
+let riskDocId;
+document.getElementById("SaveBtn").addEventListener("click", function () {
+  const docId = document.getElementById("docId").value;
+  console.log(docId)
+
+  const saveDate = document.getElementById("saveDate").value;
+  const data = [];
+  const rows = document.querySelectorAll("table tbody tr");
+  rows.forEach(row => {
+    const rowData = {};
+
+    const cells = row.querySelectorAll("td");
+    const inputTypes = Array.from(cells).map(cell => {
+      if (cell.querySelector("input[type='date']")) return "date";
+      if (cell.querySelector("select")) return "select";
+      if (cell.querySelector("div.cell-editable")) return "editable";
+      return "text";
+    });
+    
+    let index = 0;
+   const interestedParties = cells[1].innerText.trim();
+
+    if(interestedParties){
+    rowData["serialNo"] = cells[0].innerText.trim();
+    rowData["interestedParties"] = cells[1].innerText.trim();
+    rowData["riskIdentified"] = cells[2].innerText.trim();
+    
+    rowData["consequences"] = cells[3].innerText.trim();
+    
+    rowData["opportunities"] = cells[4].innerText.trim();
+  
+    rowData["O1"] = cells[5].innerText.trim();
+    rowData["C1"] = cells[6].innerText.trim();
+    rowData["rpn1"] = cells[7].innerText.trim();
+    rowData["controlsAvailable"] = cells[8].innerText.trim();
+
+    rowData["O2"] = cells[9].querySelector("select")?.value || "";
+    rowData["C2"] = cells[10].querySelector("select")?.value || "";
+    rowData["rpn2"] = cells[11].innerText.trim();  // this is auto-calculated
+
+    rowData["riskAcceptance"] = cells[12].innerText.trim();
+    rowData["actionPlan"] = cells[13].innerText.trim();
+    rowData["responsibility"] = cells[14].innerText.trim();
+    rowData["targetDate"] = cells[15].querySelector("input")?.value || "";
+
+    data.push(rowData);
+    }
+  });
+
+  rowDataHeader={
+    
+    saveDate:saveDate,
+    docId:docId,
+    type:"As9100"
+  }
+  console.log("running")
+   data.push(rowDataHeader);
+   console.log(data)
+const payload = JSON.stringify({ riskManagement : data });
+    document.getElementById("loadingOverlay").style.display = "flex";
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/AuditReport/control/updateRiskManagement", true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      setTimeout
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+           document.getElementById("loadingOverlay").style.display = "none";
+           document.getElementById("SaveBtn").style.display="none";
+           document.getElementById("addRowBtn").style.display="none";
+          if (xhr.status === 200) {
+            console.log("Success:", xhr.responseText);
+            alert("Data Stored successfully.");
+            window.location.href = "/AuditReport/control/viewriskManagement?printdoc=done&docId=" + encodeURIComponent(docIdNew);
+          } else {
+            console.error("Error:", xhr.status, xhr.statusText);
+            alert("Failed to submit data.");
+          }
+        }
+      };
+  
+      // Send the request
+      xhr.send(payload);
+});
+})
 </script>
+
+
+  
+
+

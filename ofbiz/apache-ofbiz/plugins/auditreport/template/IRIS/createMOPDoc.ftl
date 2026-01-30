@@ -1,11 +1,4 @@
 <style>
-/* ================= PAGE ================= */
-body {
-  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-  background: linear-gradient(135deg, #eef2ff, #f8fafc);
-  padding: 28px;
-  color: #0f172a;
-}
 
 /* Glass-style Wrapper */
 .mop-wrapper {

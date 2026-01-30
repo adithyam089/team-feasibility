@@ -13,14 +13,51 @@ logInfo("userName" + userLogin)
 context.showApproveBtn =
         security.hasPermission("DOC_REVIEW", userLogin) ||
         security.hasPermission("DOC_APPROVE", userLogin)
+def UpdateRiskManagement(){
+    logInfo("tested one")
+    List<Map<String, Object>> partiesDetails = parameters.riskManagement
+    logInfo("input" +partiesDetails )
+    docId=partiesDetails[-1].docId
+    riskData=from("RiskManagementData").where("docId",docId).queryFirst()
+    def parties = partiesDetails[0]
+    
+                       
+                    
+                    riskData.controlsMitigation   = parties.controlsAvailable
+                    riskData.o2                   = parties.O2
+                    riskData.c2                   = parties.C2
+                    riskData.rpn2                 = parties.rpn2
+                    riskData.riskAcceptability    = parties.riskAcceptance
+                    riskData.actionPlan           = parties.actionPlan
+                    riskData.responsibility       = parties.responsibility
+                    riskData.targetDate           = parties.targetDate
+                    riskData.store()   
+                        
+
+        logInfo("output"+riskData)
+        genId = delegator.getNextSeqId("updateDocuments")
+    Map<String,Object> newHeader =[
+        genId:genId,
+        docId:docId,
+        userLogin:userLogin,
+        dateOfUserChange:UtilDateTime.nowTimestamp()
+    ]
+    delegator.create("updateDocuments",newHeader)
+        return [docId : docId]
+
+    
+    }
 
 def createRiskManagement(){
     List<Map<String, Object>> partiesDetails = parameters.riskManagement
     def type=partiesDetails[-1].type   
-    docId = delegator.getNextSeqId("RiskManagementHeader")
+    
     logInfo('Uploaded file found; processing sub-content'+partiesDetails)
     if(type == "As9100"){
     
+    
+    (0..<partiesDetails.size()-1).each{ i ->
+    docId = delegator.getNextSeqId("RiskManagementHeader")
     Map<String,Object> newHeader =[
         docId:docId,
         statusId     : "Send Approval to HOD",
@@ -37,7 +74,6 @@ def createRiskManagement(){
         partyId:partiesDetails[-1].nextSender,
     ]
     delegator.create("DocumentApprovel",newApproval)
-    (0..<partiesDetails.size()-1).each{ i ->
         def parties = partiesDetails[i]
     if (parties != null && parties instanceof Map) {
                         def genId = delegator.getNextSeqId("DesignDatas")

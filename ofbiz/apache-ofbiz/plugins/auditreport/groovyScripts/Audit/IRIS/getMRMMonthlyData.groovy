@@ -22,8 +22,12 @@ import java.math.BigDecimal
     if (selectedMonth == null || selectedMonth < 1 || selectedMonth > 12) {
         selectedMonth = LocalDate.now().getMonthValue()
     }
-    Integer currentYear = LocalDate.now().getYear()
-
+    Integer currentYear = null
+    try {
+        currentYear = (parameters.startYear as Integer)
+    } catch (Exception e) {
+        currentYear = LocalDate.now().getYear()
+    }
     // ==== 2) Compute rolling window: startMonth/startYear  -> endMonth/endYear ====
     // For selectedMonth = 4 (Apr), window = May (prev year) -> Apr (current year)
     Integer endMonth = selectedMonth
