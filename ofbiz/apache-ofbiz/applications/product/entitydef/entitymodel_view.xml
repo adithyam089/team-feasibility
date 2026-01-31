@@ -120,9 +120,11 @@ under the License.
     <field name="requirementId" type="id"/>
     <field name="requiredByDate" type="date-time"/>
     <field name="requirementStartDate" type="date-time"/> 
-    <field name="statusId" type="id" />        <!-- Manual entry dropdown -->
+    <field name="statusId" type="id"/>        <!-- Manual entry dropdown -->
+
     <prim-key field="orderId"/>
     <prim-key field="orderItemSeqId"/>
+
     <relation type="one" rel-entity-name="OrderItem">
         <key-map field-name="orderId" rel-field-name="orderId"/>
         <key-map field-name="orderItemSeqId" rel-field-name="orderItemSeqId"/>

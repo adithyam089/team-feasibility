@@ -1380,7 +1380,7 @@ under the License.
         <response name="success" type="view" value="EditShipmentDetails"/>
         <response name="error" type="view" value="EditShipmentDetails"/>
     </request-map>
-    
+    <request-map uri="createGoodScheduleNote"> <security auth="true"/><response name="success" type="view" value="GoodScheduleNote"/></request-map>
     <!-- ================ Lookup Requests ================= -->
     <request-map uri="LookupOrderHeaderAndShipInfo"><security https="true" auth="true"/><response name="success" type="view" value="LookupOrderHeaderAndShipInfo"/></request-map>
     <request-map uri="LookupPurchaseOrderHeaderAndShipInfo"><security https="true" auth="true"/><response name="success" type="view" value="LookupPurchaseOrderHeaderAndShipInfo"/></request-map>
@@ -1400,15 +1400,7 @@ under the License.
     <request-map uri="LookupDataResource"><security auth="true" https="true"/><response name="success" type="view" value="LookupDataResource"/></request-map>
     <request-map uri="LookupFixedAsset"><security auth="true" https="true"/><response name="success" type="view" value="LookupFixedAsset"/></request-map>
     <!-- end of request mappings -->
-   
-     <request-map uri="createGoodsScheduleNote">
-    <security https="true" auth="true"/>
-    <event type="service" invoke="createGoodsScheduleNote"/>
-    <response name="success" type="view" value="GoodScheduleNoteScreen"/>
-    <response name="error" type="view" value="GoodScheduleNoteScreen"/>
-     </request-map>
-     <request-map uri="createGoodScheduleNote"> <security auth="true"/><response name="success" type="view" value="GoodScheduleNote"/></request-map>
-    <request-map uri="EditShipmentContent">
+   <request-map uri="EditShipmentContent">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="EditShipmentContent"><redirect-parameter name="shipmentId"/></response>
     </request-map>
@@ -1417,6 +1409,18 @@ under the License.
         <event type="simple" invoke="createShipmentContent" path="component://order/minilang/request/CustRequestEvents.xml"/>
         <response name="success" type="request-redirect" value="EditShipmentContent"><redirect-parameter name="shipmentId"/></response>
         <response name="error" type="view" value="EditShipmentContent"/>
+    </request-map>
+    <request-map uri="createGoodsScheduleNote">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createGoodsScheduleNote"/>
+        <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+        <response name="error" type="view" value="GoodScheduleNoteScreen"/>
+    </request-map>
+    <request-map uri="createGSNote">
+        <security auth="true"/>
+        <event type="service" invoke="createGSNote"/>
+        <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+        <response name="error" type="view" value="GoodScheduleNoteScreen"/>
     </request-map>
     
      <!-- View Mappings -->
@@ -1536,10 +1540,10 @@ under the License.
 
     <view-map name="EditFacilityAgreements" type="screen" page="component://product/widget/facility/FacilityScreens.xml#EditFacilityAgreements"/>
     <view-map name="EditShipmentDetails" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentDetails" />
-
-    <!-- end of view mappings -->
-     <view-map name="GoodScheduleNote"  type="screen"  page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
-    <view-map name="GoodsScheduleNoteScreen" type="screen" page="component://facility/widget/GoodsScheduleNoteScreens.xml#GoodsScheduleNoteScreen"/>
-
-
+    <view-map name="GoodScheduleNoteScreen" type="screen"
+            page="component://applications/product/widget/facility/GoodScheduleNoteScreens.xml#GoodScheduleNoteScreen"/>
+    <view-map name="GoodScheduleNoteScreen"
+            type="screen"
+            page="component://product/widget/facility/GoodScheduleNoteScreens.xml#GoodScheduleNoteScreen"/>
+    <view-map name="GoodScheduleNote"  type="screen"  page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
 </site-conf>

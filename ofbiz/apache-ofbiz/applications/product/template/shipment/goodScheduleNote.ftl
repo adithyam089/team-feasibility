@@ -7,8 +7,8 @@
 <#assign requirements = requirements![] >
 
 <!-- Font Awesome & jQuery -->
-<#--  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>  -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
 <!-- jsPDF & AutoTable -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
@@ -18,7 +18,6 @@
         background: #f4f7fb;
         opacity: 0;
         animation: fadeIn 0.7s ease-in forwards;
-       
     }
     @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
 
@@ -93,7 +92,7 @@
                     <tr>
                         <td>${req.requirementId!}</td>
                         <td>${req.productId!}</td>
-                        <td><#if req.createdStamp??>${req.createdStamp?string("yyyy-MM-dd HH:mm")}</#if></td>
+                        <td><#if req.requirementStartDate??>${req.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                           <td><#if req.requiredByDate??>${req.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${req.quantity!}</td> 
                     </tr>
@@ -115,14 +114,13 @@
     <h3><i class="fas fa-boxes"></i> Order Items</h3>
     <table class="table">
         <thead>
-            <tr><th>Item Seq</th><th>Order ID</th><th>Product Id</th><th>Estimated Delivery</th></tr>
+            <tr><th>Item Seq</th><th>Order ID</th><th>Estimated Delivery</th></tr>
         </thead>
         <tbody>
             <#list orderItems as it>
                 <tr>
                     <td>${it.orderItemSeqId!}</td>
                     <td>${it.orderId!}</td>
-                    <td>${it.productId!}</td>
                     <td>${it.estimatedDeliveryDate!}</td>
                 </tr>
             </#list>
@@ -147,6 +145,7 @@
                     <input type="hidden" name="requirementId" value="${req.requirementId!}"/>
                     <input type="hidden" name="productId" value="${req.productId!}"/>
                     <input type="hidden" name="requiredByDate" value="<#if req.requiredByDate??>${req.requiredByDate?string('yyyy-MM-dd\'T\'HH:mm')}</#if>"/>
+                    <input type="hidden" name="requirementStartDate" value="<#if req.requirementStartDate??>${req.requirementStartDate?string('yyyy-MM-dd\'T\'HH:mm')}</#if>"/>
                     <input type="hidden" name="quantity" value="${req.quantity!}"/>
                 </#if>
 
@@ -183,9 +182,7 @@
     <button type="button" id="toggleNotesBtn" class="flip-btn" style="margin-top:20px;">
         <i class="fas fa-eye"></i> View Saved Notes
     </button>
-    <button type="button" id="toggleAllNotesBtn" class="flip-btn" style="margin-top:20px; background:#173387;">
-        <i class="fas fa-list"></i> View All Notes
-    </button>
+   
 
     <!-- Saved GSNotes -->
 <div id="savedNotesTable" style="display:none; margin-top:16px;">
@@ -209,6 +206,7 @@
                     <tr>
                         <td>${note.requirementId!}</td>
                         <td>${note.productId!}</td>
+                        <td><#if note.requirementStartDate??>${note.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td><#if note.requiredByDate??>${note.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${note.orderItemSeqId!}</td>
                         <td>${note.quantity!}</td>
@@ -235,7 +233,7 @@
     </div>
 
     <!-- All GSNotes -->
-   <div id="allNotesTable" style="display:none; margin-top:16px;">
+   <div id="allNotesTable" style=" margin-top:16px;">
         <h3><i class="fas fa-clipboard-list"></i> All Goods Schedule Notes</h3>
         <table id="allNotesTableContent" class="table">
             <thead>
@@ -244,6 +242,7 @@
                     <th>Requirement ID</th>
                     <th>Product ID</th>
                     <th>Requirement Start Date</th>
+                     <th>Required By Date</th>
                     <th>Item Seq</th>
                     <th>Quantity</th>
                     <th>Expected</th>
@@ -257,6 +256,7 @@
                         <td>${note.orderId!}</td>
                         <td>${note.requirementId!}</td>
                         <td>${note.productId!}</td>
+                        <td><#if note.requirementStartDate??>${note.requirementStartDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td><#if note.requiredByDate??>${note.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
                         <td>${note.orderItemSeqId!}</td>
                         <td>${note.quantity!}</td>
@@ -299,7 +299,23 @@ $(document).ready(function(){
         var errors = 0;
         var invalid = false;
 
-       
+        forms.each(function(index, form){
+            var actualDate = $(form).find('input[name="actualDeliveryDate"]').val();
+            var qty = $(form).find('input[name="quantity"]').val();
+            if(!actualDate || !qty){
+                invalid = true;
+                if(!actualDate) $(form).find('input[name="actualDeliveryDate"]').css("border", "2px solid red");
+                if(!qty) $(form).find('input[name="quantity"]').css("border", "2px solid red");
+            } else {
+                $(form).find('input[name="actualDeliveryDate"]').css("border", "");
+                $(form).find('input[name="quantity"]').css("border", "");
+            }
+        });
+
+        if(invalid){
+            $('#ajaxMessage').html('<div class="error-msg"><i class="fas fa-exclamation-triangle"></i> Please fill all fields before saving.</div>');
+            return;
+        }
 
         forms.each(function(index, form){
             $.ajax({

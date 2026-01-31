@@ -1857,14 +1857,14 @@ under the License.
     <attribute name="userLogin" type="GenericValue" mode="IN" optional="false"/>
 
     <!-- Optional -->
-    <attribute name="orderItemSeqId" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="productId" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="requirementId" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="quantity" type="String" mode="IN" optional="true" allow-multiple="true"/> <!-- Auto-filled from requirement -->
-    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="requiredByDate" type="String" mode="IN" optional="true" allow-multiple="true"/>
-    <attribute name="requirementStartDate" type="String" mode="IN" optional="true" allow-multiple="true"/> <!-- NEW -->
+    <attribute name="orderItemSeqId" type="String" mode="IN" optional="true" />
+    <attribute name="productId" type="String" mode="IN" optional="true" />
+    <attribute name="requirementId" type="String" mode="IN" optional="true" />
+    <attribute name="quantity" type="String" mode="IN" optional="true" /> <!-- Auto-filled from requirement -->
+    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true" />
+    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true" />
+    <attribute name="requiredByDate" type="String" mode="IN" optional="true" />
+    <attribute name="requirementStartDate" type="String" mode="IN" optional="true" /> <!-- NEW -->
     <attribute name="statusId" type="String" mode="IN" optional="true"/> <!-- NEW dropdown -->
     <attribute name="partyId" type="String" mode="IN" optional="true"/>
 
