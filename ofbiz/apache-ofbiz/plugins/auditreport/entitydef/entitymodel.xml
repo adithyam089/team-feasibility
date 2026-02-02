@@ -707,7 +707,7 @@
         <field name="genId" type="id" />
         <field name="docId" type="long-varchar" />
         <field name="headerType" type="name" />
-        <field name="congigDescreption" type="name" />
+        <field name="congigDescreption" type="very-long" />
         <field name="fieldType" type="long-varchar" />
         <field name="status" type="name" />
         <field name="Remarks" type="very-long" />
