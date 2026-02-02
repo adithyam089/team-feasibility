@@ -712,7 +712,7 @@
         <section>
             <actions>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
-                <set field="titleProperty" value="Engineering Change Note"/>
+                <set field="titleProperty" value="Change request form"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
             </actions>
@@ -745,7 +745,7 @@
     <screen name="CreateEngineeringChangeNote">
         <section>
             <actions>
-                <set field="titleProperty" value="Create Engineering Change Note"/>  
+                <set field="titleProperty" value="Create  Change request form"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
@@ -765,7 +765,7 @@
     <screen name="ApproveEngineeringChangeNote">
         <section>
             <actions>
-                <set field="titleProperty" value="Approve Engineering Change Note"/>  
+                <set field="titleProperty" value="Approve Change request form"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
