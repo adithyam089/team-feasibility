@@ -500,7 +500,7 @@
             <td><div class="o1Select o1 ">${group.O1!" "}</div></td>
             <td><div class="c1Select c1 ">${group.C1!" "}</div></td>
             <td><div class="rpn1 risk-sum ">${group.rpn1!" "}</div></td>
-            <td><div class="cell-editable" contenteditable="true">${group.controlsMitigation!" "}</div></td>
+            <td><div >${group.controlsMitigation!" "}</div></td>
             <td><select class="select-risk o2">
             <#if group.O2?has_content>
                     <option value="${group.O2!" "}" selected>${group.O2!" "}</option>
@@ -547,6 +547,12 @@
     <footer class="footer">
       <div><label>Document Status:</label><input type="text"  id="status" value="${ramsOutputTitle.statusId}"/></div>
     </footer>
+    <button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
+<#if approval?has_content>
+<button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+</#if>
+    <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
+
     <#if approval?has_content>
  <form id="actionForm"
       method="post"
@@ -630,11 +636,6 @@
   </#list>
     </#if>
 </div>
-<button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
-<#if approval?has_content>
-<button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
-</#if>
-    <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
 
 </div>
 <div id="loadingOverlay" class="loading-overlay">
