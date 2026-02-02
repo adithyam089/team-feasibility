@@ -108,7 +108,7 @@ under the License.
     <td width="6%" align="right">${uiLabelMap.ProductWeight}</td>
     <td width="6%" align="right">${uiLabelMap.FormFieldTitle_cost}</td>
     <td width="10%" align="right">${uiLabelMap.CommonTotalCost}</td>
-    <td width="15%" align="center">Request (If Stock = 0)</td>
+    <td width="15%" align="center">Requirement (If Stock = 0)</td>
   </tr>
 
   <#if productsData?has_content>
@@ -225,7 +225,6 @@ document.getElementById("stockRequestForm").onsubmit = function () {
         return false;
       }
 
-      // Build one object per product
       dataList.push(productId + ":" + qty);
     }
   }
@@ -235,11 +234,10 @@ document.getElementById("stockRequestForm").onsubmit = function () {
     return false;
   }
 
-  // Join all into ONE STRING (single variable)
-  // Example: GZ-BASKET:4,GZ-1000:5,GZ-1001:6
+
   document.getElementById("requestData").value = dataList.join(",");
   
-  return true; // allow form submit
+  return true; 
 };
 </script>
 

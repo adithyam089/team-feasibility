@@ -324,7 +324,6 @@ under the License.
         <menu-item name="changeStatusToPrinted" title="${uiLabelMap.ManufacturingConfirmProductionRun}">
             <condition>
                  <or>
-                   <if-compare field="productionRun.currentStatusId" operator="equals" value="PRUN_CREATED"/>
                    <if-compare field="productionRun.currentStatusId" operator="equals" value="PRUN_SCHEDULED"/>
                  </or>
             </condition>
@@ -373,7 +372,6 @@ under the License.
             <condition>
                  <or>
                    <if-compare field="productionRun.currentStatusId" operator="equals" value="PRUN_CREATED"/>
-                   <if-compare field="productionRun.currentStatusId" operator="equals" value="PRUN_SCHEDULED"/>
                  </or>
             </condition>
             <link target="scheduleProductionRun">
@@ -396,7 +394,7 @@ under the License.
                  <parameter param-name="productionRunId" from-field="productionRunId"/>
             </link>
         </menu-item>
-        <menu-item name="jobCard" title="Open Job Card">
+        <menu-item name="jobCard" title="Open Progress Card">
             <link target="productionCard" >
                  <parameter param-name="workEffort" from-field="productionRunId"/>
             </link>

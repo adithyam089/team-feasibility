@@ -654,7 +654,7 @@
             </condition>
             <link target="ChangeRegister"/>
         </menu-item>        
-        <menu-item name="enggChangeNote" title="Engineering Change Note" >
+        <menu-item name="enggChangeNote" title=" Change request form" >
             <condition>
                  <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
