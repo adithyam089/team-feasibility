@@ -507,4 +507,61 @@ under the License.
     <attribute name="monthlyQohList" type="List" mode="OUT" optional="true"/>
 </service>
 
+
+<service name="FetchInvoiceWithPayments"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InvoicePaymentServices.groovy"
+         invoke="fetchInvoiceWithPayments">
+
+    <description>
+        Fetch Invoice details with applied Payment information
+    </description>
+
+    <attribute name="invoicePaymentList" type="List" mode="OUT" optional="true"/>
+</service>
+<service name="FetchInvoiceWithPayments1"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InvoicePaymentServices1.groovy"
+         invoke="fetchInvoiceWithPayments1">
+
+    <description>
+        Fetch Invoice details with applied Payment information
+    </description>
+
+    <attribute name="invoicePaymentList" type="List" mode="OUT" optional="true"/>
+</service>
+<service name="FetchInvoiceWithPayments2"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InvoicePaymentServices2.groovy"
+         invoke="fetchInvoiceWithPayments2">
+
+    <description>
+        Fetch Invoice details with applied Payment information
+    </description>
+
+    <attribute name="invoicePaymentList" type="List" mode="OUT" optional="true"/>
+</service>
+<service name="FetchInvoiceWithPayments3"
+         engine="groovy"
+         auth="false"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/InvoicePaymentServices3.groovy"
+         invoke="fetchInvoiceWithPayments3">
+
+    <description>
+        Fetch Invoice details with applied Payment information
+    </description>
+
+    <attribute name="invoicePaymentList" type="List" mode="OUT" optional="true"/>
+</service>
 </services>

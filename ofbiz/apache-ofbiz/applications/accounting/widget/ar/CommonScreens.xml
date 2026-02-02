@@ -74,6 +74,9 @@ under the License.
                                 <script location="component://accounting/groovyScripts/invoice/InvoiceReport.groovy"/>
                             </actions>
                             <widgets>
+                                <platform-specific>
+                                    <html><html-template multi-block="true" location="component://accounting/template/ar/invoice/PaymentDashboard1.ftl"/></html>
+                                </platform-specific>
                                 <include-screen name="ArPastDueInvoices"/>
                                 <include-screen name="ArInvoicesDueSoon"/>
                             </widgets>
