@@ -719,6 +719,8 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="preparedBy" type="name"></field>
         <field name="reviewBy" type="name"></field>
         <field name="approveBy" type="name"></field>
@@ -770,6 +772,8 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
         <field name="status" type="very-long" />
         <field name="scheduleDate" type="date" />

@@ -119,7 +119,7 @@ input[type="text"]{
 }
 
 /* Editable Header */
-.header-edit {
+th .header-edit {
     background: transparent;
     color: white;
     border: none;

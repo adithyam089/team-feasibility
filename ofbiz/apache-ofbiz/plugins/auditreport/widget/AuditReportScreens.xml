@@ -1036,6 +1036,7 @@
         <section>
             <actions>
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditMange.js" global="true"/>
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"/>
                 <set field="titleProperty" value="create Configuration Management Audit CheckList"/>  
                  <set field="tabButtonItem" value="audit"/>
             </actions>
@@ -1056,6 +1057,7 @@
                 <set field="titleProperty" value="create Turtle Doc"/>  
                  <set field="tabButtonItem" value="audit"/>
                  <set field="docId" from-field="parameters.docId"/>
+                 <script location="component://AuditReport/groovyScripts/Audit/As9100/Audit/AuditSchedule.groovy"/>
                 <entity-one entity-name="InternalAuditScheduleHeader" value-field="auditSchedule"/>
                 <get-related value-field="auditSchedule" relation-name="InternalAuditScheduleNotes" list="auditScheduleNotes"/>
             </actions>
@@ -1137,6 +1139,7 @@
             <actions>
                 <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/auditPlan.js" global="true"/>
                 <set field="titleProperty" value="create Audit Plan"/>  
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"/>
                  <set field="tabButtonItem" value=""/>
             </actions>
             <widgets>

@@ -224,7 +224,7 @@ under the License.
           package-name="org.apache.ofbiz.security.securitygroup"
           title="Security Component - Protected View">
       <description>Defines views protected from data leakage</description>
-      <field name="groupId" type="id"></field>
+      <field name="groupId" type="id-long"></field>
       <field name="viewNameId" type="id-long"><description>name of view to protect from data theft</description></field>
       <field name="maxHits" type="numeric"><description>number of hits before tarpitting a login for a view</description></field>
       <field name="maxHitsDuration" type="numeric"><description>period of time associated with maxHits (in seconds)</description></field>

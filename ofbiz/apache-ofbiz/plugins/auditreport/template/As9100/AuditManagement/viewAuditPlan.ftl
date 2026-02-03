@@ -195,7 +195,14 @@ td .cell-editable:focus {
     top: 0;
     z-index: 2;
 }
-
+.top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
 
 <#function safeDate list index field>
@@ -204,7 +211,10 @@ td .cell-editable:focus {
     </#if>
     <#return "">
 </#function>
-
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="AuditPlanSearch"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="app-container">
     <header class="app-header" >
       <h1 style="color:white">Internal Audit Plan</h1>
@@ -214,7 +224,9 @@ td .cell-editable:focus {
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div>        
+          <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div> 
+           <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>        
+       
         </div>
       </section>
       <section class="card">
@@ -225,10 +237,11 @@ td .cell-editable:focus {
         <tr>
             <th rowspan="2">S.NO</th>
             <th rowspan="2">Department</th>
+            <th rowspan="2"></th>
             <th colspan="12">YEAR - ${year}</th>
         </tr>
         <tr>
-            <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
+            <#list months as m>
                 <th>${m}</th>
             </#list>
         </tr>
@@ -240,23 +253,22 @@ td .cell-editable:focus {
     <tr>
         <td rowspan="2">${dept_index + 1}</td>
         <td rowspan="2" class="dept">${dept.departmentName!}</td>
-
-        <#list 0..11 as i>
+        <td rowspan="1">Planned Date</td>
+        <#list dept.planned as test>
             <td>
-                <#if dept.planned?? && (dept.planned?size > i)>
-                    ${dept.planned[i].plannedDate!""}
-                </#if>
+                    
+                    ${test.plannedDate!""}
             </td>
         </#list>
     </tr>
 
     <!-- ================= ACTUAL ROW ================= -->
     <tr>
-        <#list 0..11 as i>
+    <td rowspan="1">Actual Date</td>
+     <#list dept.actual as test>
             <td>
-                <#if dept.actual?? && (dept.actual?size > i)>
-                    ${dept.actual[i].actualDate!""}
-                </#if>
+               
+                    ${test.actualDate!""}
             </td>
         </#list>
     </tr>
@@ -274,10 +286,11 @@ td .cell-editable:focus {
         <tr>
             <th rowspan="2">S.NO</th>
             <th rowspan="2">Department</th>
+            <th rowspan="2"></th>
             <th colspan="12">YEAR - ${year}</th>
         </tr>
         <tr>
-            <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
+            <#list months as m>
                 <th>${m}</th>
             </#list>
         </tr>
@@ -287,27 +300,33 @@ td .cell-editable:focus {
         <tr>
             <td rowspan="2">${dept_index + 1}</td>
             <td rowspan="2">${dept.departmentName!}</td>
-
-            <#list 0..11 as i>
+            <td rowspan="1">Planned Date</td>
+            <#list dept.planned as test>
                 <td>
+                <input <#if test?has_content>value="${test.planId!" "}"</#if> style="display:none"/>
                    <input type="date"
                    class="table-input"
-                   name="planned_${dept_index}_${i}"
-                   <#if dept.planned[i]?has_content>value="${dept.planned[i].plannedDate!" "}"</#if>>
+                   name="planned_${dept_index}"
+                   <#if test?has_content>value="${test.plannedDate!" "}"</#if>>
                 </td>
             </#list>
         </tr>
 
         <tr>
-            <#list 0..11 as i>
-                <td>
-                    <input type="date"
+    <td rowspan="1">Actual Date</td>
+    <#list dept.planned as plan>
+        <#assign actual = dept.actual[plan_index]!>
+        <td>
+            <input type="date"
                    class="table-input"
-                   name="actual_${dept_index}_${i}"
-                   <#if dept.actual[i]?has_content>value="${dept.actual[i].actualDate!" "}"</#if>>
-                </td>
-            </#list>
-        </tr>
+                   name="actual_${dept_index}"
+                   <#if !plan.plannedDate?has_content>disabled</#if>
+                   <#if actual.actualDate?has_content>
+                       value="${actual.actualDate}"
+                   </#if>>
+        </td>
+    </#list>
+</tr>
     </#list>
     </tbody>
     </table>
@@ -318,12 +337,35 @@ td .cell-editable:focus {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-          <div class="form-group"><label>Prepared By:</label><input type="text" value=${preparedBy} id="prepare" ></div>
-          <div class="form-group"><label>Review By:</label><input type="text" value=${reviewBy}  id="review"></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" value=${approveBy} id="approve"></div>          
+          <div class="form-group"><label>Prepared By:</label><input type="text" value="${docuData.preparedBy!""}" id="prepare"/> </div>
+          <div class="form-group"><label>Approve By</label><input type="text" value="${docuData.approveBy!""}" id="approve"/></div>          
         </div>
       </section>
 
+    <#if approval?has_content>
+    <section class="card">
+ <form id="actionForm"
+      method="post"
+      action="ViewAuditPlan">
+  <input type="hidden" name="flowId" value="${approval.genId}" />  
+  <input type="hidden" name="docId" value="${docId}" />
+  <input type="hidden" name="printdoc" value="done" />
+  <input type="hidden" name="approved" id="approvedFlag" />
+
+  <div class="grid">
+    <div class="form-group">
+      <label>Remarks</label>
+      <input type="text" name="remarks" required />
+    </div> 
+  </div>
+</form>
+
+      <button type="button" id="approveBtn">Approve</button>
+
+    
+      <button type="button" id="rejectBtn">Reject</button>
+       </section>
+</#if>
         <button id="printBtn"><a style="color:white; font-size:1.2rem;"  href="AuditPlanReport?docId=${docId}">Print Document</a></button>
         <button id="EditBtn"><a style="color:white; font-size:1.2rem;" >Edit</a></button>
         <button id="saveBtn" style="display:none"><a style="color:white; font-size:1.2rem;" >Save</a></button>
@@ -332,6 +374,18 @@ td .cell-editable:focus {
 
 
 <script>
+ document.getElementById("approveBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "ti";
+    console.log("work here")
+        
+        document.getElementById("actionForm").submit();
+
+    });
+
+    document.getElementById("rejectBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "re"; // reject
+        document.getElementById("actionForm").submit();
+    });
 document.addEventListener("DOMContentLoaded", () => {
     let editMode = false;
     const editBtn = document.getElementById("EditBtn");
@@ -380,7 +434,6 @@ document.addEventListener("DOMContentLoaded", () => {
         result.document = {
             docId: document.getElementById("formateId")?.value || "",
             prepare: document.getElementById("prepare")?.value || "",
-            review: document.getElementById("review")?.value || "",
             approve: document.getElementById("approve")?.value || ""
         };
 
@@ -415,24 +468,51 @@ document.addEventListener("DOMContentLoaded", () => {
             const months = [];
 
         for (let m = 0; m < 12; m++) {
+    const plannedCellIndex = m + 2; // skip S.NO (0) + Department (1)
+    const actualCellIndex  = m + 1; // skip "Actual Date" label in first column of actual row
 
-            const plannedCellIndex = m + 2; // skip S.NO + Department
-            const actualCellIndex  = m;     // actual row starts from JAN
+    const plannedCell = planRow.cells[plannedCellIndex];
+    const actualCell  = actualRow.cells[actualCellIndex];
 
-            const plannedInput = planRow.cells[plannedCellIndex]?.querySelector("input");
-            const actualInput  = actualRow.cells[actualCellIndex]?.querySelector("input");
+    // Get planId and planned input safely
+    const plannedInputs = plannedCell?.querySelectorAll("input") || [];
+    const planIdInput = plannedInputs[0];
+    const plannedInput = plannedInputs[1];
 
-            months.push({
-                monthIndex: m,
-                planned: plannedInput?.value || "",
-                actual: actualInput?.value || ""
-            });
-        }
+    // Get actual input safely
+    const actualInput = actualCell?.querySelector("input");
 
-            result.departments.push({
-                department,
-                months
-            });
+    // Planned month number
+    let plannedmonthNo = null;
+    if (plannedInput?.value) {
+        const planneddate = new Date(plannedInput.value);
+        plannedmonthNo = planneddate.getMonth() + 1;
+         plannedYear   = planneddate.getFullYear();
+    }
+
+    // Actual month number
+    let actualmonthNo = null;
+    if (actualInput?.value) {
+        const actualdate = new Date(actualInput.value);
+        actualmonthNo = actualdate.getMonth() + 1;
+    }
+
+    months.push({
+        planId: planIdInput?.value || "",
+        monthIndex: m,
+        plannedYear:plannedYear,
+        planned: plannedInput?.value || "",
+        plannedmonthNo: plannedmonthNo,
+        actual: actualInput?.value || "",
+        actualmonthNo: actualmonthNo
+    });
+}
+
+result.departments.push({
+    department,
+    months
+});
+
         }
         console.log("Collected Data:", result);
         const payload = JSON.stringify({ auditPayload : result });
