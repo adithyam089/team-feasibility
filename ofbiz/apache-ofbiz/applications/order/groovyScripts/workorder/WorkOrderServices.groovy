@@ -60,11 +60,32 @@ def createWorkOrder() {
 
     // Create a non existing ID; if we have a productStoreId do it for the payToPartyId of that ProductStore
     // according to PartyAcctgPreferences, otherwise get from standard sequence.
+    if (!parameters.seriesComment) {
+        return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
+    }
 
-    suffixWO = delegator.getNextSeqId("WorkOrderHeader")
-      
-        
-    newEntity.workOrderId = "IEIPL/WON/25-26/" + suffixWO
+    String seriesComment = parameters.seriesComment
+    GenericValue numberSeries = from("NumberSeries")
+                .where(
+                        "seriesType", "WO",
+                        "seriesComment", seriesComment
+                )
+                .queryOne()
+
+    if (!numberSeries) {
+        return error("Number Series not configured for QUO - ${seriesComment}")
+    }
+
+    /* --------------------------------------------------
+     * BASE SERIES
+     * -------------------------------------------------- */
+    String baseSeries = numberSeries.series        // IY/QUO
+    String nsComment  = numberSeries.seriesComment // MS
+     if (nsComment != seriesComment) {
+        return error("Series Comment mismatch between Quote and NumberSeries")
+    }
+    nextSeq = delegator.getNextSeqId("WorkOrderHeader")
+    newEntity.workOrderId = baseSeries + "/" + nsComment + "/" + nextSeq
 
     // Finally create the record (should not exist already).
     newEntity.create()

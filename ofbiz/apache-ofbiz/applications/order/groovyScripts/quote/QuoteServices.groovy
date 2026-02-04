@@ -127,7 +127,26 @@ def createQuote() {
     // Create new entity and create all the fields.
     GenericValue newEntity = makeValue('Quote', parameters)
     newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
+    if (!parameters.seriesComment) {
+        return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
+    }
 
+    String seriesComment = parameters.seriesComment
+    GenericValue numberSeries = from("NumberSeries")
+                .where(
+                        "seriesType", "QUO",
+                        "seriesComment", seriesComment
+                )
+                .queryOne()
+
+    if (!numberSeries) {
+        return error("Number Series not configured for QUO - ${seriesComment}")
+    }
+    String baseSeries = numberSeries.series      
+    String nsComment  = numberSeries.seriesComment 
+     if (nsComment != seriesComment) {
+        return error("Series Comment mismatch between Quote and NumberSeries")
+    }
     // Create a non existing ID; if we have a productStoreId do it for the payToPartyId of that ProductStore
     // according to PartyAcctgPreferences, otherwise get from standard sequence.
     GenericValue productStore
@@ -137,13 +156,14 @@ def createQuote() {
     if (productStore?.payToPartyId) {
         Map serviceResult = run service: 'getNextQuoteId', with: [partyId: productStore.payToPartyId]
         if(parameters.quoteTypeId == "QUOTE_COMPARSION"){
-            newEntity.quoteId = "IEIPL/QCN/" + serviceResult.quoteId
+            nextSeq = serviceResult.quoteId
         }else{
-        newEntity.quoteId = "IEIPL/QTN/" + serviceResult.quoteId
+        nextSeq = serviceResult.quoteId
         }
     } else {
-        newEntity.quoteId = delegator.getNextSeqId("Quote")
+        nextSeq = delegator.getNextSeqId("Quote")
     }
+    newEntity.quoteId = baseSeries + "/" + nsComment + "/" + nextSeq
 
     // Finally create the record (should not exist already).
     newEntity.create()

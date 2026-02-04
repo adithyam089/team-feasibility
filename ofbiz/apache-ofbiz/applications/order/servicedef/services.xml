@@ -1759,5 +1759,29 @@ under the License.
         <auto-attributes include="pk" mode="IN" optional="false"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service>
+    <service name="createNumberSeries"
+         engine="groovy"
+         location="component://order/groovyScripts/NumberSeries/NumberSeriesServices.groovy"
+         invoke="createNumberSeries"
+         auth="true">
 
+        <attribute name="series" type="String" mode="IN" optional="false"/>
+        <attribute name="seriesType" type="String" mode="IN" optional="false"/>
+        <attribute name="seriesComment" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="getNumberSeriesList"
+            engine="groovy"
+            location="component://order/groovyScripts/NumberSeries/NumberSeriesServices.groovy"
+            invoke="getNumberSeriesList"
+            auth="true"/>
+    <service name="updateNumberSeries"
+            engine="groovy"
+            location="component://order/groovyScripts/NumberSeries/NumberSeriesServices.groovy"
+            invoke="updateNumberSeries"
+            auth="true">
+        <attribute name="genId" type="String" mode="IN" optional="false"/>
+        <attribute name="seriesType" type="String" mode="IN"/>
+        <attribute name="series" type="String" mode="IN"/>
+        <attribute name="seriesComment" type="String" mode="IN"/>
+    </service>
 </services>

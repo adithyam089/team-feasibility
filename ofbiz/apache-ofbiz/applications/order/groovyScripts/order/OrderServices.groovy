@@ -26,50 +26,81 @@ import java.sql.Timestamp
 
 /**
  * Service to get the next OrderId
- */
-def getNextOrderId() {
+ */def getNextOrderId() {
+
     GenericValue partyAcctgPreference
     GenericValue customMethod
     String customMethodName
 
-    partyAcctgPreference = from('PartyAcctgPreference').where(context).queryOne()
-    logInfo "In getNextOrderId partyId is [$parameters.partyId], partyAcctgPreference: $partyAcctgPreference"
+    /* --------------------------------------------------
+     * PARTY ACCOUNTING PREFERENCE
+     * -------------------------------------------------- */
+    partyAcctgPreference = from('PartyAcctgPreference')
+            .where(context)
+            .queryOne()
 
     if (partyAcctgPreference) {
         customMethod = partyAcctgPreference.getRelatedOne('OrderCustomMethod', true)
-    } else {
-        logWarning "Acctg preference not defined for partyId [$parameters.partyId]"
     }
 
     if (customMethod) {
         customMethodName = customMethod.customMethodName
-    } else if (partyAcctgPreference && partyAcctgPreference.oldOrderSequenceEnumId == 'ODRSQ_ENF_SEQ') {
+    } else if (partyAcctgPreference
+            && partyAcctgPreference.oldOrderSequenceEnumId == 'ODRSQ_ENF_SEQ') {
         customMethodName = 'orderSequence_enforced'
     }
 
-    String orderIdTemp
+    /* --------------------------------------------------
+     * GENERATE BASE SEQUENCE
+     * -------------------------------------------------- */
+    String orderSeq
+
     if (customMethodName) {
         parameters.partyAcctgPreference = partyAcctgPreference
         Map result = run service: customMethodName, with: parameters
-        orderIdTemp = result.orderId
+        orderSeq = result.orderId
     } else {
-        logInfo 'In getNextOrderId sequence by Standard'
-        // default to the default sequencing: ODRSQ_STANDARD
-        orderIdTemp = parameters.orderId ?: delegator.getNextSeqId('OrderHeader')
+        orderSeq = delegator.getNextSeqIdLong("OrderHeader")
+                .toString()
+                .padLeft(5, '0')
     }
 
-    GenericValue productStore = null
-    if (parameters.productStoreId) {
-        productStore = from('ProductStore').where(context).queryOne()
+    /* --------------------------------------------------
+     * DETERMINE SERIES TYPE
+     * -------------------------------------------------- */
+    String seriesType
+
+    if (parameters.orderTypeId == "SALES_ORDER") {
+        seriesType = "SO"
+    } else if (parameters.orderTypeId == "PURCHASE_ORDER") {
+        seriesType = "PO"
+    } else {
+        return error("Unsupported Order Type: ${parameters.orderTypeId}")
     }
 
-    // use orderIdTemp along with the orderIdPrefix to create the real ID
-    String orderId = ''
-    if (productStore) orderId += productStore.orderNumberPrefix ?: ""
-    if (partyAcctgPreference) orderId += partyAcctgPreference.orderIdPrefix ?: ""
-    orderId += orderIdTemp.toString()
+    /* --------------------------------------------------
+     * FETCH NUMBER SERIES
+     * -------------------------------------------------- */
+    GenericValue numberSeries = from("NumberSeries")
+            .where("seriesType", seriesType)
+            .queryFirst()
 
-    return success([orderId: orderId])
+    if (!numberSeries) {
+        return error("Number Series not configured for " + seriesType)
+    }
+
+    String seriesPrefix = numberSeries.series
+    // Example: IY/PO or IY/SO
+
+    /* --------------------------------------------------
+     * FINAL ORDER ID
+     * -------------------------------------------------- */
+    String orderId = seriesPrefix + "/" + orderSeq
+    // Example Output: IY/PO/10011
+
+    return success([
+            orderId: orderId
+    ])
 }
 
 /**

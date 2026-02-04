@@ -173,6 +173,16 @@ under the License.
         <field name="validThruDate" title="${uiLabelMap.CommonValidThruDate}" required-field="true"></field>
         <field name="quoteName" title="${uiLabelMap.OrderOrderQuoteName}"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
+        <field name="seriesComment" title="Series Category" required-field="true">
+            <drop-down allow-empty="false">
+                <option key="RM" description="RAW MATERIAL (RM)"/>
+                <option key="BO" description="BroughtOut ITEMS (BO)"/>
+                <option key="MS" description="MATERIAL STORES / CONSUMABLES (MS)"/>
+                <option key="ASSET" description="IYAPPAN ENGG INDUSTRIES / ASSET (ASSET)"/>
+                <option key="MW" description="MARKETING WANDFLUH (MW)"/>
+                <option key="SUB" description="SUBCONTRACT (SUB)"/>
+            </drop-down>
+        </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="ListQuoteRoles" target="updateQuoteRole" title="" type="list" list-name="quoteRoles"

@@ -3414,4 +3414,13 @@ under the License.
       <field name="supplierId" type="short-varchar"></field>
       <prim-key field="finalId"/>
     </entity>
+    <entity entity-name="NumberSeries"
+            package-name="org.apache.ofbiz.order.order"
+            title="Number Series Master">
+        <field name="genId" type="id"/>
+        <field name="series" type="long-varchar"/>
+        <field name="seriesType" type="long-varchar"/>
+        <field name="seriesComment" type="long-varchar"/>
+        <prim-key field="genId"/>
+    </entity>
 </entitymodel>

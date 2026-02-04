@@ -2278,10 +2278,33 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="ViewShipment"/>
     </request-map>      
+    <request-map uri="NumberSeries">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="NumberSeries"/>
+    </request-map>
 
+    <request-map uri="createNumberSeries">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createNumberSeries"/>
+        <response name="success" type="view" value="NumberSeries"/>
+        <response name="error" type="view" value="NumberSeries"/>
+    </request-map>
+    <request-map uri="viewNumberSeries">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="getNumberSeriesList"/>
+        <response name="success" type="view" value="NumberSeriesView"/>
+        <response name="error" type="view" value="NumberSeriesView"/>
+    </request-map>
+    <request-map uri="updateNumberSeries">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateNumberSeries"/>
+        <response name="success" type="view" value="NumberSeries"/>
+        <response name="error" type="view" value="NumberSeries"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
+    <view-map name="NumberSeries" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#NumberSeries"/>
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>
 
