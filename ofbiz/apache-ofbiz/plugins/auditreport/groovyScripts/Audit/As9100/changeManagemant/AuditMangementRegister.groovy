@@ -114,6 +114,7 @@ def createAuditPlan() {
     Map<String,Object> newApproval =[
         genId : delegator.getNextSeqId("DocumentApprovel"),
         docId:docId,
+        docType:"plan",
         statusId     : "Send Approval to MR",
         partyId:inputJson.document.senderApprover,
     ]

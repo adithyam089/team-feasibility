@@ -1232,7 +1232,8 @@
     <screen name="CreateAuditObservation">
         <section>
             <actions>
-                <set field="titleProperty" value="Create Audit Observation"/>  
+                <set field="titleProperty" value="Create Audit Observation"/> 
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"/>
                  <set field="tabButtonItem" value="audit"/>
             </actions>
             <widgets>

@@ -91,18 +91,19 @@ under the License.
   </fo:table-body>
 </fo:table>
     <fo:table table-layout="fixed" width="100%" font-size="15pt" margin-top="30pt" >
-      <fo:table-column column-width="25%"/>
-      <fo:table-column column-width="25%"/>
-      <fo:table-column column-width="25%"/>
-      <fo:table-column column-width="25%"/>
+ 
       <fo:table-body>
         <fo:table-row>
           <fo:table-cell>
             <fo:block text-align="left">Prepared By: ${ramsOutputTitle.prepared!""}</fo:block>
           </fo:table-cell>
+          <#if role?has_content>
           <fo:table-cell>
-            <fo:block text-align="right">HOD: ${ramsOutputTitle.hod!""}</fo:block>
-          </fo:table-cell>          
+            <#list role as data>
+                <fo:block text-align="right">${data.roleType!""}: ${data.userLogin!""}</fo:block>  
+            </#list>
+            </fo:table-cell>
+          </#if>    
         </fo:table-row>
       </fo:table-body>
   </fo:table>
