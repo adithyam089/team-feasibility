@@ -80,20 +80,17 @@
                             </fo:table-cell>
 
                             <fo:table-cell number-rows-spanned="2" border="1pt solid black">
-                                <fo:block>${dept.departmentName!}</fo:block>
+                                <fo:block wrap-option="wrap">${dept.departmentName!}</fo:block>
                             </fo:table-cell>
 
                             <#list 0..11 as i>
                                 <fo:table-cell border="1pt solid black">
                                     <fo:block text-align="center">
                                         <#if dept.planned?? && (dept.planned?size > i)>
-                <#if i == 0>
-                    <fo:inline font-weight="bold">P </fo:inline>
-                </#if>
-
-                <fo:inline>
-                    ${(dept.planned[i].plannedDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
-                </fo:inline>
+                                            <fo:inline font-weight="bold">P </fo:inline>
+                                            <fo:inline>
+                                                ${(dept.planned[i].plannedDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                                            </fo:inline>
                                         </#if>
                                     </fo:block>
                                 </fo:table-cell>
@@ -106,13 +103,10 @@
                                 <fo:table-cell border="1pt solid black">
                                     <fo:block text-align="center">
                                         <#if dept.actual?? && (dept.actual?size > i)>
-                <#if i == 0>
-                    <fo:inline font-weight="bold">A </fo:inline>
-                </#if>
-
-                <fo:inline>
-                    ${(dept.actual[i].actualDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
-                </fo:inline>
+                                            <fo:inline font-weight="bold">A </fo:inline>
+                                            <fo:inline>
+                                                ${(dept.actual[i].actualDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                                            </fo:inline>
                                         </#if>
                                     </fo:block>
                                 </fo:table-cell>
@@ -126,7 +120,7 @@
             <fo:block space-after="14pt"/>
 
             <!-- ================= LEGEND ================= -->
-            <fo:block>
+            <fo:block text-align="left" space-before="10pt">
                 PLAN : <fo:inline font-weight="bold">P</fo:inline>
                 <fo:leader leader-length="30pt"/>
                 ACTUAL : <fo:inline font-weight="bold">A</fo:inline>
@@ -136,26 +130,20 @@
 
             <!-- ================= SIGNATURE SECTION ================= -->
             <fo:table width="100%" table-layout="fixed">
-                <fo:table-column column-width="33%"/>
-                <fo:table-column column-width="33%"/>
-                <fo:table-column column-width="34%"/>
+    <fo:table-column column-width="50%"/>
+    <fo:table-column column-width="50%"/>
 
-                <fo:table-body>
-                    <fo:table-row>
-                        <fo:table-cell>
-                            <fo:block>Prepared By</fo:block>
-                            <fo:block margin-top="20pt">${preparedBy}</fo:block>
-                        </fo:table-cell>
+    <fo:table-body>
+        <fo:table-row>
+            <fo:table-cell>
+                <fo:block>Prepared By</fo:block>
+                <fo:block margin-top="18pt">admin</fo:block>
+            </fo:table-cell>
 
-                        <fo:table-cell text-align="center">
-                            <fo:block>Reviewed By</fo:block>
-                            <fo:block margin-top="20pt">${reviewBy}</fo:block>
-                        </fo:table-cell>
-
-                        <fo:table-cell text-align="right">
-                            <fo:block>Approved By</fo:block>
-                            <fo:block margin-top="20pt">${approveBy}</fo:block>
-                        </fo:table-cell>
-                    </fo:table-row>
-                </fo:table-body>
-            </fo:table>
+            <fo:table-cell text-align="right">
+                <fo:block>Approved By</fo:block>
+                <fo:block margin-top="18pt">MR</fo:block>
+            </fo:table-cell>
+        </fo:table-row>
+    </fo:table-body>
+</fo:table>

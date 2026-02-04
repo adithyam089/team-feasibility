@@ -364,7 +364,7 @@
         <display/>
     </field>
 
-    <field name="createdDate" title="Created Date">
+    <field name="createdStamp" title="Created Date">
         <display/>
     </field>
 
@@ -390,7 +390,7 @@
         <text/>
     </field>
 
-    <field name="createdDate" title="Created Date">
+    <field name="createdStamp" title="Created Date">
         <date-find type="date"/>
     </field>
 
@@ -520,7 +520,7 @@
                 <field-map field-name="entityName" value="AuditCheckList"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="AuditCheckList" default-field-type="display"/>
@@ -575,7 +575,7 @@
                 <field-map field-name="entityName" value="PhysicalAuditCheckHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="PhysicalAuditCheckHeader" default-field-type="display"/>
@@ -647,7 +647,7 @@
                 <field-map field-name="entityName" value="InternalAuditScheduleHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="InternalAuditScheduleHeader" default-field-type="display"/>
@@ -657,6 +657,7 @@
             </hyperlink>
         </field>
         <field name="iqaNo" title="IQA No"><display/></field>
+        <field name="statusId" title="Status"><display></display></field>
         <field name="preparedBy" ><display/></field>
         <field name="reviewBy" title="Reviewed By"><display/></field>
         <field name="approveBy" ><display/></field>
@@ -665,11 +666,13 @@
         <field name="doctype"><hidden /></field>
         <field name="status"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
+         
+        <field name="parentDocId"><hidden /></field>
          <sort-order>
             <field-group>
                 <sort-field name="docId"/>
                 <sort-field name="iqaNo"/>
-                
+                <sort-field name="statusId"/>
                 <sort-field name="preparedBy"/>
                 <sort-field name="reviewBy"/>
                 <sort-field name="approveBy"/>
@@ -692,6 +695,8 @@
         <field name="status"><hidden /></field>
         <field name="addtionalDetail"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
+        <field name="statusId"><hidden /></field>
+        <field name="parentDocId"><hidden /></field>
         <sort-order>
             <field-group>
                 <sort-field name="docId"/>
@@ -713,7 +718,7 @@
                 <field-map field-name="entityName" value="InternalAuditObservationHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="InternalAuditObservationHeader" default-field-type="display"/>
@@ -769,7 +774,7 @@
                 <field-map field-name="entityName" value="InternalAuditHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="InternalAuditHeader" default-field-type="display"/>
@@ -778,6 +783,8 @@
                 <parameter param-name="docId" from-field="docId"/>
             </hyperlink>
         </field>
+        <field name="statusId" title="Status"><display/></field>
+        <field name="parentDocId"><hidden /></field>
         <field name="reviewBy" title="REVIEWED BY"><display/></field>
         <field name="preparedBy" title="PREPARED BY"><display/></field>
         <field name="approveBy" title="APPROVED BY" ><display/></field>
@@ -794,6 +801,8 @@
         <field name="preparedBy"><hidden /></field>
         <field name="approveBy"><hidden /></field>
         <field name="reviewBy"><hidden /></field>
+        <field name="statusId"><hidden /></field>
+        <field name="parentDocId"><hidden /></field>
         </form>
     <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
@@ -830,7 +839,7 @@
                 <field-map field-name="entityName" value="SkillMatricHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="SkillMatricHeader" default-field-type="display"/>
@@ -839,6 +848,7 @@
                 <parameter param-name="skillDocId" from-field="skillDocId"/>
             </hyperlink>
         </field>
+        
         <field name="department" ><display/></field>
         <field name="everyQuarter" title="Assessment Period"><display/></field>
         <field name="preparedBy" ><display/></field>
@@ -943,7 +953,7 @@
                 <field-map field-name="entityName" value="MRM_HEADER"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdDate"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="MRM_HEADER" default-field-type="display"/>

@@ -166,7 +166,13 @@ logInfo("month ${sortedMonthNames}")
 context.months=sortedMonthNames
 context.docuData=from('InternalAuditHeader').where("docId",docId).queryFirst()
 logInfo("intrnal" + context.docuData)
-
+remarksCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
+        ], EntityOperator.AND)
+        context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
+        logInfo("intrnal" + context.remark)
         context.departments = departments
         context.docId = docId
         return ["departments": departments, "docId": docId]

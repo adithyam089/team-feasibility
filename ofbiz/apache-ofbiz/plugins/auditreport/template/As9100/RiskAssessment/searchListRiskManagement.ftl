@@ -392,6 +392,7 @@
     <th rowspan="2">Responsibility</th>
     <th rowspan="2">Target date</th>
     <th rowspan="2">Prepared By</th>
+    <th rowspan="2">Remarks</th>
     <th rowspan="2">Status</th>
     <th rowspan="2"></th>
   </tr>
@@ -428,7 +429,8 @@
             <td><div >${(group.riskData.targetDate?string('yyyy-MM-dd'))!" "}</div></td>
             <td><div >${group.riskheader.prepared!" "}</div></td>
             <td><div >${group.riskheader.statusId!" "}</div></td>
-            <td><div ><a style="color:white;font-size:1.2rem;" href="viewriskManagement?printdoc=done&docId=${group.riskheader.docId}"><button id="printBtn">Open</button></a> 
+             <td><div >${group.riskheader.stuatsDoc!" "}</div></td>
+            <td><div ><a style="color:white;font-size:1.2rem;" href="viewriskManagement?printdoc=done&docId=${group.riskheader.docId}"><button id="printBtn">View</button></a> 
 </div></td>
         </tr>
         <#assign s=s+1>
