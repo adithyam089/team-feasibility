@@ -582,26 +582,6 @@ public class TaxAuthorityServices {
                     BigDecimal baseSubtotal = price.multiply(itemQuantity);
                     BigDecimal baseTaxAmount = (baseSubtotal.multiply(taxRate)).divide(PERCENT_SCALE,
                             TAX_SCALE, TAX_ROUNDING);
-
-                    // tax is not already in price so we want to add it in, but this is a VAT
-                    // situation so adjust to make it as accurate as possible
-
-                    // for VAT taxes if the calculated total item price plus calculated taxes is
-                    // different from what would be
-                    // expected based on the original entered price with taxes (if the price was
-                    // entered this way), then create
-                    // an adjustment that corrects for the difference, and this correction will be
-                    // effectively subtracted from the
-                    // price and not from the tax (the tax is meant to be calculated based on Tax
-                    // Authority rules and so should
-                    // not be shorted)
-
-                    // TODO (don't think this is needed, but just to keep it in mind): get this to
-                    // work with multiple VAT tax authorities instead of just one (right now will
-                    // get incorrect totals if there are multiple taxes included in the price)
-                    // TODO add constraint to ProductPrice lookup by any productStoreGroupId
-                    // associated with the current productStore
-
                     BigDecimal enteredTotalPriceWithTax = priceWithTax.multiply(itemQuantity);
                     BigDecimal calcedTotalPriceWithTax = (baseSubtotal).add(baseTaxAmount);
                     if (!enteredTotalPriceWithTax.equals(calcedTotalPriceWithTax)) {

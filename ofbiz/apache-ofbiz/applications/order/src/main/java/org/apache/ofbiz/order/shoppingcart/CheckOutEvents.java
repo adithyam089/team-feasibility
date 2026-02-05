@@ -942,7 +942,6 @@ public class CheckOutEvents {
             Debug.logInfo("Changing mode from->to: " + mode + "->payment", MODULE);
             mode = "payment";
         }
-
         if ("payment".equals(mode)) {
             Map<String, Object> callResult = ServiceUtil.returnSuccess();
             List<String> errorMessages = new ArrayList<>();
