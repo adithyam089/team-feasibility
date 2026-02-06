@@ -92,24 +92,9 @@ under the License.
               <tr>
                 <td align="right">
                   <div style="font-size: xx-small;">
-                    <b><i>${uiLabelMap.OrderAdjustment}</i>:</b> <b></b>&nbsp;
-                  
-
-                    <#if "SALES_TAX" == orderItemAdjustment.orderAdjustmentTypeId>
-                      <#if orderItemAdjustment.primaryGeoId?has_content>
-                        <#assign primaryGeo = orderItemAdjustment.getRelatedOne("PrimaryGeo", true)/>
-                        <#if primaryGeo.geoName?has_content>
-                            <b>Goods And Serive Tax:</b> ${primaryGeo.geoName} [${primaryGeo.abbreviation!}]
-                        </#if>
-                        <#if orderItemAdjustment.secondaryGeoId?has_content>
-                          <#assign secondaryGeo = orderItemAdjustment.getRelatedOne("SecondaryGeo", true)/>
-                          (<b>in:</b> ${secondaryGeo.geoName} [${secondaryGeo.abbreviation!}])
-                        </#if>
-                      </#if>
+                      <#if orderItemAdjustment.orderAdjustmentTypeId??><b>Tax:</b> ${orderItemAdjustment.orderAdjustmentTypeId}%</#if>
                       <#if orderItemAdjustment.sourcePercentage??><b>${uiLabelMap.OrderRate}:</b> ${orderItemAdjustment.sourcePercentage}%</#if>
-                      <#if orderItemAdjustment.customerReferenceId?has_content><b>${uiLabelMap.OrderCustomerTaxId}:</b> ${orderItemAdjustment.customerReferenceId}</#if>
-                      <#if orderItemAdjustment.exemptAmount??><b>${uiLabelMap.OrderExemptAmount}:</b> ${orderItemAdjustment.exemptAmount}</#if>
-                    </#if>
+                   
                   </div>
                 </td>
                 <td>&nbsp;</td>
@@ -148,10 +133,10 @@ under the License.
             <td align="right" colspan="4"><div><b>${uiLabelMap.FacilityShippingAndHandling}</b></div></td>
             <td align="right" nowrap="nowrap"><div><#if orderShippingTotal??><@ofbizCurrency amount=orderShippingTotal isoCode=currencyUomId/></#if></div></td>
           </tr>
-          <tr>
+          <#--  <tr>
             <td align="right" colspan="4"><div><b>GST</b></div></td>
             <td align="right" nowrap="nowrap"><div><#if orderTaxTotal??><@ofbizCurrency amount=orderTaxTotal isoCode=currencyUomId/></#if></div></td>
-          </tr>
+          </tr>  -->
 
           <tr><td colspan=2></td><td colspan="8"><hr /></td></tr>
           <tr>

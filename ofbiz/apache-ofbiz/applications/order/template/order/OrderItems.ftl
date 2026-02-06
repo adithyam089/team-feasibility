@@ -32,6 +32,7 @@ under the License.
                     <td width="33%">${uiLabelMap.CommonStatus}</td>
                     <td width="5%">${uiLabelMap.OrderQuantity}</td>
                     <td width="10%" align="right">${uiLabelMap.OrderUnitList}</td>
+                    <td width="10%" align="right">Item Total Price</td>
                     <td width="10%" align="right">${uiLabelMap.OrderAdjustments}</td>
                     <td width="10%" align="right">${uiLabelMap.OrderSubTotal}</td>
                     <td width="2%">&nbsp;</td>
@@ -322,6 +323,9 @@ under the License.
                                     / <@ofbizCurrency amount=orderItem.unitListPrice isoCode=currencyUomId/>
                                 </td>
                                 <td align="right" valign="top" nowrap="nowrap">
+                                    <@ofbizCurrency amount=orderItem.unitPrice * orderItem.quantity isoCode=currencyUomId/>
+                                </td>
+                                <td align="right" valign="top" nowrap="nowrap">
                                     <@ofbizCurrency amount=Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false) isoCode=currencyUomId/>
                                 </td>
                                 <td align="right" valign="top" nowrap="nowrap">
@@ -425,18 +429,12 @@ under the License.
                         <#assign orderItemAdjustments = Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentList(orderItem, orderAdjustments)>
                         <#if orderItemAdjustments?? && orderItemAdjustments?has_content>
                             <#list orderItemAdjustments as orderItemAdjustment>
-                                <#assign adjustmentType = orderItemAdjustment.getRelatedOne("OrderAdjustmentType", true)>
+                                
                                 <tr<#if "1" == itemClass> class="alternate-row"</#if>>
                                     <td align="right" colspan="2">
-                                        <span class="label">${uiLabelMap.OrderAdjustment}</span>&nbsp;${adjustmentType.get("description",locale)}
-                                        ${StringUtil.wrapString(orderItemAdjustment.get("description",locale)!)}
-                                        <#if orderItemAdjustment.comments?has_content>
-                                            (${orderItemAdjustment.comments?default("")})
-                                        </#if>
-                                        <#if orderItemAdjustment.productPromoId?has_content>
-                                            <a href="<@ofbizUrl controlPath="/catalog/control">EditProductPromo?productPromoId=${orderItemAdjustment.productPromoId}</@ofbizUrl>"
-                                                >${orderItemAdjustment.getRelatedOne("ProductPromo", false).getString("promoName")}</a>
-                                        </#if>
+                                        <span class="label">Tax:</span>&nbsp;
+                                        ${StringUtil.wrapString(orderItemAdjustment.get("comments",locale)!)}
+                                        
                                         <#if "SALES_TAX" == orderItemAdjustment.orderAdjustmentTypeId>
                                             <#if orderItemAdjustment.primaryGeoId?has_content>
                                                 <#assign primaryGeo = orderItemAdjustment.getRelatedOne("PrimaryGeo", true)/>
@@ -459,7 +457,7 @@ under the License.
                                             </#if>
                                         </#if>
                                     </td>
-                                    <td>&nbsp;</td>
+                                    <td>${orderItemAdjustment.sourcePercentage?default("")}%</td>
                                     <td>&nbsp;</td>
                                     <td align="right">
                                         <#if orderItemAdjustment.amountAlreadyIncluded?has_content>
@@ -721,14 +719,14 @@ under the License.
                 </#if>
                 <tr><td colspan="7"><hr /></td></tr>
                 <#list orderHeaderAdjustments as orderHeaderAdjustment>
-                    <#assign adjustmentType = orderHeaderAdjustment.getRelatedOne("OrderAdjustmentType", false)>
+                    
                     <#assign adjustmentAmount = Static["org.apache.ofbiz.order.order.OrderReadHelper"].calcOrderAdjustment(orderHeaderAdjustment, orderSubTotal)>
                     <#if adjustmentAmount != 0>
                         <tr>
                             <td align="right" colspan="5">
                                 <#if orderHeaderAdjustment.comments?has_content>${orderHeaderAdjustment.comments} - </#if>
                                 <#if orderHeaderAdjustment.description?has_content>${orderHeaderAdjustment.description} - </#if>
-                                <span class="label">${adjustmentType.get("description", locale)}</span>
+                                <#--  <span class="label">${adjustmentType.get("comments", locale)}</span>  -->
                             </td>
                             <td align="right" nowrap="nowrap">
                                 <@ofbizCurrency amount=adjustmentAmount isoCode=currencyUomId/>

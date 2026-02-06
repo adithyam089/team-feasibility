@@ -121,7 +121,7 @@ under the License.
                 <platform-specific>
                     <html>
                         <html-template
-                            location="component://order/template/order/NumberSeries/NumberSeries.ftl"/>
+                            location="component://order/template/NumberSeries/NumberSeries.ftl"/>
                     </html>
                 </platform-specific>
             </widgets>

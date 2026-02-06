@@ -18,6 +18,7 @@
  *******************************************************************************/
 package org.apache.ofbiz.accounting.tax;
 
+import java.util.ArrayList;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
@@ -175,6 +176,8 @@ public class TaxAuthorityServices {
         List<BigDecimal> itemPriceList = UtilGenerics.cast(context.get("itemPriceList"));
         List<BigDecimal> itemQuantityList = UtilGenerics.cast(context.get("itemQuantityList"));
         List<BigDecimal> itemShippingList = UtilGenerics.cast(context.get("itemShippingList"));
+        List<String> gstTypeList = UtilGenerics.cast(context.get("gstTypeList"));
+        List<BigDecimal> gstPercentList = UtilGenerics.cast(context.get("gstPercentList"));
         BigDecimal orderShippingAmount = (BigDecimal) context.get("orderShippingAmount");
         BigDecimal orderPromotionsAmount = (BigDecimal) context.get("orderPromotionsAmount");
         GenericValue shippingAddress = (GenericValue) context.get("shippingAddress");
@@ -255,11 +258,13 @@ public class TaxAuthorityServices {
             BigDecimal itemPrice = itemPriceList.get(i);
             BigDecimal itemQuantity = itemQuantityList != null ? itemQuantityList.get(i) : null;
             BigDecimal shippingAmount = itemShippingList != null ? itemShippingList.get(i) : null;
-
+            BigDecimal taxPercentage = gstPercentList.get(i);
+            String taxType = gstTypeList.get(i);
             totalPrice = totalPrice.add(itemAmount);
 
-            List<GenericValue> taxList = getTaxAdjustments(delegator, product, productStore, payToPartyId,
-                    billToPartyId, taxAuthoritySet, itemPrice, itemQuantity, itemAmount, shippingAmount, ZERO_BASE);
+            List<GenericValue> taxList = getTaxCustomAdjustments(delegator, product, productStore, payToPartyId,
+                    billToPartyId, taxAuthoritySet, itemPrice, itemQuantity, itemAmount, shippingAmount, ZERO_BASE,
+                    null, taxPercentage, taxType);
 
             // this is an add and not an addAll because we want a List of Lists of
             // GenericValues, one List of Adjustments per item
@@ -625,6 +630,168 @@ public class TaxAuthorityServices {
         return adjustments;
     }
 
+
+    private static List<GenericValue> getTaxCustomAdjustments(Delegator delegator, GenericValue product,
+            GenericValue productStore,
+            String payToPartyId, String billToPartyId, Set<GenericValue> taxAuthoritySet,
+            BigDecimal itemPrice, BigDecimal itemQuantity, BigDecimal itemAmount,
+            BigDecimal shippingAmount, BigDecimal orderPromotionsAmount, BigDecimal weight,
+            BigDecimal taxpercentage, String taxType) {
+        Timestamp nowTimestamp = UtilDateTime.nowTimestamp();
+        List<GenericValue> adjustments = new LinkedList<>();
+        if (weight == null) {
+            weight = BigDecimal.ONE;
+        }
+
+        if (payToPartyId == null) {
+            if (productStore != null) {
+                payToPartyId = productStore.getString("payToPartyId");
+            }
+        }
+
+        try {
+            List<String> lookupList = new ArrayList<>();
+            if ("GST".equals(taxType)) {
+                lookupList.add("SGST");
+                lookupList.add("CGST");
+            } else {
+                lookupList.add("IGST");
+            }
+
+            if (lookupList.isEmpty()) {
+                Debug.logWarning("In TaxAuthority Product Rate no records were found for condition:", MODULE);
+                return adjustments;
+            }
+
+            // find the right entry(s) based on purchase amount
+            for (String taxAuthorityRateProduct : lookupList) {
+                BigDecimal taxRate = taxpercentage;
+                if ("CGST".equals(taxAuthorityRateProduct) || "SGST".equals(taxAuthorityRateProduct)) {
+                    taxRate = taxRate.divide(BigDecimal.valueOf(2), 6, RoundingMode.HALF_UP);
+                }
+                taxRate = taxRate.multiply(weight);
+                BigDecimal taxable = ZERO_BASE;
+
+                if (product != null && (product.get("taxable") == null || (product.get("taxable") != null && product
+                        .getBoolean("taxable")))) {
+                    taxable = taxable.add(itemAmount);
+                }
+                if (shippingAmount != null) {
+                    taxable = taxable.add(shippingAmount);
+                }
+                if (orderPromotionsAmount != null) {
+                    taxable = taxable.add(orderPromotionsAmount);
+                }
+
+                if (taxable.compareTo(BigDecimal.ZERO) == 0) {
+                    // this should make it less confusing if the taxable flag on the product is not
+                    // Y/true, and there is no shipping and such
+                    continue;
+                }
+
+                // taxRate is in percentage, so needs to be divided by 100
+                BigDecimal taxAmount = (taxable.multiply(taxRate)).divide(PERCENT_SCALE, TAX_SCALE,
+                        TAX_ROUNDING);
+
+                String taxAuthGeoId = null;
+                String taxAuthPartyId = null;
+
+                
+
+                GenericValue productPrice = null;
+                if (product != null) {
+                    // find a ProductPrice for the productId and taxAuth* values, and see if it has
+                    // a priceWithTax value
+                    productPrice = getProductCustomPrice(delegator, product, productStore);
+                    if (productPrice == null) {
+                        GenericValue virtualProduct = ProductWorker.getParentProduct(product.getString("productId"), delegator);
+                        if (virtualProduct != null) {
+                            productPrice = getProductCustomPrice(delegator, virtualProduct, productStore);
+                        }
+                    }
+                }
+                GenericValue taxAdjValue = delegator.makeValue("OrderAdjustment");
+                Debug.logInfo("tax Manount" + taxAmount, MODULE);
+                BigDecimal discountedSalesTax = BigDecimal.ZERO;
+                taxAdjValue.set("orderAdjustmentTypeId", taxAuthorityRateProduct);
+                taxAdjValue.set("amount", taxAmount);
+                taxAdjValue.set("sourcePercentage", taxRate);
+                // the primary Geo should be the main jurisdiction that the tax is for, and the
+                // secondary would just be to define a parent or wrapping jurisdiction of the
+                // primary);
+                
+                taxAdjValue.set("comments", taxAuthorityRateProduct);
+
+                // check to see if this party has a tax ID for this, and if the party is tax
+                // exempt in the primary (most-local) jurisdiction
+                if (UtilValidate.isNotEmpty(billToPartyId) && UtilValidate.isNotEmpty(taxAuthGeoId)) {
+                    // see if partyId is a member of any groups, if so honor their tax exemptions
+                    // look for PartyRelationship with partyRelationshipTypeId=GROUP_ROLLUP, the
+                    // partyIdTo is the group member, so the partyIdFrom is the groupPartyId
+                    Set<String> billToPartyIdSet = new HashSet<>();
+                    billToPartyIdSet.add(billToPartyId);
+                    List<GenericValue> partyRelationshipList = EntityQuery.use(delegator).from("PartyRelationship")
+                            .where("partyIdTo", billToPartyId, "partyRelationshipTypeId", "GROUP_ROLLUP")
+                            .cache().filterByDate().queryList();
+
+                    for (GenericValue partyRelationship : partyRelationshipList) {
+                        billToPartyIdSet.add(partyRelationship.getString("partyIdFrom"));
+                    }
+                    // handlePartyTaxExempt(taxAdjValue, billToPartyIdSet, taxAuthGeoId, taxAuthPartyId, taxAmount,
+                    //         nowTimestamp, delegator);
+                } else {
+                    Debug.logInfo("NOTE: A tax calculation was done without a billToPartyId or taxAuthGeoId, so no tax exemptions or tax IDs "
+                            + "considered; billToPartyId=[" + billToPartyId + "] taxAuthGeoId=[" + taxAuthGeoId + "]", MODULE);
+                }
+                if (discountedSalesTax.compareTo(BigDecimal.ZERO) < 0) {
+                    GenericValue taxAdjValueNegative = delegator.makeValue("OrderAdjustment");
+                    taxAdjValueNegative.setFields(taxAdjValue);
+                    taxAdjValueNegative.set("amountAlreadyIncluded", discountedSalesTax);
+                    adjustments.add(taxAdjValueNegative);
+                }
+                adjustments.add(taxAdjValue);
+
+                if (productPrice != null && itemQuantity != null
+                        && productPrice.getBigDecimal("priceWithTax") != null
+                        && !"Y".equals(productPrice.getString("taxInPrice"))) {
+                    BigDecimal priceWithTax = productPrice.getBigDecimal("priceWithTax");
+                    BigDecimal price = productPrice.getBigDecimal("price");
+                    BigDecimal baseSubtotal = price.multiply(itemQuantity);
+                    BigDecimal baseTaxAmount = (baseSubtotal.multiply(taxRate)).divide(PERCENT_SCALE,
+                            TAX_SCALE, TAX_ROUNDING);
+                    BigDecimal enteredTotalPriceWithTax = priceWithTax.multiply(itemQuantity);
+                    BigDecimal calcedTotalPriceWithTax = (baseSubtotal).add(baseTaxAmount);
+                    if (!enteredTotalPriceWithTax.equals(calcedTotalPriceWithTax)) {
+                        // if the calculated amount is higher than the entered amount we want the value
+                        // to be negative
+                        // to get it down to match the entered amount
+                        // so, subtract the calculated amount from the entered amount (ie: correction =
+                        // entered - calculated)
+                        BigDecimal correctionAmount = enteredTotalPriceWithTax.subtract(calcedTotalPriceWithTax);
+
+                        GenericValue correctionAdjValue = delegator.makeValue("OrderAdjustment");
+                        correctionAdjValue.set("amount", correctionAmount);
+                        // don't set this, causes a doubling of the tax rate because calling code adds
+                        // up all tax rates: correctionAdjValue.set("sourcePercentage", taxRate);
+                        correctionAdjValue.set("orderAdjustmentTypeId", "VAT_PRICE_CORRECT");
+                        // the primary Geo should be the main jurisdiction that the tax is for, and the
+                        // secondary would just be to define a parent or wrapping jurisdiction of the
+                        // primary
+                        correctionAdjValue.set("primaryGeoId", taxAuthGeoId);
+                        correctionAdjValue.set("comments", "tested");
+                        
+                        adjustments.add(correctionAdjValue);
+                    }
+                }
+            }
+        } catch (GenericEntityException e) {
+            Debug.logError(e, "Problems looking up tax rates", MODULE);
+            return new LinkedList<>();
+        }
+
+        return adjustments;
+    }
+
     /**
      * @param delegator
      * @param product
@@ -650,6 +817,23 @@ public class TaxAuthorityServices {
                     .where("productId", product.get("productId"),
                             "taxAuthPartyId", taxAuthPartyId,
                             "taxAuthGeoId", taxAuthGeoId,
+                            "productPricePurposeId", "PURCHASE")
+                    .orderBy("-fromDate").filterByDate().queryFirst();
+        }
+    }
+
+    private static GenericValue getProductCustomPrice(Delegator delegator, GenericValue product,
+            GenericValue productStore) throws GenericEntityException {
+        if (productStore != null && UtilValidate.isNotEmpty(productStore.getString("primaryStoreGroupId"))) {
+            return EntityQuery.use(delegator).from("ProductPrice")
+                    .where("productId", product.get("productId"),
+                            "productPricePurposeId", "PURCHASE",
+                            "productStoreGroupId", productStore.get("primaryStoreGroupId"))
+                    .orderBy("-fromDate").filterByDate().queryFirst();
+        } else {
+            // Purchase order case
+            return EntityQuery.use(delegator).from("ProductPrice")
+                    .where("productId", product.get("productId"),
                             "productPricePurposeId", "PURCHASE")
                     .orderBy("-fromDate").filterByDate().queryFirst();
         }

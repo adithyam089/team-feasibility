@@ -187,7 +187,7 @@ under the License.
                 <decorator-screen name="CommonOrderCheckoutDecorator">
                     <decorator-section name="body">
                         <platform-specific>
-                            <html><html-template location="component://order/template/entry/OptionSettings.ftl"/></html>
+                            <html><html-template location="component://order/template/entry/Taxsetting.ftl"/></html>
                         </platform-specific>
                     </decorator-section>
                 </decorator-screen>
