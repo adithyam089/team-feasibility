@@ -84,11 +84,10 @@ input[type="text"],
 input[type="datetime-local"],
 select {
     width: 100%;
-    padding: 6px 8px;              /* REDUCED SIZE */
+    padding: 9px 12px;
     border: 1px solid #cfd8dc;
     border-radius: 6px;
-    font-size: 12px;               /* SMALLER FONT */
-    height: 30px;                  /* FIXED HEIGHT */
+    font-size: 13px;
     background: #fafafa;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -107,13 +106,12 @@ select:focus {
 .flip-btn {
     background: #173387;
     color: #ffffff;
-    padding: 6px 14px;             /* MATCH INPUT HEIGHT */
-    height: 30px;
+    padding: 10px 22px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 12px;
+    font-size: 13px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -133,44 +131,30 @@ select:focus {
 }
 
 /* ===============================
-   TABLE ALIGNMENT FIX
+   Tables
 ================================ */
 .table {
     width: 100%;
-    table-layout: fixed;           /* IMPORTANT FIX */
     border-collapse: separate;
     border-spacing: 0;
     margin-top: 14px;
-    font-size: 12px;               /* SMALLER TEXT */
+    font-size: 13px;
     border-radius: 8px;
     overflow: hidden;
 }
-
-/* COLUMN WIDTH CONTROL */
-.table th:nth-child(1) { width: 6%; }
-.table th:nth-child(2) { width: 9%; }
-.table th:nth-child(3) { width: 8%; }
-.table th:nth-child(4) { width: 10%; }
-.table th:nth-child(5) { width: 11%; }
-.table th:nth-child(6) { width: 7%; }
-.table th:nth-child(7) { width: 14%; }
-.table th:nth-child(8) { width: 10%; }
-.table th:nth-child(9) { width: 8%; }
-.table th:nth-child(10){ width: 7%; }
 
 .table th {
     background: #173387;
     color: #ffffff;
     font-weight: 600;
-    padding: 9px;
+    padding: 10px;
     text-align: center;
     border-bottom: 1px solid #d6d9e4;
 }
 
 .table td {
-    padding: 6px 4px;              /* REDUCED */
+    padding: 9px;
     text-align: center;
-    vertical-align: middle;
     border-bottom: 1px solid #eceff5;
 }
 
@@ -182,47 +166,6 @@ select:focus {
     background: #eef4ff;
 }
 
-/* INPUTS INSIDE TABLE */
-.table input[type="text"],
-.table input[type="datetime-local"],
-.table select {
-    width: 95%;
-    padding: 4px 6px;
-    height: 28px;
-    font-size: 12px;
-    margin: 0 auto;
-    display: block;
-}
-
-/* ===============================
-   STATUS SELECT
-================================ */
-.status-select {
-    font-weight: 600;
-    border-radius: 6px;
-    font-size: 12px;
-    height: 28px;
-    padding: 3px 6px;
-}
-
-.status-select.pending {
-    background: #fff3cd;
-    color: #856404;
-    border: 1px solid #ffeeba;
-}
-
-.status-select.shipped {
-    background: #e3f2fd;
-    color: #0d47a1;
-    border: 1px solid #bbdefb;
-}
-
-.status-select.delivered {
-    background: #e8f5e9;
-    color: #1b5e20;
-    border: 1px solid #c8e6c9;
-}
-
 /* ===============================
    Messages
 ================================ */
@@ -231,7 +174,8 @@ select:focus {
     padding: 10px 14px;
     border-radius: 6px;
     margin-bottom: 14px;
-    font-size: 12px;
+    font-size: 13px;
+    animation: fadeIn 0.3s ease;
 }
 
 .success-msg {
@@ -245,44 +189,139 @@ select:focus {
     border: 1px solid #ffcdd2;
     color: #7f1d1d;
 }
-/* ===== TOOLTIP STYLE ===== */
-.field-tip {
-    position: relative;
+     /* ===== TABLE WRAPPER ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.field-tip:hover::after,
-.field-tip.active::after {
-    content: attr(data-tip);
-    position: absolute;
-    bottom: 105%;
-    left: 0;
-    background: #871717;
-    color: #fff;
-    padding: 5px 8px;
+/* ===== HEADER ===== */
+.table thead th {
+    background: #0f2b8f;
+    color: white;
+    padding: 12px 10px;
+    font-size: 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* ===== ROWS ===== */
+.table tbody tr {
+    border-bottom: 1px solid #eaeaea;
+    transition: all .2s ease;
+}
+
+.table tbody tr:hover {
+    background: #f6f9ff;
+}
+
+/* ===== CELLS ===== */
+.table td {
+    padding: 10px;
+}
+
+/* ===== INPUTS ===== */
+.table input[type="text"],
+.table input[type="datetime-local"],
+.table select {
+    width: 95%;
+    padding: 7px 8px;
+    border: 1px solid #ccd4e0;
     border-radius: 6px;
-    font-size: 11px;
-    white-space: nowrap;
-    z-index: 999;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background: #fdfdff;
+    transition: .2s;
 }
 
-.field-tip:hover::before,
-.field-tip.active::before {
-    content: "";
-    position: absolute;
-    bottom: 95%;
-    left: 10px;
-    border: 5px solid transparent;
-    border-top-color: #173387;
-}
-.back-btn {
-    background: #455a64 !important;
+/* Locked fields */
+.lock {
+    background: #eef2f8 !important;
+    border: 1px dashed #c3cfe2 !important;
+    color: #555;
 }
 
-.back-btn:hover {
-    background: #37474f !important;
+/* Editable focus */
+.editable:focus {
+    outline: none;
+    border-color: #0f2b8f;
+    box-shadow: 0 0 0 2px rgba(15,43,143,.15);
 }
 
+/* ===== SELECT ===== */
+.status-select {
+    cursor: pointer;
+}
+
+/* ===== BUTTONS ===== */
+.flip-btn {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.edit-btn {
+    background: #0f2b8f;
+}
+
+.save-btn {
+    background: #0a7b3e;
+}
+
+.flip-btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+/* Delete */
+.flip-btn[style*="d32f2f"] {
+    background: #d32f2f !important;
+}
+
+/* ===== NO DATA ===== */
+.error-msg {
+    padding: 12px;
+    background: #ffecec;
+    color: #c62828;
+    border-radius: 6px;
+    text-align: center;
+}
+  /* ===== STATUS COLORS ===== */
+
+/* Pending – Orange */
+.status-pending {
+    background: #fff4e5 !important;
+    border: 1px solid #ffb74d !important;
+    color: #e65100 !important;
+}
+
+/* Shipped – Blue */
+.status-shipped {
+    background: #e8f0ff !important;
+    border: 1px solid #5c9dff !important;
+    color: #0f2b8f !important;
+}
+
+/* Delivered – Green */
+.status-delivered {
+    background: #e9f8ee !important;
+    border: 1px solid #4caf50 !important;
+    color: #1b5e20 !important;
+}
+
+/* Disabled select should still show color */
+.status-select:disabled {
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+    
 </style>
 
 
@@ -483,56 +522,9 @@ select:focus {
 </div>
 
 <script>
-$(document).on('submit', '.goodsForm', function (e) {
-    e.preventDefault(); // 🔥 stop normal submit (NO white screen)
-
-    const $form = $(this);
-
-    // Prevent double submit
-    if ($form.data('submitting')) {
-        return;
-    }
-    $form.data('submitting', true);
-
-    console.log("Submitting goodsForm...");
-    console.log("Action:", $form.attr('action'));
-    console.log("Data:", $form.serialize());
-
-    $.ajax({
-        url: $form.attr('action'),
-        type: 'POST',
-        data: $form.serialize(),
-
-        success: function (response) {
-            console.log("Form submitted successfully", response);
-
-            $('#ajaxMessage').html(
-                '<div class="success-msg">Saved successfully!</div>'
-            );
-
-            // OPTIONAL: reset form after save
-            // $form[0].reset();
-        },
-
-        error: function (xhr, status, error) {
-            console.error("Error submitting form:", error);
-            console.error("Response:", xhr.responseText);
-
-            $('#ajaxMessage').html(
-                '<div class="error-msg">Error while saving</div>'
-            );
-        },
-
-        complete: function () {
-            // allow resubmission
-            $form.data('submitting', false);
-        }
-    });
-});
-
 $(document).ready(function () {
 
-    // ENTER EDIT MODE
+    // ================= EDIT MODE =================
     $('.edit-btn').on('click', function () {
         const $row = $(this).closest('.gs-row');
 
@@ -545,12 +537,18 @@ $(document).ready(function () {
         $row.attr('data-edit', 'true');
     });
 
-    // AJAX SAVE (NO WHITE SCREEN)
-    $('.goodsForm').on('submit', function (e) {
+    // ============== SINGLE AJAX SAVE ==============
+    $(document).on('submit', '.goodsForm', function (e) {
         e.preventDefault();
 
         const $form = $(this);
         const $row = $form.closest('.gs-row');
+
+        // Prevent double submit
+        if ($form.data('submitting')) {
+            return;
+        }
+        $form.data('submitting', true);
 
         $.ajax({
             url: $form.attr('action'),
@@ -558,8 +556,9 @@ $(document).ready(function () {
             data: $form.serialize(),
 
             success: function () {
+
                 $('#ajaxMessage').html(
-                    '<div class="success-msg">Updated successfully</div>'
+                    '<div class="success-msg">Saved successfully</div>'
                 );
 
                 // LOCK AGAIN
@@ -570,105 +569,93 @@ $(document).ready(function () {
                 $row.find('.edit-btn').show();
 
                 applyStatusColor($row);
+
+                // AUTO REFRESH
+                setTimeout(function () {
+                    location.reload();
+                }, 500);
             },
 
             error: function () {
                 $('#ajaxMessage').html(
                     '<div class="error-msg">Update failed</div>'
                 );
+            },
+
+            complete: function () {
+                $form.data('submitting', false);
             }
         });
     });
 
-    // STATUS COLOR INIT
+    // ============== DELETE AJAX ==============
+    $(document).on('submit', '.deleteGSForm', function (e) {
+        e.preventDefault();
+
+        if (!confirm("Are you sure you want to delete this GSNote?")) return;
+
+        const $form = $(this);
+
+        $.ajax({
+            url: $form.attr('action'),
+            type: 'POST',
+            data: $form.serialize(),
+            dataType: 'json',
+
+            success: function () {
+                $('#ajaxMessage').html(
+                    '<div class="success-msg">Deleted successfully</div>'
+                );
+
+                $form.closest('tr').fadeOut(300, function () {
+                    $(this).remove();
+                });
+            },
+
+            error: function () {
+                $('#ajaxMessage').html(
+                    '<div class="error-msg">Delete failed</div>'
+                );
+            }
+        });
+    });
+
+    // ============== STATUS COLOR ==============
+    function applyStatusColor($row) {
+
+        const $select = $row.find('.status-select');
+        const val = $select.val();
+
+        $select.removeClass(
+            'pending shipped delivered ' +
+            'status-pending status-shipped status-delivered'
+        );
+
+        if (val === 'Pending') {
+            $select.addClass('pending status-pending');
+        }
+
+        if (val === 'Shipped') {
+            $select.addClass('shipped status-shipped');
+        }
+
+        if (val === 'Delivered') {
+            $select.addClass('delivered status-delivered');
+        }
+    }
+
+    // INIT ON LOAD
     $('.gs-row').each(function () {
         applyStatusColor($(this));
     });
 
-    function applyStatusColor($row) {
-        const $select = $row.find('.status-select');
-        const val = $select.val();
-
-        $select.removeClass('pending shipped delivered');
-
-        if (val === 'Pending')   $select.addClass('pending');
-        if (val === 'Shipped')   $select.addClass('shipped');
-        if (val === 'Delivered') $select.addClass('delivered');
-    }
-
-    $('.status-select').on('change', function () {
+    // CHANGE INSTANT
+    $(document).on('change', '.status-select', function () {
         applyStatusColor($(this).closest('.gs-row'));
     });
 
 });
-$(document).on('submit', '.deleteGSForm', function (e) {
-    e.preventDefault(); // 🚫 stop browser submit
-
-    if (!confirm("Are you sure you want to delete this GSNote?")) return;
-
-    const $form = $(this);
-
-    $.ajax({
-        url: $form.attr('action'),
-        type: 'POST',
-        data: $form.serialize(),
-        dataType: 'json',   // 👈 important
-        success: function () {
-            $('#ajaxMessage').html(
-                '<div class="success-msg">Deleted successfully</div>'
-            );
-
-            // remove only this row
-            $form.closest('tr').fadeOut(300, function () {
-                $(this).remove();
-            });
-        },
-        error: function () {
-            $('#ajaxMessage').html(
-                '<div class="error-msg">Delete failed</div>'
-            );
-        }
-    });
-});
-document.querySelectorAll('.edit-btn').forEach(btn => {
-    btn.addEventListener('click', function () {
-
-        const form = this.closest('form');
-
-        // Enable fields
-        form.querySelectorAll('.editable').forEach(el => {
-            el.removeAttribute('readonly');
-            el.removeAttribute('disabled');
-
-            // Show tooltip
-            el.parentElement.classList.add('active');
-        });
-
-        // Toggle buttons
-        form.querySelector('.save-btn').style.display = 'inline-flex';
-        this.style.display = 'none';
-    });
-});
-function goBack() {
-
-    // 1️⃣ Try browser history first
-    if (document.referrer) {
-        window.history.back();
-        return;
-    }
-
-    // 2️⃣ Fallback to OFBiz default page
-    window.location.href =
-        "${request.getContextPath()}/control/main";
-}
-
 </script>
- <div style="margin-bottom:10px;">
-    <button type="button" class="flip-btn back-btn"
-            onclick="goBack()">
-        <i class="fas fa-arrow-left"></i> Back
-    </button>
-</div>
 <h3><i class="fas fa-edit"></i> Saved Goods Schedule Notes</h3>
 
 <#if allGSNotes?size gt 0>
@@ -720,29 +707,44 @@ function goBack() {
                value="${note.productId!}" readonly class="lock"/>
     </td>
 
-  <td class="field-tip" data-tip="Enter Quantity">
-    <input type="text" name="quantity"
-           value="${note.quantity!}"
-           class="editable" readonly/>
-</td>
+    <td>
+        <input type="text" name="quantity"
+               value="${note.quantity!}" class="editable" readonly/>
+    </td>
 
-<td class="field-tip" data-tip="Select Delivery Date">
-    <input type="datetime-local"
-           name="actualDeliveryDate"
-           class="editable"
-           readonly
-           <#if note.actualDeliveryDate??>
-               value="${note.actualDeliveryDate?string("yyyy-MM-dd'T'HH:mm")}"
-           </#if> />
-</td>
+    <td>
+        <input type="datetime-local"
+               name="actualDeliveryDate"
+               class="editable"
+               readonly
+               <#if note.actualDeliveryDate??>
+                   value="${note.actualDeliveryDate?string("yyyy-MM-dd'T'HH:mm")}"
+               </#if> />
+    </td>
 
-<td class="field-tip" data-tip="Choose Status">
+ <td>
     <select name="statusId"
-            class="editable status-select"
+            class="editable status-select
+            <#if note.statusId=='Pending'>status-pending</#if>
+            <#if note.statusId=='Shipped'>status-shipped</#if>
+            <#if note.statusId=='Delivered'>status-delivered</#if>"
             disabled>
-        <option value="Pending"   <#if note.statusId=="Pending">selected</#if>>Pending</option>
-        <option value="Shipped"   <#if note.statusId=="Shipped">selected</#if>>Shipped</option>
-        <option value="Delivered" <#if note.statusId=="Delivered">selected</#if>>Delivered</option>
+
+        <option value="Pending"
+            <#if note.statusId=="Pending">selected</#if>>
+            Pending
+        </option>
+
+        <option value="Shipped"
+            <#if note.statusId=="Shipped">selected</#if>>
+            Shipped
+        </option>
+
+        <option value="Delivered"
+            <#if note.statusId=="Delivered">selected</#if>>
+            Delivered
+        </option>
+
     </select>
 </td>
 
