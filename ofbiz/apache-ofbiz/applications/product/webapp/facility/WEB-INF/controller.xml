@@ -1410,18 +1410,31 @@ under the License.
         <response name="success" type="request-redirect" value="EditShipmentContent"><redirect-parameter name="shipmentId"/></response>
         <response name="error" type="view" value="EditShipmentContent"/>
     </request-map>
-    <request-map uri="createGoodsScheduleNote">
-        <security https="true" auth="true"/>
-        <event type="service" invoke="createGoodsScheduleNote"/>
-        <response name="success" type="view" value="GoodScheduleNoteScreen"/>
-        <response name="error" type="view" value="GoodScheduleNoteScreen"/>
-    </request-map>
-    <request-map uri="createGSNote">
-        <security auth="true"/>
-        <event type="service" invoke="createGSNote"/>
-        <response name="success" type="view" value="GoodScheduleNoteScreen"/>
-        <response name="error" type="view" value="GoodScheduleNoteScreen"/>
-    </request-map>
+    <request-map uri="createGoodScheduleNote"> <security auth="true"/><response name="success" type="view" value="GoodScheduleNote"/></request-map>
+      <request-map uri="createGoodsScheduleNote">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="createGoodsScheduleNote"/>
+    <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+    <response name="error" type="view" value="GoodScheduleNoteScreen"/>
+</request-map>
+<request-map uri="createGSNote">
+    <security auth="true"/>
+    <event type="service" invoke="createGSNote"/>
+    <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+    <response name="error" type="view" value="GoodScheduleNoteScreen"/>
+</request-map>
+<request-map uri="updateGoodsScheduleNote">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="updateGoodsScheduleNote"/>
+    <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+    <response name="error" type="view" value="GoodScheduleNoteScreen"/>
+</request-map>
+<request-map uri="deleteGoodsScheduleNote">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="deleteGoodsScheduleNote"/>
+    <response name="success" type="view" value="GoodScheduleNoteScreen"/>
+    <response name="error" type="view" value="GoodScheduleNoteScreen"/>
+</request-map>
     
      <!-- View Mappings -->
     <view-map name="EditShipmentContent" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentContent"/>
@@ -1540,10 +1553,11 @@ under the License.
 
     <view-map name="EditFacilityAgreements" type="screen" page="component://product/widget/facility/FacilityScreens.xml#EditFacilityAgreements"/>
     <view-map name="EditShipmentDetails" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#EditShipmentDetails" />
+    <view-map name="GoodScheduleNote"  type="screen"  page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
+
     <view-map name="GoodScheduleNoteScreen" type="screen"
-            page="component://applications/product/widget/facility/GoodScheduleNoteScreens.xml#GoodScheduleNoteScreen"/>
+            page="component://applications/product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
     <view-map name="GoodScheduleNoteScreen"
             type="screen"
-            page="component://product/widget/facility/GoodScheduleNoteScreens.xml#GoodScheduleNoteScreen"/>
-    <view-map name="GoodScheduleNote"  type="screen"  page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
+            page="component://product/widget/facility/ShipmentScreens.xml#GoodScheduleNoteScreen"/>
 </site-conf>

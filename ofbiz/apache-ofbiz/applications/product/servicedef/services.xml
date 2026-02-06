@@ -1853,19 +1853,19 @@ under the License.
     <description>Create or Update Goods Schedule Note</description>
 
     <!-- Required -->
-    <attribute name="orderId" type="String" mode="IN" optional="false"/>
-    <attribute name="userLogin" type="GenericValue" mode="IN" optional="false"/>
+   <attribute name="orderId" type="String" mode="IN" optional="true"/>
+    <attribute name="userLogin" type="GenericValue" mode="IN" optional="true"/> <!-- Made optional -->
 
     <!-- Optional -->
-    <attribute name="orderItemSeqId" type="String" mode="IN" optional="true" />
-    <attribute name="productId" type="String" mode="IN" optional="true" />
-    <attribute name="requirementId" type="String" mode="IN" optional="true" />
-    <attribute name="quantity" type="String" mode="IN" optional="true" /> <!-- Auto-filled from requirement -->
-    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true" />
-    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true" />
-    <attribute name="requiredByDate" type="String" mode="IN" optional="true" />
-    <attribute name="requirementStartDate" type="String" mode="IN" optional="true" /> <!-- NEW -->
-    <attribute name="statusId" type="String" mode="IN" optional="true"/> <!-- NEW dropdown -->
+    <attribute name="orderItemSeqId" type="String" mode="IN" optional="true"/>
+    <attribute name="productId" type="String" mode="IN" optional="true"/>
+    <attribute name="requirementId" type="String" mode="IN" optional="true"/>
+    <attribute name="quantity" type="String" mode="IN" optional="true"/>
+    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true"/>
+    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true"/>
+    <attribute name="requiredByDate" type="String" mode="IN" optional="true"/>
+    <attribute name="requirementStartDate" type="String" mode="IN" optional="true"/>
+    <attribute name="statusId" type="String" mode="IN" optional="true"/>
     <attribute name="partyId" type="String" mode="IN" optional="true"/>
 
     <!-- Request/Response -->
@@ -1875,4 +1875,36 @@ under the License.
     <!-- Output -->
     <attribute name="responseMessage" type="String" mode="OUT"/>
 </service>
+<service name="updateGoodsScheduleNote"
+         engine="java"
+         location="org.apache.ofbiz.shipment.shipment.GoodsScheduleNoteServices"
+         invoke="updateGoodsScheduleNote"
+         auth="true">
+
+    <description>Update Goods Schedule Note</description>
+
+    <!-- Required -->
+    <attribute name="genId" type="String" mode="IN" optional="false"/>
+
+    <!-- Optional -->
+    <attribute name="statusId" type="String" mode="IN" optional="true"/>
+    <attribute name="quantity" type="String" mode="IN" optional="true"/>
+    <attribute name="actualDeliveryDate" type="String" mode="IN" optional="true"/>
+    <attribute name="expectedDeliveryDate" type="String" mode="IN" optional="true"/>
+    <attribute name="requiredByDate" type="String" mode="IN" optional="true"/>
+    <attribute name="requirementStartDate" type="String" mode="IN" optional="true"/>
+
+    <attribute name="userLogin" type="GenericValue" mode="IN" optional="true"/>
+
+    <attribute name="responseMessage" type="String" mode="OUT"/>
+</service>
+<service name="deleteGoodsScheduleNote"
+         engine="java"
+         location="org.apache.ofbiz.shipment.shipment.GoodsScheduleNoteServices"
+         invoke="deleteGoodsScheduleNote"
+         auth="true">
+    <description>Delete Goods Schedule Note</description>
+    <attribute name="genId" type="String" mode="IN" optional="false"/>
+</service>
+
 </services>
