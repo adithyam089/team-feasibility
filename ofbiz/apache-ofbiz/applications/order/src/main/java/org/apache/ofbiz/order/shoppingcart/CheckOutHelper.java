@@ -977,7 +977,6 @@ public class CheckOutHelper {
                 }
             }
             gstPercentList.add(i, gstPercent);
-            
             // Handle GST_TYPE with explicit casting
             Object gstTypeObj = cartItem.getAttribute("GST_TYPE");
             String gstType = null;

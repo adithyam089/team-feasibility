@@ -695,9 +695,6 @@ public class TaxAuthorityServices {
 
                 String taxAuthGeoId = null;
                 String taxAuthPartyId = null;
-
-                
-
                 GenericValue productPrice = null;
                 if (product != null) {
                     // find a ProductPrice for the productId and taxAuth* values, and see if it has
@@ -719,7 +716,6 @@ public class TaxAuthorityServices {
                 // the primary Geo should be the main jurisdiction that the tax is for, and the
                 // secondary would just be to define a parent or wrapping jurisdiction of the
                 // primary);
-                
                 taxAdjValue.set("comments", taxAuthorityRateProduct);
 
                 // check to see if this party has a tax ID for this, and if the party is tax
@@ -779,7 +775,6 @@ public class TaxAuthorityServices {
                         // primary
                         correctionAdjValue.set("primaryGeoId", taxAuthGeoId);
                         correctionAdjValue.set("comments", "tested");
-                        
                         adjustments.add(correctionAdjValue);
                     }
                 }

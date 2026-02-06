@@ -841,20 +841,15 @@ public class CheckOutEvents {
         CheckOutHelper checkOutHelper = new CheckOutHelper(dispatcher, delegator, cart);
         if ("taxEntry".equals(mode)) {
             for (ShoppingCartItem item : cart.items()) {
-
                 int idx = cart.getItemIndex(item);
-
                 String gstType = request.getParameter("gstType_" + idx);
                 String gstPercent = request.getParameter("gstPercent_" + idx);
-
                 if (UtilValidate.isNotEmpty(gstType)) {
                     item.setAttribute("GST_TYPE", gstType);
                 }
-
                 if (UtilValidate.isNotEmpty(gstPercent)) {
                     item.setAttribute("GST_PERCENT", gstPercent);
                 }
-                
             }
             cart.setAttribute("taxEntryDone", "Y");
             Debug.logInfo("GST attributes set on cart items", MODULE);
@@ -1098,7 +1093,7 @@ public class CheckOutEvents {
             requireCustomer = true;
             requireShipping = true;
             requireOptions = true;
-            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options","taxEntry",
+            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options", "taxEntry",
                     "payment", "addparty", "paysplit"};
         }
 
