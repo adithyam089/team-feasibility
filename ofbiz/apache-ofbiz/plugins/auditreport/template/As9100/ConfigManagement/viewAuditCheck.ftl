@@ -130,15 +130,16 @@
     <div class="accordion-header" onclick="toggleAccordion(this)">
       Configuration Management Audit CheckList
     </div>
-<form name="questionAddForm" action="<@ofbizUrl>createAuditCheckList</@ofbizUrl>" method="post">
+<form name="questionAddForm" action="<@ofbizUrl>editAuditCheckList</@ofbizUrl>" method="post">
     <div class="accordion-body">
     <main class="form-wrapper">
       <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
+          <input type="hidden" name="genId" value="${auditCheckList.genId!""}" />
           <div class="form-group"><label>Formate Number</label><input value="${auditCheckList.formateId!" "}" type="text" name="formateId" readonly></div>
           <div class="form-group"><label>Revision</label><input type="text" value="${auditCheckList.revision!" "}"  name="revision" readonly></div> 
-          <div class="form-group"><label>Audit Date</label><input type="date" value="${auditCheckList.date!" "}" name="date" readonly></div>          
+          <div class="form-group"><label>Audit Date</label><input type="date" value="${(auditCheckList.date?string('yyyy-MM-dd'))!" "}" name="date" readonly></div>          
         </div>
       </section>
       <section class="card">
@@ -156,7 +157,7 @@
       </section>
       <div class="form-actions">
         <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
-        <input class="btn btn-primary" style="display:none" type="submit" id ="submitBtn"/>
+        <input class="btn btn-primary" style="display:none" type="submit" id ="submitBtn1"/>
       </div>
     </main>
     </div>
@@ -184,7 +185,7 @@ document.getElementById("editBtn").addEventListener("click", function (e) {
   document.querySelectorAll("input").forEach(t => {
     t.removeAttribute("readonly");
   }); 
-  document.getElementById("submitBtn").style.display = "inline-block";
+  document.getElementById("submitBtn1").style.display = "inline-block";
   document.getElementById("editBtn").style.display = "none";
 });
 });

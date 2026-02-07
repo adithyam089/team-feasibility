@@ -67,7 +67,6 @@ input[type="text"]{
     border: 1px solid var(--border);
     font-size: 14px;
     transition: 0.2s;
-    background: white;
 
 }
 

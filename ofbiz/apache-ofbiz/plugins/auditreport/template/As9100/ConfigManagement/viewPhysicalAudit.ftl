@@ -215,7 +215,7 @@ td .cell-editable:focus {
       Configuration Management Physical Audit CheckList
     </div>
 
-    <div class="accordion-body">
+    <div class="accordion-body"> 
     <main class="form-wrapper">
       <section class="card">
         <h2 class="card-title">Document Details</h2>
@@ -262,7 +262,7 @@ td .cell-editable:focus {
                     </tbody>
                 </table>
 
-                <button class="addRowBtn" type="button" style="display:none;">Add Row</button>
+                <button class="addRowBtn2" type="button" style="display:none;">Add Row</button>
                 </div>
             </div>
             </div>
@@ -302,7 +302,7 @@ td .cell-editable:focus {
                     </tbody>
                 </table>
 
-                <button class="addRowBtn" type="button" style="display:none;">Add Row</button>
+                <button class="addRowBtn2" type="button" style="display:none;">Add Row</button>
                 </div>
             </div>
             </div>
@@ -342,7 +342,7 @@ td .cell-editable:focus {
                     </tbody>
                 </table>
 
-                <button class="addRowBtn" type="button" style="display:none;">Add Row</button>
+                <button class="addRowBtn2" type="button" style="display:none;">Add Row</button>
                 </div>
             </div>
             </div>
@@ -381,7 +381,7 @@ td .cell-editable:focus {
                     </tbody>
                 </table>
 
-                <button class="addRowBtn" type="button" style="display:none;">Add Row</button>
+                <button class="addRowBtn2" type="button" style="display:none;">Add Row</button>
                 </div>
             </div>
             </div>
@@ -421,14 +421,14 @@ td .cell-editable:focus {
                     </tbody>
                 </table>
 
-                <button class="addRowBtn" type="button" style="display:none;">Add Row</button>
+                <button class="addRowBtn2" type="button" style="display:none;">Add Row</button>
                 </div>
             </div>
             </div>
         </section>
       </#if>
       <div class="form-actions">
-        <button id="editBtn" style="color:white; font-size:1.4rem;">Edit</button>
+        <button id="editBtn2" style="color:white; font-size:1.4rem;">Edit</button>
        <button style="display:none" id="submitbtn">Submit</button>
       </div>
     </main>
@@ -438,7 +438,7 @@ td .cell-editable:focus {
 
 
 <script>
-
+debugger;
 function toggleAccordion(header) {
     const item = header.parentElement;
 
@@ -450,7 +450,7 @@ function toggleAccordion(header) {
     // Toggle current
     item.classList.toggle("active");
 }
-const addButton=document.getElementsByClassName("addRowBtn");
+const addButton=document.getElementsByClassName("addRowBtn2");
 for (let j = 0; j < addButton.length; j++) {
     addButton[j].addEventListener("click", function () {
 
@@ -519,14 +519,9 @@ event.preventDefault();
     const revision= document.getElementById("revision").value;
     const date= document.getElementById("date").value;
     const sections = document.querySelectorAll("section.card");
-    docIdNew=updateFemaNumber(formateId, revision);
-    console.log(docIdNew)
-    if(formateId == docIdNew){
-        alert("The Revesion Number need to change")
-        return
-    }
+
     result.document={
-                formateId: docIdNew,
+                formateId: formateId,
                 revision: revision,
                 date: date
             };
@@ -561,15 +556,13 @@ event.preventDefault();
     console.log(result)
       const payload = JSON.stringify({ PhysicalAuditCheck : result });
                 const xhr = new XMLHttpRequest();
-                xhr.open("POST", "/AuditReport/control/createPhysicalAuditCheckList", true);
+                xhr.open("POST", "/AuditReport/control/updatePhysicalAuditCheckList", true);
                 xhr.setRequestHeader("Content-Type", "application/json");
                 setTimeout
                 xhr.onreadystatechange = function () {
                     if (xhr.status === 200) {
                         console.log("Success:", xhr.responseText);
                         alert("Data Stored successfully.");
-                        window.location.href = "/AuditReport/control/ViewPhysicalAuditCheckList?docId=" + encodeURIComponent(docIdNew);
-
                     } else {
                         console.error("Error:", xhr.status, xhr.statusText);
                         alert("Failed to submit data.");
@@ -583,8 +576,8 @@ document.querySelectorAll("select").forEach(sel => {
     sel.disabled = true;
 });
 
-document.getElementById("editBtn").addEventListener("click", function () {
-    document.getElementById("printBtn").style.display="none";
+document.getElementById("editBtn2").addEventListener("click", function () {
+    //document.getElementById("printBtn").style.display="none";
     // Enable editable text fields
     document.querySelectorAll(".cell-editable").forEach(el => {
         el.contentEditable = "true";
@@ -598,7 +591,7 @@ document.getElementById("editBtn").addEventListener("click", function () {
     });
 
     // Show Add Row buttons
-    document.querySelectorAll(".addRowBtn").forEach(btn => {
+    document.querySelectorAll(".addRowBtn2").forEach(btn => {
         btn.style.display = "inline-block";
     });
 

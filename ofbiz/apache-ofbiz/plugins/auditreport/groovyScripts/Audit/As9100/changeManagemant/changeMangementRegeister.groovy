@@ -109,6 +109,86 @@ def createPhysicalAuditCheck(){
     }
 }
 
+def updatePhysicalAuditCheck() {
+
+    def physicalAudit = parameters.PhysicalAuditCheck
+    logInfo("Update Data :: " + physicalAudit)
+
+    if (!physicalAudit) {
+        return error("No Physical Audit data received")
+    }
+
+    def docId = physicalAudit.document[0].formateId
+    if (!docId) {
+        return error("docId is required for update")
+    }
+
+    // -------------------------------
+    //     UPDATE HEADER
+    // -------------------------------
+    List<GenericValue> headerList = delegator.findByAnd(
+        "PhysicalAuditCheckHeader",
+        [docId: docId],
+        null,
+        false
+    )
+
+    if (!headerList || headerList.isEmpty()) {
+        return error("Physical Audit Header not found")
+    }
+
+    GenericValue header = headerList.get(0)
+
+    header.revision   = physicalAudit.document[0].revision
+    header.date       = physicalAudit.document[0].date
+    header.configType = "physical"
+    header.store()
+
+    // -------------------------------
+    //     DELETE OLD DETAIL RECORDS
+    // -------------------------------
+    delegator.removeByAnd(
+        "PhysicalAuditCheckData",
+        [docId: docId]
+    )
+
+    // -------------------------------
+    //     COMMON METHOD TO INSERT DATA
+    // -------------------------------
+    def saveAuditData = { sectionList, fieldType ->
+        sectionList.each { data ->
+            def descriptions = data.description
+            def statuses = data.status
+            def remarksList = data.remarks
+
+            for (int i = 0; i < descriptions.size(); i++) {
+                GenericValue newEntity = delegator.makeValue("PhysicalAuditCheckData")
+                newEntity.genId = delegator.getNextSeqId("PhysicalAuditCheckData")
+                newEntity.docId = docId
+                newEntity.fieldType = fieldType
+                newEntity.status = statuses[i]
+                newEntity.congigDescreption = descriptions[i]
+                newEntity.Remarks = remarksList[i]
+                delegator.create(newEntity)
+            }
+        }
+    }
+
+    // -------------------------------
+    //     RE-CREATE DETAIL SECTIONS
+    // -------------------------------
+    saveAuditData(physicalAudit.versionControl, "versionControl")
+    saveAuditData(physicalAudit.baseline, "baseline")
+    saveAuditData(physicalAudit.configurationStatusReporting, "configurationStatusReporting")
+    saveAuditData(physicalAudit.labelling, "labelling")
+    saveAuditData(physicalAudit.release, "release")
+
+    logInfo("Physical Audit updated successfully")
+    context.success = "Physical Audit Check Updated Successfully"
+    return "success"
+}
+
+
 if(parameters.createNext && parameters.createNext == "print") {
     formateId=parameters.formateId
     context.auditCheckList=from("AuditCheckList").where('formateId',formateId).queryFirst()

@@ -100,6 +100,124 @@ def saveCmAudit() {
     return "success"
 }
 
+def updateCmAudit() {
+
+    def payload = parameters.cmAuditData
+    if (!payload) {
+        logError("No payload received for CM Audit Update")
+        return error("No data received")
+    }
+
+    Map<String, Object> header = payload.cmAuditHeader
+    List<Map<String, Object>> rows = payload.cmAuditRows
+
+    def cmAuditId = header.cmAuditId
+    if (!cmAuditId) {
+        return error("cmAuditId is required for update")
+    }
+
+    // -------------------------------
+    //     UPDATE HEADER
+    // -------------------------------
+    def headerRecord = delegator.findOne("CmAuditHeader", [cmAuditId: cmAuditId], false)
+    if (!headerRecord) {
+        return error("CM Audit Header not found")
+    }
+
+    headerRecord.setNonPKFields([
+        formatNo       : header.formatNoNew,
+        revision       : header.revision,
+        date           : header.saveDate,
+        projectName    : header.projectName,
+        projectNo      : header.projectNo,
+        poNo           : header.poNo,
+        woNo           : header.woNo,
+        assemblyName   : header.assemblyName,
+        drawingNo      : header.drawingNo,
+        qcpNo          : header.qcpNo,
+        serialNo       : header.serialNo,
+        qty            : header.qty,
+        assemblyNo     : header.assemblyNo,
+        note           : header.note,
+        cftMember      : header.cftMember,
+        auditee        : header.auditee,
+        projectManager : header.projectManager,
+        auditor        : header.auditor,
+        typeHeader     : header.type ?: "CM_AUDIT"
+    ])
+    headerRecord.store()
+
+    // -------------------------------
+    //     DELETE OLD TABLE DATA
+    // -------------------------------
+    def oldTableHeaders = delegator.findByAnd(
+        "CmAuditTableHeader",
+        [cmAuditId: cmAuditId],
+        null,
+        false
+    )
+
+    oldTableHeaders.each { tableHeader ->
+        def tableId = tableHeader.tableId
+
+        // delete documents
+        def tableDataList = delegator.findByAnd(
+            "CmAuditTableData",
+            [tableId: tableId],
+            null,
+            false
+        )
+
+        tableDataList.each { data ->
+            delegator.removeByAnd("ConfigAuditDoc", [genId: data.genId])
+        }
+
+        delegator.removeByAnd("CmAuditTableData", [tableId: tableId])
+        tableHeader.remove()
+    }
+
+    // -------------------------------
+    //     RE-CREATE TABLE ROWS
+    // -------------------------------
+    rows.each { row ->
+
+        def tableId = delegator.getNextSeqId("CmAuditTableHeader")
+        delegator.create("CmAuditTableHeader", [
+            tableId        : tableId,
+            cmAuditId      : cmAuditId,
+            partNo         : row.part_no?.value,
+            partDescription: row.description?.value
+        ])
+
+        row.each { key, fieldObj ->
+            if (key in ["srNo", "part_no", "description"]) return
+
+            def genId = delegator.getNextSeqId("CmAuditTableData")
+            delegator.create("CmAuditTableData", [
+                genId      : genId,
+                tableId   : tableId,
+                fieldName : key,
+                fieldValue: fieldObj?.value
+            ])
+
+            if (fieldObj?.file?.base64) {
+                byte[] fileBytes = Base64.decoder.decode(fieldObj.file.base64)
+                delegator.create("ConfigAuditDoc", [
+                    docId    : delegator.getNextSeqId("ConfigAuditDoc"),
+                    genId    : genId,
+                    fileName : fieldObj.file.name,
+                    fileData : fileBytes
+                ])
+            }
+        }
+    }
+
+    logInfo("CM Audit updated successfully")
+    context.success = "CM Audit Sheet Updated Successfully"
+    return "success"
+}
+
+
 if (parameters.approver == 'update') {
 
     if (parameters.cmAuditId || parameters.formatNo || parameters.revision ||
