@@ -160,12 +160,12 @@
             </fo:table-row>
              <fo:table-row >
                 <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>
-                <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
+                <fo:table-cell  padding="4pt"><fo:block text-align="center" visibility="hidden">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
                  <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.approveBy!""}</fo:block></fo:table-cell>
             </fo:table-row>
             <fo:table-row>
                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" >Prepared By</fo:block></fo:table-cell>
-                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Reviewed By</fo:block></fo:table-cell>
+                <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block visibility="hidden" text-align="center">Reviewed By</fo:block></fo:table-cell>
                  <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="center">Approved By</fo:block></fo:table-cell>
             </fo:table-row>
   </fo:table-body>

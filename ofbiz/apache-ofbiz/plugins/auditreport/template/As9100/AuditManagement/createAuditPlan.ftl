@@ -258,9 +258,20 @@ td.plan, td.actual {
 tbody tr:hover {
     background-color: #dce6f7;
 }
-
+.top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 
 </style>
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="AuditPlanSearch"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="app-container">
     <header class="app-header" >
       <h1 style="color:white">Internal Audit Plan</h1>
@@ -285,51 +296,51 @@ tbody tr:hover {
             <div class="month-grid">
                 <!-- Generate for all 12 months -->
                 <div class="month-card"><h4>January</h4>
-                    <div class="month-row">Plan: <input type="date" id="Jan_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Jan_plan"  data-month="1"></div>
                 </div>
 
                 <div class="month-card"><h4>February</h4>
-                    <div class="month-row">Plan: <input type="date" id="Feb_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Feb_plan"  data-month="2"></div>
                 </div>
 
                 <div class="month-card"><h4>March</h4>
-                    <div class="month-row">Plan: <input type="date" id="Mar_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Mar_plan"  data-month="3"></div>
                 </div>
 
                 <div class="month-card"><h4>April</h4>
-                    <div class="month-row">Plan: <input type="date" id="Apr_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Apr_plan"  data-month="4"></div>
                 </div>
 
                 <div class="month-card"><h4>May</h4>
-                    <div class="month-row">Plan: <input type="date" id="May_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="May_plan"  data-month="5"></div>
                 </div>
 
                 <div class="month-card"><h4>June</h4>
-                    <div class="month-row">Plan: <input type="date" id="Jun_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Jun_plan"  data-month="6"></div>
                 </div>
 
                 <div class="month-card"><h4>July</h4>
-                    <div class="month-row">Plan: <input type="date" id="Jul_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Jul_plan"  data-month="7"></div>
                 </div>
 
                 <div class="month-card"><h4>August</h4>
-                    <div class="month-row">Plan: <input type="date" id="Aug_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Aug_plan"  data-month="8"></div>
                 </div>
 
                 <div class="month-card"><h4>September</h4>
-                    <div class="month-row">Plan: <input type="date" id="Sep_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Sep_plan"  data-month="9"></div>
                 </div>
 
                 <div class="month-card"><h4>October</h4>
-                    <div class="month-row">Plan: <input type="date" id="Oct_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Oct_plan"  data-month="10"></div>
                 </div>
 
                 <div class="month-card"><h4>November</h4>
-                    <div class="month-row">Plan: <input type="date" id="Nov_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Nov_plan"  data-month="11"></div>
                 </div>
 
                 <div class="month-card"><h4>December</h4>
-                    <div class="month-row">Plan: <input type="date" id="Dec_plan"></div>
+                    <div class="month-row">Plan: <input class="month-plan" type="date" id="Dec_plan"  data-month="12"></div>
                 </div>
             </div>
             <button id="addBtn">Add</button>
@@ -345,7 +356,7 @@ tbody tr:hover {
                         <thead>
                             <tr>
                                 <th rowspan="2">Department</th>
-                                <th colspan="13">YEAR - 2025</th>
+                                <th colspan="13">YEAR - 2026</th>
                             </tr>
                             <tr>
                                <th></th> <th>JAN</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUN</th>
@@ -360,23 +371,47 @@ tbody tr:hover {
             </div>
         </div>
     </section>
+
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By</label><input type="text"  id="review"></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
+         
         </div>
+    </section>
+    <section class="card">
+        <h2 class="card-title">Approval Details</h2>
+    <div class="grid">
+        <label for="preparer">Send This Document To</label>
+        <select id="senderApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
     </section>
       <div class="form-actions">
        <button id="submitbtn">Submit</button>
       </div>
     </main>
   </div>
-
+    
 
 <script>
+const selectedYear = new Date().getFullYear(); // or from dropdown
 
+document.querySelectorAll(".month-plan").forEach(input => {
+    const month = Number(input.dataset.month);
+
+    // First day of the month
+    const minDate = new Date(selectedYear, month - 1, 1);
+
+    // Last day of the month
+    const maxDate = new Date(selectedYear, month, 0);
+
+    input.min = minDate.toISOString().split("T")[0];
+    input.max = maxDate.toISOString().split("T")[0];
+});
 document.getElementById("submitbtn").addEventListener('click', (event) => {
     event.preventDefault();
 
@@ -388,14 +423,12 @@ document.getElementById("submitbtn").addEventListener('click', (event) => {
     // Document level fields
     const formateId = document.getElementById("formateId").value;
     const prepare = document.getElementById("prepare").value;
-    const review = document.getElementById("review").value;
-    const approve = document.getElementById("approve").value;
+    const senderApprover = document.getElementById("senderApprover").value;
 
     result.document = {
         docId: formateId,
         prepare: prepare,
-        review: review,
-        approve: approve
+        senderApprover : senderApprover,
     };
 
     const table = document.getElementById("auditTable");
@@ -406,23 +439,28 @@ const monthNames = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT",
 
 const rows = tbody.querySelectorAll("tr");
 
-for (let i = 0; i < rows.length; i += 2) {
+for (let i = 0; i < rows.length; i++) {
 
     const planRow = rows[i];
-    const actualRow = rows[i + 1];
 
     const department = planRow.cells[0].innerText.trim();
 
        const months = [];
+       const monthMap = [
+            "1", "2", "3", "4", "5", "6",
+            "7", "8", "9", "10", "11", "12"
+        ];
 
         for (let m = 2; m < planRow.cells.length; m++) {
 
             const plannedInput = planRow.cells[m].querySelector("input");
-            const actualInput  = actualRow.cells[m - 1].querySelector("input");
-
-            months.push({
-                planned: plannedInput ? plannedInput.value : "",
-                actual: actualInput ? actualInput.value : ""
+            const monthIndex = m - 2;
+            const planneddate = new Date(plannedInput.value);
+            const plannedYear   = planneddate.getFullYear();
+             months.push({                // 🔹 separate year
+                month: monthMap[monthIndex],
+                plannedYear:plannedYear,        // 🔹 JAN, FEB, ...
+                planned: plannedInput ? plannedInput.value : ""
             });
         }
 
@@ -433,7 +471,7 @@ for (let i = 0; i < rows.length; i += 2) {
     }
 
     console.log("Collected Data:", result);
-    const payload = JSON.stringify({ auditPayload : result });
+     const payload = JSON.stringify({ auditPayload : result });
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditPlan", true);
     xhr.setRequestHeader("Content-Type", "application/json");
@@ -441,6 +479,7 @@ for (let i = 0; i < rows.length; i += 2) {
         if(xhr.readyState === 4){
             if(xhr.status === 200){
                 alert("Data stored successfully!");
+                document.getElementById('submitbtn').style.display="none";
             } else {
                 alert("Failed to store data.");
             }

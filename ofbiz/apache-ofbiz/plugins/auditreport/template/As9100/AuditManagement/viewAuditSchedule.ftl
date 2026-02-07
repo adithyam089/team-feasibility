@@ -193,6 +193,7 @@ td .cell-editable:focus {
         <div class="grid">
           <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId!""}"></div>
           <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo!""}"></div> 
+          <div class="form-group"><label>Status</label><input type="text" id="date" value="${auditSchedule.statusId!""}"></div>          
           <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate!""}"></div>          
         </div>
       </section>
@@ -249,17 +250,51 @@ td .cell-editable:focus {
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail!""}</textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <div class="form-group"><label>Review By</label><input type="text"  id="review" value="${auditSchedule.reviewBy!""}" ></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>          
+          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          <#if remark?has_content>
+            <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
+          </#if>           
         </div>
       </section>
+      <#if approval?has_content>
+    <section class="card">
+ <form id="actionForm"
+      method="post"
+      action="ViewAuditSchedule">
+  <input type="hidden" name="flowId" value="${approval.genId}" />  
+  <input type="hidden" name="docId" value="${docId}" />
+  <input type="hidden" name="schedule" value="done" />
+  <input type="hidden" name="approved" id="approvedFlag" />
+
+  <div class="grid">
+    <div class="form-group">
+      <label>Remarks</label>
+      <input type="text" name="remarks" required />
+    </div> 
+  </div>
+</form>
+
+      <button type="button" id="approveBtn">Approve</button>
+
+    
+      <button type="button" id="rejectBtn">Reject</button>
+       </section>
+</#if>
       <div class="form-actions">
         <button ><a style="color:white; font-size:1.2rem;" href="AuditScheduleReport?printDoc=done&docId=${auditSchedule.docId}">Print Document</a></button>
       </div>
     </main>
   </div>
-
-
 <script>
+    document.getElementById("approveBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "ti";
+            console.log("work here")
+            document.getElementById("actionForm").submit();
+        });
+        document.getElementById("rejectBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "re"; // reject
+            document.getElementById("actionForm").submit();
+        });
+</script>
 
 

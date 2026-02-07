@@ -951,6 +951,9 @@ public class CheckOutHelper {
         List<BigDecimal> price = new ArrayList<>(totalItems);
         List<BigDecimal> quantity = new ArrayList<>(totalItems);
         List<BigDecimal> shipAmt = new ArrayList<>(totalItems);
+        List<BigDecimal> gstPercentList = new ArrayList<>(totalItems);
+        List<String> gstTypeList = new ArrayList<>(totalItems);
+
 
         Iterator<ShoppingCartItem> it = csi.getShipItemInfo().keySet().iterator();
         for (int i = 0; i < totalItems; i++) {
@@ -961,6 +964,28 @@ public class CheckOutHelper {
             price.add(i, cartItem.getBasePrice());
             quantity.add(i, cartItem.getQuantity());
             shipAmt.add(i, BigDecimal.ZERO); // no per item shipping yet
+            Object gstPercentObj = cartItem.getAttribute("GST_PERCENT");
+            BigDecimal gstPercent = BigDecimal.ZERO;
+            if (gstPercentObj instanceof BigDecimal) {
+                gstPercent = (BigDecimal) gstPercentObj;
+            } else if (gstPercentObj != null) {
+                try {
+                    gstPercent = new BigDecimal(gstPercentObj.toString());
+                } catch (NumberFormatException e) {
+                    Debug.logWarning("Invalid GST_PERCENT value: " + gstPercentObj, MODULE);
+                    gstPercent = BigDecimal.ZERO;
+                }
+            }
+            gstPercentList.add(i, gstPercent);
+            // Handle GST_TYPE with explicit casting
+            Object gstTypeObj = cartItem.getAttribute("GST_TYPE");
+            String gstType = null;
+            if (gstTypeObj instanceof String) {
+                gstType = (String) gstTypeObj;
+            } else if (gstTypeObj != null) {
+                gstType = gstTypeObj.toString();
+            }
+            gstTypeList.add(i, gstType);
             shoppingCartItemIndexMap.put(i, cartItem);
         }
 
@@ -1013,7 +1038,10 @@ public class CheckOutHelper {
             Debug.logWarning("Not calculating tax for new order because there is no shipping address, no billing address, and no address on the"
                     + "origin facility [" + originFacilityId + "]", MODULE);
         }
-
+        Debug.logInfo("In makeTaxContext no shipping address, but found address with ID [" + gstPercentList
+                            + "] from payment method.", MODULE);
+        Debug.logInfo("In makeTaxContext no shipping address, but found address with ID [" + gstTypeList
+                            + "] from payment method.", MODULE);
         Map<String, Object> serviceContext = UtilMisc.<String, Object>toMap("productStoreId", cart.getProductStoreId());
         serviceContext.put("payToPartyId", cart.getBillFromVendorPartyId());
         serviceContext.put("billToPartyId", cart.getBillToCustomerPartyId());
@@ -1025,6 +1053,8 @@ public class CheckOutHelper {
         serviceContext.put("orderShippingAmount", shipAmount);
         serviceContext.put("shippingAddress", shipAddress);
         serviceContext.put("orderPromotionsAmount", orderPromoAmt);
+        serviceContext.put("gstPercentList", gstPercentList);
+        serviceContext.put("gstTypeList", gstTypeList);
 
         return serviceContext;
     }

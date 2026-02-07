@@ -1,72 +1,182 @@
-def docId = parameters.docId
-def delegator = delegator
+import java.sql.Timestamp
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
-// Fetch departments for this document
-def departments = delegator.findByAnd(
-        "InternalAuditDepartment",
-        [docId: docId],
-        null,
-        false
-)?.collect { deptGV ->
-
-    def deptMap = [
-            departmentId   : deptGV.departmentId,
-            departmentName : deptGV.departmentName,
-            planned        : [],
-            actual         : []
-    ]
-
-    context.preparedBy = deptGV.preparedBy
-    context.reviewBy = deptGV.reviewBy
-    context.approveBy = deptGV.approveBy
-
-    /* ----------------------------------
-     * Planned (normalize by month)
-     * ---------------------------------- */
-    def planList = delegator.findByAnd(
-            "InternalAuditPlan",
-            [departmentId: deptGV.departmentId],
-            ["planMonth"],
-            false
-    )
-
-    planList?.each { planGV ->
-        deptMap.planned << [
-                year        : planGV.planYear,
-                month       : planGV.planMonth,
-                plannedDate : planGV.plannedDate?.toString()?.substring(0,10)
-        ]
-    }
-
-    context.year = planList?.getAt(0)?.planYear
-
-    /* ----------------------------------
-     * Actual (derive month from date)
-     * ---------------------------------- */
-    def actualList = delegator.findByAnd(
-            "InternalAuditActual",
-            [departmentId: deptGV.departmentId],
-            null,
-            false
-    )
-
-    actualList?.each { actualGV ->
-        if (actualGV.actualDate) {
-            Calendar cal = Calendar.getInstance()
-            cal.setTime(actualGV.actualDate)
-
-            deptMap.actual << [
-                    month      : cal.get(Calendar.MONTH) + 1,
-                    actualDate : actualGV.actualDate.toString().substring(0,10)
-            ]
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+import org.apache.ofbiz.security.Security
+import org.apache.ofbiz.base.util.UtilDateTime
+        if (parameters.docId && parameters.printdoc) {
+        logInfo("It is working here" + parameters.docId)
+        def fematitle = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
+        
+        if(parameters.approved == "ti"){
+                logInfo("It is working capprove condition" + parameters.flowId)
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Document Approved By MR"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Document Approved By MR"
+                fematitle.approveBy="MR"
+                fematitle.store()
+                }
         }
-    }
+        if(parameters.approved == "re"){
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Rejected By MR"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Rejected By MR"
+                fematitle.store()
+                }
+        }
+        
+        logInfo("It is working here" + parameters.docId)
+        shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
 
-    logInfo("Department Data (Normalized): ${deptMap}")
+        statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+        approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approval)
+                context.approval=approval
+        approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+        logInfo("It is working here" + parameters.docId)
+                context.approvalList=approvalList
+        
+        }
+        
+        def docId = parameters.docId
+        def delegator = delegator
+        def security = context.security
+        def userLogin = context.userLogin
+        def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+        def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+        approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approval)
+                context.approval=approval
+// Fetch departments for this document
+        
+        def departments = delegator.findByAnd(
+                "InternalAuditDepartment",
+                [docId: docId],
+                null,
+                false
+        )?.collect { deptGV ->
 
-    return deptMap
-}
+        def deptMap = [
+                departmentId   : deptGV.departmentId,
+                departmentName : deptGV.departmentName,
+                planned        : [],
+                actual         : []
+        ]
+        monthList=[]
+        context.preparedBy = deptGV.preparedBy
+        context.reviewBy = deptGV.reviewBy
+        context.approveBy = deptGV.approveBy
 
-context.departments = departments
-context.docId = docId
-return ["departments": departments, "docId": docId]
+        /* ----------------------------------
+        * Planned (normalize by month)
+        
+        * ---------------------------------- */
+        
+        def planList = delegator.findByAnd(
+                "InternalAuditPlan",
+                [departmentId: deptGV.departmentId],
+                ["planMonth"],
+                false
+        )
+
+        planList?.each { planGV ->
+                deptMap.planned << [
+                        year        : planGV.planYear,
+                        month       : planGV.planMonth,
+                        planId      :   planGV.planId,
+                        plannedDate : planGV.plannedDate?.toString()?.substring(0,10)
+                ]
+
+                if (!monthList.contains(planGV.planMonth)) {
+                logInfo("Department Data (Normalized): ${planGV.planMonth}")
+                monthList.add(planGV.planMonth)
+        }
+
+        }
+        logInfo("Department Data (Normalized): ${monthList}")
+        context.year = planList?.getAt(0)?.planYear
+
+        /* ----------------------------------
+        * Actual (derive month from date)
+        * ---------------------------------- */
+        def actualList = delegator.findByAnd(
+                "InternalAuditActual",
+                [departmentId: deptGV.departmentId],
+                null,
+                false
+        )
+
+        actualList?.each { actualGV ->
+                if (actualGV.actualDate) {
+                Calendar cal = Calendar.getInstance()
+                cal.setTime(actualGV.actualDate)
+
+                deptMap.actual << [
+                        month      : cal.get(Calendar.MONTH) + 1,
+                        actualId     :actualGV.actualId,
+                        actualDate : actualGV.actualDate.toString().substring(0,10)
+                ]
+                }
+        }
+
+        logInfo("Department Data (Normalized): ${deptMap}")
+        
+        return deptMap
+
+        }
+        def monthNames = [
+        1:'JAN', 2:'FEB', 3:'MAR', 4:'APR',
+        5:'MAY', 6:'JUN', 7:'JUL', 8:'AUG',
+        9:'SEP', 10:'OCT', 11:'NOV', 12:'DEC'
+]
+
+logInfo("Department Data (Normalized): ${monthList}")
+
+def sortedMonthNames = monthList
+        .collect { it as Integer } 
+        .unique()
+        .sort()
+        .collect { monthNames[it] }
+
+logInfo("month ${sortedMonthNames}")
+context.months=sortedMonthNames
+context.docuData=from('InternalAuditHeader').where("docId",docId).queryFirst()
+logInfo("intrnal" + context.docuData)
+remarksCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
+        ], EntityOperator.AND)
+        context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
+        logInfo("intrnal" + context.remark)
+        context.departments = departments
+        context.docId = docId
+        return ["departments": departments, "docId": docId]
+
+
+
+

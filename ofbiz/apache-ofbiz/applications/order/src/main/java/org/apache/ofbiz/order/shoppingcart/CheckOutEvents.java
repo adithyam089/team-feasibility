@@ -839,6 +839,22 @@ public class CheckOutEvents {
         }
 
         CheckOutHelper checkOutHelper = new CheckOutHelper(dispatcher, delegator, cart);
+        if ("taxEntry".equals(mode)) {
+            for (ShoppingCartItem item : cart.items()) {
+                int idx = cart.getItemIndex(item);
+                String gstType = request.getParameter("gstType_" + idx);
+                String gstPercent = request.getParameter("gstPercent_" + idx);
+                if (UtilValidate.isNotEmpty(gstType)) {
+                    item.setAttribute("GST_TYPE", gstType);
+                }
+                if (UtilValidate.isNotEmpty(gstPercent)) {
+                    item.setAttribute("GST_PERCENT", gstPercent);
+                }
+            }
+            cart.setAttribute("taxEntryDone", "Y");
+            Debug.logInfo("GST attributes set on cart items", MODULE);
+            return "payment";
+        }
 
         // ====================================================================================
         if ("ship".equals(mode) || "options".equals(mode)) {
@@ -1035,6 +1051,7 @@ public class CheckOutEvents {
             String requireOptionsStr = request.getParameter("finalizeReqOptions");
             String requirePaymentStr = request.getParameter("finalizeReqPayInfo");
             String requireTermStr = request.getParameter("finalizeReqTermInfo");
+            String requireTaxDetailStr = request.getParameter("finalizeReqTaxInfo");
             String requireAdditionalPartyStr = request.getParameter("finalizeReqAdditionalParty");
             String requireShipGroupsStr = request.getParameter("finalizeReqShipGroups");
             String singleUsePaymentStr = request.getParameter("singleUsePayment");
@@ -1068,7 +1085,7 @@ public class CheckOutEvents {
 
         String customerPartyId = cart.getPartyId();
 
-        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "term", "payment",
+        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "term", "taxEntry", "payment",
                 "addparty", "paysplit"};
 
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
@@ -1076,8 +1093,8 @@ public class CheckOutEvents {
             requireCustomer = true;
             requireShipping = true;
             requireOptions = true;
-            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options", "payment",
-                    "addparty", "paysplit"};
+            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options", "taxEntry",
+                    "payment", "addparty", "paysplit"};
         }
 
         for (String currProcess : processOrder) {
@@ -1104,6 +1121,10 @@ public class CheckOutEvents {
             } else if ("term".equals(currProcess)) {
                 if (requireTerm && !cart.isOrderTermSet()) {
                     return "term";
+                }
+            } else if ("taxEntry".equals(currProcess)) {
+                if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+                    return "taxEntry";
                 }
             } else if ("payment".equals(currProcess)) {
                 List<String> paymentMethodIds = cart.getPaymentMethodIds();

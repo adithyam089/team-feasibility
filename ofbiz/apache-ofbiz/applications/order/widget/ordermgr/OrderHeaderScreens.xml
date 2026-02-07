@@ -109,4 +109,22 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="NumberSeries">
+        <section>
+            <actions>
+                <set field="title" value="Number Series Master"/>
+                <entity-condition entity-name="NumberSeries" list="seriesList">
+                    <order-by field-name="genId"/>
+                </entity-condition>
+            </actions>
+            <widgets>
+                <platform-specific>
+                    <html>
+                        <html-template
+                            location="component://order/template/NumberSeries/NumberSeries.ftl"/>
+                    </html>
+                </platform-specific>
+            </widgets>
+        </section>
+    </screen>
 </screens>

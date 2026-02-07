@@ -63,6 +63,7 @@ def createRiskManagement(){
         statusId     : "Send Approval to HOD",
         date:partiesDetails[-1].saveDate,
         prepared:userLogin.userLoginId,
+        stuatsDoc:"Open",
         typeHeader:partiesDetails[-1].type,
     ]
     delegator.create("RiskManagementHeader",newHeader)
@@ -243,6 +244,10 @@ if (parameters.docId && parameters.printdoc) {
     logInfo("It is working here" + parameters.docId)
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
+    if(parameters.open){
+        fematitle.stuatsDoc="closed"
+        fematitle.store()
+    }
     context.date = fematitle?.date
     if(parameters.approved == "ti"){
         logInfo("It is working capprove condition" + parameters.flowId)
@@ -253,20 +258,39 @@ if (parameters.docId && parameters.printdoc) {
                 acknoweldge = true
             }
             logInfo("status" + parameters.status)
-            documentFlow.shiftStatusId=parameters.status
+            if(parameters.status){
+                status=parameters.status
+            } else {
+                status="Approved"
+            }
+            documentFlow.shiftStatusId=status
             documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
             documentFlow.remarksContent=parameters.remarks
             documentFlow.store()
-            fematitle.statusId=parameters.status
+            
+            fematitle.statusId=status
             fematitle.store()
-            Map<String,Object> newApproval =[
+            if(status == "Approved"){
+                
+            } else {
+                Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
                 docId:parameters.docId,
                 statusId     : parameters.status,
                 acknoweldge:acknoweldge,
                 partyId:parameters.senderApprover,
             ]
-            delegator.create("DocumentApprovel",newApproval)        }
+            delegator.create("DocumentApprovel",newApproval)
+            }    
+            Map<String,Object> newDocRole =[
+                genId : delegator.getNextSeqId("DocumentRoles"),
+                docId:parameters.docId,
+                docType   : "risk",
+                roleType:parameters.role,
+                userLogin:parameters.roleName,
+            ]
+            delegator.create("DocumentRoles",newDocRole)  
+        }
     }
     if(parameters.approved == "re"){
         documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
@@ -278,6 +302,14 @@ if (parameters.docId && parameters.printdoc) {
             fematitle.statusId="Rejected"
             fematitle.store()
         }
+        Map<String,Object> newDocRole =[
+                genId : delegator.getNextSeqId("DocumentRoles"),
+                docId:parameters.docId,
+                docType   : "risk",
+                roleType:parameters.role,
+                userLogin:parameters.roleName,
+            ]
+            delegator.create("DocumentRoles",newDocRole)  
     }
     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
 
@@ -312,6 +344,11 @@ def statusCond = EntityCondition.makeCondition([
     EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
     shiftCond
 ], EntityOperator.AND)
+def statusCloseCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
+], EntityOperator.AND)
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
     logInfo("It is working here" + approval)
         context.approval=approval
@@ -320,6 +357,13 @@ def statusCond = EntityCondition.makeCondition([
         context.approvalList=approvalList
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
     context.printdoc = fematitle?.date
+    context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
+    context.closed = fematitle.stuatsDoc
+    def roleCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "risk")
+], EntityOperator.AND)
+    context.role=from('DocumentRoles').where(roleCond).queryList()
 }
 
 // --- FOR CREATE / VIEW ---
@@ -461,3 +505,4 @@ if(parameters.list){
     logInfo("Risk Data" + outputRiskDatas)
     context.ramsOutputDetails=outputRiskDatas
 }
+

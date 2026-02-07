@@ -652,6 +652,7 @@ under the License.
   <div>
       <label for="preparer">Send To Document</label>
       <select id="senderApprover">
+      <option value=""></option>
         <#list userLoginList as login>
           <option value="${login.userLoginId}">${login.partyId}</option>
         </#list>

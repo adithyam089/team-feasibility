@@ -443,6 +443,20 @@
 <div class="top-title-container">
     <h1></h1>
     <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
+    <#if approvalstate?has_content>
+    <#if closed?has_content>
+    <#if closed == "Open">
+ <form 
+      method="post"
+      action="viewriskManagement">
+  <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
+  <input type="hidden" name="printdoc" value="done" />
+  <input type="hidden" name="open" value="done" />
+ <input type="submit"  value="closed" />
+  </form>
+  </#if>
+  </#if>
+  </#if>
   </div>
 <div class="container">
   <header class="header">
@@ -534,13 +548,16 @@
 
   <#if ramsOutputTitle?has_content>  
     <footer class="footer">
-      <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>HOD</label><input type="text" id="hod" value="${ramsOutputTitle.hod!""}"/></div>    
+      <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
+      <#if role?has_content>
+        <#list role as data>
+            <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
+        </#list>
+      </#if>
     </footer>
     <#else>
     <footer class="footer">
       <div><label>Prepared By:</label><input type="text"  id="preparer" /></div>
-      <div><label>HOD</label><input type="text" id="hod" /></div>
     </footer>
   </#if>
 
@@ -570,7 +587,8 @@
 
     <div>
       <label>Send To Document</label>
-      <select name="senderApprover">
+      <select name="senderApprover" id="sender">
+        <option value=""></option>
         <#list userLoginList as login>
           <option value="${login.userLoginId}">
             ${login.partyId}
@@ -587,6 +605,11 @@
     <div>
       <label>Change Status</label>
       <input type="text" name="status" required id="statusNew"/>
+    </div>
+     <div>
+      <label>Document Role</label>
+      <input type="text" name="role" required />
+      <input type="text" name="roleName" placeholder="Enter the Name" required/>
     </div>
   </footer>
 </form>
@@ -661,12 +684,16 @@ document.getElementById("approveBtn")?.addEventListener("click", function () {
     document.getElementById("approvedFlag").value = "ti";
   console.log("work here")
     const statusEl = document.getElementById("statusNew");
+    const sender = document.getElementById("sender");
+
 console.log(statusEl.value)
-    if (statusEl.value == "") {
-      console.log("work here")
-        alert("Please enter change status");
-        statusEl?.focus();
-        return;
+    if(sender.value){
+      if (statusEl.value == "") {
+        console.log("work here")
+          alert("Please enter change status");
+          statusEl?.focus();
+          return;
+      }
     }
     document.getElementById("actionForm").submit();
 

@@ -240,10 +240,21 @@ td .cell-editable:focus {
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
-          <div class="form-group"><label>Review By</label><input type="text"  id="review"></div> 
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve"></div>          
+         
         </div>
       </section>
+      
+    <section class="card">
+        <h2 class="card-title">Approval Details</h2>
+    <div class="grid">
+        <label for="preparer">Send This Document To</label>
+        <select id="senderApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
+    </section>
       <div class="form-actions">
        <button id="submitbtn">Submit</button>
       </div>
@@ -263,18 +274,17 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
     const revision= document.getElementById("iqa").value;
     const date= document.getElementById("date").value;
     const prepare= document.getElementById("prepare").value;
-    const review= document.getElementById("review").value;
-    const approve= document.getElementById("approve").value;
+    
     const management= document.getElementById("management").value;
     const acknowledge= document.getElementById("acknowledge").value;
+    const senderApprover= document.getElementById("senderApprover").value;
     const section = document.getElementById("data_table");
    result.document={
                 docId: formateId,
                 iqa: revision,
                 date: date,
                 prepare:prepare,
-                review:review,
-                approve:approve,
+                senderApprover:senderApprover,
                 management:management,
                 acknowledge:acknowledge,
             };

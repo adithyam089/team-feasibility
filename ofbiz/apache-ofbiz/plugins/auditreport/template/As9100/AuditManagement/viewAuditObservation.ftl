@@ -133,7 +133,6 @@
 
     <div class="form-wrapper">
 
-        <form id="auditForm">
 
             <!-- AUDIT INFO -->
             <div class="card">
@@ -166,6 +165,8 @@
                         <label>Department</label>
                         <input type="text" id="dept" value="${auditHeader.department!""}" />
                     </div>
+                    <div class="form-group"><label>Status</label><input type="text" id="date" value="${auditHeader.statusId!""}"></div>          
+
 
                     <div class="form-group">
                         <label>Auditor Name</label>
@@ -217,26 +218,44 @@
                         <label>Prepared By</label>
                         <input type="text" id="preparedBy" value="${auditHeader.preparedBy!""}" />
                     </div>
-
-                    <div class="form-group">
-                        <label>Reviewed By</label>
-                        <input type="text" id="reviewedBy" value="${auditHeader.reviewBy!""}" />
-                    </div>
-
                     <div class="form-group">
                         <label>Approved By</label>
                         <input type="text" id="approvedBy" value="${auditHeader.approveBy!""}" />
                     </div>
                 </div>
             </div>
+             <#if approval?has_content>
+                    <section class="card">
+                <form id="actionForm"
+                    method="post"
+                    action="ViewAuditObservation">
+                <input type="hidden" name="flowId" value="${approval.genId}" />  
+                <input type="hidden" name="docId" value="${docId}" />
+                <input type="hidden" name="observation" value="done" />
+                <input type="hidden" name="printDoc" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
 
+                <div class="grid">
+                    <div class="form-group">
+                    <label>Remarks</label>
+                    <input type="text" name="remarks" required />
+                    </div> 
+                </div>
+                </form>
+
+                    <button type="button" id="approveBtn">Approve</button>
+
+                    
+                    <button type="button" id="rejectBtn">Reject</button>
+                    </section>
+                </#if>
             <button type="button" class="submit-btn" id="saveBtn">Update Report</button>
 
             <a href="<@ofbizUrl>AuditObservationReport?printDoc=done&docId=${auditHeader.docId}</@ofbizUrl>" class="submit-btn">
                 Print Report
             </a>
 
-        </form>
+
 
     </div>
 </div>
@@ -254,6 +273,17 @@ function addRow() {
         <td><input type="text" class="category" /></td>
     `;
 }
+document.addEventListener("DOMContentLoaded", function () {
+console.log(document.querySelector("form#actionForm"))
+ document.getElementById("approveBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "ti";
+            console.log("work here")
+            document.getElementById("actionForm").submit();
+        });
+        document.getElementById("rejectBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "re"; // reject
+            document.getElementById("actionForm").submit();
+        });})
 
 document.getElementById("saveBtn").addEventListener("click", function () {
     debugger;

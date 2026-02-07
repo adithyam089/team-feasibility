@@ -196,12 +196,13 @@
         <field name="parentDocId" type="id" />
         <field name="revision" type="id" />
         <field name="statusId" type="id-long"/> 
+        <field name="stuatsDoc" type="id-long"/>
         <field name="effectiveDate" type="date-time"/>        
         <field name="date" type="name" />
         <field name="approve" type="name" />
         <field name="incharge" type="name" />
         <field name="typeHeader" type="name" />
-        <field name="prepared" type="name" /> <!-- Field to store Base64-encoded string -->
+        <field name="prepared" type="name" /> 
         <field name="hod" type="name" />
         <field name="department" type="name" />
         <prim-key field="docId" />
@@ -719,6 +720,8 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="preparedBy" type="name"></field>
         <field name="reviewBy" type="name"></field>
         <field name="approveBy" type="name"></field>
@@ -770,6 +773,8 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
         <field name="status" type="very-long" />
         <field name="scheduleDate" type="date" />
@@ -802,6 +807,8 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
         <field name="process" type="short-varchar" />
         <field name="department" type="short-varchar"></field>
@@ -1074,6 +1081,7 @@
     </entity>
     <entity entity-name="DocumentApprovel" package-name="org.apache.ofbiz.PanguAi" title="Audit Document Approval Flow">
         <field name="genId" type="id-long" />
+        <field name="docType" type="name" />
         <field name="docId" type="id-long" />
         <field name="levelOfEdit" type="url"/>
         <field name="acknoweldge" type="url"/>
@@ -1088,6 +1096,15 @@
     <entity entity-name="updateDocuments" package-name="org.apache.ofbiz.PanguAi" title="Audit Document Approval Flow">
         <field name="genId" type="id-long" />
         <field name="docId" type="id-long" />
+        <field name="userLogin" type="url"/>
+        <field name="dateOfUserChange" type="url"/>
+        <prim-key field="genId" />
+    </entity>
+    <entity entity-name="DocumentRoles" package-name="org.apache.ofbiz.PanguAi" title="Audit Document Approval Flow">
+        <field name="genId" type="id-long" />
+        <field name="docId" type="id-long" />
+        <field name="docType" type="name" />
+        <field name="roleType" type="url"/>
         <field name="userLogin" type="url"/>
         <field name="dateOfUserChange" type="url"/>
         <prim-key field="genId" />

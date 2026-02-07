@@ -105,7 +105,7 @@ under the License.
             <key-map field-name="productStoreGroupId"/>
         </view-link>
     </view-entity>
-    <entity entity-name="GSNote"
+   <entity entity-name="GSNote"
         package-name="org.apache.ofbiz.shipment.shipment"
         title="Goods Schedule Note"
         never-cache="true">
@@ -120,7 +120,7 @@ under the License.
     <field name="requirementId" type="id"/>
     <field name="requiredByDate" type="date-time"/>
     <field name="requirementStartDate" type="date-time"/> 
-    <field name="statusId" type="id"/>        <!-- Manual entry dropdown -->
+    <field name="statusId" type="id" length="20"/>        <!-- Manual entry dropdown -->
 
     <prim-key field="orderId"/>
     <prim-key field="orderItemSeqId"/>
@@ -130,4 +130,5 @@ under the License.
         <key-map field-name="orderItemSeqId" rel-field-name="orderItemSeqId"/>
     </relation>
 </entity>
+
 </entitymodel>

@@ -169,6 +169,9 @@
     row-gap: 20px;         
     column-gap: 32px;     
 }
+#senderApprover{
+        width: auto;
+}
 
 </style>
 
@@ -253,20 +256,20 @@
                 <label>Prepared By</label>
                 <input type="text" name="preparedBy" />
             </div>
-
-            <div class="form-group">
-                <label>Reviewed By</label>
-                <input type="text" name="reviewedBy" />
-            </div>
-
-            <div class="form-group">
-                <label>Approved By</label>
-                <input type="text" name="approvedBy" />
-            </div>
         </div>
     </div>
 
-
+     <section class="card">
+        <h2 class="card-title">Approval Details</h2>
+    <div class="grid">
+        <label for="preparer">Send This Document To</label>
+        <select id="senderApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
+    </section>
     <button type="submit" id="submitBtn" class="submit-btn">Submit Report</button>
 
     </main>
@@ -280,21 +283,53 @@
 
 
 document.getElementById("addRowBtn").addEventListener("click", function () {
-  const tbody = document.querySelector("table tbody");
-  const newRow = document.createElement("tr");
-   // 4 editable divs
-  for (let i = 0; i < 4; i++) {
-    const td = document.createElement("td");
-    const div = document.createElement("div");
-    div.className = "cell-editable";
-    div.contentEditable = "true";
-    div.style.padding = "0.7rem";
-    div.addEventListener("click", () => openEditor(div));
-    td.appendChild(div);
-    newRow.appendChild(td);
-  } 
-  tbody.appendChild(newRow);
+    const tbody = document.querySelector("table tbody");
+    const newRow = document.createElement("tr");
+    const snoTd = document.createElement("td");
+    snoTd.textContent = tbody.rows.length + 1;
+    snoTd.style.textAlign = "center";
+    newRow.appendChild(snoTd);
+    for (let i = 0; i < 3; i++) {
+        const td = document.createElement("td");
+
+        // 🔹 First 3 columns → editable div
+        if (i < 2) {
+            const div = document.createElement("div");
+            div.className = "cell-editable";
+            div.contentEditable = "true";
+            div.style.padding = "0.7rem";
+            div.addEventListener("click", () => openEditor(div));
+            td.appendChild(div);
+        }
+        // 🔹 4th column → select option
+        else {
+            const select = document.createElement("select");
+            select.className = "form-control";
+            select.style.width = "auto";
+
+            const options = [
+                { value: "", text: "Select" },
+                { value: "O+", text: "Conformance - O+" },
+                { value: "OI", text: "Opportunity for Improvement - OI" },
+                { value: "NC", text: "Non-conformance - NC" }
+            ];
+
+            options.forEach(opt => {
+                const option = document.createElement("option");
+                option.value = opt.value;
+                option.textContent = opt.text;
+                select.appendChild(option);
+            });
+
+            td.appendChild(select);
+        }
+
+        newRow.appendChild(td);
+    }
+
+    tbody.appendChild(newRow);
 });
+
 
     function removeRow(btn) {
         const row = btn.closest("tr");
@@ -314,9 +349,8 @@ document.getElementById("submitBtn").addEventListener("click", function () {
     /*
     const auditeeSign   = document.querySelector("input[name='auditeeSign']").value.trim();
     const auditorSign   = document.querySelector("input[name='auditorSign']").value.trim();*/
-    const preparedBy    = document.querySelector("input[name='preparedBy']").value.trim();
-    const reviewedBy    = document.querySelector("input[name='reviewedBy']").value.trim();
-    const approvedBy    = document.querySelector("input[name='approvedBy']").value.trim();
+    const preparedBy    = document.querySelector("input[name='preparedBy']").value.trim()
+    const senderApprover= document.getElementById("senderApprover").value;
 
     // ---------------- TABLE ROWS ----------------
     const tableRows = [];
@@ -327,7 +361,7 @@ document.getElementById("submitBtn").addEventListener("click", function () {
         tableRows.push({
             clause: cells[1]?.innerText.trim() || "",
             observation: cells[2]?.innerText.trim() || "",
-            category: cells[3]?.innerText.trim() || ""
+            category: cells[3]?.querySelector("select")?.value || ""
         });
     });
 
@@ -341,8 +375,7 @@ const header = {
     auditorName: auditorName,
     auditeeName: auditeeName,
     preparedBy: preparedBy,
-    reviewedBy: reviewedBy,
-    approvedBy: approvedBy
+    senderApprover:senderApprover,
 };
 
     const payload = {
@@ -370,7 +403,7 @@ const header = {
         document.getElementById("loadingOverlay").style.display = "flex";
     }
 
-    // ---------------- AJAX CALL ----------------
+   / // ---------------- AJAX CALL ----------------
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditObservation", true);
     xhr.setRequestHeader("Content-Type", "application/json");
