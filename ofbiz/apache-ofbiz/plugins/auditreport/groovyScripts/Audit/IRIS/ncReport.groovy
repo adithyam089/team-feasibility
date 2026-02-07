@@ -8,6 +8,14 @@ import java.text.SimpleDateFormat
  * Save Internal Audit Observation Form
  * Equivalent to saveCmAudit() logic
  */
+if(parameters.recNo){
+    logInfo("It is recNo" + parameters.recNo)
+    docId=parameters.recNo
+    auditObservation=from("InternalAuditObservationHeader").where('docId',docId).queryFirst()
+    auditData=from('InternalAuditObservation').where('docId',docId).queryList()
+    context.auditObservation=auditObservation
+    context.auditData=auditData
+}
 def createAuditNC() {
     logInfo("Saving Audit NC Report ...")
 

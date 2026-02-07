@@ -124,8 +124,20 @@
     .submit-btn:hover {
         background: #1e3a8a;
     }
-</style>
+    .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 
+</style>
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="CreateAuditNcReport?recNo=${auditHeader.docId!""}"><button >Create NC</button></a> 
+  </div>
 <div class="app-container">
     <div class="app-header">
         <h3>Internal Audit Observation Report</h3>

@@ -376,7 +376,7 @@
     <table>
       <thead>
   <tr>
-    
+    <th rowspan="2">Date</th>
     <th rowspan="2">Si No.</th>
     <th rowspan="2">Int. Parties</th>
     <th rowspan="2">Risk Identified</th>
@@ -409,8 +409,9 @@
       <tbody>
       <#assign s=1>
       <#list ramsOutputDetails as group>
+      
         <tr>
-            
+            <td><div >${group.riskData.createdStamp?string("dd-MM-yyyy")!" "}</div></td>
             <td><div >${s}</div></td>
              <td><div >${group.riskData.interestedParties!" "}</div></td>
               <td><div >${group.riskData.riskIdentified!" "}</div></td>

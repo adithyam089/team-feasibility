@@ -728,11 +728,13 @@
                 <parameter param-name="printDoc" value="done"/>
             </hyperlink>
         </field>
-        <field name="reviewBy" ><display/></field>
         <field name="preparedBy" ><display/></field>
         <field name="approveBy" ><display/></field>
         <field name="addtionalDetail"><hidden /></field>
         <field name="doctype"><hidden /></field>
+         <field name="statusId"><hidden /></field>
+        <field name="parentDocId"><hidden /></field>
+        <field name="reviewBy"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
     </form>
     <form name="findAuditObservation" target="AuditObservationSearch" title="" type="single" 
@@ -743,8 +745,7 @@
         <field name="auditorName" position="1"><text/></field>
         <field name="auditeeName" position="2"><text/></field>
          <field name="preparedBy" position="1"><text></text></field>
-        <field name="reviewBy" title="Reviewed By" position="2"><text></text></field>
-        <field name="approveBy" position="1"><text></text></field>
+        <field name="approveBy" position="2"><text></text></field>
         <field name="docDate" position="1"><date-find type="date"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="approver" ><hidden value="update"/></field>
@@ -753,6 +754,9 @@
         <field name="process"><hidden /></field>
         <field name="addtionalDetail"><hidden /></field>
         <field name="noConditionFind"><hidden value="Y"/></field>
+         <field name="statusId"><hidden /></field>
+          <field name="reviewBy"><hidden /></field>
+        <field name="parentDocId"><hidden /></field>
         <sort-order>
             <field-group>
                 <sort-field name="docId"/>
@@ -760,7 +764,6 @@
                  <sort-field name="auditorName"/>
                   <sort-field name="auditeeName"/>
                 <sort-field name="preparedBy"/>
-                <sort-field name="reviewBy"/>
                 <sort-field name="approveBy"/>
                 <sort-field name="docDate"/>
             </field-group>

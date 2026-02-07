@@ -305,11 +305,11 @@ button, .btn-submit {
         <div class="grid">
             <div class="form-group">
                 <label for="process">Process </label>
-                <input id="process" type="text" name="process" id="process" value="${process!}" />
+                <input id="process" type="text" name="process" id="process" <#if auditObservation?has_content>value="${auditObservation.process!""}"</#if> />
             </div>
             <div class="form-group">
                 <label for="dept">Department</label>
-                <input id="dept" type="text" name="dept" id="dept" value="${dept!}" />
+                <input id="dept" type="text" name="dept" id="dept" <#if auditObservation?has_content>value="${auditObservation.department!""}"</#if> />
             </div>
 
             <div class="form-group">
@@ -318,7 +318,7 @@ button, .btn-submit {
             </div>
             <div class="form-group">
                 <label for="auditor">Auditor</label>
-                <input id="auditor" type="text" name="auditor" id="auditor" value="${auditor!}" />
+                <input id="auditor" type="text" name="auditor" id="auditor" <#if auditObservation?has_content>value="${auditObservation.auditorName!}"</#if> />
             </div>
 
             <div class="form-group">
@@ -350,7 +350,23 @@ button, .btn-submit {
         <div style="margin-top:10px;">
             <div class="form-group">
                 <label style="width:auto; min-width:var(--label-w);">&nbsp;</label>
-                <textarea name="audit_finding" id="audit_finding">${audit_finding!}</textarea>
+                <#if auditData?has_content>
+                <textarea name="audit_finding"
+                        id="audit_finding"
+                        rows="10"
+                        style="width:100%;">
+                
+                <#list auditData as row>
+                Clause       : ${row.clause!}
+                Observation  : ${row.observation!}
+                Category     : ${row.category!}
+                /
+                </#list>
+                </textarea>
+                <#else>
+                    <textarea name="audit_finding" id="audit_finding">${audit_finding!}</textarea>
+                </#if>
+                
             </div>
         </div>
         </section>
