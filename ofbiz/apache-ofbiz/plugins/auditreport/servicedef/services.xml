@@ -227,6 +227,13 @@
         auth="true">
         <attribute name="PhysicalAuditCheck" type="java.util.List" mode="IN"/>   
     </service> 
+    <service name="updatePhysicalAuditCheckList"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"
+        invoke="updatePhysicalAuditCheck"
+        auth="true">
+        <attribute name="PhysicalAuditCheck" type="java.util.List" mode="IN"/>   
+    </service>
     <service name="createAuditCheckListData" default-entity-name="Question" engine="groovy"
                 location="component://AuditReport/groovyScripts/Audit/QuestionService.groovy" invoke="createQuestion" auth="true">
         <description>Create a question</description>
@@ -239,10 +246,26 @@
         <auto-attributes include="pk" mode="OUT" optional="false"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service> 
+    <service name="updateAuditCheckListData"
+         default-entity-name="AuditCheckList"
+         engine="entity-auto"
+         invoke="update"
+         auth="true">
+        <description>Update Audit Check List</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>    
     <service name="saveCmAudit"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"
         invoke="saveCmAudit"
+        auth="true">
+        <attribute name="cmAuditData" type="java.util.Map" mode="IN"/>   
+    </service>     
+    <service name="updateCmAudit"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/IRIS/cmAuditSheet.groovy"
+        invoke="updateCmAudit"
         auth="true">
         <attribute name="cmAuditData" type="java.util.Map" mode="IN"/>   
     </service> 

@@ -187,6 +187,7 @@ input[readonly], textarea[readonly] {
     <form id="cmAuditForm">
     <div class="accordion-body">
 
+        <input type="hidden" name="cmAuditId" value="${cmAuditListTitle.cmAuditId!""}" />
         <div class="view-grid">
             <div>
                 <span class="v-label">Format No:</span>
@@ -341,8 +342,8 @@ input[readonly], textarea[readonly] {
         <a href="<@ofbizUrl>printCombinedCmAuditSheet?printDoc=done&formateId=${cmAuditListTitle.formatNo}</@ofbizUrl>"
            class="btn">Print</a>
 
-        <button id="editBtn" type="button" class="btn" >Edit</button>
-        <button id="saveBtn" type="button" class="btn" style="display:none;">Save</button>
+        <button id="editBtn3" type="button" class="btn" >Edit</button>
+        <button id="saveBtn3" type="button" class="btn" style="display:none;">Save</button>
     </div>
     </form>
 </div>
@@ -356,7 +357,7 @@ input[readonly], textarea[readonly] {
 </div>
 
 <script>
-
+debugger;
 function toggleAccordion(header) {
     const item = header.parentElement;
 
@@ -398,10 +399,10 @@ function setEditableMode(enable) {
 }
 
 /* EDIT BUTTON */
-document.getElementById("editBtn").addEventListener("click", function () {
+document.getElementById("editBtn3").addEventListener("click", function () {
     setEditableMode(true);
     this.style.display = "none";
-    document.getElementById("saveBtn").style.display = "inline-block";
+    document.getElementById("saveBtn3").style.display = "inline-block";
     document.getElementById("addRowBtn").style.display = "inline-block";
     document.getElementById("addColBtn").style.display = "inline-block";
 });
@@ -447,9 +448,91 @@ function readFileAsBase64(file) {
         reader.readAsDataURL(file);
     });
 }
-document.getElementById("saveBtn").addEventListener("click",  async function () {
+function addRow() {
+    const tableBody = document.getElementById("tableBody");
+    const headerCount = document.querySelectorAll("#auditTable thead th").length;
+
+    const tr = document.createElement("tr");
+
+    for (let i = 0; i < headerCount; i++) {
+        const td = document.createElement("td");
+
+        // First two columns: Part No, Description
+        if (i === 0 || i === 1 || i === 2) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "form-control";
+            td.appendChild(input);
+        } 
+        // Dynamic columns
+        else {
+            const textInput = document.createElement("input");
+            textInput.type = "text";
+            textInput.className = "form-control mb-1";
+
+            const fileInput = document.createElement("input");
+            fileInput.type = "file";
+            fileInput.className = "form-control";
+
+            td.appendChild(textInput);
+            td.appendChild(fileInput);
+        }
+
+        tr.appendChild(td);
+    }
+
+    tableBody.appendChild(tr);
+}
+function addColumn() {
+    const columnName = prompt("Enter Column Name");
+    if (!columnName) return;
+
+    const table = document.getElementById("auditTable");
+    const headerRow = table.querySelector("thead tr");
+    const bodyRows = table.querySelectorAll("tbody tr");
+
+    // ----- Add header -----
+    const th = document.createElement("th");
+    th.textContent = columnName;
+    headerRow.appendChild(th);
+
+    // ----- Add cells for existing rows -----
+    bodyRows.forEach(row => {
+        const td = document.createElement("td");
+
+        const textInput = document.createElement("input");
+        textInput.type = "text";
+        textInput.className = "form-control mb-1";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.className = "form-control";
+
+        td.appendChild(textInput);
+        td.appendChild(fileInput);
+
+        row.appendChild(td);
+    });
+}
+function getColumnHeader() {
+    const headers = [];
+    const headerCells = document.querySelectorAll("#auditTable thead th");
+
+    headerCells.forEach((th, index) => {
+        const text = th.textContent.trim();
+
+        // Skip Sr No column
+        if (!text || text.toLowerCase().includes("sr")) return;
+
+        headers.push(text);
+    });
+
+    return headers;
+}
+document.getElementById("saveBtn3").addEventListener("click",  async function () {
 
     // ---------- HEADER INPUTS ----------
+    const cmAuditId   = document.querySelector("input[name='cmAuditId']").value.trim();
     const formatNo   = document.querySelector("input[name='formatNo']").value.trim();
     const revision     = document.querySelector("input[name='revision']").value.trim();
     const saveDate          = document.querySelector("input[name='saveDate']").value.trim();
@@ -521,6 +604,7 @@ document.getElementById("saveBtn").addEventListener("click",  async function () 
 
 // ---------- MERGING FORM PAYLOAD ----------
 const headerData = {
+    cmAuditId,
     formatNoNew,
     revision,
     saveDate,
@@ -553,22 +637,11 @@ const payload = {
 
 console.log("Audit Data",payload);
 
-    // ---------- VALIDATION ----------
-   if (formatNoNew == formatNo) {
-        alert("The Revision number needs to be changed");
-        return;
-    }
-    formatNo.value=formatNoNew
-    if(formatNo.length == 0){
-        alert("The Revision number needs to be changed");
-        return;
-    }
-
     document.getElementById("loadingOverlay").style.display = "flex";
 
     // ---------- AJAX CALL ----------
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/saveCmAudit", true);
+    xhr.open("POST", "/AuditReport/control/updateCmAudit", true);
     xhr.setRequestHeader("Content-Type", "application/json");
 
     xhr.onreadystatechange = function () {
@@ -577,7 +650,6 @@ console.log("Audit Data",payload);
 
             if (xhr.status === 200) {
                 alert("CM Audit Sheet saved successfully!");
-                window.location.href = "/AuditReport/control/ViewCmAudit?printDoc=it&formatNo=" + encodeURIComponent(formatNoNew);
                 console.log("Response:", xhr.responseText);
             } else {
                 alert("Failed to save data.");

@@ -518,6 +518,14 @@ under the License.
             </response>
             <response name="error" type="view" value="AuditCheckList"/>
     </request-map>
+    <request-map uri="editAuditCheckList">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updateAuditCheckListData"/>
+            <response name="success" type="view" value="ViewCmAuditCombined"/>
+            <response name="error" type="view" value="ViewCmAuditCombined"/>
+    </request-map>    
     <request-map uri="ViewAuditCheckList"><security https="true" auth="true"/><response name="success" type="view" value="ViewAuditCheckList"/></request-map>
     <request-map uri="AuditCheckListReport">
         <security https="true" auth="true"/>
@@ -541,6 +549,14 @@ under the License.
             <response name="success" type="view" value="CreateCmAuditSheet"/>
             <response name="error" type="view" value="PhysicalAuditCheckList"/>
     </request-map>
+    <request-map uri="updatePhysicalAuditCheckList">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updatePhysicalAuditCheckList"/>
+            <response name="success" type="view" value="ViewCmAuditCombined"/>
+            <response name="error" type="view" value="ViewCmAuditCombined"/>
+    </request-map>    
     <request-map uri="ViewPhysicalAuditCheckList"><security https="true" auth="true"/><response name="success" type="view" value="ViewPhysicalAuditCheckList"/></request-map>
     <request-map uri="PhysicalAuditCheckListReport">
         <security https="true" auth="true"/>
@@ -568,6 +584,14 @@ under the License.
             <event type="service" path="" invoke="saveCmAudit"/>
             <response name="success" type="view" value="CreateCmAuditSheet"/>
             <response name="error" type="view" value="CreateCmAuditSheet"/>
+    </request-map>
+    <request-map uri="updateCmAudit">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updateCmAudit"/>
+            <response name="success" type="view" value="ViewCmAuditCombined"/>
+            <response name="error" type="view" value="ViewCmAuditCombined"/>
     </request-map>
     <request-map uri="ViewCmAudit">
         <!-- <event type="service" invoke="createQuestion"/>
