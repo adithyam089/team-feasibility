@@ -480,30 +480,87 @@
                 <set field="titleProperty" value="Change Register Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
+                  <entity-condition entity-name="ChangeRegisterData"
+                      list="changeRegisterList">
+        <order-by field-name="changeDate"/>
+    </entity-condition>
+
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">
                     
                     <decorator-section name="body">
-                   <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
-                    <decorator-section name="menu-bar">
-                        <container style="button-bar">
-                            <link target="CreateChangeRegisterDoc" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
-                        </container>
-                    </decorator-section>
-                    <decorator-section name="search-options">
-                            <include-form name="findchangeregister" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>
-                    <decorator-section name="search-results">
-                            <include-form name="resultchangeregister" location="component://AuditReport/widget/AuditReportForms.xml"/>
-                    </decorator-section>
-                    </decorator-screen>
+                 <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/IRIS/searchChangeRegister.ftl"/></html>
+                                </platform-specific>
                     </decorator-section>
                     
                 </decorator-screen>
             </widgets>
         </section>
     </screen>
+    <screen name="approveChangeManagement">
+    <section>
+        <actions>
+
+            <set field="titleProperty" value="Approve Change Management"/>  
+            <set field="tabButtonItem" value="changeManagement"/>
+            <set field="approveDoc" value="done"/>
+
+            <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeregister.groovy"/>
+
+        </actions>
+
+        <widgets>
+            <decorator-screen name="As9100Decorator"
+                              location="${parameters.mainDecoratorLocation}"> 
+
+                <decorator-section name="body">
+
+                    <platform-specific>
+                        <html>
+                            <html-template location="component://AuditReport/template/IRIS/approveChangeRegister.ftl"/>
+                        </html>
+                    </platform-specific>
+
+                </decorator-section>
+
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
+
+
+
+<screen name="approveChangeDetail">
+    <section>
+        <actions>
+
+            <set field="titleProperty" value="Approve Change Management"/>  
+            <set field="tabButtonItem" value="changeManagement"/>
+
+            <script location="component://AuditReport/groovyScripts/Audit/IRIS/changeregister.groovy"/>
+
+        </actions>
+
+        <widgets>
+            <decorator-screen name="As9100Decorator"
+                              location="${parameters.mainDecoratorLocation}"> 
+
+                <decorator-section name="body">
+
+                    <platform-specific>
+                        <html>
+                            <html-template location="component://AuditReport/template/IRIS/approveChangeDetail.ftl"/>
+                        </html>
+                    </platform-specific>
+
+                </decorator-section>
+
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
     <screen name="CreateChangeRegisterDoc">
         <section>
             <actions>

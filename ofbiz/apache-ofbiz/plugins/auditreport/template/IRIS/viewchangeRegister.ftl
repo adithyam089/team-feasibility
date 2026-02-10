@@ -377,92 +377,545 @@ under the License.
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .flow-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.flow-item {
+  display: flex;
+  justify-content: center;
+}
+
+.flow-circle {
+  width: 200px;
+  height: 200px;
+
+  border: 3px solid #000;
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  background: #ffffff;
+}
+/* ===== FLOW CONTAINER ===== */
+
+.flow-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f7f9fc;
+  border-radius: 8px;
+  border: 1px solid #dce3ef;
+}
+
+
+/* ===== EACH STEP ===== */
+
+.flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ===== CIRCLE DESIGN ===== */
+
+.flow-circle {
+  min-width: 180px;
+  padding: 10px 12px;
+  background: white;
+  border: 2px solid #2b3a8f;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  font-size: 13px;
+}
+
+
+/* ===== CONNECTING LINE ===== */
+
+.flow-line {
+  display: flex;
+  align-items: center;
+  margin: 0 5px;
+}
+
+.flow-line:after {
+  content: "";
+  width: 40px;
+  height: 2px;
+  background: #2b3a8f;
+  display: block;
+  margin-left: 5px;
+}
+
+.flow-text {
+  font-size: 12px;
+  color: #2b3a8f;
+  font-weight: bold;
+}
+
+
+/* ===== STATUS TAGS ===== */
+
+.status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.status.approved {
+  background: #d4f5d4;
+  color: #0b6e0b;
+  border: 1px solid #0b6e0b;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #8a6d1a;
+  border: 1px solid #8a6d1a;
+}
+
+
+/* ===== REMARKS BOX ===== */
+
+.remarks-box {
+  margin-top: 8px;
+  padding: 6px;
+  background: #f1f4fa;
+  border-radius: 6px;
+  text-align: left;
+  border: 1px solid #cdd6ea;
+}
+
+.remarks-text {
+  font-size: 12px;
+  color: #333;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+
+  .flow-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flow-line:after {
+    width: 2px;
+    height: 25px;
+  }
+
+  .flow-circle {
+    width: 100%;
+  }
+}
+/* Modal overlay */
+#editorModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#editorModal.show {
+  display: flex;
+  opacity: 1;
+}
+
+/* Modal box */
+#editorBox {
+  background: #fff;
+  width: 50%;           /* moderate width */
+  max-width: 500px;     /* limit width on large screens */
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transform: scale(0.9);
+  animation: popupZoom 0.3s ease forwards;
+}
+
+/* Modal open animation */
+@keyframes popupZoom {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Textarea inside modal */
+#editorTextarea {
+  width: 100%;
+  height: 150px;       /* good height without covering screen */
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Button container */
+.editor-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Buttons styling */
+.editor-buttons button {
+  padding: 0.5rem 1rem;
+  background-color: #0c2d7c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.editor-buttons button:hover {
+  background-color: #09205a;
+}
+
+/* Responsive for small screens */
+@media (max-width: 600px) {
+  #editorBox {
+    width: 90%;
+    padding: 15px;
+  }
+  #editorTextarea {
+    height: 120px;
+  }
+}
+
 </style>
 <#assign i=0/>
-
+<button type="button"
+        class="buttontext create"
+        onclick="location.href='<@ofbizUrl>ChangeRegister</@ofbizUrl>'">
+    Back
+</button>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">CHANGE MANAGEMENT REGISTER </h1>
     <#if ramsOutputTitle?has_content>
       <div class="header-info">
-        <div><label>Doc No: </label><input type="text" id="docId" value="${ramsOutputTitle.docId!""}"/></div>
-        <div><label>Rev No: </label><input type="text" id="revision" value="${ramsOutputTitle.revision!""}"/></div>
         <div style="margin-top:1rem;"><label>Rev Date: </label><input type="date" id="saveDate" value="${ramsOutputTitle.date!""}"/></div>
       </div>
       <#else>
             <div class="header-info">
-        <div><label>Doc No: <input type="text" id="docId" /></div>
-        <div><label>Rev No: <input type="text" id="revision" /></div>
         <div style="margin-top:1rem;"><label>Rev Date: </label><input type="date" id="saveDate" /></div>
       </div>
       </#if>
-  </header>
+  </header><div class="scroll-wrapper">
+  <table id="changeTable">
+    <thead>
+      <tr>
+        <th rowspan="2">SI No</th>
+        <th rowspan="2">Date</th>
+        <th colspan="4">Change Type</th>
+        <th rowspan="2">Temporary/ Permanent</th>
+        <th rowspan="2">Requested by</th>
+        <th rowspan="2">Approved by</th>
+        <th rowspan="2">Customer Communication</th>
+        <th rowspan="2">Remark</th>
+        <th rowspan="2">Status</th>
+      </tr>
+      <tr>
+        <th>Man</th>
+        <th>Machine</th>
+        <th>Material</th>
+        <th>Method</th>
+      </tr>
+    </thead>
 
-  <div class="scroll-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th rowspan="2">SI No</th>
-          <th rowspan="2">Date</th>
-          <th colspan="4">Change Type</th>
-          <th rowspan="2">Temporary/ Permanent</th>
-          <th rowspan="2">Requested by </th>
-          <th rowspan="2">Approved by</th>
-          <th rowspan="2">Customer Communication</th>
-          <th rowspan="2">Remark</th>
-        </tr>
-        <tr>  
-          <th>Man</th>
-          <th>Machine</th>
-          <th>Material</th>
-          <th>Method</th>
-        </tr>
-      </thead>
-      <tbody>
-      
-        <#list ramsOutputDetails as group>
-        <#assign i = i + 1>
-        <tr >
-              <td ><div>${i}</div></td>
-              <td ><div>${group.changeDate!" "}</div></td>
-              <td ><div>${group.changeMan!" "}</div></td>
-              <td ><div>${group.changeMachine!" "}</div></td>
-              <td ><div>${group.changeMaterial!" "}</div></td>
-              <td ><div>${group.changeMethod!" "}</div></td>
-              <td ><div>${group.changeType!" "}</div></td>
-              <td ><div>${group.requestBy!" "}</div></td>
-              <td ><div>${group.approveBy!" "}</div></td>
-              <td ><div>${group.custCommunication!" "}</div></td>
-              <td ><div>${group.remark!" "}</div></td>
-        </tr>
-        </#list>
-      </tbody>
-    </table>
-  </div>
+    <#if ramsOutputDetails?has_content>
+    <tbody id="tableBody">
+      <#assign i = 0>
+      <#list ramsOutputDetails as group>
+      <#assign i = i + 1>
+      <tr>
+        <td><div>${i}</div></td>
+        <td><div><input type="date" value="${group.changeDate!""}"/></div></td>
 
-  
-  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text"  id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>Reviewed By</label><input type="text" id="reviewer" value="${ramsOutputTitle.reviewer!""}"/></div>
-      <div><label>Approved By</label><input type="text" id="approver" value="${ramsOutputTitle.approve!""}"/></div>
-    </footer>
+        <td><div class="cell-editable" contenteditable="true">${group.changeMan!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.changeMachine!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.changeMaterial!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.changeMethod!""}</div></td>
+
+        <td>
+          <select>
+            <option value="Temporary" <#if group.changeType=="Temporary">selected</#if>>Temporary</option>
+            <option value="Permanent" <#if group.changeType=="Permanent">selected</#if>>Permanent</option>
+          </select>
+        </td>
+
+        <td><div class="cell-editable" contenteditable="true">${group.requestBy!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.approveBy!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.custCommunication!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.remark!""}</div></td>
+        <td><div class="cell-editable" contenteditable="true">${group.status!""}</div></td>
+      </tr>
+      </#list>
+    </tbody>
+
     <#else>
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text" id="preparer" /></div>
-      <div><label>Reviewed By</label><input type="text" id="reviewer" /></div>
-      <div><label>Approved By</label><input type="text" id="approver" /></div>
-    </footer>
-    </#if>
+    <tbody id="tableBody">
+      <#list 1..3 as r>
+      <tr>
+        <td><div class="cell-editable" contenteditable="true">${r}</div></td>
+        <td><div><input type="date"/></div></td>
 
-  
- <button ><a style="color:white; font-size:1.2rem;" href="ChangeRegisterReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
+        <#list 1..4 as i>
+        <td><div class="cell-editable" contenteditable="true"></div></td>
+        </#list>
+
+        <td>
+          <select>
+            <option value="Temporary">Temporary</option>
+            <option value="Permanent">Permanent</option>
+          </select>
+        </td>
+
+        <#list 1..3 as i>
+        <td><div class="cell-editable" contenteditable="true"></div></td>
+        </#list>
+
+        <td><div class="cell-editable" contenteditable="true"></div></td>
+      </tr>
+      </#list>
+    </tbody>
+    </#if>
+  </table>
+</div>
+
+<!-- EDITOR MODAL -->
+<div id="editorModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:999;">
+  <div id="editorBox" style="background:white; padding:1rem; border-radius:8px; width:400px; max-width:90%;">
+    <textarea id="editorTextarea" style="width:100%; height:150px;"></textarea>
+    <div style="text-align:right; margin-top:0.5rem;">
+      <button onclick="closeEditor(true)">Save</button>
+      <button onclick="closeEditor(false)">Cancel</button>
+    </div>
+  </div>
 </div>
 
 
 
+ <#if ramsOutputTitle?has_content>  
+  <footer class="footer">
+    <div>
+      <label>Prepared By</label>
+      <input type="text" id="preparer"
+             value="${ramsOutputTitle.prepared!userLogin.userLoginId}"/>
+    </div>
+  </footer>
+
+<#else>
+
+  <footer class="footer">
+    <div>
+      <label>Prepared By</label>
+      <input type="text" id="preparer"
+             value="${userLogin.userLoginId}"/>
+    </div>
+  </footer>
+
+</#if>
 
 
+  
+ <button ><a style="color:white; font-size:1.2rem;" href="ChangeRegisterReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
+ 
+<#if approval?has_content>
+<form id="actionForm" method="post" action="ViewChangeRegister">
+  <input type="hidden" name="flowId" value="${approval.genId}" />  
+  <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
+  <input type="hidden" name="printdoc" value="done" />
+  <input type="hidden" name="approved" id="approvedFlag" />
 
+  <footer class="footer">
+    <div>
+      <label>Submit for review/ approval</label>
+      <select name="senderApprover" id="sender">
+        <option value=""></option>
+        <#list userLoginList as login>
+          <option value="${login.userLoginId}">
+            ${login.partyId}
+          </option>
+        </#list>
+      </select>
+    </div>
+    <div>
+      <label>Remarks</label>
+      <input type="text" name="remarks"/>
+    </div>
+    <div>
+      <label>Approver/Reviewer</label>
+      <input type="text" name="role" placeholder="Enter the Role"/>
+      <input type="text" name="roleName" placeholder="Enter the Name"/>
+    </div>
+  </footer>
+</form>
 
+<button type="button" id="approveBtn">Accept</button>
+<button type="button" id="rejectBtn">Reject</button>
+</#if>
 
+<div class="flow-container">
+
+  <#-- ===== Prepared Stage ===== -->
+  <#if ramsOutputTitle?has_content && ramsOutputTitle.prepared?has_content>
+    <div class="flow-item">
+      <div class="flow-circle prepared">
+        Prepared on ${ramsOutputTitle.date!""}
+      </div>
+    </div>
+  </#if>
+
+  <#-- ===== Approval Flow ===== -->
+  <#if approvalList?has_content>
+
+    <#list approvalList as approval>
+
+      <div class="flow-line">
+        <span class="flow-text">Send To -</span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-circle">
+
+          <p>
+            <strong>${approval.partyId!""}</strong>
+            <br/>
+
+            <#-- ===== STATUS PRIORITY LOGIC ===== -->
+            <#if approval.shiftStatusId?has_content>
+              <span class="status approved">Approved</span>
+
+            <#elseif approval.statusId?has_content>
+              <#-- Optional: handle rejected specifically -->
+              <#if approval.statusId?matches("(?i).*reject.*")>
+                <span class="status rejected">Rejected</span>
+              <#else>
+                <span class="status pending">${approval.statusId}</span>
+              </#if>
+
+            <#else>
+              <span class="status pending">Pending</span>
+            </#if>
+
+          </p>
+
+          <#-- ===== Remarks Section ===== -->
+          <#if approval.remarksContent?has_content>
+            <div class="remarks-box">
+              <strong>Remarks:</strong>
+              <div class="remarks-text">
+                ${approval.remarksContent!""}
+              </div>
+            </div>
+          </#if>
+
+        </div>
+      </div>
+
+    </#list>
+
+  <#else>
+
+    <div class="flow-item">
+      <div class="flow-circle pending">
+        Approval Not Started
+      </div>
+    </div>
+
+  </#if>
+
+</div>
+
+<script>
+let currentCell = null;
+
+function openEditor(cell) {
+  currentCell = cell;
+  document.getElementById('editorTextarea').value = cell.innerText.trim();
+  const modal = document.getElementById('editorModal');
+  modal.style.display = 'flex';
+  modal.classList.add('show');
+  setTimeout(() => { document.getElementById('editorTextarea').focus(); }, 150);
+}
+
+function closeEditor(save) {
+  const modal = document.getElementById('editorModal');
+  const text = document.getElementById('editorTextarea').value;
+  if (save && currentCell) {
+    let items = text.split(/\.|\s{2,}/);
+    let formattedText = "<ul>";
+    for (let i=0; i<items.length; i++) {
+      let item = items[i].trim();
+      if(item.length>0) formattedText += "<li>" + item + "</li>";
+    }
+    formattedText += "</ul>";
+    currentCell.innerHTML = formattedText;
+  }
+  modal.classList.remove('show');
+  setTimeout(() => { modal.style.display = 'none'; }, 300);
+}
+
+// Attach modal editor only to divs with class "cell-editable"
+document.querySelectorAll('.cell-editable').forEach(cell => {
+  cell.addEventListener('click', function () {
+    openEditor(this);
+  });
+});
+
+// Close modal when clicking outside
+document.getElementById('editorModal').addEventListener('click', function(e) {
+  const editorBox = document.getElementById('editorBox');
+  if(!editorBox.contains(e.target)) closeEditor(true);
+});
+document.getElementById("approveBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "ti"; // approve
+    document.getElementById("actionForm").submit();
+    
+    // Refresh the page after short delay to allow server to process
+    setTimeout(() => { location.reload(); }, 500);
+});
+
+document.getElementById("rejectBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "re"; // reject
+    document.getElementById("actionForm").submit();
+    
+    // Refresh the page after short delay to allow server to process
+    setTimeout(() => { location.reload(); }, 500);
+});
+</script>
