@@ -840,6 +840,9 @@ public class CheckOutEvents {
 
         CheckOutHelper checkOutHelper = new CheckOutHelper(dispatcher, delegator, cart);
         if ("taxEntry".equals(mode)) {
+            if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+                return "taxEntry";
+            }
             for (ShoppingCartItem item : cart.items()) {
                 int idx = cart.getItemIndex(item);
                 String gstType = request.getParameter("gstType_" + idx);

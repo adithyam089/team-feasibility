@@ -25,7 +25,7 @@
                     <td >
                         <div>
                         
-                            <a href="<@ofbizUrl>EditWorkOrderItem?workOrderId=${workorderItem.workOrderId}&amp;workorderItemSeqId=${workorderItem.workorderItemSeqId}</@ofbizUrl>" class="buttontext">${workorderItem.workorderItemSeqId!}</a>
+                           ${workorderItem.workorderItemSeqId!}
                       
                         </div>
                     </td>
@@ -91,6 +91,37 @@
                     <td align="center" valign="top" class="buttontext">${workorderItem.useCase!}</td>
                     <td align="center" valign="top">${workorderItem.requiredByDate!}</td>
                     <td align="center" valign="top">${workorderItem.createdByUserLogin!}</td>
+                </tr>
+            </#list>
+        </table>
+    </div>
+</div>
+
+<div class="screenlet">
+    <div class="screenlet-title-bar">
+        
+        <div class="h3">List Of Production</div>
+    </div>
+    <div class="screenlet-body">
+        <table cellspacing="0" class="basic-table">
+            <tr valign="bottom" class="header-row">
+                <td width="15%">Production Id</td>
+                  <td width="15%">Production Name</td>
+                  <td width="15%">Created Date</td>
+            </tr>
+            <#assign alt_row = false/>
+            <#list productions as production>
+            <#assign partyName = (delegator.findOne("WorkEffort", {"workEffortId" : production.productionRunId}, true))!>
+                <tr <#if alt_row>class="alternate-row" </#if>>
+                    <td >
+                        <div>
+                        
+                            <a href="<@ofbizUrl>ShowProductionRun?productionRunId=${production.productionRunId}</@ofbizUrl>" class="buttontext">${production.productionRunId!}</a>
+                      
+                        </div>
+                    </td>
+                    <td align="center" valign="top" class="buttontext">${partyName.workEffortName!}</td>
+                    <td align="center" valign="top">${production.createdStamp?string("dd-MM-yyyy")!" "}</td>
                 </tr>
             </#list>
         </table>

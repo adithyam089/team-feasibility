@@ -6,6 +6,9 @@ def userLogin = context.userLogin
 def cond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "ORDER_CREATED")
 ], EntityOperator.AND)
+
+if (userLogin && userLogin.userLoginId){
+
  def shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
@@ -16,16 +19,19 @@ def cond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docType", EntityOperator.NOT_EQUAL, null),
         shiftCond
     ], EntityOperator.AND)
+    approvalList=from('DocumentApprovel').where(statusCond).queryList()
+    context.pendingApproval=approvalList
+logInfo("tested" + context.pendingApproval)
 
 def orders = delegator.findList("OrderHeader", cond, null, ["orderDate DESC"], null, false)
 quotePending=from('Quote').where('statusId','QUO_CREATED').queryList()
-approvalList=from('DocumentApprovel').where(statusCond).queryList()
-logInfo("tested" + approvalList)
+
 numberOfpending=orders.size() + quotePending.size() + approvalList.size()
 context.pendingOrders = orders
-context.pendingApproval=approvalList
-logInfo("tested" + context.pendingApproval)
+
 context.pendingQuote=quotePending
 context.pendingOrderCount = numberOfpending
+
+}
 
 

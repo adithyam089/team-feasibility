@@ -154,7 +154,10 @@ under the License.
         <field name="currentStatusId">
             <display-entity entity-name="StatusItem" key-field-name="statusId"/>
         </field>
-        <field name="workOrderNumber"><display description="${partyDetail.workOrderId}"></display></field>
+        <field name="workOrderNumber">
+            <hyperlink  target="ViewWorkOrder"  description="${partyDetail.workOrderId}" also-hidden="false" >
+               <parameter param-name="${partyDetail.workOrderId}"/>
+            </hyperlink></field>
         <field name="CustomerName"><display description="${partyDetail.customerName}"></display></field>
       
         <field name="manufacturerId">

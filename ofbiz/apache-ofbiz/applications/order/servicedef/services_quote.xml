@@ -44,6 +44,7 @@ under the License.
              location="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="createQuote" auth="true">
         <description>Create an Quote</description>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <attribute name="seriesComment" type="String" mode="IN" optional="true"/>
         <auto-attributes include="pk" mode="OUT" optional="true"/>
     </service>
     <service name="updateQuote" default-entity-name="Quote" engine="groovy"
