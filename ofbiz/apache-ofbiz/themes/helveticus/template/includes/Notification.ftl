@@ -65,37 +65,40 @@
         </#if>
 
         <!-- Approval -->
-<#if pendingApproval?? && pendingApproval?size gt 0>
-  <#list pendingApproval as approval>
-    <li>
-    <#if (approval.documentId?has_content) && (approval.workflowStepId?has_content)>
-              <a href="<@ofbizUrl controlPath='/AuditReport/control'>approveRiskDetail?workflowStepId=${approval.workflowStepId}&docId=${approval.documentId}</@ofbizUrl>">
-</#if>
+      <#if pendingApproval?? && pendingApproval?size gt 0>
+        <#list pendingApproval as approval>
+          <li>
+          <#if (approval.docType == "Risk")>
+                    <a href="<@ofbizUrl controlPath='/AuditReport/control'>viewriskManagement?printdoc=done&docId=${approval.docId}</@ofbizUrl>">
+          <#elseif approval.docType == "plan">
+            <a href="<@ofbizUrl controlPath='/AuditReport/control'>ViewAuditPlan?docId=${approval.docId}</@ofbizUrl>">
+          <#elseif approval.docType == "schedule">
+            <a href="<@ofbizUrl controlPath='/AuditReport/control'>ViewAuditSchedule?docId=${approval.docId}</@ofbizUrl>">
+          <#elseif approval.docType == "obs">
+            <a href="<@ofbizUrl controlPath='/AuditReport/control'>ViewAuditObservation?printDoc=done&docId=${approval.docId}</@ofbizUrl>">
+          </#if>
 
-        <div class="order-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-               viewBox="0 0 24 24" stroke="currentColor"
-               width="22" height="22">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M7 8h10M7 12h6m-9 8l-2-2V6
-                     a2 2 0 012-2h14a2 2 0 012 2
-                     v12a2 2 0 01-2 2H7z"/>
-          </svg>
-        </div>
+              <div class="order-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor"
+                    width="22" height="22">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M7 8h10M7 12h6m-9 8l-2-2V6
+                          a2 2 0 012-2h14a2 2 0 012 2
+                          v12a2 2 0 01-2 2H7z"/>
+                </svg>
+              </div>
 
-        <div class="order-info">
-        <#if approval.documentId??>
-          <strong>Document ${approval.documentId}</strong>
-        </#if>
-          <span class="order-text">
-            ${approval.subject}<br/>
-            <small>${approval.entryDate?string("dd MMM yyyy HH:mm")}</small>
-          </span>
-        </div>
-      </a>
-    </li>
-  </#list>
-</#if>
+              <div class="order-info">
+              <#if approval.docId??>
+                <strong>Document ${approval.docId}</strong> Request for Approve
+              </#if>
+                
+              </div>
+            </a>
+          </li>
+        </#list>
+      </#if>
 
       </ul>
     <#else>

@@ -226,7 +226,9 @@ td .cell-editable:focus {
         <div class="grid">
             <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div> 
             <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>        
-            <div class="form-group"><label>Remarks:</label><input type="text" value="${remark.remarksContent!""}"  ></div>        
+            <#if remark?has_content>
+                <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
+            </#if>      
         </div>
       </section>
       <section class="card">

@@ -970,4 +970,15 @@ under the License.
         <description>Set locale from browser.</description>
         <attribute name="localeName" type="String" mode="IN" optional="true"/>
     </service>
+
+    <service name="createNotification" engine="entity-auto" default-entity-name="Notification" invoke="create" auth="true">
+        <description>Create GeoType</description>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="updateNotification" engine="entity-auto" default-entity-name="Notification" invoke="update" auth="true">
+        <description>Update GeoType</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
 </services>

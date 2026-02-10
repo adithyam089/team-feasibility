@@ -40,6 +40,7 @@ def createAuditSchedule(){
         newEntityHeader.create()
         Map<String,Object> newApproval =[
             genId : delegator.getNextSeqId("DocumentApprovel"),
+            docType:"schedule",
             docId:docId,
             statusId     : "Send Approval to MR",
             partyId:auditScheduleDatas.document[0].senderApprover,

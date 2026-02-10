@@ -17,6 +17,7 @@ import org.apache.ofbiz.base.util.UtilDateTime
         ], EntityOperator.OR)
         def statusCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         shiftCond
         ], EntityOperator.AND)
@@ -60,6 +61,7 @@ if (parameters.docId && parameters.schedule) {
 
         statusCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         shiftCond
         ], EntityOperator.AND)

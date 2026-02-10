@@ -21,9 +21,6 @@ def UpdateRiskManagement(){
     docId=partiesDetails[-1].docId
     riskData=from("RiskManagementData").where("docId",docId).queryFirst()
     def parties = partiesDetails[0]
-    
-                       
-                    
                     riskData.controlsMitigation   = parties.controlsAvailable
                     riskData.o2                   = parties.O2
                     riskData.c2                   = parties.C2
@@ -32,21 +29,17 @@ def UpdateRiskManagement(){
                     riskData.actionPlan           = parties.actionPlan
                     riskData.responsibility       = parties.responsibility
                     riskData.targetDate           = parties.targetDate
-                    riskData.store()   
-                        
-
+                    riskData.store() 
         logInfo("output"+riskData)
         genId = delegator.getNextSeqId("updateDocuments")
-    Map<String,Object> newHeader =[
-        genId:genId,
-        docId:docId,
-        userLogin:userLogin,
-        dateOfUserChange:UtilDateTime.nowTimestamp()
-    ]
+        Map<String,Object> newHeader =[
+            genId:genId,
+            docId:docId,
+            userLogin:userLogin,
+            dateOfUserChange:UtilDateTime.nowTimestamp()
+        ]
     delegator.create("updateDocuments",newHeader)
         return [docId : docId]
-
-    
     }
 
 def createRiskManagement(){
@@ -71,6 +64,7 @@ def createRiskManagement(){
     Map<String,Object> newApproval =[
         genId : delegator.getNextSeqId("DocumentApprovel"),
         docId:docId,
+        docType:"Risk",
         statusId     : "Send Approval to HOD",
         acknoweldge:partiesDetails[-1].acknolwedge,
         partyId:partiesDetails[-1].nextSender,
@@ -184,6 +178,7 @@ if (parameters.docId && parameters.printdoc) {
             } else {
                 Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"Risk",
                 docId:parameters.docId,
                 statusId     : parameters.status,
                 acknoweldge:acknoweldge,
@@ -255,6 +250,7 @@ if (parameters.docId && parameters.printdoc) {
     ], EntityOperator.AND)
     def statusCloseCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
     ], EntityOperator.AND)

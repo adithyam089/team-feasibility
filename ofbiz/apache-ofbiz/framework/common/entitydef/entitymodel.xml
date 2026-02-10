@@ -911,4 +911,20 @@ under the License.
         <field name="description" type="description"></field>
         <prim-key field="telecomGatewayConfigId"/>
     </entity>
+
+     <!-- ============================ -->
+    <!-- org.apache.ofbiz.common.notification -->
+    <!-- ============================ -->
+    
+    <entity entity-name="Notification" package-name="org.apache.ofbiz.common.notification" title="Defines a System Property">
+        <field name="notificationId" type="id-long"></field>
+        <field name="userLoginId" type="id-long"></field>
+        <field name="notificationType" type="description"></field>
+        <field name="messageId" type="description"></field>
+        <field name="title" type="description"></field>
+        <field name="Message" type="description"></field>
+        <field name="isViewed" type="description"></field>
+        <field name="notifyPushed" type="numeric"></field>
+        <prim-key field="notificationId"/>
+    </entity>
 </entitymodel>
