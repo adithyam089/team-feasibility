@@ -310,6 +310,7 @@
         <field name="approveBy" type="url" />
         <field name="custCommunication" type="url" />
         <field name="remark" type="url" />
+        <field name="status" type="name" />
         <prim-key field="genId" />
     </entity>
     <entity entity-name="MRM_HEADER" package-name="org.apache.ofbiz.AuditReport" title="MRM HEADER">

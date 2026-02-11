@@ -853,6 +853,9 @@ public class CheckOutEvents {
             }
             cart.setAttribute("taxEntryDone", "Y");
             Debug.logInfo("GST attributes set on cart items", MODULE);
+            if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+                return "taxEntry";
+            }
             return "payment";
         }
 

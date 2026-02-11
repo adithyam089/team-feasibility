@@ -313,6 +313,40 @@ under the License.
         <response name="success" type="view" value="ViewChangeRegister"/>
         <response name="error" type="view" value="ViewChangeRegister"/>
     </request-map>
+    <request-map uri="ViewChangeRegister">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+       <response name="success" type="view" value="ViewChangeRegister"/>
+<response name="error"   type="view" value="searchChangeRegister"/>
+
+    </request-map>
+    <request-map uri="ChangeRegisterReport">
+        <!-- <event type="service" invoke="createQuestion"/>
+        <response name="success" type="view" value="config"/> -->
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="ChangeRegisterReport"/>
+        <response name="error" type="view" value="ChangeRegisterReport"/>
+    </request-map>
+    <request-map uri="createChangeRegister">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="createChangeRegister"/>
+            <response name="success" type="view" value="CreateChangeRegisterDoc"/>
+            <response name="error" type="view" value="CreateChangeRegisterDoc"/>
+    </request-map>
+    <request-map uri="approveChangeManagement">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="approveChangeManagement"/>
+    <response name="error" type="view" value="classFour"/>
+</request-map>
+
+<request-map uri="approveChangeDetail">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="approveChangeDetail"/>
+    <response name="error" type="view" value="classFour"/>
+</request-map>
     <request-map uri="ChangeRegisterReport">
         <!-- <event type="service" invoke="createQuestion"/>
         <response name="success" type="view" value="config"/> -->
@@ -960,4 +994,13 @@ under the License.
     <view-map name="viewSkillMatrix" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#viewSkillMatrix" />
     <view-map name="skillMatrixReport" type="screenfop" page="component://AuditReport/widget/AuditReportScreens.xml#skillMatrixReport" content-type="application/pdf" encoding="none"/>
 
+
+
+    <view-map name="approveChangeManagement"
+          type="screen"
+          page="component://AuditReport/widget/IRISReportScreens.xml#approveChangeManagement" />
+
+<view-map name="approveChangeDetail"
+          type="screen"
+          page="component://AuditReport/widget/IRISReportScreens.xml#approveChangeDetail" />
 </site-conf>

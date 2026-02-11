@@ -21,7 +21,7 @@ under the License.
 <style>
   .container {
     border: 1px solid #d1d1d1;
-    border-radius: 8px;
+    border-radius: 8px; 
     background: white;
     max-width: 120rem;
     margin: 2rem auto;
@@ -352,10 +352,93 @@ under the License.
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  /* ===== APPROVAL CARD CONTAINER ===== */
+
+.approval-section {
+  background: #f1f4f9;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 15px;
+
+  border-top: 3px solid #0b2a8f;   /* Blue line like screenshot */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+
+/* ===== TITLE ===== */
+
+.approval-section h3 {
+  margin: 0 0 10px 0;
+  color: #0b2a8f;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* ===== ROW LAYOUT ===== */
+
+.approval-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+
+/* ===== LABEL ===== */
+
+.approval-row label {
+  width: 150px;
+  font-size: 13px;
+  color: #222;
+}
+
+
+/* ===== SELECT BOX ===== */
+
+.approval-row select {
+  min-width: 220px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #c5cde3;
+  background: white;
+  font-size: 13px;
+}
+
+
+/* ===== CHECKBOX ===== */
+
+.approval-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+  .approval-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .approval-row label {
+    width: auto;
+  }
+
+  .approval-row select {
+    width: 100%;
+  }
+}
+
 </style>
 
 <#assign i=0/>
-
+<button type="button"
+        class="buttontext create"
+        onclick="location.href='<@ofbizUrl>ChangeRegister</@ofbizUrl>'">
+    Back
+</button>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">Change Management Register </h1>
@@ -386,6 +469,7 @@ under the License.
           <th rowspan="2">Approved by</th>
           <th rowspan="2">Customer Communication</th>
           <th rowspan="2">Remark</th>
+          <th rowspan="2">Status</th>
         </tr>
         <tr>  
           <th>Man</th>
@@ -411,6 +495,7 @@ under the License.
               <td ><div>${group.approveBy!" "}</div></td>
               <td ><div>${group.custCommunication!" "}</div></td>
               <td ><div>${group.remark!" "}</div></td>
+              <td><div>${group.status!" "}</div></td>
           </tr>
           </#list>
         </tbody>
@@ -430,6 +515,10 @@ under the License.
           <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
+            <td>
+    <div class="cell-editable" contenteditable="true"></div>
+  </td>
+
         </tr> 
 
          <tr>
@@ -445,6 +534,10 @@ under the License.
           <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
+            <td>
+    <div class="cell-editable" contenteditable="true"></div>
+  </td>
+
         </tr> 
 
          <tr>
@@ -460,6 +553,10 @@ under the License.
           <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
+            <td>
+    <div class="cell-editable" contenteditable="true"></div>
+  </td>
+
         </tr>         
 
       </tbody>
@@ -467,20 +564,116 @@ under the License.
     </table>
   </div>
 
-  
-  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text"  id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label>Reviewed By</label><input type="text" id="reviewer" value="${ramsOutputTitle.reviewer!""}"/></div>
-      <div><label>Approved By</label><input type="text" id="approver" value="${ramsOutputTitle.approve!""}"/></div>
-    </footer>
-    <#else>
-    <footer class="footer">
-      <div><label>Prepared By</label><input type="text" id="preparer" /></div>
-      <div><label>Reviewed By</label><input type="text" id="reviewer" /></div>
-      <div><label>Approved By</label><input type="text" id="approver" /></div>
-    </footer>
-    </#if>
+<#-- ================= APPROVAL SECTION ================= -->
+
+<div class="approval-section">
+
+  <h3>Send To Document</h3>
+
+  <div class="approval-row">
+
+
+    <select id="senderApprover">
+
+      <option value="">-- Select Approver --</option>
+
+      <#-- Safe null check -->
+      <#if userLoginList?? && (userLoginList?size > 0)>
+
+        <#list userLoginList as login>
+
+          <option value="${login.userLoginId!""}">
+            ${login.partyId!login.userLoginId}
+          </option>
+
+        </#list>
+
+      <#else>
+
+        <option value="">No Users Available</option>
+
+      </#if>
+
+    </select>
+
+  </div>
+
+  <div class="approval-row">
+
+    <label>Acknowledge Required:</label>
+
+    <input type="checkbox"
+           id="mergeCheckbox"
+           value="Y"/>
+
+  </div>
+
+</div>
+
+<#-- ===================================================== -->
+
+
+<#-- ===================================================== -->
+
+ <#if ramsOutputTitle?has_content>  
+<footer class="footer">
+
+  <div>
+    <label>Prepared By</label>
+
+    <input type="text"
+           id="preparer"
+           value="<#if ramsOutputTitle.prepared?has_content>
+                     ${ramsOutputTitle.prepared}
+                  <#else>
+                     ${userLogin.userLoginId!""}
+                  </#if>"
+           readonly />
+  </div>
+
+  <div>
+    <label>Reviewed By</label>
+    <input type="text"
+           id="reviewer"
+           value="${ramsOutputTitle.reviewer!""}" />
+  </div>
+
+  <div>
+    <label>Approved By</label>
+    <input type="text"
+           id="approver"
+           value="${ramsOutputTitle.approve!""}" />
+  </div>
+
+</footer>
+
+<#else>
+
+<footer class="footer">
+
+  <div>
+    <label>Prepared By</label>
+
+    <input type="text"
+           id="preparer"
+           value="${userLogin.userLoginId!""}"
+           readonly />
+  </div>
+
+  <div>
+    <label>Reviewed By</label>
+    <input type="text" id="reviewer" />
+  </div>
+
+  <div>
+    <label>Approved By</label>
+    <input type="text" id="approver" />
+  </div>
+
+</footer>
+
+</#if>
+
 
   <button id="addRowBtn" style="color:white; font-size:1.4rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
@@ -502,15 +695,17 @@ under the License.
       <button onclick="closeEditor(true)">Save</button>
     </div>
   </div>
-</div>
-<script>
-  let currentCell = null;
+</div><script>
+let currentCell = null;
 
-  function openEditor(cell) {
+function openEditor(cell) {
   currentCell = cell;
   document.getElementById('editorTextarea').value = cell.innerText.trim();
+
   const modal = document.getElementById('editorModal');
+  modal.style.display = 'flex';
   modal.classList.add('show');
+
   setTimeout(() => {
     document.getElementById('editorTextarea').focus();
   }, 150);
@@ -519,11 +714,13 @@ under the License.
 function closeEditor(save) {
   const modal = document.getElementById('editorModal');
   const text = document.getElementById('editorTextarea').value;
-    console.log("it working")
+
+  console.log("editor closing");
+
   if (save && currentCell) {
-    // Split by full stop or double space
+
+    // ----- FORMAT TEXT INTO BULLET LIST -----
     var items = text.split(/\.|\s{2,}/);
-     var items = text.split(/\.|\s{2,}/);
     var formattedText = "<ul>";
 
     for (var i = 0; i < items.length; i++) {
@@ -534,197 +731,310 @@ function closeEditor(save) {
     }
     formattedText += "</ul>";
 
-    currentCell.innerHTML  = formattedText;
+    currentCell.innerHTML = formattedText;
   }
 
   modal.classList.remove('show');
+
   setTimeout(() => {
     modal.style.display = 'none';
-  }, 300); // match transition time
+  }, 300);
 }
 
-// Apply to each cell
+
+// ===== ATTACH EDITOR TO EXISTING CELLS =====
 document.querySelectorAll('.cell-editable').forEach(cell => {
   cell.addEventListener('click', function () {
-    const modal = document.getElementById('editorModal');
-    modal.style.display = 'flex';
     openEditor(this);
   });
 });
 
-// Close on outside click
+
+// ===== CLOSE WHEN CLICK OUTSIDE =====
 document.getElementById('editorModal').addEventListener('click', function (e) {
   const editorBox = document.getElementById('editorBox');
+
   if (!editorBox.contains(e.target)) {
     closeEditor(true);
   }
 });
-let rowNo=9;
+
+
+// ===================================================
+//                ADD ROW LOGIC
+// ===================================================
+
 document.getElementById("addRowBtn").addEventListener("click", function () {
-  const lastRow = document.querySelector("table tbody tr:last-child");
-  var firstElement=document.querySelector("table tbody tr:last-child td:first-child").innerText.trim();
+
   const tbody = document.querySelector("table tbody");
+  const lastSerial =
+    document.querySelector("table tbody tr:last-child td:first-child")
+      ?.innerText.trim() || "0";
+
+  let nextSerial = parseInt(lastSerial, 10) + 1;
+
   const newRow = document.createElement("tr");
- {
-    firstElement ++;
-    const td = document.createElement("td");
-    const div = document.createElement("div");
-    div.className = "cell-editable";
-    div.contentEditable = "true";
-    div.style.padding = "0.7rem";
-    div.innerText = firstElement;
-    div.addEventListener("click", () => openEditor(div));
-    td.appendChild(div);
-    newRow.appendChild(td);
-  }
+
+  // ---- SERIAL NO ----
   {
     const td = document.createElement("td");
     const div = document.createElement("div");
-    const input = document.createElement("input");
-    input.type = "date";
-    div.appendChild(input);
+
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+    div.innerText = nextSerial;
+
+    div.addEventListener("click", () => openEditor(div));
+
     td.appendChild(div);
     newRow.appendChild(td);
   }
-   // 9 editable divs
+
+  // ---- DATE ----
+  {
+    const td = document.createElement("td");
+    const input = document.createElement("input");
+    input.type = "date";
+
+    td.appendChild(input);
+    newRow.appendChild(td);
+  }
+
+  // ---- 4 EDITABLE COLUMNS ----
   for (let i = 0; i < 4; i++) {
     const td = document.createElement("td");
     const div = document.createElement("div");
+
     div.className = "cell-editable";
     div.contentEditable = "true";
     div.style.padding = "0.7rem";
     div.addEventListener("click", () => openEditor(div));
+
     td.appendChild(div);
     newRow.appendChild(td);
-  } 
+  }
+
+  // ---- TYPE SELECT ----
   {
     const td = document.createElement("td");
     const select = document.createElement("select");
-    ["Permanent","Temporary"].forEach(v => {
+
+    ["Permanent", "Temporary"].forEach(v => {
       const opt = document.createElement("option");
       opt.value = v;
       opt.textContent = v;
       select.appendChild(opt);
     });
+
     td.appendChild(select);
     newRow.appendChild(td);
   }
+
+  // ---- 4 MORE EDITABLE ----
   for (let i = 0; i < 4; i++) {
     const td = document.createElement("td");
     const div = document.createElement("div");
+
     div.className = "cell-editable";
     div.contentEditable = "true";
     div.style.padding = "0.7rem";
     div.addEventListener("click", () => openEditor(div));
+
     td.appendChild(div);
     newRow.appendChild(td);
   }
+
+  // ---- STATUS COLUMN ----
+  {
+    const td = document.createElement("td");
+    const div = document.createElement("div");
+
+    div.className = "cell-editable";
+    div.contentEditable = "true";
+    div.style.padding = "0.7rem";
+
+    // DEFAULT STATUS
+    div.innerText = "OPEN";
+
+    div.addEventListener("click", () => openEditor(div));
+
+    td.appendChild(div);
+    newRow.appendChild(td);
+  }
+
   tbody.appendChild(newRow);
 });
 
+
+// ===================================================
+//                 SAVE LOGIC
+// ===================================================
+
 document.addEventListener("DOMContentLoaded", () => {
 
- function updateFemaNumber(femano, rev) {
-    let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
-    return cleaned + "_R" + rev;
+function updateFemaNumber(femano, rev) {
+  let cleaned = femano.replace(/_R\d+$/, "");
+  return cleaned + "_R" + rev;
 }
-
-
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
+
   const docId = document.getElementById("docId").value.trim();
   const revision = document.getElementById("revision").value.trim();
+
   const saveDate = document.getElementById("saveDate").value;
-  const repareview = document.getElementById("reviewer").value.trim();
-  const approve = document.getElementById("approver").value.trim();
-  const prepare = document.getElementById("preparer").value;
+  const reviewer = document.getElementById("reviewer").value.trim();
+  const approver = document.getElementById("approver").value.trim();
+  const preparer = document.getElementById("preparer").value;
+
+  let docIdNew = updateFemaNumber(docId, revision);
+
   const data = [];
 
-  docIdNew=updateFemaNumber(docId, revision);
   const rows = document.querySelectorAll("table tbody tr");
+
   rows.forEach(row => {
-    const rowData = {};
 
     const cells = row.querySelectorAll("td");
-    console.log("Row cells:", cells.length, row);
-    console.log(cells)
-    const inputTypes = Array.from(cells).map(cell => {
-      if (cell.querySelector("input[type='date']")) return "date";
-      if (cell.querySelector("div.cell-editable")) return "editable";
-      return "text";
-    });
-    const serialNo = cells[0].innerText.trim();
-    const rowConfrom= cells[2]?.innerText.trim() || "";
-    // Map column values
-    if(rowConfrom){    
-    rowData["changeDate"]    = cells[1]?.querySelector("input")?.value || "";
-    rowData["changeMan"]       = cells[2]?.innerText.trim() || "";   
-    rowData["changeMachine"] = cells[3]?.innerText.trim() || "";   
-    rowData["changeMaterial"]           = cells[4]?.innerText.trim() || ""; 
-    rowData["changeMethod"]  = cells[5]?.value || "";
-    rowData["changeType"]  = cells[6]?.innerText.trim() || "";
-    rowData["requestBy"]            = cells[7]?.innerText.trim() || "";
-    rowData["approveBy"]     = cells[8]?.innerText.trim() || "";
-    rowData["custCommunication"]     = cells[8]?.innerText.trim() || "";
-    rowData["remark"]             = cells[9]?.innerText.trim() || "";
-    data.push(rowData);
+
+    const rowConfrom = cells[2]?.innerText.trim() || "";
+
+    if (!rowConfrom) return;
+
+    const rowData = {};
+
+    // ===== COLUMN MAPPING =====
+
+    rowData["changeDate"] =
+      cells[1]?.querySelector("input")?.value || "";
+
+    rowData["changeMan"] =
+      cells[2]?.innerText.trim() || "";
+
+    rowData["changeMachine"] =
+      cells[3]?.innerText.trim() || "";
+
+    rowData["changeMaterial"] =
+      cells[4]?.innerText.trim() || "";
+
+    rowData["changeMethod"] =
+      cells[5]?.innerText.trim() || "";
+
+    rowData["changeType"] =
+      cells[6]?.querySelector("select")?.value || "";
+
+    rowData["requestBy"] =
+      cells[7]?.innerText.trim() || "";
+
+    rowData["approveBy"] =
+      cells[8]?.innerText.trim() || "";
+
+    rowData["custCommunication"] =
+      cells[9]?.innerText.trim() || "";
+
+    rowData["remark"] =
+      cells[10]?.innerText.trim() || "";
+
+
+    // ===== STATUS DEFAULT OPEN =====
+    let statusVal = cells[11]?.innerText.trim();
+
+    if (!statusVal || statusVal.length === 0) {
+      statusVal = "OPEN";        // ✅ DEFAULT VALUE
     }
+
+    rowData["status"] = statusVal;
+
+    data.push(rowData);
   });
 
-  rowDataHeader={
-    docId :docIdNew,
-    revision:revision,
-    saveDate:saveDate,
-    reviewer:repareview,
-    approver:approve,
-    preparer:prepare,
-    type:"CHANGEREGISTER"
-}
-  console.log("running")
-  console.log(docIdNew)
-  console.log(data)
-   data.push(rowDataHeader);
-   
-   if (docIdNew == docId) {
-        alert("The Revision number needs to be changed");
-        return;
-    }
-    if(docId.length == 0){
-        alert("The Revision number needs to be changed");
-        return;
-    }
-  const payload = JSON.stringify({ changeRegister : data });
-    document.getElementById("loadingOverlay").style.display = "flex";
 
-      // Prepare the XHR request
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/AuditReport/control/createChangeRegister", true);
-      xhr.setRequestHeader("Content-Type", "application/json");
-      setTimeout
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-           document.getElementById("loadingOverlay").style.display = "none";
-           document.getElementById("SaveBtn").style.display="none";
-           document.getElementById("addRowBtn").style.display="none";
-          if (xhr.status === 200) {
-           
-            console.log("Success:", xhr.responseText);
-            alert("Data Stored successfully.");
-            window.location.href = "/AuditReport/control/ViewChangeRegister?printdoc=done&docId=" + encodeURIComponent(docIdNew);
-          } else {
-            console.error("Error:", xhr.status, xhr.statusText);
-            alert("Failed to submit data.");
-          }
-        }
-      };
-  
-      // Send the request
-      xhr.send(payload);
-});})
+  // ===== HEADER DATA =====
+  const rowDataHeader = {
 
+    docId: docIdNew,
+    revision: revision,
+    saveDate: saveDate,
+
+    reviewer: reviewer,
+    approver: approver,
+    preparer: preparer,
+
+    type: "CHANGEREGISTER",
+
+    nextSender:
+      document.getElementById("senderApprover").value,
+
+    acknolwedge:
+      document.getElementById("mergeCheckbox").checked
+        ? "Y"
+        : "N"
+  };
+
+  data.push(rowDataHeader);
+
+
+  // ===== VALIDATION =====
+  if (docIdNew === docId) {
+    alert("The Revision number needs to be changed");
+    return;
+  }
+
+  if (docId.length === 0) {
+    alert("Doc ID cannot be empty");
+    return;
+  }
+
+
+  const payload =
+    JSON.stringify({ changeRegister: data });
+
+  document.getElementById("loadingOverlay").style.display = "flex";
+
+
+  // ===== AJAX SAVE =====
+  const xhr = new XMLHttpRequest();
+
+  xhr.open(
+    "POST",
+    "/AuditReport/control/createChangeRegister",
+    true
+  );
+
+  xhr.setRequestHeader(
+    "Content-Type",
+    "application/json"
+  );
+
+  xhr.onreadystatechange = function () {
+
+    if (xhr.readyState === 4) {
+
+      document.getElementById("loadingOverlay").style.display = "none";
+
+      document.getElementById("SaveBtn").style.display = "none";
+      document.getElementById("addRowBtn").style.display = "none";
+
+      if (xhr.status === 200) {
+
+        alert("Data Stored successfully.");
+
+        window.location.href =
+          "/AuditReport/control/ViewChangeRegister?printdoc=done&docId="
+          + encodeURIComponent(docIdNew);
+
+      } else {
+        alert("Failed to submit data.");
+      }
+    }
+  };
+
+  xhr.send(payload);
+
+});
+
+});
 </script>
-
-
-
 
 

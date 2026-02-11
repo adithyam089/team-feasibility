@@ -1,11 +1,11 @@
 import java.sql.Timestamp
 import java.text.SimpleDateFormat
 import java.util.Calendar
-
 import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
 import org.apache.ofbiz.security.Security
 import org.apache.ofbiz.base.util.UtilDateTime
+
 def security = context.security
 def userLogin = context.userLogin
 
@@ -13,6 +13,7 @@ logInfo("userName" + userLogin)
 context.showApproveBtn =
         security.hasPermission("DOC_REVIEW", userLogin) ||
         security.hasPermission("DOC_APPROVE", userLogin)
+
 def UpdateRiskManagement(){
     logInfo("tested one")
     List<Map<String, Object>> partiesDetails = parameters.riskManagement
@@ -20,9 +21,6 @@ def UpdateRiskManagement(){
     docId=partiesDetails[-1].docId
     riskData=from("RiskManagementData").where("docId",docId).queryFirst()
     def parties = partiesDetails[0]
-    
-                       
-                    
                     riskData.controlsMitigation   = parties.controlsAvailable
                     riskData.o2                   = parties.O2
                     riskData.c2                   = parties.C2
@@ -31,21 +29,17 @@ def UpdateRiskManagement(){
                     riskData.actionPlan           = parties.actionPlan
                     riskData.responsibility       = parties.responsibility
                     riskData.targetDate           = parties.targetDate
-                    riskData.store()   
-                        
-
+                    riskData.store() 
         logInfo("output"+riskData)
         genId = delegator.getNextSeqId("updateDocuments")
-    Map<String,Object> newHeader =[
-        genId:genId,
-        docId:docId,
-        userLogin:userLogin,
-        dateOfUserChange:UtilDateTime.nowTimestamp()
-    ]
+        Map<String,Object> newHeader =[
+            genId:genId,
+            docId:docId,
+            userLogin:userLogin,
+            dateOfUserChange:UtilDateTime.nowTimestamp()
+        ]
     delegator.create("updateDocuments",newHeader)
         return [docId : docId]
-
-    
     }
 
 def createRiskManagement(){
@@ -70,6 +64,7 @@ def createRiskManagement(){
     Map<String,Object> newApproval =[
         genId : delegator.getNextSeqId("DocumentApprovel"),
         docId:docId,
+        docType:"Risk",
         statusId     : "Send Approval to HOD",
         acknoweldge:partiesDetails[-1].acknolwedge,
         partyId:partiesDetails[-1].nextSender,
@@ -141,104 +136,12 @@ def createRiskManagement(){
     return [docId : docId]
 }
 
-def submitRiskForApproval() {
-
-    logInfo("Submitting Risk Management Document for Approval: docId=${parameters.docId}, revision=${parameters.revision}")
-    def header = delegator.findOne(
-        "RiskManagementHeader",
-        [docId: parameters.docId, revision: parameters.revision],
-        false
-    )
-
-    header.set("statusId", "UNDER_REVIEW")
-    delegator.store(header)
-
-    dispatcher.runSync("startApprovalWorkflow", [
-        documentId        : header.docId,
-        documentVersionId: header.revision.toString(),
-        docCategoryId    : "RISK_ASSESSMENT",
-        userLogin        : userLogin
-    ])
-
-    return success()
-}
-
-if (parameters.approver == 'update') {
-    if (parameters.docId || parameters.revision || parameters.approve || parameters.incharge || 
-        parameters.date_fld0_value || parameters.prepared || parameters.typer || parameters.hod) {
-
-        def conditions = []
-
-        if (parameters.revision) {
-            conditions << EntityCondition.makeCondition("revision", EntityOperator.LIKE, "%" + parameters.revision + "%")
-        }
-        if (parameters.approve) {
-            conditions << EntityCondition.makeCondition("approve", EntityOperator.LIKE, "%" + parameters.approve + "%")
-        }
-        if (parameters.incharge) {
-            conditions << EntityCondition.makeCondition("incharge", EntityOperator.LIKE, "%" + parameters.incharge + "%")
-        }
-        if (parameters.docId) {
-            conditions << EntityCondition.makeCondition("docId", EntityOperator.LIKE, "%" + parameters.docId + "%")
-        }
-        if (parameters.prepared) {
-            conditions << EntityCondition.makeCondition("prepared", EntityOperator.LIKE, "%" + parameters.prepared + "%")
-        }
-        if (parameters.typer) {
-            conditions << EntityCondition.makeCondition("typeHeader", EntityOperator.LIKE, "%" + parameters.typer + "%")
-        }
-        if (parameters.hod) {
-            conditions << EntityCondition.makeCondition("hod", EntityOperator.LIKE, "%" + parameters.hod + "%")
-        }        
-
-        // --- DATE FILTER ---
-        if (parameters.date_fld0_value) {
-            try {
-                def sdf = new SimpleDateFormat("yyyy-MM-dd")
-                sdf.setLenient(false)
-                def utilDate = sdf.parse(parameters.date_fld0_value.trim())
-                def startTimestamp = new Timestamp(utilDate.getTime())
-
-                Calendar cal = Calendar.getInstance()
-                cal.setTime(utilDate)
-                cal.add(Calendar.DAY_OF_MONTH, 1)
-                def endTimestamp = new Timestamp(cal.getTimeInMillis())
-
-                logInfo("Searching between: ${startTimestamp} and ${endTimestamp}")
-
-                conditions << EntityCondition.makeCondition([
-                    EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.GREATER_THAN_EQUAL_TO, startTimestamp),
-                    EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.LESS_THAN, endTimestamp)
-                ], EntityOperator.AND)
-            } catch (Exception e) {
-                logError("Failed to parse date_fld0_value: ${parameters.date_fld0_value}, Error: ${e.message}")
-            }
-        }
-
-        def condition = null
-        if (conditions) {
-            condition = EntityCondition.makeCondition(conditions, EntityOperator.AND)
-        }
-
-        def query = from("RiskManagementHeader")
-        if (condition != null) {
-            query = query.where(condition)
-        }
-
-        def ramsList = query.queryList()
-        context.ramsList = ramsList
-        logInfo("Filtered RiskManagementHeader records found: ${ramsList?.size()}")
-    } else {
-        def query = from("RiskManagementHeader")
-        def ramsList = query.queryList()
-        context.ramsList = ramsList
-        logInfo("No filter applied. Loaded all RiskManagementHeader records.")
-    }
-}
-
+// code for display the list of user
 if(parameters.createRisk){
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
 }
+
+// view the document code
 
 if (parameters.docId && parameters.printdoc) {
     logInfo("It is working here" + parameters.docId)
@@ -275,6 +178,7 @@ if (parameters.docId && parameters.printdoc) {
             } else {
                 Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"Risk",
                 docId:parameters.docId,
                 statusId     : parameters.status,
                 acknoweldge:acknoweldge,
@@ -335,38 +239,39 @@ if (parameters.docId && parameters.printdoc) {
     }
     logInfo("It is working here" + parameters.docId)
     def shiftCond = EntityCondition.makeCondition([
-    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-], EntityOperator.OR)
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+    ], EntityOperator.OR)
 
-def statusCond = EntityCondition.makeCondition([
-    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-    shiftCond
-], EntityOperator.AND)
-def statusCloseCond = EntityCondition.makeCondition([
-    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
-], EntityOperator.AND)
-    approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + approval)
-        context.approval=approval
-    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
-    logInfo("It is working here" + parameters.docId)
-        context.approvalList=approvalList
-    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
-    context.printdoc = fematitle?.date
-    context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
-    context.closed = fematitle.stuatsDoc
-    def roleCond = EntityCondition.makeCondition([
-    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "risk")
-], EntityOperator.AND)
-    context.role=from('DocumentRoles').where(roleCond).queryList()
+    def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+    ], EntityOperator.AND)
+    def statusCloseCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
+    ], EntityOperator.AND)
+        approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approval)
+            context.approval=approval
+        approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+        logInfo("It is working here" + parameters.docId)
+            context.approvalList=approvalList
+        context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+        context.printdoc = fematitle?.date
+        context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
+        context.closed = fematitle.stuatsDoc
+        def roleCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "risk")
+    ], EntityOperator.AND)
+        context.role=from('DocumentRoles').where(roleCond).queryList()
 }
 
-// --- FOR CREATE / VIEW ---
+// code for view 
 if (parameters.docId && parameters.create) {
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
@@ -375,80 +280,12 @@ if (parameters.docId && parameters.create) {
     context.ramsOutputDetails = femaDetail
     logInfo("Create/View data loaded for docId: ${parameters.docId}")
 }
-
-// --- FOR APPROVE ---
-if (context.approveDoc) {
-
-    def partyId = userLogin?.partyId
-    if (!partyId) {
-        logError("No logged-in user")
-        return
-    }
-
-    def userRoles = delegator.findList(
-        "PartyRole",
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, partyId),
-        null,
-        null,
-        null,
-        false
-    )*.roleTypeId
-
-    logInfo("Logged-in user roles: ${userRoles}")
-
-    if (!userRoles) {
-        context.approvalTasks = []
-        return
-    }
-
-    def pendingSteps = delegator.findList(
-        "AsWorkflowStep",
-        EntityCondition.makeCondition("stepStatus", EntityOperator.EQUALS, "PENDING"),
-        null,
-        ["stepSeqId"],
-        null,
-        false
-    )
-
-    def approvalTasks = []
-
-    pendingSteps.each { step ->
-
-    if (!userRoles.contains(step.roleTypeId)) {
-        return
-    }
-
-    def instance = delegator.findOne(
-        "AsWorkflowInstance",
-        [workflowInstanceId: step.workflowInstanceId],
-        false
-    )
-
-    if (!instance) return
-
-    approvalTasks << [
-        workflowStepId: step.workflowStepId,
-        documentId: instance.documentId,
-        documentVersionId: instance.documentVersionId,
-        stepTypeId: step.roleTypeId,
-        createdStamp: instance.createdDate,
-        statusId: instance.statusId
-    ]
-    }
-
-    context.approvalTasks = approvalTasks 
-    logInfo("Approve data loaded: ${approvalTasks}")
-}
-
-// --- FOR PRINT DOCUMENT (PDF GENERATION) ---
+// code for pdf
 if (parameters.docId && parameters.workflowStepId) {
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
     context.date = fematitle?.date
-
     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
-
-    // ✅ ensure data fields match new table columns
     context.ramsOutputDetails = femaDetail.collect { record ->
         return [
             serialNo: record.serialNo,
@@ -475,7 +312,6 @@ if (parameters.docId && parameters.workflowStepId) {
         .queryOne()
     logInfo("Risk document loaded for approval: ${context.ramsOutputDetails} with step ${context.step}")
 }
-
 // --- FOR TURTLE DIAGRAM ---
 if (parameters.docId && parameters.turtle) {
     def fematitle = from("RiskHeader").where("docId", parameters.docId).queryOne()
@@ -505,4 +341,162 @@ if(parameters.list){
     logInfo("Risk Data" + outputRiskDatas)
     context.ramsOutputDetails=outputRiskDatas
 }
+// --- FOR APPROVE ---
+// if (context.approveDoc) {
 
+//     def partyId = userLogin?.partyId
+//     if (!partyId) {
+//         logError("No logged-in user")
+//         return
+//     }
+
+//     def userRoles = delegator.findList(
+//         "PartyRole",
+//         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, partyId),
+//         null,
+//         null,
+//         null,
+//         false
+//     )*.roleTypeId
+
+//     logInfo("Logged-in user roles: ${userRoles}")
+
+//     if (!userRoles) {
+//         context.approvalTasks = []
+//         return
+//     }
+
+//     def pendingSteps = delegator.findList(
+//         "AsWorkflowStep",
+//         EntityCondition.makeCondition("stepStatus", EntityOperator.EQUALS, "PENDING"),
+//         null,
+//         ["stepSeqId"],
+//         null,
+//         false
+//     )
+
+//     def approvalTasks = []
+
+//     pendingSteps.each { step ->
+
+//     if (!userRoles.contains(step.roleTypeId)) {
+//         return
+//     }
+
+//     def instance = delegator.findOne(
+//         "AsWorkflowInstance",
+//         [workflowInstanceId: step.workflowInstanceId],
+//         false
+//     )
+
+//     if (!instance) return
+
+//     approvalTasks << [
+//         workflowStepId: step.workflowStepId,
+//         documentId: instance.documentId,
+//         documentVersionId: instance.documentVersionId,
+//         stepTypeId: step.roleTypeId,
+//         createdStamp: instance.createdDate,
+//         statusId: instance.statusId
+//     ]
+//     }
+
+//     context.approvalTasks = approvalTasks 
+//     logInfo("Approve data loaded: ${approvalTasks}")
+// }
+
+// def submitRiskForApproval() {
+
+//     logInfo("Submitting Risk Management Document for Approval: docId=${parameters.docId}, revision=${parameters.revision}")
+//     def header = delegator.findOne(
+//         "RiskManagementHeader",
+//         [docId: parameters.docId, revision: parameters.revision],
+//         false
+//     )
+
+//     header.set("statusId", "UNDER_REVIEW")
+//     delegator.store(header)
+
+//     dispatcher.runSync("startApprovalWorkflow", [
+//         documentId        : header.docId,
+//         documentVersionId: header.revision.toString(),
+//         docCategoryId    : "RISK_ASSESSMENT",
+//         userLogin        : userLogin
+//     ])
+
+//     return success()
+// }
+
+//code for search
+// if (parameters.approver == 'update') {
+//     if (parameters.docId || parameters.revision || parameters.approve || parameters.incharge || 
+//         parameters.date_fld0_value || parameters.prepared || parameters.typer || parameters.hod) {
+
+//         def conditions = []
+
+//         if (parameters.revision) {
+//             conditions << EntityCondition.makeCondition("revision", EntityOperator.LIKE, "%" + parameters.revision + "%")
+//         }
+//         if (parameters.approve) {
+//             conditions << EntityCondition.makeCondition("approve", EntityOperator.LIKE, "%" + parameters.approve + "%")
+//         }
+//         if (parameters.incharge) {
+//             conditions << EntityCondition.makeCondition("incharge", EntityOperator.LIKE, "%" + parameters.incharge + "%")
+//         }
+//         if (parameters.docId) {
+//             conditions << EntityCondition.makeCondition("docId", EntityOperator.LIKE, "%" + parameters.docId + "%")
+//         }
+//         if (parameters.prepared) {
+//             conditions << EntityCondition.makeCondition("prepared", EntityOperator.LIKE, "%" + parameters.prepared + "%")
+//         }
+//         if (parameters.typer) {
+//             conditions << EntityCondition.makeCondition("typeHeader", EntityOperator.LIKE, "%" + parameters.typer + "%")
+//         }
+//         if (parameters.hod) {
+//             conditions << EntityCondition.makeCondition("hod", EntityOperator.LIKE, "%" + parameters.hod + "%")
+//         }        
+
+//         // --- DATE FILTER ---
+//         if (parameters.date_fld0_value) {
+//             try {
+//                 def sdf = new SimpleDateFormat("yyyy-MM-dd")
+//                 sdf.setLenient(false)
+//                 def utilDate = sdf.parse(parameters.date_fld0_value.trim())
+//                 def startTimestamp = new Timestamp(utilDate.getTime())
+
+//                 Calendar cal = Calendar.getInstance()
+//                 cal.setTime(utilDate)
+//                 cal.add(Calendar.DAY_OF_MONTH, 1)
+//                 def endTimestamp = new Timestamp(cal.getTimeInMillis())
+
+//                 logInfo("Searching between: ${startTimestamp} and ${endTimestamp}")
+
+//                 conditions << EntityCondition.makeCondition([
+//                     EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.GREATER_THAN_EQUAL_TO, startTimestamp),
+//                     EntityCondition.makeCondition("lastUpdatedStamp", EntityOperator.LESS_THAN, endTimestamp)
+//                 ], EntityOperator.AND)
+//             } catch (Exception e) {
+//                 logError("Failed to parse date_fld0_value: ${parameters.date_fld0_value}, Error: ${e.message}")
+//             }
+//         }
+
+//         def condition = null
+//         if (conditions) {
+//             condition = EntityCondition.makeCondition(conditions, EntityOperator.AND)
+//         }
+
+//         def query = from("RiskManagementHeader")
+//         if (condition != null) {
+//             query = query.where(condition)
+//         }
+
+//         def ramsList = query.queryList()
+//         context.ramsList = ramsList
+//         logInfo("Filtered RiskManagementHeader records found: ${ramsList?.size()}")
+//     } else {
+//         def query = from("RiskManagementHeader")
+//         def ramsList = query.queryList()
+//         context.ramsList = ramsList
+//         logInfo("No filter applied. Loaded all RiskManagementHeader records.")
+//     }
+// }

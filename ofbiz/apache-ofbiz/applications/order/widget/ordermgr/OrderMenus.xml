@@ -431,9 +431,9 @@ under the License.
     <menu name="QuoteSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
         menu-container-style="button-bar button-style-2">
         <menu-item name="EditQuote" title="${uiLabelMap.CommonEdit}">
-            <condition>
+            <!-- <condition>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
-            </condition>
+            </condition> -->
             <link target="EditQuote">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
@@ -479,7 +479,7 @@ under the License.
             </condition>
             <link target="loadCartFromQuote">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
-                <parameter param-name="finalizeMode" value="init"/>
+                <parameter param-name="finalizeMode" value="customer"/>
             </link>
         </menu-item>
         <menu-item name="createWorkOrder" title="Create Work Order">
