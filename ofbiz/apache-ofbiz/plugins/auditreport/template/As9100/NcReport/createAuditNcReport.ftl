@@ -499,6 +499,18 @@ button, .btn-submit {
         </div>
         </section>
 
+    <section class="card">
+        <div class="section-title">Approval Details</div>
+    <div class="form-group">
+        <label for="preparer">Send This Document To</label>
+        <select id="sendToApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
+    </section>
+
         <button class="btn-submit" id="submitBtn" type="submit">Submit</button>
         <button class="btn-submit" id="submitApproval" style="display: none;">Submit for Approval</button>
     </form>
@@ -552,6 +564,7 @@ button, .btn-submit {
             section: document.getElementById("section").value.trim(),
             auditFinding: document.getElementById("audit_finding").value.trim(),
             verification: document.getElementById("verification").value.trim(),
+            sendToApprover: document.getElementById("sendToApprover").value.trim(),
 
             // Nested structured maps
             immediate: {

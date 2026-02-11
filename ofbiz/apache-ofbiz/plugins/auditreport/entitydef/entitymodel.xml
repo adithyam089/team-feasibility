@@ -918,6 +918,8 @@
         <field name="ncReportId" type="id" />
         <field name="recNo" type="short-varchar" />
         <field name="recDate" type="date" />
+        <field name="statusId" type="id-long" />
+        <field name="parentDocId" type="id" />
         <field name="shift" type="short-varchar" />
 
         <field name="process" type="short-varchar" />
@@ -958,6 +960,8 @@
         <field name="horizontalCompletionDate" type="date" />
 
         <field name="verification" type="very-long" />
+        <field name="preparedBy" type="name" />
+        <field name="approveBy" type="name" />
 
         <prim-key field="ncReportId" />
     </entity>
