@@ -144,17 +144,19 @@ if(parameters.createRisk){
 // view the document code
 
 if (parameters.docId && parameters.printdoc) {
-    logInfo("It is working here" + parameters.docId)
+    // view for document
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
+
     if(parameters.open){
         fematitle.stuatsDoc="closed"
         fematitle.store()
     }
+
     context.date = fematitle?.date
     if(parameters.approved == "ti"){
-        logInfo("It is working capprove condition" + parameters.flowId)
         documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+
         if(documentFlow){
             def acknoweldge = false
             if(parameters.needAck){
@@ -164,7 +166,7 @@ if (parameters.docId && parameters.printdoc) {
             if(parameters.status){
                 status=parameters.status
             } else {
-                status="Approved"
+                status="Approved By" + parameters.roleName
             }
             documentFlow.shiftStatusId=status
             documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
@@ -180,7 +182,7 @@ if (parameters.docId && parameters.printdoc) {
                 genId : delegator.getNextSeqId("DocumentApprovel"),
                 docType:"Risk",
                 docId:parameters.docId,
-                statusId     : parameters.status,
+                statusId     : "Document Send To " + parameters.senderApprover,
                 acknoweldge:acknoweldge,
                 partyId:parameters.senderApprover,
             ]
