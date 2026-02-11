@@ -142,7 +142,23 @@ if(parameters.createRisk){
 }
 
 // view the document code
-
+if (parameters.docId){
+    partyId=userLogin.partyId
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    logInfo("tested")
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+    context.closedRequest=closedRequest
+}
 if (parameters.docId && parameters.printdoc) {
     // view for document
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
@@ -163,19 +179,38 @@ if (parameters.docId && parameters.printdoc) {
                 acknoweldge = true
             }
             logInfo("status" + parameters.status)
-            if(parameters.status){
-                status=parameters.status
+            level="N"
+            if(!parameters.senderApprover){
+                status="Approved"
+                level="Y"
             } else {
-                status="Approved By" + parameters.roleName
+                if(!parameters.role){
+                    status="Request For Closed"
+                } else {
+                    status="Approved By " + parameters.role
+                } 
             }
-            documentFlow.shiftStatusId=status
-            documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
-            documentFlow.remarksContent=parameters.remarks
+            if(status == "Request For Closed"){
+                 def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+                    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+                ], EntityOperator.AND)
+                logInfo("tested")
+                endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+                endFinder.levelOfEdit = "N"
+                endFinder.store()
+            }
+            documentFlow.levelOfEdit = level
+            documentFlow.shiftStatusId = status
+            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent = parameters.remarks
             documentFlow.store()
             
             fematitle.statusId=status
             fematitle.store()
-            if(status == "Approved"){
+            if(!parameters.senderApprover){
                 
             } else {
                 Map<String,Object> newApproval =[
@@ -187,8 +222,9 @@ if (parameters.docId && parameters.printdoc) {
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
-            }    
-            Map<String,Object> newDocRole =[
+            }
+            if(parameters.role){
+                Map<String,Object> newDocRole =[
                 genId : delegator.getNextSeqId("DocumentRoles"),
                 docId:parameters.docId,
                 docType   : "risk",
@@ -196,6 +232,7 @@ if (parameters.docId && parameters.printdoc) {
                 userLogin:parameters.roleName,
             ]
             delegator.create("DocumentRoles",newDocRole)  
+            }
         }
     }
     if(parameters.approved == "re"){
@@ -256,21 +293,21 @@ if (parameters.docId && parameters.printdoc) {
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
     ], EntityOperator.AND)
-        approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approval)
-            context.approval=approval
-        approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
-        logInfo("It is working here" + parameters.docId)
-            context.approvalList=approvalList
-        context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
-        context.printdoc = fematitle?.date
-        context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
-        context.closed = fematitle.stuatsDoc
-        def roleCond = EntityCondition.makeCondition([
+    approval=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is working here" + approval)
+    context.approval=approval
+    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+    logInfo("It is working here" + parameters.docId)
+    context.approvalList=approvalList
+    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+    context.printdoc = fematitle?.date
+    context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
+    context.closed = fematitle.stuatsDoc
+    def roleCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
         EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "risk")
     ], EntityOperator.AND)
-        context.role=from('DocumentRoles').where(roleCond).queryList()
+    context.role=from('DocumentRoles').where(roleCond).queryList()
 }
 
 // code for view 

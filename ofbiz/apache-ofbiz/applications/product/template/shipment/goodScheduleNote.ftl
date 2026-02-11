@@ -685,7 +685,7 @@ $(document).ready(function () {
 
     <input type="hidden" name="genId" value="${note.genId!}"/>
 
-    <td>${note.genId!}</td>
+   
 
     <td>
         <input type="text" name="orderId"
