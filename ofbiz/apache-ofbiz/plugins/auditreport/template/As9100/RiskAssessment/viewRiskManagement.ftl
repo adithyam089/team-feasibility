@@ -438,20 +438,6 @@
 <div class="top-title-container">
     <h1></h1>
     <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
-    <#if approvalstate?has_content>
-    <#if closed?has_content>
-    <#if closed == "Open">
- <form 
-      method="post"
-      action="viewriskManagement">
-  <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
-  <input type="hidden" name="printdoc" value="done" />
-  <input type="hidden" name="open" value="done" />
- <input type="submit"  value="closed" />
-  </form>
-  </#if>
-  </#if>
-  </#if>
   </div>
 <div class="container">
   <header class="header">
@@ -541,73 +527,112 @@
     </table>
   </div>
 
-  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
-      <#if role?has_content>
-        <#list role as data>
-            <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
-        </#list>
-      </#if>
-    </footer>
-    <#else>
-    <footer class="footer">
-      <div><label>Prepared By:</label><input type="text"  id="preparer" /></div>
-    </footer>
-  </#if>
-    <button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
-<#if approval?has_content>
-<button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
-</#if>
-    <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
-
+    <#if ramsOutputTitle?has_content>  
+      <footer class="footer">
+        <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
+        <#if role?has_content>
+          <#list role as data>
+              <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
+          </#list>
+        </#if>
+      </footer>
+      <#else>
+      <footer class="footer">
+        <div><label>Prepared By:</label><input type="text"  id="preparer" /></div>
+      </footer>
+    </#if>
+      <button id="addRowBtn" style="color:white; font-size:1.4rem;display:none;">Add Row</button>
     <#if approval?has_content>
- <form id="actionForm"
-      method="post"
-      action="viewriskManagement">
-  <input type="hidden" name="flowId" value="${approval.genId}" />  
-  <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
-  <input type="hidden" name="printdoc" value="done" />
-  <input type="hidden" name="approved" id="approvedFlag" />
-  
-  <footer class="footer">
-   <div>
-      <label>Submit for review/ approval</label>
-      <select name="senderApprover" id="sender">
-        <option value=""></option>
-        <#list userLoginList as login>
-          <option value="${login.userLoginId}">
-            ${login.partyId}
-          </option>
-        </#list>
-      </select>
-    </div>
-    <div>
-      <label>Remarks</label>
-      <input type="text" name="remarks" required />
-    </div>
-    <div>
-      <label>
-         Acknowledgement needed
-        <input type="checkbox" name="needAck" />
-      </label>
-    </div>
-    <div>
-      <label>Approver/Reviewer</label>
-      <input type="text" name="role" required placeholder="Enter the Role"/>
-      <input type="text" name="roleName" placeholder="Enter the Name" required/>
-    </div>
-    <div>
+      <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
+    </#if>
+    <button ><a style="color:white;font-size:1.2rem;" href="RiskManagementReport?printdoc=done&docId=${ramsOutputTitle.docId}">Print Document</a></button>
+ <#if docStatus?has_content>
+    <#if docStatus == "Open">
+<#if approvalBox?has_content>
+  <form id="actionForm"
+          method="post"
+          action="viewriskManagement">
+      <input type="hidden" name="flowId" value="${approval.genId}" />  
+      <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
+      <input type="hidden" name="printdoc" value="done" />
+      <input type="hidden" name="approved" id="approvedFlag" />
+      <input type="hidden" name="open" value="done" />
+      <footer class="footer">
+      <div>
+          <label>Submit for review/ approval</label>
+          <select name="senderApprover" id="sender">
+            <option value=""></option>
+            <#list userLoginList as login>
+              <option value="${login.userLoginId}">
+                ${login.partyId}
+              </option>
+            </#list>
+          </select>
+        </div>
+        <div>
+          <label>Remarks</label>
+          <input type="text" name="remarks" required />
+        </div>
+        <div>
+          <label>Approve/Closed</label>
+          <input type="text" name="role" required placeholder="Enter the Role"/>
+          <input type="text" name="roleName" placeholder="Enter the Name" required/>
+        </div>
+        <div>
+          <input type="hidden" name="status"  required id="statusNew"/>
+        </div>
+      </footer>
+    </form>
+          <button type="button" id="approveBtn"> Closed</button>
+          <button type="button" id="rejectBtn">Reject</button>
+<#else>
+  <#if approval?has_content>
+    <form id="actionForm"
+          method="post"
+          action="viewriskManagement">
+      <input type="hidden" name="flowId" value="${approval.genId}" />  
+      <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
+      <input type="hidden" name="printdoc" value="done" />
+      <input type="hidden" name="approved" id="approvedFlag" />
       
-      <input type="hidden" name="status"  required id="statusNew"/>
-    </div>
-     
-  </footer>
-</form>
-      <button type="button" id="approveBtn"> Accept</button>
-      <button type="button" id="rejectBtn">Reject</button>
-</#if>
- <#if closedRequest?has_content>
+      <footer class="footer">
+      <div>
+          <label>Submit for review/ approval</label>
+          <select name="senderApprover" id="sender">
+            <option value=""></option>
+            <#list userLoginList as login>
+              <option value="${login.userLoginId}">
+                ${login.partyId}
+              </option>
+            </#list>
+          </select>
+        </div>
+        <div>
+          <label>Remarks</label>
+          <input type="text" name="remarks" required />
+        </div>
+        <div>
+          <label>
+            Acknowledgement needed
+            <input type="checkbox" name="needAck" />
+          </label>
+        </div>
+        <div>
+          <label>Approver/Reviewer</label>
+          <input type="text" name="role" required placeholder="Enter the Role"/>
+          <input type="text" name="roleName" placeholder="Enter the Name" required/>
+        </div>
+        <div>
+          
+          <input type="hidden" name="status"  required id="statusNew"/>
+        </div>
+        
+      </footer>
+    </form>
+          <button type="button" id="approveBtn"> Accept</button>
+          <button type="button" id="rejectBtn">Reject</button>
+  </#if>
+  <#if closedRequest?has_content>
  <form id="actionForm"
       method="post"
       action="viewriskManagement">
@@ -640,6 +665,11 @@
       <button type="button" id="approveBtn"> Send</button>
       <button type="button" id="rejectBtn" style="display:none">Reject</button>
 </#if>
+</#if>
+</#if>
+</#if>
+  
+ 
 <div class="flow-container">
     <#if ramsOutputTitle.prepared?has_content>
       <div class="flow-item">

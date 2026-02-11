@@ -9,11 +9,6 @@ import org.apache.ofbiz.base.util.UtilDateTime
 def security = context.security
 def userLogin = context.userLogin
 
-logInfo("userName" + userLogin)
-context.showApproveBtn =
-        security.hasPermission("DOC_REVIEW", userLogin) ||
-        security.hasPermission("DOC_APPROVE", userLogin)
-
 def UpdateRiskManagement(){
     logInfo("tested one")
     List<Map<String, Object>> partiesDetails = parameters.riskManagement
@@ -142,30 +137,15 @@ if(parameters.createRisk){
 }
 
 // view the document code
-if (parameters.docId){
-    partyId=userLogin.partyId
-    def completeCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
-        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
-    ], EntityOperator.AND)
-    logInfo("tested")
-    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
-    closedRequest=null
-    if(endFinder){
-        closedRequest=endFinder
-    }
-    context.closedRequest=closedRequest
-}
+
 if (parameters.docId && parameters.printdoc) {
     // view for document
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
-
+    stuatsDoc=""
     if(parameters.open){
         fematitle.stuatsDoc="closed"
+        stuatsDoc="closed"
         fematitle.store()
     }
 
@@ -181,15 +161,27 @@ if (parameters.docId && parameters.printdoc) {
             logInfo("status" + parameters.status)
             level="N"
             if(!parameters.senderApprover){
-                status="Approved"
-                level="Y"
+                if(!stuatsDoc){
+                    status="Approved"
+                    level="Y"
+                } else {
+                    status="Closed"
+                    level="N"
+                }
             } else {
                 if(!parameters.role){
                     status="Request For Closed"
+                    level="Y"
                 } else {
                     status="Approved By " + parameters.role
                 } 
             }
+            
+            documentFlow.levelOfEdit = level
+            documentFlow.shiftStatusId = status
+            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent = parameters.remarks
+            documentFlow.store()
             if(status == "Request For Closed"){
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
@@ -202,12 +194,6 @@ if (parameters.docId && parameters.printdoc) {
                 endFinder.levelOfEdit = "N"
                 endFinder.store()
             }
-            documentFlow.levelOfEdit = level
-            documentFlow.shiftStatusId = status
-            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
-            documentFlow.remarksContent = parameters.remarks
-            documentFlow.store()
-            
             fematitle.statusId=status
             fematitle.store()
             if(!parameters.senderApprover){
@@ -216,6 +202,7 @@ if (parameters.docId && parameters.printdoc) {
                 Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
                 docType:"Risk",
+                levelOfEdit :level,
                 docId:parameters.docId,
                 statusId     : "Document Send To " + parameters.senderApprover,
                 acknoweldge:acknoweldge,
@@ -223,7 +210,9 @@ if (parameters.docId && parameters.printdoc) {
             ]
             delegator.create("DocumentApprovel",newApproval)
             }
-            if(parameters.role){
+            if(!parameters.role){
+
+            }else{
                 Map<String,Object> newDocRole =[
                 genId : delegator.getNextSeqId("DocumentRoles"),
                 docId:parameters.docId,
@@ -302,6 +291,7 @@ if (parameters.docId && parameters.printdoc) {
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
     context.printdoc = fematitle?.date
     context.approvalstate=from('DocumentApprovel').where(statusCloseCond).queryFirst()
+
     context.closed = fematitle.stuatsDoc
     def roleCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
@@ -350,6 +340,37 @@ if (parameters.docId && parameters.workflowStepId) {
         .where("workflowStepId", parameters.workflowStepId)
         .queryOne()
     logInfo("Risk document loaded for approval: ${context.ramsOutputDetails} with step ${context.step}")
+}
+if (parameters.docId){
+    output = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
+    logInfo("teste" + output)
+    context.docStatus=output.stuatsDoc 
+    partyId=userLogin.partyId
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    def approvalCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    // logInfo("tested")
+    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    logInfo("test"+approvalBox)
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    logInfo("End "+ endFinder)
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+    context.approvalBox=approvalBox
+    context.closedRequest=closedRequest
 }
 // --- FOR TURTLE DIAGRAM ---
 if (parameters.docId && parameters.turtle) {
