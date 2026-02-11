@@ -807,18 +807,31 @@
         <field name="statusId"><hidden /></field>
         <field name="parentDocId"><hidden /></field>
         </form>
-    <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ViewAuditNcReport"
+    <form name="resultAuditNc" list-name="internalAuditNcList" title="" type="list" paginate-target="ncreportSearch"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" >
         <field name="recNo" title="Record Number" widget-style="buttontext">
             <hyperlink description="${recNo}" target="ViewAuditNcReport">
                 <parameter param-name="recNo"/>
+                <parameter param-name="ncReportId"/>
                 <parameter param-name="printDoc" value="done"/>
-            </hyperlink>
+            </hyperlink>          
         </field>
+        <field name="parentDocId" title="Parent Document Number">
+            <display>
+            <if condition="parentDocId != null">
+                <label text="Edited (${parentDocId})"/>
+            </if>
+            <else>
+                <label text="Original"/>
+            </else>
+            </display>
+        </field>        
         <field name="recDate"><display/></field>
+        <field name="ncReportId" title="Document Id"><display/></field>
         <field name="shift"><display /></field>
         <field name="process"><display /></field>
         <field name="department"><display /></field>
+        <field name="statusId"><display /></field>
         <field name="auditee" title="Auditee"><display /></field>
         <field name="auditor"  title="Auditor"><display /></field>
     </form>

@@ -8,14 +8,80 @@ import java.text.SimpleDateFormat
  * Save Internal Audit Observation Form
  * Equivalent to saveCmAudit() logic
  */
-if(parameters.recNo){
-    logInfo("It is recNo" + parameters.recNo)
-    docId=parameters.recNo
-    auditObservation=from("InternalAuditObservationHeader").where('docId',docId).queryFirst()
-    auditData=from('InternalAuditObservation').where('docId',docId).queryList()
-    context.auditObservation=auditObservation
-    context.auditData=auditData
-}
+
+    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+    def userLogin = context.userLogin
+    def ncReportId = parameters.ncReportId
+    def delegator = delegator
+
+    def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+    def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+    approval=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is working here" + approval)
+    context.ncReportId=ncReportId
+    context.approval=approval
+ if (parameters.ncReportId && parameters.auditNcReport) {
+        logInfo("It is working here" + parameters.ncReportId)
+        def fematitle = from("InternalAuditNCReport").where("ncReportId", parameters.ncReportId).queryOne()
+        
+        if(parameters.approved == "Approve"){
+                logInfo("It is working approve condition" + parameters.flowId)
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Document Approved By MR"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Document Approved By MR"
+                fematitle.approveBy=userLogin.userLoginId
+                fematitle.store()
+                }
+        }
+        if(parameters.approved == "reject"){
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Rejected"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Rejected"
+                fematitle.approveBy=userLogin.userLoginId
+                fematitle.store()
+                }
+        }
+        
+        logInfo("It is working here" + parameters.ncReportId)
+        shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+
+        statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+        approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approval)
+        remarksCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
+        ], EntityOperator.AND)
+        context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
+                context.approval=approval
+        approvalList=from('DocumentApprovel').where("docId",parameters.ncReportId).queryList()
+        logInfo("It is working here" + parameters.ncReportId)
+                context.approvalList=approvalList
+        
+        }        
 def createAuditNC() {
     logInfo("Saving Audit NC Report ...")
 
@@ -39,69 +105,88 @@ def createAuditNC() {
     def ncReportId = delegator.getNextSeqId("InternalAuditNCReport")
 
     Map ctx = [
-        ncReportId            : ncReportId,
-        recNo                 : data.recNo,
-        recDate               : data.recDate,
-        shift                 : data.shift,
-        process               : data.process,
-        department            : data.department,
-        clause                : data.clause,
-        auditor               : data.auditor,
-        auditee               : data.auditee,
-        criticality           : data.criticality,
-        section               : data.section,
-        auditFinding          : data.auditFinding,
-        status               : "DRAFT",
-        immediateAction       : data.immediate?.action,
-        immediateWho          : data.immediate?.who,
-        immediateTargetDate   : data.immediate?.targetDate,
-        immediateCompletionDate: data.immediate?.completionDate,
-        correctiveAction      : data.corrective?.action,
-        correctiveWho         : data.corrective?.who,
-        correctiveTargetDate  : data.corrective?.targetDate,
+        ncReportId              : ncReportId,
+        recNo                   : data.recNo,
+        recDate                 : data.recDate,
+        shift                   : data.shift,
+        process                 : data.process,
+        department              : data.department,
+        clause                  : data.clause,
+        auditor                 : data.auditor,
+        auditee                 : data.auditee,
+        criticality             : data.criticality,
+        section                 : data.section,
+        auditFinding            : data.auditFinding,
+        statusId                : "Send Approval to MR",
+
+        immediateAction         : data.immediate?.action,
+        immediateWho            : data.immediate?.who,
+        immediateTargetDate     : data.immediate?.targetDate,
+        immediateCompletionDate : data.immediate?.completionDate,
+
+        correctiveAction        : data.corrective?.action,
+        correctiveWho           : data.corrective?.who,
+        correctiveTargetDate    : data.corrective?.targetDate,
         correctiveCompletionDate: data.corrective?.completionDate,
-        preventiveAction      : data.preventive?.action,
-        preventiveWho         : data.preventive?.who,
-        preventiveTargetDate  : data.preventive?.targetDate,
+
+        preventiveAction        : data.preventive?.action,
+        preventiveWho           : data.preventive?.who,
+        preventiveTargetDate    : data.preventive?.targetDate,
         preventiveCompletionDate: data.preventive?.completionDate,
-        horizontal            : data.horizontal?.action,
-        horizontalWho         : data.horizontal?.who,
-        horizontalTargetDate  : data.horizontal?.targetDate,
+
+        horizontalAction        : data.horizontal?.action,
+        horizontalWho           : data.horizontal?.who,
+        horizontalTargetDate    : data.horizontal?.targetDate,
         horizontalCompletionDate: data.horizontal?.completionDate,
-        verification          : data.verification,
-        userLogin             : userLogin
+
+        verification            : data.verification,
+        preparedBy              : userLogin.userLoginId,
+        userLogin               : userLogin
     ]
 
     def result = dispatcher.runSync("createNcReportService", ctx)
-    if (result.errorMessage) {
-        request.setAttribute("error", result.errorMessage)
-        return "error"
+    if (result.responseMessage == "error") {
+        return error(result.errorMessage)
     }
 
-    // -------------------------------
-    //     CREATE NOTES ROWS
-    // -------------------------------
-    def index = 1
+    if (data.ncReportId) {
+        def report = from("InternalAuditNCReport")
+                .where("ncReportId", ncReportId)
+                .queryFirst()
+        if (report) {
+            report.parentDocId = data.ncReportId
+            report.store()
+        }
+    }
+
+    // Create approval
+    delegator.create("DocumentApprovel", [
+        genId    : delegator.getNextSeqId("DocumentApprovel"),
+        docId    : ncReportId,
+        statusId : "Send Approval to MR",
+        partyId  : data.sendToApprover
+    ])
+
+    // Create WHY analysis
+    int index = 1
     whyAnalysis.each { whyText ->
-        def whyId = delegator.getNextSeqId("InternalAuditObservation")
-        Map<String, Object> whyRecord = [
-            whyId      : whyId,
+        def resultwhy = dispatcher.runSync("createNcAuditWhy", [
+            whyId      : delegator.getNextSeqId("InternalAuditNCWhy"),
             ncReportId : ncReportId,
-            whyLevel   : index,
+            whyLevel   : index++,
             whyText    : whyText,
             userLogin  : userLogin
-        ]
-        def resultwhy = dispatcher.runSync("createNcAuditWhy", whyRecord)
-        if (resultwhy.errorMessage) {
-            request.setAttribute("error", resultwhy.errorMessage)
-            return "error"
+        ])
+
+        if (resultwhy.responseMessage == "error") {
+            return error(resultwhy.errorMessage)
         }
         index++
     }
 
-    context.success = "Audit NC Report saved successfully."
-    return "success"
+    return success("Audit NC Report saved successfully.")
 }
+
 
 def updateAuditNC() {
 
@@ -270,11 +355,18 @@ if (parameters.recNo || parameters.recDate ||
 if (parameters.recNo && parameters.printDoc) {
 
     logInfo("Loading Internal Audit for PRINT — recNo: ${parameters.recNo}")
+    def header = null
 
-    def header = from("InternalAuditNCReport")
-            .where("recNo", parameters.recNo)
-            .queryFirst()
-
+    if (parameters.ncReportId) {
+        header = from("InternalAuditNCReport")
+                .where("recNo", parameters.recNo)
+                .where("ncReportId", parameters.ncReportId)
+                .queryFirst()
+    } else {
+        header = from("InternalAuditNCReport")
+                .where("recNo", parameters.recNo)
+                .queryFirst()
+    }
     if (!header) {
         logError("No Internal Audit Header found for recNo=${parameters.recNo}")
         return
@@ -290,6 +382,9 @@ if (parameters.recNo && parameters.printDoc) {
     context.whyAnalysis = detailRaw
 
     logInfo("Loaded Observation Rows for PRINT: ${detailRaw}")
+
+    def documentFlow=from('DocumentApprovel').where('docId',header.ncReportId).queryFirst()
+    context.documentFlow = documentFlow
 }
 
 

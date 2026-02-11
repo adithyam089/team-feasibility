@@ -283,6 +283,7 @@ button, .btn-submit {
     </header>  
 
     <input type="hidden" class="ncReportId" value="${ncReportHeader.ncReportId!""}" />
+    <input type="hidden" class="sendToApprover" value="${ncReportHeader.approveBy!""}" />
     <main class="form-wrapper">
 
     <section class="card">    
@@ -300,6 +301,13 @@ button, .btn-submit {
             <input  id="shift" readonly value="${ncReportHeader.shift!}"/>
         </div>
     </div>
+        
+    <div class="grid">
+        <div class="form-group">
+            <label>Status</label>
+            <input type="text" id="status" value="${ncReportHeader.statusId!""}" />
+        </div>
+    </div>  
     </section>
 
     <section class="card"> 
@@ -385,7 +393,7 @@ button, .btn-submit {
     <div class="section-title">Root Cause</div>
     <div id="whyBox"> 
     <#list whyAnalysis as why>
-        <div class="form-group" style="margin-top:10px;">
+        <div class="form-group" id="why-item" style="margin-top:10px;">
             <input type="hidden" class="whyId" value="${why.whyId!""}" />
             <input type="hidden" class="ncReportId" value="${why.ncReportId!""}" />        
             <label>${why.whyLevel} WHY</label>
@@ -483,8 +491,44 @@ button, .btn-submit {
     <div class="form-group"><textarea id="verification" readonly>${ncReportHeader.verification!}</textarea></div>
         </section>
 
+      <#if approval?has_content>
+    <section class="card">
+ <form id="actionForm"
+      method="post"
+      action="ViewAuditNcReport">
+  <input type="hidden" name="flowId" value="${approval.genId}" />  
+  <input type="hidden" name="recNo" value="${ncReportHeader.recNo}" />
+  <input type="hidden" name="auditNcReport" value="done" />
+  <input type="hidden" name="printDoc" value="done" />
+  <input type="hidden" name="ncReportId" value="${ncReportHeader.ncReportId}" />
+  <input type="hidden" name="approved" id="approvedFlag" />
+
+    <div class="section-title">Approval Section</div>
+  <div class="grid">
+    <div class="form-group">
+      <label>Remarks</label>
+      <input type="text" name="remarks" required />
+    </div> 
+  </div>
+</form>
+
+      <button type="button" id="approveBtn">Approve</button>
+
+    
+      <button type="button" id="rejectBtn">Reject</button>
+       </section>
+</#if>
+
+      <#if documentFlow?has_content>
+        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+            <input type="text" readonly
+                value="${(documentFlow.remarksContent)!}" />  
+        </#if>                    
+      </#if>
             <button type="button" class="btn-submit" id="saveBtn" style="display:none;">Update Report</button>
-            <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
+            <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+                <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
+            </#if>
              <a href="<@ofbizUrl>printAuditNcReport?printDoc=done&recNo=${ncReportHeader.recNo}</@ofbizUrl>" class="btn-submit">
                 Print Report
             </a> 
@@ -492,6 +536,17 @@ button, .btn-submit {
 </div>
 
 <script>
+
+    document.getElementById("approveBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "Approve";
+            console.log("work here")
+            document.getElementById("actionForm").submit();
+        });
+        document.getElementById("rejectBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "reject";
+            document.getElementById("actionForm").submit();
+        });
+
     (function(){
         // keep track of next why index
         let whyIndex = 6; // initial 1..5 already present
@@ -561,7 +616,9 @@ document.getElementById("editBtn").addEventListener("click", function () {
     setEditableMode(true);
     this.style.display = "none";
     document.getElementById("saveBtn").style.display = "inline-block";
+    document.getElementById("version").style.display = "inline-block";
 });
+
 
     document.getElementById("saveBtn").addEventListener("click", function (e) {
     e.preventDefault();
@@ -583,47 +640,44 @@ debugger;
 
         auditFinding: document.getElementById("auditFinding").value.trim(),
 
-        immediateAction: document.getElementById("immediateAction").value.trim(),
-        immediateWho: document.getElementById("immediateWho").value.trim(),
-        immediateTarget: document.getElementById("immediateTargetDate").value,
-        immediateCompletion: document.getElementById("immediateCompletionDate").value,
-
-        correctiveAction: document.getElementById("correctiveAction").value.trim(),
-        correctiveWho: document.getElementById("correctiveWho").value.trim(),
-        correctiveTarget: document.getElementById("correctiveTargetDate").value,
-        correctiveCompletion: document.getElementById("correctiveCompletionDate").value,
-
-        preventiveAction: document.getElementById("preventiveAction").value.trim(),
-        preventiveWho: document.getElementById("preventiveWho").value.trim(),
-        preventiveTarget: document.getElementById("preventiveTargetDate").value,
-        preventiveCompletion: document.getElementById("preventiveCompletionDate").value,
-
-        horizontal: document.getElementById("horizontal").value.trim(),
-        horizontalWho: document.getElementById("horizontalWho").value.trim(),
-        horizontalTarget: document.getElementById("horizontalTargetDate").value,
-        horizontalCompletion: document.getElementById("horizontalCompletionDate").value,
-
         verification: document.getElementById("verification").value.trim(),
+        sendToApprover: document.querySelector(".sendToApprover").value.trim(),
+            // Nested structured maps
+            immediate: {
+                action: document.getElementById("immediateAction").value.trim(),
+                who: document.getElementById("immediateWho").value.trim(),
+                targetDate: document.getElementById("immediateTargetDate").value,
+                completionDate: document.getElementById("immediateCompletionDate").value
+            },
+            corrective: {
+                action: document.getElementById("correctiveAction").value.trim(),
+                who: document.getElementById("correctiveWho").value.trim(),
+                targetDate: document.getElementById("correctiveTargetDate").value,
+                completionDate: document.getElementById("correctiveCompletionDate").value
+            },
+            preventive: {
+                action: document.getElementById("preventiveAction").value.trim(),
+                who: document.getElementById("preventiveWho").value.trim(),
+                targetDate: document.getElementById("preventiveTargetDate").value,
+                completionDate: document.getElementById("preventiveCompletionDate").value
+            },
+            horizontal: {
+                action: document.getElementById("horizontal").value.trim(),
+                who: document.getElementById("horizontalWho").value.trim(),
+                targetDate: document.getElementById("horizontalTargetDate").value,
+                completionDate: document.getElementById("horizontalCompletionDate").value
+            }
+
     };
 
-const whyItems = document.querySelectorAll("#whyBox .form-group");
-const whyData = [];
-
-whyItems.forEach((row, index) => {
-    const whyId = row.querySelector(".whyId")?.value || "";
-    const ncReportId = row.querySelector(".ncReportId")?.value || "";
-    const whyText = row.querySelector(".whyText")?.value.trim() || "";
-
-    whyData.push({
-        whyId: whyId,
-        ncReportId: ncReportId,
-        whyLevel: index + 1,
-        whyText: whyText
-    });
-});
-
-// attach to final object
-formData["whyAnalysis"] = whyData;
+        // Collect WHY rows as a list
+        const whyItems = document.querySelectorAll("#whyBox .why-item input.whyText");
+        const whyData = [];
+        whyItems.forEach(input => {
+            const value = input.value.trim();
+            if (value) whyData.push(value);
+        });
+        formData.whyAnalysis = whyData;
 
     // Basic validation example
     if (!formData.recNo) {
@@ -636,7 +690,7 @@ formData["whyAnalysis"] = whyData;
 
     // ---- XHR REQUEST SECTION ---- //
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/updateAuditNC", true); 
+    xhr.open("POST", "/AuditReport/control/createAuditNC", true); 
     xhr.setRequestHeader("Content-Type", "application/json");
 
     xhr.onreadystatechange = function () {

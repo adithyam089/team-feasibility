@@ -738,8 +738,8 @@ under the License.
     <request-map uri="createAuditNC">
             <security https="true" auth="true"/>
             <event type="service" path="" invoke="createAuditNC"/>
-            <response name="success" type="view" value="CreateAuditNcReport"/>
-            <response name="error" type="view" value="CreateAuditNcReport"/>
+            <response name="success" type="json"/>
+            <response name="error" type="json"/>
     </request-map>
     <request-map uri="ViewAuditNcReport">
         <security https="true" auth="true"/>
