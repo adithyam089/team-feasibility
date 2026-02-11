@@ -18,29 +18,24 @@ def createChangeRegister() {
     }
 
     def last = partiesDetails[-1]
-    def docId = last.docId ?: delegator.getNextSeqId("ChangeRegister") // Generate if null
+    def docId =delegator.getNextSeqId("ChangeRegister")
 
     logInfo("Processing Change Register for: " + docId)
 
     Map<String,Object> newHeader = [
         docId      : docId,
-        revision   : last.revision ?: "1",
         date       : last.saveDate ?: UtilDateTime.nowTimestamp(),
-        approve    : last.approver ?: "",
-        reviewer   : last.reviewer ?: "",
         prepared   : last.preparer ?: (userLogin?.userLoginId ?: "system"),
         typeHeader : last.type ?: "GENERAL"
     ]
 
     delegator.create("ChangeRegister", newHeader)
-
-
-
     def genIdApproval = delegator.getNextSeqId("DocumentApprovel")
 
     Map newApproval = [
         genId       : genIdApproval,
         docId       : docId,
+        docType     :"change",
         statusId    : "Send Approval to HOD",
         acknoweldge : last.acknolwedge ?: "N",
         partyId     : last.nextSender ?: ""
@@ -53,9 +48,7 @@ def createChangeRegister() {
         def parties = partiesDetails[i]
 
         if (parties instanceof Map) {
-
             def genId = delegator.getNextSeqId("ChangeMatrixData")
-
             Map<String, Object> newTable = [
                 genId               : genId,
                 docId               : docId,

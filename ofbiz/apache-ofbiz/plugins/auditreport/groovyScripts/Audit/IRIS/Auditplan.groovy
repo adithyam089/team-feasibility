@@ -6,12 +6,51 @@ import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
 import org.apache.ofbiz.security.Security
 import org.apache.ofbiz.base.util.UtilDateTime
-        if (parameters.docId && parameters.printdoc) {
-        logInfo("It is working here" + parameters.docId)
-        def fematitle = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
+
+def userLogin = context.userLogin
+context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+if (parameters.docId ) {
+         def shiftCond = EntityCondition.makeCondition([
+                EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Document Approved By MR")
+                ], EntityOperator.OR)
+        def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+                    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Document Approved By MR"),
+                ], EntityOperator.AND)
+                logInfo("tested")
         
+        context.docSender=from('DocumentApprovel').where(completeCond).queryFirst()
+        if(!context.docSender){
+                planCreatr= from("InternalAuditHeader").where(["docId":parameters.docId,preparedBy:userLogin.userLoginId]).queryOne()
+                if(planCreatr){
+                        context.docSender=planCreatr
+                }
+        }
+}
+
+if (parameters.docId && parameters.printdoc) {
+        def fematitle = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
+        if (parameters.senderApprover){
+                def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+                    EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, parameters.senderApprover),
+                ], EntityOperator.AND)
+                docSender=from('DocumentApprovel').where(completeCond).queryFirst()
+                if(!docSender){
+                        Map<String,Object> newApproval =[
+                                genId : delegator.getNextSeqId("DocumentApprovel"),
+                                docType:"plan",
+                                docId:parameters.docId,
+                                statusId     : "Send For View",
+                                partyId:parameters.senderApprover,
+                        ]
+                        delegator.create("DocumentApprovel",newApproval)
+                }
+        }
         if(parameters.approved == "ti"){
-                logInfo("It is working capprove condition" + parameters.flowId)
                 documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
                 if(documentFlow){
                 documentFlow.shiftStatusId="Document Approved By MR"
@@ -34,7 +73,12 @@ import org.apache.ofbiz.base.util.UtilDateTime
                 fematitle.store()
                 }
         }
-        
+        def viewCond = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+            EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+            EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View")
+        ], EntityOperator.AND)
+        context.listOfView=from('DocumentApprovel').where(viewCond).queryList()
         logInfo("It is working here" + parameters.docId)
         shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
@@ -58,7 +102,7 @@ import org.apache.ofbiz.base.util.UtilDateTime
         def docId = parameters.docId
         def delegator = delegator
         def security = context.security
-        def userLogin = context.userLogin
+        
         def shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")

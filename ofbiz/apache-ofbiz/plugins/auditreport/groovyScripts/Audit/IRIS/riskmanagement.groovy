@@ -176,12 +176,6 @@ if (parameters.docId && parameters.printdoc) {
                     status="Approved By " + parameters.role
                 } 
             }
-            
-            documentFlow.levelOfEdit = level
-            documentFlow.shiftStatusId = status
-            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
-            documentFlow.remarksContent = parameters.remarks
-            documentFlow.store()
             if(status == "Request For Closed"){
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
@@ -194,6 +188,12 @@ if (parameters.docId && parameters.printdoc) {
                 endFinder.levelOfEdit = "N"
                 endFinder.store()
             }
+            documentFlow.levelOfEdit = level
+            documentFlow.shiftStatusId = status
+            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent = parameters.remarks
+            documentFlow.store()
+            
             fematitle.statusId=status
             fematitle.store()
             if(!parameters.senderApprover){

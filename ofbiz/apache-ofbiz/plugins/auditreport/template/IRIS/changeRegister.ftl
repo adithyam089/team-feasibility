@@ -1,22 +1,3 @@
-<#--
-Licensed to the Apache Software Foundation (ASF) under one
-or more contributor license agreements.  See the NOTICE file
-distributed with this work for additional information
-regarding copyright ownership.  The ASF licenses this file
-to you under the Apache License, Version 2.0 (the
-"License"); you may not use this file except in compliance
-with the License.  You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing,
-software distributed under the License is distributed on an
-"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, either express or implied.  See the License for the
-specific language governing permissions and limitations
-under the License.
--->
-
 
 <style>
   .container {
@@ -169,9 +150,7 @@ under the License.
     transition: background 0.3s ease;
   }
 
-  button:hover {
-    background: #09205a;
-  }
+ 
 
   .footer {
     display: grid;
@@ -303,9 +282,6 @@ under the License.
     border-radius: 5px;
   }
 
-  .editor-buttons button:hover {
-    background-color: #09205a;
-  }
 
   /* Loading Overlay */
   .loading-overlay {
@@ -444,15 +420,11 @@ under the License.
     <h1 style="color:white;">Change Management Register </h1>
     <#if ramsOutputTitle?has_content>
       <div class="header-info">
-        <div><label>Doc No: </label><input type="text" id="docId" value="${ramsOutputTitle.docId!""}"/></div>
-        <div><label>Rev No: </label><input type="text" id="revision" value="${ramsOutputTitle.revision!""}"/></div>
-        <div style="margin-top:1rem;"><label>Rev Date: </label><input type="date" id="saveDate" value="${ramsOutputTitle.date!""}"/></div>
+        <div style="margin-top:1rem;"><label>Date: </label><input type="date" id="saveDate" value="${ramsOutputTitle.date!""}"/></div>
       </div>
       <#else>
             <div class="header-info">
-        <div><label>Doc No: </label><input type="text" id="docId" /></div>
-        <div><label>Rev No: </label><input type="text" id="revision" /></div>
-        <div style="margin-top:1rem;"><label>Rev Date: </label><input type="date" id="saveDate" /></div>
+        <div style="margin-top:1rem;"><label>Date: </label><input type="date" id="saveDate" /></div>
       </div>
       </#if>
   </header>
@@ -880,15 +852,13 @@ function updateFemaNumber(femano, rev) {
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
 
-  const docId = document.getElementById("docId").value.trim();
-  const revision = document.getElementById("revision").value.trim();
 
   const saveDate = document.getElementById("saveDate").value;
   const reviewer = document.getElementById("reviewer").value.trim();
   const approver = document.getElementById("approver").value.trim();
   const preparer = document.getElementById("preparer").value;
 
-  let docIdNew = updateFemaNumber(docId, revision);
+ 
 
   const data = [];
 
@@ -952,9 +922,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
   // ===== HEADER DATA =====
   const rowDataHeader = {
-
-    docId: docIdNew,
-    revision: revision,
     saveDate: saveDate,
 
     reviewer: reviewer,
@@ -973,20 +940,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   };
 
   data.push(rowDataHeader);
-
-
-  // ===== VALIDATION =====
-  if (docIdNew === docId) {
-    alert("The Revision number needs to be changed");
-    return;
-  }
-
-  if (docId.length === 0) {
-    alert("Doc ID cannot be empty");
-    return;
-  }
-
-
   const payload =
     JSON.stringify({ changeRegister: data });
 
@@ -1017,13 +970,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
       document.getElementById("addRowBtn").style.display = "none";
 
       if (xhr.status === 200) {
-
         alert("Data Stored successfully.");
-
-        window.location.href =
-          "/AuditReport/control/ViewChangeRegister?printdoc=done&docId="
-          + encodeURIComponent(docIdNew);
-
       } else {
         alert("Failed to submit data.");
       }
