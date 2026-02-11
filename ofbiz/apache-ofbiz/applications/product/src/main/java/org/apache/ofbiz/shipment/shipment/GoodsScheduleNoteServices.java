@@ -42,9 +42,9 @@ public class GoodsScheduleNoteServices {
             Timestamp requirementStartDate =
                     parseTimestamp((String) context.get("requirementStartDate"));
 
-            String genId = delegator.getNextSeqId("GSNotes");
+            String genId = delegator.getNextSeqId("GSNote");
 
-            GenericValue gsNote = delegator.makeValue("GSNotes");
+            GenericValue gsNote = delegator.makeValue("GSNote");
             gsNote.set("genId", genId);
             gsNote.set("orderId",
                     UtilValidate.isNotEmpty(orderId) ? orderId : "N/A");
@@ -94,7 +94,7 @@ public class GoodsScheduleNoteServices {
             }
 
             GenericValue gsNote = delegator.findOne(
-                    "GSNotes",
+                    "GSNote",
                     UtilMisc.toMap("genId", genId),
                     false);
 
@@ -146,7 +146,7 @@ public class GoodsScheduleNoteServices {
 
         try {
             GenericValue gsNote = delegator.findOne(
-                    "GSNotes",
+                    "GSNote",
                     UtilMisc.toMap("genId", genId),
                     false);
 

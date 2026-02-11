@@ -105,30 +105,6 @@ under the License.
             <key-map field-name="productStoreGroupId"/>
         </view-link>
     </view-entity>
-   <entity entity-name="GSNote"
-        package-name="org.apache.ofbiz.shipment.shipment"
-        title="Goods Schedule Note"
-        never-cache="true">
-    <description>Represents a note for the goods schedule, including delivery dates and product information.</description>
-
-    <field name="orderId" type="id"/>
-    <field name="orderItemSeqId" type="id"/>
-    <field name="productId" type="id"/>
-    <field name="quantity" type="numeric"/> <!-- Will now come from Requirement -->
-    <field name="expectedDeliveryDate" type="date-time"/>
-    <field name="actualDeliveryDate" type="date-time"/>
-    <field name="requirementId" type="id"/>
-    <field name="requiredByDate" type="date-time"/>
-    <field name="requirementStartDate" type="date-time"/> 
-    <field name="statusId" type="id" length="20"/>        <!-- Manual entry dropdown -->
-
-    <prim-key field="orderId"/>
-    <prim-key field="orderItemSeqId"/>
-
-    <relation type="one" rel-entity-name="OrderItem">
-        <key-map field-name="orderId" rel-field-name="orderId"/>
-        <key-map field-name="orderItemSeqId" rel-field-name="orderItemSeqId"/>
-    </relation>
-</entity>
+   
 
 </entitymodel>
