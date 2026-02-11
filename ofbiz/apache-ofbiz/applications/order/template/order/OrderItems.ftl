@@ -25,6 +25,7 @@ under the License.
             </ul>
             <br class="clear" />
         </div>
+        <#assign totalTaxAmount =0 >
         <div class="screenlet-body">
             <table class="order-items basic-table" cellspacing='0'>
                 <tr valign="bottom" class="header-row">
@@ -32,9 +33,9 @@ under the License.
                     <td width="33%">${uiLabelMap.CommonStatus}</td>
                     <td width="5%">${uiLabelMap.OrderQuantity}</td>
                     <td width="10%" align="right">${uiLabelMap.OrderUnitList}</td>
-                    <td width="10%" align="right">Item Total Price</td>
-                    <td width="10%" align="right">${uiLabelMap.OrderAdjustments}</td>
-                    <td width="10%" align="right">${uiLabelMap.OrderSubTotal}</td>
+                    <td width="10%" align="center">Item Total Price</td>
+                    <td width="10%" align="center">Tax</td>
+                    <td width="10%" align="center">${uiLabelMap.OrderSubTotal}</td>
                     <td width="2%">&nbsp;</td>
                 </tr>
                 <#if !orderItemList?has_content>
@@ -46,6 +47,7 @@ under the License.
                 <#else>
                     <#assign itemClass = "2">
                     <#list orderItemList as orderItem>
+                        <#assign totalTaxAmount = totalTaxAmount+Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false)>
                         <#assign orderItemShipGrpInvResList = orderReadHelper.getOrderItemShipGrpInvResList(orderItem)>
                         <#if "SALES_ORDER" == orderHeader.orderTypeId><#assign pickedQty = orderReadHelper.getItemPickedQuantityBd(orderItem)></#if>
                         <tr<#if "1" == itemClass> class="alternate-row"</#if>>
@@ -87,8 +89,6 @@ under the License.
                                                 <a href="<@ofbizUrl controlPath="/content/control">ViewSimpleContent?contentId=${downloadContent.contentId}</@ofbizUrl>" class="buttontext" target="_blank">${uiLabelMap.ContentDownload}</a>&nbsp;
                                             </#list>
                                         </#if>
-                                        <a href="<@ofbizUrl controlPath="/catalog/control">EditProduct?productId=${productId}</@ofbizUrl>" class="buttontext" target="_blank">${uiLabelMap.ProductCatalog}</a>
-                                        <a href="<@ofbizUrl controlPath="/ecommerce/control">product?product_id=${productId}</@ofbizUrl>" class="buttontext" target="_blank">${uiLabelMap.OrderEcommerce}</a>
                                     </div>
                                 </td>
                             </#if>
@@ -318,17 +318,17 @@ under the License.
                                         </div>
                                     </div>
                                 </td>
-                                <td align="right" valign="top" nowrap="nowrap">
+                                <td align="center" valign="top" nowrap="nowrap">
                                     <@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/>
                                     / <@ofbizCurrency amount=orderItem.unitListPrice isoCode=currencyUomId/>
                                 </td>
-                                <td align="right" valign="top" nowrap="nowrap">
+                                <td align="center" valign="top" nowrap="nowrap">
                                     <@ofbizCurrency amount=orderItem.unitPrice * orderItem.quantity isoCode=currencyUomId/>
                                 </td>
-                                <td align="right" valign="top" nowrap="nowrap">
+                                <td align="center" valign="top" nowrap="nowrap">
                                     <@ofbizCurrency amount=Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false) isoCode=currencyUomId/>
                                 </td>
-                                <td align="right" valign="top" nowrap="nowrap">
+                                <td align="center" valign="top" nowrap="nowrap">
                                     <#if orderItem.statusId != "ITEM_CANCELLED">
                                         <@ofbizCurrency amount=Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemSubTotal(orderItem, orderAdjustments) isoCode=currencyUomId/>
                                     <#else>
@@ -745,12 +745,12 @@ under the License.
                         <span class="label">${uiLabelMap.OrderItemsSubTotal}</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=orderSubTotal - totalTaxAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
                 <#-- other adjustments -->
-                <tr>
+                <#--  <tr>
                     <td align="right" colspan="5">
                         <span class="label">${uiLabelMap.OrderTotalOtherOrderAdjustments}</span>
                     </td>
@@ -758,7 +758,7 @@ under the License.
                         <@ofbizCurrency amount=otherAdjAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
-                </tr>
+                </tr>  -->
                 <#-- shipping adjustments -->
                 <tr>
                     <td align="right" colspan="5">
@@ -772,17 +772,18 @@ under the License.
                 <#-- tax adjustments -->
                 <tr>
                     <td align="right" colspan="5">
-                        <span class="label">${uiLabelMap.OrderTotalSalesTax}</span>
+                        <span class="label">Total Tax</span>
                     </td>
+                    
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=taxAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=totalTaxAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
                 <#-- grand total -->
                 <tr>
                     <td align="right" colspan="5">
-                        <span class="label">${uiLabelMap.OrderTotalDue}</span>
+                        <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
                         <@ofbizCurrency amount=grandTotal isoCode=currencyUomId/>
