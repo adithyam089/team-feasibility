@@ -673,7 +673,7 @@
 <div class="flow-container">
     <#if ramsOutputTitle.prepared?has_content>
       <div class="flow-item">
-          <div class="flow-circle">Prepared on    ${ramsOutputTitle.date!""}</div>
+          <div class="flow-circle">Prepared By    ${ramsOutputTitle.prepared!""}</div>
       </div>
     </#if>
     <#if approvalList?has_content>

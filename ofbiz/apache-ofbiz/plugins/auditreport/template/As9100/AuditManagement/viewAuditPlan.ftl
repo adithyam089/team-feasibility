@@ -260,7 +260,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
             <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div> 
-            <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>        
+            <#--  <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>          -->
             <#if remark?has_content>
                 <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
             </#if>      
@@ -375,7 +375,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Prepared By:</label><input type="text" value="${docuData.preparedBy!""}" id="prepare"/> </div>
-          <div class="form-group"><label>Approve By</label><input type="text" value="${docuData.approveBy!""}" id="approve"/></div>          
+          <div class="form-group"><label>Approved By</label><input type="text" value="${docuData.approveBy!""}" id="approve"/></div>          
         </div>
     </section>
     <#if approval?has_content>
@@ -401,7 +401,6 @@ td .cell-editable:focus {
     <#if docSender?has_content>
     
     <section class="card">
-    <h2 class="card-title">Document Send People</h2>
             <form method="post" id="sendForm" action="ViewAuditPlan">
                 <input type="hidden" name="docId" value="${docId}" />
                 <input type="hidden" name="printdoc" value="done" />
@@ -422,7 +421,7 @@ td .cell-editable:focus {
     </#if>
      <section class="card">
     <#if listOfView?has_content>
-     <h2 class="card-title">Document Sended Information</h2>
+     <h2 class="card-title">Document Shared Details</h2>
     <table class=" sender-table">
             <#list listOfView as data>
                 <tr>

@@ -250,7 +250,7 @@ td .cell-editable:focus {
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail!""}</textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
           <#if remark?has_content>
             <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
           </#if>           
@@ -273,14 +273,13 @@ td .cell-editable:focus {
         </div> 
     </div>
     </form>
-      <button type="button" id="approveBtn">Approve</button>
+      <button type="button" id="approveBtn">Acknowledged</button>
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
 <#if docSender?has_content>
     
     <section class="card">
-    <h2 class="card-title">Document Send People</h2>
             <form method="post" id="sendForm" action="ViewAuditSchedule">
                 <input type="hidden" name="docId" value="${docId}" />
                 <input type="hidden" name="schedule" value="done" />
@@ -302,7 +301,7 @@ td .cell-editable:focus {
   
     <#if listOfView?has_content>
        <section class="card">
-     <h2 class="card-title">Document Sended Information</h2>
+     <h2 class="card-title">Document Shared  Details</h2>
     <table class=" sender-table">
             <#list listOfView as data>
                 <tr>
