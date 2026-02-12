@@ -1470,6 +1470,7 @@ under the License.
     <field name="currencyUomId" type="id"></field>
     <field name="productStoreId" type="id"></field>
     <field name="salesChannelEnumId" type="id"></field>
+    <field name="seriesComment" type="comment"></field>
     <field name="validFromDate" type="date-time"></field>
     <field name="validThruDate" type="date-time"></field>
     <field name="quoteName" type="name"></field>
@@ -1808,6 +1809,7 @@ under the License.
     title="Customer Request">
     <field name="custRequestId" type="id-long"></field>
     <field name="custRequestTypeId" type="id"></field>
+    <field name="seriesComment" type="comment"></field>
     <field name="custRequestCategoryId" type="id"></field>
     <field name="statusId" type="id"></field>
     <field name="fromPartyId" type="id"></field>
@@ -3323,6 +3325,7 @@ under the License.
     <field name="workOrderId" type="short-varchar"></field>
     <field name="quoteId" type="short-varchar"></field>
     <field name="workOrderTypeId" type="id"></field>
+    <field name="seriesComment" type="comment"></field>
     <field name="partyId" type="id"></field>
     <field name="customerPo" type="id"></field>
     <field name="customerPoDate" type="date-time"></field>

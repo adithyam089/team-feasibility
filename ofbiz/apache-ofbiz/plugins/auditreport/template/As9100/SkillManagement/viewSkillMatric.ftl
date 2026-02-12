@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-  <style>
+<style>
  .container {
       border: 1px solid #000;
       padding: 20px;
@@ -321,22 +321,39 @@ td input{
 .planned { background:#f9a825; color:#000; }
 .na { background:#757575; }
 
-  </style>
+.edit-select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+}
+</style>
 
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text">Updating data...</div>
+  </div>
+</div>
 
 <div class="container">
   <header class="header">
     <h1 style="color:white;">Skill Matrix</h1>
       <div class="header-info">
-        <div>Reviewed on: <input  id="docId" value="${header.reviewedOn}"/></div>
-        <div style="margin-top:1rem;">Next Review on: <input  id="revision" value="${header.nextReviewOn}"/></div>
-        <div style="margin-top:1rem;">Update on: <input  id="saveDate" value="${header.updateNo!""}"/></div>
-        <div>Assessment Period : <input  value="${header.everyQuarter!""}"/></div>
+        <div>Reviewed on: <input type="date" id="docId" value="${header.reviewedOn!''}"/></div>
+        <div style="margin-top:1rem;">Next Review on: <input type="date" id="revision" value="${header.nextReviewOn!''}"/></div>
+        <div style="margin-top:1rem;">Update on: <input type="date" id="saveDate" value="${header.updateNo!''}"/></div>
+        <div>Assessment Period : 
+            <select id="assement">
+                <option value="Every quarter" <#if (header.everyQuarter!'') == 'Every quarter'>selected</#if>>Every quarter</option>
+                <option value="Half Yearly" <#if (header.everyQuarter!'') == 'Half Yearly'>selected</#if>>Half Yearly</option>
+            </select>
+        </div>
       </div>
   </header>
     <div style="display:flex; gap:24px; margin:20px 0;">
 
-  <!-- Skill Level Legend -->
   <div class="legend-box">
     <h4>Skill Level</h4>
     <table class="legend-table">
@@ -348,7 +365,6 @@ td input{
     </table>
   </div>
 
-  <!-- Training Status Legend -->
   <div class="legend-box">
     <h4>Training Status</h4>
     <table class="legend-table">
@@ -363,7 +379,7 @@ td input{
 
 </div>
   <div class="scroll-wrapper">
-    <table>
+    <table id="skillTable">
       <thead>
         <tr>
             <th style="width:15rem"></th>
@@ -374,77 +390,183 @@ td input{
             </#list>
         </tr>
         <tr>
-            <th >Staff</th>
-            <th >Functions</th>
-            <th >Skill Level</th>
+            <th>Staff</th>
+            <th>Functions</th>
+            <th>Skill Level</th>
             <#list topicDetails as topic>
-            <#list topic.SubHeader as sub>
-                <th class="rotate">${sub.subTitleName}</th>
+                <#list topic.SubHeader as sub>
+                    <th class="rotate" data-id="${sub.skillSubTitleId}">${sub.subTitleName}</th>
                 </#list>
             </#list>
         </tr>
-        
       </thead>
-      <#assign totalSubHeaders = 0>
-      <#list topicDetails as item>
-            <#assign totalSubHeaders = totalSubHeaders + (item.SubHeader?size)>
-        </#list>
       <tbody>
       <#list skillOutDetails as data>
-        <tr style="border:3px solid black;border-bottom:0px;">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.empId}</div></td>
-            <td style="border-right:3px solid black;" rowspan="3"><div  >${data.employe.functionEmp}</div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Should</div></td>
-        <#list data.skill as i> 
-            
-              <td style="border-right:3px solid black;">${i.should}</td>
-            
-        </#list>
-        </tr>
-        <tr style="border-left:3px solid black;border-right:3px solid black">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.empName}</div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Actual</div></td>
-         <#list data.skill as i> 
-              <td style="border-right:3px solid black;">${i.actual}</td>
-        </#list>
-        </tr>
-        <tr style="border:3px solid black;border-top:0px;">
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">${data.employe.position}</div></td>
-            <td style="border-right:3px solid black;"><div class="cell-editable" contenteditable="true">Training Plan</div></td>
+        <#-- Row 1: Employee ID and Should Values -->
+        <tr style="border:3px solid black;border-bottom:0px;" class="emp-group">
+            <td style="border-right:3px solid black;"><div class="cell-editable emp-id" contenteditable="true">${data.employe.empId}</div></td>
+            <td style="border-right:3px solid black;" rowspan="3">
+                <select class="emp-func">
+                    <#list ["Marketing","NPD","PDC","NPD & PDC", "Purchase","Production","P.P","Supervisor- production","Maintenance In Charge","QC","Subcontract"] as func>
+                        <option value="${func}" <#if data.employe.functionEmp == func>selected</#if>>${func}</option>
+                    </#list>
+                </select>
+            </td>
+            <td style="border-right:3px solid black;">Should</td>
             <#list data.skill as i> 
-              <#if "0" == i.trainingPlan>
                 <td style="border-right:3px solid black;">
-              <#elseif '1' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:Red;color:white;">H1
-              <#elseif '2' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:yello;color:white;">H1
-              <#elseif '3' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:green;color:white;">H1
-              <#elseif '4' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:Red;color:white;">H2
-              <#elseif '5' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:yellow;color:white;">H2
-              <#elseif '6' == i.trainingPlan>
-                <td style="border-right:3px solid black;background-color:green;color:white;">H2
-              </#if></td>
-        </#list>
+                    <select class="skill-value should-val">
+                        <#list 0..4 as val>
+                            <option value="${val}" <#if i.should == val?string>selected</#if>>${val}</option>
+                        </#list>
+                    </select>
+                </td>
+            </#list>
         </tr>
-        </#list>
+        <#-- Row 2: Employee Name and Actual Values -->
+        <tr style="border-left:3px solid black;border-right:3px solid black">
+            <td style="border-right:3px solid black;"><div class="cell-editable emp-name" contenteditable="true">${data.employe.empName}</div></td>
+            <td style="border-right:3px solid black;">Actual</td>
+            <#list data.skill as i> 
+                <td style="border-right:3px solid black;">
+                    <select class="skill-value actual-val">
+                        <#list 0..4 as val>
+                            <option value="${val}" <#if i.actual == val?string>selected</#if>>${val}</option>
+                        </#list>
+                    </select>
+                </td>
+            </#list>
+        </tr>
+        <#-- Row 3: Position and Training Plan -->
+        <tr style="border:3px solid black;border-top:0px;">
+            <td style="border-right:3px solid black;"><div class="cell-editable emp-pos" contenteditable="true">${data.employe.position}</div></td>
+            <td style="border-right:3px solid black;">Training Plan</td>
+            <#list data.skill as i> 
+                <td style="border-right:3px solid black;" class="training-cell">
+                    <select class="skill-value training-val" onchange="updateTrainingColor(this)">
+                        <option value="0" <#if i.trainingPlan == "0">selected</#if>></option>
+                        <option value="1" style="background-color:Red;color:white;" <#if i.trainingPlan == "1">selected</#if>>H1</option>
+                        <option value="2" style="background-color:yellow;color:black;" <#if i.trainingPlan == "2">selected</#if>>H1</option>
+                        <option value="3" style="background-color:green;color:white;" <#if i.trainingPlan == "3">selected</#if>>H1</option>
+                        <option value="4" style="background-color:Red;color:white;" <#if i.trainingPlan == "4">selected</#if>>H2</option>
+                        <option value="5" style="background-color:yellow;color:black;" <#if i.trainingPlan == "5">selected</#if>>H2</option>
+                        <option value="6" style="background-color:green;color:white;" <#if i.trainingPlan == "6">selected</#if>>H2</option>
+                    </select>
+                </td>
+            </#list>
+        </tr>
+      </#list>
       </tbody>
     </table>
   </div>
     <footer class="footer">
-      <div>Prepared By:<input  id="preparer" value="${header.preparedBy}"/></div>
-      <div>Preview By:<input id="previewer" value="${header.reviewedBy}"/></div>
-      <div>Approved By:<input id="approver" value="${header.approvedBy}"/></div>
+      <div>Prepared By:<input  id="preparer" value="${header.preparedBy!''}"/></div>
+      <div>Preview By:<input id="previewer" value="${header.reviewedBy!''}"/></div>
+      <div>Approved By:<input id="approver" value="${header.approvedBy!''}"/></div>
     </footer>
-    <button ><a style="color:white; font-size:1.2rem;" href="skillMatrixReport?skillDocId=${header.skillDocId}">Print Document</a></button>
-
+    
+    <div style="display:flex; gap:10px;">
+        <button id="FinalUpdateBtn" style="background-color:#0c2d7c; color:white; border-radius:4px; font-size:1.2rem;">
+           Update
+        </button>
+      
+      <button id="PrintBtn" style="background-color:#0c2d7c; border-radius:4px;">
+         <a style="color:white; font-size:1.2rem; text-decoration:none;" href="skillMatrixReport?skillDocId=${header.skillDocId!''}">Print Document</a>
+      </button>
+    </div>
 </div>
 
+<script>
+function updateTrainingColor(sel) {
+    const colors = {
+        "0": {bg: "", text: ""},
+        "1": {bg: "Red", text: "white"},
+        "2": {bg: "yellow", text: "black"},
+        "3": {bg: "green", text: "white"},
+        "4": {bg: "Red", text: "white"},
+        "5": {bg: "yellow", text: "black"},
+        "6": {bg: "green", text: "white"}
+    };
+    const style = colors[sel.value];
+    sel.style.backgroundColor = style.bg;
+    sel.style.color = style.text;
+    sel.parentElement.style.backgroundColor = style.bg;
+}
 
+// Initialize colors on load
+document.querySelectorAll('.training-val').forEach(updateTrainingColor);
 
+document.getElementById("FinalUpdateBtn").addEventListener("click", function() {
+    const skillDocId = "${header.skillDocId!''}";
+    const templateId = "${templateId!''}";
+    
+    const header = {
+        skillDocId: skillDocId,
+        templateId: templateId,
+        department: "General", // Using a default since it wasn't in your view code
+        review: document.getElementById("docId").value,
+        nextreview: document.getElementById("revision").value,
+        saveDate: document.getElementById("saveDate").value,
+        assement: document.getElementById("assement").value,
+        prepare: document.getElementById("preparer").value,
+        prepareview: document.getElementById("previewer").value,
+        approve: document.getElementById("approver").value
+    };
 
+    const skillTitles = [];
+    document.querySelectorAll("th.rotate").forEach(th => skillTitles.push(th.getAttribute("data-id")));
 
+    const employees = [];
+    const rowGroups = document.querySelectorAll(".emp-group");
 
+    rowGroups.forEach(groupRow => {
+        const actualRow = groupRow.nextElementSibling;
+        const trainingRow = actualRow.nextElementSibling;
 
+        const employee = {
+            employeeId: groupRow.querySelector(".emp-id").innerText.trim(),
+            employeeName: actualRow.querySelector(".emp-name").innerText.trim(),
+            designation: trainingRow.querySelector(".emp-pos").innerText.trim(),
+            function: groupRow.querySelector(".emp-func").value,
+            skills: []
+        };
+
+        const shouldSelects = groupRow.querySelectorAll(".should-val");
+        const actualSelects = actualRow.querySelectorAll(".actual-val");
+        const trainingSelects = trainingRow.querySelectorAll(".training-val");
+
+        skillTitles.forEach((titleId, idx) => {
+            employee.skills.push({
+                skillTitleId: titleId,
+                should: shouldSelects[idx].value,
+                actual: actualSelects[idx].value,
+                trainingPlan: trainingSelects[idx].value
+            });
+        });
+        employees.push(employee);
+    });
+
+    const payload = JSON.stringify({ skillMatrixList: { header, employees } });
+
+    document.getElementById("loadingOverlay").style.display = "flex";
+    
+    fetch("/AuditReport/control/updateSkillMatrix", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload
+    })
+    .then(response => {
+        document.getElementById("loadingOverlay").style.display = "none";
+        if (response.ok) {
+            alert("Data updated successfully!");
+            location.reload();
+        } else {
+            alert("Update failed.");
+        }
+    })
+    .catch(err => {
+        document.getElementById("loadingOverlay").style.display = "none";
+        alert("Error: " + err);
+    });
+});
+</script>

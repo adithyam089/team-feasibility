@@ -137,7 +137,7 @@ def createQuote() {
                         "seriesType", "QUO",
                         "seriesComment", seriesComment
                 )
-                .queryOne()
+                .queryFirst()
 
     if (!numberSeries) {
         return error("Number Series not configured for QUO - ${seriesComment}")
@@ -163,8 +163,8 @@ def createQuote() {
     } else {
         nextSeq = delegator.getNextSeqId("Quote")
     }
-    newEntity.quoteId = baseSeries + "/" + nsComment + "/" + nextSeq
-
+    newEntity.quoteId = baseSeries + "/" + nsComment + "/" + nextSeq + "/2627"
+    newEntity.seriesComment=parameters.seriesComment 
     // Finally create the record (should not exist already).
     newEntity.create()
 
@@ -607,6 +607,7 @@ def createQuoteFromCustRequest() {
         currencyUomId: custRequest.maximumAmountUomId,
         referenceDate:custRequest.referenceDate,
         referenceId:custRequest.referenceId,
+        seriesComment:custRequest.seriesComment,
         statusId: 'QUO_CREATED'
     ]
 
@@ -667,6 +668,7 @@ def createQuoteComparsionFromCustRequest() {
         currencyUomId: "INR",
         referenceDate:custRequest.referenceDate,
         referenceId:custRequest.referenceId,
+        seriesComment:custRequest.seriesComment
         statusId: 'QUO_CREATED'
     ]
 

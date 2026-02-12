@@ -403,7 +403,7 @@ const header = {
         document.getElementById("loadingOverlay").style.display = "flex";
     }
 
-   / // ---------------- AJAX CALL ----------------
+   // ---------------- AJAX CALL ----------------
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/AuditReport/control/createAuditObservation", true);
     xhr.setRequestHeader("Content-Type", "application/json");

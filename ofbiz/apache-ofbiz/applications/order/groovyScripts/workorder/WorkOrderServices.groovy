@@ -70,7 +70,7 @@ def createWorkOrder() {
                         "seriesType", "WO",
                         "seriesComment", seriesComment
                 )
-                .queryOne()
+                .queryFirst()
 
     if (!numberSeries) {
         return error("Number Series not configured for QUO - ${seriesComment}")
@@ -85,7 +85,7 @@ def createWorkOrder() {
         return error("Series Comment mismatch between Quote and NumberSeries")
     }
     nextSeq = delegator.getNextSeqId("WorkOrderHeader")
-    newEntity.workOrderId = baseSeries + "/" + nsComment + "/" + nextSeq
+    newEntity.workOrderId = baseSeries + "/" + nsComment + "/" + nextSeq + "/2627"
 
     // Finally create the record (should not exist already).
     newEntity.create()
@@ -235,6 +235,7 @@ def createWorkOrderFromQuote() {
         customerPoDate:customerPO.poReceiveDate,
         workOrderTypeId : "REGULAR",
         workOrderDate : nowTimestamp,
+        seriesComment:quote.seriesComment,
         statusId: 'WO_CREATED',
     ]
 
