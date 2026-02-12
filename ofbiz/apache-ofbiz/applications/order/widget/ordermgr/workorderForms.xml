@@ -105,7 +105,7 @@ under the License.
         <field name="workOrderDate" required-field="true"></field>
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
-        <field name="seriesComment" title="Series Category" required-field="true">
+        <field name="seriesComment" title="Numbering Series" required-field="true">
             <drop-down allow-empty="false">
                 <option key="RM" description="RAW MATERIAL (RM)"/>
                 <option key="BO" description="BroughtOut ITEMS (BO)"/>

@@ -430,7 +430,7 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-        <field name="seriesComment" title="Series Category" required-field="true">
+        <field name="seriesComment" title="seriesComment" required-field="true">
             <drop-down allow-empty="false">
                 <option key="RM" description="RAW MATERIAL (RM)"/>
                 <option key="BO" description="BroughtOut ITEMS (BO)"/>
@@ -635,6 +635,16 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
+        <field name="seriesComment" title="Numbering Series" required-field="true">
+            <drop-down allow-empty="false">
+                <option key="RM" description="RAW MATERIAL (RM)"/>
+                <option key="BO" description="BroughtOut ITEMS (BO)"/>
+                <option key="MS" description="MATERIAL STORES / CONSUMABLES (MS)"/>
+                <option key="ASSET" description="IYAPPAN ENGG INDUSTRIES / ASSET (ASSET)"/>
+                <option key="MW" description="MARKETING WANDFLUH (MW)"/>
+                <option key="SUB" description="SUBCONTRACT (SUB)"/>
+            </drop-down>
+        </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="EditSmallCustRequest_enquiry" extends="EditCustRequest_enquiry">
