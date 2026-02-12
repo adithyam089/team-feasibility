@@ -819,6 +819,12 @@ under the License.
         <response name="success" type="view" value="SkillMatrixSearch"/>
         <response name="error" type="view" value="SkillMatrixSearch"/>
     </request-map>
+    <request-map uri="updateSkillMatrix">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateSkillMatrix"/>
+        <response name="success" type="request" value="json"/>
+        <response name="error" type="request" value="json"/>
+    </request-map>
     <request-map uri="viewSkillMatrix">
             <security https="true" auth="true"/>
             <response name="success" type="view" value="viewSkillMatrix"/>

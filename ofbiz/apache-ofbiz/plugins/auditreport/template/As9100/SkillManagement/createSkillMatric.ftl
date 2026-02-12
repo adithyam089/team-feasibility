@@ -338,10 +338,8 @@ td input{
         <div style="margin-top:1rem;">Department: <input type="text" id="department" /></div>
       </div>
   </header>
-  <!-- ===== Skill Matrix Legends ===== -->
-<div style="display:flex; gap:24px; margin:20px 0;">
+  <div style="display:flex; gap:24px; margin:20px 0;">
 
-  <!-- Skill Level Legend -->
   <div class="legend-box">
     <h4>Skill Level</h4>
     <table class="legend-table">
@@ -353,7 +351,6 @@ td input{
     </table>
   </div>
 
-  <!-- Training Status Legend -->
   <div class="legend-box">
     <h4>Training Status</h4>
     <table class="legend-table">
@@ -367,9 +364,7 @@ td input{
   </div>
 
 </div>
-<!-- ===== End Legends ===== -->
-
-  <div class="scroll-wrapper">
+<div class="scroll-wrapper">
     <table id="skillTable">
       <thead>
         <tr>
@@ -386,7 +381,7 @@ td input{
             <th >Skill Level</th>
             <#list topicDetails as topic>
             <#list topic.SubHeader as sub>
-                <th class="rotate">${sub.subTitleName}</th>
+                <th class="rotate" data-id="${sub.skillSubTitleId}">${sub.subTitleName}</th>
                 </#list>
             </#list>
         </tr>
@@ -461,6 +456,7 @@ td input{
     </footer>
   <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.2rem;">Save</button>
+  <button id="UpdateBtn" style="color:white; font-size:1.2rem; display:none;">Update</button>
 </div>
 
 <#--  loading  -->
@@ -471,7 +467,6 @@ td input{
   </div>
 </div>
 
-<!-- Popup Editor -->
 <div id="editorModal">
   <div id="editorBox">
     <textarea id="editorTextarea"></textarea>
@@ -656,21 +651,14 @@ function createSkillRow(divText, labelText, rowType, optionEnable) {
 function getSkillTitles() {
   const titles = [];
   const headerRows = document.querySelectorAll("table thead tr");
-
-  const mainHeaders = headerRows[0].querySelectorAll("th[colspan]");
+  // Sub headers are in the second row (tr index 1)
   const subHeaders = headerRows[1].querySelectorAll("th.rotate");
 
-  let index = 0;
-  mainHeaders.forEach(main => {
-    const mainTitle = main.innerText.trim();
-    const count = main.colSpan;
-
-    for (let i = 0; i < count; i++) {
-      titles.push({
-        title: mainTitle,
-        subTitle: subHeaders[index++].innerText.trim()
-      });
-    }
+  subHeaders.forEach(sub => {
+    titles.push({
+      id: sub.getAttribute("data-id"),
+      subTitle: sub.innerText.trim()
+    });
   });
 
   return titles;
@@ -693,110 +681,131 @@ tbody.appendChild(createSkillRow("Designation", "Training Plan", "bottom","N"));
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+    let skillDocId = "${parameters.skillDocId!''}".trim();
+    
+    const saveBtn = document.getElementById("SaveBtn");
+    const updateBtn = document.getElementById("UpdateBtn");
 
-document.getElementById("SaveBtn").addEventListener("click", function () {
-  const review = document.getElementById("docId").value.trim();
-   const departmentChecker=document.getElementById("department");
-  const department=document.getElementById("department").value.trim();
-const nextreview = document.getElementById("revision").value.trim();
-const saveDate = document.getElementById("saveDate").value;
-const prepareview = document.getElementById("previewer").value.trim();
-const approve = document.getElementById("approver").value.trim();
-const prepare = document.getElementById("preparer").value.trim();
-const templateId = document.getElementById("templateId").innerText.trim();
-const assement = document.getElementById("assement").value.trim();
-const rows = document.querySelectorAll("#skillTable tbody tr");
-const skillTitles = getSkillTitles();
-console.log(templateId)
-if (department == ""){
-  departmentChecker.focus();
-    departmentChecker.style.outline = "2px solid red"; // optional visual cue
-    return ;
-  }
-/* 🔹 Header (Title) */
-const header = {
-  templateId,
-  department,
-  review,
-  nextreview,
-  saveDate,
-  prepareview,
-  approve,
-  prepare,
-  assement
-};
+    if (skillDocId && skillDocId !== "" && skillDocId !== "null") {
+        saveBtn.style.display = "none";
+        updateBtn.style.display = "inline-block";
+    } else {
+        saveBtn.style.display = "inline-block";
+        updateBtn.style.display = "none";
+    }
 
-/* 🔹 Employees */
-const employees = [];
+    function submitData(existingDocId) {
+        const review = document.getElementById("docId").value.trim();
+        const departmentChecker = document.getElementById("department");
+        const department = document.getElementById("department").value.trim();
+        const nextreview = document.getElementById("revision").value.trim();
+        const saveDate = document.getElementById("saveDate").value;
+        const prepareview = document.getElementById("previewer").value.trim();
+        const approve = document.getElementById("approver").value.trim();
+        const prepare = document.getElementById("preparer").value.trim();
+        const templateId = document.getElementById("templateId").innerText.trim();
+        const assement = document.getElementById("assement").value.trim();
+        const rows = document.querySelectorAll("#skillTable tbody tr");
+        const skillTitles = getSkillTitles();
 
-for (let i = 0; i < rows.length; i += 3) {
-  const shouldRow = rows[i];
-  const actualRow = rows[i + 1];
-  const trainingRow = rows[i + 2];
-  console.log(shouldRow)
-  if (!shouldRow || !actualRow || !trainingRow) continue;
-  const employee = {
-  employeeId: shouldRow.cells[0].innerText.trim(),
-  employeeName: actualRow.cells[0].innerText.trim(),
-  designation: trainingRow.cells[0].innerText.trim(),
-  function: shouldRow.cells[1].querySelector("select").value,
-  skills: []
-};
-
-skillTitles.forEach((t, idx) => {
-  const shouldSel   = shouldRow.cells[idx + 3]?.querySelector("select");
-  const actualSel   = actualRow.cells[idx + 3]?.querySelector("select");
-  const trainingSel = trainingRow.cells[idx + 3]?.querySelector("select");
-
-  employee.skills.push({
-    skillTitleId: t.id,               // MUST be single ID
-    should: String(shouldSel?.value || ""),
-    actual: String(actualSel?.value || ""),
-    trainingPlan: String(trainingSel?.value || "")
-  });
-});
-
-  employees.push(employee);
-}
-
-/* 🔹 Final payload */
-const data = {
-  header,
-  employees
-};
-console.log(data)
-const payload = JSON.stringify({ skillMatrixList : data });
-    document.getElementById("loadingOverlay").style.display = "flex";
-
-      // Prepare the XHR request
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/AuditReport/control/createSKillMatrix", true);
-      xhr.setRequestHeader("Content-Type", "application/json");
-      setTimeout
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-           document.getElementById("loadingOverlay").style.display = "none";
-           document.getElementById("SaveBtn").style.display="none";
-           document.getElementById("addRowBtn").style.display="none";
-          if (xhr.status === 200) {
-           
-            console.log("Success:", xhr.responseText);
-            alert("Data Stored successfully.");
-            
-          } else {
-            console.error("Error:", xhr.status, xhr.statusText);
-            alert("Failed to submit data.");
-          }
+        if (department == "") {
+            departmentChecker.focus();
+            departmentChecker.style.outline = "2px solid red";
+            return;
         }
-      };
-  
-      // Send the request
-      xhr.send(payload);
-});})
 
+        const header = {
+            skillDocId: existingDocId,
+            templateId,
+            department,
+            review,
+            nextreview,
+            saveDate,
+            prepareview,
+            approve,
+            prepare,
+            assement
+        };
+
+        const employees = [];
+        for (let i = 0; i < rows.length; i += 3) {
+            const shouldRow = rows[i];
+            const actualRow = rows[i + 1];
+            const trainingRow = rows[i + 2];
+            if (!shouldRow || !actualRow || !trainingRow) continue;
+            
+            const employee = {
+                employeeId: shouldRow.cells[0].innerText.trim(),
+                employeeName: actualRow.cells[0].innerText.trim(),
+                designation: trainingRow.cells[0].innerText.trim(),
+                function: shouldRow.cells[1].querySelector("select").value,
+                skills: []
+            };
+
+            skillTitles.forEach((t, idx) => {
+                const shouldSel = shouldRow.cells[idx + 3]?.querySelector("select");
+                const actualSel = actualRow.cells[idx + 2]?.querySelector("select");
+                const trainingSel = trainingRow.cells[idx + 2]?.querySelector("select");
+
+                employee.skills.push({
+                    skillTitleId: t.id,
+                    should: String(shouldSel?.value || ""),
+                    actual: String(actualSel?.value || ""),
+                    trainingPlan: String(trainingSel?.value || "")
+                });
+            });
+            employees.push(employee);
+        }
+
+        const data = {
+            header,
+            employees
+        };
+
+        const payload = JSON.stringify({ skillMatrixList: data });
+        const targetUrl = existingDocId ? "/AuditReport/control/updateSkillMatrix" : "/AuditReport/control/createSKillMatrix";
+        
+        document.getElementById("loadingOverlay").style.display = "flex";
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", targetUrl, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                document.getElementById("loadingOverlay").style.display = "none";
+                if (xhr.status === 200) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        alert("Data stored successfully.");
+
+                        // If we just created a new record (Save mode)
+                        if (!existingDocId) {
+                            // 1. Hide Save, Show Update
+                            saveBtn.style.display = "none";
+                            updateBtn.style.display = "inline-block";
+                            
+                            // 2. IMPORTANT: Update the skillDocId variable so the NEXT click is an UPDATE
+                            if (response.skillDocId) {
+                                skillDocId = response.skillDocId;
+                                // Re-bind the update click listener with the new ID
+                                updateBtn.onclick = function() {
+                                    submitData(skillDocId);
+                                };
+                            }
+                        }
+                    } catch (e) {
+                        console.error("Error parsing JSON response", e);
+                        // Fallback reload if response is not valid JSON
+                        location.reload();
+                    }
+                } else {
+                    alert("Failed to submit data.");
+                }
+            }
+        };
+        xhr.send(payload);
+    }
+
+    saveBtn.addEventListener("click", () => submitData(""));
+    updateBtn.addEventListener("click", () => submitData(skillDocId));
+});
 </script>
-
-
-
-
-

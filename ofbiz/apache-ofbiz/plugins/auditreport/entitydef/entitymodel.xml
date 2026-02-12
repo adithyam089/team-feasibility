@@ -982,6 +982,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="skillDocId" type="id-long" />
+        <field name="statusId" type="id-long" />
         <field name="department" type="id-long" />
         <field name="quality" type="date" />
         <field name="everyQuarter" type="very-long"></field>
