@@ -668,7 +668,7 @@ def createQuoteComparsionFromCustRequest() {
         currencyUomId: "INR",
         referenceDate:custRequest.referenceDate,
         referenceId:custRequest.referenceId,
-        seriesComment:custRequest.seriesComment
+        seriesComment:custRequest.seriesComment,
         statusId: 'QUO_CREATED'
     ]
 
