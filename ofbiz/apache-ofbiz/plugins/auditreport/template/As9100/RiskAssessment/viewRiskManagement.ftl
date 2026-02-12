@@ -612,10 +612,12 @@
           <input type="text" name="remarks" required />
         </div>
         <div>
-          <label>
-            Acknowledgement needed
-            <input type="checkbox" name="needAck" />
-          </label>
+          <label for="preparer">Acknowledgement needed</label>
+        <select  name="needAck">
+          <option value=""></option>
+          <option value="Y">Yes</option>
+          <option value="N">No</option>
+        </select>
         </div>
         <div>
           <label>Approver/Reviewer</label>
