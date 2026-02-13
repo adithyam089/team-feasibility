@@ -113,6 +113,7 @@ def createSkillMatrixTemplate(){
         } 
     }
 }
+
 Timestamp toTimestampSafe(def dateStr) {
     if (!dateStr) {
         return null
@@ -149,8 +150,8 @@ def createSkillMatrix() {
             reviewedBy           : header.prepareview ?: "",
             approvedBy           : header.approve ?: "",
             addtionalDetail      : "",
-            additionalPreviewer : "",
-            everyQuarter         :header.assement,
+            additionalPreviewer  : "",
+            everyQuarter         : header.assement,
         ])
     sendToApprover = header.sendToApprover
     delegator.create(headerGV)
@@ -178,14 +179,17 @@ def createSkillMatrix() {
             templateId : template,
             emplId     : emplId
         ]))
+
         emp.skills.each { m ->
-        delegator.create(delegator.makeValue("EmployeeSkillRecord", [
-            skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
-            emplId       : emplId,
-            should       : m.should ?: "0",
-            actual       : m.actual ?: "0",
-            trainingPlan : m.trainingPlan ?: ""
-        ]))
+            // UPDATED: Added skillTitleId to ensure Actual and Training Plan save correctly
+            delegator.create(delegator.makeValue("EmployeeSkillRecord", [
+                skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
+                emplId       : emplId,
+                skillTitleId : m.skillTitleId, 
+                should       : m.should ?: "0",
+                actual       : m.actual ?: "0",
+                trainingPlan : m.trainingPlan ?: "0"
+            ]))
         }
         }
     }
@@ -198,7 +202,70 @@ def createSkillMatrix() {
         partyId  : sendToApprover
     ])
 
+    
+    // --- UPDATED: Return success with the new ID for the frontend to switch to Update mode ---
+    Map result = ServiceUtil.returnSuccess("Data stored successfully")
+    result.put("skillDocId", skillDocId)
+    return result
 }
+
+def updateSkillMatrix() {
+    def skillMatrixList = parameters.skillMatrixList
+    def headers = skillMatrixList.header
+    def skillDocId = headers.skillDocId // Use the ID passed from the frontend
+
+    if (!skillDocId) return "error"
+
+    // 1. Update Header
+    GenericValue headerGV = from("SkillMatricHeader").where("skillDocId", skillDocId).queryFirst()
+    if (headerGV) {
+        headerGV.department = headers.department ?: ""
+        headerGV.reviewedOn = headers.review ?: ""
+        headerGV.nextReviewOn = headers.nextreview ?: ""
+        headerGV.everyQuarter = headers.assement ?: ""
+        headerGV.preparedBy = headers.prepare ?: ""
+        headerGV.reviewedBy = headers.prepareview ?: ""
+        headerGV.approvedBy = headers.approve ?: ""
+        headerGV.store() // Use store() to update existing record
+    }
+
+    // 2. Refresh Employee Skills
+    // Delete existing links and records for this DocId to recreate them updated
+    delegator.removeByAnd("SkillMatricDocAndEmployee", [skillDocId: skillDocId])
+    
+    skillMatrixList.employees.each { emp ->
+        def emplId = delegator.getNextSeqId("SkillMatricEmployee")
+        
+        GenericValue empGV = delegator.makeValue("SkillMatricEmployee", [
+            emplId   : emplId,
+            empId    : emp.employeeId,
+            empName  : emp.employeeName,
+            position : emp.designation,
+            functionEmp : emp.function,
+        ])
+        delegator.create(empGV)
+
+        delegator.create(delegator.makeValue("SkillMatricDocAndEmployee", [
+            docId      : delegator.getNextSeqId("SkillMatricDocAndEmployee"),
+            skillDocId : skillDocId,
+            templateId : headers.templateId,
+            emplId     : emplId
+        ]))
+
+        emp.skills.each { m ->
+            delegator.create(delegator.makeValue("EmployeeSkillRecord", [
+                skillId      : delegator.getNextSeqId("EmployeeSkillRecord"),
+                emplId       : emplId,
+                skillTitleId : m.skillTitleId, 
+                should       : m.should ?: "0",
+                actual       : m.actual ?: "0",
+                trainingPlan : m.trainingPlan ?: "0"
+            ]))
+        }
+    }
+    return ServiceUtil.returnSuccess("Data updated successfully")
+}
+
 String numberToAlpha(int num) {
     String result = ""
     while (num > 0) {
@@ -209,7 +276,6 @@ String numberToAlpha(int num) {
     }
     return result
 }
-
 
 templateId=parameters.templateId
 if(templateId){

@@ -824,7 +824,7 @@ under the License.
                     <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
                     <order-by field-name="-noteDateTime"/>
                 </entity-and>
-                <entity-and entity-name="customerPoRecord" list="PoList">
+                <entity-and entity-name="CustomerPurchaseOrderDetail" list="PoList">
                     <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
                 </entity-and>
                

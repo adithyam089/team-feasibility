@@ -90,6 +90,7 @@ under the License.
                   <field-map field-name="entityName" value="Quote"/>
                   <field-map field-name="viewIndex" from-field="viewIndex"/>
                   <field-map field-name="viewSize" from-field="viewSize"/>
+                  <field-map field-name="orderBy" from-field="-createdStamp"/>
               </service>
           </actions>
         <auto-fields-entity entity-name="Quote" default-field-type="display"/>
@@ -173,7 +174,7 @@ under the License.
         <field name="validThruDate" title="${uiLabelMap.CommonValidThruDate}" required-field="true"></field>
         <field name="quoteName" title="${uiLabelMap.OrderOrderQuoteName}"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
-        <field name="seriesComment" title="Series Category" required-field="true">
+        <field name="seriesComment" title="Numbering Series" required-field="true">
             <drop-down allow-empty="false">
                 <option key="RM" description="RAW MATERIAL (RM)"/>
                 <option key="BO" description="BroughtOut ITEMS (BO)"/>
@@ -630,7 +631,7 @@ under the License.
     </form>
     <form name="ListPoNumber" type="list" list-name="PoList"
         header-row-style="${headerRowStyle}" odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListQuoteNotes">
-        <auto-fields-entity entity-name="customerPoRecord" default-field-type="display"/>
+        <auto-fields-entity entity-name="CustomerPurchaseOrderDetail" default-field-type="display"/>
         
     </form>
    

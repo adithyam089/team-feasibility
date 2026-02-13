@@ -49,7 +49,7 @@ order=from('OrderItemBilling').where("orderId",context.primaryOrderHeader.orderI
 orderItem=from('OrderItem').where("orderId",context.primaryOrderHeader.orderId).queryFirst()
 context.customerPo=null
 if(orderItem.quoteId){
-context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
+context.customerPo=from('CustomerPurchaseOrderDetail').where("quoteId",orderItem.quoteId).queryFirst()
 }
 if (order && order.invoiceId) {
     context.invoice = from('Invoice')

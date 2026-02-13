@@ -26,27 +26,3 @@ import javax.servlet.http.HttpServletResponse
 import org.apache.ofbiz.service.ServiceUtil
 
 
-    // Retrieve the custRequestId from request parameters
-    String requestId = parameters.custRequestId
-
-    if(requestId){
-        GenericValue requestItemSupplier = select("configId")
-            .from("CustRequestItem")
-            .where("custRequestId", requestId)
-            .queryFirst()
-        if(requestItemSupplier){String requestItem = requestItemSupplier.getString("configId")
-        context.supplierID=requestItem}
-        
-    }
-            
-communicationId=parameters.communication
-custRequestName=parameters.custRequestName
-
-if(communicationId){
-     
-        Map commEventRequestContext = [custRequestId: requestId,
-                                       communicationEventId: communicationId]
-        run service: 'createCustRequestCommEvent', with: commEventRequestContext
-    
-        Debug.logInfo("Service Done in communication", "setterRequired")
-}

@@ -203,6 +203,41 @@ td .cell-editable:focus {
   .top-title-container h1{
       font-size:25px !important;
   }
+  .sender-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.sender-table tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sender-table td {
+    padding: 10px 14px;
+    vertical-align: middle;
+}
+
+.sender-table .label {
+    font-weight: 600;
+    color: #374151;
+    width: 100px;
+    white-space: nowrap;
+}
+
+.sender-table .value {
+    color: #111827;
+}
+
+.sender-name {
+    background-color: #f3f4f6;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
 </style>
 
 <#function safeDate list index field>
@@ -225,7 +260,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
             <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div> 
-            <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>        
+            <#--  <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>          -->
             <#if remark?has_content>
                 <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
             </#if>      
@@ -340,34 +375,70 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
           <div class="form-group"><label>Prepared By:</label><input type="text" value="${docuData.preparedBy!""}" id="prepare"/> </div>
-          <div class="form-group"><label>Approve By</label><input type="text" value="${docuData.approveBy!""}" id="approve"/></div>          
+          <div class="form-group"><label>Approved By</label><input type="text" value="${docuData.approveBy!""}" id="approve"/></div>          
         </div>
-      </section>
-
+    </section>
     <#if approval?has_content>
-    <section class="card">
- <form id="actionForm"
-      method="post"
-      action="ViewAuditPlan">
-  <input type="hidden" name="flowId" value="${approval.genId}" />  
-  <input type="hidden" name="docId" value="${docId}" />
-  <input type="hidden" name="printdoc" value="done" />
-  <input type="hidden" name="approved" id="approvedFlag" />
-
-  <div class="grid">
-    <div class="form-group">
-      <label>Remarks</label>
-      <input type="text" name="remarks" required />
-    </div> 
-  </div>
-</form>
-
-      <button type="button" id="approveBtn">Approve</button>
-
+        <section class="card">
+        
+            <form id="actionForm" method="post" action="ViewAuditPlan">
+                <input type="hidden" name="flowId" value="${approval.genId}" />  
+                <input type="hidden" name="docId" value="${docId}" />
+                <input type="hidden" name="printdoc" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <div class="grid">
+                    <div class="form-group">
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    
+                </div>
+            </form>
+            <button type="button" id="approveBtn">Approve</button>
+            <button type="button" id="rejectBtn">Reject</button>
+         </section>
+    </#if>
+    <#if docSender?has_content>
     
-      <button type="button" id="rejectBtn">Reject</button>
-       </section>
-</#if>
+    <section class="card">
+            <form method="post" id="sendForm" action="ViewAuditPlan">
+                <input type="hidden" name="docId" value="${docId}" />
+                <input type="hidden" name="printdoc" value="done" />
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="preparer">Send Document To</label>
+                        <select name="senderApprover">
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
+                    </div>   
+                </div>
+                 <button type="button" id="SendBtn">Send</button>
+            </form>
+           
+         </section>
+    </#if>
+     <section class="card">
+    <#if listOfView?has_content>
+     <h2 class="card-title">Document Shared Details</h2>
+    <table class=" sender-table">
+            <#list listOfView as data>
+                <tr>
+                    <td class="label">Sent To</td>
+                    <td class="value">
+                        <span class="sender-name">${data.partyId}</span>
+                    </td>
+
+                    <td class="label">Sent On</td>
+                    <td class="value">
+                        ${data.createdStamp?string("dd-MMM-yyyy HH:mm")}
+                    </td>
+                </tr>
+            </#list>
+        </table>
+    </#if>
+        </section>
         <button id="printBtn"><a style="color:white; font-size:1.2rem;"  href="AuditPlanReport?docId=${docId}">Print Document</a></button>
         <button id="EditBtn"><a style="color:white; font-size:1.2rem;" >Edit</a></button>
         <button id="saveBtn" style="display:none"><a style="color:white; font-size:1.2rem;" >Save</a></button>
@@ -376,14 +447,14 @@ td .cell-editable:focus {
 
 
 <script>
- document.getElementById("approveBtn")?.addEventListener("click", function () {
-        document.getElementById("approvedFlag").value = "ti";
-    console.log("work here")
-        
-        document.getElementById("actionForm").submit();
-
+    document.getElementById("SendBtn")?.addEventListener("click", function () {
+            document.getElementById("sendForm").submit();
     });
-
+    document.getElementById("approveBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "ti";
+        console.log("work here")
+        document.getElementById("actionForm").submit();
+    });
     document.getElementById("rejectBtn")?.addEventListener("click", function () {
         document.getElementById("approvedFlag").value = "re"; // reject
         document.getElementById("actionForm").submit();
@@ -423,8 +494,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         console.log("Edited Data:", data);
-
-        // 👉 Call OFBiz service / AJAX here
     }
     saveBtn.addEventListener("click", () => {
 
@@ -483,13 +552,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Get actual input safely
     const actualInput = actualCell?.querySelector("input");
-
+    
     // Planned month number
     let plannedmonthNo = null;
+    let plannedYear = null;
     if (plannedInput?.value) {
         const planneddate = new Date(plannedInput.value);
         plannedmonthNo = planneddate.getMonth() + 1;
-         plannedYear   = planneddate.getFullYear();
+        plannedYear   = planneddate.getFullYear();
     }
 
     // Actual month number

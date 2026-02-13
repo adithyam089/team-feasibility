@@ -81,7 +81,16 @@ import java.text.SimpleDateFormat
         logInfo("It is working here" + parameters.ncReportId)
                 context.approvalList=approvalList
         
-        }        
+        }     
+
+        if(parameters.recNo){
+    logInfo("It is recNo" + parameters.recNo)
+    docId=parameters.recNo
+    auditObservation=from("InternalAuditObservationHeader").where('docId',docId).queryFirst()
+    auditData=from('InternalAuditObservation').where('docId',docId).queryList()
+    context.auditObservation=auditObservation
+    context.auditData=auditData
+}   
 def createAuditNC() {
     logInfo("Saving Audit NC Report ...")
 

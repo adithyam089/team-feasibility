@@ -650,15 +650,19 @@ under the License.
     <#else>
     <footer class="footer">
   <div>
-      <label for="preparer">Send To Document</label>
+      <label for="preparer">submit for review/ approval</label>
       <select id="senderApprover">
       <option value=""></option>
         <#list userLoginList as login>
           <option value="${login.userLoginId}">${login.partyId}</option>
         </#list>
       </select>
-      <label for="preparer">Need Any Acknolwedgement <input type="checkbox" id="mergeCheckbox"></label>
-      
+      <label for="preparer">Acknowledgement needed</label>
+      <select id="mergeCheckbox">
+        <option value=""></option>
+        <option value="Y">Yes</option>
+        <option value="N">No</option>
+      </select>
   </div>
     </footer>
   </#if>
@@ -924,7 +928,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.querySelectorAll("table tbody tr").forEach(setupRiskCalculations);
 let riskDocId;
 document.getElementById("SaveBtn").addEventListener("click", function () {
-  const acknolwedge = document.getElementById("mergeCheckbox").checked;
+  const acknolwedge = document.getElementById("mergeCheckbox").value;
   const sender = document.getElementById("senderApprover").value;
   const saveDate = document.getElementById("saveDate").value;
   const data = [];

@@ -250,7 +250,7 @@ td .cell-editable:focus {
         <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail!""}</textarea></div>
          <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <div class="form-group"><label>Approve By</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
           <#if remark?has_content>
             <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
           </#if>           
@@ -258,34 +258,77 @@ td .cell-editable:focus {
       </section>
       <#if approval?has_content>
     <section class="card">
- <form id="actionForm"
-      method="post"
-      action="ViewAuditSchedule">
-  <input type="hidden" name="flowId" value="${approval.genId}" />  
-  <input type="hidden" name="docId" value="${docId}" />
-  <input type="hidden" name="schedule" value="done" />
-  <input type="hidden" name="approved" id="approvedFlag" />
+    <form id="actionForm"
+        method="post"
+        action="ViewAuditSchedule">
+    <input type="hidden" name="flowId" value="${approval.genId}" />  
+    <input type="hidden" name="docId" value="${docId}" />
+    <input type="hidden" name="schedule" value="done" />
+    <input type="hidden" name="approved" id="approvedFlag" />
 
-  <div class="grid">
-    <div class="form-group">
-      <label>Remarks</label>
-      <input type="text" name="remarks" required />
-    </div> 
-  </div>
-</form>
-
-      <button type="button" id="approveBtn">Approve</button>
-
-    
+    <div class="grid">
+        <div class="form-group">
+        <label>Remarks</label>
+        <input type="text" name="remarks" required />
+        </div> 
+    </div>
+    </form>
+      <button type="button" id="approveBtn">Acknowledged</button>
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
+<#if docSender?has_content>
+    
+    <section class="card">
+            <form method="post" id="sendForm" action="ViewAuditSchedule">
+                <input type="hidden" name="docId" value="${docId}" />
+                <input type="hidden" name="schedule" value="done" />
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="preparer">Send Document To</label>
+                        <select name="senderApprover">
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
+                    </div>   
+                </div>
+                 <button type="button" id="SendBtn">Send</button>
+            </form>
+           
+         </section>
+    </#if>
+  
+    <#if listOfView?has_content>
+       <section class="card">
+     <h2 class="card-title">Document Shared  Details</h2>
+    <table class=" sender-table">
+            <#list listOfView as data>
+                <tr>
+                    <td class="label">Sent To</td>
+                    <td class="value">
+                        <span class="sender-name">${data.partyId}</span>
+                    </td>
+
+                    <td class="label">Sent On</td>
+                    <td class="value">
+                        ${data.createdStamp?string("dd-MMM-yyyy HH:mm")}
+                    </td>
+                </tr>
+            </#list>
+        </table>
+         </section>
+    </#if>
+       
       <div class="form-actions">
         <button ><a style="color:white; font-size:1.2rem;" href="AuditScheduleReport?printDoc=done&docId=${auditSchedule.docId}">Print Document</a></button>
       </div>
     </main>
   </div>
 <script>
+document.getElementById("SendBtn")?.addEventListener("click", function () {
+            document.getElementById("sendForm").submit();
+    });
     document.getElementById("approveBtn")?.addEventListener("click", function () {
             document.getElementById("approvedFlag").value = "ti";
             console.log("work here")

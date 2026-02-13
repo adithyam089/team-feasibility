@@ -1953,6 +1953,7 @@ public class ShoppingCartEvents {
         String cancelBackOrderDateStr = request.getParameter("cancelBackOrderDate");
         String orderId = request.getParameter("orderId");
         String orderName = request.getParameter("orderName");
+        String seriesComment = request.getParameter("seriesComment");
         String correspondingPoId = request.getParameter("correspondingPoId");
         Locale locale = UtilHttp.getLocale(request);
         Map<String, Object> result = null;
@@ -1971,7 +1972,7 @@ public class ShoppingCartEvents {
 
         // set the work effort id
         cart.setWorkEffortId(workEffortId);
-
+        cart.setAttribute("seriesComment", seriesComment);
         // set the order id if given
         if (UtilValidate.isNotEmpty(orderId)) {
             GenericValue thisOrder = null;

@@ -16,7 +16,10 @@ def createNumberSeries() {
     if (UtilValidate.isEmpty(context.seriesType)) {
         return ServiceUtil.returnError("Series Type is mandatory")
     }
-
+    number=from('NumberSeries').where([seriesType:parameters.seriesType,seriesComment:parameters.seriesComment]).queryFirst()
+    if(number){
+        return ServiceUtil.returnError("Already found for this Series Catergory!") 
+    }
     String genId = delegator.getNextSeqId("NumberSeries")
 
     delegator.create("NumberSeries", [

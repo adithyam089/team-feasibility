@@ -1928,7 +1928,40 @@ body .ui-tooltip {
     padding: 0;
 }
 
-/*set Jgrowl css here to avoid side effect with other class*/
+
+
+/* Close button alignment */
+.jGrowl-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 18px;
+}
+.jGrowl-notification {
+  max-width: 480px;
+  padding: 14px 18px;
+  position: relative;
+}
+.jGrowl-message {
+    width:95%;
+    white-space: normal;
+    word-break: break-word;
+}
+/* Message body */
+.errorMessageJGrowl {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #842029;
+  word-break: break-word;
+}
+
+/* Error background */
+.jGrowl-notification.alert {
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
 .jGrowl-notification .jGrowl-close{
     position: absolute;
     right:2.5rem;

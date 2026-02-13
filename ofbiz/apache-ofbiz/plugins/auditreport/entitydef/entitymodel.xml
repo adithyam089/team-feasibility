@@ -195,7 +195,7 @@
         <field name="docId" type="id" />
         <field name="parentDocId" type="id" />
         <field name="revision" type="id" />
-        <field name="statusId" type="id-long"/> 
+        <field name="statusId" type="id-vlong"/> 
         <field name="stuatsDoc" type="id-long"/>
         <field name="effectiveDate" type="date-time"/>        
         <field name="date" type="name" />
@@ -721,7 +721,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
-        <field name="statusId" type="id-long" />
+        <field name="statusId" type="id-vlong" />
         <field name="parentDocId" type="id" />
         <field name="preparedBy" type="name"></field>
         <field name="reviewBy" type="name"></field>
@@ -774,7 +774,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
-        <field name="statusId" type="id-long" />
+        <field name="statusId" type="id-vlong" />
         <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
         <field name="status" type="very-long" />
@@ -808,7 +808,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
-        <field name="statusId" type="id-long" />
+        <field name="statusId" type="id-vlong" />
         <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
         <field name="process" type="short-varchar" />
@@ -982,6 +982,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="skillDocId" type="id-long" />
+        <field name="statusId" type="id-long" />
         <field name="department" type="id-long" />
         <field name="quality" type="date" />
         <field name="everyQuarter" type="very-long"></field>

@@ -746,11 +746,11 @@ under the License.
     </entity-condition>
 
     <!-- Current order’s notes -->
-    <entity-condition entity-name="GSNotes" list="goodsNotes">
+    <entity-condition entity-name="GSNote" list="goodsNotes">
         <condition-expr field-name="orderId" from-field="orderId"/>
     </entity-condition>
 
-   <entity-condition entity-name="GSNotes" list="allGSNotes"/>
+   <entity-condition entity-name="GSNote" list="allGSNotes"/>
     <!-- Party info -->
     <entity-condition entity-name="OrderHeaderAndRoles" list="supplierInfo">
         <condition-list combine="and">

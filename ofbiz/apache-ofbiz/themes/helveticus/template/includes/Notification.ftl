@@ -65,8 +65,8 @@
         </#if>
 
         <!-- Approval -->
-      <#if pendingApproval?? && pendingApproval?size gt 0>
-        <#list pendingApproval as approval>
+      <#if pendingAssFlow?? && pendingAssFlow?size gt 0>
+        <#list pendingAssFlow as approval>
           <li>
           <#if (approval.docType == "Risk")>
                     <a href="<@ofbizUrl controlPath='/AuditReport/control'>viewriskManagement?printdoc=done&docId=${approval.docId}</@ofbizUrl>">

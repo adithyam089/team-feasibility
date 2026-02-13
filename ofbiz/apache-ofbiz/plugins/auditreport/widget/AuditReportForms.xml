@@ -882,6 +882,7 @@
         <field name="department"  position="2"><text></text></field>
         <field name="everyQuarter" title="Assessment Period" position="1">
             <drop-down allow-empty="false">
+                <option key="" description=""/> 
                 <option key="Every quarter" description="Every quarter"/>     
                 <option key="Half Yearly" description="Half Yearly"/>         
             </drop-down>
