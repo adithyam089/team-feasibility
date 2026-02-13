@@ -204,7 +204,7 @@ if (invoice) {
         context.shipment=from("Shipment").where("primaryOrderId", orderItemBilling.orderId).queryFirst()
         context.customerPo=null
         if(orderItem.quoteId){
-        context.customerPo=from('customerPoRecord').where("quoteId",orderItem.quoteId).queryFirst()
+        context.customerPo=from('CustomerPurchaseOrderDetail').where("quoteId",orderItem.quoteId).queryFirst()
         }
         
 

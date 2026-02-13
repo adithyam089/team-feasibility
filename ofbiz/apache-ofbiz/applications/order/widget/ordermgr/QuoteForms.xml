@@ -630,7 +630,7 @@ under the License.
     </form>
     <form name="ListPoNumber" type="list" list-name="PoList"
         header-row-style="${headerRowStyle}" odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListQuoteNotes">
-        <auto-fields-entity entity-name="customerPoRecord" default-field-type="display"/>
+        <auto-fields-entity entity-name="CustomerPurchaseOrderDetail" default-field-type="display"/>
         
     </form>
    

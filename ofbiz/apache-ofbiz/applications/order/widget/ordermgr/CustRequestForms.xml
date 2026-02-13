@@ -430,7 +430,7 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-        <field name="seriesComment" title="seriesComment" required-field="true">
+        <field name="seriesComment" title="Numbering Series" required-field="true">
             <drop-down allow-empty="false">
                 <option key="RM" description="RAW MATERIAL (RM)"/>
                 <option key="BO" description="BroughtOut ITEMS (BO)"/>

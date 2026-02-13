@@ -132,7 +132,7 @@ if (toPrintOrders) {
     context.customerPoNumber = customerPoNumber  
     logInfo("customerPoNumber "+ customerPoNumber)
     customerPoRecord = null  
-    customerPoRecord=from('customerPoRecord').where("customerPONumber",customerPoNumber).queryOne()
+    customerPoRecord=from('CustomerPurchaseOrderDetail').where("customerPONumber",customerPoNumber).queryOne()
     if(customerPoRecord){
     context.poReceiveDate = customerPoRecord.poReceiveDate
     logInfo("tested" + context.poReceiveDate)

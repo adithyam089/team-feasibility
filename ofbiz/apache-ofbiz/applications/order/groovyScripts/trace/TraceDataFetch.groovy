@@ -183,7 +183,7 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
         }
 
 order=from('OrderItemBilling').where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds)).queryFirst()
-context.customerPo=from('customerPoRecord').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
+context.customerPo=from('CustomerPurchaseOrderDetail').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
 if (order && order.invoiceId) {
     context.invoice = from('Invoice')
                         .where("invoiceId", order.invoiceId)
@@ -881,7 +881,7 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
             }
 
     order=from('OrderItemBilling').where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds)).queryFirst()
-    context.customerPo=from('customerPoRecord').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
+    context.customerPo=from('CustomerPurchaseOrderDetail').where(EntityCondition.makeCondition("quoteId", EntityOperator.IN, quoteIds)).queryFirst()
     if (order && order.invoiceId) {
         context.invoice = from('Invoice')
                             .where("invoiceId", order.invoiceId)

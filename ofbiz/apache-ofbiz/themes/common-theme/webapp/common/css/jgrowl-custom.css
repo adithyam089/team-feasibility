@@ -6,7 +6,16 @@
     z-index: 9999 !important;
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
 }
-
+#jGrowl .jGrowl-notification {
+    width: 600px;          /* adjust as needed */
+    max-width: 90vw;       /* responsive */
+    word-wrap: break-word;
+    white-space: normal;
+}
+.jGrowl-message {
+    white-space: normal;
+    word-break: break-word;
+}
 /* Base notification card */
 .jGrowl-notification {
     width: auto !important;
@@ -28,6 +37,7 @@
 
 /* Header text */
 .jGrowl-header {
+    display: block;
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 6px;

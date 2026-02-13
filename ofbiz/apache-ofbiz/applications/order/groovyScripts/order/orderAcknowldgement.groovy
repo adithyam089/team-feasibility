@@ -17,7 +17,7 @@ if(parameters.orderId){
     context.formheaderDetails=formHeader
     context.formItem=from('OrderFormItem').where('orderFormId',parameters.orderId).queryList()
     if(formHeader){
-    context.quoteIdDate=from('customerPoRecord').where("quoteId",context.orderItemQuote.quoteId).queryOne()
+    context.quoteIdDate=from('CustomerPurchaseOrderDetail').where("quoteId",context.orderItemQuote.quoteId).queryOne()
     logInfo("tested" + context.quoteIdDate)
     context.quoteDate=from('Quote').where("quoteId",context.orderItemQuote.quoteId).queryOne()
     orderId=parameters.orderId

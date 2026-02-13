@@ -3253,9 +3253,20 @@ under the License.
     package-name="org.apache.ofbiz.order.order"
     title="PO Order Entity">
     <field name="quoteId" type="short-varchar" />
-    <field name="customerPONumber" type="short-varchar" />
+    <field name="customerPoRecordId" type="id-long"/>
+    <field name="customerPONumber" type="very-long"/>
     <field name="poReceiveDate" type="date-time" />
-    <prim-key field="customerPONumber" />
+    <prim-key field="customerPoRecordId" />
+  </entity>
+
+  <entity entity-name="CustomerPurchaseOrderDetail"
+    package-name="org.apache.ofbiz.order.order"
+    title="PO Order Entity">
+    <field name="quoteId" type="short-varchar" />
+    <field name="customerPoRecordId" type="id-long"/>
+    <field name="customerPONumber" type="very-long"/>
+    <field name="poReceiveDate" type="date-time" />
+    <prim-key field="customerPoRecordId" />
   </entity>
 
   <!-- Main Order Form Entity -->

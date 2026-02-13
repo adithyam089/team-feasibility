@@ -552,13 +552,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Get actual input safely
     const actualInput = actualCell?.querySelector("input");
-
+    
     // Planned month number
     let plannedmonthNo = null;
+    let plannedYear = null;
     if (plannedInput?.value) {
         const planneddate = new Date(plannedInput.value);
         plannedmonthNo = planneddate.getMonth() + 1;
-         plannedYear   = planneddate.getFullYear();
+        plannedYear   = planneddate.getFullYear();
     }
 
     // Actual month number

@@ -222,7 +222,10 @@ def createWorkOrderFromQuote() {
     }
     logInfo('parameters.custRequestId')
     GenericValue quote = from('Quote').where('quoteId', parameters.quoteId).queryOne()
-    GenericValue customerPO =from('customerPoRecord').where('quoteId', parameters.quoteId).queryOne()
+    GenericValue customerPO =from('CustomerPurchaseOrderDetail').where('quoteId', parameters.quoteId).queryOne()
+    if (!customerPO) {
+        return error("Customer Purchase order details not found")
+    }
     // Error if request type not equals to RF_QUOTE or RF_PUR_QUOTE
     
     Timestamp nowTimestamp = UtilDateTime.nowTimestamp()
