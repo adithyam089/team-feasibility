@@ -860,6 +860,7 @@ under the License.
             </type-validate>
         </attribute>
         <attribute name="productStoreId" type="String" mode="IN" optional="true"/>
+        <attribute name="seriesComment" type="String" mode="IN" optional="true"/>
         <attribute name="orderId" type="String" mode="OUT" optional="false">
             <type-validate>
                 <fail-property resource="OrderErrorUiLabels" property="OrderRequiredFieldMissingOrderId"/>

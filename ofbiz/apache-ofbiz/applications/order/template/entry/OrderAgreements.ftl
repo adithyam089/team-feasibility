@@ -159,6 +159,19 @@ under the License.
           <@htmlTemplate.lookupField formName="agreementForm" name="workEffortId" id="workEffortId" fieldFormName="LookupWorkEffort"/>
         </td>
       </tr>
+      <tr>
+        <td class="label">
+          <label>Series Catergory</label>
+        </td>
+        <td>
+           <select id="seriesComment" name="seriesComment" required>
+            <option value="">-- Select --</option>
+                <#list NoseriesList as data>
+                <option value="${data.genId}">${data.seriesComment}</option>
+                </#list>
+            </select>
+        </td>
+      </tr>
 
       <tr>
         <td class="label">

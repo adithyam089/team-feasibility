@@ -21,13 +21,13 @@
 import groovy.time.TimeCategory
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.entity.condition.EntityConditionBuilder
-
 import java.sql.Timestamp
 
 /**
  * Service to get the next OrderId
- */def getNextOrderId() {
-
+ */
+ def getNextOrderId() {
+   
     GenericValue partyAcctgPreference
     GenericValue customMethod
     String customMethodName
@@ -84,11 +84,12 @@ import java.sql.Timestamp
     GenericValue numberSeries = from("NumberSeries")
             .where("seriesType", seriesType)
             .queryFirst()
-
+    
     if (!numberSeries) {
         return error("Number Series not configured for " + seriesType)
     }
-
+    logInfo("number is calling")
+    
     String seriesPrefix = numberSeries.series
     // Example: IY/PO or IY/SO
 

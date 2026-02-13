@@ -62,6 +62,7 @@ under the License.
                   <field-map field-name="entityName" value="WorkOrderHeader"/>
                   <field-map field-name="viewIndex" from-field="viewIndex"/>
                   <field-map field-name="viewSize" from-field="viewSize"/>
+                  <field-map field-name="orderBy" from-field="-createdStamp"/>
               </service>
           </actions>
         <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="display"/>
@@ -106,13 +107,9 @@ under the License.
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
         <field name="seriesComment" title="Numbering Series" required-field="true">
-            <drop-down allow-empty="false">
-                <option key="RM" description="RAW MATERIAL (RM)"/>
-                <option key="BO" description="BroughtOut ITEMS (BO)"/>
-                <option key="MS" description="MATERIAL STORES / CONSUMABLES (MS)"/>
-                <option key="ASSET" description="IYAPPAN ENGG INDUSTRIES / ASSET (ASSET)"/>
-                <option key="MW" description="MARKETING WANDFLUH (MW)"/>
-                <option key="SUB" description="SUBCONTRACT (SUB)"/>
+             <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                </entity-options>
             </drop-down>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>

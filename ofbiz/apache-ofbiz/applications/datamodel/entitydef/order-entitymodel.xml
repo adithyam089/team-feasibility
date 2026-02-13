@@ -3502,4 +3502,11 @@ under the License.
     <field name="seriesComment" type="long-varchar" />
     <prim-key field="genId" />
   </entity>
+  <entity entity-name="NumberSeriesComment"
+    package-name="org.apache.ofbiz.order.order"
+    title="Number Series Master">
+    <field name="genId" type="id" />
+    <field name="seriesComment" type="long-varchar" />
+    <prim-key field="genId" />
+  </entity>
 </entitymodel>

@@ -58,15 +58,12 @@
 
         <!-- Comment -->
         <div class="field-row">
-            <label>Series Comment</label>
+            <label>Series Catergory</label>
             <select id="seriesComment" name="seriesComment" required>
-                <option value="">-- Select --</option>
-                <option value="RM">RAW MATERIAL(RM)</option>
-                <option value="BO">BroughtOut ITEMS(BO)</option>
-                <option value="MS">MATERIAL STORES / CONSUMABLES(MS)</option>
-                <option value="ASSET">IYAPPAN ENGG INDUSTRIES / ASSET(ASSET)</option>
-                <option value="MW">MARKETING WANDFLUH(MW)</option>
-                <option value="SUB">SUBCONTRACT(SUB)</option>
+            <option value="">-- Select --</option>
+                <#list NoseriesList as data>
+                <option value="${data.genId}">${data.seriesComment}</option>
+                </#list>
             </select>
         </div>
 
@@ -105,7 +102,7 @@
                 <td>${s.genId}</td>
 
                 <td>
-                    <span class="badge">
+                    <span class="badged">
                         ${SERIES_TYPE_LABELS[s.seriesType]!s.seriesType}
                     </span>
                 </td>
@@ -227,7 +224,7 @@ tbody td {
     font-size:14px;
 }
 
-.badge {
+.badged {
     background: linear-gradient(135deg,#eef3ff,#dbe6ff);
     color:var(--primary-dark);
     padding:6px 12px;

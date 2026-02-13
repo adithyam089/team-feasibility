@@ -283,6 +283,9 @@ under the License.
                 <property-to-field resource="order" property="orderPreference.giftEnable" field="giftEnable" default="Y"/>
                 <script location="component://order/groovyScripts/entry/CheckoutReview.groovy"/>
                 <set field="helpAnchor" value="_order_confirmation"/>
+                <entity-condition entity-name="NumberSeriesComment" list="NoseriesList">
+                    <order-by field-name="genId"/>
+                </entity-condition>
             </actions>
             <widgets>
                 <decorator-screen name="CommonOrderCheckoutDecorator">

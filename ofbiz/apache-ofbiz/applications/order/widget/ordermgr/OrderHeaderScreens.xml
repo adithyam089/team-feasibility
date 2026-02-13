@@ -116,14 +116,24 @@ under the License.
                 <entity-condition entity-name="NumberSeries" list="seriesList">
                     <order-by field-name="genId"/>
                 </entity-condition>
+                 <entity-condition entity-name="NumberSeriesComment" list="NoseriesList">
+                    <order-by field-name="genId"/>
+                </entity-condition>
             </actions>
             <widgets>
-                <platform-specific>
+                <decorator-screen name="CommonOrderHeaderDecorator">
+                    <decorator-section name="body">
+                        <screenlet title="">
+                            <platform-specific>
                     <html>
                         <html-template
                             location="component://order/template/NumberSeries/NumberSeries.ftl"/>
                     </html>
                 </platform-specific>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+                
             </widgets>
         </section>
     </screen>
