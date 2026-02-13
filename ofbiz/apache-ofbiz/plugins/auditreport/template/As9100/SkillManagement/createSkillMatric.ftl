@@ -459,6 +459,18 @@ td input{
       <div>Preview By:<input id="previewer" /></div>
       <div>Approved By:<input id="approver" /></div>
     </footer>
+
+    <footer class="footer">
+        <div class="section-title">Approval Details</div>
+    <div>Send This Document To
+        <select id="sendToApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
+    </footer>
+
   <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.2rem;">Save</button>
 </div>
@@ -705,6 +717,7 @@ const approve = document.getElementById("approver").value.trim();
 const prepare = document.getElementById("preparer").value.trim();
 const templateId = document.getElementById("templateId").innerText.trim();
 const assement = document.getElementById("assement").value.trim();
+const sendToApprover = document.getElementById("sendToApprover").value.trim();
 const rows = document.querySelectorAll("#skillTable tbody tr");
 const skillTitles = getSkillTitles();
 console.log(templateId)
@@ -723,7 +736,8 @@ const header = {
   prepareview,
   approve,
   prepare,
-  assement
+  assement,
+  sendToApprover
 };
 
 /* 🔹 Employees */
