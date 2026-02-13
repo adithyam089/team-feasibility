@@ -1751,7 +1751,7 @@ under the License.
      <service name="createCustomerPo" default-entity-name="CustomerPurchaseOrderDetail" engine="entity-auto" invoke="create" auth="true">
         <description>Create a Customer PO</description>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
-        <auto-attributes include="pk" mode="INOUT" optional="false"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
     </service>
 
     <service name="updateCustomerPo" default-entity-name="CustomerPurchaseOrderDetail" engine="entity-auto" invoke="update" auth="true">
