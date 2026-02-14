@@ -10,6 +10,81 @@ import java.sql.Timestamp
 import java.util.List
 import java.sql.Time
 import java.text.SimpleDateFormat
+import org.apache.ofbiz.entity.condition.*
+
+    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+    def userLogin = context.userLogin
+    def skillDocId = parameters.skillDocId
+    def delegator = delegator
+
+    def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+    def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+    approval=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is working here" + approval)
+    context.skillDocId=skillDocId
+    context.approval=approval
+ if (parameters.skillDocId && parameters.auditSkillDoc) {
+        logInfo("It is working here" + parameters.skillDocId)
+        def fematitle = from("SkillMatricHeader").where("skillDocId", parameters.skillDocId).queryOne()
+        
+        if(parameters.approved == "Approve"){
+                logInfo("It is working approve condition" + parameters.flowId)
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Document Approved By MR"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Document Approved By MR"
+                fematitle.approveBy=userLogin.userLoginId
+                fematitle.store()
+                }
+        }
+        if(parameters.approved == "reject"){
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Rejected"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                fematitle.statusId="Rejected"
+                fematitle.approveBy=userLogin.userLoginId
+                fematitle.store()
+                }
+        }
+        
+        logInfo("It is working here" + parameters.skillDocId)
+        shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+
+        statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.skillDocId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+        approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approval)
+        remarksCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.skillDocId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
+        ], EntityOperator.AND)
+        context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
+                context.approval=approval
+        approvalList=from('DocumentApprovel').where("docId",parameters.skillDocId).queryList()
+        logInfo("It is working here" + parameters.skillDocId)
+                context.approvalList=approvalList
+        
+        }
 
 def createSkillMatrixTemplate(){
     templateList=parameters.TemplateList;
@@ -60,7 +135,7 @@ def createSkillMatrix() {
     def headers = skillMatrixList.header
 
     def skillDocId = delegator.getNextSeqId("SkillMatricHeader")
-
+    def sendToApprover = null
     Timestamp saveTs = toTimestampSafe(headers.saveDate)
     template=""
     headers.each{header -> 
@@ -78,7 +153,7 @@ def createSkillMatrix() {
             additionalPreviewer  : "",
             everyQuarter         : header.assement,
         ])
-
+    sendToApprover = header.sendToApprover
     delegator.create(headerGV)
     }
     /* ================= EMPLOYEES ================= */
@@ -118,6 +193,15 @@ def createSkillMatrix() {
         }
         }
     }
+
+    // Create approval
+    delegator.create("DocumentApprovel", [
+        genId    : delegator.getNextSeqId("DocumentApprovel"),
+        docId    : skillDocId,
+        statusId : "Send Approval to MR",
+        partyId  : sendToApprover
+    ])
+
     
     // --- UPDATED: Return success with the new ID for the frontend to switch to Update mode ---
     Map result = ServiceUtil.returnSuccess("Data stored successfully")
