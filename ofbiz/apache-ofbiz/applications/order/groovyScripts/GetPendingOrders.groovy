@@ -21,7 +21,6 @@ if (userLogin && userLogin.userLoginId){
     ], EntityOperator.AND)
     approvalList=from('DocumentApprovel').where(statusCond).queryList()
     context.pendingAssFlow=approvalList
-    logInfo("tested" + approvalList)
 def orders = delegator.findList("OrderHeader", cond, null, ["orderDate DESC"], null, false)
 quotePending=from('Quote').where('statusId','QUO_CREATED').queryList()
 

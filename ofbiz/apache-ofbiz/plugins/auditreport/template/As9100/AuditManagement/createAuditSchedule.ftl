@@ -237,15 +237,14 @@ td .cell-editable:focus {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge"></textarea></div>
-         <div class="form-group full"><label>Management Representative</label><input type="text" id="management" ></div>
+        <div class="form-group full"><label></label><textarea rows="2" id="acknowledge"  style="display:none"></textarea></div>
+         <div class="form-group full"><label> </label><input type="text" id="management" style="display:none"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" ></div>
          
         </div>
       </section>
       
     <section class="card">
-        <h2 class="card-title">Approval Details</h2>
     <div class="grid">
         <label for="preparer">Send This Document To</label>
         <select id="senderApprover">

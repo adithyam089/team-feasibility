@@ -82,12 +82,13 @@ import java.text.SimpleDateFormat
                 context.approvalList=approvalList
         
         }     
-
-        if(parameters.recNo){
+logInfo("It is recNo" + parameters.recNo)
+logInfo("It is recNo" + parameters.noteNo)
+if(parameters.recNo && parameters.noteNo){
     logInfo("It is recNo" + parameters.recNo)
     docId=parameters.recNo
     auditObservation=from("InternalAuditObservationHeader").where('docId',docId).queryFirst()
-    auditData=from('InternalAuditObservation').where('docId',docId).queryList()
+    auditData=from('InternalAuditObservation').where('noteId',parameters.noteNo).queryFirst()
     context.auditObservation=auditObservation
     context.auditData=auditData
 }   

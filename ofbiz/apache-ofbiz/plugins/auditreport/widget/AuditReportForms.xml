@@ -657,24 +657,23 @@
             </hyperlink>
         </field>
         <field name="iqaNo" title="IQA No"><display/></field>
-        <field name="statusId" title="Status"><display></display></field>
+        
         <field name="preparedBy" ><display/></field>
-        <field name="reviewBy" title="Reviewed By"><display/></field>
+       
         <field name="approveBy" ><display/></field>
         <field name="scheduleDate" ><display/></field>
         <field name="addtionalDetail"><hidden /></field>
         <field name="doctype"><hidden /></field>
         <field name="status"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
-         
+         <field name="reviewBy" title="Reviewed By"><hidden /></field>
+         <field name="statusId" title="Status"><hidden /></field>
         <field name="parentDocId"><hidden /></field>
          <sort-order>
             <field-group>
                 <sort-field name="docId"/>
                 <sort-field name="iqaNo"/>
-                <sort-field name="statusId"/>
                 <sort-field name="preparedBy"/>
-                <sort-field name="reviewBy"/>
                 <sort-field name="approveBy"/>
                 <sort-field name="scheduleDate"/>
             </field-group>
@@ -686,14 +685,14 @@
         <field name="docId" title="Document Number" position="1" ><text/></field>
         <field name="iqaNo" title="IQA Number" position="2"><text></text></field>
         <field name="scheduleDate" position="1"><date-find  type="date"/></field>
-        <field name="preparedBy" position="1"><text></text></field>
-        <field name="reviewBy" title="Reviewed By" position="2"><text></text></field>
+        <field name="preparedBy" position="2"><text></text></field>
         <field name="approveBy" position="1"><text></text></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}"><submit/></field>
         <field name="noConditionFind"><hidden value="Y"/></field>
         <field name="doctype"><hidden /></field>
         <field name="status"><hidden /></field>
         <field name="addtionalDetail"><hidden /></field>
+         <field name="reviewBy" title="Reviewed By" position="2"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
         <field name="statusId"><hidden /></field>
         <field name="parentDocId"><hidden /></field>
@@ -718,7 +717,7 @@
                 <field-map field-name="entityName" value="InternalAuditObservationHeader"/>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
-                <field-map field-name="orderBy" value="-createdStamp"/>
+                <field-map field-name="orderBy" value="-createdTxStamp"/>
             </service>
         </actions>
         <auto-fields-entity entity-name="InternalAuditObservationHeader" default-field-type="display"/>

@@ -203,11 +203,15 @@
                         <th>Clause Ref</th>
                         <th>Observation</th>
                         <th>Category</th>
+                       <#if auditHeader.approveBy?has_content>
+                        <th>create</th>
+                        </#if>
                     </tr>
 
                     <#if auditRows?has_content>
                         <#list auditRows as row>
                         <tr>
+                            
                             <td>
                                 <input type="hidden" class="noteId" value="${row.noteId!""}" />
                                 <input type="hidden" class="docId" value="${row.docId!""}" />
@@ -215,6 +219,9 @@
                             </td>
                             <td><input type="text" class="observation" value="${row.observation!""}" /></td>
                             <td><input type="text" class="category" value="${row.category!""}" /></td>
+                            <#if auditHeader.approveBy?has_content>
+                            <td><a style="color:white;font-size:1.2rem;" href="CreateAuditNcReport?recNo=${auditHeader.docId!""}&noteNo=${row.noteId!""}"><button >Create NC</button></a> </td>
+                            </#if>
                         </tr>
                         </#list>
                     </#if>
@@ -230,10 +237,18 @@
                         <label>Prepared By</label>
                         <input type="text" id="preparedBy" value="${auditHeader.preparedBy!""}" />
                     </div>
-                    <div class="form-group">
-                        <label>Approved By</label>
-                        <input type="text" id="approvedBy" value="${auditHeader.approveBy!""}" />
-                    </div>
+                    <#if auditHeader.reviewBy?has_content>
+                        <div class="form-group">
+                            <label>Reviewed By</label>
+                            <input type="text" id="approvedBy" value="${auditHeader.reviewBy!""}" />
+                        </div>
+                    </#if>
+                    <#if auditHeader.approveBy?has_content>
+                        <div class="form-group">
+                            <label>Acknowledged By</label>
+                            <input type="text" id="approvedBy" value="${auditHeader.approveBy!""}" />
+                        </div>
+                    </#if>
                 </div>
             </div>
              <#if approval?has_content>
@@ -247,22 +262,42 @@
                 <input type="hidden" name="printDoc" value="done" />
                 <input type="hidden" name="approved" id="approvedFlag" />
 
-                <div class="grid">
+                <div class="form-row">
                     <div class="form-group">
-                    <label>Remarks</label>
-                    <input type="text" name="remarks" required />
+                        <label for="preparer">Send This Document To</label>
+                        <select id="senderApprover" name="senderApprover">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
                     </div> 
-                </div>
+                    <div class="form-group">
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                        <#if !auditHeader.reviewBy?has_content>
+                            <div class="form-group">
+                                <label>Reviewed By</label>
+                                <input type="text" name="review" required />
+                            </div>
+
+                        <#elseif !auditHeader.approveBy?has_content>
+                            <div class="form-group">
+                                <label>Acknowledged By</label>
+                                <input type="text" name="acknowldge" required />
+                            </div>
+                        </#if>                
+                        </div>
                 </form>
-
-                    <button type="button" id="approveBtn">Approve</button>
-
-                    
-                    <button type="button" id="rejectBtn">Reject</button>
+                    <button type="button" id="approveBtn">Accept</button>
+                    <button type="button" id="rejectBtn" style="display:none">Reject</button>
                     </section>
                 </#if>
-            <button type="button" class="submit-btn" id="saveBtn">Update Report</button>
-
+            <#if auditHeader.approveBy?has_content>
+            <#else> 
+                <button type="button" class="submit-btn" id="saveBtn">Update Report</button>
+            </#if>
             <a href="<@ofbizUrl>AuditObservationReport?printDoc=done&docId=${auditHeader.docId}</@ofbizUrl>" class="submit-btn">
                 Print Report
             </a>

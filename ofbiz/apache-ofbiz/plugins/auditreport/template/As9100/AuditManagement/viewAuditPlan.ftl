@@ -370,6 +370,9 @@ td .cell-editable:focus {
     </div>
 </div>
     </section>
+    <button id="printBtn"><a style="color:white; font-size:1.2rem;"  href="AuditPlanReport?docId=${docId}">Print Document</a></button>
+        <button id="EditBtn"><a style="color:white; font-size:1.2rem;" >Edit</a></button>
+        <button id="saveBtn" style="display:none"><a style="color:white; font-size:1.2rem;" >Save</a></button>
 </section>
     <section class="card">
         <h2 class="card-title">Document Details</h2>
@@ -439,9 +442,7 @@ td .cell-editable:focus {
         </table>
     </#if>
         </section>
-        <button id="printBtn"><a style="color:white; font-size:1.2rem;"  href="AuditPlanReport?docId=${docId}">Print Document</a></button>
-        <button id="EditBtn"><a style="color:white; font-size:1.2rem;" >Edit</a></button>
-        <button id="saveBtn" style="display:none"><a style="color:white; font-size:1.2rem;" >Save</a></button>
+        
     </main>
   </div>
 

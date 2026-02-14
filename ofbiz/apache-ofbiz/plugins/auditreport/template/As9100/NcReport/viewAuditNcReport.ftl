@@ -404,7 +404,7 @@ button, .btn-submit {
         </section>
 
     <section class="card">
-        <div class="section-title">Corrective Action</div>
+        <div class="section-title">Action</div>
         <div class="table-wrapper">
             <table class="action-table" width="100%">
                 <thead>

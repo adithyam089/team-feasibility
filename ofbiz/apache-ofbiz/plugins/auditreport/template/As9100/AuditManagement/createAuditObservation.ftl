@@ -249,7 +249,7 @@
 
     <!-- SIGNATURE SECTION -->
     <div class="card">
-        <div class="card-title">Approvals </div>
+        <div class="card-title">Document Details</div>
 
         <div class="form-row">
             <div class="form-group">
@@ -260,7 +260,7 @@
     </div>
 
      <section class="card">
-        <h2 class="card-title">Approval Details</h2>
+        <h2 class="card-title"></h2>
     <div class="grid">
         <label for="preparer">Send This Document To</label>
         <select id="senderApprover">
