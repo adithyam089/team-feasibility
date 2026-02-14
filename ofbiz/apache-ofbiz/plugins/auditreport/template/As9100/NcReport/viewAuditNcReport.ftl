@@ -1,281 +1,279 @@
-<#-- InternalAuditNCReportView.ftl -->
-
 <style>
-/* Root Variables */
-:root {
-    --primary: #1e3a8a;
-    --primary-dark: #1e3a8a;
-    --surface: #ffffff;
-    --background: #f8fafc;
-    --border: #e5e7eb;
-    --text: #1f2937;
-    --subtext: #6b7280;
-    --label-w: 150px;
-    --gap: 20px;
-    --radius: 14px;
-    --card-radius: 18px;
-    --transition: 0.25s ease;
-    --shadow-soft: 0 4px 16px rgba(0,0,0,0.06);
-    --shadow-hover: 0 6px 20px rgba(0,0,0,0.10);
-}
-
-/* Container */
-.app-container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 24px;
-}
-
-/* Header */
-.app-header {
-    text-align: center;
-    background: linear-gradient(135deg, #1e3a8a, #1e3a8a);
-    padding: 18px 10px;
-    border-radius: 20px 20px 0 0;
-    box-shadow: var(--shadow-soft);
-}
-
-.app-header h2 {
-    color: #fff;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin: 0;
-}
-
-/* Form Wrapper */
-.form-wrapper {
-    background: var(--surface);
-    padding: 32px;
-    border-radius: 0 0 20px 20px;
-    box-shadow: var(--shadow-soft);
-    animation: fadeIn 0.4s ease;
-}
-
-/* Card */
-.card {
-    background: #fff;
-    padding: 26px 32px;
-    margin-bottom: 26px;
-    border-radius: var(--card-radius);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-soft);
-    transition: var(--transition);
-}
-
-.card:hover {
-    box-shadow: var(--shadow-hover);
-}
-
-/* Section Titles */
-.section-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--primary-dark);
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Grid */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--gap);
-}
-
-.grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-    gap: var(--gap);
-}
-
-/* Labels */
-label {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--subtext);
-    margin-bottom: 6px;
-}
-
-/* Inputs */
-input, select, textarea {
-    padding: 12px 14px;
-    font-size: 15px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    transition: var(--transition);
-}
-
-input:focus, textarea:focus, select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0,120,255,0.20);
-    outline: none;
-}
-
-/* Buttons */
-button, .btn-submit {
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: 600;
-    border-radius: 10px;
-    cursor: pointer;
-    border: none;
-    transition: var(--transition);
-}
-
-.btn-submit {
-    background: var(--primary);
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(0,120,255,0.25);
-}
-
-.btn-submit:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
-}
-
-/* Add Row Btn */
-.btn-add-row {
-    background: #1e3a8a;
-    color: white;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-.btn-add-row:hover {
-    background: #1e3a8a;
-}
-
-/* ---------------- Inline Label + Input ---------------- */
-.form-group {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.form-group label {
-    width: var(--label-w);
-    margin-bottom: 0;
-    white-space: nowrap;
-}
-
-/* Make inputs fill the remaining space */
-.form-group input,
-.form-group select {
-    flex: 1;
-    width: 100%;
-}
-
-/* ---------------- Larger Textarea ---------------- */
-.form-group textarea {
-    flex: 1;
-    width: 100%;
-    min-height: 80px;        /* larger textarea */
-    padding: 14px 16px;
-    font-size: 15px;
-}
-
-/* Override for sections where you used &nbsp label */
-.form-group label[style*="&nbsp"] {
-    width: var(--label-w);
-}
-
-/* WHY Rows */
-.why-box {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.why-item {
-    display: flex;
-}
-
-.why-item input {
-    flex: 1;
-}
-
-
-/* Responsive */
-@media (max-width: 800px) {
-    .section-title {
-        font-size: 16px;
+    /* Root Variables */
+    :root {
+        --primary: #1e3a8a;
+        --primary-dark: #1e3a8a;
+        --surface: #ffffff;
+        --background: #f8fafc;
+        --border: #e5e7eb;
+        --text: #1f2937;
+        --subtext: #6b7280;
+        --label-w: 150px;
+        --gap: 20px;
+        --radius: 14px;
+        --card-radius: 18px;
+        --transition: 0.25s ease;
+        --shadow-soft: 0 4px 16px rgba(0,0,0,0.06);
+        --shadow-hover: 0 6px 20px rgba(0,0,0,0.10);
     }
+
+    /* Container */
+    .app-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 24px;
+    }
+
+    /* Header */
+    .app-header {
+        text-align: center;
+        background: linear-gradient(135deg, #1e3a8a, #1e3a8a);
+        padding: 18px 10px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .app-header h2 {
+        color: #fff;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+
+    /* Form Wrapper */
+    .form-wrapper {
+        background: var(--surface);
+        padding: 32px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: var(--shadow-soft);
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* Card */
     .card {
-        padding: 22px;
+        background: #fff;
+        padding: 26px 32px;
+        margin-bottom: 26px;
+        border-radius: var(--card-radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        transition: var(--transition);
     }
+
+    .card:hover {
+        box-shadow: var(--shadow-hover);
+    }
+
+    /* Section Titles */
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Grid */
     .grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: var(--gap);
     }
-}
 
-/* Fade Animation */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: var(--gap);
+    }
 
-.table-wrapper {
-    background: #ffffff;
-    padding: 12px;
-    border-radius: 8px;
-}
+    /* Labels */
+    label {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--subtext);
+        margin-bottom: 6px;
+    }
 
-.action-table {
-    border-collapse: collapse;
-    width: 100%;
-}
+    /* Inputs */
+    input, select, textarea {
+        padding: 12px 14px;
+        font-size: 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fff;
+        transition: var(--transition);
+    }
 
-.action-table th {
-    text-align: left;
-    font-weight: 600;
-    color: #555;
-    padding: 10px 8px;
-    background: #f6f8fb;
-}
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0,120,255,0.20);
+        outline: none;
+    }
 
-.action-table td {
-    padding: 10px 8px;
-    vertical-align: middle;
-}
+    /* Buttons */
+    button, .btn-submit {
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+    }
 
-.action-type {
-    font-weight: 600;
-    color: #333;
-    white-space: nowrap;
-}
+    .btn-submit {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(0,120,255,0.25);
+    }
 
-.action-table tr:not(:last-child) td {
-    padding-bottom: 14px;
-}
+    .btn-submit:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
 
-.action-table input:read-only {
-    color: #333;
-}
+    /* Add Row Btn */
+    .btn-add-row {
+        background: #1e3a8a;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
 
-.action-table input:focus {
-    outline: none;
-    background: #eef4ff;
-}
-.action-table input {
-    width: 100%;
-    min-height: 38px; 
-    line-height: 38px;      
-    padding: 0 10px;
-    border: none;
-    background: #f9fafc;
-    border-radius: 6px;
-    box-sizing: border-box;
-}
-    </style>
+    .btn-add-row:hover {
+        background: #1e3a8a;
+    }
+
+    /* ---------------- Inline Label + Input ---------------- */
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 14px;
+    }
+
+    .form-group label {
+        width: var(--label-w);
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    /* Make inputs fill the remaining space */
+    .form-group input,
+    .form-group select {
+        flex: 1;
+        width: 100%;
+    }
+
+    /* ---------------- Larger Textarea ---------------- */
+    .form-group textarea {
+        flex: 1;
+        width: 100%;
+        min-height: 80px;        /* larger textarea */
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    /* Override for sections where you used &nbsp label */
+    .form-group label[style*="&nbsp"] {
+        width: var(--label-w);
+    }
+
+    /* WHY Rows */
+    .why-box {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .why-item {
+        display: flex;
+    }
+
+    .why-item input {
+        flex: 1;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 800px) {
+        .section-title {
+            font-size: 16px;
+        }
+        .card {
+            padding: 22px;
+        }
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Fade Animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .table-wrapper {
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .action-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .action-table th {
+        text-align: left;
+        font-weight: 600;
+        color: #555;
+        padding: 10px 8px;
+        background: #f6f8fb;
+    }
+
+    .action-table td {
+        padding: 10px 8px;
+        vertical-align: middle;
+    }
+
+    .action-type {
+        font-weight: 600;
+        color: #333;
+        white-space: nowrap;
+    }
+
+    .action-table tr:not(:last-child) td {
+        padding-bottom: 14px;
+    }
+
+    .action-table input:read-only {
+        color: #333;
+    }
+
+    .action-table input:focus {
+        outline: none;
+        background: #eef4ff;
+    }
+    .action-table input {
+        width: 100%;
+        min-height: 38px; 
+        line-height: 38px;      
+        padding: 0 10px;
+        border: none;
+        background: #f9fafc;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+</style>
 
 <div class="app-container">
     <header class="app-header" >
@@ -362,6 +360,7 @@ button, .btn-submit {
                         <th>Who</th>
                         <th>Target Date</th>
                         <th>Completion Date</th>
+                        <th>Attachment</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -382,6 +381,23 @@ button, .btn-submit {
                         <td>
                             <input type="date" id="immediateCompletionDate" readonly
                                 value="${(ncReportHeader.immediateCompletionDate?string('yyyy-MM-dd'))!}" />
+                        </td>
+                        <td>
+                        <#if (doc?has_content)>
+                            <#list doc as data>
+                            <#if (data.type=="imm")>
+                            <h4>${data.fileName}</h4>
+                                <button class="btn btn-doc"
+                                        onclick="downloadPdf('${data.fileBase64?js_string}', '${data.fileName}',event)">
+                                        ${data.fileName}
+                                </button>
+                            </#if>  
+                            </#list>
+                        </#if> 
+                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+                            <input id="immediateUpload" type="file" />
+                            <button id="immediateuploadButton">Upload</button>
+                         </#if>
                         </td>
                     </tr>
                 </tbody>
@@ -414,11 +430,10 @@ button, .btn-submit {
                         <th>Who</th>
                         <th>Target Date</th>
                         <th>Completion Date</th>
+                        <th>Attachments</th>
                     </tr>
                 </thead>
                 <tbody>
-
-                    <!-- Corrective Action -->
                     <tr>
                         <td class="action-type">Corrective Action</td>
                         <td>
@@ -437,6 +452,25 @@ button, .btn-submit {
                             <input type="date" id="correctiveCompletionDate" readonly
                                 value="${(ncReportHeader.correctiveCompletionDate?string('yyyy-MM-dd'))!}" />
                         </td>
+                        <td>
+                        <#if (doc?has_content)>
+                            <#list doc as data>
+                            <#if (data.type=="cor")>
+                            <h4>${data.fileName}</h4>
+                                <button class="btn btn-doc"
+                                        onclick="downloadPdf('${data.fileBase64?js_string}', '${data.fileName}',event)">
+                                        ${data.fileName}
+                                </button>
+                            </#if>  
+                            </#list>
+                        </#if> 
+                        </td>
+                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+                         <td>
+                            <input id="correctiveUpload" type="file" />
+                            <button id="correctiveuploadButton">Upload</button>
+                        </td>
+                         </#if>
                     </tr>
 
                     <!-- Preventive Action -->
@@ -458,6 +492,25 @@ button, .btn-submit {
                             <input type="date" id="preventiveCompletionDate" readonly
                                 value="${(ncReportHeader.preventiveCompletionDate?string('yyyy-MM-dd'))!}" />
                         </td>
+                        <td>
+                            <#if (doc?has_content)>
+                            <#list doc as data>
+                            <#if (data.type=="pre")>
+                            <h4>${data.fileName}</h4>
+                                <button class="btn btn-doc"
+                                        onclick="downloadPdf('${data.fileBase64?js_string}', '${data.fileName}',event)">
+                                        ${data.fileName}
+                                </button>
+                            </#if>  
+                            </#list>
+                        </#if> 
+                        </td>
+                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+                         <td>
+                            <input id="preventiveUpload" type="file" />
+                            <button id="preventiveuploadButton">Upload</button>
+                        </td>
+                         </#if>
                     </tr>
 
                     <!-- Horizontal Deployment -->
@@ -479,6 +532,25 @@ button, .btn-submit {
                             <input type="date" id="horizontalCompletionDate" readonly
                                 value="${(ncReportHeader.horizontalCompletionDate?string('yyyy-MM-dd'))!}" />
                         </td>
+                        <td>
+                            <#if (doc?has_content)>
+                            <#list doc as data>
+                            <#if (data.type=="hor")>
+                            <h4>${data.fileName}</h4>
+                                <button class="btn btn-doc"
+                                        onclick="downloadPdf('${data.fileBase64?js_string}', '${data.fileName}',event)">
+                                        ${data.fileName}
+                                </button>
+                            </#if>  
+                            </#list>
+                        </#if> 
+                        </td>
+                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
+                            <td>
+                                <input id="horizontalUpload" type="file" />
+                                <button id="horizontaluploadButton">Upload</button>
+                            </td>
+                         </#if>
                     </tr>
 
                 </tbody>
@@ -491,26 +563,34 @@ button, .btn-submit {
     <div class="form-group"><textarea id="verification" readonly>${ncReportHeader.verification!}</textarea></div>
         </section>
 
-      <#if approval?has_content>
+<#if approval?has_content>
     <section class="card">
- <form id="actionForm"
-      method="post"
-      action="ViewAuditNcReport">
-  <input type="hidden" name="flowId" value="${approval.genId}" />  
-  <input type="hidden" name="recNo" value="${ncReportHeader.recNo}" />
-  <input type="hidden" name="auditNcReport" value="done" />
-  <input type="hidden" name="printDoc" value="done" />
-  <input type="hidden" name="ncReportId" value="${ncReportHeader.ncReportId}" />
-  <input type="hidden" name="approved" id="approvedFlag" />
-
-    <div class="section-title">Approval Section</div>
-  <div class="grid">
-    <div class="form-group">
-      <label>Remarks</label>
-      <input type="text" name="remarks" required />
-    </div> 
-  </div>
-</form>
+        <form id="actionForm"
+            method="post"
+            action="ViewAuditNcReport">
+        <input type="hidden" name="flowId" value="${approval.genId}" />  
+        <input type="hidden" name="recNo" value="${ncReportHeader.recNo}" />
+        <input type="hidden" name="auditNcReport" value="done" />
+        <input type="hidden" name="printDoc" value="done" />
+        <input type="hidden" name="ncReportId" value="${ncReportHeader.ncReportId}" />
+        <input type="hidden" name="approved" id="approvedFlag" />
+<div class="grid">
+            <div class="section-title">Approval Section</div>
+            <div class="form-group">
+        <label for="preparer">Send This Document To</label>
+        <select id="sendToApprover">
+            <#list userLoginList as login>
+            <option value="${login.userLoginId}">${login.partyId}</option>
+            </#list>
+        </select>
+    </div>
+        
+            <div class="form-group">
+            <label>Remarks</label>
+            <input type="text" name="remarks" required />
+            </div> 
+        </div>
+        </form>
 
       <button type="button" id="approveBtn">Approve</button>
 
@@ -518,13 +598,6 @@ button, .btn-submit {
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
-
-      <#if documentFlow?has_content>
-        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
-            <input type="text" readonly
-                value="${(documentFlow.remarksContent)!}" />  
-        </#if>                    
-      </#if>
             <button type="button" class="btn-submit" id="saveBtn" style="display:none;">Update Report</button>
             <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                 <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
@@ -536,7 +609,25 @@ button, .btn-submit {
 </div>
 
 <script>
-
+function downloadPdf(base64Data, fileName,event) {
+    if (event) event.preventDefault();
+    if (!base64Data || base64Data === "null") {
+        alert("PDF not available!");
+        return;
+    }
+    const byteCharacters = atob(base64Data);
+    const byteNumbers = new Array(byteCharacters.length);
+    for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: "application/pdf" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
     document.getElementById("approveBtn")?.addEventListener("click", function () {
             document.getElementById("approvedFlag").value = "Approve";
             console.log("work here")
@@ -612,17 +703,33 @@ function setEditableMode(enable) {
 }
 
 /* EDIT BUTTON */
-document.getElementById("editBtn").addEventListener("click", function () {
-    setEditableMode(true);
-    this.style.display = "none";
-    document.getElementById("saveBtn").style.display = "inline-block";
-    document.getElementById("version").style.display = "inline-block";
-});
+
+function sendUploadData(form){
+    const payload = JSON.stringify({ documentDetails: form });
+        // AJAX POST
+        console.log(form)
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/AuditReport/control/uploadDocAudit", true); 
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    console.log("Success:", xhr.responseText);
+                    alert("NC Report submitted successfully.");
+                   
+                } else {
+                    console.error("Error:", xhr.status, xhr.statusText);
+                    alert("Failed to submit NC report.");
+                }
+            }
+        };
+        xhr.send(payload);
+}
 
 
-    document.getElementById("saveBtn").addEventListener("click", function (e) {
+document.getElementById("saveBtn").addEventListener("click", function (e) {
     e.preventDefault();
-debugger;
+    debugger;
     // Collect simple input fields
     const formData = {
         ncReportId: document.querySelector(".ncReportId").value.trim(),
@@ -690,7 +797,7 @@ debugger;
 
     // ---- XHR REQUEST SECTION ---- //
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/AuditReport/control/createAuditNC", true); 
+    xhr.open("POST", "/AuditReport/control/updateAuditNC", true); 
     xhr.setRequestHeader("Content-Type", "application/json");
 
     xhr.onreadystatechange = function () {
@@ -706,5 +813,138 @@ debugger;
     };
 
     xhr.send(payload);
+});
+function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const base64String = e.target.result.split(",")[1];
+            resolve({
+                name: file.name,
+                doctype: file.type,
+                size: file.size,
+                base64: base64String
+            });
+        };
+        reader.onerror = () => reject("Failed to read file");
+        reader.readAsDataURL(file);
+    });
+}
+docId=document.getElementById("recNo").value
+butt=document.getElementById("immediateuploadButton");
+if(butt){
+
+
+document.getElementById("immediateuploadButton").addEventListener("click",  async function () {
+    const fileInput = document.getElementById("immediateUpload");
+    document.getElementById("immediateuploadButton").style.display="none";
+        if (!fileInput.files.length) {
+            alert("Please select a file first");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        try {
+            const base64Data = await readFileAsBase64(file);
+
+            const rowObj = {
+                    docId:docId,
+                    value: file.name,
+                    doctype:"imm",
+                    file: base64Data
+                     };
+        sendUploadData(rowObj)
+
+        } catch (error) {
+            console.error("File reading error:", error);
+        }
+})
+document.getElementById("correctiveuploadButton").addEventListener("click",  async function () {
+ const fileInput = document.getElementById("correctiveUpload");
+    corrBut=document.getElementById("correctiveuploadButton")
+    corrBut.style.display="none";
+        if (!fileInput.files.length) {
+            alert("Please select a file first");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        try {
+            const base64Data = await readFileAsBase64(file);
+
+            const rowObj = {
+                    docId:docId,
+                    value: file.name,
+                    doctype:"cor",
+                    file: base64Data
+                     };
+        sendUploadData(rowObj)
+
+        } catch (error) {
+            console.error("File reading error:", error);
+        }
+        
+})
+document.getElementById("preventiveuploadButton").addEventListener("click",  async function () {
+ const fileInput = document.getElementById("preventiveUpload");
+ immbutton=document.getElementById("immediateuploadButton")
+    immbutton.style.display="none";
+        if (!fileInput.files.length) {
+            alert("Please select a file first");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        try {
+            const base64Data = await readFileAsBase64(file);
+
+            const rowObj = {
+                    docId:docId,
+                    value: file.name,
+                    doctype:"pre",
+                    file: base64Data
+                     };
+        sendUploadData(rowObj)
+
+        } catch (error) {
+            console.error("File reading error:", error);
+        }
+        
+})
+document.getElementById("horizontaluploadButton").addEventListener("click",  async function () {
+    const fileInput = document.getElementById("horizontalUpload");
+    horBut=document.getElementById("horizontaluploadButton")
+    horBut.style.display="none";
+        if (!fileInput.files.length) {
+            alert("Please select a file first");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        try {
+            const base64Data = await readFileAsBase64(file);
+
+            const rowObj = {
+                    docId:docId,
+                    value: file.name,
+                    file: base64Data,
+                    doctype:"hoz",
+                     };
+        sendUploadData(rowObj)
+
+        } catch (error) {
+            console.error("File reading error:", error);
+        }
+        
+})}
+document.getElementById("editBtn").addEventListener("click", function () {
+    setEditableMode(true);
+    this.style.display = "none";
+    document.getElementById("saveBtn").style.display = "inline-block";
+    document.getElementById("version").style.display = "inline-block";
 });
 </script>

@@ -619,6 +619,7 @@ button, .btn-submit {
             alert("Rec No is required");
             return;
         }
+        
 
         console.log("FormData to send:", formData);
 

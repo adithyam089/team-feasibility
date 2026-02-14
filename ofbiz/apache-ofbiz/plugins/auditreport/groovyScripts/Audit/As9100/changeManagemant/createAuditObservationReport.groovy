@@ -6,7 +6,6 @@ import java.text.SimpleDateFormat
 
 /**
  * Save Internal Audit Observation Form
- * Equivalent to saveCmAudit() logic
  */
 def userLogin = context.userLogin
 context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
