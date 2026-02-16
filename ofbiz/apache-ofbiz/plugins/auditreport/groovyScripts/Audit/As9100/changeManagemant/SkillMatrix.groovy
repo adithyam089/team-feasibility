@@ -30,7 +30,7 @@ import org.apache.ofbiz.entity.condition.*
     logInfo("It is working here" + approval)
     context.skillDocId=skillDocId
     context.approval=approval
- if (parameters.skillDocId && parameters.auditSkillDoc) {
+ if (parameters.skillDocId && parameters.hrSkillMatrix) {
         logInfo("It is working here" + parameters.skillDocId)
         def fematitle = from("SkillMatricHeader").where("skillDocId", parameters.skillDocId).queryOne()
         
@@ -43,7 +43,7 @@ import org.apache.ofbiz.entity.condition.*
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
                 fematitle.statusId="Document Approved By MR"
-                fematitle.approveBy=userLogin.userLoginId
+                fematitle.approvedBy=userLogin.userLoginId
                 fematitle.store()
                 }
         }
@@ -55,7 +55,7 @@ import org.apache.ofbiz.entity.condition.*
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
                 fematitle.statusId="Rejected"
-                fematitle.approveBy=userLogin.userLoginId
+                fematitle.approvedBy=userLogin.userLoginId
                 fematitle.store()
                 }
         }
@@ -133,6 +133,7 @@ def createSkillMatrix() {
 
     def skillMatrixList = parameters.skillMatrixList
     def headers = skillMatrixList.header
+    logInfo("Data" + skillMatrixList)
 
     def skillDocId = delegator.getNextSeqId("SkillMatricHeader")
     def sendToApprover = null
@@ -152,6 +153,7 @@ def createSkillMatrix() {
             addtionalDetail      : "",
             additionalPreviewer  : "",
             everyQuarter         : header.assement,
+            statusId             : "Send Approval to MR",
         ])
     sendToApprover = header.sendToApprover
     delegator.create(headerGV)

@@ -751,6 +751,7 @@ const header = {
         const templateId = document.getElementById("templateId").innerText.trim();
         const assement = document.getElementById("assement").value.trim();
         const rows = document.querySelectorAll("#skillTable tbody tr");
+        const sendToApprover = document.getElementById("sendToApprover").value.trim();
         const skillTitles = getSkillTitles();
 
         if (department == "") {
@@ -769,7 +770,8 @@ const header = {
             prepareview,
             approve,
             prepare,
-            assement
+            assement,
+            sendToApprover
         };
 
         const employees = [];
