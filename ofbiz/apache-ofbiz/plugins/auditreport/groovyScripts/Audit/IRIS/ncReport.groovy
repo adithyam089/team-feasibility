@@ -27,6 +27,8 @@ import java.text.SimpleDateFormat
     logInfo("It is working here" + approval)
     context.ncReportId=ncReportId
     context.approval=approval
+     
+
  if (parameters.ncReportId && parameters.auditNcReport) {
         logInfo("It is working here" + parameters.ncReportId)
         def fematitle = from("InternalAuditNCReport").where("ncReportId", parameters.ncReportId).queryOne()
@@ -54,6 +56,20 @@ import java.text.SimpleDateFormat
                 fematitle.statusId="Rejected"
                 fematitle.approveBy=userLogin.userLoginId
                 fematitle.store()
+                if(!parameters.senderApprover){
+                    
+                } else {
+
+                    logInfo("inside approval")
+                    Map<String,Object> newApproval =[
+                        genId : delegator.getNextSeqId("DocumentApprovel"),
+                        docType:"NC",
+                        docId:parameters.docId,
+                        statusId     : "Rejected",
+                        partyId:parameters.senderApprover,
+                    ]
+                    delegator.create("DocumentApprovel",newApproval)
+                }
                 }
         }
         
@@ -82,12 +98,13 @@ import java.text.SimpleDateFormat
                 context.approvalList=approvalList
         
         }     
-
-        if(parameters.recNo){
+logInfo("It is recNo" + parameters.recNo)
+logInfo("It is recNo" + parameters.noteNo)
+if(parameters.recNo && parameters.noteNo){
     logInfo("It is recNo" + parameters.recNo)
     docId=parameters.recNo
     auditObservation=from("InternalAuditObservationHeader").where('docId',docId).queryFirst()
-    auditData=from('InternalAuditObservation').where('docId',docId).queryList()
+    auditData=from('InternalAuditObservation').where('noteId',parameters.noteNo).queryFirst()
     context.auditObservation=auditObservation
     context.auditData=auditData
 }   
@@ -199,58 +216,71 @@ def createAuditNC() {
 
 def updateAuditNC() {
 
+    logInfo("Updating Audit NC Report ...")
+
     def payload = parameters.ncReport
-    logInfo("Payload received: ${payload}")
+
+    // If accidentally wrapped in list, unwrap it
+    if (payload instanceof java.util.List) {
+        payload = payload[0]
+    }
+
     if (!payload) {
         logError("No payload received for Audit NC Report")
         return error("No data received")
     }
 
-    Map<String, Object> data = payload
-    List<Map<String, Object>> whyAnalysis = payload.whyAnalysis
+    Map<String, Object> data = payload as Map<String, Object>
+    List<Map<String, Object>> whyAnalysis = data.whyAnalysis ?: []
+
+    logInfo("Payload received: ${data}")
 
     // ---------------- UPDATE HEADER ----------------
-    runService("updateNcReport", [
-        ncReportId            : data.ncReportId,
-        recNo                 : data.recNo,
-        recDate               : data.recDate?: null,
-        shift                 : data.shift,
+    def result = dispatcher.runSync("updateNcReport", [
+        ncReportId              : data.ncReportId,
+        recNo                   : data.recNo,
+        recDate                 : data.recDate ?: null,
+        shift                   : data.shift,
 
-        process               : data.process,
-        department            : data.department,
-        clause                : data.clause,
-        auditor               : data.auditor,
-        auditee               : data.auditee,
-        criticality           : data.criticality,
-        section               : data.section,
+        process                 : data.process,
+        department              : data.department,
+        clause                  : data.clause,
+        auditor                 : data.auditor,
+        auditee                 : data.auditee,
+        criticality             : data.criticality,
+        section                 : data.section,
 
-        auditFinding          : data.auditFinding,
+        auditFinding            : data.auditFinding,
 
-        immediateAction       : data.immediateAction,
-        immediateWho          : data.immediateWho,
-        immediateTargetDate       : data.immediateTarget?: null,
-        immediateCompletionDate   : data.immediateCompletion?: null,
+        immediateAction         : data.immediate?.action,
+        immediateWho            : data.immediate?.who,
+        immediateTargetDate     : data.immediate?.targetDate ?: null,
+        immediateCompletionDate : data.immediate?.completionDate ?: null,
 
-        correctiveAction      : data.correctiveAction,
-        correctiveWho         : data.correctiveWho,
-        correctiveTargetDate      : data.correctiveTarget?: null,
-        correctiveCompletionDate  : data.correctiveCompletion?: null,
+        correctiveAction        : data.corrective?.action,
+        correctiveWho           : data.corrective?.who,
+        correctiveTargetDate    : data.corrective?.targetDate ?: null,
+        correctiveCompletionDate: data.corrective?.completionDate ?: null,
 
-        preventiveAction      : data.preventiveAction,
-        preventiveWho         : data.preventiveWho,
-        preventiveTargetDate      : data.preventiveTarget?: null,
-        preventiveCompletionDate  : data.preventiveCompletion?: null,
+        preventiveAction        : data.preventive?.action,
+        preventiveWho           : data.preventive?.who,
+        preventiveTargetDate    : data.preventive?.targetDate ?: null,
+        preventiveCompletionDate: data.preventive?.completionDate ?: null,
 
-        horizontal            : data.horizontal,
-        horizontalWho         : data.horizontalWho,
-        horizontalTargetDate      : data.horizontalTarget?: null,
-        horizontalCompletionDate  : data.horizontalCompletion?: null,
+        horizontalAction        : data.horizontal?.action,
+        horizontalWho           : data.horizontal?.who,
+        horizontalTargetDate    : data.horizontal?.targetDate ?: null,
+        horizontalCompletionDate: data.horizontal?.completionDate ?: null,
 
-        verification          : data.verification,
-        userLogin             : userLogin
+        verification            : data.verification,
+        userLogin               : userLogin
     ])
 
-    // -------- LOAD EXISTING NOTES --------
+    if (result.responseMessage == "error") {
+        return error(result.errorMessage)
+    }
+
+    // ---------------- LOAD EXISTING WHY ROWS ----------------
     def existingWhy = from("InternalAuditNCWhy")
             .where("ncReportId", data.ncReportId)
             .queryList()
@@ -258,37 +288,54 @@ def updateAuditNC() {
     def existingWhyIds = existingWhy*.whyId as Set
     def sentWhyIds = whyAnalysis*.whyId.findAll { it } as Set
 
-    // -------- DELETE REMOVED ROWS --------
+    // ---------------- DELETE REMOVED ROWS ----------------
     def toDelete = existingWhyIds - sentWhyIds
     toDelete.each { whyId ->
         delegator.removeByAnd("InternalAuditNCWhy", [whyId: whyId])
     }
 
-    // -------- UPDATE OR CREATE ROWS --------
-def index = 1
-whyAnalysis.each { r ->
-    if (r.whyId) {
-        runService("updateNcAuditWhy", [
-            whyId      : r.whyId,
-            ncReportId : r.ncReportId,
-            whyLevel   : index,
-            whyText    : r.whyText,
-            userLogin  : userLogin
-        ])
-    } else {
-        runService("createInternalAuditNote", [
-            whyId      : delegator.getNextSeqId("InternalAuditNCWhy"),
-            ncReportId : r.ncReportId,
-            whyLevel   : index,
-            whyText    : r.whyText,
-            userLogin  : userLogin
-        ])
+    // ---------------- UPDATE OR CREATE WHY ROWS ----------------
+    int index = 1
+
+    whyAnalysis.each { r ->
+
+        if (r.whyId) {
+
+            def updateWhy = dispatcher.runSync("updateNcAuditWhy", [
+                whyId      : r.whyId,
+                ncReportId : data.ncReportId,
+                whyLevel   : index,
+                whyText    : r.whyText,
+                userLogin  : userLogin
+            ])
+
+            if (updateWhy.responseMessage == "error") {
+                return error(updateWhy.errorMessage)
+            }
+
+        } else {
+
+            def createWhy = dispatcher.runSync("createNcAuditWhy", [
+                whyId      : delegator.getNextSeqId("InternalAuditNCWhy"),
+                ncReportId : data.ncReportId,
+                whyLevel   : index,
+                whyText    : r.whyText,
+                userLogin  : userLogin
+            ])
+
+            if (createWhy.responseMessage == "error") {
+                return error(createWhy.errorMessage)
+            }
+        }
+
+        index++
     }
-    index++
+
+    logInfo("Audit NC Report updated successfully: ${data.ncReportId}")
+
+    return success("Audit NC Report updated successfully.")
 }
 
-    return "success"
-}
 
 if (parameters.approver == 'update') {
 
@@ -346,7 +393,7 @@ if (parameters.recNo || parameters.recDate ||
     // FETCH FROM InternalAuditNCReport
     def query = from("InternalAuditNCReport")
 
-    if (condition != null) query = query.where(condition)
+    if (condition != null) query = query.where(condition).orderBy("-createdStamp")
 
     def list = query.queryList()
     context.internalAuditNcList = list
@@ -354,7 +401,7 @@ if (parameters.recNo || parameters.recDate ||
     logInfo("Internal Audit NC Search Result: " + list)
 } else {
         // If no filters → show all
-        def list = from("InternalAuditNCReport").queryList()
+        def list = from("InternalAuditNCReport").orderBy("-createdStamp").queryList()
         context.internalAuditNcList = list
         logInfo("No filters → showing all Internal Audit NC records"+ list)
     }
@@ -380,7 +427,22 @@ if (parameters.recNo && parameters.printDoc) {
         logError("No Internal Audit Header found for recNo=${parameters.recNo}")
         return
     }
+    def docList = from("ConfigAuditDoc")
+                    .where("docId", header.recNo)
+                    .queryList()
 
+            def docs = []
+
+            docList.each { d ->
+                byte[] bytes =d.fileData
+                docs << [
+                    docId      : d.docId,
+                    type:d.docType,
+                    fileName   : d.fileName,
+                    fileBase64 : Base64.encoder.encodeToString(bytes)
+                ]
+            }
+    context.doc=docs
     context.ncReportHeader = header
 
   

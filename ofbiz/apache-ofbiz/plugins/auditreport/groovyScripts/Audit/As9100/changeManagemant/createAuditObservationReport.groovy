@@ -6,26 +6,50 @@ import java.text.SimpleDateFormat
 
 /**
  * Save Internal Audit Observation Form
- * Equivalent to saveCmAudit() logic
  */
- def userLogin = context.userLogin
- if (parameters.docId && parameters.observation) {
-        logInfo("It is working here" + parameters.docId)
-        def fematitle = from("InternalAuditObservationHeader").where("docId", parameters.docId).queryOne()
+def userLogin = context.userLogin
+context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+if (parameters.docId && parameters.observation) {
+    logInfo("It is working here" + parameters.docId)
+    def fematitle = from("InternalAuditObservationHeader").where("docId",parameters.docId).queryOne()
         
-        if(parameters.approved == "ti"){
-                logInfo("It is working capprove condition" + parameters.flowId)
-                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
-                if(documentFlow){
-                documentFlow.shiftStatusId="Document Approved By MR"
-                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
-                documentFlow.remarksContent=parameters.remarks
-                documentFlow.store()
-                fematitle.statusId="Document Approved By MR"
-                fematitle.approveBy="MR"
-                fematitle.store()
-                }
+    if(parameters.approved == "ti"){
+        logInfo("It is working capprove condition" + parameters.flowId)
+        documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+        if(documentFlow){
+            logInfo("inside here approval")
+            documentFlow.shiftStatusId="Document Reviewed By MR"
+            documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent=parameters.remarks
+            documentFlow.store()
+            if(parameters.acknowldge){
+                fematitle.approveBy=parameters.acknowldge
+                fematitle.statusId="Document Acknowledged"
+            }
+            if(parameters.review){
+                fematitle.reviewBy=parameters.review
+                fematitle.statusId="Document Reviewed"
+            }
+            fematitle.statusId="Document Approved By MR"
+            fematitle.store()
+            if(!parameters.senderApprover){
+                
+            } else {
+
+                logInfo("inside approval")
+                Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docType:"obs",
+                    docId:parameters.docId,
+                    statusId     : "Send to"+ parameters.senderApprover,
+                    partyId:parameters.senderApprover,
+                ]
+                delegator.create("DocumentApprovel",newApproval)
+            }
+
         }
+        
+    }
         if(parameters.approved == "re"){
                 documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
                 if(documentFlow){
@@ -33,36 +57,34 @@ import java.text.SimpleDateFormat
                 documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
-                fematitle.statusId="Rejected"
+                if(parameters.acknowldge){
+                    fematitle.approveBy=parameters.acknowldge
+                    fematitle.statusId="Document Acknowledged Reject"
+                }
+                if(parameters.review){
+                    fematitle.reviewBy=parameters.review
+                    fematitle.statusId="Document Reviewed Reject"
+                }
                 fematitle.store()
                 }
+                if(parameters.senderApprover){
+                Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docType:"obs",
+                    docId:parameters.docId,
+                    statusId     : "Send to"+ parameters.senderApprover,
+                    partyId:parameters.senderApprover,
+                ]
+                delegator.create("DocumentApprovel",newApproval)
+            }
         }
-        
-        logInfo("It is working here" + parameters.docId)
-        shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
-
-        statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-        approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approval)
         remarksCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
         ], EntityOperator.AND)
         context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
-                context.approval=approval
-        approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
-        logInfo("It is working here" + parameters.docId)
-                context.approvalList=approvalList
-        
-        }
+}
 def createAuditObservation() {
 
     logInfo("Saving Internal Audit Observation ...")
@@ -136,6 +158,7 @@ def createAuditObservation() {
     return "success"
 }
 
+
 def updateInternalAudit() {
     logInfo("=== Updating Internal Audit Report ===")
 
@@ -200,6 +223,76 @@ def updateInternalAudit() {
     return "success"
 }
 
+
+
+
+if (parameters.docId && parameters.printDoc) {
+
+    logInfo("Loading Internal Audit for PRINT — docId: ${parameters.docId}")
+
+    def header = from("InternalAuditObservationHeader")
+            .where("docId", parameters.docId)
+            .queryOne()
+
+    if (!header) {
+        logError("No Internal Audit Header found for docId=${parameters.docId}")
+        return
+    }
+
+    context.auditHeader = header
+
+  
+    def detailRaw = from("InternalAuditObservation")
+            .where("docId", header.docId)
+            .queryList()
+
+    context.auditRows = detailRaw
+
+    logInfo("Loaded Observation Rows for PRINT: ${detailRaw}")
+}
+
+
+
+if (parameters.docId && parameters.create) {
+
+    logInfo("Loading Internal Audit for EDIT — docId: ${parameters.docId}")
+
+    def header = from("InternalAuditObservationHeader")
+            .where("docId", parameters.docId)
+            .queryOne()
+
+    context.auditHeader = header
+
+    def detailRaw = from("InternalAuditObservation")
+            .where("docId", header.docId)
+            .queryList()
+
+    context.auditRows = detailRaw
+
+    logInfo("Loaded Data for EDIT Mode: ${detailRaw}")
+}
+
+//approval list condition.
+
+docId = parameters.docId
+def delegator = delegator
+
+def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        ], EntityOperator.OR)
+def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("partyId", EntityOperator.NOT_EQUAL, null),
+        shiftCond
+        ], EntityOperator.AND)
+approval=from('DocumentApprovel').where(statusCond).queryFirst()
+context.docId=docId
+context.approval=approval
+
+//search logic
+
 if (parameters.approver == 'update') {
 
     if (parameters.docId || parameters.auditNo ||
@@ -250,7 +343,7 @@ if (parameters.approver == 'update') {
         def condition = conditions ? EntityCondition.makeCondition(conditions, EntityOperator.AND) : null
         def query = from("InternalAuditObservationHeader")
 
-        if (condition != null) query = query.where(condition)
+        if (condition != null) query = query.where(condition).orderBy("-createdStamp")
 
         def list = query.queryList()
         context.internalAuditList = list
@@ -259,72 +352,9 @@ if (parameters.approver == 'update') {
 
     } else {
         // If no filters → show all
-        def list = from("InternalAuditObservationHeader").queryList()
+        def list = from("InternalAuditObservationHeader").orderBy("-createdStamp").queryList()
         context.internalAuditList = list
         logInfo("No filters → showing all Internal Audit records"+ list)
     }
 }
-
-
-if (parameters.docId && parameters.printDoc) {
-
-    logInfo("Loading Internal Audit for PRINT — docId: ${parameters.docId}")
-
-    def header = from("InternalAuditObservationHeader")
-            .where("docId", parameters.docId)
-            .queryOne()
-
-    if (!header) {
-        logError("No Internal Audit Header found for docId=${parameters.docId}")
-        return
-    }
-
-    context.auditHeader = header
-
-  
-    def detailRaw = from("InternalAuditObservation")
-            .where("docId", header.docId)
-            .queryList()
-
-    context.auditRows = detailRaw
-
-    logInfo("Loaded Observation Rows for PRINT: ${detailRaw}")
-}
-
-
-
-if (parameters.docId && parameters.create) {
-
-    logInfo("Loading Internal Audit for EDIT — docId: ${parameters.docId}")
-
-    def header = from("InternalAuditObservationHeader")
-            .where("docId", parameters.docId)
-            .queryOne()
-
-    context.auditHeader = header
-
-    def detailRaw = from("InternalAuditObservation")
-            .where("docId", header.docId)
-            .queryList()
-
-    context.auditRows = detailRaw
-
-    logInfo("Loaded Data for EDIT Mode: ${detailRaw}")
-}
-docId = parameters.docId
-        def delegator = delegator
-
-        def shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
-        def statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-        approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approval)
-        context.docId=docId
-        context.approval=approval
 

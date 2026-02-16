@@ -314,7 +314,7 @@ button, .btn-submit {
 
             <div class="form-group">
                 <label for="clause">Non-Conformity <br/>Clause No</label>
-                <input id="clause" type="text" name="clause" id="clause" value="${clause!}" />
+                <input id="clause" type="text" name="clause" id="clause" <#if auditData?has_content>value="${auditData.clause!}"</#if> />
             </div>
             <div class="form-group">
                 <label for="auditor">Auditor</label>
@@ -356,12 +356,8 @@ button, .btn-submit {
                         rows="10"
                         style="width:100%;">
                 
-                <#list auditData as row>
-                Clause       : ${row.clause!}
-                Observation  : ${row.observation!}
-                Category     : ${row.category!}
-                /
-                </#list>
+                Observation  : ${auditData.observation!""}
+                Category     : ${auditData.category!""}
                 </textarea>
                 <#else>
                     <textarea name="audit_finding" id="audit_finding">${audit_finding!}</textarea>
@@ -435,7 +431,7 @@ button, .btn-submit {
         </section>
 
         <section class="card">
-        <div class="section-title">Corrective Action</div>
+        <div class="section-title">Action</div>
         <div class="table-wrapper">
             <table class="action-table" width="100%">
                 <thead>
@@ -623,6 +619,7 @@ button, .btn-submit {
             alert("Rec No is required");
             return;
         }
+        
 
         console.log("FormData to send:", formData);
 

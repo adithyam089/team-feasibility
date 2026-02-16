@@ -360,3 +360,18 @@ def complaintsTrend = calcTrendByTarget(customerComplaints, kpi_target.customerC
 
     return "success"
 
+
+
+def uploadDoumnents() {
+    documentDetails=parameters.documentDetails
+    if (documentDetails?.file?.base64) {
+        byte[] fileBytes = Base64.decoder.decode(documentDetails.file.base64)
+        delegator.create("ConfigAuditDoc", [
+            docId    :documentDetails.docId,
+            genId    :  delegator.getNextSeqId("ConfigAuditDoc"),
+            docType:    documentDetails.doctype,
+            fileName : documentDetails.file.name,
+            fileData : fileBytes
+        ])
+    }
+}

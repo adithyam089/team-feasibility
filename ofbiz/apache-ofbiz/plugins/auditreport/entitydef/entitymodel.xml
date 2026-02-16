@@ -905,6 +905,8 @@
         title="CM Audit Table Data">
         <field name="docId" type="id" />
         <field name="genId" type="id" />
+        <field name="docType" type="id-long" />
+        <field name="docUploadType" type="id-long" />
         <field name="fileName" type="long-varchar" />
         <field name="fileData" type="byte-array" />
         <prim-key field="docId" />
@@ -1113,6 +1115,16 @@
         <field name="roleType" type="url"/>
         <field name="userLogin" type="url"/>
         <field name="dateOfUserChange" type="url"/>
+        <prim-key field="genId" />
+    </entity>
+
+    <entity entity-name="UploadDocument" package-name="org.apache.ofbiz.AuditReport"
+        title="Audit Management Upload Documents">
+        <field name="docId" type="id" />
+        <field name="genId" type="id" />
+        <field name="docType" type="name" />
+        <field name="fileName" type="long-varchar" />
+        <field name="fileData" type="byte-array" />
         <prim-key field="genId" />
     </entity>
 </entitymodel>

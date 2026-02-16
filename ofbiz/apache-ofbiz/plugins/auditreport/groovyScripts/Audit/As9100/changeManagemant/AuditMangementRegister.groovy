@@ -32,7 +32,7 @@ def createAuditSchedule(){
         } else{
             newEntityHeader.preparedBy=userLogin.userLoginId
         }
-        newEntityHeader.statusId ="Send Approval to MR"
+        newEntityHeader.statusId ="Send Acknowledgement to Auditor"
         newEntityHeader.scheduleDate =  auditScheduleDatas.document[0].date
         newEntityHeader.iqaNo =  auditScheduleDatas.document[0].iqa
         newEntityHeader.addtionalDetail = auditScheduleDatas.document[0].management
@@ -42,7 +42,7 @@ def createAuditSchedule(){
             genId : delegator.getNextSeqId("DocumentApprovel"),
             docType:"schedule",
             docId:docId,
-            statusId     : "Send Approval to MR",
+            statusId     : "Send Acknowledgement to Auditor",
             partyId:auditScheduleDatas.document[0].senderApprover,
         ]
         delegator.create("DocumentApprovel",newApproval)

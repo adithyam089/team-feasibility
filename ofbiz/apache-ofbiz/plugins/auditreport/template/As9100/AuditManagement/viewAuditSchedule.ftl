@@ -193,7 +193,6 @@ td .cell-editable:focus {
         <div class="grid">
           <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId!""}"></div>
           <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo!""}"></div> 
-          <div class="form-group"><label>Status</label><input type="text" id="date" value="${auditSchedule.statusId!""}"></div>          
           <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate!""}"></div>          
         </div>
       </section>
@@ -247,10 +246,12 @@ td .cell-editable:focus {
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
-        <div class="form-group full"><label>Acknowledgement</label><textarea rows="2" id="acknowledge">${auditSchedule.addtionalDetail!""}</textarea></div>
-         <div class="form-group full"><label>Management Representative</label><input type="text" id="management"  value="${auditSchedule.additionalPreviewer!""}"></div>
+        <div class="form-group full"><label></label><textarea rows="2" id="acknowledge" style="display:none">${auditSchedule.addtionalDetail!""}</textarea></div>
+         <div class="form-group full"><label></label><input type="text" id="management" style="display:none" value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          <#if auditSchedule.approveBy?has_content>
+            <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          </#if>
           <#if remark?has_content>
             <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
           </#if>           
@@ -270,6 +271,10 @@ td .cell-editable:focus {
         <div class="form-group">
         <label>Remarks</label>
         <input type="text" name="remarks" required />
+        </div> 
+         <div class="form-group">
+        <label>Acknowledged by</label>
+        <input type="text" name="acknowldge" required />
         </div> 
     </div>
     </form>

@@ -835,7 +835,12 @@ under the License.
             <response name="success" type="view" value="skillMatrixReport"/>
             <response name="error" type="view" value="skillMatrixReport"/>
     </request-map>
-
+    <request-map uri="uploadDocAudit">
+            <security https="true" auth="true"/>
+            <event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/getMRMMonthlyData.groovy" invoke="uploadDoumnents"/>
+            <response name="success" type="view" value="CreateCmAuditSheet"/>
+            <response name="error" type="view" value="CreateCmAuditSheet"/>
+    </request-map>
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
     <request-map uri="config"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
