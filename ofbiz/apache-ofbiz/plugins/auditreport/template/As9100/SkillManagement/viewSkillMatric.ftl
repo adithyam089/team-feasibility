@@ -350,6 +350,7 @@ td input{
                 <option value="Half Yearly" <#if (header.everyQuarter!'') == 'Half Yearly'>selected</#if>>Half Yearly</option>
             </select>
         </div>
+        <div style="margin-top:1rem;">Status: <input type="text" id="stausId" value="${header.statusId!''}"/></div>
       </div>
   </header>
     <div style="display:flex; gap:24px; margin:20px 0;">
@@ -464,7 +465,29 @@ td input{
       <div>Preview By:<input id="previewer" value="${header.reviewedBy!''}"/></div>
       <div>Approved By:<input id="approver" value="${header.approvedBy!''}"/></div>
     </footer>
-    
+
+      <#if approval?has_content>
+        <section class="card">
+            <form id="actionForm" method="post" action="viewSkillMatrix">
+              <input type="hidden" name="flowId" value="${approval.genId}" />  
+              <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+              <input type="hidden" name="hrSkillMatrix" value="done" />
+              <input type="hidden" name="approved" id="approvedFlag" />
+
+              <div class="section-title">Approval Section</div>
+              <div class="grid">
+              <div class="form-group">
+                <label>Remarks</label>
+                <input type="text" name="remarks" required />
+              </div> 
+              </div>
+              </form>
+
+                <button type="button" id="approveBtn">Approve</button>
+
+        </section>
+      </#if>
+
     <div style="display:flex; gap:10px;">
         <button id="FinalUpdateBtn" style="background-color:#0c2d7c; color:white; border-radius:4px; font-size:1.2rem;">
            Update
@@ -477,6 +500,13 @@ td input{
 </div>
 
 <script>
+
+    document.getElementById("approveBtn")?.addEventListener("click", function () {
+            document.getElementById("approvedFlag").value = "Approve";
+            console.log("work here")
+            document.getElementById("actionForm").submit();
+        });
+
 function updateTrainingColor(sel) {
     const colors = {
         "0": {bg: "", text: ""},
