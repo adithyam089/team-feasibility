@@ -16,7 +16,8 @@ import java.text.SimpleDateFormat
 
     def shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, ""),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Rejected"),
         ], EntityOperator.OR)
     def statusCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),

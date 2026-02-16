@@ -394,10 +394,8 @@
                             </#if>  
                             </#list>
                         </#if> 
-                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                             <input id="immediateUpload" type="file" />
                             <button id="immediateuploadButton">Upload</button>
-                         </#if>
                         </td>
                     </tr>
                 </tbody>
@@ -465,12 +463,10 @@
                             </#list>
                         </#if> 
                         </td>
-                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                          <td>
                             <input id="correctiveUpload" type="file" />
                             <button id="correctiveuploadButton">Upload</button>
                         </td>
-                         </#if>
                     </tr>
 
                     <!-- Preventive Action -->
@@ -505,12 +501,10 @@
                             </#list>
                         </#if> 
                         </td>
-                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                          <td>
                             <input id="preventiveUpload" type="file" />
                             <button id="preventiveuploadButton">Upload</button>
                         </td>
-                         </#if>
                     </tr>
 
                     <!-- Horizontal Deployment -->
@@ -545,12 +539,10 @@
                             </#list>
                         </#if> 
                         </td>
-                        <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                             <td>
                                 <input id="horizontalUpload" type="file" />
                                 <button id="horizontaluploadButton">Upload</button>
                             </td>
-                         </#if>
                     </tr>
 
                 </tbody>
@@ -599,9 +591,7 @@
        </section>
 </#if>
             <button type="button" class="btn-submit" id="saveBtn" style="display:none;">Update Report</button>
-            <#if (ncReportHeader.statusId?has_content) && (ncReportHeader.statusId=="Rejected")>
                 <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
-            </#if>
              <a href="<@ofbizUrl>printAuditNcReport?printDoc=done&recNo=${ncReportHeader.recNo}</@ofbizUrl>" class="btn-submit">
                 Print Report
             </a> 
