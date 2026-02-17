@@ -377,141 +377,83 @@ under the License.
     font-size: 1.2rem;
     color: #0c2d7c;
   }
-  .flow-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-}
-
-.flow-item {
-  display: flex;
-  justify-content: center;
-}
-
-.flow-circle {
-  width: 200px;
-  height: 200px;
-
-  border: 3px solid #000;
-  border-radius: 12px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
-
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-
-  background: #ffffff;
-}
+  
 /* ===== FLOW CONTAINER ===== */
 
-.flow-container {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 15px;
-  background: #f7f9fc;
-  border-radius: 8px;
-  border: 1px solid #dce3ef;
-}
+    .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem 0;
+  }
 
+  .flow-item {
+      display: flex;
+      align-items: center;
+  }
 
-/* ===== EACH STEP ===== */
+  .flow-circle {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #000;
+      border-radius: 5%;
+      display: flex;
+      padding:10px;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      background: #fff;
+  }
 
-.flow-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+  .flow-line {
+      width: 120px;
+      height: 3px;
+      background: #000;
+      position: relative;
+      margin: 0 10px;
+  }
 
-
-/* ===== CIRCLE DESIGN ===== */
-
-.flow-circle {
-  min-width: 180px;
-  padding: 10px 12px;
-  background: white;
-  border: 2px solid #2b3a8f;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-  font-size: 13px;
-}
-
-
-/* ===== CONNECTING LINE ===== */
-
-.flow-line {
-  display: flex;
-  align-items: center;
-  margin: 0 5px;
-}
-
-.flow-line:after {
-  content: "";
-  width: 40px;
-  height: 2px;
-  background: #2b3a8f;
-  display: block;
-  margin-left: 5px;
-}
-
-.flow-text {
-  font-size: 12px;
-  color: #2b3a8f;
-  font-weight: bold;
-}
-
-
-/* ===== STATUS TAGS ===== */
-
-.status {
-  display: inline-block;
-  margin-top: 5px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.status.approved {
-  background: #d4f5d4;
-  color: #0b6e0b;
-  border: 1px solid #0b6e0b;
-}
-
-.status.pending {
-  background: #fff3cd;
-  color: #8a6d1a;
-  border: 1px solid #8a6d1a;
-}
+  .flow-text {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      padding: 0 6px;
+  }
 
 
 /* ===== REMARKS BOX ===== */
 
-.remarks-box {
-  margin-top: 8px;
-  padding: 6px;
-  background: #f1f4fa;
-  border-radius: 6px;
-  text-align: left;
-  border: 1px solid #cdd6ea;
-}
+  .remarks-box {
+    margin-top: 8px
+    width: 220px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #f1f3f8;
+    border-left: 4px solid #0c2d7c;
+    font-size: 1.2rem;
+  }
 
-.remarks-text {
-  font-size: 12px;
-  color: #333;
-  margin-top: 4px;
-  white-space: pre-wrap;
-}
+  .remarks-text {
+    margin-top: 4px;
+    color: #333;
+  }
 
+  .flex{
+    flex-direction:column;
+  }
+  .top-title-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .top-title-container h1{
+        font-size:25px !important;
+    }
 
 /* ===== MOBILE ===== */
 
@@ -763,11 +705,11 @@ under the License.
 <#if approvalBox?has_content>
   <form id="actionForm"
           method="post"
-          action="viewriskManagement">
+          action="ViewChangeRegister">
       <input type="hidden" name="flowId" value="${approval.genId}" />  
       <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
       <input type="hidden" name="printdoc" value="done" />
-      <input type="hidden" name="approved" id="approvedFlag" />
+      <input type="hidden" name="approved" value="approvedFlag" />
       <input type="hidden" name="open" value="done" />
       <footer class="footer">
       <div>
@@ -801,7 +743,7 @@ under the License.
   <#if approval?has_content>
     <form id="actionForm"
           method="post"
-          action="viewriskManagement">
+          action="ViewChangeRegister">
       <input type="hidden" name="flowId" value="${approval.genId}" />  
       <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
       <input type="hidden" name="printdoc" value="done" />
@@ -849,7 +791,7 @@ under the License.
   <#if closedRequest?has_content>
  <form id="actionForm"
       method="post"
-      action="viewriskManagement">
+      action="ViewChangeRegister">
   <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
   <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
   <input type="hidden" name="printdoc" value="done" />
