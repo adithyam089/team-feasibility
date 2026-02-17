@@ -23,13 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
     let actRow ="<td ></td>";
     months.forEach(m => {
         console.log(m)
-    let planInput = document.querySelector(`input[id="${m}_plan"]`);
-    let actualInput = document.querySelector(`input[id="${m}_actual"]`);
-
+    let planInput = document.getElementById(`${m}_plan`);
+    let actualInput = document.querySelector(`${m}_actual`);
+        console.log(planInput)
     let planValue = planInput ? planInput.value : "";
         console.log(planInput)
         console.log(actualInput)
-    planRow += `<td><input type="date" value="${planValue}"/></td>`;
+    planRow += `<td><input type="month" value="${planValue}"/></td>`;
 });
 
     planRow += "</td>";

@@ -13,6 +13,7 @@ import java.sql.Timestamp
 import java.util.List
 import java.sql.Time
 import java.text.SimpleDateFormat
+import java.sql.Date
 
 
 
@@ -122,30 +123,39 @@ def createAuditPlan() {
     delegator.create("DocumentApprovel",newApproval)
     logInfo("department" + inputJson.departments)
     inputJson.departments.each { dept ->
-    def departmentId = delegator.getNextSeqId("InternalAuditDepartment")
+    departmentId = delegator.getNextSeqId("InternalAuditDepartment")
+    tested=departmentId
     GenericValue deptGV = delegator.makeValue("InternalAuditDepartment")
     deptGV.departmentId = departmentId
     deptGV.docId = docId
     deptGV.departmentName = dept.department
     delegator.create(deptGV)
     logInfo("tetsing here" )
+    plannedDate = null
     dept.months.each { monthData ->
         logInfo("inside here" )
+        if(monthData.planned){
+             plannedDate = Date.valueOf( monthData.planned + "-01")
+        } 
+        if(plannedDate == null){
+            plannedDate=null
+        }
         def plannedTs = monthData.planned
         logInfo("tetsing here" )
         Calendar cal = Calendar.getInstance()
       
         if (plannedTs) {
-            logInfo("tetsing here"   )
+
+            logInfo("tetsing here insode the module"   )
+            logInfo("date"  +tested)
             GenericValue planGV = delegator.makeValue("InternalAuditPlan")
             planGV.planId = delegator.getNextSeqId("InternalAuditPlan")
-            planGV.departmentId = departmentId
+            planGV.departmentId = tested
             logInfo("tetsing here" )
             planGV.planYear = monthData.plannedYear
-            logInfo("tetsing here" + cal.get(Calendar.MONTH) )
             planGV.planMonth = monthData.month
             logInfo("tetsing here" )
-            planGV.plannedDate = plannedTs
+            planGV.planDate = plannedTs
             delegator.create(planGV)
         }
     }
@@ -181,26 +191,19 @@ def updateInternalAuditPlan() {
         logInfo("tetsing here" )
         Calendar cal = Calendar.getInstance()
         if (plannedTs) {
-            logInfo("tetsing here"   )
-            GenericValue planGV = from("InternalAuditPlan").where(["planId":monthData.planId,"departmentId":deptGV.departmentId]).queryFirst()
-            planGV.planYear = monthData.plannedYear
-            planGV.planMonth = monthData.plannedmonthNo
-            planGV.plannedDate = plannedTs
-            planGV.store()
-        
         if (actualTs) {
             planId= monthData.planId
             actualPl=from('InternalAuditActual').where('actualId',planId).queryFirst()
             if(actualPl){
                 actualPl.departmentId = deptGV.departmentId
-                actualPl.actualDate = actualTs
+                actualPl.actualDated = actualTs
                 logInfo("Test Data" + actualPl)
                 actualGV.store()
             } else {
                 GenericValue actualGV = delegator.makeValue("InternalAuditActual")
                 actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
                 actualGV.departmentId = deptGV.departmentId
-                actualGV.actualDate = actualTs
+                actualGV.actualDated = actualTs
                 logInfo("Test Data" + actualGV)
                 delegator.create(actualGV)
             }
