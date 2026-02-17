@@ -89,7 +89,7 @@
                                         <#if dept.planned?? && (dept.planned?size > i)>
                                             <fo:inline font-weight="bold">P </fo:inline>
                                             <fo:inline>
-                                                ${(dept.planned[i].plannedDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                                                ${(dept.planned[i].plannedDate)!""}
                                             </fo:inline>
                                         </#if>
                                     </fo:block>
@@ -105,7 +105,7 @@
                                         <#if dept.actual?? && (dept.actual?size > i)>
                                             <fo:inline font-weight="bold">A </fo:inline>
                                             <fo:inline>
-                                                ${(dept.actual[i].actualDate?date("yyyy-MM-dd")?string("dd-MM-yy"))!""}
+                                                ${(dept.actual[i].actualDate)!""}
                                             </fo:inline>
                                         </#if>
                                     </fo:block>

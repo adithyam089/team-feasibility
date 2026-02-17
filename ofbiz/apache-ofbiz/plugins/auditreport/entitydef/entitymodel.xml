@@ -754,6 +754,7 @@
         <field name="departmentId" type="id" />
         <field name="planYear" type="numeric" />
         <field name="planMonth" type="numeric" />
+        <field name="planDate" type="id" />
         <field name="plannedDate" type="date" />
         <prim-key field="planId" />
         <relation type="one" fk-name="IP_PLAN" rel-entity-name="InternalAuditDepartment">
@@ -765,6 +766,7 @@
         title="Actual Internal Audit">
         <field name="actualId" type="id" />
         <field name="departmentId" type="id" />
+        <field name="actualDated" type="id" />
         <field name="actualDate" type="date" />
         <prim-key field="actualId" />
         <relation type="one" fk-name="IA_ACTUAL" rel-entity-name="InternalAuditDepartment">

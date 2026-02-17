@@ -341,8 +341,8 @@ td .cell-editable:focus {
             <#list dept.planned as test>
                 <td>
                 <input <#if test?has_content>value="${test.planId!" "}"</#if> style="display:none"/>
-                   <input type="date"
-                   class="table-input"
+                   <input type="month"
+                   class="table-input" readonly
                    name="planned_${dept_index}"
                    <#if test?has_content>value="${test.plannedDate!" "}"</#if>>
                 </td>
@@ -354,11 +354,12 @@ td .cell-editable:focus {
     <#list dept.planned as plan>
         <#assign actual = dept.actual[plan_index]!>
         <td>
-            <input type="date"
+            <input type="month"
                    class="table-input"
                    name="actual_${dept_index}"
                    <#if !plan.plannedDate?has_content>disabled</#if>
                    <#if actual.actualDate?has_content>
+                   
                        value="${actual.actualDate}"
                    </#if>>
         </td>

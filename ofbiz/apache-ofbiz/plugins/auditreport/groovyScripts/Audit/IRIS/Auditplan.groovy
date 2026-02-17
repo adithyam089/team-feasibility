@@ -152,8 +152,8 @@ if (parameters.docId && parameters.printdoc) {
                         year        : planGV.planYear,
                         month       : planGV.planMonth,
                         planId      :   planGV.planId,
-                        plannedDate : planGV.plannedDate?.toString()?.substring(0,10)
-                ]
+                        plannedDate : planGV.planDate
+                ]       
 
                 if (!monthList.contains(planGV.planMonth)) {
                 logInfo("Department Data (Normalized): ${planGV.planMonth}")
@@ -175,14 +175,13 @@ if (parameters.docId && parameters.printdoc) {
         )
 
         actualList?.each { actualGV ->
-                if (actualGV.actualDate) {
+                if (actualGV.actualDated) {
                 Calendar cal = Calendar.getInstance()
-                cal.setTime(actualGV.actualDate)
 
                 deptMap.actual << [
                         month      : cal.get(Calendar.MONTH) + 1,
                         actualId     :actualGV.actualId,
-                        actualDate : actualGV.actualDate.toString().substring(0,10)
+                        actualDate : actualGV.actualDated
                 ]
                 }
         }
