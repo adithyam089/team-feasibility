@@ -48,20 +48,20 @@
                 <fo:table-header>
                     <fo:table-row>
                         <fo:table-cell number-rows-spanned="2" border="1pt solid black">
-                            <fo:block text-align="center" font-weight="bold">S.NO</fo:block>
+                            <fo:block text-align="center" padding="10pt" font-weight="bold">S.NO</fo:block>
                         </fo:table-cell>
                         <fo:table-cell number-rows-spanned="2" border="1pt solid black">
-                            <fo:block text-align="center" font-weight="bold">Department</fo:block>
+                            <fo:block text-align="center" padding="5pt" font-weight="bold">Department</fo:block>
                         </fo:table-cell>
                         <fo:table-cell number-columns-spanned="12" border="1pt solid black">
-                            <fo:block text-align="center" font-weight="bold">
+                            <fo:block text-align="center" padding="5pt" font-weight="bold">
                                 YEAR - ${year}
                             </fo:block>
                         </fo:table-cell>
                     </fo:table-row>
 
                     <fo:table-row >
-                        <#list ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] as m>
+                        <#list months as m>
                             <fo:table-cell border="1pt solid black">
                                 <fo:block text-align="center" font-weight="bold">${m}</fo:block>
                             </fo:table-cell>
