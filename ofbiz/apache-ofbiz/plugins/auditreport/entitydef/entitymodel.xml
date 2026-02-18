@@ -765,6 +765,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Actual Internal Audit">
         <field name="actualId" type="id" />
+        <field name="planId" type="id" />
         <field name="departmentId" type="id" />
         <field name="actualDated" type="id" />
         <field name="actualDate" type="date" />

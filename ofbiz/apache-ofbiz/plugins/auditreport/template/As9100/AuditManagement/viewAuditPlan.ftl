@@ -542,7 +542,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         for (let m = 0; m < 12; m++) {
     const plannedCellIndex = m + 2; // skip S.NO (0) + Department (1)
-    const actualCellIndex  = m + 1; // skip "Actual Date" label in first column of actual row
+    const actualCellIndex  = m ; // skip "Actual Date" label in first column of actual row
 
     const plannedCell = planRow.cells[plannedCellIndex];
     const actualCell  = actualRow.cells[actualCellIndex];
@@ -570,16 +570,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const actualdate = new Date(actualInput.value);
         actualmonthNo = actualdate.getMonth() + 1;
     }
-
-    months.push({
-        planId: planIdInput?.value || "",
-        monthIndex: m,
-        plannedYear:plannedYear,
-        planned: plannedInput?.value || "",
-        plannedmonthNo: plannedmonthNo,
-        actual: actualInput?.value || "",
-        actualmonthNo: actualmonthNo
-    });
+    if(planIdInput?.value){
+        months.push({
+            planId: planIdInput?.value || "",
+            monthIndex: m,
+            plannedYear:plannedYear,
+            planned: plannedInput?.value || "",
+            plannedmonthNo: plannedmonthNo,
+            actual: actualInput?.value || "",
+            actualmonthNo: actualmonthNo
+        });
+    }
 }
 
 result.departments.push({

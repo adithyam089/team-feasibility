@@ -176,39 +176,40 @@ def updateInternalAuditPlan() {
     }
 
     department = from("InternalAuditDepartment").where("docId", docId).queryList()    
-    /* =========================
-     * 3️⃣ INSERT NEW DEPARTMENTS, PLANS, ACTUALS
-     * ========================= */
+
     inputJson.departments.each { dept ->
     
     deptGV = from("InternalAuditDepartment").where(["docId":docId,"departmentName":dept.department]).queryFirst()
     
     logInfo("tetsing here" )
+    logInfo("monthe" + dept.months)
     dept.months.each { monthData ->
-        logInfo("inside here" )
-        def plannedTs = monthData.planned
         def actualTs = monthData.actual
-        logInfo("tetsing here" )
-        Calendar cal = Calendar.getInstance()
-        if (plannedTs) {
         if (actualTs) {
             planId= monthData.planId
-            actualPl=from('InternalAuditActual').where('actualId',planId).queryFirst()
+            if(planId){
+                planPl=from('InternalAuditPlan').where('planId',planId).queryFirst()
+            if(planPl){
+                actualPl=from('InternalAuditActual').where('planId',planId).queryFirst()
+                logInfo("actual " + actualPl)
+                logInfo("Month data" + monthData)
             if(actualPl){
+                logInfo("Existing Date" + monthData)
                 actualPl.departmentId = deptGV.departmentId
                 actualPl.actualDated = actualTs
                 logInfo("Test Data" + actualPl)
-                actualGV.store()
+                actualPl.store()
             } else {
+                logInfo("new created" + monthData)
                 GenericValue actualGV = delegator.makeValue("InternalAuditActual")
                 actualGV.actualId = delegator.getNextSeqId("InternalAuditActual")
                 actualGV.departmentId = deptGV.departmentId
+                actualGV.planId = planId
                 actualGV.actualDated = actualTs
-                logInfo("Test Data" + actualGV)
                 delegator.create(actualGV)
             }
-            
-        }
+            }
+            }
         }
     }
     }
