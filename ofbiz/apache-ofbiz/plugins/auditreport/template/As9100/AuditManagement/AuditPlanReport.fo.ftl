@@ -137,12 +137,12 @@
         <fo:table-row>
             <fo:table-cell>
                 <fo:block>Prepared By</fo:block>
-                <fo:block margin-top="18pt">admin</fo:block>
+                <fo:block margin-top="18pt"></fo:block>
             </fo:table-cell>
 
             <fo:table-cell text-align="right">
                 <fo:block>Approved By</fo:block>
-                <fo:block margin-top="18pt">MR</fo:block>
+                <fo:block margin-top="18pt"></fo:block>
             </fo:table-cell>
         </fo:table-row>
     </fo:table-body>
