@@ -26,89 +26,152 @@ import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.minilang.SimpleMapProcessor
 import org.apache.ofbiz.service.GenericServiceException
 import org.apache.ofbiz.service.ServiceUtil
-
 def createLead() {
+
     String leadContactPartyId
     String partyGroupPartyId
-    // Check if Person or PartyGroup name is supplied
+    String seriesPrefix = ""
+
+    // --------------------------------------------------
+    // 1. Validate Input
+    // --------------------------------------------------
     if ((!parameters.firstName || !parameters.lastName) && !parameters.groupName) {
-        return error(UtilProperties.getMessage("MarketingUiLabels", "SfaFirstNameLastNameAndCompanyNameMissingError", locale))
+        return error(UtilProperties.getMessage(
+                "MarketingUiLabels",
+                "SfaFirstNameLastNameAndCompanyNameMissingError",
+                locale))
     }
-    run service: "ensurePartyRole", with: [partyId: userLogin.partyId, roleTypeId: "OWNER"]
-    // PartyRole check end
-    parameters.roleTypeId = "LEAD"
 
-    Map serviceResult = run service: "createPersonRoleAndContactMechs", with: parameters
-    if (ServiceUtil.isError(serviceResult)) {
-        return serviceResult
-    }
-    leadContactPartyId = serviceResult.partyId
-    serviceResult = run service: "createPartyRelationship", with: [partyIdFrom: userLogin.partyId,
-                                                                   partyIdTo: leadContactPartyId,
-                                                                   roleTypeIdFrom: "OWNER",
-                                                                   roleTypeIdTo: "LEAD",
-                                                                   partyRelationshipTypeId: "LEAD_OWNER"]
-    if (ServiceUtil.isError(serviceResult)) {
-        return serviceResult
-    }
-    run service: "setPartyStatus", with: [partyId: leadContactPartyId,
-                                          statusId: "LEAD_ASSIGNED"]
+    // --------------------------------------------------
+    // 2. Ensure OWNER role
+    // --------------------------------------------------
+    run service: "ensurePartyRole", with: [
+            partyId: userLogin.partyId,
+            roleTypeId: "OWNER"
+    ]
 
-    // Now create PartyGroup corresponding to the companyName, if its not null and then set up
-    // relationship of Person and PartyGroup as Employee and title
+    // --------------------------------------------------
+    // 3. Fetch Series Prefix
+    // --------------------------------------------------
+    String seriesCommentParam = parameters.seriesComment
+
+    if (seriesCommentParam) {
+        List<GenericValue> numberSeriesList = delegator.findByAnd(
+                "NumberSeries",
+                [seriesComment: seriesCommentParam],
+                null,
+                false
+        )
+
+        if (numberSeriesList && !numberSeriesList.isEmpty()) {
+            GenericValue numberSeries = numberSeriesList.get(0)
+            seriesPrefix = numberSeries.getString("series") ?: ""
+        }
+    }
+
+    // --------------------------------------------------
+    // 4. Generate ID WITH SLASH
+    // --------------------------------------------------
+    String nextSeqId = delegator.getNextSeqId("Party")
+
+    String finalPartyId = seriesPrefix ?
+            seriesPrefix + nextSeqId :
+            nextSeqId
+
+    leadContactPartyId = finalPartyId
+
+    // --------------------------------------------------
+    // 5. Create Person (creates Party automatically)
+    // --------------------------------------------------
+    Map personResult = run service: "createPerson", with: [
+            partyId: leadContactPartyId,
+            firstName: parameters.firstName,
+            lastName: parameters.lastName,
+            suffix: parameters.suffix
+    ]
+    if (ServiceUtil.isError(personResult)) {
+        return personResult
+    }
+
+    // --------------------------------------------------
+    // 6. Create LEAD Role (IMPORTANT)
+    // --------------------------------------------------
+    Map roleResult = run service: "createPartyRole", with: [
+            partyId: leadContactPartyId,
+            roleTypeId: "LEAD"
+    ]
+    if (ServiceUtil.isError(roleResult)) {
+        return roleResult
+    }
+
+    // --------------------------------------------------
+    // 7. OWNER → LEAD Relationship
+    // --------------------------------------------------
+    Map relResult = run service: "createPartyRelationship", with: [
+            partyIdFrom: userLogin.partyId,
+            partyIdTo: leadContactPartyId,
+            roleTypeIdFrom: "OWNER",
+            roleTypeIdTo: "LEAD",
+            partyRelationshipTypeId: "LEAD_OWNER"
+    ]
+    if (ServiceUtil.isError(relResult)) {
+        return relResult
+    }
+
+    // --------------------------------------------------
+    // 8. Set Lead Status
+    // --------------------------------------------------
+    run service: "setPartyStatus", with: [
+            partyId: leadContactPartyId,
+            statusId: "LEAD_ASSIGNED"
+    ]
+
+    // --------------------------------------------------
+    // 9. Optional Company
+    // --------------------------------------------------
     if (parameters.groupName) {
-    parameters.partyTypeId = "PARTY_GROUP"
-    if (!leadContactPartyId) {
-        parameters.roleTypeId = "ACCOUNT_LEAD"
-        // In case we have any contact mech data then associate with party group
-        serviceResult = run service: "createPartyGroupRoleAndContactMechs", with: parameters
-        if (ServiceUtil.isError(serviceResult)) {
-            return serviceResult
+
+        Map groupResult = run service: "createPartyGroup", with: [
+                groupName: parameters.groupName
+        ]
+        if (ServiceUtil.isError(groupResult)) {
+            return groupResult
         }
-        partyGroupPartyId = serviceResult.partyId
-        run service: "setPartyStatus", with: [partyId: partyGroupPartyId,
-                                              statusId: "LEAD_ASSIGNED"]
-    } else {
-        serviceResult = run service: "createPartyGroup", with: resolvePartyProcessMap()
-        if (ServiceUtil.isError(serviceResult)) {
-            return serviceResult
-        }
-        partyGroupPartyId = serviceResult.partyId
-        serviceResult = run service: "createPartyRole", with: [partyId: partyGroupPartyId,
-                                                               roleTypeId: "ACCOUNT_LEAD"]
-        if (ServiceUtil.isError(serviceResult)) {
-            return serviceResult
-        }
-    }
-    }
-    if (leadContactPartyId && partyGroupPartyId) {
-        run service: "createPartyRelationship", with: [partyIdFrom: partyGroupPartyId,
-                                                       partyIdTo: leadContactPartyId,
-                                                       roleTypeIdFrom: "ACCOUNT_LEAD",
-                                                       roleTypeIdTo: "LEAD",
-                                                       positionTitle: parameters.title,
-                                                       partyRelationshipTypeId: "EMPLOYMENT"]
-    }
-    if (partyGroupPartyId) {
-    run service: "createPartyRelationship", with: [partyIdFrom: userLogin.partyId,
-                                                   partyIdTo: partyGroupPartyId,
-                                                   roleTypeIdFrom: "OWNER",
-                                                   roleTypeIdTo: "ACCOUNT_LEAD",
-                                                   partyRelationshipTypeId: "LEAD_OWNER"]
+
+        partyGroupPartyId = groupResult.partyId
+
+        run service: "createPartyRole", with: [
+                partyId: partyGroupPartyId,
+                roleTypeId: "ACCOUNT_LEAD"
+        ]
+
+        run service: "createPartyRelationship", with: [
+                partyIdFrom: partyGroupPartyId,
+                partyIdTo: leadContactPartyId,
+                roleTypeIdFrom: "ACCOUNT_LEAD",
+                roleTypeIdTo: "LEAD",
+                positionTitle: parameters.title,
+                partyRelationshipTypeId: "EMPLOYMENT"
+        ]
+
+        run service: "createPartyRelationship", with: [
+                partyIdFrom: userLogin.partyId,
+                partyIdTo: partyGroupPartyId,
+                roleTypeIdFrom: "OWNER",
+                roleTypeIdTo: "ACCOUNT_LEAD",
+                partyRelationshipTypeId: "LEAD_OWNER"
+        ]
     }
 
-    if (parameters.dataSourceId) {
-        serviceResult = run service: "createPartyDataSource", with: [partyId: leadContactPartyId,
-                                                                     dataSourceId: parameters.dataSourceId]
-        if (ServiceUtil.isError(serviceResult)) {
-            return serviceResult
-        }
-    }
+    // --------------------------------------------------
+    // 10. Success
+    // --------------------------------------------------
     Map result = success()
     result.partyId = leadContactPartyId
     result.partyGroupPartyId = partyGroupPartyId
-    result.roleTypeId = parameters.roleTypeId
-    result.successMessage = UtilProperties.getMessage("MarketingUiLabels", "SfaLeadCreatedSuccessfully", locale)
+    result.roleTypeId = "LEAD"
+    result.successMessage = "Lead Created Successfully"
+
     return result
 }
 

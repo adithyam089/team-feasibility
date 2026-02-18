@@ -1578,12 +1578,13 @@ under the License.
         <key-map field-name="contentId"/>
       </relation>
     </entity>
-     <entity entity-name="GSNote"
+    
+ <entity entity-name="GSNotes"
         package-name="org.apache.ofbiz.shipment.shipment"
         title="Goods Schedule Note"
         never-cache="true">
     <description>Represents a note for the goods schedule, including delivery dates and product information.</description>
-  <field name="genId" type="id-long" />
+  <field name="genId" type="id" length="80"/>
     <field name="orderId" type="id"/>
     <field name="orderItemSeqId" type="id"/>
     <field name="productId" type="id"/>
@@ -1593,7 +1594,7 @@ under the License.
     <field name="requirementId" type="id"/>
     <field name="requiredByDate" type="date-time"/>
     <field name="requirementStartDate" type="date-time"/> 
-    <field name="statusId" type="id" />        <!-- Manual entry dropdown -->
+    <field name="statusId" type="id" length="20"/>        <!-- Manual entry dropdown -->
 
     <prim-key field="genId"/>
 

@@ -7,7 +7,8 @@
     "RFQ": "Request For Quotation",
     "PO" : "Purchase Order",
     "SO" : "Sales Order",
-    "WO" : "Work Order"
+    "WO" : "Work Order",
+     "LEAD": "Lead"
 } />
 
 <#assign COMMENT_LABELS = {
@@ -16,7 +17,12 @@
     "MS"   : "MATERIAL STORES / CONSUMABLES",
     "ASSET": "IYAPPAN ENGG INDUSTRIES / ASSET",
     "MW"   : "MARKETING WANDFLUH",
-    "SUB"  : "SUBCONTRACT"
+    "SUB"  : "SUBCONTRACT",
+     "S": "SERVICING",
+    "R" : "REGULAR",
+    "N" : "NEW PRODUCT DEVELOPMENT",
+    "W"  : "MARKETING WANDFLUH",
+    "BUD" : "BUDGETORY"
 } />
 
 <h2>Create Number Series</h2>
@@ -43,6 +49,7 @@
                 <option value="PO">Purchase Order</option>
                 <option value="SO">Sales Order</option>
                 <option value="WO">Work Order</option>
+                <option value="LEAD">Lead</option>
             </select>
         </div>
 
@@ -58,12 +65,22 @@
 
         <!-- Comment -->
         <div class="field-row">
-            <label>Series Catergory</label>
+            <label>Series Comment</label>
             <select id="seriesComment" name="seriesComment" required>
-            <option value="">-- Select --</option>
-                <#list NoseriesList as data>
-                <option value="${data.genId}">${data.seriesComment}</option>
-                </#list>
+                <option value="">-- Select --</option>
+                 <!-- Normal Series Type Comments -->
+    <option value="RM" class="normal-comment">RAW MATERIAL(RM)</option>
+    <option value="BO" class="normal-comment">BroughtOut ITEMS(BO)</option>
+    <option value="MS" class="normal-comment">MATERIAL STORES / CONSUMABLES(MS)</option>
+    <option value="ASSET" class="normal-comment">IYAPPAN ENGG INDUSTRIES / ASSET</option>
+    <option value="SUB" class="normal-comment">SUBCONTRACT</option>
+
+    <!-- LEAD Type Comments -->
+    <option value="S" class="lead-comment">SERVICING(S)</option>
+    <option value="R" class="lead-comment">REGULAR(R)</option>
+    <option value="N" class="lead-comment">NEW PRODUCT DEVELOPMENT(N)</option>
+    <option value="W" class="lead-comment">MARKETING WANDFLUH(W)</option>
+    <option value="BUD" class="lead-comment">BUDGETORY(BUD)</option>
             </select>
         </div>
 
@@ -102,7 +119,7 @@
                 <td>${s.genId}</td>
 
                 <td>
-                    <span class="badged">
+                    <span class="badge">
                         ${SERIES_TYPE_LABELS[s.seriesType]!s.seriesType}
                     </span>
                 </td>
@@ -121,6 +138,10 @@
                         data-comment="${s.seriesComment!""}">
                         Edit
                     </button>
+                       <button class="delete-btn"
+        data-id="${s.genId}">
+        Delete
+    </button>
                 </td>
             </tr>
         </#list>
@@ -145,6 +166,12 @@
     --text:#243044;
     --muted:#7c8ca5;
     --radius:14px;
+}
+
+body {
+    font-family: Inter, Segoe UI, Roboto, Arial;
+    background: linear-gradient(180deg,#f7f9fe,#eef2f9);
+    color: var(--text);
 }
 
 h2 { font-size:26px; font-weight:700; }
@@ -224,7 +251,7 @@ tbody td {
     font-size:14px;
 }
 
-.badged {
+.badge {
     background: linear-gradient(135deg,#eef3ff,#dbe6ff);
     color:var(--primary-dark);
     padding:6px 12px;
@@ -245,6 +272,18 @@ tbody td {
     text-align:center;
     color:var(--muted);
     font-style:italic;
+}
+.delete-btn {
+    background: #ffe9e9;
+    color: #d83434;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.delete-btn:hover {
+    background: #ffd4d4;
 }
 
 </style>
@@ -279,6 +318,50 @@ cancelBtn.onclick = () => {
     form.action = "<@ofbizUrl>createNumberSeries</@ofbizUrl>";
     cancelBtn.style.display = "none";
 };
+document.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.onclick = () => {
+        const id = btn.dataset.id;
+
+        if (confirm("Are you sure you want to delete this Number Series?")) {
+            window.location.href =
+                "<@ofbizUrl>deleteNumberSeries</@ofbizUrl>?genId=" + id;
+        }
+    };
+});
+const seriesTypeSelect = document.getElementById("seriesType");
+const seriesCommentSelect = document.getElementById("seriesComment");
+
+function filterComments() {
+
+    const selectedType = seriesTypeSelect.value;
+
+    // Reset selection
+    seriesCommentSelect.value = "";
+
+    document.querySelectorAll("#seriesComment option").forEach(option => {
+
+        if (option.value === "") return; // Skip placeholder
+
+        if (selectedType === "LEAD") {
+            // Show only lead comments
+            option.style.display = option.classList.contains("lead-comment")
+                ? "block"
+                : "none";
+        } else {
+            // Show only normal comments
+            option.style.display = option.classList.contains("normal-comment")
+                ? "block"
+                : "none";
+        }
+    });
+}
+
+// Run when dropdown changes
+seriesTypeSelect.addEventListener("change", filterComments);
+
+// Run once on page load (important for edit mode)
+window.addEventListener("load", filterComments);
+
 </script>
 
 <!-- ================================================= -->

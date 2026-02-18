@@ -75,7 +75,7 @@ def getNextInvoiceId() {
     }
 
     // use invoiceIdTemp along with the invoiceIdPrefix to create the real ID
-    result.invoiceId = invoiceIdPrefix + invoiceIdTemp
+    result.invoiceId = "INV" + "/"+ invoiceIdTemp
     return result
 }
 

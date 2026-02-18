@@ -1845,10 +1845,12 @@ under the License.
         <implements service="permissionInterface"/>
         <attribute name="productId" mode="IN" type="String" optional="true"/>
     </service>
+
     <service name="createGoodsScheduleNote"
          engine="java"
          location="org.apache.ofbiz.shipment.shipment.GoodsScheduleNoteServices"
          invoke="createGoodsScheduleNote"
+         type="atomic"
          auth="true">
     <description>Create or Update Goods Schedule Note</description>
 
@@ -1879,6 +1881,7 @@ under the License.
          engine="java"
          location="org.apache.ofbiz.shipment.shipment.GoodsScheduleNoteServices"
          invoke="updateGoodsScheduleNote"
+         type="atomic"
          auth="true">
 
     <description>Update Goods Schedule Note</description>

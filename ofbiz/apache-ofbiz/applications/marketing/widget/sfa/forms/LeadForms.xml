@@ -72,6 +72,15 @@ under the License.
                 <entity-options entity-name="ContactList" key-field-name="contactListId"/>
             </drop-down>
         </field>
+           <field name="seriesComment" title="Series Category" required-field="true">
+    <drop-down allow-empty="false">
+        <option key="S" description="SERVICING(S)"/>
+        <option key="R" description="REGULAR(R)"/>
+        <option key="N" description="NEW PRODUCT DEVELOPMENT(N)"/>
+        <option key="W" description="MARKETING WANDFLUH (W)"/>
+        <option key="BUD" description="BUDGETORY (BUD)"/>
+    </drop-down>
+</field>
         <field name="submitButton" title="${uiLabelMap.CommonSave}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
 

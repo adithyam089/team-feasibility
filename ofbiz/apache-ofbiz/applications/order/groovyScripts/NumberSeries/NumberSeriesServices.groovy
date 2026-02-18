@@ -110,3 +110,52 @@ def updateNumberSeries() {
         return ServiceUtil.returnError("Error updating Number Series")
     }
 }
+
+def deleteNumberSeries() {
+
+    Debug.logInfo(">>> deleteNumberSeries context: ${context}", "NumberSeries")
+
+    def delegator = DelegatorFactory.getDelegator("default")
+
+    // -----------------------------
+    // Validation
+    // -----------------------------
+    if (UtilValidate.isEmpty(context.genId)) {
+        return ServiceUtil.returnError("Gen ID is mandatory for delete")
+    }
+
+    try {
+        // -----------------------------
+        // Fetch existing record
+        // -----------------------------
+        def numberSeries = delegator.findOne(
+                "NumberSeries",
+                [genId: context.genId],
+                false
+        )
+
+        if (!numberSeries) {
+            return ServiceUtil.returnError("Number Series not found for Gen ID: ${context.genId}")
+        }
+
+        // -----------------------------
+        // Delete record
+        // -----------------------------
+        numberSeries.remove()
+
+        Debug.logInfo(
+            ">>> NumberSeries deleted successfully genId=${context.genId}",
+            "NumberSeries"
+        )
+
+        return ServiceUtil.returnSuccess("Number Series deleted successfully")
+
+    } catch (Exception e) {
+        Debug.logError(
+            "Error deleting NumberSeries: ${e.getMessage()}",
+            "NumberSeries",
+            e
+        )
+        return ServiceUtil.returnError("Error deleting Number Series")
+    }
+}
