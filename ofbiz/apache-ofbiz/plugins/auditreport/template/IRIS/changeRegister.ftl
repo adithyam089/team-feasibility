@@ -932,7 +932,45 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   };
 
   data.push(rowDataHeader);
- console.log(data)
+  const payload =
+    JSON.stringify({ changeRegister: data });
+
+  document.getElementById("loadingOverlay").style.display = "flex";
+
+
+  // ===== AJAX SAVE =====
+  const xhr = new XMLHttpRequest();
+
+  xhr.open(
+    "POST",
+    "/AuditReport/control/createChangeRegister",
+    true
+  );
+
+  xhr.setRequestHeader(
+    "Content-Type",
+    "application/json"
+  );
+
+  xhr.onreadystatechange = function () {
+
+    if (xhr.readyState === 4) {
+
+      document.getElementById("loadingOverlay").style.display = "none";
+
+      document.getElementById("SaveBtn").style.display = "none";
+      document.getElementById("addRowBtn").style.display = "none";
+
+      if (xhr.status === 200) {
+        alert("Data Stored successfully.");
+      } else {
+        alert("Failed to submit data.");
+      }
+    }
+  };
+
+  xhr.send(payload);
+
 });
 
 });
