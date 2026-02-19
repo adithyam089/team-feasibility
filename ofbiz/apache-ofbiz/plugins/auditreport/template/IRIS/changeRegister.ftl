@@ -732,9 +732,7 @@ document.getElementById('editorModal').addEventListener('click', function (e) {
 });
 
 
-// ===================================================
-//                ADD ROW LOGIC
-// ===================================================
+
 
 document.getElementById("addRowBtn").addEventListener("click", function () {
 
@@ -839,9 +837,6 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
 });
 
 
-// ===================================================
-//                 SAVE LOGIC
-// ===================================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -868,13 +863,12 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
     const cells = row.querySelectorAll("td");
 
-    const rowConfrom = cells[2]?.innerText.trim() || "";
+    const rowConfrom = cells[1]?.innerText.trim() || "";
 
     if (!rowConfrom) return;
 
     const rowData = {};
 
-    // ===== COLUMN MAPPING =====
 
     rowData["changeDate"] =
       cells[1]?.querySelector("input")?.value || "";
@@ -911,7 +905,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     let statusVal = cells[11]?.innerText.trim();
 
     if (!statusVal || statusVal.length === 0) {
-      statusVal = "OPEN";        // ✅ DEFAULT VALUE
+      statusVal = "OPEN";      
     }
 
     rowData["status"] = statusVal;
@@ -919,8 +913,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     data.push(rowData);
   });
 
-
-  // ===== HEADER DATA =====
   const rowDataHeader = {
     saveDate: saveDate,
 
@@ -940,45 +932,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   };
 
   data.push(rowDataHeader);
-  const payload =
-    JSON.stringify({ changeRegister: data });
-
-  document.getElementById("loadingOverlay").style.display = "flex";
-
-
-  // ===== AJAX SAVE =====
-  const xhr = new XMLHttpRequest();
-
-  xhr.open(
-    "POST",
-    "/AuditReport/control/createChangeRegister",
-    true
-  );
-
-  xhr.setRequestHeader(
-    "Content-Type",
-    "application/json"
-  );
-
-  xhr.onreadystatechange = function () {
-
-    if (xhr.readyState === 4) {
-
-      document.getElementById("loadingOverlay").style.display = "none";
-
-      document.getElementById("SaveBtn").style.display = "none";
-      document.getElementById("addRowBtn").style.display = "none";
-
-      if (xhr.status === 200) {
-        alert("Data Stored successfully.");
-      } else {
-        alert("Failed to submit data.");
-      }
-    }
-  };
-
-  xhr.send(payload);
-
+ console.log(data)
 });
 
 });
