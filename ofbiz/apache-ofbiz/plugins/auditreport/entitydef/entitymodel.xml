@@ -912,6 +912,7 @@
         <field name="genId" type="id" />
         <field name="docType" type="id-long" />
         <field name="docUploadType" type="id-long" />
+        <field name="additionalDetail" type="id-long" />
         <field name="fileName" type="long-varchar" />
         <field name="fileData" type="byte-array" />
         <prim-key field="docId" />
