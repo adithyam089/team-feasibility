@@ -389,8 +389,8 @@ under the License.
         </field>
         <field name="custRequestDate" title="${uiLabelMap.OrderRequestDate}" required-field="true"><date-time type="timestamp"/></field>
         <field name="responseRequiredDate" required-field="true"><date-time type="timestamp" /></field>
-        <field name="fromPartyId" title="${uiLabelMap.OrderRequestingParty}"><hidden/>
-            <!-- <lookup target-form-name="LookupPartyName" default-value="${communicationEvent.partyIdFrom}"/> -->
+        <field name="fromPartyId" title="${uiLabelMap.OrderRequestingParty}">
+            <lookup target-form-name="LookupPartyName" default-value="${communicationEvent.partyIdFrom}"/>
         </field>
         <field name="fulfillContactMechId">
             <!-- <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/> -->

@@ -746,7 +746,6 @@
             <actions>
                 <set field="titleProperty" value="create Configuration Management Audit CheckList"/>  
                  <set field="tabButtonItem" value=""/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
@@ -1341,7 +1340,6 @@
             <actions>
                 <set field="titleProperty" value="INTERNAL AUDIT NC REPORTt"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"/>
             </actions>
             <widgets>
@@ -1404,7 +1402,6 @@
             <actions>
                 <set field="titleProperty" value="INTERNAL AUDIT NC SUMMARY"/>  
                  <set field="tabButtonItem" value="changeMangement"/>
-                <set field="layoutSettings.javaScripts[]" value="/AuditReport/static/turtle.js" global="true"/>
                 <script location="component://AuditReport/groovyScripts/Audit/IRIS/InternalAuditNCSummary.groovy"/>
             </actions>
             <widgets>
