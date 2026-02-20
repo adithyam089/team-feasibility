@@ -5010,4 +5010,119 @@ under the License.
             <key-map field-name="telecomCustomMethodId" rel-field-name="customMethodId"/>
         </relation>
     </entity>
+
+    
+    <entity entity-name="SupplierEvaluation"
+        package-name="org.apache.ofbiz.product.product"
+        title="Supplier Evaluation">
+
+    <field name="docNo" type="id"/>
+    <field name="revisionNo" type="description"/>
+    <field name="revisionDate" type="date"/>
+
+    <field name="companyNameAddress" type="description"/>
+<field name="outcome" type="description"/>
+    <field name="contactPerson1" type="name"/>
+    <field name="designation1" type="description"/>
+    <field name="mobile1" type="description"/>
+
+    <field name="contactPerson2" type="name"/>
+    <field name="designation2" type="description"/>
+    <field name="mobile2" type="description"/>
+
+    <field name="contactPerson3" type="name"/>
+    <field name="designation3" type="description"/>
+    <field name="mobile3" type="description"/>
+
+    <field name="nearestLandmark" type="description"/>
+    <field name="createdDate" type="date-time"/>
+
+    <prim-key field="docNo"/>
+
+</entity>
+<entity entity-name="SupplierEvaluationData"
+        package-name="org.apache.ofbiz.product.product"
+        title="Supplier Evaluation Additional Data">
+
+    <field name="supplierEvalDataId" type="id"/>
+    <field name="docNo" type="id"/>
+
+    <!-- General Information -->
+    <field name="organizationType" type="very-long"/>
+    <field name="organizationSize" type="description"/>
+    <field name="shiftsPerDay" type="numeric"/>
+    <field name="supplyPerformance" type="very-long"/>
+    <field name="defenceSupply" type="description"/>
+    <field name="godownMaterial" type="very-long"/>
+    <field name="typicalMaterial" type="very-long"/>
+
+    <field name="riskInvolved" type="description"/>
+    <field name="riskFinancial" type="description"/>
+    <field name="riskCapacity" type="description"/>
+    <field name="riskQuality" type="description"/>
+    <field name="riskDelivery" type="description"/>
+    <!-- Quality Section -->
+    <field name="certificationAchieved" type="description"/>
+
+    <field name="qualityPolicy" type="very-long"/>
+    <field name="millTc" type="very-long"/>
+    <field name="nablCertificate" type="very-long"/>
+    <field name="complaintAnalysis" type="very-long"/>
+    <field name="storageClean" type="very-long"/>
+    <field name="fifoFollowed" type="very-long"/>
+    <field name="calibrationSystem" type="very-long"/>
+<field name="scoreRating" type="description"/>
+<field name="selectionCriteria" type="description"/>
+<field name="supplierRiskCriteria" type="description"/>
+<field name="outcome" type="description"/>
+<field name="probability" type="description"/>
+
+    <!-- Signature -->
+    <field name="assessedBy" type="name"/>
+    <field name="headPurchase" type="name"/>
+
+    <prim-key field="supplierEvalDataId"/>
+
+    <relation type="one" fk-name="SUPP_EVAL_DATA_FK"
+              rel-entity-name="SupplierEvaluation">
+        <key-map field-name="docNo"/>
+    </relation>
+
+</entity>
+<entity entity-name="SupplierTrialOrderDetail"
+        package-name="org.example.supplier"
+        title="Supplier Trial Order Detail">
+
+    <field name="trialOrderDetailId" type="id"/>
+
+    <!-- EXISTING -->
+    <field name="docNo" type="id"/>
+
+    <!-- NEW FOREIGN KEY -->
+    <field name="supplierEvalDataId" type="id"/>
+
+    <field name="sequenceNum" type="numeric"/>
+
+    <field name="trialOrderDate" type="date"/>
+    <field name="trialDcNo" type="id"/>
+    <field name="trialRecQty" type="numeric"/>
+    <field name="trialAccQty" type="numeric"/>
+    <field name="trialRejQty" type="numeric"/>
+    <field name="trialRemarks" type="long-varchar"/>
+
+    <prim-key field="trialOrderDetailId"/>
+
+    <!-- EXISTING RELATION -->
+    <relation type="one" rel-entity-name="SupplierEvaluation">
+        <key-map field-name="docNo"/>
+    </relation>
+
+    <!--  NEW RELATION -->
+    <relation type="one" fk-name="SUPP_TRIAL_DATA_FK"
+              rel-entity-name="SupplierEvaluationData">
+        <key-map field-name="supplierEvalDataId"/>
+    </relation>
+
+</entity>
+
 </entitymodel>

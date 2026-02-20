@@ -941,4 +941,126 @@ under the License.
             </widgets>
         </section>
     </screen>
+    
+         <screen name="SupplierEvaluation">
+        <section>
+            <actions>
+
+            </actions>
+            <widgets>
+                <decorator-screen name="VendorManagementDecorator" location="${parameters.mainDecoratorLocation}">
+                
+                    <decorator-section name="body">
+                        <section>
+                            <widgets>
+                              
+                                          <platform-specific>
+                            <html>
+                    <html-template
+                        location="component://product/template/vendor/SupplierEvaluation.ftl"/>
+                </html>
+            </platform-specific>
+                                
+                            </widgets>
+                        </section>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
+<screen name="FindSupplierEvaluation">
+    <section>
+        <actions>
+            <set field="titleProperty" value="Find Supplier Evaluation"/>
+            
+        </actions>
+
+        <widgets>
+
+            <!-- Correct Decorator Reference -->
+            <decorator-screen name="VendorManagementDecorator"
+                              location="component://product/widget/catalog/CommonScreens.xml">
+
+                <decorator-section name="body">
+ <!-- CREATE BUTTON -->
+    <container style="button-bar">
+        <link target="SupplierEvaluation"
+              text="Create Supplier Evaluation"
+              style="smallSubmit"/>
+    </container>
+
+                    <section>
+                        <widgets>
+
+                            <decorator-screen name="FindScreenDecorator"
+                                              location="component://common/widget/CommonScreens.xml">
+
+                                <!-- SEARCH OPTIONS -->
+                                <decorator-section name="search-options">
+                                    <include-form
+                                            name="FindSupplierEvaluation"
+                                            location="component://product/widget/catalog/ImageManagementForms.xml"/>
+                                </decorator-section>
+
+                                <!-- SEARCH RESULTS -->
+                                <decorator-section name="search-results">
+                                    <include-grid
+                                            name="ListSupplierEvaluation"
+                                            location="component://product/widget/catalog/ImageManagementForms.xml"/>
+                                </decorator-section>
+
+                            </decorator-screen>
+
+                        </widgets>
+                    </section>
+
+                </decorator-section>
+
+            </decorator-screen>
+
+        </widgets>
+    </section>
+</screen>
+<screen name="ViewSupplierEvaluationScreen">
+    <section>
+        <actions>
+
+            <!-- Get docNo from URL -->
+            <set field="docNo" from-field="parameters.docNo"/>
+
+         <service service-name="getSupplierEvaluationDetail"
+         result-map="resultMap">
+    <field-map field-name="docNo" from-field="parameters.docNo"/>
+</service>
+
+<set field="supplierEvaluation"
+     from-field="resultMap.supplierEvaluation"/>
+
+<set field="supplierEvaluationData"
+     from-field="resultMap.supplierEvaluationData"/>
+
+<set field="trialOrderList"
+     from-field="resultMap.trialOrderList"/>
+
+
+        </actions>
+
+        <widgets>
+            <decorator-screen name="VendorManagementDecorator"
+                              location="${parameters.mainDecoratorLocation}">
+                <decorator-section name="body">
+
+                    <platform-specific>
+                        <html>
+                            <html-template
+                              location="component://product/template/vendor/ViewSupplierEvaluation.ftl"/>
+                        </html>
+                    </platform-specific>
+
+                </decorator-section>
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
+
 </screens>

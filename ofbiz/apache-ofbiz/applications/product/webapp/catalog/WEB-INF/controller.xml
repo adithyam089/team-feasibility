@@ -3093,9 +3093,64 @@ under the License.
         <response name="success" type="view" value="importScreen"/>
         
     </request-map>
-    <!-- end of request mappings -->
 
-    <!-- View Mappings -->
+    
+    <!-- ================= FIND SCREEN ================= -->
+<request-map uri="FindSupplierEvaluation">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="FindSupplierEvaluation"/>
+</request-map>
+
+
+     <request-map uri="SupplierEvaluation">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="SupplierEvaluation"/>
+</request-map>
+<!-- Create Supplier Evaluation -->
+<request-map uri="createSupplierEvaluation">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="createSupplierEvaluation"/>
+    <response name="success" type="view" value="SupplierEvaluation"/>
+    <response name="error" type="view" value="SupplierEvaluation"/>
+</request-map>
+<!-- View Supplier Evaluation Detail -->
+<request-map uri="ViewSupplierEvaluation">
+    <security https="true" auth="true"/>
+
+    <event type="service"
+           invoke="getSupplierEvaluationDetail"/>
+
+    <response name="success"
+              type="view"
+              value="ViewSupplierEvaluationScreen"/>
+
+    <response name="error"
+              type="view"
+              value="error"/>
+</request-map>
+<!-- ================= UPDATE SUPPLIER EVALUATION ================= -->
+
+<request-map uri="updateSupplierEvaluation">
+    <security https="true" auth="true"/>
+
+    <event type="service" invoke="updateSupplierEvaluation"/>
+
+    <response name="success" type="view" value="ViewSupplierEvaluationScreen"/>
+    <response name="error" type="view" value="ViewSupplierEvaluationScreen"/>
+</request-map>
+    <!-- end of request mappings -->
+<!-- ================= VIEW MAPPING ================= -->
+     <view-map name="FindSupplierEvaluation"
+          type="screen"
+          page="component://product/widget/catalog/ImageManagementScreens.xml#FindSupplierEvaluation"/>
+
+     <view-map name="SupplierEvaluation"
+          type="screen"
+          page="component://product/widget/catalog/ImageManagementScreens.xml#SupplierEvaluation"/>
+     <view-map name="ViewSupplierEvaluationScreen"
+          type="screen"
+          page="component://product/widget/catalog/ImageManagementScreens.xml#ViewSupplierEvaluationScreen"/>
+
     <view-map name="main" type="screen" page="component://product/widget/catalog/CommonScreens.xml#main"/>
     
     <view-map name="importScreen" type="screen" page="component://product/widget/catalog/ProductScreens.xml#importScreen"/>
