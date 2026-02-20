@@ -14,7 +14,12 @@ import org.apache.ofbiz.service.ServiceUtil;
 
 public class GoodsScheduleNoteServices {
 
+<<<<<<< HEAD
+    public static final String MODULE =
+            GoodsScheduleNoteServices.class.getName();
+=======
     public static final String MODULE = GoodsScheduleNoteServices.class.getName();
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
 
     // =========================================================
     // CREATE SERVICE
@@ -34,6 +39,19 @@ public class GoodsScheduleNoteServices {
             String statusId = (String) context.get("statusId");
 
             Timestamp expectedDeliveryDate =
+<<<<<<< HEAD
+                    parseTimestamp(
+                            (String) context.get("expectedDeliveryDate"));
+            Timestamp actualDeliveryDate =
+                    parseTimestamp(
+                            (String) context.get("actualDeliveryDate"));
+            Timestamp requiredByDate =
+                    parseTimestamp(
+                            (String) context.get("requiredByDate"));
+            Timestamp requirementStartDate =
+                    parseTimestamp(
+                            (String) context.get("requirementStartDate"));
+=======
                     parseTimestamp((String) context.get("expectedDeliveryDate"));
             Timestamp actualDeliveryDate =
                     parseTimestamp((String) context.get("actualDeliveryDate"));
@@ -41,11 +59,35 @@ public class GoodsScheduleNoteServices {
                     parseTimestamp((String) context.get("requiredByDate"));
             Timestamp requirementStartDate =
                     parseTimestamp((String) context.get("requirementStartDate"));
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
 
             String genId = delegator.getNextSeqId("GSNote");
 
             GenericValue gsNote = delegator.makeValue("GSNote");
             gsNote.set("genId", genId);
+<<<<<<< HEAD
+            gsNote.set(
+                    "orderId",
+                    UtilValidate.isNotEmpty(orderId) ? orderId : "N/A");
+            gsNote.set(
+                    "orderItemSeqId",
+                    UtilValidate.isNotEmpty(orderItemSeqId)
+                            ? orderItemSeqId : "N/A");
+            gsNote.set(
+                    "productId",
+                    UtilValidate.isNotEmpty(productId)
+                            ? productId : "N/A");
+            gsNote.set(
+                    "requirementId",
+                    UtilValidate.isNotEmpty(requirementId)
+                            ? requirementId : "N/A");
+            gsNote.set(
+                    "quantity",
+                    UtilValidate.isNotEmpty(quantityStr)
+                            ? new BigDecimal(quantityStr)
+                            : BigDecimal.ZERO);
+
+=======
             gsNote.set("orderId",
                     UtilValidate.isNotEmpty(orderId) ? orderId : "N/A");
             gsNote.set("orderItemSeqId",
@@ -58,10 +100,27 @@ public class GoodsScheduleNoteServices {
                     UtilValidate.isNotEmpty(quantityStr)
                             ? new BigDecimal(quantityStr)
                             : BigDecimal.ZERO);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             gsNote.set("expectedDeliveryDate", expectedDeliveryDate);
             gsNote.set("actualDeliveryDate", actualDeliveryDate);
             gsNote.set("requiredByDate", requiredByDate);
             gsNote.set("requirementStartDate", requirementStartDate);
+<<<<<<< HEAD
+
+            gsNote.set(
+                    "statusId",
+                    UtilValidate.isNotEmpty(statusId)
+                            ? statusId : "Pending");
+
+            delegator.create(gsNote);
+
+            Debug.logInfo("GSNote created genId=" + genId, MODULE);
+            return ServiceUtil.returnSuccess(
+                    "GSNote created successfully");
+
+        } catch (Exception e) {
+            Debug.logError(e, "Error creating GSNote", MODULE);
+=======
             gsNote.set("statusId",
                     UtilValidate.isNotEmpty(statusId) ? statusId : "Pending");
 
@@ -72,6 +131,7 @@ public class GoodsScheduleNoteServices {
 
         } catch (Exception e) {
             Debug.logError(e, "❌ Error creating GSNote", MODULE);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             return ServiceUtil.returnError(e.getMessage());
         }
     }
@@ -94,12 +154,21 @@ public class GoodsScheduleNoteServices {
             }
 
             GenericValue gsNote = delegator.findOne(
+<<<<<<< HEAD
+                    "GSNotes",
+=======
                     "GSNote",
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
                     UtilMisc.toMap("genId", genId),
                     false);
 
             if (gsNote == null) {
+<<<<<<< HEAD
+                return ServiceUtil.returnError(
+                        "GSNote not found: " + genId);
+=======
                 return ServiceUtil.returnError("GSNote not found: " + genId);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             }
 
             if (context.get("statusId") != null) {
@@ -107,23 +176,44 @@ public class GoodsScheduleNoteServices {
             }
 
             if (context.get("quantity") != null) {
+<<<<<<< HEAD
+                gsNote.set(
+                        "quantity",
+                        new BigDecimal(
+                                (String) context.get("quantity")));
+=======
                 gsNote.set("quantity",
                         new BigDecimal((String) context.get("quantity")));
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             }
 
             if (context.get("actualDeliveryDate") != null) {
                 gsNote.set(
                         "actualDeliveryDate",
+<<<<<<< HEAD
+                        parseTimestamp(
+                                (String) context.get(
+                                        "actualDeliveryDate")));
+=======
                         parseTimestamp((String) context.get("actualDeliveryDate")));
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             }
 
             gsNote.store();
 
+<<<<<<< HEAD
+            Debug.logInfo(" GSNote UPDATED genId=" + genId, MODULE);
+            return ServiceUtil.returnSuccess();
+
+        } catch (Exception e) {
+            Debug.logError(e, " GSNote update failed", MODULE);
+=======
             Debug.logInfo("✅ GSNote UPDATED genId=" + genId, MODULE);
             return ServiceUtil.returnSuccess();
 
         } catch (Exception e) {
             Debug.logError(e, "❌ GSNote update failed", MODULE);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             return ServiceUtil.returnError(e.getMessage());
         }
     }
@@ -146,11 +236,29 @@ public class GoodsScheduleNoteServices {
 
         try {
             GenericValue gsNote = delegator.findOne(
+<<<<<<< HEAD
+                    "GSNotes",
+=======
                     "GSNote",
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
                     UtilMisc.toMap("genId", genId),
                     false);
 
             if (gsNote == null) {
+<<<<<<< HEAD
+                return ServiceUtil.returnError(
+                        "GSNote not found: " + genId);
+            }
+
+            gsNote.remove();
+            Debug.logInfo("GSNote deleted genId=" + genId, MODULE);
+
+            return ServiceUtil.returnSuccess(
+                    "GSNote deleted successfully");
+
+        } catch (Exception e) {
+            Debug.logError(e, "Error deleting GSNote", MODULE);
+=======
                 return ServiceUtil.returnError("GSNote not found: " + genId);
             }
 
@@ -161,6 +269,7 @@ public class GoodsScheduleNoteServices {
 
         } catch (Exception e) {
             Debug.logError(e, "❌ Error deleting GSNote", MODULE);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             return ServiceUtil.returnError(e.getMessage());
         }
     }
@@ -177,7 +286,13 @@ public class GoodsScheduleNoteServices {
                 }
                 return Timestamp.valueOf(formatted);
             } catch (Exception e) {
+<<<<<<< HEAD
+                Debug.logWarning(
+                        "Invalid timestamp: " + value,
+                        MODULE);
+=======
                 Debug.logWarning("⚠ Invalid timestamp: " + value, MODULE);
+>>>>>>> b91c4d6902fe82e4ef77c8c23b376865dd119854
             }
         }
         return null;
