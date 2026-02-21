@@ -25,9 +25,9 @@ under the License.
           header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="CustRequest" default-field-type="find"/>
         <field name="custRequestTypeId" position="2">
-            <drop-down allow-empty="true" allow-multiple="true">
+            <!--<drop-down allow-empty="true" allow-multiple="true">
                 <entity-options entity-name="CustRequestType" key-field-name="custRequestTypeId"/>
-            </drop-down>
+            </drop-down>--><hidden/>
         </field>
         <field name="statusId">
             <drop-down allow-multiple="true">
@@ -37,16 +37,19 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+          <field name="seriesComment"><hidden value="Y"/></field>
+                  <field name="referenceId"><hidden value="Y"/></field>
+                   <field name="parentCustRequestId"><hidden value="Y"/></field>
         <field name="salesChannelEnumId" title="${uiLabelMap.OrderSalesChannel}" position="2">
-            <drop-down allow-empty="true" allow-multiple="true">
+           <!--<drop-down allow-empty="true" allow-multiple="true">
                 <entity-options entity-name="Enumeration" key-field-name="enumId">
                     <entity-constraint name="enumTypeId" value="ORDER_SALES_CHANNEL"/>
                     <entity-order-by field-name="sequenceId"/>
                 </entity-options>
-            </drop-down>
+            </drop-down>--><hidden/>
         </field>
         <field name="fromPartyId" position="2">
-            <lookup target-form-name="LookupPartyName"/>
+           <!--<lookup target-form-name="LookupPartyName"/>--><hidden/>
         </field>
         <field name="priority">
             <ignored/>
@@ -112,14 +115,14 @@ under the License.
             <hidden />
         </field>
         <field name="responseRequiredDate" >
-            <date-find/>
+           <!-- <date-find/>--><hidden/>
         </field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}">
-            <drop-down allow-empty="true" allow-multiple="true">
+           <!-- <drop-down allow-empty="true" allow-multiple="true">
                 <entity-options description="${storeName}" entity-name="ProductStore" key-field-name="productStoreId">
                     <entity-order-by field-name="storeName"/>
                 </entity-options>
-            </drop-down>
+            </drop-down>--><hidden/>
         </field>
        
         <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
@@ -151,11 +154,11 @@ under the License.
         </field>
         <field name="custRequestTypeId"><display-entity entity-name="CustRequestType"/></field>
         <field name="productStoreId">
-            <display-entity entity-name="ProductStore" description="${storeName}">
+            <!--<display-entity entity-name="ProductStore" description="${storeName}">
                 <sub-hyperlink description="[${productStoreId}]" target="/catalog/control/EditProductStore" target-type="inter-app">
                     <parameter param-name="productStoreId"/>
                 </sub-hyperlink>
-            </display-entity>
+            </display-entity>--><hidden/>
         </field>
         <field name="custRequestName" sort-field="true"><display/></field>
         <field name="priority" sort-field="true"><display/></field>
@@ -171,7 +174,7 @@ under the License.
         <field name="statusId" sort-field="true">
             <display-entity also-hidden="false" entity-name="StatusItem"/>
         </field>
-        <field name="lastModifiedDate" sort-field="true"><display/></field>
+        <!--<field name="lastModifiedDate" sort-field="true"><display/></field>-->
         <!--field name="statusId"><hidden value="CRQ_REJECTED"/></field-->
         <field name="rejectButton">
             <hyperlink description="${uiLabelMap.FormFieldTitle_rejectButton}" target="setCustRequestStatus">
