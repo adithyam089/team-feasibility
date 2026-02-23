@@ -815,4 +815,83 @@ under the License.
             </hyperlink>
         </field>
     </grid>
+
+     <form name="FindSupplierEvaluation"
+      type="single"
+      target="FindSupplierEvaluation"
+      title=""
+      default-table-style="basic-table">
+
+    <!-- IMPORTANT -->
+    <field name="noConditionFind">
+        <hidden value="Y"/>
+    </field>
+
+    <field name="docNo" title="Document No">
+        <text/>
+    </field>
+
+    <field name="companyNameAddress" title="Company Name">
+        <text/>
+    </field>
+
+    <field name="submitButton" title="Find" widget-style="smallSubmit">
+        <submit button-type="button"/>
+    </field>
+
+</form>
+
+<grid name="ListSupplierEvaluation"
+      list-name="list"
+      paginate-target="FindSupplierEvaluation"
+      override-list-size="true"
+      default-table-style="basic-table hover-bar"
+      header-row-style="header-row-2">
+
+    <actions>
+
+        <set field="entityName" value="SupplierEvaluation"/>
+
+        <service service-name="performFindList"
+                 result-map="result"
+                 result-map-list="list">
+
+            <field-map field-name="inputFields" from-field="requestParameters"/>
+            <field-map field-name="entityName" from-field="entityName"/>
+            <field-map field-name="orderBy" from-field="parameters.sortField"/>
+            <field-map field-name="viewIndex" from-field="viewIndex"/>
+            <field-map field-name="viewSize" from-field="viewSize"/>
+
+        </service>
+
+    </actions>
+
+ <field name="docNo" sort-field="true" widget-style="buttontext">
+    <hyperlink description="${docNo}" target="ViewSupplierEvaluation">
+        <parameter param-name="docNo"/>
+    </hyperlink>
+</field>
+
+
+    <field name="revisionNo" sort-field="true">
+        <display/>
+    </field>
+
+    <field name="companyNameAddress" sort-field="true">
+        <display/>
+    </field>
+
+    <field name="contactPerson1" sort-field="true">
+        <display/>
+    </field>
+
+    <field name="createdDate" sort-field="true">
+        <display/>
+    </field>
+ <field name="outcome" sort-field="true">
+        <display/>
+    </field>
+</grid>
+
+
 </forms>

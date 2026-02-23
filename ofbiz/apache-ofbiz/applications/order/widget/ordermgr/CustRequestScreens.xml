@@ -150,12 +150,12 @@ under the License.
                     <platform-specific>
                         <html><html-template location="component://order/template/request/RequestContactMech.ftl"/></html>
                     </platform-specific>
-                    <screenlet title="${uiLabelMap.PartyListCommunicationEvents}" navigation-form-name="ViewRequest">
+                    <!--<screenlet title="${uiLabelMap.PartyListCommunicationEvents}" navigation-form-name="ViewRequest">
                         <include-form name="ViewRequestCommunicationEvents" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
                     </screenlet>
                     <screenlet title="${uiLabelMap.WorkEffortWorkEfforts}" navigation-form-name="ViewRequest">
                         <include-form name="ViewRequestWorkEfforts" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
-                    </screenlet>
+                    </screenlet>-->
                     <screenlet title="${uiLabelMap.CommonContent}" navigation-form-name="ViewRequest">
                         <include-form name="ListCustRequestContent" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
                     </screenlet>
@@ -212,7 +212,9 @@ under the License.
                                    <container id="split50">
                                         <container style="lefthalf">
                                             <screenlet title="Purchase Request">
-                                                <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                                                <include-form name="  <field name="responseRequiredDate" >
+           <date-find/>
+        </field>" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
                                             </screenlet>
                                         </container>
                                         <container style="righthalf">

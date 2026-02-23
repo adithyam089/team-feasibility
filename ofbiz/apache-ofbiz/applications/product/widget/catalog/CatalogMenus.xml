@@ -78,6 +78,7 @@ under the License.
             </condition>
             <link target="EditCategory"/>
         </menu-item>
+         <menu-item name="SupplierEvaluation" title="Supplier Evaluation"><link target="FindSupplierEvaluation"/></menu-item>
     </menu>
     <menu name="CatalogShortcutAppBar" title="${uiLabelMap.ProductCatalogManager}">
         <menu-item name="catalogs" title="${uiLabelMap.ProductCatalogs}"><link target="/catalog/control/FindCatalog" url-mode="inter-app"/></menu-item>
