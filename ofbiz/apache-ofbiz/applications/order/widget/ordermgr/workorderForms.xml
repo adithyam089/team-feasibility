@@ -49,6 +49,7 @@ under the License.
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description"><hidden/></field>
         <field name="project"><hidden/></field>
+        <field name="approver"><hidden/></field>
         <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
