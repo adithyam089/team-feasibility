@@ -791,8 +791,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
 
   const saveDate = document.getElementById("saveDate").value;
-  const reviewer = document.getElementById("reviewer").value.trim();
-  const approver = document.getElementById("approver").value.trim();
   const preparer = document.getElementById("preparer").value;
 
  
@@ -858,8 +856,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   const rowDataHeader = {
     saveDate: saveDate,
 
-    reviewer: reviewer,
-    approver: approver,
     preparer: preparer,
 
     type: "CHANGEREGISTER",
