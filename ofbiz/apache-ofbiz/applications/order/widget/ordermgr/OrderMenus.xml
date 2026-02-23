@@ -305,7 +305,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ListQuoteAttributes" title="${uiLabelMap.CommonAttributes}">
+        <!--<menu-item name="ListQuoteAttributes" title="${uiLabelMap.CommonAttributes}">
             <condition>
                <and>
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
@@ -315,7 +315,7 @@ under the License.
             <link target="ListQuoteAttributes">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item>-->
         <!-- <menu-item name="ListQuoteCoefficients" title="${uiLabelMap.OrderOrderQuoteCoefficients}">
             <condition>
                 <and>
@@ -389,7 +389,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ListQuoteNotes" title="${uiLabelMap.CommonNotes}">
+        <!--<menu-item name="ListQuoteNotes" title="${uiLabelMap.CommonNotes}">
             <condition>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
             </condition>
@@ -404,7 +404,7 @@ under the License.
             <link target="ListQuoteRoles">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item>-->
         <menu-item name="QuoteTerms" title="${uiLabelMap.PartyTerms}">
             <condition>
                 <and>

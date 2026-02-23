@@ -131,7 +131,7 @@ under the License.
                                 <if-has-permission permission="IMAGE_MANAGEMENT_ADMIN"/>
                             </condition>
                             <widgets>
-                               <screenlet title="${uiLabelMap.ImageManagementGallery}">
+                               <screenlet title="">
                                             <platform-specific>
                                                 <html><html-template location="component://product/template/vendor/vendorManagement.ftl"/></html>
                                             </platform-specific>
@@ -976,18 +976,15 @@ under the License.
         </actions>
 
         <widgets>
-
-            <!-- Correct Decorator Reference -->
             <decorator-screen name="VendorManagementDecorator"
                               location="component://product/widget/catalog/CommonScreens.xml">
 
                 <decorator-section name="body">
- <!-- CREATE BUTTON -->
-    <container style="button-bar">
-        <link target="SupplierEvaluation"
-              text="Create Supplier Evaluation"
-              style="smallSubmit"/>
-    </container>
+                    <container style="button-bar">
+                        <link target="SupplierEvaluation"
+                            text="Create Supplier Evaluation"
+                            style="smallSubmit"/>
+                    </container>
 
                     <section>
                         <widgets>

@@ -58,18 +58,12 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="currencyUomId" title="${uiLabelMap.CommonCurrency}">
-            <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
-                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
-                    <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="description"/>
-                </entity-options>
-            </drop-down>
-        </field>
-        <field name="quoteName" title="${uiLabelMap.OrderOrderQuoteName}"></field>
+        <field name="currencyUomId" title="${uiLabelMap.CommonCurrency}"><hidden/></field>
+        <field name="quoteName" title="${uiLabelMap.OrderOrderQuoteName}"><hidden/></field>
         <field name="description"><hidden/></field>
         <field name="validFromDate"><hidden/></field>
         <field name="validThruDate"><hidden/></field>
+        <field name="seriesComment"><hidden/></field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}">
             <drop-down allow-empty="true">
                 <entity-options description="${storeName}" entity-name="ProductStore" key-field-name="productStoreId">
@@ -106,9 +100,13 @@ under the License.
         <field name="description" title="${uiLabelMap.CommonDescription}"></field>
         <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}"></field>
         <field name="statusId" title="${uiLabelMap.CommonStatus}"></field>
-        <field name="currencyUomId" title="${uiLabelMap.CommonCurrency}"></field>
+        <field name="currencyUomId" title="${uiLabelMap.CommonCurrency}"><hidden/></field>
         <field name="validFromDate" title="${uiLabelMap.CommonValidFromDate}"></field>
         <field name="validThruDate" title="${uiLabelMap.CommonValidThruDate}"></field>
+        <field name="seriesComment"><hidden/></field>
+        <field name="referenceId"><hidden/></field>
+        <field name="referenceDate"><hidden/></field>
+        <field name="productStoreId"><hidden/></field>
     </form>
     <form name="EditQuote" type="single" target="updateQuote" title="" default-map-name="quote"
         header-row-style="header-row" default-table-style="basic-table">
@@ -274,35 +272,43 @@ under the License.
         <field name="isPromo"><hidden/></field>
         <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}"><display/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProductAndPrice"/></field>
-        <field name="productFeatureId" title="${uiLabelMap.ProductFeatures}"><lookup target-form-name="LookupProductFeature"/></field>
-        <field name="deliverableTypeId" title="${uiLabelMap.OrderOrderQuoteDeliverableTypeId}">
-            <drop-down allow-empty="true">
+        <field name="productFeatureId" title="${uiLabelMap.ProductFeatures}"><hidden/></field>
+        <field name="deliverableTypeId" title="${uiLabelMap.OrderOrderQuoteDeliverableTypeId}"><hidden/>
+            <!--<drop-down allow-empty="true">
                 <entity-options entity-name="DeliverableType" key-field-name="deliverableTypeId">
                     <entity-order-by field-name="description"/>
                 </entity-options>
-            </drop-down>
+            </drop-down>-->
         </field>
         <field name="skillTypeId" title="${uiLabelMap.OrderOrderQuoteSkillTypeId}">
-            <drop-down allow-empty="true">
+            <!--<drop-down allow-empty="true">
                 <entity-options entity-name="SkillType" key-field-name="skillTypeId">
                     <entity-order-by field-name="description"/>
                 </entity-options>
-            </drop-down>
+            </drop-down>-->
+             <hidden/>
         </field>
         <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <drop-down allow-empty="true">
                 <entity-options description="${uomId} - ${description}" entity-name="Uom" key-field-name="uomId">
                     <!--<entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>-->
+                    <!-- Exclude currency UOMs -->
+                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>                
                     <entity-order-by field-name="uomId"/>
                 </entity-options>
             </drop-down>
         </field>
-        <field name="workEffortId" title="${uiLabelMap.OrderOrderQuoteWorkEffortId}"></field>
+        <field name="workEffortId" title="${uiLabelMap.OrderOrderQuoteWorkEffortId}"><hidden/></field>
         <field name="quantity" title="${uiLabelMap.CommonQuantity}" required-field="true"></field>
         <field name="leadTimeDays" title="Lead Time Days" required-field="true"></field>
-        <field name="quoteUnitPrice" title="${uiLabelMap.OrderOrderQuoteUnitPrice}"><display type="number" format="amount"/></field>
+        <field name="quoteUnitPrice" title="${uiLabelMap.OrderOrderQuoteUnitPrice}"><hidden/></field>
         <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}" required-field="true"></field>
-        <field name="comments" title="${uiLabelMap.CommonComments}"></field>
+        <field name="comments" title="${uiLabelMap.CommonComments}"><hidden/></field>
+        <field name="custRequestItemSeqId"><hidden/></field>
+        <field name="reservStart"><hidden/></field>
+        <field name="reservLength"><hidden/></field>
+        <field name="reservPersons"><hidden/></field>
+        <field name="configId"><hidden/></field>
         <!--
         <field name="isPromo" title="${uiLabelMap.OrderOrderIsPromo}">
             <drop-down allow-empty="true">
