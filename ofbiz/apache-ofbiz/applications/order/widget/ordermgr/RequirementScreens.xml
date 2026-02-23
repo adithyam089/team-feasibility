@@ -115,7 +115,7 @@ under the License.
                                             </or>
                                         </condition>
                                         <widgets>
-                                            <link target="EditRequirement" text="Create" style="buttontext create"/>
+                                            <link target="createRequirement" text="Create" style="buttontext create"/>
                                             <platform-specific>
                                                 <html><html-template multi-block="true" location="component://common-theme/template/includes/SetMultipleSelectJsList.ftl"/></html>
                                             </platform-specific>
