@@ -3338,7 +3338,7 @@ under the License.
     <field name="workOrderTypeId" type="id"></field>
     <field name="seriesComment" type="comment"></field>
     <field name="partyId" type="id"></field>
-    <field name="customerPo" type="id"></field>
+    <field name="customerPo" type="id-long"></field>
     <field name="customerPoDate" type="date-time"></field>
     <field name="issueDate" type="date-time"></field>
     <field name="statusId" type="id"></field>

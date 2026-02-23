@@ -493,43 +493,7 @@
 
         </tr> 
 
-         <tr>
-          <td><div class="cell-editable" contenteditable="true">2</div></td>
-          <td><div><input type="date"/></div></td>
-          <#list 1..4 as i>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
-          </#list>
-          <td><select>
-          <option value="Temporary">Temporary</option>
-          <option value="Permanent">Permanent</option>
-          </select></td>
-          <#list 1..4 as i>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
-          </#list>
-            <td>
-    <div class="cell-editable" contenteditable="true"></div>
-  </td>
-
-        </tr> 
-
-         <tr>
-          <td><div class="cell-editable" contenteditable="true">3</div></td>
-          <td><div><input type="date"/></div></td>
-          <#list 1..4 as i>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
-          </#list>
-          <td><select>
-          <option value="Temporary">Temporary</option>
-          <option value="Permanent">Permanent</option>
-          </select></td>
-          <#list 1..4 as i>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
-          </#list>
-            <td>
-    <div class="cell-editable" contenteditable="true"></div>
-  </td>
-
-        </tr>         
+               
 
       </tbody>
       </#if>
@@ -537,7 +501,7 @@
   </div>
 
 <#-- ================= APPROVAL SECTION ================= -->
-
+  <button id="addRowBtn" style="color:white; font-size:1.4rem;">Add Row</button>
 <div class="approval-section">
 
   <h3>Send To Document</h3>
@@ -602,19 +566,6 @@
                   </#if>"
            readonly />
   </div>
-
-  <div>
-    <label>Reviewed By</label>
-    <input type="text"
-           id="reviewer"
-           value="${ramsOutputTitle.reviewer!""}" />
-  </div>
-
-  <div>
-    <label>Approved By</label>
-    <input type="text"
-           id="approver"
-           value="${ramsOutputTitle.approve!""}" />
   </div>
 
 </footer>
@@ -632,22 +583,13 @@
            readonly />
   </div>
 
-  <div>
-    <label>Reviewed By</label>
-    <input type="text" id="reviewer" />
-  </div>
-
-  <div>
-    <label>Approved By</label>
-    <input type="text" id="approver" />
-  </div>
 
 </footer>
 
 </#if>
 
 
-  <button id="addRowBtn" style="color:white; font-size:1.4rem;">Add Row</button>
+
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Save</button>
 </div>
 
@@ -849,8 +791,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
 
   const saveDate = document.getElementById("saveDate").value;
-  const reviewer = document.getElementById("reviewer").value.trim();
-  const approver = document.getElementById("approver").value.trim();
   const preparer = document.getElementById("preparer").value;
 
  
@@ -863,7 +803,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
 
     const cells = row.querySelectorAll("td");
 
-    const rowConfrom = cells[1]?.innerText.trim() || "";
+    const rowConfrom = cells[0]?.innerText.trim() || "";
 
     if (!rowConfrom) return;
 
@@ -916,8 +856,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   const rowDataHeader = {
     saveDate: saveDate,
 
-    reviewer: reviewer,
-    approver: approver,
     preparer: preparer,
 
     type: "CHANGEREGISTER",
@@ -932,6 +870,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   };
 
   data.push(rowDataHeader);
+  console.log(data)
   const payload =
     JSON.stringify({ changeRegister: data });
 

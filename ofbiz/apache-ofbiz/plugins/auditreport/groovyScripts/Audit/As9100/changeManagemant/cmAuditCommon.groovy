@@ -23,6 +23,8 @@ if(parameters.printDoc) {
     ]
     physicalauditCheckListData.each { row ->
             def obj = [
+                
+                genId:row.genId,
                 description: row.congigDescreption,
                 status: row.status,
                 remarks: row.Remarks

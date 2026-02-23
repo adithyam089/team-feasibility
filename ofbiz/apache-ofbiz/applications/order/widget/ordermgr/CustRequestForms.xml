@@ -25,9 +25,9 @@ under the License.
           header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="CustRequest" default-field-type="find"/>
         <field name="custRequestTypeId" position="2">
-            <drop-down allow-empty="true" allow-multiple="true">
+            <!--<drop-down allow-empty="true" allow-multiple="true">
                 <entity-options entity-name="CustRequestType" key-field-name="custRequestTypeId"/>
-            </drop-down>
+            </drop-down>--><hidden/>
         </field>
         <field name="statusId">
             <drop-down allow-multiple="true">
@@ -37,96 +37,98 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+          <field name="seriesComment"><hidden/></field>
         <field name="salesChannelEnumId" title="${uiLabelMap.OrderSalesChannel}" position="2">
-            <drop-down allow-empty="true" allow-multiple="true">
-                <entity-options entity-name="Enumeration" key-field-name="enumId">
-                    <entity-constraint name="enumTypeId" value="ORDER_SALES_CHANNEL"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
+          <hidden/>
         </field>
         <field name="fromPartyId" position="2">
-            <lookup target-form-name="LookupPartyName"/>
+           <hidden/>
         </field>
         <field name="priority">
-            <ignored/>
+            <hidden/>
+        </field>
+        <field name="referenceId">
+            <hidden/>
         </field>
         <field name="requirementDate">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="referenceDate">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="openDateTime">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="billed">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="custSequenceNum">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="currencyUomId">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="maximumAmountUomId">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="custRequestCategoryId">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="fulfillContactMechId">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="priority">
-            <ignored/>
+           <hidden/>
         </field>
         <field name="description">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="createdDate">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="createdByUserLogin">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="lastModifiedDate">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="lastModifiedByUserLogin">
-            <ignored/>
+            <hidden/>
         </field>
          <field name="custEstimatedMilliSeconds">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="internalComment">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="reason">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="custEstimatedMilliSeconds">
-            <ignored/>
+            <hidden/>
         </field>
         <field name="closedDateTime" >
             <hidden />
         </field>
         <field name="responseRequiredDate" >
-            <date-find/>
+           <!-- <date-find/>--><hidden/>
+        </field>
+         <field name="parentCustRequestId" >
+           <!-- <date-find/>--><hidden/>
         </field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}">
-            <drop-down allow-empty="true" allow-multiple="true">
+           <!-- <drop-down allow-empty="true" allow-multiple="true">
                 <entity-options description="${storeName}" entity-name="ProductStore" key-field-name="productStoreId">
                     <entity-order-by field-name="storeName"/>
                 </entity-options>
-            </drop-down>
+            </drop-down>--><hidden/>
         </field>
        
         <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
         <field name="noConditionFind">
-            <hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done -->
+            <hidden value="Y"/>
         </field>
     </form>
 
@@ -151,11 +153,11 @@ under the License.
         </field>
         <field name="custRequestTypeId"><display-entity entity-name="CustRequestType"/></field>
         <field name="productStoreId">
-            <display-entity entity-name="ProductStore" description="${storeName}">
+            <!--<display-entity entity-name="ProductStore" description="${storeName}">
                 <sub-hyperlink description="[${productStoreId}]" target="/catalog/control/EditProductStore" target-type="inter-app">
                     <parameter param-name="productStoreId"/>
                 </sub-hyperlink>
-            </display-entity>
+            </display-entity>--><hidden/>
         </field>
         <field name="custRequestName" sort-field="true"><display/></field>
         <field name="priority" sort-field="true"><display/></field>
@@ -171,7 +173,7 @@ under the License.
         <field name="statusId" sort-field="true">
             <display-entity also-hidden="false" entity-name="StatusItem"/>
         </field>
-        <field name="lastModifiedDate" sort-field="true"><display/></field>
+        <!--<field name="lastModifiedDate" sort-field="true"><display/></field>-->
         <!--field name="statusId"><hidden value="CRQ_REJECTED"/></field-->
         <field name="rejectButton">
             <hyperlink description="${uiLabelMap.FormFieldTitle_rejectButton}" target="setCustRequestStatus">
@@ -372,14 +374,9 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="6" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
-            <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
-                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
-                    <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="description"/>
-                </entity-options>
-            </drop-down> -->
+            
             <hidden />
         </field>
         <field name="productStoreId"  title="${uiLabelMap.ProductProductStore}" required-field="true">
@@ -417,15 +414,10 @@ under the License.
              <hidden/>
         </field>
         <field name="currencyUomId" required-field="true" title="${uiLabelMap.CommonCurrency}">
-            <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
-                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
-                    <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="description"/>
-                </entity-options>
-            </drop-down>
+           <hidden/>
         </field>
 
-        <field name="parentCustRequestId"><lookup target-form-name="LookupCustRequest"/></field>
+        <field name="parentCustRequestId"><hidden/></field>
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>

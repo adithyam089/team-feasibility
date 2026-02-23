@@ -1910,4 +1910,196 @@ under the License.
     <attribute name="genId" type="String" mode="IN" optional="false"/>
 </service>
 
+
+
+<service name="createSupplierEvaluation"
+         engine="groovy"
+         location="component://product/groovyScripts/catalog/SupplierEvaluationServices.groovy"
+         invoke="createSupplierEvaluation"
+         auth="true">
+
+    <description>Create Supplier Evaluation</description>
+
+    <!-- ================= HEADER ================= -->
+    <attribute name="docNo" type="String" mode="IN"/>
+    <attribute name="revisionNo" type="String" mode="IN"/>
+    <attribute name="revisionDate" type="String" mode="IN"/>
+
+    <!-- ================= COMPANY ================= -->
+    <attribute name="companyNameAddress" type="String" mode="IN"/>
+    <attribute name="contactPerson1" type="String" mode="IN"/>
+    <attribute name="designation1" type="String" mode="IN"/>
+    <attribute name="mobile1" type="String" mode="IN"/>
+
+    <attribute name="contactPerson2" type="String" mode="IN"/>
+    <attribute name="designation2" type="String" mode="IN"/>
+    <attribute name="mobile2" type="String" mode="IN"/>
+
+    <attribute name="contactPerson3" type="String" mode="IN"/>
+    <attribute name="designation3" type="String" mode="IN"/>
+    <attribute name="mobile3" type="String" mode="IN"/>
+
+    <attribute name="nearestLandmark" type="String" mode="IN"/>
+
+    <!-- ================= GENERAL INFO ================= -->
+    <attribute name="organizationType" type="String" mode="IN" optional="true"/>
+    <attribute name="organizationSize" type="String" mode="IN" optional="true"/>
+    <attribute name="shiftsPerDay" type="String" mode="IN" optional="true"/>
+    <attribute name="supplyPerformance" type="String" mode="IN" optional="true"/>
+    <attribute name="defenceSupply" type="String" mode="IN" optional="true"/>
+    <attribute name="godownMaterial" type="String" mode="IN" optional="true"/>
+    <attribute name="typicalMaterial" type="String" mode="IN" optional="true"/>
+    <attribute name="riskInvolved" type="String" mode="IN" optional="true"/>
+
+    <!-- ================= INDIVIDUAL RISKS ================= -->
+    <attribute name="riskFinancial" type="String" mode="IN" optional="true"/>
+    <attribute name="riskCapacity" type="String" mode="IN" optional="true"/>
+    <attribute name="riskQuality" type="String" mode="IN" optional="true"/>
+    <attribute name="riskDelivery" type="String" mode="IN" optional="true"/>
+
+    <!-- ================= QUALITY ================= -->
+    <attribute name="iso9001" type="String" mode="IN" optional="true"/>
+    <attribute name="as9120" type="String" mode="IN" optional="true"/>
+    <attribute name="iso14001" type="String" mode="IN" optional="true"/>
+
+    <attribute name="qualityPolicy" type="String" mode="IN" optional="true"/>
+    <attribute name="millTc" type="String" mode="IN" optional="true"/>
+    <attribute name="nablCertificate" type="String" mode="IN" optional="true"/>
+    <attribute name="complaintAnalysis" type="String" mode="IN" optional="true"/>
+    <attribute name="storageClean" type="String" mode="IN" optional="true"/>
+    <attribute name="fifoFollowed" type="String" mode="IN" optional="true"/>
+    <attribute name="calibrationSystem" type="String" mode="IN" optional="true"/>
+<attribute name="scoreRating" type="String" mode="IN" optional="true"/>
+<attribute name="selectionCriteria" type="String" mode="IN" optional="true"/>
+<attribute name="supplierRiskCriteria" type="String" mode="IN" optional="true"/>
+<attribute name="outcome" type="String" mode="IN" optional="true"/>
+<attribute name="probability" type="String" mode="IN" optional="true"/>
+<!-- ================= TRIAL ORDER LIST ================= -->
+<attribute name="trialOrderDate" type="List" mode="IN" optional="true"/>
+<attribute name="trialDcNo" type="List" mode="IN" optional="true"/>
+<attribute name="trialRecQty" type="List" mode="IN" optional="true"/>
+<attribute name="trialAccQty" type="List" mode="IN" optional="true"/>
+<attribute name="trialRejQty" type="List" mode="IN" optional="true"/>
+<attribute name="trialRemarks" type="List" mode="IN" optional="true"/>
+
+    <!-- ================= SIGNATURE ================= -->
+    <attribute name="assessedBy" type="String" mode="IN" optional="true"/>
+    <attribute name="headPurchase" type="String" mode="IN" optional="true"/>
+
+    <!-- REQUIRED BY OFBIZ -->
+    <attribute name="userLogin"
+               type="org.apache.ofbiz.entity.GenericValue"
+               mode="IN"
+               optional="false"/>
+
+</service>
+<service name="findSupplierEvaluation"
+         engine="groovy"
+         location="component://product/groovyScripts/catalog/SupplierEvaluationServices.groovy"
+         invoke="findSupplierEvaluation"
+         auth="true">
+
+    <description>Find Supplier Evaluation</description>
+
+    <attribute name="docNo" type="String" mode="IN" optional="true"/>
+    <attribute name="companyNameAddress" type="String" mode="IN" optional="true"/>
+   <attribute name="supplierEvaluationList" type="List" mode="OUT" optional="true"/>
+
+    <attribute name="userLogin"
+               type="org.apache.ofbiz.entity.GenericValue"
+               mode="IN"
+               optional="false"/>
+</service>
+<service name="getSupplierEvaluationDetail"
+         engine="groovy"
+         location="component://product/groovyScripts/catalog/SupplierEvaluationServices.groovy"
+         invoke="getSupplierEvaluationDetail"
+         auth="true">
+
+    <description>Get Supplier Evaluation Full Detail</description>
+
+    <attribute name="docNo" type="String" mode="IN"/>
+
+    <attribute name="supplierEvaluation" type="org.apache.ofbiz.entity.GenericValue" mode="OUT"/>
+    <attribute name="supplierEvaluationData" type="org.apache.ofbiz.entity.GenericValue" mode="OUT"/>
+<attribute name="trialOrderList" type="java.util.List" mode="OUT"/>
+
+    <attribute name="userLogin"
+               type="org.apache.ofbiz.entity.GenericValue"
+               mode="IN"
+               optional="false"/>
+    </service>
+    <service name="updateSupplierEvaluation"
+            engine="groovy"
+            location="component://product/groovyScripts/catalog/SupplierEvaluationServices.groovy"
+            invoke="updateSupplierEvaluation"
+            auth="true"
+            transaction="true">
+
+        <description>Update Supplier Evaluation</description>
+
+        <attribute name="docNo" type="String" mode="IN" optional="false"/>
+        <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN"/>
+
+        <!-- You can optionally declare all other fields if you want validation -->
+        <attribute name="companyNameAddress" type="String" mode="IN" optional="true"/>
+        <attribute name="revisionNo" type="String" mode="IN" optional="true"/>
+        <attribute name="revisionDate" type="String" mode="IN" optional="true"/>
+
+        <attribute name="contactPerson1" type="String" mode="IN" optional="true"/>
+        <attribute name="contactPerson2" type="String" mode="IN" optional="true"/>
+        <attribute name="contactPerson3" type="String" mode="IN" optional="true"/>
+
+        <attribute name="designation1" type="String" mode="IN" optional="true"/>
+        <attribute name="designation2" type="String" mode="IN" optional="true"/>
+        <attribute name="designation3" type="String" mode="IN" optional="true"/>
+
+        <attribute name="mobile1" type="String" mode="IN" optional="true"/>
+        <attribute name="mobile2" type="String" mode="IN" optional="true"/>
+        <attribute name="mobile3" type="String" mode="IN" optional="true"/>
+
+        <attribute name="nearestLandmark" type="String" mode="IN" optional="true"/>
+        <attribute name="organizationType" type="String" mode="IN" optional="true"/>
+        <attribute name="organizationSize" type="String" mode="IN" optional="true"/>
+        <attribute name="shiftsPerDay" type="String" mode="IN" optional="true"/>
+        <attribute name="supplyPerformance" type="String" mode="IN" optional="true"/>
+        <attribute name="defenceSupply" type="String" mode="IN" optional="true"/>
+        <attribute name="godownMaterial" type="String" mode="IN" optional="true"/>
+        <attribute name="typicalMaterial" type="String" mode="IN" optional="true"/>
+
+        <attribute name="riskInvolved" type="String" mode="IN" optional="true"/>
+        <attribute name="riskFinancial" type="String" mode="IN" optional="true"/>
+        <attribute name="riskCapacity" type="String" mode="IN" optional="true"/>
+        <attribute name="riskQuality" type="String" mode="IN" optional="true"/>
+        <attribute name="riskDelivery" type="String" mode="IN" optional="true"/>
+
+        <attribute name="iso9001" type="String" mode="IN" optional="true"/>
+        <attribute name="as9120" type="String" mode="IN" optional="true"/>
+        <attribute name="iso14001" type="String" mode="IN" optional="true"/>
+
+        <attribute name="qualityPolicy" type="String" mode="IN" optional="true"/>
+        <attribute name="millTc" type="String" mode="IN" optional="true"/>
+        <attribute name="nablCertificate" type="String" mode="IN" optional="true"/>
+        <attribute name="complaintAnalysis" type="String" mode="IN" optional="true"/>
+        <attribute name="storageClean" type="String" mode="IN" optional="true"/>
+        <attribute name="fifoFollowed" type="String" mode="IN" optional="true"/>
+        <attribute name="calibrationSystem" type="String" mode="IN" optional="true"/>
+
+        <attribute name="scoreRating" type="String" mode="IN" optional="true"/>
+        <attribute name="selectionCriteria" type="String" mode="IN" optional="true"/>
+        <attribute name="supplierRiskCriteria" type="String" mode="IN" optional="true"/>
+        <attribute name="outcome" type="String" mode="IN" optional="true"/>
+        <attribute name="probability" type="String" mode="IN" optional="true"/>
+        <attribute name="assessedBy" type="String" mode="IN" optional="true"/>
+        <attribute name="headPurchase" type="String" mode="IN" optional="true"/>
+
+        <!-- Trial order fields -->
+        <attribute name="trialOrderDate" type="List" mode="IN" optional="true"/>
+        <attribute name="trialDcNo" type="List" mode="IN" optional="true"/>
+        <attribute name="trialRecQty" type="List" mode="IN" optional="true"/>
+        <attribute name="trialAccQty" type="List" mode="IN" optional="true"/>
+        <attribute name="trialRejQty" type="List" mode="IN" optional="true"/>
+        <attribute name="trialRemarks" type="List" mode="IN" optional="true"/>
+    </service>
+
 </services>
