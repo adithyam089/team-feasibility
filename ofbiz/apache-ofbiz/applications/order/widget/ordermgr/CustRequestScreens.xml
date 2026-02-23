@@ -212,9 +212,7 @@ under the License.
                                    <container id="split50">
                                         <container style="lefthalf">
                                             <screenlet title="Purchase Request">
-                                                <include-form name="  <field name="responseRequiredDate" >
-           <date-find/>
-        </field>" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
+                                                <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
                                             </screenlet>
                                         </container>
                                         <container style="righthalf">
