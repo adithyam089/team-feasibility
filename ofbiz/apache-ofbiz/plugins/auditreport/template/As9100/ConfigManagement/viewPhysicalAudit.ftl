@@ -241,22 +241,28 @@ td .cell-editable:focus {
                         <th>Description</th>
                         <th>Status (Yes/No/NA)</th>
                         <th>Remarks</th>
+                         <th>FeedBack</th>
+                        <th>Attachments</th>
                     </tr>
                     </thead>
                     <tbody>
                         <#list physicalauditCheckListData.versionControl as data>
                         <tr>
+                            <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                               <select>
-                             
-    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
-    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
-    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
-</select>
-
+                                <select>
+                                    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+                                    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+                                    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+                                </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
+                            <td><div class="cell-editable" contentEditable="true">${data.remarks!""} </div></td>
+                            <td>
+                                <input class="fileInput" type="file" />
+                                <button class="uploadBtn">Upload</button>
+                            </td>
                         </tr>
                         </#list>
                     </tbody>
@@ -282,21 +288,28 @@ td .cell-editable:focus {
                         <th>Description</th>
                         <th>Status (Yes/No/NA)</th>
                         <th>Remarks</th>
+                        <th>FeedBack</th>
+                        <th>Attachments</th>
                     </tr>
                     </thead>
                     <tbody>
                         <#list physicalauditCheckListData.baseline as data>
                         <tr>
+                            <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                                <select>
-    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
-    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
-    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
-</select>
-
+                                    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+                                    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+                                    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+                                </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
+                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td>
+                                <input class="fileInput" type="file" />
+                                <button class="uploadBtn">Upload</button>
+                            </td>
                         </tr>
                         </#list>
                     </tbody>
@@ -322,22 +335,30 @@ td .cell-editable:focus {
                         <th>Description</th>
                         <th>Status (Yes/No/NA)</th>
                         <th>Remarks</th>
+                         <th>FeedBack</th>
+                        <th>Attachments</th>
                     </tr>
                     </thead>
                     <tbody>
                         <#list physicalauditCheckListData.configurationStatusReporting as data>
                         <tr>
+                            <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                                <select>
-    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
-    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
-    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
-</select>
-
+                                    <option value="YES" <#if data.status == "YES">selected</#if>>YES</option>
+                                    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+                                    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+                                </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
+                            <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td>
+                                <input class="fileInput" type="file" />
+                                <button class="uploadBtn">Upload</button>
+                            </td>
                         </tr>
+                        
                         </#list>
                     </tbody>
                 </table>
@@ -362,11 +383,14 @@ td .cell-editable:focus {
                         <th>Description</th>
                         <th>Status (Yes/No/NA)</th>
                         <th>Remarks</th>
+                         <th>FeedBack</th>
+                        <th>Attachments</th>
                     </tr>
                     </thead>
                     <tbody>
                         <#list physicalauditCheckListData.labelling as data>
                         <tr>
+                            <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                              <select>
@@ -376,6 +400,11 @@ td .cell-editable:focus {
                             </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
+                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td>
+                                <input class="fileInput" type="file" />
+                                <button class="uploadBtn">Upload</button>
+                            </td>
                         </tr>
                         </#list>
                     </tbody>
@@ -401,11 +430,14 @@ td .cell-editable:focus {
                         <th>Description</th>
                         <th>Status (Yes/No/NA)</th>
                         <th>Remarks</th>
+                         <th>FeedBack</th>
+                        <th>Attachments</th>
                     </tr>
                     </thead>
                     <tbody>
                         <#list physicalauditCheckListData.release as data>
                         <tr>
+                             <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
                              <select>
@@ -416,6 +448,11 @@ td .cell-editable:focus {
 
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
+                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td>
+                                 <input class="fileInput" type="file" />
+                                <button class="uploadBtn">Upload</button>
+                            </td>
                         </tr>
                         </#list>
                     </tbody>
@@ -600,5 +637,66 @@ document.getElementById("editBtn2").addEventListener("click", function () {
 
     // Hide Edit button
     this.style.display = "none";
+});
+
+function sendUploadData(form){
+    const payload = JSON.stringify({ documentDetails: form });
+        // AJAX POST
+        console.log(form)
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/AuditReport/control/uploadDocAudit", true); 
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    console.log("Success:", xhr.responseText);
+                    alert("NC Report submitted successfully.");
+                   
+                } else {
+                    console.error("Error:", xhr.status, xhr.statusText);
+                    alert("Failed to submit NC report.");
+                }
+            }
+        };
+        xhr.send(payload);
+}
+
+document.querySelectorAll(".uploadBtn").forEach(btn => {
+
+    btn.addEventListener("click", async function (){
+
+        const row = this.closest("tr");
+
+        const fileInput = row.querySelector(".fileInput");
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert("Please select a file");
+            return;
+        }
+        rowObj={}
+        const genId = row.querySelector("td:nth-child(0) div").innerText.trim();
+        const remarks = row.querySelector("td:nth-child(4) div").innerText.trim()
+        if(remaks.isContentEditable){
+            remarkValue=remarks;
+        } else{
+            remarkValue=null;
+        }
+        try {
+            const base64Data = await readFileAsBase64(file);
+
+            rowObj = {
+                    value: file.name,
+                    file: base64Data,
+                    doctype:remarks,
+                    genId:genId
+                     };
+
+        } catch (error) {
+            console.error("File reading error:", error);
+        }
+        console.log("it is working")
+        console.log(rowObj)
+    });
 });
 </script>
