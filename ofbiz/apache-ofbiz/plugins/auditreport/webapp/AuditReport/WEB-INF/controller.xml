@@ -841,6 +841,14 @@ under the License.
             <response name="success" type="view" value="CreateCmAuditSheet"/>
             <response name="error" type="view" value="CreateCmAuditSheet"/>
     </request-map>
+
+    <request-map uri="defaultLoad">
+        <security https="true" auth="true"/>
+        <event type="groovy" path="component://AuditReport/groovyScripts/Audit/IRIS/uploadContent.groovy" invoke="uploadDoumnents"/>
+        <response name="success" type="view" value="defaultLoad"/>
+        <response name="error" type="view" value="defaultLoad"/>
+    </request-map>
+
     <request-map uri="AuditExport"><security https="true" auth="true"/><response name="success" type="view" value="export"/></request-map>    
     <request-map uri="ospreport"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
     <request-map uri="config"><security https="true" auth="true"/><response name="success" type="view" value="config"/></request-map>
@@ -1014,4 +1022,5 @@ under the License.
 <view-map name="approveChangeDetail"
           type="screen"
           page="component://AuditReport/widget/IRISReportScreens.xml#approveChangeDetail" />
+    <view-map name="defaultLoad" type="screen" page="component://AuditReport/widget/AuditReportScreens.xml#defaultLoad" />
 </site-conf>

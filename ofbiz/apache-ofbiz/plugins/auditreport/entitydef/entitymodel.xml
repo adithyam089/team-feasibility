@@ -921,7 +921,6 @@
             <key-map field-name="genId" />
         </relation>
     </entity>
-
     <entity entity-name="InternalAuditNCReport" package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit NC Report">
         <field name="ncReportId" type="id-long" />
