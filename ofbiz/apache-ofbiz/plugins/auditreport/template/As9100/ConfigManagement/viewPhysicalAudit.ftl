@@ -257,11 +257,19 @@ td .cell-editable:focus {
                                     <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
                                 </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                            <td><div class="cell-editable" contentEditable="true">${data.remarks!""} </div></td>
+                            <td><div class="cell-editable" contentEditable="false">${data.remarks}</div></td>
+                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
                             <td>
+                                <#if data.docs?has_content><#list data.docs as feed>
+                                <h4>${feed.fileName}</h4>
+                                    <button class="btn btn-doc"
+                                            onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
+                                            ${feed.fileName}
+                                </button></#list></#if> 
+                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
+                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -305,10 +313,18 @@ td .cell-editable:focus {
                                 </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
                             <td>
+                                <#if data.docs?has_content><#list data.docs as feed>
+                                <h4>${feed.fileName}</h4>
+                                    <button class="btn btn-doc"
+                                            onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
+                                            ${feed.fileName}
+                                </button></#list></#if> 
+                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
+                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -352,10 +368,18 @@ td .cell-editable:focus {
                                 </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                            <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
                             <td>
+                                <#if data.docs?has_content><#list data.docs as feed>
+                                <h4>${feed.fileName}</h4>
+                                    <button class="btn btn-doc"
+                                            onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
+                                            ${feed.fileName}
+                                </button></#list></#if> 
+                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
+                                 </#if>
                             </td>
                         </tr>
                         
@@ -400,10 +424,18 @@ td .cell-editable:focus {
                             </select>
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
                             <td>
+                                <#if data.docs?has_content><#list data.docs as feed>
+                                <h4>${feed.fileName}</h4>
+                                    <button class="btn btn-doc"
+                                            onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
+                                            ${feed.fileName}
+                                </button></#list></#if> 
+                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
+                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -448,10 +480,18 @@ td .cell-editable:focus {
 
                             </td>
                             <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                             <td><div class="cell-editable" contentEditable="false">${data.remarks!""} </div></td>
+                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
                             <td>
-                                 <input class="fileInput" type="file" />
+                                <#if data.docs?has_content><#list data.docs as feed>
+                                <h4>${feed.fileName}</h4>
+                                    <button class="btn btn-doc"
+                                            onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
+                                            ${feed.fileName}
+                                </button></#list></#if> 
+                                <#if approvals?has_content>
+                                <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
+                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -639,12 +679,13 @@ document.getElementById("editBtn2").addEventListener("click", function () {
     this.style.display = "none";
 });
 
+
 function sendUploadData(form){
     const payload = JSON.stringify({ documentDetails: form });
         // AJAX POST
         console.log(form)
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", "/AuditReport/control/uploadDocAudit", true); 
+        xhr.open("POST", "/AuditReport/control/defaultLoad", true); 
         xhr.setRequestHeader("Content-Type", "application/json");
         xhr.onreadystatechange = function () {
             if (xhr.readyState === 4) {
@@ -663,9 +704,10 @@ function sendUploadData(form){
 
 document.querySelectorAll(".uploadBtn").forEach(btn => {
 
-    btn.addEventListener("click", async function (){
+    btn.addEventListener("click", async function () {
 
         const row = this.closest("tr");
+        const formateId= document.getElementById("formateId").value;
 
         const fileInput = row.querySelector(".fileInput");
         const file = fileInput.files[0];
@@ -674,29 +716,50 @@ document.querySelectorAll(".uploadBtn").forEach(btn => {
             alert("Please select a file");
             return;
         }
-        rowObj={}
-        const genId = row.querySelector("td:nth-child(0) div").innerText.trim();
-        const remarks = row.querySelector("td:nth-child(4) div").innerText.trim()
-        if(remaks.isContentEditable){
-            remarkValue=remarks;
-        } else{
-            remarkValue=null;
+
+        // ----- get genId -----
+        const genIdEl = row.querySelector("td:nth-child(1) div");
+        if (!genIdEl) {
+            console.error("genId not found");
+            return;
         }
+        const genId = genIdEl.innerText.trim();
+
+        // ----- get remarks -----
+        const remarksElement = row.querySelector("td:nth-child(5) div");
+        if (!remarksElement) {
+            console.error("remarks element not found");
+            return;
+        }
+
+        const remarks = remarksElement.innerText.trim();
+        console.log("remarks"+remarks)
+        let remarkValue = null;
+        if (remarksElement.isContentEditable) {
+            remarkValue = remarks;
+        }
+
+        let rowObj = {};
+
         try {
             const base64Data = await readFileAsBase64(file);
 
             rowObj = {
-                    value: file.name,
-                    file: base64Data,
-                    doctype:remarks,
-                    genId:genId
-                     };
+                docId:formateId,
+                value: file.name,
+                feedback: remarkValue,
+                file: base64Data,
+                doctype: remarks,
+                genId: genId
+            };
 
         } catch (error) {
             console.error("File reading error:", error);
         }
-        console.log("it is working")
-        console.log(rowObj)
+
+        console.log("it is working");
+        console.log(rowObj);
+        sendUploadData(rowObj)
     });
 });
 </script>

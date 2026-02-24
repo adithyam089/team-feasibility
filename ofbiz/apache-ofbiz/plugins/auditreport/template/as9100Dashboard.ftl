@@ -91,67 +91,67 @@
   <div class="tile-grid">
 
     <a href="<@ofbizUrl>ListOfReport</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/clauses.png">
+      <img src="/Home/images/clauses.png">
       <div>AS 9100 Clauses</div>
     </a>
 
     <a href="<@ofbizUrl>riskManagementSearch?list=it%20is</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/risk.png">
+      <img src="/Home/images/risk.png">
       <div>Risk Assessment</div>
     </a>
 
     <a href="<@ofbizUrl>AuditExport</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/kpi.png">
+      <img src="/Home/images/kpi.png">
       <div>KPI</div>
     </a>
 
     <a href="<@ofbizUrl>ChangeMangement</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/change.jpg">
+      <img src="/Home/images/change.jpg">
       <div>Change Management</div>
     </a>
 
     <a href="<@ofbizUrl>CongifMangement</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/config.png">
+      <img src="/Home/images/config.png">
       <div>Configuration Management</div>
     </a>
 
     <a href="<@ofbizUrl>turtleSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/turtle.png">
+      <img src="/Home/images/turtle.png">
       <div>Turtle Diagram</div>
     </a>
 
     <a href="<@ofbizUrl>MRMMinutesSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/mrm.jpg">
+      <img src="/Home/images/mrm.jpg">
       <div>MRM Minutes of Meeting</div>
     </a>
 
     <a href="<@ofbizUrl>AuditManagement</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/audit.jpg">
+      <img src="/Home/images/audit.jpg">
       <div>Audit Management</div>
     </a>
 
     <a href="<@ofbizUrl>qpsSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/qsp.png">
+      <img src="/Home/images/qsp.png">
       <div>Quality System Procedure</div>
     </a>
 
     <a href="<@ofbizUrl>mopSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/mop.jpg">
+      <img src="/Home/images/mop.jpg">
       <div>Measure of Performance</div>
     </a>
 
     <a href="<@ofbizUrl>ncreportSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/nc.png">
+      <img src="/Home/images/nc.png">
       <div>Non-Conformance Report</div>
     </a>
 
     <a href="<@ofbizUrl>internalAuditNCSummary</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/summary.png">
+      <img src="/Home/images/summary.png">
       <div>Internal Audit NC Summary</div>
     </a>
 
     <a href="<@ofbizUrl>SkillMatrixSearch</@ofbizUrl>" class="tile-link">
-      <img src="/DemoPage/images/skill.png">
+      <img src="/Home/images/skill.png">
       <div>Skill Matrix</div>
     </a>
 
