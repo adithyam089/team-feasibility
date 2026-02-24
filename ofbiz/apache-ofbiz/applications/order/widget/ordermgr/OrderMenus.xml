@@ -224,7 +224,7 @@ under the License.
     </menu>
 
     <menu name="RequirementsTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
-        <menu-item name="FindRequirements" title="${uiLabelMap.OrderRequirements}">
+        <!--<menu-item name="FindRequirements" title="${uiLabelMap.OrderRequirements}">
             <link target="FindRequirements"/>
         </menu-item>
         <menu-item name="ApproveRequirements" title="${uiLabelMap.OrderApproveRequirements}">
@@ -235,7 +235,7 @@ under the License.
         </menu-item>
         <menu-item name="ApprovedProductRequirements" title="${uiLabelMap.OrderApprovedProductRequirements}">
             <link target="ApprovedProductRequirements"/>
-        </menu-item>
+        </menu-item>-->
     </menu>
 
     <menu name="RequirementTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
@@ -244,7 +244,7 @@ under the License.
                 <parameter param-name="requirementId" from-field="requirement.requirementId"/>
             </link>
         </menu-item>
-        <menu-item name="ListRequirementCustRequests" title="${uiLabelMap.OrderRequests}">
+        <!--<menu-item name="ListRequirementCustRequests" title="${uiLabelMap.OrderRequests}">
             <link target="ListRequirementCustRequests">
                 <parameter param-name="requirementId" from-field="requirement.requirementId"/>
             </link>
@@ -258,7 +258,7 @@ under the License.
             <link target="ListRequirementRoles">
                 <parameter param-name="requirementId" from-field="requirement.requirementId"/>
             </link>
-        </menu-item>
+        </menu-item>-->
         <menu-item name="ListRequirementProduct" title="Items">
              <condition>
                 <if-compare operator="equals" value="PRODUCT_REQUIREMENT" field="requirement.requirementTypeId"/>
@@ -305,7 +305,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ListQuoteAttributes" title="${uiLabelMap.CommonAttributes}">
+        <!--<menu-item name="ListQuoteAttributes" title="${uiLabelMap.CommonAttributes}">
             <condition>
                <and>
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
@@ -315,7 +315,7 @@ under the License.
             <link target="ListQuoteAttributes">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item>-->
         <!-- <menu-item name="ListQuoteCoefficients" title="${uiLabelMap.OrderOrderQuoteCoefficients}">
             <condition>
                 <and>
@@ -389,7 +389,7 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-        <menu-item name="ListQuoteNotes" title="${uiLabelMap.CommonNotes}">
+        <!--<menu-item name="ListQuoteNotes" title="${uiLabelMap.CommonNotes}">
             <condition>
                 <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
             </condition>
@@ -404,7 +404,7 @@ under the License.
             <link target="ListQuoteRoles">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
-        </menu-item>
+        </menu-item>-->
         <menu-item name="QuoteTerms" title="${uiLabelMap.PartyTerms}">
             <condition>
                 <and>
