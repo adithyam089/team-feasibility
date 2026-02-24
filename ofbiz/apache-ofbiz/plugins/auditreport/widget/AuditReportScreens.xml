@@ -819,7 +819,7 @@
         <section>
             <actions>
                 <set field="titleProperty" value="View Config Doc"/>  
-                 <set field="tabButtonItem" value="turtleDiagram"/>
+                <set field="tabButtonItem" value="turtleDiagram"/>
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/changeMangementRegeister.groovy"/>
             </actions>
             <widgets>
@@ -925,11 +925,8 @@
             <actions>
                 <set field="titleProperty" value="Configuration Management Audit"/>
                 <set field="tabButtonItem" value="cmAudit"/>
-            
-                <!-- Common script if needed -->
                 <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/cmAuditCommon.groovy"/>
             </actions>
-
             <widgets>
                 <decorator-screen name="As9100Decorator"
                               location="${parameters.mainDecoratorLocation}">
@@ -1609,5 +1606,19 @@
                     </decorator-screen>
                 </widgets>
             </section>
+    </screen>
+
+    <screen name="defaultLoad">
+        <section>
+            <widgets>
+                <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
+                    <decorator-section name="body">
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/default.ftl"/></html>
+                        </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
     </screen>
 </screens>
