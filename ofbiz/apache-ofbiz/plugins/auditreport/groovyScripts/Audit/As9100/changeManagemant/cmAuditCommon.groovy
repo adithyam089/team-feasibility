@@ -6,12 +6,166 @@ import org.apache.ofbiz.entity.condition.EntityOperator
 
 context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
 def userLogin = context.userLogin
+
+
+if (parameters.approver){
+    if(parameters.viewer){
+                        Map<String,Object> newApproval =[
+                                genId : delegator.getNextSeqId("DocumentApprovel"),
+                                docType:"config",
+                                docId:parameters.docId,
+                                statusId     : "Send For View",
+                                partyId:parameters.senderApprover,
+                        ]
+                delegator.create("DocumentApprovel",newApproval)
+                user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    def sendTo = emailDetail.infoString
+   
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+    dispatcher.runAsync("sendEmailNotification", [
+        userLogin : userLogin,
+        docId     : parameters.docId,
+        docType   : "config",
+        partyId   : parameters.senderApprover
+    ])
+                }
+    if(parameters.createApprover){
+        Map<String,Object> newApproval =[
+        genId : delegator.getNextSeqId("DocumentApprovel"),
+        docId:parameters.docId,
+        docType:"config",
+        statusId     : "Send to review",
+        partyId:parameters.senderApprover,
+    ]
+    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    def sendTo = emailDetail.infoString
+   
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+    delegator.create("DocumentApprovel",newApproval)
+    dispatcher.runAsync("sendEmailNotification", [
+        userLogin : userLogin,
+        docId     : parameters.docId,
+        docType   : "config",
+        partyId   : parameters.senderApprover
+    ])
+    }
+    if(parameters.approved == "ti"){
+            documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+            if(documentFlow){
+                documentFlow.shiftStatusId="Document Approved"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                if(parameters.senderApprover){
+                    Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docId:parameters.docId,
+                    docType:"config",
+                    statusId     : "Send Approve",
+                    partyId:parameters.senderApprover,
+                ]
+                    delegator.create("DocumentApprovel",newApproval)
+                    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                    logInfo("tested email" + user)
+                    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+                    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+                    def sendTo = emailDetail.infoString
+                
+                    if (!sendTo) {
+                        return ServiceUtil.returnError("Email address missing")
+                    }
+                    dispatcher.runAsync("sendEmailNotification", [
+                        userLogin : userLogin,
+                        docId     : parameters.docId,
+                        docType   : "config",
+                        partyId   : parameters.senderApprover
+                    ])
+                }
+            }
+
+        }
+        if(parameters.approved == "re"){
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Rejected By MR"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                if(parameters.senderApprover){
+                    Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docId:parameters.docId,
+                    docType:"config",
+                    statusId     : "Send Back to review",
+                    partyId:parameters.senderApprover,
+                ]
+                    delegator.create("DocumentApprovel",newApproval)
+                    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                    logInfo("tested email" + user)
+                    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+                    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+                    def sendTo = emailDetail.infoString
+                
+                    if (!sendTo) {
+                        return ServiceUtil.returnError("Email address missing")
+                    }
+                    dispatcher.runAsync("sendEmailNotification", [
+                        userLogin : userLogin,
+                        docId     : parameters.docId,
+                        docType   : "config",
+                        partyId   : parameters.senderApprover
+                    ])
+                }
+                }
+        }
+        
+}
+
+if(parameters.formateId){
+    tempformateId=parameters.formateId
+     def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
+                    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Document Approved"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+
+                ], EntityOperator.AND)
+                logInfo("tested")
+        
+        context.docSender=from('DocumentApprovel').where(completeCond).queryFirst()
+        shiftCond = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+            ], EntityOperator.OR)
+        statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
+        shiftCond
+        ], EntityOperator.AND)
+        approvals=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + approvals)
+        context.approvals=approvals
+         
+}
+
+
 if(parameters.printDoc) {
 
     logInfo("tets here + ${parameters.formateId}")
     def tempformateId=parameters.formateId
     approver=from("DocumentApprovel").where(["docId":tempformateId,"docType":"config"]).queryList()
-    logInfo("document"+ approver)
+    
     context.approver=from("DocumentApprovel").where(["docId":tempformateId,"docType":"config"]).queryList()
 
     def cleanValue = tempformateId?.toString()?.trim()
@@ -147,75 +301,4 @@ if(parameters.printDoc) {
     logInfo("width" + context.pageLayoutWidth)
     logInfo("CM Audit loaded. Rows=${finalRows.size()}, Cols=${columnSet.size()}") 
     
-}
-
-if (parameters.approver){
-    if(parameters.createApprover){
-        Map<String,Object> newApproval =[
-        genId : delegator.getNextSeqId("DocumentApprovel"),
-        docId:parameters.docId,
-        docType:"config",
-        statusId     : "Send to review",
-        partyId:parameters.senderApprover,
-    ]
-        delegator.create("DocumentApprovel",newApproval)
-    }
-    if(parameters.approved == "ti"){
-            documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
-            if(documentFlow){
-                documentFlow.shiftStatusId="Document Approved"
-                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
-                documentFlow.remarksContent=parameters.remarks
-                documentFlow.store()
-                if(parameters.senderApprover){
-                    Map<String,Object> newApproval =[
-                    genId : delegator.getNextSeqId("DocumentApprovel"),
-                    docId:parameters.docId,
-                    docType:"config",
-                    statusId     : "Send Approve",
-                    partyId:parameters.senderApprover,
-                ]
-                    delegator.create("DocumentApprovel",newApproval)
-                }
-            }
-
-        }
-        if(parameters.approved == "re"){
-                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
-                if(documentFlow){
-                documentFlow.shiftStatusId="Rejected By MR"
-                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
-                documentFlow.remarksContent=parameters.remarks
-                documentFlow.store()
-                if(parameters.senderApprover){
-                    Map<String,Object> newApproval =[
-                    genId : delegator.getNextSeqId("DocumentApprovel"),
-                    docId:parameters.docId,
-                    docType:"config",
-                    statusId     : "Send Back to review",
-                    partyId:parameters.senderApprover,
-                ]
-                    delegator.create("DocumentApprovel",newApproval)
-                }
-                }
-        }
-        
-}
-
-if(parameters.formateId){
-    tempformateId=parameters.formateId
-shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
-
-        statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
-        shiftCond
-        ], EntityOperator.AND)
-        approvals=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approvals)
-        context.approvals=approvals
 }

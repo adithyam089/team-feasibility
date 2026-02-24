@@ -48,6 +48,21 @@ if (parameters.docId && parameters.printdoc) {
                                 partyId:parameters.senderApprover,
                         ]
                         delegator.create("DocumentApprovel",newApproval)
+                         user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                        logInfo("tested email" + user)
+                        emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+                        emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+                        def sendTo = emailDetail.infoString
+                        
+                        if (!sendTo) {
+                                return ServiceUtil.returnError("Email address missing")
+                        }
+                        dispatcher.runAsync("sendEmailNotification", [
+                                userLogin : userLogin,
+                                docId     : parameters.docId,
+                                docType   : "plan",
+                                partyId   : parameters.senderApprover
+                        ])
                 }
         }
         if(parameters.approved == "ti"){

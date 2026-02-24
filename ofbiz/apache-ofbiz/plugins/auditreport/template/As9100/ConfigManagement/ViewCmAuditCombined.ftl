@@ -26,7 +26,6 @@
             <form method="post" id="sendForm" action="ViewCmAuditCombined">
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
-                <input type="hidden" name="genId" value="${genId}" />
                 <input type="hidden" name="printDoc" value="done" />
                 <input type="hidden" name="approver" value="done" />
                 <input type="hidden" name="createApprover" value="done" />
@@ -52,7 +51,6 @@
                 <input type="hidden" name="flowId" value="${approvals.genId}" />  
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
-                <input type="hidden" name="genId" value="${genId}" />
                 <input type="hidden" name="printDoc" value="done" />
                 <input type="hidden" name="approver" value="done" />
                 <input type="hidden" name="approved" id="approvedFlag" />
@@ -73,8 +71,33 @@
                     
                 </div>
             </form>
-            <button type="button" id="approveBtn">Approve</button>
+            <button type="button" id="approveBtn">Accept</button>
             <button type="button" id="rejectBtn">Reject</button>
+         </section>
+
+    </#if>
+    <#if docSender?has_content>
+    
+    <section class="card">
+            <form method="post" action="ViewCmAuditCombined">
+                <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
+                <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
+                <input type="hidden" name="printDoc" value="done" />
+                <input type="hidden" name="approver" value="done" />
+                 <input type="hidden" name="viewer" value="done" />
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="preparer">Send Document To</label>
+                        <select name="senderApprover">
+                        <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
+                    </div>   
+                </div>
+                 <button type="submit" >Send</button>
+            </form>
          </section>
     </#if>
 

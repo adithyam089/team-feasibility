@@ -472,15 +472,19 @@ td .cell-editable:focus {
                              <td style="display:none;"><div class="cell-editable" contentEditable="false">${data.genId}</div></td>
                             <td><div class="cell-editable" contentEditable="false">${data.description}</div></td>
                             <td style="width:1rem">
-                             <select>
-    <option value="YES" <#if data.status == "YES">selected</#if>>Yes</option>
-    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
-    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
-</select>
-
+                                <select>
+                                    <option value="YES" <#if data.status == "YES">selected</#if>>Yes</option>
+                                    <option value="NO"  <#if data.status == "NO">selected</#if>>NO</option>
+                                    <option value="NA"  <#if data.status == "NA">selected</#if>>NA</option>
+                                </select>
                             </td>
-                            <td><div class="cell-editable" contentEditable="false">${data.remarks} </div></td>
-                            <td><div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> </div></td>
+                            <td>
+                                <div class="cell-editable" contentEditable="false">${data.remarks} </div>
+                            </td>
+                            <td>
+                                <div class="cell-editable" contentEditable="<#if data.feedback?has_content>false<#else>true</#if>"><#if data.feedback?has_content><#list data.feedback as feed>${feed.additionalDetail!""}</#list></#if> 
+                                </div>
+                            </td>
                             <td>
                                 <#if data.docs?has_content><#list data.docs as feed>
                                 <h4>${feed.fileName}</h4>

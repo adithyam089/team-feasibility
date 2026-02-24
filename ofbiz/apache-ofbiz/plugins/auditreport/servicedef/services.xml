@@ -347,6 +347,17 @@
     <attribute name="ncReport" type="java.util.List" mode="IN"/>
 </service>
 
+<service name="sendEmailNotification"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/IRIS/uploadContent.groovy"
+         invoke="sendNotification"
+         auth="true">
+    <description>Create Audit NC Report</description>
+    <attribute name="docId" type="String" mode="IN"/>
+    <attribute name="docType" type="String" mode="IN"/>
+    <attribute name="partyId" type="String" mode="IN"/>
+</service>
+
 <service name="updateAuditNC"
          engine="groovy"
          location="component://AuditReport/groovyScripts/Audit/IRIS/ncReport.groovy"
