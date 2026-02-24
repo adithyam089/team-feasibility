@@ -449,6 +449,8 @@ td input{
       </tbody>
     </table>
   </div>
+  
+  <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
     <footer class="footer">
       <div>Prepared By:<input  id="preparer" /></div>
       <div>Preview By:<input id="previewer" /></div>
@@ -466,7 +468,6 @@ td input{
     </div>
     </footer>
 
-  <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.2rem;">Save</button>
   <button id="UpdateBtn" style="color:white; font-size:1.2rem; display:none;">Update</button>
 </div>
