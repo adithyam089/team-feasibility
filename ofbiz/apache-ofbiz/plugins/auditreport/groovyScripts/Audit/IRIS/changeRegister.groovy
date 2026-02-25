@@ -70,8 +70,68 @@ def createChangeRegister() {
         }
     }
 }
+def updateChangeRegister() {
 
+    logInfo("Update Change Register Service Started")
 
+    List<Map<String, Object>> partiesDetails = parameters.changeRegister
+    logInfo("input: " + partiesDetails)
+
+    if (!partiesDetails) {
+        logError("No changeRegister data received")
+        return
+    }
+
+    def last = partiesDetails[-1]
+    def docId = String.valueOf(last.docId)
+
+    if (!docId) {
+        logError("Missing docId for update")
+        return
+    }
+
+    // Fetch existing record (same as RiskManagement)
+    def changeData = from("ChangeRegisterData")
+                        .where("docId", docId)
+                        .queryFirst()
+
+    if (!changeData) {
+        logError("No existing record found for docId: " + docId)
+        return
+    }
+
+    def parties = partiesDetails[0]
+
+    // Update fields
+    changeData.changeDate        = parties.changeDate ?: UtilDateTime.nowTimestamp()
+    changeData.changeMan         = parties.changeMan
+    changeData.changeMachine     = parties.changeMachine
+    changeData.changeMaterial    = parties.changeMaterial
+    changeData.changeMethod      = parties.changeMethod
+    changeData.changeType        = parties.changeType
+    changeData.requestBy         = parties.requestBy
+    changeData.approveBy         = parties.approveBy
+    changeData.custCommunication = parties.custCommunication
+    changeData.remark            = parties.remark
+    changeData.status            = parties.status ?: changeData.status
+
+    changeData.store()
+
+    logInfo("output: " + changeData)
+
+    // Audit entry (same as RiskManagement)
+    genId = delegator.getNextSeqId("updateDocuments")
+    Map<String, Object> newHeader = [
+        genId            : genId,
+        docId            : docId,
+        userLogin        : userLogin,
+        dateOfUserChange : UtilDateTime.nowTimestamp()
+    ]
+
+    delegator.create("updateDocuments", newHeader)
+
+    return [docId: docId]
+}
 
 if (parameters.approver == 'update') {
 
@@ -128,6 +188,7 @@ if (parameters.approver == 'update') {
 
 if (parameters.docId && parameters.printdoc) {
     logInfo("Generating report for docId: " + parameters.docId)
+    context.docId = parameters.docId
 
     def fematitle = from('ChangeRegister').where('docId', parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
