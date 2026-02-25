@@ -44,6 +44,21 @@ def createChangeRegister() {
     ]
 
     delegator.create("DocumentApprovel", newApproval)
+    user=from("UserLogin").where('userLoginId',last.nextSender).queryFirst()
+        logInfo("tested email" + user)
+        emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        def sendTo = emailDetail.infoString
+   
+        if (!sendTo) {
+            return ServiceUtil.returnError("Email address missing")
+        }
+        dispatcher.runAsync("sendEmailNotification", [
+            userLogin : userLogin,
+            docId     : docId,
+            docType   : "Risk",
+            partyId   : last.nextSender
+        ])
 
     (0..<partiesDetails.size()-1).each { i ->
 
@@ -113,7 +128,7 @@ def updateChangeRegister() {
     changeData.approveBy         = parties.approveBy
     changeData.custCommunication = parties.custCommunication
     changeData.remark            = parties.remark
-    changeData.status            = parties.status ?: changeData.status
+    changeData.status            =  "Open"
 
     changeData.store()
 
@@ -237,6 +252,7 @@ if (parameters.docId && parameters.printdoc) {
     approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
     logInfo("test"+approvalBox)
     endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    logInfo("end findeer"+endFinder)
     logInfo("End "+ endFinder)
     closedRequest=null
     if(endFinder){
@@ -244,7 +260,6 @@ if (parameters.docId && parameters.printdoc) {
     }
     context.approvalBox=approvalBox
     context.closedRequest=closedRequest
-
 }
 
 
@@ -263,11 +278,10 @@ if(parameters.docId && parameters.approved) {
     context.ramsOutputTitle = fematitle
     stuatsDoc=""
     if(parameters.open){
-        fematitle.stuatsDoc="closed"
+        fematitle.status="closed"
         stuatsDoc="closed"
         fematitle.store()
     }
-
     context.date = fematitle?.date
     def documentFlow = from('DocumentApprovel').where('genId', parameters.flowId).queryFirst()
     
@@ -381,7 +395,7 @@ if(parameters.docId && parameters.approved) {
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
     logInfo("It is working here" + approval)
     context.approval=approval
-    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+    approvalList=from('DocumentApprovel').where(["docId":parameters.docId,'docType':"change"]).queryList()
     logInfo("It is working here" + parameters.docId)
     context.approvalList=approvalList
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()

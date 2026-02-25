@@ -184,19 +184,19 @@ under the License.
   }
 
   button {
-    background: #0c2d7c;
-    color: white;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 2rem;
-    transition: background 0.3s ease;
-  }
+      background: #0c2d7c;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: background 0.3s ease;
+    }
 
-  button:hover {
-    background: #09205a;
-  }
+    button:hover {
+      background: #09205a;
+    }
 
   .footer {
     display: grid;
@@ -557,14 +557,20 @@ under the License.
     height: 120px;
   }
 }
-
+ .top-title-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .top-title-container h1{
+        font-size:25px !important;
+    }
 </style>
 <#assign i=0/>
-<button type="button"
-        class="buttontext create"
-        onclick="location.href='<@ofbizUrl>ChangeRegister</@ofbizUrl>'">
-    Back
-</button>
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="ChangeRegister"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">CHANGE MANAGEMENT REGISTER </h1>
