@@ -336,6 +336,16 @@ under the License.
             <response name="success" type="view" value="CreateChangeRegisterDoc"/>
             <response name="error" type="view" value="CreateChangeRegisterDoc"/>
     </request-map>
+    <request-map uri="updateChangeRegister">
+            <!-- <event type="service" invoke="createQuestion"/>
+            <response name="success" type="view" value="config"/> -->
+            <security https="true" auth="true"/>
+            <event type="service" path="" invoke="updateChangeRegister"/>
+            <response name="success" type="request-redirect" value="ViewChangeRegister">
+                <redirect-parameter name="printdoc" value="done"/>
+                <redirect-parameter name="docId"/>
+            </response>
+    </request-map>
     <request-map uri="approveChangeManagement">
     <security https="true" auth="true"/>
     <response name="success" type="view" value="approveChangeManagement"/>

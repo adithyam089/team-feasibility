@@ -869,6 +869,13 @@ under the License.
 
 </div>
 
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text">Saving...</div>
+  </div>
+</div>
+
 <script>
 let currentCell = null;
 
@@ -925,4 +932,133 @@ document.getElementById("rejectBtn")?.addEventListener("click", function () {
     // Refresh the page after short delay to allow server to process
     setTimeout(() => { location.reload(); }, 500);
 });
+
+function updateFemaNumber(femano, rev) {
+  let cleaned = femano.replace(/_R\d+$/, "");
+  return cleaned + "_R" + rev;
+}
+
+document.getElementById("SaveBtn").addEventListener("click", function () {
+
+
+  const saveDate = document.getElementById("saveDate").value;
+  const preparer = document.getElementById("preparer").value;
+  const docId = ${docId};
+
+ 
+
+  const data = [];
+
+  const rows = document.querySelectorAll("table tbody tr");
+
+  rows.forEach(row => {
+
+    const cells = row.querySelectorAll("td");
+
+    const rowConfrom = cells[0]?.innerText.trim() || "";
+
+    if (!rowConfrom) return;
+
+    const rowData = {};
+
+
+    rowData["changeDate"] =
+      cells[1]?.querySelector("input")?.value || "";
+
+    rowData["changeMan"] =
+      cells[2]?.innerText.trim() || "";
+
+    rowData["changeMachine"] =
+      cells[3]?.innerText.trim() || "";
+
+    rowData["changeMaterial"] =
+      cells[4]?.innerText.trim() || "";
+
+    rowData["changeMethod"] =
+      cells[5]?.innerText.trim() || "";
+
+    rowData["changeType"] =
+      cells[6]?.querySelector("select")?.value || "";
+
+    rowData["requestBy"] =
+      cells[7]?.innerText.trim() || "";
+
+    rowData["approveBy"] =
+      cells[8]?.innerText.trim() || "";
+
+    rowData["custCommunication"] =
+      cells[9]?.innerText.trim() || "";
+
+    rowData["remark"] =
+      cells[10]?.innerText.trim() || "";
+
+
+    // ===== STATUS DEFAULT OPEN =====
+    let statusVal = cells[11]?.innerText.trim();
+
+    if (!statusVal || statusVal.length === 0) {
+      statusVal = "OPEN";      
+    }
+
+    rowData["status"] = statusVal;
+
+    data.push(rowData);
+  });
+
+  const rowDataHeader = {
+    docId: docId,
+
+    saveDate: saveDate,
+
+    preparer: preparer,
+
+    type: "CHANGEREGISTER",
+
+    nextSender:
+      document.getElementById("sender").value,
+  };
+
+  data.push(rowDataHeader);
+  console.log(data)
+  const payload =
+    JSON.stringify({ changeRegister: data });
+
+  document.getElementById("loadingOverlay").style.display = "flex";
+
+
+  // ===== AJAX SAVE =====
+  const xhr = new XMLHttpRequest();
+
+  xhr.open(
+    "POST",
+    "/AuditReport/control/updateChangeRegister",
+    true
+  );
+
+  xhr.setRequestHeader(
+    "Content-Type",
+    "application/json"
+  );
+
+  xhr.onreadystatechange = function () {
+
+    if (xhr.readyState === 4) {
+
+      document.getElementById("loadingOverlay").style.display = "none";
+
+      document.getElementById("SaveBtn").style.display = "none";
+      document.getElementById("addRowBtn").style.display = "none";
+
+      if (xhr.status === 200) {
+        alert("Data Stored successfully.");
+      } else {
+        alert("Failed to submit data.");
+      }
+    }
+  };
+
+  xhr.send(payload);
+
+});
+
 </script>
