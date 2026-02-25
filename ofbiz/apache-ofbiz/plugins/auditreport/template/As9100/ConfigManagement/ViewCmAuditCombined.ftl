@@ -20,8 +20,8 @@
 
     <#include "component://AuditReport/template/IRIS/viewCmAudit.ftl">
 
-    <#if approver?has_content>
-    <#else>
+    <#--  <#if approver?has_content>
+    <#else>  -->
     <section class="card">
             <form method="post" id="sendForm" action="ViewCmAuditCombined">
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
@@ -42,7 +42,7 @@
                  <button type="submit" >Send</button>
             </form>
          </section>
-    </#if>
+    <#--  </#if>  -->
 
     <#if approvals?has_content>
         <section class="card">

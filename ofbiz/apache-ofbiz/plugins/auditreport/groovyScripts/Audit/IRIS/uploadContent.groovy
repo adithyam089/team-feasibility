@@ -67,9 +67,10 @@ def sendNotification() {
         Regards,<br/>
         <b>Iso Team</b>
     """
-
+ fromEmail=from('SystemProperty').where('systemPropertyId','mail.smtp.auth.user').queryFirst()
+    logInfo("tested Email" + fromEmail.systemPropertyValue)
     Map mailCtx = [
-            sendFrom   : "balamuruganb0911@gmail.com",
+            sendFrom   : fromEmail.systemPropertyValue,
             sendTo     : sendTo,
             subject    : "Audit Document Approval",
             bodyScreenUri:"component://AuditReport/widget/AuditReportScreens.xml#defaultEmailTemplate",
