@@ -123,7 +123,7 @@ button:hover {
 
     <div class="grid grid-3">
       <div class="form-group grid-3">
-        <label class="required">Change Request ID</label>
+        <label >Change Request ID</label>
         <input type="text" name="changeRequestId">
       </div>
     </div>
@@ -133,7 +133,7 @@ button:hover {
     <div class="grid">
 
       <div class="form-group">
-        <label class="required">Approval Status</label>
+        <label >Approval Status</label>
         <select name="approvalStatus">
           <option value="APPROVED">Approve</option>
           <option value="REJECTED">Reject</option>
@@ -152,7 +152,7 @@ button:hover {
     <div class="grid">
 
       <div class="form-group">
-        <label class="required">Change Incorporated</label>
+        <label >Change Incorporated</label>
         <select name="changeIncorporated">
           <option value="YES">Yes</option>
           <option value="NO">No</option>
@@ -160,12 +160,12 @@ button:hover {
       </div>
 
       <div class="form-group">
-        <label class="required">Final Rev No</label>
+        <label >Final Rev No</label>
         <input type="text" name="finalRevNo">
       </div>
 
       <div class="form-group">
-        <label class="required">Final Rev Date</label>
+        <label >Final Rev Date</label>
         <input type="date" name="finalRevDate">
       </div>
     </div>

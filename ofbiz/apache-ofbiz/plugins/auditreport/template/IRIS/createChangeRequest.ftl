@@ -107,7 +107,7 @@ button:hover {
     <div class="grid">
 
       <div class="form-group">
-        <label class="required">Doc No</label>
+        <label >Doc No</label>
         <input type="text" name="docNo" required>
       </div>
 
@@ -117,7 +117,7 @@ button:hover {
       </div>
 
       <div class="form-group">
-        <label class="required">Rev Date</label>
+        <label >Rev Date</label>
         <input type="date" name="revDate" required>
       </div>
 
@@ -127,7 +127,7 @@ button:hover {
       </div>
 
       <div class="form-group">
-        <label class="required">Department</label>
+        <label >Department</label>
         <select name="department" required>
           <option value="">-- Select --</option>
           <option value="Purchase">Purchase</option>
@@ -144,7 +144,7 @@ button:hover {
       </div>
 
       <div class="form-group grid-2">
-        <label class="required">Type of Change</label>
+        <label >Type of Change</label>
         <select name="changeType" required>
           <option value="">-- Select --</option>
           <option value="Engineering">Engineering</option>
@@ -156,7 +156,7 @@ button:hover {
       </div>
 
       <div class="form-group grid-3">
-        <label class="required">Change Description</label>
+        <label >Change Description</label>
         <textarea name="changeDescription" rows="4" required></textarea>
       </div>
 
@@ -171,17 +171,17 @@ button:hover {
       </div>
 
       <div class="form-group">
-        <label class="required">Date</label>
+        <label >Date</label>
         <input type="date" name="originatorDate" required>
       </div>
 
 <div class="form-group">
-  <label class="required">Email From</label>
+  <label >Email From</label>
   <input type="email" name="emailFrom" required>
 </div>
 
 <div class="form-group">
-  <label class="required">Email To</label>
+  <label >Email To</label>
   <input type="email" name="emailTo" required>
 </div>
 
