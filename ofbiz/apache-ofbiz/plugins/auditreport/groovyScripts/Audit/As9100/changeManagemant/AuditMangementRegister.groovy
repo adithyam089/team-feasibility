@@ -47,7 +47,21 @@ def createAuditSchedule(){
             partyId:auditScheduleDatas.document[0].senderApprover,
         ]
         delegator.create("DocumentApprovel",newApproval)
-        
+         user=from("UserLogin").where('userLoginId',auditScheduleDatas.document[0].senderApprover).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    def sendTo = emailDetail.infoString
+   
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+    dispatcher.runAsync("sendEmailNotification", [
+        userLogin : userLogin,
+        docId     : docId,
+        docType   : "schedule",
+        partyId   : auditScheduleDatas.document[0].senderApprover
+    ])
         auditScheduleDatas.versionControl.each{data ->
             def process = data.process
             def auditDate = data.auditDate
@@ -121,6 +135,21 @@ def createAuditPlan() {
         partyId:inputJson.document.senderApprover,
     ]
     delegator.create("DocumentApprovel",newApproval)
+     user=from("UserLogin").where('userLoginId',inputJson.document.senderApprover).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    def sendTo = emailDetail.infoString
+   
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+    dispatcher.runAsync("sendEmailNotification", [
+        userLogin : userLogin,
+        docId     : docId,
+        docType   : "plan",
+        partyId   : inputJson.document.senderApprover
+    ])
     logInfo("department" + inputJson.departments)
     inputJson.departments.each { dept ->
     departmentId = delegator.getNextSeqId("InternalAuditDepartment")

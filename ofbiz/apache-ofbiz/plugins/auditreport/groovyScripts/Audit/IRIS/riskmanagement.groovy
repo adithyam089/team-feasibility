@@ -65,6 +65,21 @@ def createRiskManagement(){
         partyId:partiesDetails[-1].nextSender,
     ]
     delegator.create("DocumentApprovel",newApproval)
+    user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    def sendTo = emailDetail.infoString
+   
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+    dispatcher.runAsync("sendEmailNotification", [
+        userLogin : userLogin,
+        docId     : docId,
+        docType   : "Risk",
+        partyId   : partiesDetails[-1].nextSender
+    ])
         def parties = partiesDetails[i]
     if (parties != null && parties instanceof Map) {
                         def genId = delegator.getNextSeqId("DesignDatas")
@@ -209,6 +224,21 @@ if (parameters.docId && parameters.printdoc) {
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
+            user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
+            logInfo("tested email" + user)
+            emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+            emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+            def sendTo = emailDetail.infoString
+        
+            if (!sendTo) {
+                return ServiceUtil.returnError("Email address missing")
+            }
+            dispatcher.runAsync("sendEmailNotification", [
+                userLogin : userLogin,
+                docId     : parameters.docId,
+                docType   : "Risk",
+                partyId   : parameters.senderApprover
+            ])
             }
             if(!parameters.role){
 
