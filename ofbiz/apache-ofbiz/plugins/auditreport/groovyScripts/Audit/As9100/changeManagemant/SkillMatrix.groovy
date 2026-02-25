@@ -49,13 +49,9 @@ if(parameters.approved == "Approve") {
         documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
         documentFlow.remarksContent = parameters.remarks
         documentFlow.store()
-
-        // 🔹 Update header → ONLY Approved By Current User
         fematitle.statusId = "Approved By " + currentApprover
         fematitle.approvedBy = currentApprover
         fematitle.store()
-
-        // 🔥 Create next approval level (BUT DO NOT CHANGE HEADER STATUS AGAIN)
         if(parameters.sendToApprover){
 
             delegator.create("DocumentApprovel", [

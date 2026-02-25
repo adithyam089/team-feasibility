@@ -43,69 +43,68 @@ def createRiskManagement(){
     
     logInfo('Uploaded file found; processing sub-content'+partiesDetails)
     if(type == "As9100"){
-    
-    
     (0..<partiesDetails.size()-1).each{ i ->
-    docId = delegator.getNextSeqId("RiskManagementHeader")
-    Map<String,Object> newHeader =[
-        docId:docId,
-        statusId     : "Send Approval to HOD",
-        date:partiesDetails[-1].saveDate,
-        prepared:userLogin.userLoginId,
-        stuatsDoc:"Open",
-        typeHeader:partiesDetails[-1].type,
-    ]
-    delegator.create("RiskManagementHeader",newHeader)
-    Map<String,Object> newApproval =[
-        genId : delegator.getNextSeqId("DocumentApprovel"),
-        docId:docId,
-        docType:"Risk",
-        statusId     : "Send Approval to HOD",
-        acknoweldge:partiesDetails[-1].acknolwedge,
-        partyId:partiesDetails[-1].nextSender,
-    ]
-    delegator.create("DocumentApprovel",newApproval)
-    user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
-    logInfo("tested email" + user)
-    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    def sendTo = emailDetail.infoString
+        docId = delegator.getNextSeqId("RiskManagementHeader")
+        Map<String,Object> newHeader =[
+            docId:docId,
+            statusId     : "Send Approval to HOD",
+            date:partiesDetails[-1].saveDate,
+            prepared:userLogin.userLoginId,
+            stuatsDoc:"Open",
+            typeHeader:partiesDetails[-1].type,
+        ]
+        delegator.create("RiskManagementHeader",newHeader)
+        Map<String,Object> newApproval =[
+            genId : delegator.getNextSeqId("DocumentApprovel"),
+            docId:docId,
+            docType:"Risk",
+            statusId     : "Send Approval to HOD",
+            acknoweldge:partiesDetails[-1].acknolwedge,
+            partyId:partiesDetails[-1].nextSender,
+        ]
+        delegator.create("DocumentApprovel",newApproval)
+        user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
+        logInfo("tested email" + user)
+        emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        def sendTo = emailDetail.infoString
    
-    if (!sendTo) {
-        return ServiceUtil.returnError("Email address missing")
-    }
-    dispatcher.runAsync("sendEmailNotification", [
-        userLogin : userLogin,
-        docId     : docId,
-        docType   : "Risk",
-        partyId   : partiesDetails[-1].nextSender
-    ])
-        def parties = partiesDetails[i]
-    if (parties != null && parties instanceof Map) {
-                        def genId = delegator.getNextSeqId("DesignDatas")
-                        Map<String, Object> newTable = [
-                    genId                : genId,
-                    docId                : docId,
-                    serialNo             : parties.serialNo,
-                    interestedParties    : parties.interestedParties,
-                    riskIdentified       : parties.riskIdentified,
-                    consequences         : parties.consequences,
-                    opportunities        : parties.opportunities,
-                    o1                   : parties.O1,
-                    c1                   : parties.C1,
-                    rpn1                 : parties.rpn1,
-                    controlsMitigation   : parties.controlsAvailable,
-                    o2                   : parties.O2,
-                    c2                   : parties.C2,
-                    rpn2                 : parties.rpn2,
-                    riskAcceptability    : parties.riskAcceptance,
-                    actionPlan           : parties.actionPlan,
-                    responsibility       : parties.responsibility,
-                    targetDate           : parties.targetDate
-                        ]
-                        delegator.create("RiskManagementData", newTable)
+        if (!sendTo) {
+            return ServiceUtil.returnError("Email address missing")
         }
-    }
+        dispatcher.runAsync("sendEmailNotification", [
+            userLogin : userLogin,
+            docId     : docId,
+            docType   : "Risk",
+            partyId   : partiesDetails[-1].nextSender
+        ])
+    
+        def parties = partiesDetails[i]
+        if (parties != null && parties instanceof Map) {
+                            def genId = delegator.getNextSeqId("DesignDatas")
+                            Map<String, Object> newTable = [
+                        genId                : genId,
+                        docId                : docId,
+                        serialNo             : parties.serialNo,
+                        interestedParties    : parties.interestedParties,
+                        riskIdentified       : parties.riskIdentified,
+                        consequences         : parties.consequences,
+                        opportunities        : parties.opportunities,
+                        o1                   : parties.O1,
+                        c1                   : parties.C1,
+                        rpn1                 : parties.rpn1,
+                        controlsMitigation   : parties.controlsAvailable,
+                        o2                   : parties.O2,
+                        c2                   : parties.C2,
+                        rpn2                 : parties.rpn2,
+                        riskAcceptability    : parties.riskAcceptance,
+                        actionPlan           : parties.actionPlan,
+                        responsibility       : parties.responsibility,
+                        targetDate           : parties.targetDate
+                            ]
+                delegator.create("RiskManagementData", newTable)
+            }
+        }
     }
     else if(type == "CONTROLMATRIX"){
        def docId=partiesDetails[-1].docId
@@ -224,7 +223,7 @@ if (parameters.docId && parameters.printdoc) {
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
-            user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
+            user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
             logInfo("tested email" + user)
             emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
             emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
@@ -315,7 +314,7 @@ if (parameters.docId && parameters.printdoc) {
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
     logInfo("It is working here" + approval)
     context.approval=approval
-    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
+    approvalList=from('DocumentApprovel').where(["docId":parameters.docId,"docType":"Risk"]).queryList()
     logInfo("It is working here" + parameters.docId)
     context.approvalList=approvalList
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
