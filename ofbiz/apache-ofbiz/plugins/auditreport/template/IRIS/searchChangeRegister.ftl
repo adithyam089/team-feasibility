@@ -334,21 +334,29 @@
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
 
 
 <#assign i = 0/>
-<button type="button"
-        class="buttontext create"
+<#--  <button type="button"
+        class="buttontext "
         onclick="location.href='<@ofbizUrl>CreateChangeRegisterDoc</@ofbizUrl>'">
     ${uiLabelMap.CommonCreate}
-</button>
-
+</button>  -->
+ <div class="top-title-container">
+    <h1>Change Management</h1>
+    <a style="color:white;font-size:1.2rem;" href="CreateChangeRegisterDoc"><button id="printBtn">Create</button></a> 
+  </div>
 <div class="container">
 
-<header class="header">
-    <h1 style="color:white;">Change Management Register</h1>
-</header>
 
 <div class="scroll-wrapper">
 

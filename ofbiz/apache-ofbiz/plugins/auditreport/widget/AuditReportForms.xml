@@ -870,6 +870,8 @@
         <field name="reviewedBy" ><display/></field>
         <field name="reviewedOn" ><hidden /></field>
         <field name="updateNo"><hidden /></field>
+               <field name="statusId"><hidden /></field>
+         
         <field name="addtionalDetail"><hidden /></field>
         <field name="nextReviewOn"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
@@ -895,7 +897,8 @@
         <field name="noConditionFind"><hidden value="Y"/></field>
         <field name="reviewedOn"><hidden /></field>
         <field name="nextReviewOn"><hidden /></field>
-         <field name="reviewedOn"><hidden /></field>
+         <field name="statusId"><hidden /></field>
+         
         <field name="nextReviewOn"><hidden /></field>
         <field name="updateNo"><hidden /></field>
         <field name="quality"><hidden /></field>

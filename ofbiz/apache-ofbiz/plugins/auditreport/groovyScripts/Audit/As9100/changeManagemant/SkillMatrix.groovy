@@ -230,7 +230,7 @@ def createSkillMatrix() {
     delegator.create("DocumentApprovel", [
         genId    : delegator.getNextSeqId("DocumentApprovel"),
         docId    : skillDocId,
-        doctype   : "skill",
+        docType   : "skill",
         statusId : "Send Approval to MR",
         partyId  : sendToApprover
     ])
