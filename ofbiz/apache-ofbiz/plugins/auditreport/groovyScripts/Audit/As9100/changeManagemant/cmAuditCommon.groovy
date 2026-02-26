@@ -1,5 +1,6 @@
 import org.apache.ofbiz.base.util.*
 import java.sql.Timestamp
+import org.apache.ofbiz.service.ServiceUtil
 import java.text.SimpleDateFormat
 import org.apache.ofbiz.entity.condition.EntityCondition
 import org.apache.ofbiz.entity.condition.EntityOperator
@@ -21,6 +22,9 @@ if (parameters.approver){
                 user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
     logInfo("tested email" + user)
     emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+     if (!emailpurpose) {
+        return ServiceUtil.returnError("Email address missing")
+    }
     emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
     def sendTo = emailDetail.infoString
    
@@ -156,7 +160,9 @@ if(parameters.formateId){
         approvals=from('DocumentApprovel').where(statusCond).queryFirst()
         logInfo("It is working here" + approvals)
         context.approvals=approvals
-         
+        approvalList=from('DocumentApprovel').where(["docId":parameters.docId,"docType":"config"]).queryList()
+        logInfo("It is working here" + parameters.docId)
+        context.approvalList=approvalList 
 }
 
 

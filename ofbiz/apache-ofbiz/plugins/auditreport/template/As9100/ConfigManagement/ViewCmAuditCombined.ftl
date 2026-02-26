@@ -6,6 +6,68 @@
   }
   .top-title-container h1{
       font-size:25px !important;
+  } .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem 0;
+  }
+
+  .flow-item {
+      display: flex;
+      align-items: center;
+  }
+
+  .flow-circle {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #000;
+      border-radius: 5%;
+      display: flex;
+      padding:10px;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      background: #fff;
+  }
+
+  .flow-line {
+      width: 120px;
+      height: 3px;
+      background: #000;
+      position: relative;
+      margin: 0 10px;
+  }
+
+  .flow-text {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      padding: 0 6px;
+  }
+
+  .remarks-box {
+    margin-top: 8px
+    width: 220px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #f1f3f8;
+    border-left: 4px solid #0c2d7c;
+    font-size: 1.2rem;
+  }
+
+  .remarks-text {
+    margin-top: 4px;
+    color: #333;
+  }
+
+  .flex{
+    flex-direction:column;
   }
 </style>
 <div class="top-title-container">
@@ -20,8 +82,8 @@
 
     <#include "component://AuditReport/template/IRIS/viewCmAudit.ftl">
 
-    <#--  <#if approver?has_content>
-    <#else>  -->
+    <#if approver?has_content>
+    <#else>
     <section class="card">
             <form method="post" id="sendForm" action="ViewCmAuditCombined">
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
@@ -42,7 +104,7 @@
                  <button type="submit" >Send</button>
             </form>
          </section>
-    <#--  </#if>  -->
+    </#if>
 
     <#if approvals?has_content>
         <section class="card">
@@ -87,7 +149,7 @@
                  <input type="hidden" name="viewer" value="done" />
                 <div class="grid">
                     <div class="form-group">
-                        <label for="preparer">Send Document To</label>
+                        <label for="preparer">Send the Document To View</label>
                         <select name="senderApprover">
                         <option value=""></option>
                             <#list userLoginList as login>
@@ -100,7 +162,46 @@
             </form>
          </section>
     </#if>
+<div class="flow-container">
+    <#if cmAuditListTitle.auditor?has_content>
+      <div class="flow-item">
+          <div class="flow-circle">Auditor    ${cmAuditListTitle.auditor!''}</div>
+      </div>
+    </#if>
+    <#if approvalList?has_content>
+  <#list approvalList as approval>
 
+    <div class="flow-line">
+      <span class="flow-text">Send To -</span>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-circle flex">
+        <p>
+        ${approval.partyId}
+        <br/>
+        <#if approval.shiftStatusId?has_content>
+          Approved
+        <#else>
+          ${approval.statusId}
+        </#if>
+        </p>
+        
+      
+      <#if approval.remarksContent?has_content>
+        <div class="remarks-box">
+          <strong>Remarks:</strong>
+          <div class="remarks-text">
+            ${approval.remarksContent!""}
+          </div>
+        </div>
+      </#if>
+      </div>
+    </div>
+
+  </#list>
+    </#if>
+</div>
 
 <script>
 document.getElementById("approveBtn")?.addEventListener("click", function () {
