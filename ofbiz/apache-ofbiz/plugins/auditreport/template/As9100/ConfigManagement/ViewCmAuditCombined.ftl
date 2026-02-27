@@ -105,7 +105,40 @@
             </form>
          </section>
     </#if>
-
+    <#if closedRequest?has_content>
+  <form id="actionForm"
+        method="post"
+        action="viewriskManagement">
+    <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
+    <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
+    <input type="hidden" name="printDoc" value="done" />
+    <input type="hidden" name="approver" value="done" />
+    <input type="hidden" name="approved" id="approvedFlag" />
+    <footer class="footer">
+    <div>
+        <label>Submit for Clearence Request</label>
+        <select name="senderApprover" id="sender">
+          <option value=""></option>
+          <#list userLoginList as login>
+            <option value="${login.userLoginId}">
+              ${login.partyId}
+            </option>
+          </#list>
+        </select>
+      </div>
+      <div>
+        <label>Remarks</label>
+        <input type="text" name="remarks" required />
+      </div>
+      <div>
+        <input type="hidden" name="status"  required id="statusNew"/>
+      </div>
+      
+    </footer>
+  </form>
+      <button type="button" id="approveBtn"> Send</button>
+      <button type="button" id="rejectBtn" style="display:none">Reject</button>
+<#else>
     <#if approvals?has_content>
         <section class="card">
         
@@ -138,6 +171,45 @@
          </section>
 
     </#if>
+ </#if>    
+<#if approvalBox?has_content>
+ <form id="actionForm"
+          method="post"
+          action="viewriskManagement">
+      <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
+      <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
+      <input type="hidden" name="printdoc" value="done" />
+      <input type="hidden" name="approved" id="approvedFlag" />
+      <input type="hidden" name="open" value="done" />
+      <footer class="footer">
+      <div>
+          <label>Submit for review/ approval</label>
+          <select name="senderApprover" id="sender">
+            <option value=""></option>
+            <#list userLoginList as login>
+              <option value="${login.userLoginId}">
+                ${login.partyId}
+              </option>
+            </#list>
+          </select>
+        </div>
+        <div>
+          <label>Remarks</label>
+          <input type="text" name="remarks" required />
+        </div>
+        <div>
+          <label>Approve/Closed</label>
+          <input type="text" name="role" required placeholder="Enter the Role"/>
+          <input type="text" name="roleName" placeholder="Enter the Name" required/>
+        </div>
+        <div>
+          <input type="hidden" name="status"  required id="statusNew"/>
+        </div>
+      </footer>
+    </form>
+          <button type="button" id="approveBtn"> Cleareance</button>
+          <button type="button" id="rejectBtn">Reject</button>
+</#if>
     <#if docSender?has_content>
     
     <section class="card">
@@ -163,11 +235,6 @@
          </section>
     </#if>
 <div class="flow-container">
-    <#if cmAuditListTitle.auditor?has_content>
-      <div class="flow-item">
-          <div class="flow-circle">Auditor    ${cmAuditListTitle.auditor!''}</div>
-      </div>
-    </#if>
     <#if approvalList?has_content>
   <#list approvalList as approval>
 

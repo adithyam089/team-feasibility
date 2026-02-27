@@ -63,21 +63,21 @@ def createRiskManagement(){
             partyId:partiesDetails[-1].nextSender,
         ]
         delegator.create("DocumentApprovel",newApproval)
-        user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
-        logInfo("tested email" + user)
-        emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-        emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-        def sendTo = emailDetail.infoString
+        // user=from("UserLogin").where('userLoginId',partiesDetails[-1].nextSender).queryFirst()
+        // logInfo("tested email" + user)
+        // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        // def sendTo = emailDetail.infoString
    
-        if (!sendTo) {
-            return ServiceUtil.returnError("Email address missing")
-        }
-        dispatcher.runAsync("sendEmailNotification", [
-            userLogin : userLogin,
-            docId     : docId,
-            docType   : "Risk",
-            partyId   : partiesDetails[-1].nextSender
-        ])
+        // if (!sendTo) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // dispatcher.runAsync("sendEmailNotification", [
+        //     userLogin : userLogin,
+        //     docId     : docId,
+        //     docType   : "Risk",
+        //     partyId   : partiesDetails[-1].nextSender
+        // ])
     
         def parties = partiesDetails[i]
         if (parties != null && parties instanceof Map) {
@@ -166,7 +166,6 @@ if (parameters.docId && parameters.printdoc) {
     context.date = fematitle?.date
     if(parameters.approved == "ti"){
         documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
-
         if(documentFlow){
             def acknoweldge = false
             if(parameters.needAck){
@@ -194,7 +193,7 @@ if (parameters.docId && parameters.printdoc) {
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
                     EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
-                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
                     EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
                 ], EntityOperator.AND)
                 logInfo("tested")
@@ -223,21 +222,21 @@ if (parameters.docId && parameters.printdoc) {
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
-            user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-            logInfo("tested email" + user)
-            emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-            emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-            def sendTo = emailDetail.infoString
+            // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+            // logInfo("tested email" + user)
+            // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+            // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+            // def sendTo = emailDetail.infoString
         
-            if (!sendTo) {
-                return ServiceUtil.returnError("Email address missing")
-            }
-            dispatcher.runAsync("sendEmailNotification", [
-                userLogin : userLogin,
-                docId     : parameters.docId,
-                docType   : "Risk",
-                partyId   : parameters.senderApprover
-            ])
+            // if (!sendTo) {
+            //     return ServiceUtil.returnError("Email address missing")
+            // }
+            // dispatcher.runAsync("sendEmailNotification", [
+            //     userLogin : userLogin,
+            //     docId     : parameters.docId,
+            //     docType   : "Risk",
+            //     partyId   : parameters.senderApprover
+            // ])
             }
             if(!parameters.role){
 
@@ -294,7 +293,6 @@ if (parameters.docId && parameters.printdoc) {
             targetDate: record.targetDate
         ]
     }
-    logInfo("It is working here" + parameters.docId)
     def shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
@@ -312,10 +310,8 @@ if (parameters.docId && parameters.printdoc) {
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
     ], EntityOperator.AND)
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + approval)
     context.approval=approval
     approvalList=from('DocumentApprovel').where(["docId":parameters.docId,"docType":"Risk"]).queryList()
-    logInfo("It is working here" + parameters.docId)
     context.approvalList=approvalList
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
     context.printdoc = fematitle?.date
@@ -327,6 +323,39 @@ if (parameters.docId && parameters.printdoc) {
         EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "risk")
     ], EntityOperator.AND)
     context.role=from('DocumentRoles').where(roleCond).queryList()
+      output = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
+   
+    context.docStatus=output.stuatsDoc 
+    partyId=userLogin.partyId
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    def approvalCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    // logInfo("tested")
+    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    logInfo("test"+approvalBox)
+
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    logInfo("End "+ endFinder)
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+    logInfo("Tested for the document closed" + userLogin.userLoginId)
+    logInfo("Tested for the document closed" + userLogin)
+    logInfo("Tested for the document closed" + endFinder)
+    context.approvalBox=approvalBox
+    context.closedRequest=closedRequest
 }
 
 // code for view 
@@ -336,71 +365,9 @@ if (parameters.docId && parameters.create) {
 
     context.ramsOutputTitle = fematitle
     context.ramsOutputDetails = femaDetail
-    logInfo("Create/View data loaded for docId: ${parameters.docId}")
 }
 // code for pdf
-if (parameters.docId && parameters.workflowStepId) {
-    def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
-    context.ramsOutputTitle = fematitle
-    context.date = fematitle?.date
-    def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
-    context.ramsOutputDetails = femaDetail.collect { record ->
-        return [
-            serialNo: record.serialNo,
-            interestedParties: record.interestedParties,
-            riskIdentified: record.riskIdentified,
-            consequences: record.consequences,
-            opportunities: record.opportunities,
-            O1: record.o1, // O1
-            C1: record.c1, // C1
-            rpn1: record.rpn1,
-            controlsMitigation: record.controlsMitigation,
-            O2: record.o2, // O2
-            C2: record.c2, // C2
-            rpn2: record.rpn2,
-            riskAcceptability: record.riskAcceptability,
-            actionPlan: record.actionPlan,
-            responsibility: record.responsibility,
-            targetDate: record.targetDate
-        ]
-    }
-    
-    context.step = from("AsWorkflowStep")
-        .where("workflowStepId", parameters.workflowStepId)
-        .queryOne()
-    logInfo("Risk document loaded for approval: ${context.ramsOutputDetails} with step ${context.step}")
-}
-if (parameters.docId){
-    output = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
-    logInfo("teste" + output)
-    context.docStatus=output.stuatsDoc 
-    partyId=userLogin.partyId
-    def completeCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
-        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
-    ], EntityOperator.AND)
-    def approvalCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "Risk"),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
-    ], EntityOperator.AND)
-    // logInfo("tested")
-    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
-    logInfo("test"+approvalBox)
-    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
-    logInfo("End "+ endFinder)
-    closedRequest=null
-    if(endFinder){
-        closedRequest=endFinder
-    }
-    context.approvalBox=approvalBox
-    context.closedRequest=closedRequest
-}
+
 // --- FOR TURTLE DIAGRAM ---
 if (parameters.docId && parameters.turtle) {
     def fematitle = from("RiskHeader").where("docId", parameters.docId).queryOne()
@@ -430,6 +397,37 @@ if(parameters.list){
     logInfo("Risk Data" + outputRiskDatas)
     context.ramsOutputDetails=outputRiskDatas
 }
+
+// if (parameters.docId && parameters.workflowStepId) {
+//     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
+//     context.ramsOutputTitle = fematitle
+//     context.date = fematitle?.date
+//     def femaDetail = from("RiskManagementData").where("docId", parameters.docId).queryList()
+//     context.ramsOutputDetails = femaDetail.collect { record ->
+//         return [
+//             serialNo: record.serialNo,
+//             interestedParties: record.interestedParties,
+//             riskIdentified: record.riskIdentified,
+//             consequences: record.consequences,
+//             opportunities: record.opportunities,
+//             O1: record.o1, // O1
+//             C1: record.c1, // C1
+//             rpn1: record.rpn1,
+//             controlsMitigation: record.controlsMitigation,
+//             O2: record.o2, // O2
+//             C2: record.c2, // C2
+//             rpn2: record.rpn2,
+//             riskAcceptability: record.riskAcceptability,
+//             actionPlan: record.actionPlan,
+//             responsibility: record.responsibility,
+//             targetDate: record.targetDate
+//         ]
+//     }
+    
+//     context.step = from("AsWorkflowStep")
+//         .where("workflowStepId", parameters.workflowStepId)
+//         .queryOne()
+// }
 // --- FOR APPROVE ---
 // if (context.approveDoc) {
 
