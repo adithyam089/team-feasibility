@@ -715,7 +715,7 @@ under the License.
       <input type="hidden" name="flowId" value="${approval.genId}" />  
       <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
       <input type="hidden" name="printdoc" value="done" />
-      <input type="hidden" name="approved" value="approvedFlag" />
+      <input type="hidden" name="approved" id="approvedFlag" />
       <input type="hidden" name="open" value="done" />
       <footer class="footer">
       <div>
