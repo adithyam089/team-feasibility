@@ -681,8 +681,9 @@ under the License.
  <#if ramsOutputTitle?has_content>  
       <footer class="footer">
        <#if approval?has_content>
-          <div><label>Acknowledgement:</label><input type="text"  value="<#if approval.acknoweldge == "Y">Yes<#else>No</#if>" /></div>
-        </#if>
+          <#if approval.acknoweldge?has_content>
+            <div><label>Acknowledgement:</label><input type="text"  value="<#if approval.acknoweldge == "Y">Yes<#else>No</#if>" /></div>
+          </#if>
         <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
         <#if role?has_content>
           <#list role as data>
