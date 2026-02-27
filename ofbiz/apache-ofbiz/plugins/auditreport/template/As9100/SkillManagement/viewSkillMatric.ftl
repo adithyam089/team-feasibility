@@ -328,69 +328,6 @@ td input{
     text-align: center;
     cursor: pointer;
 }
-.approval-flow {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px 0;
-}
-
-.flow-box {
-    width: 200px;
-    min-height: 100px;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    background: #f4f7ff;
-    border: 2px solid #0c2d7c;
-}
-
-.approved-box {
-    background: #e8f5e9;
-    border-color: green;
-}
-
-.rejected-box {
-    background: #ffe5e5;
-    border-color: red;
-}
-
-.pending-box {
-    background: #fff8e1;
-    border-color: orange;
-}
-
-.flow-title {
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.flow-value {
-    font-size: 14px;
-}
-
-.flow-remarks {
-    font-size: 12px;
-    margin-top: 6px;
-    color: #555;
-}
-
-.flow-connector {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.flow-line {
-    width: 30px;
-    height: 2px;
-    background: black;
-}
-
-.flow-text {
-    font-size: 12px;
-}
 </style>
 
 <div id="loadingOverlay" class="loading-overlay">
@@ -413,7 +350,6 @@ td input{
                 <option value="Half Yearly" <#if (header.everyQuarter!'') == 'Half Yearly'>selected</#if>>Half Yearly</option>
             </select>
         </div>
-        <div style="margin-top:1rem;">Status: <input type="text" id="stausId" value="${header.statusId!''}"/></div>
       </div>
   </header>
     <div style="display:flex; gap:24px; margin:20px 0;">
@@ -528,45 +464,7 @@ td input{
       <div>Preview By:<input id="previewer" value="${header.reviewedBy!''}"/></div>
       <div>Approved By:<input id="approver" value="${header.approvedBy!''}"/></div>
     </footer>
-
-      <#if approval?has_content>
-        <section class="card">
-            <form id="actionForm" method="post" action="viewSkillMatrix">
-              <input type="hidden" name="flowId" value="${approval.genId}" />  
-              <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
-              <input type="hidden" name="hrSkillMatrix" value="done" />
-              <input type="hidden" name="approved" id="approvedFlag" />
-
-              <div class="section-title">Approval Section</div>
-              <div class="grid">
-              <div class="form-group">
-                <label>Remarks</label>
-                <input type="text" name="remarks" required />
-              </div> 
-               <!-- Send To Approver -->
-            <div class="form-group" style="margin-top:1rem;">
-                <label>Send This Document To</label>
-                <select name="sendToApprover" id="sendToApprover">
-                    <option value="">-- Select Approver --</option>
-                    <#list userLoginList as login>
-                        <option value="${login.userLoginId}">
-                            ${login.partyId}
-                        </option>
-                    </#list>
-                </select>
-            </div>
-
-              </div>
-              </form>
-
-                <button type="button" id="approveBtn">Approve</button>
-  <button type="button" id="rejectBtn" 
-        style="background-color:#b71c1c; color:white; padding:8px 16px; border:none; border-radius:4px;">
-        Reject
-    </button>
-        </section>
-      </#if>
-
+    
     <div style="display:flex; gap:10px;">
         <button id="FinalUpdateBtn" style="background-color:#0c2d7c; color:white; border-radius:4px; font-size:1.2rem;">
            Update
@@ -575,98 +473,10 @@ td input{
       <button id="PrintBtn" style="background-color:#0c2d7c; border-radius:4px;">
          <a style="color:white; font-size:1.2rem; text-decoration:none;" href="skillMatrixReport?skillDocId=${header.skillDocId!''}">Print Document</a>
       </button>
-      
     </div>
-<!-- ================= APPROVAL FLOW ================= -->
-<div class="approval-flow">
-
- <!-- FIRST BOX → ALWAYS INITIAL STATUS -->
-<div class="flow-box header-box">
-    <div class="flow-title">Status</div>
-    <div class="flow-value">Send Approval to MR</div>
-</div>
-
-    <#if approvalList?has_content>
-        <#list approvalList as flow>
-
-            <div class="flow-connector">
-                <div class="flow-line"></div>
-                <div class="flow-text">Send To</div>
-                <div class="flow-line"></div>
-            </div>
-
-            <#assign status = flow.shiftStatusId!''>
-
-            <div class="flow-box
-                <#if status == 'Approved'>
-                    approved-box
-                <#elseif status == 'Rejected'>
-                    rejected-box
-                <#else>
-                    pending-box
-                </#if>">
-
-                <div class="flow-title">${flow.partyId!''}</div>
-
-                <div class="flow-value">
-                    <#if status?has_content>
-                        ${status}
-                    <#else>
-                        Pending
-                    </#if>
-                </div>
-
-                <#if flow.remarksContent?has_content>
-                    <div class="flow-remarks">
-                        Remarks: ${flow.remarksContent}
-                    </div>
-                </#if>
-
-            </div>
-
-        </#list>
-    </#if>
-
-</div>
 </div>
 
 <script>
-document.getElementById("approveBtn")?.addEventListener("click", function () {
-
-    const approver = document.getElementById("sendToApprover")?.value;
-    const remarks = document.querySelector("input[name='remarks']")?.value;
-
-    if (!remarks || !remarks.trim()) {
-        alert("Remarks is required.");
-        return;
-    }
-
-    if (!approver) {
-        alert("Please select 'Send This Document To' before approving.");
-        return;
-    }
-
-    document.getElementById("approvedFlag").value = "Approve";
-    console.log("Approve clicked - sending to:", approver);
-
-    document.getElementById("actionForm").submit();
-});
-document.getElementById("rejectBtn")?.addEventListener("click", function () {
-
-    const remarks = document.querySelector("input[name='remarks']")?.value;
-
-    if (!remarks || !remarks.trim()) {
-        alert("Remarks is required for rejection.");
-        return;
-    }
-
-    if (!confirm("Are you sure you want to reject this document?")) {
-        return;
-    }
-
-    document.getElementById("approvedFlag").value = "reject";
-    document.getElementById("actionForm").submit();
-});
 function updateTrainingColor(sel) {
     const colors = {
         "0": {bg: "", text: ""},

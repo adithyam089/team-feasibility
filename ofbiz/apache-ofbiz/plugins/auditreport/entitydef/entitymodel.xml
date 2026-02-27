@@ -600,11 +600,11 @@
         package-name="com.company.change"
         title="Change Request">
 
-        <field name="changeRequestId" type="id" />
-        <field name="docNo" type="id" />
+        <field name="changeRequestId" type="id-long" />
+        <field name="docNo" type="id-long" />
         <field name="revNo" type="id" />
         <field name="revDate" type="date" />
-        <field name="originator" type="id" />
+        <field name="originator" type="id-long" />
         <field name="department" type="name" />
         <field name="changeType" type="name" />
         <field name="changeDescription" type="very-long" />

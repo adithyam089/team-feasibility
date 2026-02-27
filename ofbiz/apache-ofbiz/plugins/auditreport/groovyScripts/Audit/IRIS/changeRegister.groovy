@@ -250,6 +250,7 @@ if(parameters.docId && parameters.approved) {
                     status="Approved By " + parameters.role
                 } 
             }
+            logInfo("It is working" + status)
             if(status == "Request For Closed"){
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
