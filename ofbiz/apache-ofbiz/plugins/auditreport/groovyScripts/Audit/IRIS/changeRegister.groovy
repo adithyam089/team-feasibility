@@ -415,19 +415,20 @@ if (parameters.docId && parameters.printdoc) {
     context.closedRequest=closedRequest
 }
 
-// if(parameters.list){
-//     def query = from("ChangeRegister")
-//     def ramsList = query.queryList()
-//     outputRiskDatas=[]
+if(parameters.list){
+    def query = from("ChangeRegister")
+    def ramsList = query.queryList()
+    outputRiskDatas=[]
     
-//     ramsList.each{data ->
-//         outputRiskData=[:]
-//         riskData=from("ChangeRegisterData").where("docId",data.docId).queryFirst()
-        
-//         outputRiskData.put("riskheader", data)
-//         outputRiskData.put("riskData", riskData)
-//         outputRiskDatas.add(outputRiskData)
-//     }
-//     logInfo("Risk Data" + outputRiskDatas)
-//     context.changeRegisterList=outputRiskDatas
-// }
+    ramsList.each{data ->
+        outputRiskData=[:]
+        riskData=from("ChangeRegisterData").where("docId",data.docId).queryFirst()
+        if(riskData){
+        outputRiskData.put("changeheader", data)
+        outputRiskData.put("changeData", riskData)
+        outputRiskDatas.add(outputRiskData)
+        }
+    }
+    logInfo("Risk Data" + outputRiskDatas)
+    context.changeRegisterList=outputRiskDatas
+}

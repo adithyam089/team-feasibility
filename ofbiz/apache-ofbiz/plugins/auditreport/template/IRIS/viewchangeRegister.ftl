@@ -569,7 +569,7 @@ under the License.
 <#assign i=0/>
 <div class="top-title-container">
     <h1></h1>
-    <a style="color:white;font-size:1.2rem;" href="ChangeRegister"><button id="printBtn">Back</button></a> 
+    <a style="color:white;font-size:1.2rem;" href="ChangeRegister?list=it"><button id="printBtn">Back</button></a> 
   </div>
 <div class="container">
   <header class="header">
@@ -595,7 +595,7 @@ under the License.
         <th rowspan="2">Approved by</th>
         <th rowspan="2">Customer Communication</th>
         <th rowspan="2">Remark</th>
-        <th rowspan="2">Status</th>
+        <th style="display:none;" rowspan="2">Status</th>
       </tr>
       <tr>
         <th>Man</th>
@@ -630,7 +630,7 @@ under the License.
         <td><div class="cell-editable" contenteditable="true">${group.approveBy!""}</div></td>
         <td><div class="cell-editable" contenteditable="true">${group.custCommunication!""}</div></td>
         <td><div class="cell-editable" contenteditable="true">${group.remark!""}</div></td>
-        <td><div class="cell-editable" contenteditable="true">${group.status!""}</div></td>
+        <td  style="display:none;"><div class="cell-editable" contenteditable="true">${group.status!""}</div></td>
       </tr>
       </#list>
     </tbody>

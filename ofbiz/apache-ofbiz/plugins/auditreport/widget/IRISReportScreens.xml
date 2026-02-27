@@ -479,11 +479,6 @@
                 <set field="titleProperty" value="Change Register Doc"/>
                  <set field="tabButtonItem" value="changeMangement"/>
                  <set field="headerItem" value="changeControl"/>
-                  <entity-condition entity-name="ChangeRegisterData"
-                      list="changeRegisterList">
-        <order-by field-name="changeDate"/>
-    </entity-condition>
-
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}">

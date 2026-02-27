@@ -340,7 +340,7 @@
     justify-content: space-between;
   }
   .top-title-container h1{
-      font-size:25px !important;
+      font-size:25px !""important;
   }
 </style>
 
@@ -392,30 +392,30 @@
 <tr>
     <td><div>${i}</div></td>
 
-    <td><div>${row.get("changeDate")!}</div></td>
+    <td><div>${row.changeData.changeDate!" "}</div></td>
 
-    <td><div>${row.get("changeMan")!}</div></td>
+    <td><div>${row.changeData.changeMan!" "}</div></td>
 
-    <td><div>${row.get("changeMachine")!}</div></td>
+    <td><div>${row.changeData.changeMachine!" "}</div></td>
 
-    <td><div>${row.get("changeMaterial")!}</div></td>
+    <td><div>${row.changeData.changeMaterial!" "}</div></td>
 
-    <td><div>${row.get("changeMethod")!}</div></td>
+    <td><div>${row.changeData.changeMethod!" "}</div></td>
 
-    <td><div>${row.get("changeType")!}</div></td>
+    <td><div>${row.changeData.changeType!" "}</div></td>
 
-    <td><div>${row.get("requestBy")!}</div></td>
+    <td><div>${row.changeData.requestBy!" "}</div></td>
 
-    <td><div>${row.get("approveBy")!}</div></td>
+    <td><div>${row.changeData.approveBy!" "}</div></td>
 
-    <td><div>${row.get("custCommunication")!}</div></td>
+    <td><div>${row.changeData.custCommunication!" "}</div></td>
 
-    <td><div>${row.get("remark")!}</div></td>
-        <td><div>${row.get("status")!}</div></td>
+    <td><div>${row.changeData.remark!" "}</div></td>
+        <td><div>${row.changeheader.stuatsDoc!" "}</div></td>
     <td>
 <div>
   <a style="color:white;font-size:1.2rem;"
-     href="<@ofbizUrl>ViewChangeRegister?printdoc=done&docId=${row.get('docId')!}</@ofbizUrl>">
+     href="<@ofbizUrl>ViewChangeRegister?printdoc=done&docId=${row.changeData.get('docId')!""}</@ofbizUrl>">
      <button type="button" id="printBtn">View</button>
   </a>
 </div>
