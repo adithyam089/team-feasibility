@@ -219,7 +219,7 @@ if(parameters.docId && parameters.approved) {
     context.ramsOutputTitle = fematitle
     stuatsDoc=""
     if(parameters.open){
-        fematitle.status="closed"
+        fematitle.stuatsDoc="closed"
         stuatsDoc="closed"
         fematitle.store()
     }
@@ -269,7 +269,7 @@ if(parameters.docId && parameters.approved) {
             documentFlow.remarksContent = parameters.remarks
             documentFlow.store()
             
-            fematitle.statusId=status
+            fematitle.stuatsDoc=status
             fematitle.store()
             if(!parameters.senderApprover){
                 
@@ -414,3 +414,20 @@ if (parameters.docId && parameters.printdoc) {
     context.approvalBox=approvalBox
     context.closedRequest=closedRequest
 }
+
+// if(parameters.list){
+//     def query = from("ChangeRegister")
+//     def ramsList = query.queryList()
+//     outputRiskDatas=[]
+    
+//     ramsList.each{data ->
+//         outputRiskData=[:]
+//         riskData=from("ChangeRegisterData").where("docId",data.docId).queryFirst()
+        
+//         outputRiskData.put("riskheader", data)
+//         outputRiskData.put("riskData", riskData)
+//         outputRiskDatas.add(outputRiskData)
+//     }
+//     logInfo("Risk Data" + outputRiskDatas)
+//     context.changeRegisterList=outputRiskDatas
+// }
