@@ -530,7 +530,9 @@
     <#if ramsOutputTitle?has_content>  
       <footer class="footer">
        <#if approval?has_content>
+          <#if approval.acknoweldge?has_content>
           <div><label>Acknowledgement:</label><input type="text"  value="<#if approval.acknoweldge == "Y">Yes<#else>No</#if>" /></div>
+          </#if>
         </#if>
         <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
         <#if role?has_content>
@@ -739,14 +741,6 @@
 <script>
 document.getElementById("approveBtn")?.addEventListener("click", function () {
     document.getElementById("approvedFlag").value = "ti";
-  console.log("work here")
-    const statusEl = document.getElementById("statusNew");
-    const sender = document.getElementById("sender");
-
-console.log(statusEl.value)
-    if(sender.value){
-      
-    }
     document.getElementById("actionForm").submit();
 
 });
