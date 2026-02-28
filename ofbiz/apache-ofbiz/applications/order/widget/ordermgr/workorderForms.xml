@@ -21,40 +21,72 @@ under the License.
 <forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
         xmlns="http://ofbiz.apache.org/Widget-Form" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Form http://ofbiz.apache.org/dtds/widget-form.xsd">
 
-    <form name="FindWorkOrder" target="FindWorkOrder" title="" type="single" default-map-name="parameters"
-        header-row-style="header-row" default-table-style="basic-table">
-        <auto-fields-entity entity-name="WorkOrderHeader" default-field-type="find"/>
-        <field name="workOrderId" title="Work Order Id"></field>
-        <field name="workOrderTypeId" title="Work Order Type">
-            <drop-down allow-empty="true">
-                <entity-options entity-name="WorkOrderType" key-field-name="workOrderTypeId"/>
-            </drop-down>
-        </field>
-        <field name="quoteId" title="Quote"><hidden/></field>
-        <field name="customerPo" title="Customer PO Number"></field>
-        <field name="customerPoDate" title="Customer PO Date"></field>
-        <field name="partyId" title="${uiLabelMap.PartyPartyId}">
-            <lookup target-form-name="LookupPartyName"/>
-        </field>
-      <field name="issueDate" title="${uiLabelMap.OrderOrderQuoteIssueDate}"><hidden/></field>
-        <!--<field name="statusId" title="${uiLabelMap.CommonStatus}">
-            <drop-down allow-multiple="true">
-                <entity-options entity-name="StatusItem">
-                    <entity-constraint name="statusTypeId" operator="equals" value="QUOTE_STATUS"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
-        </field> -->
+<form name="FindWorkOrder"
+      target="FindWorkOrder"
+      title=""
+      type="single"
+      default-map-name="parameters"
+      header-row-style="header-row"
+      default-table-style="basic-table">
 
-        <field name="workOrderName" title="Work Order Name"></field>
-        <field name="description"><hidden/></field>
-        <field name="project"><hidden/></field>
-        <field name="approver"><hidden/></field>
-        <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
-            <submit button-type="button"/>
-        </field>
-        <field name="noConditionFind"><hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done --></field>
-    </form>
+    <!-- ================= Work Order Id ================= -->
+    <field name="workOrderId" title="Work Order Id">
+        <text/>
+    </field>
+    <field name="workOrderId_op"><hidden value="starts-with"/></field>
+    <field name="workOrderId_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Work Order Type ================= -->
+    <field name="workOrderTypeId" title="Work Order Type">
+        <drop-down allow-empty="true">
+            <entity-options entity-name="WorkOrderType"
+                            key-field-name="workOrderTypeId"/>
+        </drop-down>
+    </field>
+
+    <!-- ================= Party ================= -->
+    <field name="partyId" title="${uiLabelMap.PartyPartyId}">
+        <lookup target-form-name="LookupPartyName"/>
+    </field>
+
+    <!-- ================= Customer PO ================= -->
+    <field name="customerPo" title="Customer PO Number">
+        <text/>
+    </field>
+    <field name="customerPo_op"><hidden value="starts-with"/></field>
+    <field name="customerPo_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Customer PO Date ================= -->
+    <field name="customerPoDate" title="Customer PO Date">
+        <date-time type="date"/>
+    </field>
+    <field name="customerPoDate_op"><hidden value="equals"/></field>
+
+    <!-- ================= Status (Clean dropdown, no operators) ================= -->
+ <field name="statusId" title="Status Id">
+    <text/>
+</field>
+<field name="statusId_op"><hidden value="equals"/></field>
+<field name="statusId_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Work Order Name ================= -->
+    <field name="workOrderName" title="Work Order Name">
+        <text/>
+    </field>
+    <field name="workOrderName_op"><hidden value="starts-with"/></field>
+    <field name="workOrderName_ic"><hidden value="Y"/></field>
+
+    <!-- Hidden -->
+    <field name="noConditionFind"><hidden value="Y"/></field>
+
+    <!-- ================= Submit ================= -->
+    <field name="submitButton"
+           title="${uiLabelMap.CommonFind}"
+           widget-style="smallSubmit">
+        <submit button-type="button"/>
+    </field>
+
+</form>
     <form name="ListWorkOrder" list-name="listIt" target="" title="" type="list"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="FindWorkOrder">
           <actions>
@@ -121,8 +153,8 @@ under the License.
         
         <field name="workOrderId"><hidden/></field>
         <field name="workorderItemSeqId"><hidden/></field>
-        <field name="quoteId"  title="" widget-style="buttontext">
-            <hyperlink description="${quoteId}-${quoteItemSeqId}" also-hidden="false">
+         <field name="quoteId"  title="" widget-style="buttontext">
+            <hyperlink description="${quoteId}" target="ViewQuote" also-hidden="false">
                 <parameter param-name="quoteId"/>
                 <parameter param-name="quoteItemSeqId"/>
             </hyperlink>
@@ -138,6 +170,7 @@ under the License.
         </field>
         <field name="comments" title="Comments"></field>   
         <field name="reservStart" title="Comments"><hidden /></field>     
+         <field name="reservLength"><hidden /></field>     
         <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><hidden /></field>        
         <field name="quantity" title="${uiLabelMap.CommonQuantity}"></field>
         <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(estimatedDeliveryDate)}"/></field>        
@@ -154,6 +187,9 @@ under the License.
         <alt-target use-when="workorderItem==null" target="createWorkOrderItem"/>
         <auto-fields-entity entity-name="WorkOrderItem" default-field-type="edit"/>
         <field name="workOrderId"><hidden/></field>
+          <field name="quoteId"><hidden/></field>
+          <field name="reservStart"><hidden/></field>
+           <field name="reservLength"><hidden/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProductAndPrice"/></field>
         <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <drop-down allow-empty="true">
