@@ -7,8 +7,9 @@ def uploadDoumnents() {
         byte[] fileBytes = Base64.decoder.decode(documentDetails.file.base64)
         genId=delegator.getNextSeqId("ConfigAuditDoc")
         delegator.create("ConfigAuditDoc", [
-            docId    :documentDetails.docId,
-            genId    :  genId,
+            docId    :genId,
+            genId       :documentDetails.genId,
+            genIdNew:documentDetails.docId,
             docUploadType:    "config",
             docType:documentDetails.genId,
             fileName : documentDetails.file.name,

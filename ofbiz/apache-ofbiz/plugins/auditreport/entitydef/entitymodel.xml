@@ -880,6 +880,7 @@
         <field name="projectManager" type="name" />
         <field name="auditor" type="name" />
         <field name="typeHeader" type="name" />
+        <field name="statusDoc" type="id-long" />
         <prim-key field="cmAuditId" />
     </entity>
     <entity entity-name="CmAuditTableHeader" package-name="org.apache.ofbiz.AuditReport"
@@ -909,6 +910,7 @@
     <entity entity-name="ConfigAuditDoc" package-name="org.apache.ofbiz.AuditReport"
         title="CM Audit Table Data">
         <field name="docId" type="id-long" />
+        <field name="genIdNew" type="id-long" />
         <field name="genId" type="id" />
         <field name="docType" type="id-long" />
         <field name="docUploadType" type="id-long" />

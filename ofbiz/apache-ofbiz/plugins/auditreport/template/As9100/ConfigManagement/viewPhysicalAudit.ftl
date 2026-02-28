@@ -266,10 +266,8 @@ td .cell-editable:focus {
                                             onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
                                             ${feed.fileName}
                                 </button></#list></#if> 
-                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
-                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -321,10 +319,8 @@ td .cell-editable:focus {
                                             onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
                                             ${feed.fileName}
                                 </button></#list></#if> 
-                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
-                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -376,10 +372,8 @@ td .cell-editable:focus {
                                             onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
                                             ${feed.fileName}
                                 </button></#list></#if> 
-                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
-                                 </#if>
                             </td>
                         </tr>
                         
@@ -432,10 +426,9 @@ td .cell-editable:focus {
                                             onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
                                             ${feed.fileName}
                                 </button></#list></#if> 
-                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
-                                 </#if>
+                                 
                             </td>
                         </tr>
                         </#list>
@@ -492,10 +485,8 @@ td .cell-editable:focus {
                                             onclick="downloadPdf('${feed.fileBase64?js_string}', '${feed.fileName}',event)">
                                             ${feed.fileName}
                                 </button></#list></#if> 
-                                <#if approvals?has_content>
                                 <input class="fileInput" type="file" />
                                 <button class="uploadBtn">Upload</button>
-                                 </#if>
                             </td>
                         </tr>
                         </#list>
@@ -696,7 +687,6 @@ function sendUploadData(form){
                 if (xhr.status === 200) {
                     console.log("Success:", xhr.responseText);
                     alert("NC Report submitted successfully.");
-                   
                 } else {
                     console.error("Error:", xhr.status, xhr.statusText);
                     alert("Failed to submit NC report.");

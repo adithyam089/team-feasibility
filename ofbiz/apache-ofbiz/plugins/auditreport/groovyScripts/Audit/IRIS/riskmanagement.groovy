@@ -157,7 +157,7 @@ if (parameters.docId && parameters.printdoc) {
     def fematitle = from("RiskManagementHeader").where("docId", parameters.docId).queryOne()
     context.ramsOutputTitle = fematitle
     stuatsDoc=""
-    if(parameters.open){
+    if(parameters.open && parameters.approved == "ti"){
         fematitle.stuatsDoc="closed"
         stuatsDoc="closed"
         fematitle.store()
@@ -261,6 +261,16 @@ if (parameters.docId && parameters.printdoc) {
             documentFlow.store()
             fematitle.statusId="Rejected"
             fematitle.store()
+            if(parameters.senderApprover){
+            Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"Risk",
+                levelOfEdit :"N",
+                docId:parameters.docId,
+                statusId     : "Document is Rejected and Send To " + parameters.senderApprover,
+                partyId:parameters.senderApprover]
+                 delegator.create("DocumentApprovel",newApproval)
+            }
         }
         Map<String,Object> newDocRole =[
                 genId : delegator.getNextSeqId("DocumentRoles"),

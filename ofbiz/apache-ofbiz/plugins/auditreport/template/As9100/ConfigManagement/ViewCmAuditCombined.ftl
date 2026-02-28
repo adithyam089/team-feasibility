@@ -69,6 +69,22 @@
   .flex{
     flex-direction:column;
   }
+  .footer {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.footer div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
 </style>
 <div class="top-title-container">
     <h1></h1>
@@ -82,159 +98,180 @@
 
     <#include "component://AuditReport/template/IRIS/viewCmAudit.ftl">
 
-    <#if approver?has_content>
-    <#else>
+<#if approver?has_content>
+<#else>
     <section class="card">
-            <form method="post" id="sendForm" action="ViewCmAuditCombined">
+        <form method="post" id="sendForm" action="ViewCmAuditCombined">
+            <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
+            <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
+            <input type="hidden" name="printDoc" value="done" />
+            <input type="hidden" name="approver" value="done" />
+            <input type="hidden" name="createApprover" value="done" />
+            <div class="grid">
+                <div class="form-group">
+                <label for="preparer">Send Document To</label>
+                <select name="senderApprover">
+                    <#list userLoginList as login>
+                    <option value="${login.userLoginId}">${login.partyId}</option>
+                    </#list>
+                </select>
+                </div>   
+            </div>
+            <button type="submit" >Send</button>
+        </form>
+    </section>
+</#if>
+<#if docStatus?has_content>
+    <#if docStatus == "Open">
+        <#if approvalBox?has_content>
+            <form id="actionForm"
+                    method="post"
+                    action="ViewCmAuditCombined">
+                <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="printDoc" value="done" />
-                <input type="hidden" name="approver" value="done" />
-                <input type="hidden" name="createApprover" value="done" />
-                <div class="grid">
-                    <div class="form-group">
-                        <label for="preparer">Send Document To</label>
-                        <select name="senderApprover">
+               <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <input type="hidden" name="open" value="done" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for review/ approval</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
                             <#list userLoginList as login>
-                            <option value="${login.userLoginId}">${login.partyId}</option>
+                                <option value="${login.userLoginId}">
+                                    ${login.partyId}
+                                </option>
                             </#list>
                         </select>
-                    </div>   
-                </div>
-                 <button type="submit" >Send</button>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Clearence/Closed</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn">Clearence</button>
+                <button type="button" id="rejectBtn">Reject</button>
             </form>
-         </section>
-    </#if>
-    <#if closedRequest?has_content>
-  <form id="actionForm"
-        method="post"
-        action="viewriskManagement">
-    <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
-    <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
-    <input type="hidden" name="printDoc" value="done" />
-    <input type="hidden" name="approver" value="done" />
-    <input type="hidden" name="approved" id="approvedFlag" />
-    <footer class="footer">
-    <div>
-        <label>Submit for Clearence Request</label>
-        <select name="senderApprover" id="sender">
-          <option value=""></option>
-          <#list userLoginList as login>
-            <option value="${login.userLoginId}">
-              ${login.partyId}
-            </option>
-          </#list>
-        </select>
-      </div>
-      <div>
-        <label>Remarks</label>
-        <input type="text" name="remarks" required />
-      </div>
-      <div>
-        <input type="hidden" name="status"  required id="statusNew"/>
-      </div>
-      
-    </footer>
-  </form>
-      <button type="button" id="approveBtn"> Send</button>
-      <button type="button" id="rejectBtn" style="display:none">Reject</button>
-<#else>
-    <#if approvals?has_content>
-        <section class="card">
-        
-            <form id="actionForm" method="post" action="ViewCmAuditCombined">
+        <#else>
+        <#if approvals?has_content>
+            <form id="actionForm"
+                method="post"
+                action="ViewCmAuditCombined">
                 <input type="hidden" name="flowId" value="${approvals.genId}" />  
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="printDoc" value="done" />
                 <input type="hidden" name="approver" value="done" />
                 <input type="hidden" name="approved" id="approvedFlag" />
-                <div class="grid">
-                <div class="form-group">
-                        <label for="preparer">Send Document To</label>
-                        <select name="senderApprover">
-                        <option value=""></option>
+                <footer class="footer">
+                    <div>
+                        <label>Submit for review/ approval</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
                             <#list userLoginList as login>
-                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
                             </#list>
                         </select>
-                    </div>   
-                    <div class="form-group">
+                    </div>
+                    <div>
                         <label>Remarks</label>
                         <input type="text" name="remarks" required />
                     </div>
-                    
-                </div>
+                    <div>
+                        <label>Approver/Reviewer</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn"> Accept</button>
+                <button type="button" id="rejectBtn">Reject</button>
             </form>
-            <button type="button" id="approveBtn">Accept</button>
-            <button type="button" id="rejectBtn">Reject</button>
-         </section>
-
-    </#if>
- </#if>    
-<#if approvalBox?has_content>
- <form id="actionForm"
-          method="post"
-          action="viewriskManagement">
-      <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
-      <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
-      <input type="hidden" name="printdoc" value="done" />
-      <input type="hidden" name="approved" id="approvedFlag" />
-      <input type="hidden" name="open" value="done" />
-      <footer class="footer">
-      <div>
-          <label>Submit for review/ approval</label>
-          <select name="senderApprover" id="sender">
-            <option value=""></option>
-            <#list userLoginList as login>
-              <option value="${login.userLoginId}">
-                ${login.partyId}
-              </option>
-            </#list>
-          </select>
-        </div>
-        <div>
-          <label>Remarks</label>
-          <input type="text" name="remarks" required />
-        </div>
-        <div>
-          <label>Approve/Closed</label>
-          <input type="text" name="role" required placeholder="Enter the Role"/>
-          <input type="text" name="roleName" placeholder="Enter the Name" required/>
-        </div>
-        <div>
-          <input type="hidden" name="status"  required id="statusNew"/>
-        </div>
-      </footer>
-    </form>
-          <button type="button" id="approveBtn"> Cleareance</button>
-          <button type="button" id="rejectBtn">Reject</button>
-</#if>
-    <#if docSender?has_content>
-    
-    <section class="card">
-            <form method="post" action="ViewCmAuditCombined">
+        </#if>
+        <#if closedRequest?has_content>
+            <form id="actionForm"
+                method="post"
+                action="ViewCmAuditCombined">
+                <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
                 <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
                 <input type="hidden" name="printDoc" value="done" />
+                <input type="hidden" name="closedDoc" value="done" />
                 <input type="hidden" name="approver" value="done" />
-                 <input type="hidden" name="viewer" value="done" />
-                <div class="grid">
-                    <div class="form-group">
-                        <label for="preparer">Send the Document To View</label>
-                        <select name="senderApprover">
-                        <option value=""></option>
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for Close Request</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
                             <#list userLoginList as login>
-                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
                             </#list>
                         </select>
-                    </div>   
-                </div>
-                 <button type="submit" >Send</button>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn"> Send</button>
+                <button type="button" id="rejectBtn" style="display:none">Reject</button>
             </form>
-         </section>
+        </#if>
+        </#if>
     </#if>
+</#if>
+
+<#if docSender?has_content>
+    <section class="card">
+        <form method="post" action="ViewCmAuditCombined">
+            <input type="hidden" name="docId" value="${auditCheckList.formateId}" />
+            <input type="hidden" name="formateId" value="${auditCheckList.formateId}" />
+            <input type="hidden" name="printDoc" value="done" />
+            <input type="hidden" name="approver" value="done" />
+            <input type="hidden" name="viewer" value="done" />
+            <div class="grid">
+                <div class="form-group">
+                <label for="preparer">Send the Document To View</label>
+                <select name="senderApprover">
+                    <option value=""></option>
+                    <#list userLoginList as login>
+                    <option value="${login.userLoginId}">${login.partyId}</option>
+                    </#list>
+                </select>
+                </div>   
+            </div>
+            <button type="submit" >Send</button>
+        </form>
+    </section>
+</#if>
 <div class="flow-container">
+     <#if cmAuditListTitle?has_content>
+    <#if cmAuditListTitle.auditor?has_content>
+        <div class="flow-item">
+            <div class="flow-circle">Auditor  ${cmAuditListTitle.auditor!''}</div>
+        </div>
+        </#if>
+    </#if>
     <#if approvalList?has_content>
   <#list approvalList as approval>
 

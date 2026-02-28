@@ -10,62 +10,76 @@ def userLogin = context.userLogin
 
 
 if (parameters.approver){
+    logInfo("Work Inside the Approver " + parameters.formateId)
+    doc=parameters.formateId 
+    configDoc=from('CmAuditHeader').where('formatNo',doc).queryFirst()
+    logInfo("Work Inside the Approver " + configDoc)
+    logInfo("Work Inside the Approver " + parameters.open)
     stuatsDoc=""
     if(parameters.viewer){
-                        Map<String,Object> newApproval =[
-                                genId : delegator.getNextSeqId("DocumentApprovel"),
-                                docType:"config",
-                                docId:parameters.docId,
-                                statusId     : "Send For View",
-                                partyId:parameters.senderApprover,
-                        ]
-                delegator.create("DocumentApprovel",newApproval)
-    //             user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-    // logInfo("tested email" + user)
-    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    //  if (!emailpurpose) {
-    //     return ServiceUtil.returnError("Email address missing")
-    // }
-    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    // def sendTo = emailDetail.infoString
-   
-    // if (!sendTo) {
-    //     return ServiceUtil.returnError("Email address missing")
-    // }
-    // dispatcher.runAsync("sendEmailNotification", [
-    //     userLogin : userLogin,
-    //     docId     : parameters.docId,
-    //     docType   : "config",
-    //     partyId   : parameters.senderApprover
-    // ])
-                }
-    if(parameters.createApprover){
         Map<String,Object> newApproval =[
-        genId : delegator.getNextSeqId("DocumentApprovel"),
-        docId:parameters.docId,
-        docType:"config",
-        statusId     : "Send to review",
-        partyId:parameters.senderApprover,
-    ]
-    // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-    // logInfo("tested email" + user)
-    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    // def sendTo = emailDetail.infoString
-   
-    // if (!sendTo) {
-    //     return ServiceUtil.returnError("Email address missing")
-    // }
-    // delegator.create("DocumentApprovel",newApproval)
-    // dispatcher.runAsync("sendEmailNotification", [
-    //     userLogin : userLogin,
-    //     docId     : parameters.docId,
-    //     docType   : "config",
-    //     partyId   : parameters.senderApprover
-    // ])
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"config",
+                docId:parameters.docId,
+                statusId     : "Send For View",
+                partyId:parameters.senderApprover,
+            ]
+        delegator.create("DocumentApprovel",newApproval)
+        //             user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+        // logInfo("tested email" + user)
+        // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        //  if (!emailpurpose) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        // def sendTo = emailDetail.infoString
+    
+        // if (!sendTo) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // dispatcher.runAsync("sendEmailNotification", [
+        //     userLogin : userLogin,
+        //     docId     : parameters.docId,
+        //     docType   : "config",
+        //     partyId   : parameters.senderApprover
+        // ])
+        }
+        if(parameters.createApprover){
+            logInfo("Work Inside the Approver created")
+            Map<String,Object> newApproval =[
+            genId : delegator.getNextSeqId("DocumentApprovel"),
+            docId:parameters.docId,
+            docType:"config",
+            statusId     : "Send to review",
+            partyId:parameters.senderApprover,
+        ]
+        delegator.create("DocumentApprovel",newApproval)
+        // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+        // logInfo("tested email" + user)
+        // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        // def sendTo = emailDetail.infoString
+    
+        // if (!sendTo) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // delegator.create("DocumentApprovel",newApproval)
+        // dispatcher.runAsync("sendEmailNotification", [
+        //     userLogin : userLogin,
+        //     docId     : parameters.docId,
+        //     docType   : "config",
+        //     partyId   : parameters.senderApprover
+        // ])
+        }
+    if(parameters.open && parameters.approved == "ti"){
+        configDoc.statusDoc="closed"
+        stuatsDoc="closed"
+        configDoc.store()
+        logInfo("update the main closed")
     }
     if(parameters.approved == "ti"){
             documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+            logInfo("update the main closed")
             if(documentFlow){
                  level="N"
                 if(!parameters.senderApprover){
@@ -78,23 +92,23 @@ if (parameters.approver){
                     }
                 } else {
                     if(!parameters.role){
-                        status="Request For Closed"
+                        status="Request For Clearence"
                         level="Y"
                     } else {
-                        status="Approved By " + parameters.role
+                        status="Document Approved"
                     } 
                 }
-            if(status == "Request For Closed"){
+            if(parameters.closedDoc){
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
                     EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
                     EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
                     EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
                 ], EntityOperator.AND)
-                logInfo("tested")
                 endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
                 endFinder.levelOfEdit = "N"
                 endFinder.store()
+                level="Y"
             }
             documentFlow.levelOfEdit = level
             documentFlow.shiftStatusId = status
@@ -112,7 +126,6 @@ if (parameters.approver){
                 levelOfEdit :level,
                 docId:parameters.docId,
                 statusId     : "Document Send To " + parameters.senderApprover,
-                acknoweldge:acknoweldge,
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
@@ -138,7 +151,7 @@ if (parameters.approver){
         if(parameters.approved == "re"){
                 documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
                 if(documentFlow){
-                documentFlow.shiftStatusId="Rejected By MR"
+                documentFlow.shiftStatusId="Rejected"
                 documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
@@ -172,57 +185,26 @@ if (parameters.approver){
         
 }
 
-if(parameters.formateId){
-    tempformateId=parameters.formateId
-     def completeCond = EntityCondition.makeCondition([
-                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
-                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
-                    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Document Approved"),
-                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
 
-                ], EntityOperator.AND)
-                logInfo("tested")
-        
-        context.docSender=from('DocumentApprovel').where(completeCond).queryFirst()
-        shiftCond = EntityCondition.makeCondition([
-            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-            ], EntityOperator.OR)
-        statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
-        shiftCond
-        ], EntityOperator.AND)
-        approvals=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approvals)
-        context.approvals=approvals
-        approvalList=from('DocumentApprovel').where(["docId":parameters.docId,"docType":"config"]).queryList()
-        logInfo("It is working here" + parameters.docId)
-        context.approvalList=approvalList 
-}
 
 
 if(parameters.printDoc) {
 
-    logInfo("tets here + ${parameters.formateId}")
     def tempformateId=parameters.formateId
-    approver=from("DocumentApprovel").where(["docId":tempformateId,"docType":"config"]).queryList()
     def completeCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.formateId),
         EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
         EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
     ], EntityOperator.AND)
     endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
-    logInfo("End "+ endFinder)
     closedRequest=null
     if(endFinder){
         closedRequest=endFinder
     }
      def approvalCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.formateId),
         EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
@@ -230,20 +212,20 @@ if(parameters.printDoc) {
     ], EntityOperator.AND)
     // logInfo("tested")
     approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    logInfo("Approve for view box" + approvalBox)
     context.approvalBox=approvalBox
     context.closedRequest=closedRequest
     context.approver=from("DocumentApprovel").where(["docId":tempformateId,"docType":"config"]).queryList()
-
     def cleanValue = tempformateId?.toString()?.trim()
     cleanValue = cleanValue?.contains("_R")
         ? cleanValue.substring(0, cleanValue.indexOf("_R"))
         : cleanValue    
     def formateId = cleanValue
-    logInfo("tets here update + ${formateId}")
     auditCheckList=from("AuditCheckList").where('formateId',formateId).queryFirst()
     context.auditCheckList=auditCheckList
     context.genId=parameters.genId
     physicalauditCheckListHeader=from("PhysicalAuditCheckHeader").where('docId',formateId).queryFirst()
+    
     physicalauditCheckListData=from("PhysicalAuditCheckData").where('docId',physicalauditCheckListHeader.docId).queryList();
     def result = [
         versionControl: [],
@@ -253,7 +235,7 @@ if(parameters.printDoc) {
         release: []
     ]
     physicalauditCheckListData.each { row ->
-            feedback=from("ConfigAuditDoc").where(['docId':tempformateId,"docUploadType":"config","docType":row.genId]).queryList()
+            feedback=from("ConfigAuditDoc").where(['genIdNew':tempformateId,"docUploadType":"config","docType":row.genId]).queryList()
             def docs = []
 
             feedback.each { d ->
@@ -295,8 +277,8 @@ if(parameters.printDoc) {
     context.physicalauditCheckListHeader=physicalauditCheckListHeader
     context.physicalauditCheckListData=result
 
-    def cleaned = formateId.replace(/_R\d+$/, "") // remove _R followed by digits at the end
-    def formatNo = cleaned + "_R" + auditCheckList.revision
+    def cleaned = formateId // remove _R followed by digits at the end
+    def formatNo = cleaned 
 
 
     def delegator = context.delegator
@@ -312,7 +294,6 @@ if(parameters.printDoc) {
     }
 
     context.cmAuditListTitle = header
-
     /* ================= TABLE HEADERS ================= */
     def tableHeaders = from("CmAuditTableHeader")
             .where("cmAuditId", header.cmAuditId)
@@ -362,9 +343,33 @@ if(parameters.printDoc) {
     }
    
     context.cmAuditColumns   = columnSet as List
+    logInfo("Test data" + finalRows)
     context.cmAuditListDetail = finalRows
     context.pageLayoutWidth=columnSet.size() + 10 +"in";
-    logInfo("width" + context.pageLayoutWidth)
-    logInfo("CM Audit loaded. Rows=${finalRows.size()}, Cols=${columnSet.size()}") 
-    
+    context.docStatus=header.statusDoc
+}
+
+if(parameters.formateId){
+    tempformateId=parameters.formateId
+    def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+                ], EntityOperator.AND)
+    context.docSender=from('DocumentApprovel').where(completeCond).queryFirst()
+    shiftCond = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+            ], EntityOperator.OR)
+    statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempformateId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("statusId", EntityOperator.NOT_EQUAL, "Send For View"),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "config"),
+        shiftCond
+        ], EntityOperator.AND)
+    approvals=from('DocumentApprovel').where(statusCond).queryFirst()
+    context.approvals=approvals
+    approvalList=from('DocumentApprovel').where(["docId":parameters.formateId,"docType":"config"]).queryList()
+    context.approvalList=approvalList 
 }
