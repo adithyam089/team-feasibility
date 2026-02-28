@@ -451,8 +451,8 @@ td input{
   </div>
     <footer class="footer">
       <div>Prepared By:<input  id="preparer" /></div>
-      <div>Preview By:<input id="previewer" /></div>
-      <div>Approved By:<input id="approver" /></div>
+      <div style="display:none">Preview By:<input  id="previewer" /></div>
+      <div style="display:none">Approved By:<input id="approver" /></div>
     </footer>
   <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.2rem;">Save</button>
@@ -763,7 +763,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const payload = JSON.stringify({ skillMatrixList: data });
-        const targetUrl = existingDocId ? "/AuditReport/control/updateSkillMatrix" : "/AuditReport/control/createSKillMatrix";
+        const targetUrl =  "/AuditReport/control/createSKillMatrix";
         
         document.getElementById("loadingOverlay").style.display = "flex";
         const xhr = new XMLHttpRequest();

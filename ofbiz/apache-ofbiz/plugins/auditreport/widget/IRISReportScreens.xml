@@ -774,8 +774,7 @@
                    <decorator-screen name="FindScreenDecorator" location="component://common/widget/CommonScreens.xml">
                     <decorator-section name="menu-bar">
                         <container style="button-bar">
-                            <link target="CreateEngineeringChangeNote" text="${uiLabelMap.CommonCreate}" style="buttontextNew"/>
-                            <link target="ApproveEngineeringChangeNote" text="Approve" style="buttontextNew"/>
+                            <link target="CreateEngineeringChangeNote" text="${uiLabelMap.CommonCreate}" style="buttontext create"/>
                         </container>
                     </decorator-section>
                     <decorator-section name="search-options">
