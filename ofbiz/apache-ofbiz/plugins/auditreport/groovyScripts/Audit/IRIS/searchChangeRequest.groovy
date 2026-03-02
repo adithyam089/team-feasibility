@@ -130,3 +130,11 @@ if (parameters.changeRequestId && parameters.create) {
     logInfo("CR Edit Loaded Successfully: " + crTitle)
 }
 
+
+def userLogin = context.userLogin
+logInfo("user login" + userLogin)
+approveButton=null
+if(userLogin.userLoginId == "MR@iyappanengg.com"){
+    approveButton="true"
+}
+context.button=approveButton

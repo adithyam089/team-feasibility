@@ -603,6 +603,8 @@
         <field name="changeRequestId" type="id-long" />
         <field name="docNo" type="id-long" />
         <field name="revNo" type="id" />
+        <field name="docName" type="id" />
+        <field name="dcaNO" type="id" />
         <field name="revDate" type="date" />
         <field name="originator" type="id-long" />
         <field name="department" type="name" />
@@ -610,6 +612,7 @@
         <field name="changeDescription" type="very-long" />
         <field name="fromRevNo" type="id" />
         <field name="toRevNo" type="id" />
+        <field name="docStatus" type="name" />
         <field name="originatorDate" type="date" />
         <field name="originatorSignature" type="long-varchar" />
 
@@ -628,8 +631,16 @@
 
         <prim-key field="changeRequestId" />
     </entity>
-
-
+    <!-- <entity entity-name="ChangeRequestCopy"
+        package-name="com.company.change"
+        title="Change Request">
+        <field name="changeRequestCopyId" type="id-long" />
+        <field name="changeRequestId" type="id-long" />
+        <field name="receiverName" type="id" />
+        <field name="" type="id" />
+        <field name="dcaNO" type="id" />
+        <prim-key field="changeRequestCopyId" />
+    </entity> -->
     <entity entity-name="QSPHeader" package-name="org.apache.ofbiz.AuditReport" title="QSP_HEADER">
         <field name="docId" type="id-long" />
         <field name="parenDocId" type="id-long" />

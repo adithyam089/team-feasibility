@@ -111,10 +111,57 @@ button:hover {
     grid-column: span 1;
   }
 }
+/* Center container */
+.access-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
 
+/* Card style */
+.access-card {
+    background: #ffffff;
+    padding: 35px 50px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center;
+    max-width: 650px;
+    width: 90%;
+    border-left: 6px solid #e74c3c;
+}
 
+/* Title */
+.access-card h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Message */
+.access-card p {
+    color: #e74c3c;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+.top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
+  
 
+
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="EngineeringChangeNote?list=it+is"><button id="printBtn">Back</button></a> 
+  </div>
+<#if button?has_content>
 <div class="form-container">
 
   <h2>Change Request Approval & Incorporation</h2>
@@ -172,9 +219,17 @@ button:hover {
 
     <!-- SUBMIT BUTTON -->
     <div class="btn-area">
-      <button type="submit">Update Change Request</button>
+      <button type="submit">Submit</button>
     </div>
 
   </form>
 </div>
+<#else>
+<div class="access-wrapper">
+    <div class="access-card">
+        <h2> Access Restricted</h2>
+        <p>You don't have approval level access to perform this action.</p>
+    </div>
+</div>
 
+</#if>

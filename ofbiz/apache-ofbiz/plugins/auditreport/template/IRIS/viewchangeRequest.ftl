@@ -159,18 +159,23 @@
 
   <table class="view-table">
     <tr>
-      <td><b>Doc No:</b> ${cr.docNo!}</td>
+      <td><b>Record No:</b> ${cr.changeRequestId!}</td>
       <td><b>Rev No:</b> ${cr.revNo!}</td>
       <td><b>Rev Date:</b> ${cr.revDate!}</td>
     </tr>
 
     <tr>
+      <td><b>Doc No:</b> ${cr.docNo!}</td>
+      <td colspan="2"><b>Doc Name:</b> ${cr.docName!}</td>
+      <td><b>DCA NO:</b> ${cr.dcaNO!}</td>
+    </tr>
+    <tr>
       <td colspan="2"><b>ORIGINATOR:</b> ${cr.originator!}</td>
       <td><b>CHANGE REQUEST NO:</b> ${cr.changeRequestId!}</td>
     </tr>
-
     <tr>
       <td colspan="2"><b>DEPARTMENT:</b> ${cr.department!}</td>
+      <td><b>Document Status:</b> ${cr.docStatus!}</td>
       <td><b>TYPE OF CHANGE:</b> ${cr.changeType!}</td>
     </tr>
   </table>
@@ -245,7 +250,7 @@
   <br>
 
   <div class="btn-area">
-    <a href="<@ofbizUrl>findChangeRequest</@ofbizUrl>" class="btn">Back</a>
+    <a href="<@ofbizUrl>EngineeringChangeNote</@ofbizUrl>" class="btn">Back</a>
     <a href="<@ofbizUrl>printChangeRequest?printdoc=done&changeRequestId=${cr.changeRequestId}</@ofbizUrl>" class="btn">Print</a>
   </div>
 

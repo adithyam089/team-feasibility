@@ -109,7 +109,7 @@
             <input type="hidden" name="createApprover" value="done" />
             <div class="grid">
                 <div class="form-group">
-                <label for="preparer">Send Document To</label>
+                <label for="preparer">Submit for review/ approval</label>
                 <select name="senderApprover">
                     <#list userLoginList as login>
                     <option value="${login.userLoginId}">${login.partyId}</option>
@@ -175,7 +175,7 @@
                 <input type="hidden" name="approved" id="approvedFlag" />
                 <footer class="footer">
                     <div>
-                        <label>Submit for review/ approval</label>
+                        <label>Send Document To</label>
                         <select name="senderApprover" id="sender">
                             <option value=""></option>
                             <#list userLoginList as login>
