@@ -886,3 +886,77 @@ def createQuoteAdjustment() {
     return [successMessage: null, quoteAdjustmentId: quoteAdjustment.quoteAdjustmentId]
 }
 
+def sendReminderNotification() {
+
+    def dispatcher = dctx.dispatcher
+    def delegator = dctx.delegator
+
+    def userLogin = context.userLogin
+
+    def partyId = context.partyId
+    def quoteId = context.quoteId
+    user=from("UserLogin").where('userLoginId',partyId).queryFirst()
+    logInfo("tested email" + user)
+    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    logInfo("tested"  +emailDetail)
+    def sendTo = emailDetail.infoString
+   context.quoteId=quoteId
+   context.user=user.partyId
+    if (!sendTo) {
+        return ServiceUtil.returnError("Email address missing")
+    }
+
+    // -------- EMAIL BODY ----------
+    String body = """
+        <h3>Quote Approval Reminder</h3>
+
+        <p>Hello,</p>
+
+        <p>This is a reminder to approve the following quote:</p>
+
+        <table border="1" cellpadding="6" cellspacing="0">
+            <tr>
+                <td><b>Quote ID</b></td>
+                <td>${quoteId}</td>
+            </tr>
+            <tr>
+                <td><b>Status</b></td>
+                <td>${quote.statusId}</td>
+            </tr>
+        </table>
+
+        <br/>
+
+        <p>Please review and approve the quote in the system.</p>
+
+        <br/>
+        Regards,<br/>
+        <b>Sales Team</b>
+    """
+
+    Map mailCtx = [
+            sendFrom     : "balamuruganb0911@gmail.com",
+            sendTo       : sendTo,
+            subject      : "Reminder: Quote Approval Required (${quoteId})",
+            body         : body,
+            contentType  : "text/html",
+            userLogin    : userLogin
+    ]
+
+    try {
+        Map result = dispatcher.runSync("sendMailFromScreen", mailCtx)
+
+        logInfo("Mail Result: " + result)
+
+        if (ServiceUtil.isError(result)) {
+            return ServiceUtil.returnError(ServiceUtil.getErrorMessage(result))
+        }
+
+    } catch (Exception e) {
+        return ServiceUtil.returnError(e.getMessage())
+    }
+
+    return ServiceUtil.returnSuccess("Email sent successfully")
+}
+

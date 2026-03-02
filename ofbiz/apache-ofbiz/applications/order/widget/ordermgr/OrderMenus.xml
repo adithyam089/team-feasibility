@@ -458,6 +458,22 @@ under the License.
                 <parameter param-name="statusId" value="QUO_APPROVED"/>
             </link>
         </menu-item>
+        <menu-item name="sendToApprove" title="Send Remainder to Approve">
+
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                <!--<not>    
+                    <if-has-permission permission="ORDERMGR" action="_ADMIN"/>
+                </not>-->    
+                </and>
+            </condition>
+            <link target="sendReminderNotification">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="statusId" value="QUO_APPROVED"/>
+            </link>
+        </menu-item>
         <menu-item name="editQuoteReportMail" title="${uiLabelMap.CommonSendReportByMail}">
             <condition disabled-style="disabled">
                 <and>
