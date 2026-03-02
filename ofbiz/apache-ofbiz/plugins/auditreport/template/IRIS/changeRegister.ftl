@@ -412,7 +412,7 @@
 <#assign i=0/>
 <button type="button"
         class="buttontext create"
-        onclick="location.href='<@ofbizUrl>ChangeRegister</@ofbizUrl>'">
+        onclick="location.href='<@ofbizUrl>ChangeRegister?list=it</@ofbizUrl>'">
     Back
 </button>
 <div class="container">
@@ -441,7 +441,7 @@
           <th rowspan="2">Approved by</th>
           <th rowspan="2">Customer Communication</th>
           <th rowspan="2">Remark</th>
-          <th rowspan="2">Status</th>
+          <th rowspan="2"  style="display:none;">Status</th>
         </tr>
         <tr>  
           <th>Man</th>
@@ -467,7 +467,7 @@
               <td ><div>${group.approveBy!" "}</div></td>
               <td ><div>${group.custCommunication!" "}</div></td>
               <td ><div>${group.remark!" "}</div></td>
-              <td><div>${group.status!" "}</div></td>
+              <td  style="display:none;"><div>${group.status!" "}</div></td>
           </tr>
           </#list>
         </tbody>
@@ -487,7 +487,7 @@
           <#list 1..4 as i>
             <td><div class="cell-editable" contenteditable="true"></div></td>
           </#list>
-            <td>
+            <td  style="display:none;">
     <div class="cell-editable" contenteditable="true"></div>
   </td>
 
@@ -765,7 +765,7 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
     div.className = "cell-editable";
     div.contentEditable = "true";
     div.style.padding = "0.7rem";
-
+    td.style.display="none";
     // DEFAULT STATUS
     div.innerText = "OPEN";
 

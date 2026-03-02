@@ -449,25 +449,12 @@ td input{
       </tbody>
     </table>
   </div>
-  
-  <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
     <footer class="footer">
       <div>Prepared By:<input  id="preparer" /></div>
-      <div>Preview By:<input id="previewer" /></div>
-      <div>Approved By:<input id="approver" /></div>
+      <div style="display:none">Preview By:<input  id="previewer" /></div>
+      <div style="display:none">Approved By:<input id="approver" /></div>
     </footer>
-
-    <footer class="footer">
-        <div class="section-title">Approval Details</div>
-    <div>Send This Document To
-        <select id="sendToApprover">
-            <#list userLoginList as login>
-            <option value="${login.userLoginId}">${login.partyId}</option>
-            </#list>
-        </select>
-    </div>
-    </footer>
-
+  <button id="addRowBtn" style="color:white; font-size:1.2rem;">Add Row</button>
   <button id="SaveBtn" style="color:white; font-size:1.2rem;">Save</button>
   <button id="UpdateBtn" style="color:white; font-size:1.2rem; display:none;">Update</button>
 </div>
@@ -699,39 +686,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveBtn = document.getElementById("SaveBtn");
     const updateBtn = document.getElementById("UpdateBtn");
 
-document.getElementById("SaveBtn").addEventListener("click", function () {
-  const review = document.getElementById("docId").value.trim();
-   const departmentChecker=document.getElementById("department");
-  const department=document.getElementById("department").value.trim();
-const nextreview = document.getElementById("revision").value.trim();
-const saveDate = document.getElementById("saveDate").value;
-const prepareview = document.getElementById("previewer").value.trim();
-const approve = document.getElementById("approver").value.trim();
-const prepare = document.getElementById("preparer").value.trim();
-const templateId = document.getElementById("templateId").innerText.trim();
-const assement = document.getElementById("assement").value.trim();
-const sendToApprover = document.getElementById("sendToApprover").value.trim();
-const rows = document.querySelectorAll("#skillTable tbody tr");
-const skillTitles = getSkillTitles();
-console.log(templateId)
-if (department == ""){
-  departmentChecker.focus();
-    departmentChecker.style.outline = "2px solid red"; // optional visual cue
-    return ;
-  }
-/* 🔹 Header (Title) */
-const header = {
-  templateId,
-  department,
-  review,
-  nextreview,
-  saveDate,
-  prepareview,
-  approve,
-  prepare,
-  assement,
-  sendToApprover
-};
     if (skillDocId && skillDocId !== "" && skillDocId !== "null") {
         saveBtn.style.display = "none";
         updateBtn.style.display = "inline-block";
@@ -752,7 +706,6 @@ const header = {
         const templateId = document.getElementById("templateId").innerText.trim();
         const assement = document.getElementById("assement").value.trim();
         const rows = document.querySelectorAll("#skillTable tbody tr");
-        const sendToApprover = document.getElementById("sendToApprover").value.trim();
         const skillTitles = getSkillTitles();
 
         if (department == "") {
@@ -771,8 +724,7 @@ const header = {
             prepareview,
             approve,
             prepare,
-            assement,
-            sendToApprover
+            assement
         };
 
         const employees = [];
@@ -811,7 +763,7 @@ const header = {
         };
 
         const payload = JSON.stringify({ skillMatrixList: data });
-        const targetUrl = existingDocId ? "/AuditReport/control/updateSkillMatrix" : "/AuditReport/control/createSKillMatrix";
+        const targetUrl =  "/AuditReport/control/createSKillMatrix";
         
         document.getElementById("loadingOverlay").style.display = "flex";
         const xhr = new XMLHttpRequest();
@@ -855,6 +807,5 @@ const header = {
 
     saveBtn.addEventListener("click", () => submitData(""));
     updateBtn.addEventListener("click", () => submitData(skillDocId));
-});
 });
 </script>

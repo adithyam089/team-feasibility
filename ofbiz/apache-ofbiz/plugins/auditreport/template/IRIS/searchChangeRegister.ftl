@@ -334,21 +334,29 @@
     font-size: 1.2rem;
     color: #0c2d7c;
   }
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-title-container h1{
+      font-size:25px !""important;
+  }
 </style>
 
 
 <#assign i = 0/>
-<button type="button"
-        class="buttontext create"
+<#--  <button type="button"
+        class="buttontext "
         onclick="location.href='<@ofbizUrl>CreateChangeRegisterDoc</@ofbizUrl>'">
     ${uiLabelMap.CommonCreate}
-</button>
-
+</button>  -->
+ <div class="top-title-container">
+    <h1>Change Management</h1>
+    <a style="color:white;font-size:1.2rem;" href="CreateChangeRegisterDoc"><button id="printBtn">Create</button></a> 
+  </div>
 <div class="container">
 
-<header class="header">
-    <h1 style="color:white;">Change Management Register</h1>
-</header>
 
 <div class="scroll-wrapper">
 
@@ -384,30 +392,30 @@
 <tr>
     <td><div>${i}</div></td>
 
-    <td><div>${row.get("changeDate")!}</div></td>
+    <td><div>${row.changeData.changeDate!" "}</div></td>
 
-    <td><div>${row.get("changeMan")!}</div></td>
+    <td><div>${row.changeData.changeMan!" "}</div></td>
 
-    <td><div>${row.get("changeMachine")!}</div></td>
+    <td><div>${row.changeData.changeMachine!" "}</div></td>
 
-    <td><div>${row.get("changeMaterial")!}</div></td>
+    <td><div>${row.changeData.changeMaterial!" "}</div></td>
 
-    <td><div>${row.get("changeMethod")!}</div></td>
+    <td><div>${row.changeData.changeMethod!" "}</div></td>
 
-    <td><div>${row.get("changeType")!}</div></td>
+    <td><div>${row.changeData.changeType!" "}</div></td>
 
-    <td><div>${row.get("requestBy")!}</div></td>
+    <td><div>${row.changeData.requestBy!" "}</div></td>
 
-    <td><div>${row.get("approveBy")!}</div></td>
+    <td><div>${row.changeData.approveBy!" "}</div></td>
 
-    <td><div>${row.get("custCommunication")!}</div></td>
+    <td><div>${row.changeData.custCommunication!" "}</div></td>
 
-    <td><div>${row.get("remark")!}</div></td>
-        <td><div>${row.get("status")!}</div></td>
+    <td><div>${row.changeData.remark!" "}</div></td>
+        <td><div>${row.changeheader.stuatsDoc!" "}</div></td>
     <td>
 <div>
   <a style="color:white;font-size:1.2rem;"
-     href="<@ofbizUrl>ViewChangeRegister?printdoc=done&docId=${row.get('docId')!}</@ofbizUrl>">
+     href="<@ofbizUrl>ViewChangeRegister?printdoc=done&docId=${row.changeData.get('docId')!""}</@ofbizUrl>">
      <button type="button" id="printBtn">View</button>
   </a>
 </div>

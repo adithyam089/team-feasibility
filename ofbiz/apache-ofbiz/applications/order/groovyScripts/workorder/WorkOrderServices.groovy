@@ -125,19 +125,47 @@ def updateWorkOrder() {
  * Create a new QuoteItem, calculate the quoteUnitPrice from config or productPrice if not given.
  */
 def createWorkOrderItem() {
-    GenericValue workOrder = from('WorkOrderHeader').where(parameters).queryOne()
+def createWorkOrderItem() {
+    // Fetch WorkOrderHeader
+    GenericValue workOrder = from('WorkOrderHeader')
+            .where('workOrderId', parameters.workOrderId)
+            .queryOne()
+
     if (!workOrder) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'Work Order Details Not Exist', locale))
     }
+
+    // Security check
     if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
     }
+
+    // Fetch QuoteId from WorkOrderHeader
+    String quoteId = workOrder.getString("quoteId")
+
+    // Create WorkOrderItem
     GenericValue workOrderItem = delegator.makeValidValue('WorkOrderItem', parameters)
+
+    // Set sequence ID if not present
     if (!workOrderItem.workorderItemSeqId) {
         delegator.setNextSubSeqId(workOrderItem, 'workorderItemSeqId', 5, 1)
     }
+
+    // (Optional) store quoteId in WorkOrderItem if field exists
+    if (quoteId) {
+        workOrderItem.set("quoteId", quoteId)
+    }
+
+    // Create record
     workOrderItem.create()
-    return [successMessage: null, workOrderId: workOrderItem.workOrderId, workorderItemSeqId: workOrderItem.workorderItemSeqId]
+
+    // Return response
+    return [
+        successMessage: "Work Order Item created successfully",
+        workOrderId: workOrderItem.workOrderId,
+        workorderItemSeqId: workOrderItem.workorderItemSeqId,
+        quoteId: quoteId
+    ]
 }
 
 /**

@@ -652,7 +652,9 @@
             <condition>
                  <if-has-permission permission="AUDITREPORT" action="_CREATE"/>
             </condition>
-            <link target="ChangeRegister"/>
+            <link target="ChangeRegister">
+                <parameter param-name="list" value="it is"/>
+            </link>
         </menu-item>        
         <menu-item name="enggChangeNote" title=" Change request form" >
             <condition>

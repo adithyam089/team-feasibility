@@ -472,6 +472,10 @@
     <field name="statusId" title="System Status">
         <display/>
     </field>
+    <field name="Approve" title="Approve" widget-style="buttontext">
+        <hyperlink description="Approve" target="ApproveEngineeringChangeNote">
+        </hyperlink>
+    </field>
 </form>
 
 <form name="findChangeRequest"
@@ -870,6 +874,8 @@
         <field name="reviewedBy" ><display/></field>
         <field name="reviewedOn" ><hidden /></field>
         <field name="updateNo"><hidden /></field>
+               <field name="statusId"><hidden /></field>
+         
         <field name="addtionalDetail"><hidden /></field>
         <field name="nextReviewOn"><hidden /></field>
         <field name="additionalPreviewer"><hidden /></field>
@@ -895,7 +901,8 @@
         <field name="noConditionFind"><hidden value="Y"/></field>
         <field name="reviewedOn"><hidden /></field>
         <field name="nextReviewOn"><hidden /></field>
-         <field name="reviewedOn"><hidden /></field>
+         <field name="statusId"><hidden /></field>
+         
         <field name="nextReviewOn"><hidden /></field>
         <field name="updateNo"><hidden /></field>
         <field name="quality"><hidden /></field>

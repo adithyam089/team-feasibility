@@ -416,7 +416,7 @@ document.getElementById("saveBtn").addEventListener("click",  async function () 
     const projectManager= document.querySelector("input[name='projectManager']").value.trim();
     const auditor       = document.querySelector("input[name='auditor']").value.trim();
 
-    formatNoNew=updateFemaNumber(formatNo, revision);
+    formatNoNew=formatNo
     // ---------- TABLE DATA ----------
     const tableData = [];
     const headers = getColumnHeaders();
@@ -487,15 +487,7 @@ const payload = {
 
 console.log("Audit Data",payload);
 
-    // ---------- VALIDATION ----------
-   if (formatNoNew == formatNo) {
-        alert("The Revision number needs to be changed");
-        return;
-    }
-    if(formatNo.length == 0){
-        alert("The Revision number needs to be changed");
-        return;
-    }
+ 
 
     document.getElementById("loadingOverlay").style.display = "flex";
 

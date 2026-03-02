@@ -184,19 +184,19 @@ under the License.
   }
 
   button {
-    background: #0c2d7c;
-    color: white;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 2rem;
-    transition: background 0.3s ease;
-  }
+      background: #0c2d7c;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: background 0.3s ease;
+    }
 
-  button:hover {
-    background: #09205a;
-  }
+    button:hover {
+      background: #09205a;
+    }
 
   .footer {
     display: grid;
@@ -557,14 +557,20 @@ under the License.
     height: 120px;
   }
 }
-
+ .top-title-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .top-title-container h1{
+        font-size:25px !important;
+    }
 </style>
 <#assign i=0/>
-<button type="button"
-        class="buttontext create"
-        onclick="location.href='<@ofbizUrl>ChangeRegister</@ofbizUrl>'">
-    Back
-</button>
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="ChangeRegister?list=it"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="container">
   <header class="header">
     <h1 style="color:white;">CHANGE MANAGEMENT REGISTER </h1>
@@ -589,7 +595,7 @@ under the License.
         <th rowspan="2">Approved by</th>
         <th rowspan="2">Customer Communication</th>
         <th rowspan="2">Remark</th>
-        <th rowspan="2">Status</th>
+        <th style="display:none;" rowspan="2">Status</th>
       </tr>
       <tr>
         <th>Man</th>
@@ -624,7 +630,7 @@ under the License.
         <td><div class="cell-editable" contenteditable="true">${group.approveBy!""}</div></td>
         <td><div class="cell-editable" contenteditable="true">${group.custCommunication!""}</div></td>
         <td><div class="cell-editable" contenteditable="true">${group.remark!""}</div></td>
-        <td><div class="cell-editable" contenteditable="true">${group.status!""}</div></td>
+        <td  style="display:none;"><div class="cell-editable" contenteditable="true">${group.status!""}</div></td>
       </tr>
       </#list>
     </tbody>
@@ -675,8 +681,10 @@ under the License.
  <#if ramsOutputTitle?has_content>  
       <footer class="footer">
        <#if approval?has_content>
-          <div><label>Acknowledgement:</label><input type="text"  value="<#if approval.acknoweldge == "Y">Yes<#else>No</#if>" /></div>
-        </#if>
+          <#if approval.acknoweldge?has_content>
+            <div><label>Acknowledgement:</label><input type="text"  value="<#if approval.acknoweldge == "Y">Yes<#else>No</#if>" /></div>
+          </#if>
+          </#if>
         <div><label>Prepared By:</label><input type="text" id="preparer" value="${ramsOutputTitle.prepared!""}"/></div>   
         <#if role?has_content>
           <#list role as data>
@@ -709,7 +717,7 @@ under the License.
       <input type="hidden" name="flowId" value="${approval.genId}" />  
       <input type="hidden" name="docId" value="${ramsOutputTitle.docId}" />
       <input type="hidden" name="printdoc" value="done" />
-      <input type="hidden" name="approved" value="approvedFlag" />
+      <input type="hidden" name="approved" id="approvedFlag" />
       <input type="hidden" name="open" value="done" />
       <footer class="footer">
       <div>

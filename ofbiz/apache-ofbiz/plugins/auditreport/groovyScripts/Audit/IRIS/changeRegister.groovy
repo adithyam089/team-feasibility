@@ -42,8 +42,24 @@ def createChangeRegister() {
         acknoweldge : last.acknolwedge ?: "N",
         partyId     : last.nextSender ?: ""
     ]
-
+    logInfo("it is created the doument approval flow")
+    logInfo("it is created the doument approval flow" + docId)
     delegator.create("DocumentApprovel", newApproval)
+    // user=from("UserLogin").where('userLoginId',last.nextSender).queryFirst()
+    //     logInfo("tested email" + user)
+    //     emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    //     emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    //     def sendTo = emailDetail.infoString
+   
+    //     if (!sendTo) {
+    //         return ServiceUtil.returnError("Email address missing")
+    //     }
+    //     dispatcher.runAsync("sendEmailNotification", [
+    //         userLogin : userLogin,
+    //         docId     : docId,
+    //         docType   : "Risk",
+    //         partyId   : last.nextSender
+    //     ])
 
     (0..<partiesDetails.size()-1).each { i ->
 
@@ -113,7 +129,7 @@ def updateChangeRegister() {
     changeData.approveBy         = parties.approveBy
     changeData.custCommunication = parties.custCommunication
     changeData.remark            = parties.remark
-    changeData.status            = parties.status ?: changeData.status
+    changeData.status            =  "Open"
 
     changeData.store()
 
@@ -186,66 +202,7 @@ if (parameters.approver == 'update') {
 }
 
 
-if (parameters.docId && parameters.printdoc) {
-    logInfo("Generating report for docId: " + parameters.docId)
-    context.docId = parameters.docId
 
-    def fematitle = from('ChangeRegister').where('docId', parameters.docId).queryOne()
-    context.ramsOutputTitle = fematitle
-
-    context.ramsOutputDetails = from('ChangeRegisterData').where('docId', parameters.docId).queryList()
-
-    // APPROVAL FLOW
-    context.approvalList = from("DocumentApprovel")
-        .where([docId: parameters.docId, docType: "change"])
-        .queryList()    
-    logInfo("Approvals found: " + context.approvalList)
-
-    // CURRENT USER PENDING APPROVAL
-    def shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-    ], EntityOperator.OR)
-
-    def statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin?.userLoginId ?: ""),
-        shiftCond
-    ], EntityOperator.AND)
-
-    context.approval = from('DocumentApprovel').where(statusCond).queryFirst()
-
-    logInfo("Approval found for current user: " + context.approval)
-
-    context.docStatus=fematitle.stuatsDoc 
-    partyId=userLogin.partyId
-    def completeCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "change"),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
-        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
-    ], EntityOperator.AND)
-    def approvalCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "change"),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
-    ], EntityOperator.AND)
-    // logInfo("tested")
-    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
-    logInfo("test"+approvalBox)
-    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
-    logInfo("End "+ endFinder)
-    closedRequest=null
-    if(endFinder){
-        closedRequest=endFinder
-    }
-    context.approvalBox=approvalBox
-    context.closedRequest=closedRequest
-
-}
 
 
 
@@ -262,16 +219,15 @@ if(parameters.docId && parameters.approved) {
     if(!fematitle) return
     context.ramsOutputTitle = fematitle
     stuatsDoc=""
-    if(parameters.open){
+    if(parameters.open && parameters.approved == "ti"){
         fematitle.stuatsDoc="closed"
         stuatsDoc="closed"
         fematitle.store()
     }
-
     context.date = fematitle?.date
     def documentFlow = from('DocumentApprovel').where('genId', parameters.flowId).queryFirst()
     
-    if(parameters.approved == "ti") {  // APPROVE
+    if(parameters.approved == "ti") {  
         if(documentFlow){
             def acknoweldge = false
             if(parameters.needAck){
@@ -295,11 +251,12 @@ if(parameters.docId && parameters.approved) {
                     status="Approved By " + parameters.role
                 } 
             }
+            logInfo("It is working" + status)
             if(status == "Request For Closed"){
                  def completeCond = EntityCondition.makeCondition([
                     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
                     EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "change"),
-                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.partyId),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
                     EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
                 ], EntityOperator.AND)
                 logInfo("tested")
@@ -312,9 +269,6 @@ if(parameters.docId && parameters.approved) {
             documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
             documentFlow.remarksContent = parameters.remarks
             documentFlow.store()
-            
-            fematitle.statusId=status
-            fematitle.store()
             if(!parameters.senderApprover){
                 
             } else {
@@ -351,6 +305,16 @@ if(parameters.docId && parameters.approved) {
             documentFlow.store()
             fematitle.statusId="Rejected"
             fematitle.store()
+            if(parameters.senderApprover){
+            Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"Risk",
+                levelOfEdit :"N",
+                docId:parameters.docId,
+                statusId     : "Document is Rejected and Send To " + parameters.senderApprover,
+                partyId:parameters.senderApprover]
+                 delegator.create("DocumentApprovel",newApproval)
+            }
         }
         Map<String,Object> newDocRole =[
                 genId : delegator.getNextSeqId("DocumentRoles"),
@@ -379,10 +343,11 @@ if(parameters.docId && parameters.approved) {
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved")
     ], EntityOperator.AND)
     approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + approval)
+    
     context.approval=approval
-    approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
-    logInfo("It is working here" + parameters.docId)
+    logInfo("It is approval is working" + context.approval)
+    approvalList=from('DocumentApprovel').where(["docId":parameters.docId,'docType':"change"]).queryList()
+    
     context.approvalList=approvalList
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
     context.printdoc = fematitle?.date
@@ -395,4 +360,74 @@ if(parameters.docId && parameters.approved) {
     ], EntityOperator.AND)
     context.role=from('DocumentRoles').where(roleCond).queryList()
 
+}
+if (parameters.docId && parameters.printdoc) {
+    context.docId = parameters.docId
+
+    def fematitle = from('ChangeRegister').where('docId', parameters.docId).queryOne()
+    context.ramsOutputTitle = fematitle
+
+    context.ramsOutputDetails = from('ChangeRegisterData').where('docId', parameters.docId).queryList()
+
+    // APPROVAL FLOW
+    context.approvalList = from("DocumentApprovel")
+        .where([docId: parameters.docId, docType: "change"])
+        .queryList()    
+
+    // CURRENT USER PENDING APPROVAL
+    def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+    ], EntityOperator.OR)
+
+    def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin?.userLoginId ?: ""),
+        shiftCond
+    ], EntityOperator.AND)
+
+    context.approval = from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is approval is working" + context.approval)
+    context.docStatus=fematitle.stuatsDoc 
+    partyId=userLogin.partyId
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "change"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    def approvalCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "change"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    // logInfo("tested")
+    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+    context.approvalBox=approvalBox
+    context.closedRequest=closedRequest
+}
+
+if(parameters.list){
+    def query = from("ChangeRegister")
+    def ramsList = query.queryList()
+    outputRiskDatas=[]
+    
+    ramsList.each{data ->
+        outputRiskData=[:]
+        riskData=from("ChangeRegisterData").where("docId",data.docId).queryFirst()
+        if(riskData){
+        outputRiskData.put("changeheader", data)
+        outputRiskData.put("changeData", riskData)
+        outputRiskDatas.add(outputRiskData)
+        }
+    }
+    context.changeRegisterList=outputRiskDatas
 }

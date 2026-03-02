@@ -10,112 +10,11 @@ import java.sql.Timestamp
 import java.util.List
 import java.sql.Time
 import java.text.SimpleDateFormat
-import org.apache.ofbiz.entity.condition.*
 
-    context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
-    def userLogin = context.userLogin
-    def skillDocId = parameters.skillDocId
-    def delegator = delegator
-
-    def shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
-    def statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-    approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + approval)
-    context.skillDocId=skillDocId
-    context.approval=approval
- if (parameters.skillDocId && parameters.hrSkillMatrix) {
-        logInfo("It is working here" + parameters.skillDocId)
-        def fematitle = from("SkillMatricHeader").where("skillDocId", parameters.skillDocId).queryOne()
-if(parameters.approved == "Approve") {
-
-    documentFlow = from('DocumentApprovel')
-                    .where('genId', parameters.flowId)
-                    .queryFirst()
-
-    if(documentFlow){
-
-        // 🔹 Current Approver
-        def currentApprover = documentFlow.partyId
-
-        // 🔹 Update current approval row
-        documentFlow.shiftStatusId = "Approved"
-        documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
-        documentFlow.remarksContent = parameters.remarks
-        documentFlow.store()
-
-        // 🔹 Update header → ONLY Approved By Current User
-        fematitle.statusId = "Approved By " + currentApprover
-        fematitle.approvedBy = currentApprover
-        fematitle.store()
-
-        // 🔥 Create next approval level (BUT DO NOT CHANGE HEADER STATUS AGAIN)
-        if(parameters.sendToApprover){
-
-            delegator.create("DocumentApprovel", [
-                genId         : delegator.getNextSeqId("DocumentApprovel"),
-                docId         : parameters.skillDocId,
-                partyId       : parameters.sendToApprover,
-                shiftStatusId : null,
-                createdStamp  : UtilDateTime.nowTimestamp(),
-                createdTxStamp: UtilDateTime.nowTimestamp()
-            ])
-
-            logInfo("Next approval created for " + parameters.sendToApprover)
-        }
-    }
-}
-        if(parameters.approved == "reject") {
-
-    documentFlow = from('DocumentApprovel')
-                    .where('genId', parameters.flowId)
-                    .queryFirst()
-
-    if(documentFlow){
-
-        documentFlow.shiftStatusId = "Rejected"
-        documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
-        documentFlow.remarksContent = parameters.remarks
-        documentFlow.store()
-
-        fematitle.statusId = "Rejected"
-        fematitle.approvedBy = userLogin.userLoginId
-        fematitle.store()
-    }
-}
-        
-        logInfo("It is working here" + parameters.skillDocId)
-        shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
-
-        statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.skillDocId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-        approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approval)
-        remarksCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.skillDocId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
-        ], EntityOperator.AND)
-        context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
-                context.approval=approval
-        approvalList=from('DocumentApprovel').where("docId",parameters.skillDocId).queryList()
-        logInfo("It is working here" + parameters.skillDocId)
-                context.approvalList=approvalList
-        
-        }
-
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+def userLogin = context.userLogin
 def createSkillMatrixTemplate(){
     templateList=parameters.TemplateList;
     logInfo("Data" + templateList)
@@ -163,10 +62,9 @@ def createSkillMatrix() {
 
     def skillMatrixList = parameters.skillMatrixList
     def headers = skillMatrixList.header
-    logInfo("Data" + skillMatrixList)
 
     def skillDocId = delegator.getNextSeqId("SkillMatricHeader")
-    def sendToApprover = null
+
     Timestamp saveTs = toTimestampSafe(headers.saveDate)
     template=""
     headers.each{header -> 
@@ -182,10 +80,10 @@ def createSkillMatrix() {
             approvedBy           : header.approve ?: "",
             addtionalDetail      : "",
             additionalPreviewer  : "",
+            statusId            :"Open",
             everyQuarter         : header.assement,
-            statusId             : "Send Approval to MR",
         ])
-    sendToApprover = header.sendToApprover
+
     delegator.create(headerGV)
     }
     /* ================= EMPLOYEES ================= */
@@ -225,31 +123,6 @@ def createSkillMatrix() {
         }
         }
     }
-
-    // Create approval
-    delegator.create("DocumentApprovel", [
-        genId    : delegator.getNextSeqId("DocumentApprovel"),
-        docId    : skillDocId,
-        doctype   : "skill"
-        statusId : "Send Approval to MR",
-        partyId  : sendToApprover
-    ])
-    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-    logInfo("tested email" + user)
-    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    def sendTo = emailDetail.infoString
-   
-    if (!sendTo) {
-        return ServiceUtil.returnError("Email address missing")
-    }
-    dispatcher.runAsync("sendEmailNotification", [
-        userLogin : userLogin,
-        docId     : skillDocId,
-        docType   : "skill",
-        partyId   : parameters.senderApprover
-    ])
-
     
     // --- UPDATED: Return success with the new ID for the frontend to switch to Update mode ---
     Map result = ServiceUtil.returnSuccess("Data stored successfully")
@@ -343,6 +216,184 @@ if(templateId){
 }
 
 skillDocId=parameters.skillDocId
+
+
+
+if (parameters.approver){
+    logInfo("Work Inside the Approver " + skillDocId)
+    doc=skillDocId
+    configDoc=from('SkillMatricHeader').where('skillDocId',doc).queryFirst()
+    logInfo("Work Inside the Approver " + configDoc)
+    logInfo("Work Inside the Approver " + parameters.open)
+    stuatsDoc=""
+    if(parameters.viewer){
+        Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"skill",
+                docId:parameters.docId,
+                statusId     : "Send For View",
+                partyId:parameters.senderApprover,
+            ]
+        delegator.create("DocumentApprovel",newApproval)
+        //             user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+        // logInfo("tested email" + user)
+        // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        //  if (!emailpurpose) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        // def sendTo = emailDetail.infoString
+    
+        // if (!sendTo) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // dispatcher.runAsync("sendEmailNotification", [
+        //     userLogin : userLogin,
+        //     docId     : parameters.docId,
+        //     docType   : "skill",
+        //     partyId   : parameters.senderApprover
+        // ])
+        }
+        if(parameters.createApprover){
+            logInfo("Work Inside the Approver created")
+            Map<String,Object> newApproval =[
+            genId : delegator.getNextSeqId("DocumentApprovel"),
+            docId:parameters.docId,
+            docType:"skill",
+            statusId     : "Send to review",
+            partyId:parameters.senderApprover,
+        ]
+        delegator.create("DocumentApprovel",newApproval)
+        // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+        // logInfo("tested email" + user)
+        // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+        // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+        // def sendTo = emailDetail.infoString
+    
+        // if (!sendTo) {
+        //     return ServiceUtil.returnError("Email address missing")
+        // }
+        // delegator.create("DocumentApprovel",newApproval)
+        // dispatcher.runAsync("sendEmailNotification", [
+        //     userLogin : userLogin,
+        //     docId     : parameters.docId,
+        //     docType   : "skill",
+        //     partyId   : parameters.senderApprover
+        // ])
+        }
+    if(parameters.open && parameters.approved == "ti"){
+        configDoc.statusId="closed"
+        stuatsDoc="closed"
+        configDoc.store()
+        logInfo("update the main closed")
+    }
+    if(parameters.approved == "ti"){
+            documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+            logInfo("update the main closed")
+            if(documentFlow){
+                 level="N"
+                if(!parameters.senderApprover){
+                    if(!stuatsDoc){
+                        status="Approved"
+                        level="Y"
+                    } else {
+                        status="Closed"
+                        level="N"
+                    }
+                } else {
+                    if(!parameters.role){
+                        status="Request For Clearence"
+                        level="Y"
+                    } else {
+                        status="Document Approved"
+                    } 
+                }
+            if(parameters.closedDoc){
+                 def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "skill"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+                    EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+                ], EntityOperator.AND)
+                endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+                endFinder.levelOfEdit = "N"
+                endFinder.store()
+                level="Y"
+            }
+            documentFlow.levelOfEdit = level
+            documentFlow.shiftStatusId = status
+            documentFlow.dateOfApproval = UtilDateTime.nowTimestamp()
+            documentFlow.remarksContent = parameters.remarks
+            documentFlow.store()
+            logInfo("it is working inside")
+           
+            if(!parameters.senderApprover){
+                
+            } else {
+                Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"skill",
+                levelOfEdit :level,
+                docId:parameters.docId,
+                statusId     : "Document Send To " + parameters.senderApprover,
+                partyId:parameters.senderApprover,
+            ]
+            delegator.create("DocumentApprovel",newApproval)
+                    // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                    // logInfo("tested email" + user)
+                    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+                    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+                    // def sendTo = emailDetail.infoString
+                
+                    // if (!sendTo) {
+                    //     return ServiceUtil.returnError("Email address missing")
+                    // }
+                    // dispatcher.runAsync("sendEmailNotification", [
+                    //     userLogin : userLogin,
+                    //     docId     : parameters.docId,
+                    //     docType   : "skill",
+                    //     partyId   : parameters.senderApprover
+                    // ])
+                }
+            }
+
+        }
+        if(parameters.approved == "re"){
+                documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
+                if(documentFlow){
+                documentFlow.shiftStatusId="Rejected"
+                documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
+                documentFlow.remarksContent=parameters.remarks
+                documentFlow.store()
+                if(parameters.senderApprover){
+                    Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docId:parameters.docId,
+                    docType:"skill",
+                    statusId     : "Send Back to review",
+                    partyId:parameters.senderApprover,
+                ]
+                    delegator.create("DocumentApprovel",newApproval)
+                    // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                    // logInfo("tested email" + user)
+                    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+                    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+                    // def sendTo = emailDetail.infoString
+                
+                    // if (!sendTo) {
+                    //     return ServiceUtil.returnError("Email address missing")
+                    // }
+                    // dispatcher.runAsync("sendEmailNotification", [
+                    //     userLogin : userLogin,
+                    //     docId     : parameters.docId,
+                    //     docType   : "skill",
+                    //     partyId   : parameters.senderApprover
+                    // ])
+                }
+                }
+        }
+        
+}
 if(skillDocId){
     skillHeader=from('SkillMatricHeader').where("skillDocId",skillDocId).queryFirst()
     context.header=skillHeader
@@ -375,4 +426,56 @@ if(skillDocId){
     context.topicDetails=topicDetails
     logInfo("lenghtDetect" + lenghtDetect)
     context.pageLayoutWidth=lenghtDetect - 1.7 + "in";
+
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "skill"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+     def approvalCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "skill"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    // logInfo("tested")
+    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    logInfo("Approve for view box" + approvalBox)
+    context.approvalBox=approvalBox
+    context.closedRequest=closedRequest
+    context.approver=from("DocumentApprovel").where(["docId":skillDocId,"docType":"skill"]).queryList()
+    tempformateId=skillDocId
+    def completeCondForSendView = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "skill"),
+                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+                ], EntityOperator.AND)
+    context.docSender=from('DocumentApprovel').where(completeCondForSendView).queryFirst()
+    shiftCond = EntityCondition.makeCondition([
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+            ], EntityOperator.OR)
+    statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, skillDocId),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("statusId", EntityOperator.NOT_EQUAL, "Send For View"),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "skill"),
+        shiftCond
+        ], EntityOperator.AND)
+    approvals=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("Tested for document approvals" + approvals)
+    context.docStatus=skillHeader.statusId
+    context.approvals=approvals
+    approvalList=from('DocumentApprovel').where(["docId":skillDocId,"docType":"skill"]).queryList()
+    context.approvalList=approvalList 
 }
+
+

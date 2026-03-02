@@ -33,6 +33,13 @@ under the License.
       border-bottom: 2px solid #1a3fa3;
       padding-bottom: 16px;
     }
+     .card {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f7f9fc;
+    border-radius: 6px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.08);
+    }
     .header h1 {
       background: linear-gradient(135deg, #0c2d7c, #1a3fa3);
       color: white;
@@ -176,6 +183,15 @@ under the License.
     }
 
     .editor-buttons button {
+      padding: 8px 16px;
+      background-color: #0c2d7c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button{
       padding: 8px 16px;
       background-color: #0c2d7c;
       color: white;
@@ -328,69 +344,85 @@ td input{
     text-align: center;
     cursor: pointer;
 }
-.approval-flow {
+
+ .footer {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.footer div {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px 0;
-}
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem 0;
+  }
 
-.flow-box {
-    width: 200px;
-    min-height: 100px;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    background: #f4f7ff;
-    border: 2px solid #0c2d7c;
-}
+  .flow-item {
+      display: flex;
+      align-items: center;
+  }
 
-.approved-box {
-    background: #e8f5e9;
-    border-color: green;
-}
+  .flow-circle {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #000;
+      border-radius: 5%;
+      display: flex;
+      padding:10px;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      background: #fff;
+  }
 
-.rejected-box {
-    background: #ffe5e5;
-    border-color: red;
-}
+  .flow-line {
+      width: 120px;
+      height: 3px;
+      background: #000;
+      position: relative;
+      margin: 0 10px;
+  }
 
-.pending-box {
-    background: #fff8e1;
-    border-color: orange;
-}
+  .flow-text {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      padding: 0 6px;
+  }
 
-.flow-title {
-    font-weight: bold;
-    margin-bottom: 6px;
-}
+  .remarks-box {
+    margin-top: 8px
+    width: 220px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #f1f3f8;
+    border-left: 4px solid #0c2d7c;
+    font-size: 1.2rem;
+  }
 
-.flow-value {
-    font-size: 14px;
-}
-
-.flow-remarks {
-    font-size: 12px;
-    margin-top: 6px;
-    color: #555;
-}
-
-.flow-connector {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.flow-line {
-    width: 30px;
-    height: 2px;
-    background: black;
-}
-
-.flow-text {
-    font-size: 12px;
-}
+  .remarks-text {
+    margin-top: 4px;
+    color: #333;
+  }
+  
+  .flex{
+    flex-direction:column;
+  }
 </style>
 
 <div id="loadingOverlay" class="loading-overlay">
@@ -413,7 +445,6 @@ td input{
                 <option value="Half Yearly" <#if (header.everyQuarter!'') == 'Half Yearly'>selected</#if>>Half Yearly</option>
             </select>
         </div>
-        <div style="margin-top:1rem;">Status: <input type="text" id="stausId" value="${header.statusId!''}"/></div>
       </div>
   </header>
     <div style="display:flex; gap:24px; margin:20px 0;">
@@ -525,48 +556,9 @@ td input{
   </div>
     <footer class="footer">
       <div>Prepared By:<input  id="preparer" value="${header.preparedBy!''}"/></div>
-      <div>Preview By:<input id="previewer" value="${header.reviewedBy!''}"/></div>
-      <div>Approved By:<input id="approver" value="${header.approvedBy!''}"/></div>
+      
     </footer>
-
-      <#if approval?has_content>
-        <section class="card">
-            <form id="actionForm" method="post" action="viewSkillMatrix">
-              <input type="hidden" name="flowId" value="${approval.genId}" />  
-              <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
-              <input type="hidden" name="hrSkillMatrix" value="done" />
-              <input type="hidden" name="approved" id="approvedFlag" />
-
-              <div class="section-title">Approval Section</div>
-              <div class="grid">
-              <div class="form-group">
-                <label>Remarks</label>
-                <input type="text" name="remarks" required />
-              </div> 
-               <!-- Send To Approver -->
-            <div class="form-group" style="margin-top:1rem;">
-                <label>Send This Document To</label>
-                <select name="sendToApprover" id="sendToApprover">
-                    <option value="">-- Select Approver --</option>
-                    <#list userLoginList as login>
-                        <option value="${login.userLoginId}">
-                            ${login.partyId}
-                        </option>
-                    </#list>
-                </select>
-            </div>
-
-              </div>
-              </form>
-
-                <button type="button" id="approveBtn">Approve</button>
-  <button type="button" id="rejectBtn" 
-        style="background-color:#b71c1c; color:white; padding:8px 16px; border:none; border-radius:4px;">
-        Reject
-    </button>
-        </section>
-      </#if>
-
+    
     <div style="display:flex; gap:10px;">
         <button id="FinalUpdateBtn" style="background-color:#0c2d7c; color:white; border-radius:4px; font-size:1.2rem;">
            Update
@@ -575,98 +567,226 @@ td input{
       <button id="PrintBtn" style="background-color:#0c2d7c; border-radius:4px;">
          <a style="color:white; font-size:1.2rem; text-decoration:none;" href="skillMatrixReport?skillDocId=${header.skillDocId!''}">Print Document</a>
       </button>
-      
     </div>
-<!-- ================= APPROVAL FLOW ================= -->
-<div class="approval-flow">
-
- <!-- FIRST BOX → ALWAYS INITIAL STATUS -->
-<div class="flow-box header-box">
-    <div class="flow-title">Status</div>
-    <div class="flow-value">Send Approval to MR</div>
 </div>
-
-    <#if approvalList?has_content>
-        <#list approvalList as flow>
-
-            <div class="flow-connector">
-                <div class="flow-line"></div>
-                <div class="flow-text">Send To</div>
-                <div class="flow-line"></div>
+<#if approver?has_content>
+<#else>
+    <section class="card">
+        <form method="post" id="sendForm" action="viewSkillMatrix">
+            <input type="hidden" name="docId" value="${header.skillDocId}" />
+            <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+            <input type="hidden" name="approver" value="done" />
+            <input type="hidden" name="createApprover" value="done" />
+            <div class="grid">
+                <div class="form-group">
+                <label for="preparer">Send Document To</label>
+                <select name="senderApprover">
+                    <#list userLoginList as login>
+                    <option value="${login.userLoginId}">${login.partyId}</option>
+                    </#list>
+                </select>
+                </div>   
             </div>
-
-            <#assign status = flow.shiftStatusId!''>
-
-            <div class="flow-box
-                <#if status == 'Approved'>
-                    approved-box
-                <#elseif status == 'Rejected'>
-                    rejected-box
-                <#else>
-                    pending-box
-                </#if>">
-
-                <div class="flow-title">${flow.partyId!''}</div>
-
-                <div class="flow-value">
-                    <#if status?has_content>
-                        ${status}
-                    <#else>
-                        Pending
-                    </#if>
-                </div>
-
-                <#if flow.remarksContent?has_content>
-                    <div class="flow-remarks">
-                        Remarks: ${flow.remarksContent}
+            <button type="submit" >Send</button>
+        </form>
+    </section>
+</#if>
+<#if docStatus?has_content>
+    <#if docStatus == "Open">
+        <#if approvalBox?has_content>
+        <section class="card">
+            <form id="actionForm"
+                    method="post"
+                    action="viewSkillMatrix">
+                <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
+                <input type="hidden" name="docId" value="${header.skillDocId}" />
+                <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+               <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <input type="hidden" name="open" value="done" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for review/ approval</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                                <option value="${login.userLoginId}">
+                                    ${login.partyId}
+                                </option>
+                            </#list>
+                        </select>
                     </div>
-                </#if>
-
-            </div>
-
-        </#list>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Clearence/Closed</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn">Clearence</button>
+                <button type="button" id="rejectBtn">Reject</button>
+            </form>
+            </section>
+        <#else>
+        <#if approvals?has_content>
+        <section class="card">
+            <form id="actionForm"
+                method="post"
+                action="viewSkillMatrix">
+                <input type="hidden" name="flowId" value="${approvals.genId}" />  
+                <input type="hidden" name="docId" value="${header.skillDocId}" />
+                <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+                <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for review/ approval</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Approver/Reviewer</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                     </footer>
+                <button type="button" id="approveBtn"> Accept</button>
+                <button type="button" id="rejectBtn">Reject</button>
+            </form>
+          </section>
+        </#if>
+        <#if closedRequest?has_content>
+        <section class="card">
+            <form id="actionForm"
+                method="post"
+                action="viewSkillMatrix">
+                <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
+                <input type="hidden" name="docId" value="${header.skillDocId}" />
+                <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+                <input type="hidden" name="closedDoc" value="done" />
+                <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for Close Request</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                     </footer>
+                <button type="button" id="approveBtn"> Send</button>
+                <button type="button" id="rejectBtn" style="display:none">Reject</button>
+            </form>
+            </section>
+        </#if>
+        </#if>
     </#if>
+</#if>
 
-</div>
+<#if docSender?has_content>
+    <section class="card">
+        <form method="post" action="viewSkillMatrix">
+            <input type="hidden" name="docId" value="${header.skillDocId}" />
+            <input type="hidden" name="skillDocId" value="${header.skillDocId}" />
+            <input type="hidden" name="approver" value="done" />
+            <input type="hidden" name="viewer" value="done" />
+            <div class="grid">
+                <div class="form-group">
+                <label for="preparer">Send the Document To View</label>
+                <select name="senderApprover">
+                    <option value=""></option>
+                    <#list userLoginList as login>
+                    <option value="${login.userLoginId}">${login.partyId}</option>
+                    </#list>
+                </select>
+                </div>   
+            </div>
+            <button type="submit" >Send</button>
+        </form>
+    </section>
+</#if>
+<div class="flow-container">
+    <#if header?has_content>
+        <div class="flow-item">
+            <div class="flow-circle">Prepared By  ${header.preparedBy!''}</div>
+        </div>
+        </#if>
+    <#if approvalList?has_content>
+  <#list approvalList as approval>
+
+    <div class="flow-line">
+      <span class="flow-text">Send To -</span>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-circle flex">
+        <p>
+        ${approval.partyId}
+        <br/>
+        <#if approval.shiftStatusId?has_content>
+          Approved
+        <#else>
+          ${approval.statusId}
+        </#if>
+        </p>
+        
+      
+      <#if approval.remarksContent?has_content>
+        <div class="remarks-box">
+          <strong>Remarks:</strong>
+          <div class="remarks-text">
+            ${approval.remarksContent!""}
+          </div>
+        </div>
+      </#if>
+      </div>
+    </div>
+
+  </#list>
+    </#if>
 </div>
 
 <script>
 document.getElementById("approveBtn")?.addEventListener("click", function () {
-
-    const approver = document.getElementById("sendToApprover")?.value;
-    const remarks = document.querySelector("input[name='remarks']")?.value;
-
-    if (!remarks || !remarks.trim()) {
-        alert("Remarks is required.");
-        return;
-    }
-
-    if (!approver) {
-        alert("Please select 'Send This Document To' before approving.");
-        return;
-    }
-
-    document.getElementById("approvedFlag").value = "Approve";
-    console.log("Approve clicked - sending to:", approver);
-
-    document.getElementById("actionForm").submit();
-});
-document.getElementById("rejectBtn")?.addEventListener("click", function () {
-
-    const remarks = document.querySelector("input[name='remarks']")?.value;
-
-    if (!remarks || !remarks.trim()) {
-        alert("Remarks is required for rejection.");
-        return;
-    }
-
-    if (!confirm("Are you sure you want to reject this document?")) {
-        return;
-    }
-
-    document.getElementById("approvedFlag").value = "reject";
-    document.getElementById("actionForm").submit();
-});
+        document.getElementById("approvedFlag").value = "ti";
+        console.log("work here")
+        document.getElementById("actionForm").submit();
+    });
+    document.getElementById("rejectBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "re"; // reject
+        document.getElementById("actionForm").submit();
+    });
 function updateTrainingColor(sel) {
     const colors = {
         "0": {bg: "", text: ""},

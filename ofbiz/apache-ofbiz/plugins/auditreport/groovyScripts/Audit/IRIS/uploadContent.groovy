@@ -5,9 +5,11 @@ def uploadDoumnents() {
     documentDetails=parameters.documentDetails
     if (documentDetails?.file?.base64) {
         byte[] fileBytes = Base64.decoder.decode(documentDetails.file.base64)
+        genId=delegator.getNextSeqId("ConfigAuditDoc")
         delegator.create("ConfigAuditDoc", [
-            docId    :documentDetails.docId,
-            genId    :  delegator.getNextSeqId("ConfigAuditDoc"),
+            docId    :genId,
+            genId       :documentDetails.genId,
+            genIdNew:documentDetails.docId,
             docUploadType:    "config",
             docType:documentDetails.genId,
             fileName : documentDetails.file.name,
@@ -67,9 +69,10 @@ def sendNotification() {
         Regards,<br/>
         <b>Iso Team</b>
     """
-
+ fromEmail=from('SystemProperty').where('systemPropertyId','mail.smtp.auth.user').queryFirst()
+    logInfo("tested Email" + fromEmail.systemPropertyValue)
     Map mailCtx = [
-            sendFrom   : "balamuruganb0911@gmail.com",
+            sendFrom   : fromEmail.systemPropertyValue,
             sendTo     : sendTo,
             subject    : "Audit Document Approval",
             bodyScreenUri:"component://AuditReport/widget/AuditReportScreens.xml#defaultEmailTemplate",

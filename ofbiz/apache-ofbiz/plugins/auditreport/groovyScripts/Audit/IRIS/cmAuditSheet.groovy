@@ -56,7 +56,8 @@ def saveCmAudit() {
             auditee       : header.auditee,
             projectManager: header.projectManager,
             auditor       : header.auditor,
-            typeHeader    : header.type ?: "CM_AUDIT"
+            typeHeader    : header.type ?: "CM_AUDIT",
+            statusDoc     : "Open",
     ]
 
     delegator.create("CmAuditHeader", headerRecord)
