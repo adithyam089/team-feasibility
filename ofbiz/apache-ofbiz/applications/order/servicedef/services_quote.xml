@@ -53,6 +53,12 @@ under the License.
         <auto-attributes include="pk" mode="IN" optional="false"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service>
+    <service name="sendReminderNotification" default-entity-name="Quote" engine="groovy"
+                location="component://order/groovyScripts/quote/QuoteServices.groovy" invoke="sendReminderNotification" auth="true">
+        <description>Send a reminder notification for a Quote</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
     <service name="createSaleOrder"  engine="groovy"
                 location="component://order/groovyScripts/quote/createSaleOrderFromQuote.groovy" invoke="createSaleFromQuote" auth="true">
         <description>Create SO From Quote</description>
