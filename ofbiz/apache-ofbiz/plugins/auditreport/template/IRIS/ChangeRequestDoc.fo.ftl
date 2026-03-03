@@ -49,15 +49,6 @@
                     CHANGE REQUEST
                 </fo:block>
 
-                <!-- Optional subtitle (if needed later) -->
-                <!--
-                <fo:block 
-                    text-align="center"
-                    font-size="9pt"
-                    color="#555">
-                    Controlled Document
-                </fo:block>
-                -->
 
             </fo:table-cell>
 
@@ -69,8 +60,8 @@
                 display-align="center">
 
                 <fo:block font-size="10pt" space-after="6pt">
-                    <fo:inline font-weight="bold">Doc No</fo:inline>
-                    <fo:inline>: ${(cr.docNo)!""}</fo:inline>
+                    <fo:inline font-weight="bold">Record No</fo:inline>
+                    <fo:inline>: ${(cr.changeRequestId)!""}</fo:inline>
                 </fo:block>
 
                 <fo:block font-size="10pt" space-after="6pt">
@@ -127,8 +118,8 @@
                 display-align="center">
 
                 <fo:block font-size="11pt">
-                    <fo:inline font-weight="bold">CHANGE REQUEST NO</fo:inline>
-                    <fo:inline>: ${(cr.changeRequestId)!""}</fo:inline>
+                    <fo:inline font-weight="bold"></fo:inline>
+                    <fo:inline></fo:inline>
                 </fo:block>
 
             </fo:table-cell>
@@ -144,7 +135,7 @@
 <fo:table width="100%" 
           table-layout="fixed" 
           border="0.8pt solid #000"
-          margin-top="12pt">
+          >
 
     <fo:table-column column-width="10cm"/>
     <fo:table-column column-width="9cm"/>
@@ -184,6 +175,81 @@
     </fo:table-body>
 
 </fo:table>
+<fo:table width="100%" 
+          table-layout="fixed" 
+          border="0.8pt solid #000"
+          >
+
+    <fo:table-column column-width="10cm"/>
+    <fo:table-column column-width="9cm"/>
+
+    <fo:table-body>
+        <fo:table-row height="1.4cm">
+
+            <!-- LEFT : DEPARTMENT -->
+            <fo:table-cell
+                padding-left="10pt"
+                padding-right="10pt"
+                display-align="center"
+                border-right="0.8pt solid #000">
+
+                <fo:block font-size="11pt">
+                    <fo:inline font-weight="bold">DOC STATUS</fo:inline>
+                    <fo:inline>: ${(cr.docStatus)!""}</fo:inline>
+                </fo:block>
+
+            </fo:table-cell>
+
+
+            <!-- RIGHT : TYPE OF CHANGE -->
+            <fo:table-cell
+                padding-left="10pt"
+                padding-right="10pt"
+                display-align="center">
+
+                <fo:block font-size="11pt">
+                    <fo:inline font-weight="bold">DCA NO</fo:inline>
+                    <fo:inline>: ${(cr.changeType)!""}</fo:inline>
+                </fo:block>
+
+            </fo:table-cell>
+
+        </fo:table-row>
+    </fo:table-body>
+    <fo:table-body>
+        <fo:table-row height="1.4cm">
+
+            <!-- LEFT : DEPARTMENT -->
+            <fo:table-cell
+                padding-left="10pt"
+                padding-right="10pt"
+                display-align="center"
+                border-right="0.8pt solid #000">
+
+                <fo:block font-size="11pt">
+                    <fo:inline font-weight="bold">DOC NO</fo:inline>
+                    <fo:inline>: ${(cr.docStatus)!""}</fo:inline>
+                </fo:block>
+
+            </fo:table-cell>
+
+
+            <!-- RIGHT : TYPE OF CHANGE -->
+            <fo:table-cell
+                padding-left="10pt"
+                padding-right="10pt"
+                display-align="center">
+
+                <fo:block font-size="11pt">
+                    <fo:inline font-weight="bold">DOC NAME</fo:inline>
+                    <fo:inline>: ${(cr.changeType)!""}</fo:inline>
+                </fo:block>
+
+            </fo:table-cell>
+
+        </fo:table-row>
+    </fo:table-body>
+</fo:table>
 <!-- ============================= -->
 <!-- CHANGE DESCRIPTION -->
 <!-- ============================= -->
@@ -191,7 +257,7 @@
 <fo:table width="100%" 
           table-layout="fixed" 
           border="0.8pt solid #000"
-          margin-top="12pt">
+          >
  <fo:table-column column-width="19cm"/>
     <fo:table-body>
         <fo:table-row>
@@ -262,7 +328,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="12pt">
+          >
 
     <fo:table-column column-width="10cm"/>
     <fo:table-column column-width="9cm"/>
@@ -309,7 +375,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="16pt">
+          >
 
     <fo:table-column column-width="10cm"/>
     <fo:table-column column-width="9cm"/>
@@ -363,7 +429,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="14pt">
+          >
 
     <fo:table-column column-width="19cm"/>
     <fo:table-body>
@@ -404,7 +470,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="16pt">
+          >
   <fo:table-column column-width="19cm"/>
     <fo:table-body>
         <fo:table-row height="1.5cm">
@@ -452,7 +518,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="16pt">
+          >
 
     <fo:table-column column-width="13cm"/>
     <fo:table-column column-width="6cm"/>
@@ -547,7 +613,7 @@
 <fo:table width="100%"
           table-layout="fixed"
           border="0.8pt solid #000"
-          margin-top="18pt">
+          >
 
     <fo:table-column column-width="19cm"/>
 

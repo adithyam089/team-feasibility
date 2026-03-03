@@ -97,8 +97,22 @@ button:hover {
       grid-column: span 1;
     }
   }
+.top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
 </style>
+  
 
+
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="EngineeringChangeNote?list=it+is"><button id="printBtn">Back</button></a> 
+  </div>
 <div class="form-container">
   <h2>Change Request Form</h2>
 
@@ -110,7 +124,14 @@ button:hover {
         <label >Doc No</label>
         <input type="text" name="docNo" required>
       </div>
-
+      <div class="form-group">
+        <label >Doc Name</label>
+        <input type="text" name="docName" required>
+      </div>
+      <div class="form-group">
+        <label >DCA No</label>
+        <input type="text" name="dcaNo" required>
+      </div>
       <div class="form-group">
         <label>Rev No</label>
         <input type="text" name="revNo" value="01">
@@ -142,6 +163,14 @@ button:hover {
           <option value="NewProductDevelopment">New Product Development</option>
         </select>        
       </div>
+ <div class="form-group ">
+        <label >Document Status</label>
+        <select name="docStatus" required>
+          <option value="">-- Select --</option>
+          <option value="New">New</option>
+          <option value="Existing">Existing</option>
+        </select>
+      </div>
 
       <div class="form-group grid-2">
         <label >Type of Change</label>
@@ -154,19 +183,19 @@ button:hover {
           <option value="Machine">Machine</option>
         </select>
       </div>
-
+      
       <div class="form-group grid-3">
         <label >Change Description</label>
         <textarea name="changeDescription" rows="4" required></textarea>
       </div>
 
       <div class="form-group">
-        <label>From Rev No</label>
+        <label>From (Rev No)</label>
         <input type="text" name="fromRevNo">
       </div>
 
       <div class="form-group">
-        <label>To Rev No</label>
+        <label>To (Rev No)</label>
         <input type="text" name="toRevNo">
       </div>
 

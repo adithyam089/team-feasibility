@@ -686,10 +686,10 @@ function sendUploadData(form){
             if (xhr.readyState === 4) {
                 if (xhr.status === 200) {
                     console.log("Success:", xhr.responseText);
-                    alert("NC Report submitted successfully.");
+                    alert("File Upload successfully.");
                 } else {
                     console.error("Error:", xhr.status, xhr.statusText);
-                    alert("Failed to submit NC report.");
+                    alert("Failed to Upload File.");
                 }
             }
         };

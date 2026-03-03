@@ -814,7 +814,8 @@
         <section>
             <actions>
                 <set field="titleProperty" value="Approve Change request form"/>  
-                 <set field="tabButtonItem" value="changeMangement"/>
+                <set field="tabButtonItem" value="changeMangement"/>
+                <script location="component://AuditReport/groovyScripts/Audit/IRIS/searchChangeRequest.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="As9100Decorator" location="${parameters.mainDecoratorLocation}"> 
