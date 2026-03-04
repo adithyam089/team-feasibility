@@ -318,10 +318,10 @@
 
                 </hyperlink>  
             </field>
+            <field name="saveDate" title="Revision Date"><display/></field>
             <field name="revision" title="Revision No"><display/>
             </field>
             <field name="issueNo"><display/></field>
-            <field name="saveDate" title="Revision Date"><display/></field>
             <field name="preparedBy"><display/></field>
             <field name="reviewedBy"><display/></field>
             <field name="approvedBy"><display/></field>
@@ -439,13 +439,13 @@
             <parameter param-name="printdoc" value="done"/>
         </hyperlink>
     </field>
+    <field name="revDate" title="Rev Date">
+        <display/>
+    </field>
     <field name="docNo" title="Doc No">
         <display/>
     </field>
     <field name="revNo" title="Rev No">
-        <display/>
-    </field>
-    <field name="revDate" title="Rev Date">
         <display/>
     </field>
     <field name="department" title="Department">
@@ -535,6 +535,7 @@
                 <parameter param-name="printDoc" value="formateId"/>
             </hyperlink>
         </field>
+        <field name="date" title="Create Date"><display/></field>
         <field name="revision" title="Revision No"><display/></field>
         <field name="docVersion" title="Document Version"><display/></field>
         <field name="projectName" title="Project Name"><display /></field>
@@ -542,7 +543,6 @@
         <field name="partId" title="Part No">
             <display/>
         </field>
-        <field name="date" title="Create Date"><display/></field>
         <field name="genId"><hidden /></field>
         <field name="projectManager"><hidden /></field>
         <field name="audited"><hidden /></field>
@@ -590,8 +590,8 @@
                 <parameter param-name="printDocPhysical" value="formateId"/>
             </hyperlink>
         </field>
-        <field name="revision" title="Revision No"><display/></field>
         <field name="date" title="Create Date"><display/></field>
+        <field name="revision" title="Revision No"><display/></field>
         <field name="genId"><hidden /></field>
         <field name="configType"><hidden /></field>
     </form>
@@ -614,6 +614,7 @@
                 <parameter param-name="printDoc" value="done"/>
             </hyperlink>
         </field>
+        <field name="date" title="Create Date"><display/></field>
         <field name="revision" title="Revision No"><display/></field>
         <field name="projectName" title="Project Name"><display /></field>
         <field name="projectNo"  title="Project Number"><display /></field>
@@ -622,7 +623,6 @@
         <field name="auditee" title="Auditee"><display /></field>
         <field name="auditor"  title="Auditor"><display /></field>
         <field name="projectManager" title="Project Manager"><display description="${uom.abbreviation}"></display></field>
-        <field name="date" title="Create Date"><display/></field>
         <field name="genId"><hidden /></field>
         <field name="projectManager"><hidden /></field>
         <field name="date"><hidden /></field>
