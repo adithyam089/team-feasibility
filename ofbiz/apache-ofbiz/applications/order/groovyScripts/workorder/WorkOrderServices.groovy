@@ -124,7 +124,7 @@ def updateWorkOrder() {
 /**
  * Create a new QuoteItem, calculate the quoteUnitPrice from config or productPrice if not given.
  */
-def createWorkOrderItem() {
+
 def createWorkOrderItem() {
     // Fetch WorkOrderHeader
     GenericValue workOrder = from('WorkOrderHeader')
@@ -302,6 +302,3 @@ def createWorkOrderNote() {
     workOrderNote.create()
     return success()
 }
-
-
-
