@@ -1785,4 +1785,11 @@ under the License.
         <attribute name="series" type="String" mode="IN"/>
         <attribute name="seriesComment" type="String" mode="IN"/>
     </service>
+     <service name="deleteNumberSeries"
+         engine="groovy"
+         location="component://order/groovyScripts/NumberSeries/NumberSeriesServices.groovy"
+         invoke="deleteNumberSeries"
+         auth="true">
+    <attribute name="genId" type="String" mode="IN" optional="false"/>
+</service>
 </services>
