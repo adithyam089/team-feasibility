@@ -42,8 +42,8 @@ under the License.
                 <entity-options entity-name="Facility" description="${facilityId}"/>
             </drop-down>
         </field>
-        <field name="productId">
-            <lookup target-form-name="LookupProduct"/>
+        <field name="productId" >
+            <hidden/>
         </field>
        <!-- <field name="description"><text-find/></field>
         <field name="requirementStartDate" title="${uiLabelMap.OrderRequirementStartDate}"><date-find type="date"/></field>
@@ -141,8 +141,9 @@ under the License.
           <field name="productId"><hidden/></field>
               <field name="fixedAssetId"><hidden /></field>
         <!--<field name="fixedAssetId"><lookup target-form-name="LookupFixedAsset"/></field>-->
-        <field name="custRequestId" map-name="parameters"><text/></field>
-        <field name="custRequestItemSeqId" map-name="parameters"><text/></field>
+        <field name="custRequestId" map-name="parameters"><hidden /></field>
+        <field name="custRequestItemSeqId" map-name="parameters"><hidden /></field>
+        <field name="facilityIdTo" map-name="parameters"><hidden /></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
@@ -427,7 +428,7 @@ under the License.
             <hidden />
         </field>
         <field name="statusId" ><hidden /></field>
-        <field name="productId"><lookup target-form-name="LookupProduct"/></field>
+        <field name="productId" title="Part No"><lookup target-form-name="LookupProduct"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
