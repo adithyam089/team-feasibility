@@ -200,7 +200,7 @@ under the License.
         </field>
           <!-- <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field> -->
            <field name="supplierId"><hidden/></field>
-        <field name="story"><textarea read-only="true"/></field>
+        <field name="story" title="Detailed Description"><textarea read-only="true"/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}">
             <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
         </field>
@@ -208,7 +208,7 @@ under the License.
         <field name="statusId">
             <display-entity also-hidden="false" entity-name="StatusItem"/>
         </field>
-         <field name="story"><textarea cols="30" rows="4" /></field>
+         <field name="story" title="Detailed Description"><textarea cols="30" rows="4" /></field>
         <field name="addNote" use-when="!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_CANCELLED&quot;)&amp;&amp;!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_COMPLETED&quot;)">
             <hyperlink description="${uiLabelMap.FormFieldTitle_addNote}" target="requestitemnotes">
                 <parameter param-name="custRequestId"/>
@@ -324,7 +324,7 @@ under the License.
         <field name="communication" title="CommunicationId" position="1">
             <hidden/>
         </field>
-        <field name="custRequestTypeId" required-field="true">
+        <field name="custRequestTypeId"  title="Supplier Request Type" required-field="true">
      <drop-down allow-empty="false">
         <option key="RF_PUR_QUOTE" description="Request For Purchase Quote"/>
         <option key="RF_PROPOSAL" description="Request For Proposal"/>
@@ -374,7 +374,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
             
             <hidden />
@@ -489,7 +489,7 @@ under the License.
         <field name="productId" required-field="true"><lookup target-form-name="LookupProduct"/></field>
         <field name="quantity" required-field="true"><text/></field>
         <field name="description" required-field="true"><text/></field>
-        <field name="story" required-field="true" ><textarea cols="40" rows="6"/></field>
+        <field name="story" required-field="true" title="Detailed Description"><textarea cols="40" rows="6"/></field>
         <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
             <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
@@ -522,7 +522,7 @@ under the License.
         <field name="communication" title="CommunicationId" position="1">
             <hidden/>
         </field>
-        <field name="custRequestTypeId" required-field="true">
+        <field name="custRequestTypeId"  title="Customer Request Type" required-field="true">
     <drop-down allow-empty="false">
         <option key="RF_CUSTOMER_ENQUIRY" description="Customer Enquiry"/>
         <option key="RF_QUOTE" description="Request For Quote"/>
@@ -540,7 +540,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="custRequestCategoryId" required-field="true">
+        <field name="custRequestCategoryId"  required-field="true">
             <drop-down allow-empty="true">
                 <entity-options entity-name="CustRequestCategory"/>
             </drop-down>
@@ -569,7 +569,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" use-when="custRequest==null"><textarea cols="30" rows="7" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="7" default-value="${communicationEvent.content}"/></field>
         <field name="maximumAmountUomId">
             <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
