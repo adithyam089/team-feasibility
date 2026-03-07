@@ -1027,7 +1027,7 @@ under the License.
     <field name="createdDatetime" type="date-time"></field>
     <field name="promisedDatetime" type="date-time"></field>
     <field name="currentPromisedDate" type="date-time"></field>
-    <field name="priority" type="indicator">
+    <field name="priority" type="name">
       <description>Sets priority for Inventory Reservation</description>
     </field>
     <field name="sequenceId" type="numeric"></field>

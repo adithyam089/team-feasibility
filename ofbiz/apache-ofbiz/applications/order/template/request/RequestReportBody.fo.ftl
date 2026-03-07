@@ -49,6 +49,19 @@ under the License.
                                 </fo:table-cell>
                             
                             </fo:table-row>
+                             <#else>
+                            <fo:table-row>
+                               <fo:table-cell padding="6pt" border="1pt solid black">
+                                    <fo:block>${quoteItem.custRequestItemSeqId}</fo:block>
+                                </fo:table-cell>
+                                <fo:table-cell padding="6pt"  border="1pt solid black" >
+                                    <fo:block>${quoteItem.story!""} </fo:block>
+                                
+                                </fo:table-cell>
+                                <fo:table-cell padding="6pt" border="1pt solid black">
+                                     <fo:block/>
+                                </fo:table-cell>
+                            </fo:table-row>
                             <#--  <#else>
                             <fo:table-row>
                                 <fo:table-cell padding="6pt" number-columns-spanned="3" border="1pt solid black" >
