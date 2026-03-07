@@ -564,4 +564,17 @@ under the License.
 
     <attribute name="invoicePaymentList" type="List" mode="OUT" optional="true"/>
 </service>
+
+<service name="getCurrentUserPermissions"
+         engine="groovy"
+         auth="true"
+         export="true"
+         action="GET"
+         location="component://example/src/main/groovy/org/apache/ofbiz/example/UserSecurityService.groovy"
+         invoke="getCurrentUserPermissions">
+
+    <description>Get current logged-in user permissions</description>
+
+    <attribute name="userSecurity" type="Map" mode="OUT"/>
+</service>
 </services>

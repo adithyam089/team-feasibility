@@ -248,6 +248,12 @@ under the License.
  <request-map uri="ReactExample">
     <response name="success" type="view" value="ReactExample"/>
 </request-map>
+<request-map uri="getCurrentUserPermissions">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="getCurrentUserPermissions"/>
+    <response name="success" type="json"/>
+    <response name="error" type="json"/>
+</request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
