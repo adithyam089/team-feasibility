@@ -797,6 +797,29 @@ under the License.
             </widgets>
         </section>
     </screen>
+    <screen name="sendReminderForm">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderOrderQuoteEditReportMail"/>
+                <set field="tabButtonItem" value="ViewQuote"/>
+
+                <set field="quoteId" from-field="parameters.quoteId"/>
+                <entity-one entity-name="Quote" value-field="quote"/>
+                <get-related-one value-field="quote" relation-name="Party" to-value-field="party"/>
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/order.js" global="true"/>
+                <script location="component://order/groovyScripts/quote/GetPartyEmailAddress.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonQuoteDecorator">
+                    <decorator-section name="body">
+                        <screenlet title="${uiLabelMap.OrderOrderQuoteEditReportMail}">
+                            <include-form name="sendReminderForm" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>    
     <screen name="ViewQuoteTemplate">
         <section>
             <condition>
@@ -1017,10 +1040,22 @@ under the License.
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
                         <container style="button-bar button-style-1">
-                            <link target="ListQuoteTerms" text="Add Default Terms">
-                                <parameter param-name="quoteId" from-field="quote.quoteId"/>
-                                <parameter param-name="sender" value="it is work"/>
-                            </link>
+                        <section>
+                            <condition>
+                                <if-empty field="parameters.sender"/>
+                            </condition>
+                            <widgets>
+                                <!-- ACTIVE: show when not yet clicked -->
+                                <link target="ListQuoteTerms" text="Add Default Terms">
+                                    <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                                    <parameter param-name="sender" value="it is work"/>
+                                </link>
+                            </widgets>
+                            <fail-widgets>
+                                <!-- DISABLED: show greyed out once clicked -->
+                                <label text="Add Default Terms" style="buttontext disabled"/>
+                            </fail-widgets>
+                        </section>
                         </container>
                         <include-menu name="QuoteTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteTermList}">

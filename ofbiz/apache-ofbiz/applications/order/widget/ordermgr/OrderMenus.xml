@@ -469,7 +469,7 @@ under the License.
                 </not>-->    
                 </and>
             </condition>
-            <link target="sendReminderNotification">
+            <link target="sendReminderForm">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="statusId" value="QUO_APPROVED"/>
             </link>

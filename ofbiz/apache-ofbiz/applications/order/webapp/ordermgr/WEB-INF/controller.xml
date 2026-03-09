@@ -1593,11 +1593,12 @@ under the License.
         <response name="success" type="view" value="ViewQuote"/>
         <response name="error" type="view" value="EditQuote"/>
     </request-map>
+    <request-map uri="sendReminderForm"><security https="true" auth="true"/><response name="success" type="view" value="sendReminderForm"/></request-map>
     <request-map uri="sendReminderNotification">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="sendReminderNotification"/>
         <response name="success" type="view" value="ViewQuote"/>
-        <response name="error" type="view" value="EditQuote"/>
+        <response name="error" type="view" value="sendReminderForm"/>
     </request-map>
     <request-map uri="copyQuote">
         <security https="true" auth="true"/>
@@ -2432,6 +2433,7 @@ under the License.
     <view-map name="createnewquotenote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteNewNote"/>
     <view-map name="ListQuoteNotes" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteNotes"/>
     <view-map name="EditQuoteNote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteNote"/>
+    <view-map name="sendReminderForm" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#sendReminderForm"/>
 
     <view-map name="FindRequest" type="screen"
               page="component://order/widget/ordermgr/CustRequestScreens.xml#FindRequest"/>
