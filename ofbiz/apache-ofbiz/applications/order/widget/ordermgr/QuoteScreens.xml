@@ -139,6 +139,7 @@ under the License.
                 <get-related value-name="quote" relation-name="QuoteAttribute" list-name="quoteAttributes"/>
                 <get-related value-name="quote" relation-name="QuoteCoefficient" list-name="quoteCoefficients"/>
                 -->
+                <script location="component://order/groovyScripts/quote/editQuote.groovy"/>
                 <property-map resource="OrderUiLabels" map-name="uiLabelMap"/>
             </actions>
             <widgets>
@@ -314,7 +315,6 @@ under the License.
                 <set field="headerItem" value="quote"/>
                 <set field="tabButtonItem" value="EditQuote"/>
                 <set field="quoteId" from-field="parameters.quoteId"/>
-                <script location="component://order/groovyScripts/quote/GetPartyAddress.groovy"/>
                 <entity-one entity-name="Quote" value-field="quote"/>
                 <property-to-field field="defaultCurrencyUomId" resource="general" property="currency.uom.id.default" default="INR"/>
             </actions>
