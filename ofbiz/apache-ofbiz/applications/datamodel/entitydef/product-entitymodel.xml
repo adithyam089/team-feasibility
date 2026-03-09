@@ -1129,7 +1129,7 @@ under the License.
         <field name="facilityId" type="id"></field>
         <field name="partyId" type="id"></field>
         <field name="roleTypeId" type="id"></field>
-        <field name="shipmentMethodTypeId" type="id"></field>
+        <field name="shipmentMethodTypeId" type="id-long"></field>
         <prim-key field="facilityId"/>
         <prim-key field="partyId"/>
         <prim-key field="roleTypeId"/>
@@ -4320,7 +4320,7 @@ under the License.
             title="Product Store Carrier Shipment Method">
       <field name="productStoreShipMethId" type="id"></field>
       <field name="productStoreId" type="id"></field>
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="partyId" type="id"></field>
       <field name="roleTypeId" type="id"></field>
       <field name="companyPartyId" type="id"></field>
@@ -4477,7 +4477,7 @@ under the License.
         <description>Used to define Carrier-ShipmentMethod combinations that a vendor related to the store will accept (for multi-vendor stores)</description>
         <field name="productStoreId" type="id"/>
         <field name="vendorPartyId" type="id"/>
-        <field name="shipmentMethodTypeId" type="id"/>
+        <field name="shipmentMethodTypeId" type="id-long"/>
         <field name="carrierPartyId" type="id"/>
         <prim-key field="productStoreId"/>
         <prim-key field="vendorPartyId"/>

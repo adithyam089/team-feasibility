@@ -156,7 +156,7 @@ under the License.
       <field name="picklistId" type="id"></field>
       <field name="description" type="description"></field>
       <field name="facilityId" type="id"></field>
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="statusId" type="id"></field>
       <field name="picklistDate" type="date-time"></field>
       <field name="createdDate" type="date-time"/>
@@ -501,7 +501,7 @@ under the License.
     <entity entity-name="CarrierShipmentMethod"
             package-name="org.apache.ofbiz.shipment.shipment"
             title="Carrier Shipment Method">
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="partyId" type="id"></field>
       <field name="roleTypeId" type="id"></field>
       <field name="sequenceNumber" type="numeric"></field>
@@ -801,7 +801,7 @@ under the License.
             package-name="org.apache.ofbiz.shipment.shipment"
             title="Shipment Cost Estimate">
       <field name="shipmentCostEstimateId" type="id"></field>
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="carrierPartyId" type="id"></field>
       <field name="carrierRoleTypeId" type="id"></field>
       <field name="productStoreShipMethId" type="id"></field>
@@ -874,7 +874,7 @@ under the License.
     </entity>
     <entity entity-name="ShipmentTimeEstimate" package-name="org.apache.ofbiz.shipment.shipment"
         title="Shipment Time Estimation Entity">
-        <field name="shipmentMethodTypeId" type="id"/>
+        <field name="shipmentMethodTypeId" type="id-long"/>
         <field name="partyId" type="id"/>
         <field name="roleTypeId" type="id"/>
         <field name="geoIdTo" type="id"/>
@@ -1225,7 +1225,7 @@ under the License.
     <entity entity-name="ShipmentMethodType"
             package-name="org.apache.ofbiz.shipment.shipment"
             title="Shipment Method Type">
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="description" type="description"></field>
       <field name="sequenceNum" type="numeric"></field>
       <prim-key field="shipmentMethodTypeId"/>
@@ -1339,7 +1339,7 @@ under the License.
       <field name="destContactMechId" type="id"></field>
       <field name="destTelecomNumberId" type="id"></field>
       <field name="carrierPartyId" type="id"></field>
-      <field name="shipmentMethodTypeId" type="id"></field>
+      <field name="shipmentMethodTypeId" type="id-long"></field>
       <field name="carrierServiceStatusId" type="id"></field>
       <field name="carrierDeliveryZone" type="short-varchar"></field>
       <field name="carrierRestrictionCodes" type="short-varchar"></field>
