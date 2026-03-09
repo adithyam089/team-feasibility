@@ -369,7 +369,7 @@ under the License.
       <fo:table-body font-size="10pt">
       <fo:table-row>
            <fo:table-cell  padding="10pt">
-           <fo:block font-weight="bold">Terms And Conditions:</fo:block>
+           <#-- <fo:block font-weight="bold">Terms And Conditions:</fo:block>
            <#if terms?has_content>
               <fo:table table-layout="fixed" border-spacing="3pt"  font-size="9pt">
                   <fo:table-column column-width="50%"/>
@@ -388,7 +388,7 @@ under the License.
                       </#list>
                   </fo:table-body>
               </fo:table> 
-             </#if>
+             </#if> -->
            </fo:table-cell>
            <fo:table-cell padding="10pt"> 
               <fo:block space-after="0.6in" text-align="right" font-size="8.6pt" font-weight="bold">For IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED</fo:block>
