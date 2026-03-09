@@ -17,6 +17,20 @@ specific language governing permissions and limitations
 under the License. 
 -->
 <#escape x as x?xml>
+<#assign billingContactMech = delegator.findOne("OrderContactMech", 
+    {"orderId": orderId, "contactMechPurposeTypeId": "BILLING_LOCATION"}, false)!>
+
+<#if billingContactMech?has_content>
+    <#assign billingAddress = delegator.findOne("PostalAddress",
+        {"contactMechId": billingContactMech.contactMechId}, false)!>
+</#if>
+<#assign shippingContactMech = delegator.findOne("OrderContactMech",
+    {"orderId": orderId, "contactMechPurposeTypeId": "SHIPPING_LOCATION"}, false)!>
+
+<#if shippingContactMech?has_content>
+    <#assign shippingAddress = delegator.findOne("PostalAddress",
+        {"contactMechId": shippingContactMech.contactMechId}, false)!>
+</#if>
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
   <fo:block>
     <fo:table table-layout="fixed" width="100%" border="0.7pt solid lightgrey">
@@ -151,7 +165,63 @@ under the License.
             </fo:table-row>
       </fo:table-body>
     </fo:table>
+    <fo:table table-layout="fixed" width="100%" space-after="10pt" border="0.5pt solid #d3d3d3">
+    <fo:table-column column-width="50%"/>
+    <fo:table-column column-width="50%"/>
+
+    <fo:table-body>
+        <fo:table-row>
+
+            <!-- BILL TO ADDRESS -->
+            <fo:table-cell padding="8pt" border-right="0.5pt solid #d3d3d3">
+                <fo:block font-weight="bold" font-size="10pt" space-after="4pt">
+                    Bill To Address
+                </fo:block>
+
+                <#if billingAddress?has_content>
+                    <fo:block font-size="9pt">${billingAddress.toName!""}</fo:block>
+                    <fo:block font-size="9pt">${billingAddress.address1!""}</fo:block>
+                    <fo:block font-size="9pt">${billingAddress.address2!""}</fo:block>
+                    <fo:block font-size="9pt">
+                        ${billingAddress.city!""}
+                        <#if billingAddress.postalCode?has_content>
+                            - ${billingAddress.postalCode}
+                        </#if>
+                    </fo:block>
+                <#else>
+                    <fo:block font-size="9pt">No Billing Address Found</fo:block>
+                </#if>
+
+            </fo:table-cell>
+
+
+            <!-- CONSIGNEE -->
+            <fo:table-cell padding="8pt">
+                <fo:block font-weight="bold" font-size="10pt" space-after="4pt">
+                    Consignee
+                </fo:block>
+
+                <#if shippingAddress?has_content>
+                    <fo:block font-size="9pt">${shippingAddress.toName!""}</fo:block>
+                    <fo:block font-size="9pt">${shippingAddress.address1!""}</fo:block>
+                    <fo:block font-size="9pt">${shippingAddress.address2!""}</fo:block>
+                    <fo:block font-size="9pt">
+                        ${shippingAddress.city!""}
+                        <#if shippingAddress.postalCode?has_content>
+                            - ${shippingAddress.postalCode}
+                        </#if>
+                    </fo:block>
+                <#else>
+                    <fo:block font-size="9pt">Need to Config in Party</fo:block>
+                </#if>
+
+            </fo:table-cell>
+
+        </fo:table-row>
+    </fo:table-body>
+</fo:table>
   </fo:block>
+  
 </#if>
 <#include "component://order/template/order/OrderReportHeaderInfo.fo.ftl"/>
 </#escape>

@@ -18,7 +18,9 @@ under the License.
 -->
 <#escape x as x?xml>
  <fo:block  font-weight="bold"  font-size="17pt" space-before="0.2in" text-align="center">REQUEST </fo:block>
+        <#if category.description?has_content>
         <fo:block font-weight="bold"    font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${category.description!""}</fo:block>
+        </#if>
 <fo:list-block provisional-distance-between-starts="35mm" font-size="9pt" space-after="0.1in">
     <fo:list-item >
         <fo:list-item-label>

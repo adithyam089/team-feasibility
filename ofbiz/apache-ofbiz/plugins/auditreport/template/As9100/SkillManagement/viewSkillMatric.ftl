@@ -324,7 +324,50 @@ td input{
 .lvl-2 { background:#fbc02d; color:#000; }
 .lvl-3 { background:#43a047; }
 .lvl-4 { background:#1b5e20; }
+/* ===== Dropdown Style ===== */
+.skill-value{
+    width:65px;
+    height:30px;
+    font-size:13px;
+    font-weight:bold;
+    text-align:center;
 
+    background:#e0e0e0;
+    color:black;
+
+    border:none;
+    border-bottom:2px solid #1976d2;   /* Always blue bottom border */
+        border-radius:8px;          /* Curved border */
+    
+
+
+    outline:none;
+    cursor:pointer;
+}
+
+/* ===== Cell Color Classes ===== */
+.cell-lvl-0{ background:#b71c1c !important; }
+.cell-lvl-1{ background:#e53935 !important; }
+.cell-lvl-2{ background:#fbc02d !important; }
+.cell-lvl-3{ background:#2e7d32 !important; }
+.cell-lvl-4{ background:#1b5e20 !important; }
+
+/* When cell has color */
+td[class*="cell-lvl-"] .skill-value{
+    background:transparent;
+    color:white;
+    border-bottom:2px solid #1976d2;
+}
+
+/* Yellow background text */
+.cell-lvl-2 .skill-value{
+    color:black;
+}
+
+/* Smooth transition */
+td{
+    transition:background 0.2s ease-in-out;
+}
 /* Training Status */
 .status {
   width: 40px;
@@ -423,6 +466,13 @@ td input{
   .flex{
     flex-direction:column;
   }
+  .status.not-required {
+  background: white;
+  border: 1px solid #ccc;
+  width: 40px;
+  height: 25px;
+   border-radius: 6px;
+}
 </style>
 
 <div id="loadingOverlay" class="loading-overlay">
@@ -469,6 +519,9 @@ td input{
       <tr><td class="status lvl-0">H2</td><td>Training Identified &mdash; Second Half</td></tr>
       <tr><td class="status trained">H2</td><td>Training Planned &mdash; Second Half</td></tr>
       <tr><td class="status planned">H2</td><td>Training Completed &mdash; Second Half</td></tr>
+       <td class="status not-required"></td>
+      <td>Training Not Required</td>
+    </tr>
     </table>
   </div>
 
@@ -510,11 +563,34 @@ td input{
             <td style="border-right:3px solid black;">Should</td>
             <#list data.skill as i> 
                 <td style="border-right:3px solid black;">
-                    <select class="skill-value should-val">
-                        <#list 0..4 as val>
-                            <option value="${val}" <#if i.should == val?string>selected</#if>>${val}</option>
-                        </#list>
-                    </select>
+                   <select class="skill-value should-val">
+    <#list 0..4 as val>
+
+        <#if val == 0>
+            <#assign bgColor = "#b71c1c">
+            <#assign txtColor = "white">
+        <#elseif val == 1>
+            <#assign bgColor = "#e53935">
+            <#assign txtColor = "white">
+        <#elseif val == 2>
+            <#assign bgColor = "#fbc02d">
+            <#assign txtColor = "black">
+        <#elseif val == 3>
+            <#assign bgColor = "#43a047">
+            <#assign txtColor = "white">
+        <#else>
+            <#assign bgColor = "#1b5e20">
+            <#assign txtColor = "white">
+        </#if>
+
+        <option value="${val}"
+            style="background-color:${bgColor};color:${txtColor};"
+            <#if i.should == val?string>selected</#if>>
+            ${val}
+        </option>
+
+    </#list>
+</select>
                 </td>
             </#list>
         </tr>
@@ -524,11 +600,34 @@ td input{
             <td style="border-right:3px solid black;">Actual</td>
             <#list data.skill as i> 
                 <td style="border-right:3px solid black;">
-                    <select class="skill-value actual-val">
-                        <#list 0..4 as val>
-                            <option value="${val}" <#if i.actual == val?string>selected</#if>>${val}</option>
-                        </#list>
-                    </select>
+               <select class="skill-value actual-val">
+    <#list 0..4 as val>
+
+        <#if val == 0>
+            <#assign bgColor = "#b71c1c">
+            <#assign txtColor = "white">
+        <#elseif val == 1>
+            <#assign bgColor = "#e53935">
+            <#assign txtColor = "white">
+        <#elseif val == 2>
+            <#assign bgColor = "#fbc02d">
+            <#assign txtColor = "black">
+        <#elseif val == 3>
+            <#assign bgColor = "#43a047">
+            <#assign txtColor = "white">
+        <#else>
+            <#assign bgColor = "#1b5e20">
+            <#assign txtColor = "white">
+        </#if>
+
+        <option value="${val}"
+            style="background-color:${bgColor};color:${txtColor};"
+            <#if i.actual == val?string>selected</#if>>
+            ${val}
+        </option>
+
+    </#list>
+</select>
                 </td>
             </#list>
         </tr>
@@ -879,4 +978,37 @@ document.getElementById("FinalUpdateBtn").addEventListener("click", function() {
         alert("Error: " + err);
     });
 });
+
+
+function updateCellColor(select){
+
+    var td = select.closest("td");
+
+    td.classList.remove(
+        "cell-lvl-0",
+        "cell-lvl-1",
+        "cell-lvl-2",
+        "cell-lvl-3",
+        "cell-lvl-4"
+    );
+
+    if(select.value !== ""){
+        td.classList.add("cell-lvl-" + select.value);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    document.querySelectorAll(".should-val, .actual-val").forEach(function(select){
+
+        updateCellColor(select);
+
+        select.addEventListener("change", function(){
+            updateCellColor(this);
+        });
+
+    });
+
+});
+
 </script>

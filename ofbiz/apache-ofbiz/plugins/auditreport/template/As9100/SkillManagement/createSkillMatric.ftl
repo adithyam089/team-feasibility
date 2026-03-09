@@ -321,6 +321,31 @@ td input{
 .planned { background:#f9a825; color:#000; }
 .na { background:#757575; }
 
+
+.cell-lvl-0 { background:#b71c1c !important; }
+.cell-lvl-1 { background:#e53935 !important; }
+.cell-lvl-2 { background:#fbc02d !important; }
+.cell-lvl-3 { background:#43a047 !important; }
+.cell-lvl-4 { background:#1b5e20 !important; }
+
+.cell-lvl-0 select,
+.cell-lvl-1 select,
+.cell-lvl-3 select,
+.cell-lvl-4 select {
+  color:black;
+}
+
+.cell-lvl-2 select {
+  color:black;
+}
+
+.status.not-required {
+  background: white;
+  border: 1px solid #ccc;
+  width: 40px;
+  height: 25px;
+   border-radius: 6px;
+}
   </style>
 
 
@@ -360,6 +385,10 @@ td input{
       <tr><td class="status lvl-0">H2</td><td>Training Identified &mdash; Second Half</td></tr>
       <tr><td class="status trained">H2</td><td>Training Planned &mdash; Second Half</td></tr>
       <tr><td class="status planned">H2</td><td>Training Completed &mdash; Second Half</td></tr>
+        <tr>
+      <td class="status not-required"></td>
+      <td>Training Not Required</td>
+    </tr>
     </table>
   </div>
 
@@ -408,28 +437,41 @@ td input{
             <option value="Subcontract">Subcontract</option>
             </select></div></td>
             <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Should</div></td>
-        <#list 0..totalSubHeaders-1 as i> 
-             <td style="border-right:1px solid black;"><select>
-             <option value="0">0</option>
-             <option value="1">1</option>
-             <option value="2">2</option>
-             <option value="3">3</option>
-             <option value="4">4</option>
-             </select></td>
-        </#list>
-        </tr>
-        <tr style="border-left:1px solid black;border-right:1px solid black">
-            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Employee Name</div></td>
-            <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Actual</div></td>
-        <#list 0..totalSubHeaders-1 as i> 
-              <td style="border-right:1px solid black;"><select>
-              <option value="0">0</option>
-             <option value="1">1</option>
-             <option value="2">2</option>
-             <option value="3">3</option>
-             <option value="4">4</option>
-             </select></td>
-        </#list>
+      <#list 0..totalSubHeaders-1 as i> 
+    <td style="border-right:1px solid black;">
+        <select class="skill-value" onchange="updateSelectColor(this)">
+            <option value="">-</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </td>
+</#list>
+</tr>
+
+<tr style="border-left:1px solid black;border-right:1px solid black">
+    <td style="border-right:1px solid black;">
+        <div class="cell-editable" contenteditable="true">Employee Name</div>
+    </td>
+
+    <td style="border-right:1px solid black;">
+        <div class="cell-editable" contenteditable="true">Actual</div>
+    </td>
+
+<#list 0..totalSubHeaders-1 as i> 
+    <td style="border-right:1px solid black;">
+        <select class="skill-value" onchange="updateSelectColor(this)">
+            <option value="">-</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </td>
+</#list>
         </tr>
         <tr style="border:1px solid black;border-top:0px;">
             <td style="border-right:1px solid black;"><div class="cell-editable" contenteditable="true">Desigination</div></td>
@@ -808,4 +850,20 @@ document.addEventListener("DOMContentLoaded", () => {
     saveBtn.addEventListener("click", () => submitData(""));
     updateBtn.addEventListener("click", () => submitData(skillDocId));
 });
+function updateSelectColor(sel){
+
+    const td = sel.closest("td");
+
+    td.classList.remove(
+        "cell-lvl-0",
+        "cell-lvl-1",
+        "cell-lvl-2",
+        "cell-lvl-3",
+        "cell-lvl-4"
+    );
+
+    if(sel.value !== ""){
+        td.classList.add("cell-lvl-" + sel.value);
+    }
+}
 </script>

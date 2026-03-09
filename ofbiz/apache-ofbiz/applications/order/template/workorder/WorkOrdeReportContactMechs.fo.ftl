@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-       
+   <#--    
         <fo:table table-layout="fixed" width="80%"   space-after="0.1in">
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>
@@ -66,4 +66,5 @@ under the License.
                 
             </fo:table-body>
         </fo:table>
+        -->
 </#escape>

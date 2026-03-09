@@ -4,6 +4,7 @@ import { useApi } from "./ApiContext";
 import { pipe } from "fp-ts/lib/function";
 import * as E from "fp-ts/lib/Either";
 import TopBar from "./TopBar";
+import Preloader from "./Preloader";
 import Greeting from "./Greeting";
 import QuoteItemAmounts from "./QuoteItemAmountStats";
 import OrderAmountStats from "./OrderAmountStats";
@@ -30,6 +31,8 @@ function App() {
   // --- API Hook ---
   const { get: apiGet } = useApi();
 const [activeTab, setActiveTab] = useState("ALL");
+const [permissions, setPermissions] = useState<string[]>([]);
+const [isAdmin, setIsAdmin] = useState(false);
   // --- Loading & Animation ---
   const [loading, setLoading] = useState(true);
   const [fadeIn, setFadeIn] = useState(false);
@@ -94,6 +97,84 @@ const [activeTab, setActiveTab] = useState("ALL");
   const [showPopup, setShowPopup] = useState(false);
   const [popupTitle, setPopupTitle] = useState("");
   const [workEffortIds, setWorkEffortIds] = useState<string[]>([]);
+// Virtual scroll optimization for large datasets
+const [visibleStart, setVisibleStart] = useState(0);
+const [visibleEnd, setVisibleEnd] = useState(50); // render only ~50 items at once
+const fetchUserPermissions = useCallback(async () => {
+  try {
+    const result = await pipe(apiGet("/services/getCurrentUserPermissions"))();
+
+    if (E.isRight(result)) {
+      const json = await result.right.json();
+
+      // ✅ FIX: correct path
+      const rawPerms = json?.data?.userSecurity?.permissions ?? [];
+      const rawGroups = json?.data?.userSecurity?.groups ?? [];
+
+      console.log("FULL RESPONSE:", json);
+      console.log("GROUPS:", rawGroups);
+      console.log("PERMISSIONS:", rawPerms);
+
+      // ✅ Normalize
+      const groups = Array.isArray(rawGroups)
+        ? rawGroups.map(g => String(g))
+        : [];
+
+      const permissions = Array.isArray(rawPerms)
+        ? rawPerms.map(p => String(p))
+        : [];
+
+      setPermissions(permissions);
+
+      // ✅ Admin will now work
+      const isAdminUser = groups.some(
+        g => g.toUpperCase() === "FULLADMIN"
+      );
+
+      setIsAdmin(isAdminUser);
+
+    } else {
+      console.error("Permission API Error:", result.left?.message);
+    }
+  } catch (err) {
+    console.error("Error fetching permissions:", err);
+  }
+}, [apiGet]);
+useEffect(() => {
+  fetchUserPermissions();
+}, [fetchUserPermissions]);
+const hasPermission = (perm: string) => {
+  return isAdmin || permissions.includes(perm);
+};
+const TAB_PERMISSIONS: Record<string, string[]> = {
+  Orders: ["ORDERMGR_ADMIN"],
+  Quotes: ["ORDERMGR_CRQ_ADMIN", "ORDERMGR_CRQ_CREATE"],
+  Requests: ["PARTYMGR_ADMIN", "PARTYMGR_VIEW"],
+  "Productions & Work Orders": ["MANUFACTURING_ADMIN", "WORKEFFORTMGR_ADMIN"],
+};
+const canViewTab = (tab: string) => {
+  if (isAdmin) return true;
+
+  const requiredPerms = TAB_PERMISSIONS[tab] || [];
+
+  return requiredPerms.some((perm) => permissions.includes(perm));
+};
+useEffect(() => {
+  const container = document.getElementById("virtual-scroll");
+  if (!container) return;
+
+  const handleScroll = () => {
+    const scrollTop = container.scrollTop;
+    const itemHeight = 32; // approx height per <li>
+    const visibleCount = Math.ceil(container.clientHeight / itemHeight);
+    const startIdx = Math.floor(scrollTop / itemHeight);
+    setVisibleStart(startIdx);
+    setVisibleEnd(startIdx + visibleCount + 20); // buffer
+  };
+
+  container.addEventListener("scroll", handleScroll);
+  return () => container.removeEventListener("scroll", handleScroll);
+}, [workEffortIds]);
 
   // --- Utility Functions ---
   const getYearlyColors = (data: any[]) => {
@@ -498,8 +579,14 @@ const [activeTab, setActiveTab] = useState("ALL");
     return () => clearInterval(interval);
   }, [fetchApiData, fetchChartData, fetchExtraPieData, fetchMonthlyExtraCharts]);
 
-  
+  // --- Preloader Finish ---
+  const handlePreloaderFinish = () => {
+    setLoading(false);
+    setTimeout(() => setFadeIn(true), 50);
+  };
 
+  // --- Render ---
+  if (loading) return <Preloader onFinish={handlePreloaderFinish} />;
 
   return (
     <div className={`App ${fadeIn ? "fade-in" : ""}`}>
@@ -508,10 +595,15 @@ const [activeTab, setActiveTab] = useState("ALL");
         <Greeting />
       </div>
       {/* --- TopBar --- */}
-<TopBar activeTab={activeTab} setActiveTab={setActiveTab} />
+<TopBar
+  activeTab={activeTab}
+  setActiveTab={setActiveTab}
+  permissions={permissions}
+  isAdmin={isAdmin}
+/>
       {/* --- Combined Stats Section --- */}
 <div className="stats-row">
-  {(activeTab === "ALL" || activeTab === "Orders") && (
+  {(canViewTab("Orders") && (activeTab === "ALL" || activeTab === "Orders")) && (
     <>
       <StatBox
         title="Total Sale Order"
@@ -530,7 +622,7 @@ const [activeTab, setActiveTab] = useState("ALL");
     </>
   )}
 
-  {(activeTab === "ALL" || activeTab === "Quotes") && (
+  {canViewTab("Quotes") && (activeTab === "ALL" || activeTab === "Quotes") && (
     <StatBox
       title="Total Quote"
       values={[
@@ -540,7 +632,7 @@ const [activeTab, setActiveTab] = useState("ALL");
     />
   )}
 
-  {(activeTab === "ALL" || activeTab === "Requests") && (
+  {canViewTab("Requests") && (activeTab === "ALL" || activeTab === "Requests") && (
     <StatBox
       title="Total Request"
       values={[
@@ -550,7 +642,8 @@ const [activeTab, setActiveTab] = useState("ALL");
     />
   )}
 
-  {(activeTab === "ALL" || activeTab === "Productions") && (
+  {canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
     <>
       <StatBox
         title="Production Run"
@@ -569,7 +662,8 @@ const [activeTab, setActiveTab] = useState("ALL");
     </>
   )}
 
-  {(activeTab === "ALL" || activeTab === "Work Orders") && (
+  {canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
     <StatBox
       title="Work Orders"
       values={[
@@ -580,14 +674,14 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 
   {/* Extra Stats Cards */}
-  {(activeTab === "ALL" || activeTab === "Orders") && <div className="extra-stats-card"><OrderAmountStats /></div>}
-  {(activeTab === "ALL" || activeTab === "Quotes") && <div className="extra-stats-card"><QuoteItemAmounts /></div>}
+  {(canViewTab("Orders") && (activeTab === "ALL" || activeTab === "Orders")) && <div className="extra-stats-card"><OrderAmountStats /></div>}
+  {canViewTab("Quotes") && (activeTab === "ALL" || activeTab === "Quotes") && <div className="extra-stats-card"><QuoteItemAmounts /></div>}
 </div>
 
  {/* --- Pie Charts Section --- */}
 <div className="charts-row">
   {/* Orders Pie Chart */}
-  {(activeTab === "ALL" || activeTab === "Orders") && (
+  {(canViewTab("Orders") && (activeTab === "ALL" || activeTab === "Orders")) && (
     <div className="chart-card">
       <h2>Order Counts</h2>
       <div className="chart-container">
@@ -611,7 +705,7 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 
   {/* Quotes Pie Chart */}
-  {(activeTab === "ALL" || activeTab === "Quotes") && (
+  {canViewTab("Quotes") && (activeTab === "ALL" || activeTab === "Quotes") && (
     <div className="chart-card">
       <h2>Quote Counts</h2>
       <div className="chart-container">
@@ -635,7 +729,7 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 
   {/* Requests Pie Chart */}
-  {(activeTab === "ALL" || activeTab === "Requests") && (
+  {canViewTab("Requests") && (activeTab === "ALL" || activeTab === "Requests") && (
     <div className="chart-card">
       <h2>Request Counts</h2>
       <div className="chart-container">
@@ -658,14 +752,20 @@ const [activeTab, setActiveTab] = useState("ALL");
       </div>
     </div>
   )}
-</div>{/* --- Production & Work Order Pie Charts --- */}
-<div className="charts-row">
   {/* Production Run Summary */}
-  {(activeTab === "ALL" || activeTab === "Productions") && (
+  {canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
     <div className="chart-card">
       <h2>Production Run Summary</h2>
       {productionRunData.length > 0 ? (
-        <div className="fixed-chart">
+        <div className="fixed-chart"
+          style={{
+          width: "100%",
+          height: "450px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}>
           <Pie
             ref={productionRunChartRef}
             data={createPieChartData(productionRunData)}
@@ -687,8 +787,16 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 
   {/* Work Order Summary */}
-  {(activeTab === "ALL" || activeTab === "Work Orders") && (
-    <div className="chart-card">
+  {canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
+    <div className="chart-card"
+      style={{
+          width: "90%",
+          height: "430px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}>
       <h2>Work Order Summary</h2>
       {workOrderData.length > 0 ? (
         <div className="fixed-chart">
@@ -710,8 +818,16 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 
   {/* Rework & Rejected */}
-  {(activeTab === "ALL" || activeTab === "Productions") && (
-    <div className="chart-card">
+  {canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
+    <div className="chart-card"
+      style={{
+          width: "90%",
+          height: "430px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}>
       <h2>Rework & Rejected</h2>
       {(reworkRejectedStats.rework > 0 || reworkRejectedStats.rejected > 0) ? (
         <div className="fixed-chart">
@@ -737,7 +853,8 @@ const [activeTab, setActiveTab] = useState("ALL");
   )}
 </div>
      {/* --- Quantity Produced Chart --- */}
-{(activeTab === "ALL" || activeTab === "Productions") && (
+{canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
   <div className="charts-row">
     <QuantityProducedChart />
   </div>
@@ -750,7 +867,7 @@ const [activeTab, setActiveTab] = useState("ALL");
     ) : (
       <div>
       {/* --- Orders Charts --- */}
-{(activeTab === "ALL" || activeTab === "Orders") && (
+{(canViewTab("Orders") && (activeTab === "ALL" || activeTab === "Orders"))&& (
   <div className="charts-row">
     {[
       { title: "Monthly Sales Orders", data: monthlySales, color: "#d28405ff", label: "Sales Orders" },
@@ -771,26 +888,38 @@ const [activeTab, setActiveTab] = useState("ALL");
 )}
 
 {/* --- Quotes Charts --- */}
-{(activeTab === "ALL" || activeTab === "Quotes") && (
+{canViewTab("Quotes") && (activeTab === "ALL" || activeTab === "Quotes") && (
   <div className="charts-row">
-    {[
-      { title: "Monthly Quotes", data: monthlyQuotes, color: "#020b86ff", label: "Quotes" },
-    ].map((chart, idx) => (
-      <div className="chart-card" key={idx}>
-        <h2>{chart.title}</h2>
-        <div className="chart-container">
-          <Bar
-            ref={monthlyQuoteRef}
-            data={createBarChartData(chart.data, chart.label, chart.color)}
-            options={createBarChartOptions(chart.data, chart.title)}
-          />
-        </div>
+    <div className="chart-card">
+      <h2>Monthly Quotes</h2>
+      <div className="chart-container">
+        <Bar
+          ref={monthlyQuoteRef}
+          data={{
+            labels: monthlyQuotes.map(item => item.label),
+            datasets: [
+              {
+                label: "Total Quotes",
+                data: monthlyQuotes.map(item => item.total),
+                backgroundColor: "#020b86ff",
+              },
+              {
+                label: "Ordered Quotes",
+                data: monthlyQuotes.map(item => item.ordered),
+                backgroundColor: "#ff7f0e",
+              },
+            ],
+          }}
+          options={createBarChartOptions(monthlyQuotes, "Monthly Quotes")}
+        />
       </div>
-    ))}
+    </div>
   </div>
 )}
+
       {/* --- Monthly Production Chart --- */}
-{(activeTab === "ALL" || activeTab === "Productions") && (
+{canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
   <>
     {loadingMonthlyExtra ? (
       <p>Loading monthly production charts...</p>
@@ -814,7 +943,8 @@ const [activeTab, setActiveTab] = useState("ALL");
 )}
 
 {/* --- Monthly Work Order Chart --- */}
-{(activeTab === "ALL" || activeTab === "Work Orders") && (
+{canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
   <>
     {loadingMonthlyExtra ? (
       <p>Loading monthly work order charts...</p>
@@ -836,13 +966,14 @@ const [activeTab, setActiveTab] = useState("ALL");
     )}
   </>
 )}
-{(activeTab === "ALL" || activeTab === "Productions") && (
+{canViewTab("Productions & Work Orders") &&
+ (activeTab === "ALL" || activeTab === "Productions & Work Orders") && (
   <div className="charts-row">
     <MonthlyReworkRejectedChart />
   </div>
 )}
         {/* --- Yearly Orders Comparison --- */}
-        {(activeTab === "ALL" || activeTab === "Orders") && (
+        {(canViewTab("Orders") && (activeTab === "ALL" || activeTab === "Orders")) && (
           <div className="charts-row">
             <div
               className="chart-card"
@@ -877,36 +1008,50 @@ const [activeTab, setActiveTab] = useState("ALL");
       </div>
     )}
     {/* --- Popup Modal for WorkEffort IDs --- */}
-    {showPopup && (
-      <div className="popup-overlay" onClick={() => setShowPopup(false)}>
-        <div className="popup-content" onClick={(e) => e.stopPropagation()}>
-          <h3>{popupTitle}</h3>
-          <div className="popup-inner-scroll" style={{ marginTop: "10px" }}>
+{showPopup && (
+  <div className="popup-overlay" onClick={() => setShowPopup(false)}>
+    <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+      <h3>{popupTitle}</h3>
+
+      <div className="popup-inner-scroll" style={{ marginTop: "10px" }}>
+        {workEffortIds.length > 0 ? (
+          <div
+            id="virtual-scroll"
+            style={{
+              maxHeight: "50vh",
+              overflowY: "auto",
+              border: "1px solid #e0e0e0",
+              borderRadius: "8px",
+            }}
+          >
             {workEffortIds.length > 0 ? (
-              <ul>
-                {workEffortIds.slice(0, 300).map((id, idx) => (
-                  <li key={idx}>{id}</li>
+              <ul
+                style={{
+                  listStyleType: "none",
+                  padding: 0,
+                  margin: 0,
+                }}
+              >
+                {/* Virtual rendering for large lists */}
+                {workEffortIds.slice(visibleStart, visibleEnd).map((id, idx) => (
+                  <li key={visibleStart + idx} className="popup-list-item">
+                    {id}
+                  </li>
                 ))}
               </ul>
             ) : (
               <p>No WorkEfforts found.</p>
             )}
-            {workEffortIds.length > 300 && (
-              <p
-                style={{
-                  color: "gray",
-                  marginTop: "10px",
-                  fontSize: "13px",
-                }}
-              >
-                Showing first 300 items only. Please refine your search.
-              </p>
-            )}
           </div>
-          <button onClick={() => setShowPopup(false)}>Close</button>
-        </div>
+        ) : (
+          <p>No WorkEfforts found.</p>
+        )}
       </div>
-    )}
+
+      <button onClick={() => setShowPopup(false)}>Close</button>
+    </div>
+  </div>
+)}
   </div>
   
 );
