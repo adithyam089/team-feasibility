@@ -839,25 +839,25 @@ public class CheckOutEvents {
         }
 
         CheckOutHelper checkOutHelper = new CheckOutHelper(dispatcher, delegator, cart);
-        if ("taxEntry".equals(mode)) {
-            for (ShoppingCartItem item : cart.items()) {
-                int idx = cart.getItemIndex(item);
-                String gstType = request.getParameter("gstType_" + idx);
-                String gstPercent = request.getParameter("gstPercent_" + idx);
-                if (UtilValidate.isNotEmpty(gstType)) {
-                    item.setAttribute("GST_TYPE", gstType);
-                }
-                if (UtilValidate.isNotEmpty(gstPercent)) {
-                    item.setAttribute("GST_PERCENT", gstPercent);
-                }
-            }
-            cart.setAttribute("taxEntryDone", "Y");
-            Debug.logInfo("GST attributes set on cart items", MODULE);
-            if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
-                return "taxEntry";
-            }
-            return "payment";
-        }
+        // if ("taxEntry".equals(mode)) {
+        //     for (ShoppingCartItem item : cart.items()) {
+        //         int idx = cart.getItemIndex(item);
+        //         String gstType = request.getParameter("gstType_" + idx);
+        //         String gstPercent = request.getParameter("gstPercent_" + idx);
+        //         if (UtilValidate.isNotEmpty(gstType)) {
+        //             item.setAttribute("GST_TYPE", gstType);
+        //         }
+        //         if (UtilValidate.isNotEmpty(gstPercent)) {
+        //             item.setAttribute("GST_PERCENT", gstPercent);
+        //         }
+        //     }
+        //     cart.setAttribute("taxEntryDone", "Y");
+        //     Debug.logInfo("GST attributes set on cart items", MODULE);
+        //     if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+        //         return "taxEntry";
+        //     }
+        //     return "payment";
+        // }
 
         // ====================================================================================
         if ("ship".equals(mode) || "options".equals(mode)) {
@@ -1088,16 +1088,16 @@ public class CheckOutEvents {
 
         String customerPartyId = cart.getPartyId();
 
-        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "term", "taxEntry", "payment",
-                "addparty", "paysplit"};
+        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "term", "payment",
+                "paysplit"};
 
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
             // Force checks for the following
             requireCustomer = true;
             requireShipping = true;
             requireOptions = true;
-            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options", "taxEntry",
-                    "payment", "addparty", "paysplit"};
+            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options",
+                    "payment", "paysplit"};
         }
 
         for (String currProcess : processOrder) {
@@ -1125,20 +1125,20 @@ public class CheckOutEvents {
                 if (requireTerm && !cart.isOrderTermSet()) {
                     return "term";
                 }
-            } else if ("taxEntry".equals(currProcess)) {
-                if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
-                    return "taxEntry";
-                }
+            // } else if ("taxEntry".equals(currProcess)) {
+            //     if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+            //         return "taxEntry";
+            //     }
             } else if ("payment".equals(currProcess)) {
                 List<String> paymentMethodIds = cart.getPaymentMethodIds();
                 List<String> paymentMethodTypeIds = cart.getPaymentMethodTypeIds();
                 if (requirePayment && UtilValidate.isEmpty(paymentMethodIds) && UtilValidate.isEmpty(paymentMethodTypeIds)) {
                     return "payment";
                 }
-            } else if ("addparty".equals(currProcess)) {
-                if (requireAdditionalParty && cart.getAttribute("addpty") == null) {
-                    return "addparty";
-                }
+            // } else if ("addparty".equals(currProcess)) {
+            //     if (requireAdditionalParty && cart.getAttribute("addpty") == null) {
+            //         return "addparty";
+            //     }
             } else if ("paysplit".equals(currProcess)) {
                 if (isSingleUsePayment) {
                     return "paysplit";

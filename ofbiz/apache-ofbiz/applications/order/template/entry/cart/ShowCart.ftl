@@ -104,6 +104,23 @@ under the License.
                   <td align="right"><div>${uiLabelMap.OrderQuantity} :</div></td>
                   <td><input type="text" size="6" name="quantity" value=""/></td>
                 </tr>
+                 <tr>
+                  <td align="right"><div>GST Type :</div></td>
+                  <td>
+                    <select name="order_item_attr_GST_TYPE">
+                      <option value="IGST">IGST</option>
+                      <option value="GST">CGST + SGST</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="right"><div>GST % :</div></td>
+                  <td><input type="text" size="6" name="order_item_attr_GST_PERCENT" value=""/></td>
+                </tr>
+                <tr>
+                  <td align="right"><div>Discount % :</div></td>
+                  <td><input type="text" size="6" name="order_item_attr_DISCOUNT_PERCENT" value=""/></td>
+                </tr>
                 <tr>
                   <td align="right"><div>${uiLabelMap.OrderDesiredDeliveryDate} :</div></td>
                   <td>

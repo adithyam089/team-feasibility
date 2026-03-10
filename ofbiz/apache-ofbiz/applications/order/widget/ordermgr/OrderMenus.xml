@@ -59,7 +59,7 @@ under the License.
                     <if-has-permission permission="ORDERMGR" action="_PURCHASE_CREATE"/>
                 </or>
             </condition>
-            <link target="orderentry" link-type="anchor"/>
+            <link target="resetOrderEntry" link-type="anchor"/>
         </menu-item>
         <menu-item name="return" title="${uiLabelMap.OrderOrderReturns}">
             <condition>
@@ -190,7 +190,7 @@ under the License.
                     <if-has-permission permission="ORDERMGR" action="_PURCHASE_CREATE"/>
                 </or>
             </condition>
-            <link target="/ordermgr/control/orderentry" link-type="anchor" url-mode="inter-app"/>
+            <link target="/ordermgr/control/resetOrderEntry" link-type="anchor" url-mode="inter-app"/>
         </menu-item>
 
         <menu-item name="return" title="${uiLabelMap.OrderOrderReturns}">

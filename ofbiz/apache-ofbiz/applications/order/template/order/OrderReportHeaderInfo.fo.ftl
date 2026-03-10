@@ -55,8 +55,8 @@ under the License.
         <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
         <#if orderNotes?has_content>
             <#list orderNotes as note>
-                            <#if (note.internalNote?has_content) && (note.internalNote != "Y") && (note.noteName == 'Ref')>
-                            <fo:block font-weight="bold" line-height="12pt"> ${note.noteName!""}</fo:block>
+                            <#if (note.internalNote?has_content) && (note.internalNote != "Y") >
+                            <fo:block font-weight="bold" line-height="12pt" padding="4pt"> ${note.noteName!""}</fo:block>
                             <fo:block>${note.noteInfo!}</fo:block>
                             </#if>
             </#list> 
@@ -106,17 +106,7 @@ under the License.
             </fo:table-cell>
 
         <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
-         <#if orderNotes?has_content>
-         <#list orderNotes as note>
-                        <#if (note.internalNote?has_content) && (note.internalNote != "Y") && (note.noteName == 'Remarks')>
-                         <fo:block font-weight="bold"> ${note.noteName!""}</fo:block>
-                         <fo:block>${note.noteInfo!}</fo:block>
-                        </#if>
-         </#list>
-         <#else>
-            <fo:block></fo:block>
-        </#if>
-
+            <fo:block/>
         </fo:table-cell>
 
         <fo:table-cell padding="4pt" border-right="0.5pt solid lightgrey">

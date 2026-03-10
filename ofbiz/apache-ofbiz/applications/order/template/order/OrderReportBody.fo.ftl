@@ -23,28 +23,25 @@ under the License.
     <fo:table table-layout="fixed" width="100%" font-size="8pt" keep-together="auto">
         <!-- Adjusted column widths to sum 100% -->
         <fo:table-column column-width="6%"/>   <!-- S.NO -->
-        <fo:table-column column-width="12%"/>  <!-- Make Part/ Drawing No -->
         <fo:table-column column-width="25%"/>  <!-- Item Description -->
-        <fo:table-column column-width="8%"/>   <!-- HSN Code -->
-        <fo:table-column column-width="8%"/>   <!-- Tax -->
-        <fo:table-column column-width="6%"/>   <!-- UOM -->
-        <fo:table-column column-width="6%"/>   <!-- Qty -->
-        <fo:table-column column-width="9%"/>   <!-- Delivery Date -->
-        <fo:table-column column-width="10%"/>   <!-- Unit Rate -->
-        <fo:table-column column-width="10%"/>   <!-- Value/Item -->
-
+        <fo:table-column column-width="12%"/>   <!-- HSN Code -->
+        <fo:table-column column-width="11%"/>    <!-- UOM -->
+        <fo:table-column column-width="10%"/>   <!-- Qty -->
+          <!-- Delivery Date -->
+        <fo:table-column column-width="12%"/>   <!-- Unit Rate -->
+        <fo:table-column column-width="12%"/>   <!-- Value/Item -->
+        <fo:table-column column-width="12%"/> 
         <fo:table-header>
             <fo:table-row font-weight="bold" keep-together="auto">
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>S.NO</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Make Part/ Drawing No</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Item Description</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>HSN Code</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Tax</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>UOM</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Qty</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
+                
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Unit Rate</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Value/Item</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
             </fo:table-row>
         </fo:table-header>
 
@@ -75,7 +72,6 @@ under the License.
             <#assign lineNo = lineNo + 1>
             <fo:table-row keep-together="auto">
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap"> ${product.productName!""}</fo:block></fo:table-cell>
                 <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${orderItem.productId!""} - ${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
@@ -98,14 +94,14 @@ under the License.
                         Input IGST <#if tax?has_content>${tax.taxPercentage!""}%</#if>
                     </fo:block>
                 </fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>NOS</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""}</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} NOS</fo:block></fo:table-cell>
                 <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block font-family="NotoSans"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
                 <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block>
                 <#assign itemValue = (orderItem.unitPrice?number * (orderItem.quantity?number))>
                 <fo:block><fo:block font-family="NotoSans"><@ofbizCurrency amount=itemValue isoCode=currencyUomId/></fo:block></fo:block>           
                 </fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
+
             </fo:table-row>
             </#list>
         </fo:table-body>

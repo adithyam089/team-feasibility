@@ -52,6 +52,7 @@ under the License.
             <input type="hidden" name="originOrderId" value="${parameters.originOrderId!}"/>
             <input type="hidden" name="finalizeMode" value="type"/>
             <input type="hidden" name="orderMode" value="SALES_ORDER"/>
+             <input type='hidden' name='currencyUomId' value='USD'/>
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
               <tr>
                 <td class="label"><label>${uiLabelMap.ProductProductStore}</label></td>
@@ -137,6 +138,7 @@ under the License.
           <form method="post" class="basic-form" name="poentryform" action="<@ofbizUrl>initorderentry</@ofbizUrl>">
           <input type='hidden' name='finalizeMode' value='type'/>
           <input type='hidden' name='orderMode' value='PURCHASE_ORDER'/>
+           <input type='hidden' name='currencyUomId' value='USD'/>
           <table width="100%" border='0' cellspacing='0' cellpadding='0'>
             <#if partyId??>
               <#assign thisPartyId = partyId>

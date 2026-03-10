@@ -135,6 +135,21 @@ under the License.
                   <td><div><input size="60" type="text" name="comment_${cartLineIndex}" value="${StringUtil.wrapString(cartLine.getItemComment())?default("")}"/><br /></div></td>
               </tr>
             </#if>
+              <#assign gstType = cartLine.getOrderItemAttribute("GST_TYPE")!>
+            <#assign gstPercent = cartLine.getOrderItemAttribute("GST_PERCENT")!>
+            <#assign discountPercent = cartLine.getOrderItemAttribute("DISCOUNT_PERCENT")!>
+            <#if gstType?has_content || gstPercent?has_content || discountPercent?has_content>
+              <tr>
+                <td><div>GST/Discount :</div></td>
+                <td>
+                  <div>
+                    GST Type: ${gstType!"-"}
+                    &nbsp;|&nbsp;GST %: ${gstPercent!"-"}
+                    &nbsp;|&nbsp;Discount %: ${discountPercent!"-"}
+                  </div>
+                </td>
+              </tr>
+            </#if>
             <#if cartLine.getDesiredDeliveryDate()?has_content>
               <tr><td><div>${uiLabelMap.OrderDesiredDeliveryDate}: </div></td>
                   <td><div>${cartLine.getDesiredDeliveryDate()!}</div>
