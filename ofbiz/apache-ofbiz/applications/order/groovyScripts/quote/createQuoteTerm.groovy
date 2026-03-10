@@ -14,7 +14,7 @@ import org.apache.ofbiz.service.ServiceUtil
 
 if (parameters.quoteId) {
     logInfo("quoteId: ${parameters.quoteId}")
-
+    
     if (parameters.sender) {   // ✅ fixed here
         List<GenericValue> defaultTerms = from("QuoteDefaultTerm").queryList()
         defaultTerms.each { GenericValue defaultItem ->

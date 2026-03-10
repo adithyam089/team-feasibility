@@ -19,14 +19,7 @@
 
 import org.apache.ofbiz.entity.util.EntityUtil
 import org.apache.ofbiz.party.contact.ContactHelper
-if(parameters.quoteId){
-            Map serviceCtx = [
-                quoteId: parameters.quoteId,
-                statusId: "QUO_REVISED",
-                userLogin: userLogin
-        ]
-        Map serviceResult = dispatcher.runSync("updateQuote", serviceCtx)
-}else{
+
 if (party) {
     logInfo('Quote Number' + parameters.reportType)
     address = EntityUtil.getFirst(ContactHelper.getContactMech(party, "GENERAL_LOCATION", "POSTAL_ADDRESS", false))
@@ -41,7 +34,7 @@ if (party) {
         context.toConsignee = toConsignee
     }
 }
-}
+
 
 
 
