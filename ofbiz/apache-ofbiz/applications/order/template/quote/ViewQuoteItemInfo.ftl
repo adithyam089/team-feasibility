@@ -65,7 +65,8 @@ under the License.
     <div class="screenlet-body">
         <table cellspacing="0" class="basic-table">
             <tr valign="bottom" class="header-row">
-                <td width="15%">${uiLabelMap.ProductItem}</td>
+              <td width="5%">S.No</td>
+               <#-- <td width="15%">${uiLabelMap.ProductItem}</td>-->
                 <td width="20%">${uiLabelMap.ProductProduct}</td>
                 <td width="10%" align="right">${uiLabelMap.ProductQuantity}</td>
                 <td width="10%" align="right">${uiLabelMap.OrderSelAmount}</td>
@@ -74,6 +75,7 @@ under the License.
                 <td width="10%" align="right">${uiLabelMap.CommonComments}</td>
                 <td width="10%" align="right">${uiLabelMap.OrderAdjustments}</td>
                 <td width="10%" align="right">${uiLabelMap.CommonSubtotal}</td>
+                <td width="5%" align="center">Edit</td>
             </tr>
             <#assign totalQuoteAmount = 0.0>
             <#assign alt_row = false/>
@@ -90,9 +92,13 @@ under the License.
                 </#list>
                 <#assign totalQuoteItemAmount = quoteItemAmount + totalQuoteItemAdjustmentAmount>
                 <#assign totalQuoteAmount = totalQuoteAmount + totalQuoteItemAmount>
-                
+                <#assign quoteTerms = EntityQuery.use(delegator)
+    .from("QuoteTerm")
+    .where("quoteId", quoteItem.quoteId!, "quoteItemSeqId", quoteItem.quoteItemSeqId!)
+    .queryList()!>
                 <tr <#if alt_row>class="alternate-row" </#if>>
-                    <td >
+                <td>${quoteItem_index + 1}</td>
+                    <#--<td >
                         <div>
                         <#if showQuoteManagementLinks?? && "N" == quoteItem.isPromo?default("N") && "QUO_CREATED" == quote.statusId>
                             <a href="<@ofbizUrl>EditQuoteItem?quoteId=${quoteItem.quoteId}&amp;quoteItemSeqId=${quoteItem.quoteItemSeqId}</@ofbizUrl>" class="buttontext">${quoteItem.quoteItemSeqId}</a>
@@ -101,7 +107,8 @@ under the License.
                         </#if>
                         </div>
                         <#assign quoteTerms = EntityQuery.use(delegator).from("QuoteTerm").where("quoteId", quoteItem.quoteId!, "quoteItemSeqId", quoteItem.quoteItemSeqId!).queryList()!>
-                    </td>
+                    </td>-->
+                    
                     <td valign="top">
                         <div>
                             <#if quoteItem.productId??>
@@ -128,11 +135,17 @@ under the License.
                     <td align="right" valign="top">${quoteItem.comments!}</td>
                     <td align="right" valign="top"><@ofbizCurrency amount=totalQuoteItemAdjustmentAmount isoCode=quote.currencyUomId/></td>
                     <td align="right" valign="top"><@ofbizCurrency amount=totalQuoteItemAmount isoCode=quote.currencyUomId/></td>
+                    <td align="center">
+    <a href="<@ofbizUrl>EditQuoteItem?quoteId=${quoteItem.quoteId}&amp;quoteItemSeqId=${quoteItem.quoteItemSeqId}</@ofbizUrl>" 
+       class="buttontext">
+        Edit
+    </a>
+</td>
                 </tr>
                 <#list quoteTerms as quoteTerm>
                 <#assign termDescription = delegator.findOne("TermType",{"termTypeId":quoteTerm.termTypeId}, false)>
                 <tr <#if alt_row>class="alternate-row" </#if>>
-                    <td valign="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${termDescription.description!}</td>
+            <td colspan="2" valign="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${termDescription.description!}</td>
                     <td valign="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${quoteTerm.termValue!}</td>
                     <td valign="top"><#if quoteTerm.termDays??>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${quoteTerm.termDays!}</#if></td>
                     <td valign="top"><#if quoteTerm.description??>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${quoteTerm.description}</#if></td>

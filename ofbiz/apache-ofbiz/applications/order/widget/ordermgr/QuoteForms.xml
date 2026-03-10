@@ -215,10 +215,24 @@ under the License.
         <field name="fromDate"><date-time default-value="${nowTimestamp}"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
-    <form name="ListQuoteItems" list-name="quoteItems" target="" title="" type="list"
+ <form name="ListQuoteItems" list-name="quoteItems" target="" title="" type="list"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListQuoteItems">
-        <auto-fields-entity entity-name="QuoteItem" default-field-type="display"/>
-        
+          <field name="serialNumber" title="S.No">
+        <display/>
+    </field>
+<!--<auto-fields-entity entity-name="QuoteItem" default-field-type="display" include="none"/>-->
+ <field name="quantity" title="Quantity">
+        <display/>
+    </field>
+    <field name="estimatedDeliveryDate" title="Estimated Delivery Date">
+        <display/>
+    </field>
+     <field name="comments" title="Comments">
+     <hidden/>
+    </field>
+     <field name="leadTimeDays" title="Lead Time (Days)">
+        <display/>
+    </field>
         <field name="quoteId"><hidden/></field>
         <field name="quoteItemSeqId"><hidden/></field>
         <field name="custRequestId"  title="${uiLabelMap.CommonViewRequest}" widget-style="buttontext">
@@ -227,7 +241,7 @@ under the License.
                 <parameter param-name="custRequestItemSeqId"/>
             </hyperlink>
         </field>
-        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}" widget-style="buttontext" use-when="${groovy:isPromo==null}">
+      <!-- <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}" widget-style="buttontext" use-when="${groovy:isPromo==null}">
             <hyperlink description="${quoteItemSeqId}" target="EditQuoteItem" also-hidden="false">
                 <parameter param-name="quoteId"/>
                 <parameter param-name="quoteItemSeqId"/>
@@ -239,11 +253,11 @@ under the License.
                 <parameter param-name="quoteItemSeqId"/>
             </hyperlink>
         </field>
-        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}" use-when="${groovy: 'Y'.equals(isPromo)}"><display/></field>
+        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}" use-when="${groovy: 'Y'.equals(isPromo)}"><display/></field>-->
         <field name="productId" title="${uiLabelMap.ProductProductId}">
             <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
         </field>
-        <field name="workEffortId" title="${uiLabelMap.OrderOrderQuoteWorkEffortId}"></field>
+        <field name="workEffortId" title="${uiLabelMap.OrderOrderQuoteWorkEffortId}"><hidden/></field>
         <field name="quantity" title="${uiLabelMap.CommonQuantity}"></field>
         <field name="quoteUnitPrice" title="${uiLabelMap.OrderOrderQuoteUnitPrice}"><display type="number" format="amount"/></field>
         <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"></field>
@@ -255,7 +269,12 @@ under the License.
         
         <field name="uomId"><hidden/></field>
         <!--<field name="custRequestId"><display description="${custRequestId} - ${custRequestItemSeqId}"/></field>-->
-        
+         <field name="edit" >
+            <hyperlink description="${uiLabelMap.CommonEdit}" target="EditQuoteItem">
+                <parameter param-name="quoteItemSeqId"/>
+                <parameter param-name="quoteId"/>
+            </hyperlink>
+        </field>
         <field name="custRequestItemSeqId"><hidden/></field>
         <field name="deleteLink" title=" " widget-style="buttontext">
             <hyperlink description="${uiLabelMap.CommonRemove}" target="removeQuoteItem" also-hidden="false">
@@ -263,6 +282,12 @@ under the License.
                 <parameter param-name="quoteId"/>
             </hyperlink>
         </field>
+        <field name="reservStart"><hidden/></field>
+        <field name="reservLength"><hidden/></field>
+        <field name="reservPersons"><hidden/></field>
+          <field name="configId"><hidden/></field>
+            <field name="isPromo"><hidden/></field>
+            
     </form>
     <form name="EditQuoteItem" type="single" target="updateQuoteItem" title="" default-map-name="quoteItem"
         header-row-style="header-row" default-table-style="basic-table">
