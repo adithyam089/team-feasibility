@@ -893,14 +893,15 @@ def sendReminderNotification() {
 
     def userLogin = context.userLogin
 
-    def partyId = context.partyId
+    def partyId = userLogin.userLoginId
+    logInfo("tested partyId" + partyId)
     def quoteId = context.quoteId
     user=from("UserLogin").where('userLoginId',partyId).queryFirst()
     logInfo("tested email" + user)
     emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
     emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
     logInfo("tested"  +emailDetail)
-    def sendTo = emailDetail.infoString
+    def sendTo = context.sendTo
    context.quoteId=quoteId
    context.user=user.partyId
     if (!sendTo) {
@@ -922,7 +923,7 @@ def sendReminderNotification() {
             </tr>
             <tr>
                 <td><b>Status</b></td>
-                <td>${quote.statusId}</td>
+                <td>${context.statusId}</td>
             </tr>
         </table>
 
@@ -936,8 +937,9 @@ def sendReminderNotification() {
     """
 
     Map mailCtx = [
-            sendFrom     : "balamuruganb0911@gmail.com",
+            sendFrom     : "contact@pangun.tech",
             sendTo       : sendTo,
+            sendCc       : context.sendCc,
             subject      : "Reminder: Quote Approval Required (${quoteId})",
             body         : body,
             contentType  : "text/html",
@@ -945,7 +947,8 @@ def sendReminderNotification() {
     ]
 
     try {
-        Map result = dispatcher.runSync("sendMailFromScreen", mailCtx)
+        Map result = dispatcher.runSync("sendMail", mailCtx)
+        result.body = body
 
         logInfo("Mail Result: " + result)
 

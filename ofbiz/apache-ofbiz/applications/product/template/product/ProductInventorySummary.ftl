@@ -31,11 +31,11 @@ under the License.
             <tr class="header-row">
                 <td><b>${uiLabelMap.ProductFacility}</b></td>
                 <#--  <td><b>${uiLabelMap.ProductAtp}</b></td>  -->
-                <td><b>Booked Stock</b></td>
+                <td><b>Reserved stock</b></td>
                 <#--  <td><b>${uiLabelMap.ProductQoh}</b></td>  -->
-                <td><b>Available Stock</b></td> 
+                <td><b>Total stock ( On hand stock)</b></td> 
                 <#--  <td><b>${uiLabelMap.ProductAqt}</b></td>  -->
-                <td><b>Free Stock</b></td>
+                <td><b>Available stock(Total stock – Reserved stock)</b></td>
                 <#if "true" == isMarketingPackage>
                 <td><b>${uiLabelMap.ProductMarketingPackageATP}</b></td>
                 <td><b>${uiLabelMap.ProductMarketingPackageQOH}</b></td>

@@ -173,13 +173,10 @@ under the License.
         <field name="quoteName" title="${uiLabelMap.OrderOrderQuoteName}"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
         <field name="seriesComment" title="Numbering Series" required-field="true">
-            <drop-down allow-empty="false">
-                <option key="RM" description="RAW MATERIAL (RM)"/>
-                <option key="BO" description="BroughtOut ITEMS (BO)"/>
-                <option key="MS" description="MATERIAL STORES / CONSUMABLES (MS)"/>
-                <option key="ASSET" description="IYAPPAN ENGG INDUSTRIES / ASSET (ASSET)"/>
-                <option key="MW" description="MARKETING WANDFLUH (MW)"/>
-                <option key="SUB" description="SUBCONTRACT (SUB)"/>
+           <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                   
+                </entity-options>
             </drop-down>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
@@ -534,16 +531,28 @@ under the License.
         <field name="note"><textarea default-value="${defaultBody}"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
+    <form name="sendReminderForm" type="single" target="sendReminderNotification" title=""
+        header-row-style="header-row" default-table-style="basic-table">
+        <field name="quoteId"><hidden/></field>
+        <field name="emailType"><hidden/></field>
+        <field name="sendTo"><text/></field>
+        <field name="sendCc"><text/></field>
+        <field name="note"><textarea default-value="${defaultBody}"/></field>
+        <field name="submitButton" title="Send Remainder" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
     <form name="ListQuoteTerms" type="list" list-name="quoteTerms"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="ListQuoteTerms">
         <auto-fields-entity entity-name="QuoteTerm" default-field-type="display"/>
-        <field name="termTypeId" >
+        <field name="termTypeId" title="Term Type">
             <display-entity entity-name="TermType" key-field-name="termTypeId"/>
         </field>
         <!-- <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <display-entity entity-name="Uom" key-field-name="uomId"/>
         </field> -->
         <field name="uomId"><hidden/></field>
+        <field name="termValue"><hidden/></field>
+        <field name="termDays"><hidden/></field>
+        <field name="textValue"><hidden/></field>
         <field name="quoteItemSeqId"><hidden/></field>
         <field name="quoteId"><hidden/></field>
         <field name="editLink" title=" " widget-style="buttontext">

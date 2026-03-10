@@ -434,13 +434,10 @@ under the License.
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
         <field name="seriesComment" title="Numbering Series" required-field="true">
-            <drop-down allow-empty="false">
-                <option key="RM" description="RAW MATERIAL (RM)"/>
-                <option key="BO" description="BroughtOut ITEMS (BO)"/>
-                <option key="MS" description="MATERIAL STORES / CONSUMABLES (MS)"/>
-                <option key="ASSET" description="IYAPPAN ENGG INDUSTRIES / ASSET (ASSET)"/>
-                <option key="MW" description="MARKETING WANDFLUH (MW)"/>
-                <option key="SUB" description="SUBCONTRACT (SUB)"/>
+            <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                   
+                </entity-options>
             </drop-down>
         </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
@@ -499,8 +496,8 @@ under the License.
         </field>
         <field name="productId" required-field="true"><lookup target-form-name="LookupProduct"/></field>
         <field name="quantity" required-field="true"><text/></field>
-        <field name="description" required-field="true"><text/></field>
-        <field name="story" required-field="true" title="Detailed Description"><textarea cols="40" rows="6"/></field>
+        <field name="description" ><text/></field>
+        <field name="story" required-field="true" title="Detailed Description"><hidden /></field>
         <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
             <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
@@ -633,7 +630,7 @@ under the License.
             </drop-down>
         </field>
 
-        <field name="parentCustRequestId"><lookup target-form-name="LookupCustRequest"/></field>
+        <field name="parentCustRequestId"><hidden/></field>
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>

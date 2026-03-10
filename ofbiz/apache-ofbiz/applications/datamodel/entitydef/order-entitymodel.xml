@@ -924,7 +924,7 @@ under the License.
     title="Order Item Ship Group">
     <field name="orderId" type="id-long"></field>
     <field name="shipGroupSeqId" type="id"></field>
-    <field name="shipmentMethodTypeId" type="id" enable-audit-log="true"></field>
+    <field name="shipmentMethodTypeId" type="id-long" enable-audit-log="true"></field>
     <field name="supplierPartyId" type="id"></field>
     <field name="supplierAgreementId" type="id" />
     <field name="vendorPartyId" type="id">
@@ -1027,7 +1027,7 @@ under the License.
     <field name="createdDatetime" type="date-time"></field>
     <field name="promisedDatetime" type="date-time"></field>
     <field name="currentPromisedDate" type="date-time"></field>
-    <field name="priority" type="indicator">
+    <field name="priority" type="name">
       <description>Sets priority for Inventory Reservation</description>
     </field>
     <field name="sequenceId" type="numeric"></field>
@@ -3001,7 +3001,7 @@ under the License.
     <field name="isPublic" type="indicator"></field>
     <field name="isActive" type="indicator"></field>
     <field name="currencyUom" type="id"></field>
-    <field name="shipmentMethodTypeId" type="id"></field>
+    <field name="shipmentMethodTypeId" type="id-long"></field>
     <field name="carrierPartyId" type="id"></field>
     <field name="carrierRoleTypeId" type="id"></field>
     <field name="contactMechId" type="id"></field>

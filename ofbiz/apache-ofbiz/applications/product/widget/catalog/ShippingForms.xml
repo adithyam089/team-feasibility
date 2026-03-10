@@ -69,6 +69,7 @@
         <alt-target use-when="shipmentMethodType!=null" target="updateShipmentMethodType"/>
         <auto-fields-service service-name="createShipmentMethodType" default-field-type="edit"/>
         <field name="shipmentMethodTypeId" use-when="shipmentMethodType!=null"><display/></field>
+        <field name="shipmentMethodTypeId" use-when="shipmentMethodType==null" required-field="true"><text size="50"/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <grid name="ListCarrierShipmentMethods" list-name="carrierShipmentMethods" paginate-target="ListCarrierShipmentMethods"

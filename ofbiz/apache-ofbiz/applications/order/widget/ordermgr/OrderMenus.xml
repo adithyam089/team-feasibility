@@ -297,7 +297,10 @@ under the License.
         <menu-item name="ListQuoteItems" title="${uiLabelMap.CommonItems}">
             <condition>
                 <and>
-                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <or>
+                        <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                        <if-compare operator="equals" value="QUO_REVISED" field="quote.statusId"/>
+                    </or>
                     <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
                 </and>
             </condition>
@@ -344,7 +347,10 @@ under the License.
             <condition>
                 <and>
                     <if-has-permission permission="ORDERMGR" action="_QUOTE_PRICE"/>
-                    <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                    <or>
+                        <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+                        <if-compare operator="equals" value="QUO_REVISED" field="quote.statusId"/>
+                    </or>
                 </and>
             </condition>
             <link target="ListQuoteAdjustments">
@@ -438,6 +444,15 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
+        <menu-item name="Amend" title="Amend">
+            <!-- <condition>
+                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
+            </condition> -->
+            <link target="ViewQuote">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="amend" value="edit"/>
+            </link>
+        </menu-item>
         <menu-item name="quoteReport" title="${uiLabelMap.CommonPdf}">
             <link target="SelectReport" >
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
@@ -469,7 +484,7 @@ under the License.
                 </not>-->    
                 </and>
             </condition>
-            <link target="sendReminderNotification">
+            <link target="sendReminderForm">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="statusId" value="QUO_APPROVED"/>
             </link>
@@ -486,7 +501,7 @@ under the License.
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
         </menu-item>
-        <menu-item name="createOrder" title="Create Order">
+        <menu-item name="createOrder" title="Create Sale Order">
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>

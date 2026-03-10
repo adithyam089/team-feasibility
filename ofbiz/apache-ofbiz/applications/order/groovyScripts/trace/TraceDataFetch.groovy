@@ -216,16 +216,18 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
-            if(cr.requirementId){
-            def pr = fetchRequirement(cr.requirementId)
-            traceResult.requirement = [
-                requirementId   : pr.requirementId,
-                requirementStartDate : pr.createdDate,
-                statusId        : pr.statusId,
-                statusDesc      : getStatusDesc(pr)
-            ]
-            logInfo("requirement" +traceResult.requirement )
-        }
+            if(cr){
+                if(cr.requirementId){
+                    def pr = fetchRequirement(cr.requirementId)
+                    traceResult.requirement = [
+                        requirementId   : pr.requirementId,
+                        requirementStartDate : pr.createdDate,
+                        statusId        : pr.statusId,
+                        statusDesc      : getStatusDesc(pr)
+                    ]
+                    logInfo("requirement" +traceResult.requirement )
+                }
+            }
         }
 
         // Quote → Orders

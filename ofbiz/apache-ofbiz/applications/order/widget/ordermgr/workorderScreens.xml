@@ -304,12 +304,12 @@ under the License.
                 <set field="workOrderId" from-field="parameters.workOrderId"/>
                 <set field="termTypeId" from-field="parameters.termTypeId"/>
                 <set field="workorderItemSeqId" from-field="parameters.workorderItemSeqId"/>
-                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
+                 <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
                 <entity-one entity-name="WorkOrderHeader" value-field="workorder" auto-field-map="true"/>
                 <entity-and entity-name="WorkOrderTermNew" list="workorderTerms">
                     <field-map field-name="workOrderId"  from-field="parameters.workOrderId"/>
                 </entity-and>
-                <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
+                <entity-one entity-name="WorkOrderTermNew" value-field="workorderTerm"/>
             </actions>
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">

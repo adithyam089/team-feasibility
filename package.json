@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "@types/sinonjs__fake-timers": "^15.0.1",
+    "@types/sizzle": "^2.3.10",
+    "@types/tmp": "^0.2.6",
+    "@types/yauzl": "^2.10.3"
+  }
+}
