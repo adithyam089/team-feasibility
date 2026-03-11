@@ -250,6 +250,44 @@ under the License.
         </sort-order>
     </grid>
 
+    <form name="NewInvoiceFromOrder" type="single" target="createInvoiceFromOrder" title="Edit Invoice Header" default-map-name="invoice"
+        header-row-style="header-row" default-table-style="basic-table">
+        <actions>
+            <entity-condition entity-name="InvoiceType" list="invoiceTypeList">
+                <condition-list combine="or">
+                    <condition-expr field-name="parentTypeId" value="SALES_INVOICE"/>
+                    <condition-expr field-name="invoiceTypeId" value="SALES_INVOICE"/>
+                </condition-list>
+                <order-by field-name="description"/>
+            </entity-condition>
+        </actions>
+        <field name="statusId"><hidden value="INVOICE_IN_PROCESS"/></field>
+        <field name="currencyUomId"><hidden value="${defaultOrganizationPartyCurrencyUomId}"/></field>
+        <field position="2" name="invoiceTypeId">
+            <drop-down no-current-selected-key="SALES_INVOICE">
+                <list-options key-name="invoiceTypeId" list-name="invoiceTypeList"/>
+            </drop-down>
+        </field>
+         <field name="orderId" title="Order Number" position="1">
+            <drop-down allow-empty="false">
+                <option key="" description="Select the order"/>
+                <entity-options description="${orderId}" entity-name="OrderHeader" key-field-name="orderId" >
+                    <entity-constraint name="orderTypeId" value="SALES_ORDER"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="1" name="organizationPartyId" parameter-name="partyIdFrom">
+            <drop-down allow-empty="false" no-current-selected-key="${defaultOrganizationPartyId}" >
+                <entity-options description="${groupName}" entity-name="PartyAcctgPrefAndGroup" key-field-name="partyId">
+                    <entity-order-by field-name="groupName"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="2" name="partyIdTo" parameter-name="partyId" required-field="false"><hidden value="ACCOUNTING"/></field>
+        <field position="1" name="createButton" widget-style="smallSubmit" title="${uiLabelMap.CommonCreate}">
+            <submit button-type="button"/>
+        </field>
+    </form>
     <form name="NewSalesInvoice" type="single" target="createInvoice" title="Edit Invoice Header" default-map-name="invoice"
         header-row-style="header-row" default-table-style="basic-table">
         <actions>

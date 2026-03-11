@@ -497,8 +497,10 @@ under the License.
         <field name="productId" required-field="true"><lookup target-form-name="LookupProduct"/></field>
         <field name="quantity" required-field="true"><text/></field>
         <field name="description" ><text/></field>
+        <field use-when="custRequest.custRequestCategoryId == null" name="selectedAmount"><text/></field>
+        <field use-when="custRequest.custRequestCategoryId != null" name="selectedAmount"><hidden/></field>
         <field name="story" required-field="true" title="Detailed Description"><hidden /></field>
-        <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
+        <field use-when="custRequest.custRequestCategoryId == null" name="configId" title="${uiLabelMap.OrderSelectSupplier}">
             <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
                 <entity-options entity-name="PartyRoleAndPartyDetail" key-field-name="partyId" description="${partyId}">
@@ -508,6 +510,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+        <field use-when="custRequest.custRequestCategoryId != null" name="configId"><hidden/></field>
       <field name="reservStart"><hidden/></field>
       <field name="reservLength"><hidden/></field>
       <field name="reservPersons"><hidden/></field>        

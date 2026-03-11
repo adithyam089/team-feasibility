@@ -126,6 +126,9 @@ under the License.
                     <decorator-section name="body">
                         <section>
                             <widgets>
+                                <screenlet title="Create Invoice From Existing Order">
+                                    <include-form name="NewInvoiceFromOrder" location="component://accounting/widget/InvoiceForms.xml"/>
+                                </screenlet>
                                 <screenlet title="${uiLabelMap.AccountingCreateNewSalesInvoice}">
                                     <include-form name="NewSalesInvoice" location="component://accounting/widget/InvoiceForms.xml"/>
                                 </screenlet>

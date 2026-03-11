@@ -160,7 +160,9 @@ under the License.
     <request-map uri="createInvoice">
         <security https="true" auth="true"/>
         <event type="service" invoke="createInvoice"/>
-        <response name="success" type="request" value="editInvoice"/>
+        <response name="success" type="request" value="editInvoice">
+            <redirect-parameter name="invoiceId"/>
+        </response>
         <response name="error" type="view" value="newInvoice"/>
     </request-map>
     <request-map uri="copyInvoice">
@@ -353,6 +355,14 @@ under the License.
         <event type="service" invoke="updateInvoiceItemType"/>
         <response name="success" type="view" value="EditInvoiceItemType"/>
         <response name="error" type="view" value="EditInvoiceItemType"/>
+    </request-map>
+
+    <!-- create invoice from order -->
+    <request-map uri="createInvoiceFromOrder">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createInvoiceFromOrder"/>
+        <response name="success" type="view" value="editInvoice"/>
+        <response name="error" type="view" value="editInvoice"/>
     </request-map>
 
     <!-- payment requests -->
