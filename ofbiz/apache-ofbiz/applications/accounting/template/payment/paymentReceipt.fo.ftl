@@ -192,5 +192,47 @@
         </fo:table-body>
     </fo:table>
     <fo:block text-align="center" font-weight="bold" font-size="12pt" space-before="20pt" space-after="2pt" >Deductions</fo:block>
-    
+    <#if paymentAttributes?has_content>
+    <fo:table  font-size="9pt">
+        <fo:table-column column-width="5%"/>
+        <fo:table-column column-width="20%"/>
+        <fo:table-column column-width="25%"/>
+        <fo:table-column column-width="50%"/>
+        <fo:table-header height="14px">
+            <fo:table-row border="0.5pt solid black" >
+                <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
+                    <fo:block font-weight="bold">S.No</fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold" text-align="center">
+                    <fo:block font-weight="bold">Deduction Type</fo:block>
+                </fo:table-cell>
+                <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold" text-align="center">
+                     <fo:block font-weight="bold" >Amount</fo:block>
+                </fo:table-cell> 
+                <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold" text-align="center">
+                     <fo:block font-weight="bold" >Remarks</fo:block>
+                </fo:table-cell>                     
+            </fo:table-row>
+        </fo:table-header>
+        <fo:table-body>
+        <#list paymentAttributes as data>
+        <#assign termType = data.getRelatedOne("DeductionType", false)!>
+            <fo:table-row >
+                <fo:table-cell  padding="4pt" text-align="left" border="0.5pt solid black" >
+                    <fo:block  line-height="10pt" font-weight="bold">${data_index + 1}</fo:block>
+                </fo:table-cell>
+                <fo:table-cell  padding="4pt" text-align="left" border="0.5pt solid black">
+                    <fo:block  line-height="10pt"> ${termType.get("description", locale)!} </fo:block>
+                </fo:table-cell>
+                <fo:table-cell  padding="4pt" text-align="left" border="0.5pt solid black">
+                    <fo:block  line-height="10pt">${data.amount!""}</fo:block>
+                </fo:table-cell>
+                 <fo:table-cell  padding="4pt" text-align="left" border="0.5pt solid black">
+                    <fo:block  line-height="10pt">${data.description!""}</fo:block>
+                </fo:table-cell>
+            </fo:table-row>  
+        </#list>                          
+        </fo:table-body>
+    </fo:table>
+    </#if>
 </#escape>

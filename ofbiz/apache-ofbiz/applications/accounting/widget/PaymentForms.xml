@@ -549,4 +549,81 @@ under the License.
         <field name="transactionDate" position="1"><display/></field>
         <field name="statusId"  position="2" title="${uiLabelMap.CommonStatus}"><display-entity entity-name="StatusItem" key-field-name="statusId"/></field>
     </form>
+    <form name="EditpaymentDeductionDetails"
+      type="single"
+      target="createpaymentDetails"
+      header-row-style="header-row"
+      default-table-style="basic-table">
+
+    <auto-fields-service service-name="createDeduction"/>
+
+    <field name="paymentId">
+        <hidden/>
+    </field>
+    <field name="deductionId">
+        <hidden/>
+    </field>
+
+    <field name="deductionTypeId" title="Deduction Type">
+        <drop-down allow-empty="false">
+            <entity-options entity-name="DeductionType"
+                            key-field-name="deductionTypeId"
+                            description="${description}"/>
+        </drop-down>
+    </field>
+
+    <field name="amount" title="Amount">
+        <text/>
+    </field>
+    <field name="description" title="Remarks">
+        <text/>
+    </field>
+
+    <field name="submitButton" title="${uiLabelMap.CommonCreate}">
+        <submit button-type="button"/>
+    </field>
+
+</form>
+
+   <form name="ListpaymentDeductionDetails"
+      type="list"
+      list-name="paymentAttributes"
+      target="updatepaymentDetails"
+      odd-row-style="alternate-row"
+      header-row-style="header-row-2"
+      default-table-style="basic-table hover-bar">
+
+    <auto-fields-service service-name="updateDeduction"/>
+
+    <field name="deductionId">
+        <hidden/>
+    </field>
+
+    <field name="paymentId">
+        <hidden/>
+    </field>
+
+    <field name="deductionTypeId" title="Deduction Type">
+        <display-entity entity-name="DeductionType"
+                        key-field-name="deductionTypeId"
+                        description="${description}"/>
+    </field>
+
+    <field name="amount" title="Amount">
+        <display/>
+    </field>
+<field name="description" title="Remarks"></field>
+    <field name="submitButton" title=" ">
+        <submit button-type="button"/>
+    </field>
+
+    <field name="deleteLink" title=" " widget-style="smallSubmit">
+        <hyperlink description="${uiLabelMap.CommonDelete}"
+                   target="deletepaymentDetails">
+            <parameter param-name="deductionId"/>
+            <parameter param-name="paymentId"/>
+        </hyperlink>
+    </field>
+
+</form>
 </forms>

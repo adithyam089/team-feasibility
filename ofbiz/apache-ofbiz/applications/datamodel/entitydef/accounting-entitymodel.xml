@@ -2820,6 +2820,7 @@ under the License.
       <field name="deductionTypeId" type="id"></field>
       <field name="paymentId" type="id"></field>
       <field name="amount" type="currency-amount"></field>
+      <field name="description" type="very-long"></field>
       <prim-key field="deductionId"/>
       <relation type="one" fk-name="DEDCTN_DEDTYP" rel-entity-name="DeductionType">
         <key-map field-name="deductionTypeId"/>
