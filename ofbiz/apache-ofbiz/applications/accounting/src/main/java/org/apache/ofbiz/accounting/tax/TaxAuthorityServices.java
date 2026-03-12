@@ -740,8 +740,6 @@ public class TaxAuthorityServices {
                 // secondary would just be to define a parent or wrapping jurisdiction of the
                 // primary);
                 taxAdjValue.set("comments", taxAuthorityRateProduct);
-                
-
                 // check to see if this party has a tax ID for this, and if the party is tax
                 // exempt in the primary (most-local) jurisdiction
                 if (UtilValidate.isNotEmpty(billToPartyId) && UtilValidate.isNotEmpty(taxAuthGeoId)) {
