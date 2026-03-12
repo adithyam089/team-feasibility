@@ -144,7 +144,7 @@ under the License.
         </actions>
     </form>
 
-    <form name="ListRequestList" type="list" use-row-submit="true" list-name="custRequests" title="List of customer requests" sort-field-parameter-name="custRequestSortField"
+  <form name="ListRequestList" type="list" use-row-submit="true" list-name="custRequests" title="List of customer requests" sort-field-parameter-name="custRequestSortField"
         odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
         <field name="custRequestId" sort-field="true">
             <hyperlink description="${custRequestId}" target="ViewRequest">
@@ -184,8 +184,13 @@ under the License.
     </form>
     <form name="ListRequestItems" type="list" use-row-submit="true"  title="" list-name="custRequestItems"
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="RequestItems">
-        <auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>
-        <field name="sequenceNum" required-field="true"></field>
+        <!--<auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>-->
+     <!--  <field name="sequenceNum" required-field="true"></field>-->
+      <field name="serialNumber" title="S.No">
+            <display/>
+        </field>
+        <field name="quantity"><display/></field>
+        <field name="description"><display/></field>
         <field name="custRequestId"><hidden/></field>
         <field name="reservLength"><hidden/></field>
         <field name="reservStart"><hidden/></field>
@@ -193,10 +198,10 @@ under the License.
         <field name="configId"><hidden/></field>
         <field name="maximumAmount"><hidden/></field>
         <field name="custRequestItemSeqId" widget-style="buttontext">
-            <hyperlink description="${custRequestItemSeqId}" target="requestitem">
+            <!--<hyperlink description="${custRequestItemSeqId}" target="requestitem">
                 <parameter param-name="custRequestId"/>
                 <parameter param-name="custRequestItemSeqId"/>
-            </hyperlink>
+            </hyperlink>--><hidden/>
         </field>
           <!-- <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field> -->
            <field name="supplierId"><hidden/></field>
@@ -209,6 +214,12 @@ under the License.
             <display-entity also-hidden="false" entity-name="StatusItem"/>
         </field>
          <field name="story" title="Detailed Description"><textarea cols="30" rows="4" /></field>
+           <field name="edit" >
+            <hyperlink description="${uiLabelMap.CommonEdit}" target="requestitem">
+                <parameter param-name="custRequestId"/>
+                <parameter param-name="custRequestItemSeqId"/>
+            </hyperlink>
+        </field>
         <field name="addNote" use-when="!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_CANCELLED&quot;)&amp;&amp;!custRequest.get(&quot;statusId&quot;).equals(&quot;CRQ_COMPLETED&quot;)">
             <hyperlink description="${uiLabelMap.FormFieldTitle_addNote}" target="requestitemnotes">
                 <parameter param-name="custRequestId"/>
@@ -486,8 +497,10 @@ under the License.
         <field name="productId" required-field="true"><lookup target-form-name="LookupProduct"/></field>
         <field name="quantity" required-field="true"><text/></field>
         <field name="description" ><text/></field>
+        <field use-when="custRequest.custRequestCategoryId == null" name="selectedAmount"><text/></field>
+        <field use-when="custRequest.custRequestCategoryId != null" name="selectedAmount"><hidden/></field>
         <field name="story" required-field="true" title="Detailed Description"><hidden /></field>
-        <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
+        <field use-when="custRequest.custRequestCategoryId == null" name="configId" title="${uiLabelMap.OrderSelectSupplier}">
             <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
                 <entity-options entity-name="PartyRoleAndPartyDetail" key-field-name="partyId" description="${partyId}">
@@ -497,6 +510,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+        <field use-when="custRequest.custRequestCategoryId != null" name="configId"><hidden/></field>
       <field name="reservStart"><hidden/></field>
       <field name="reservLength"><hidden/></field>
       <field name="reservPersons"><hidden/></field>        
