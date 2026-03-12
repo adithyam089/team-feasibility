@@ -19,7 +19,7 @@ under the License.
 
 <#assign shoppingCart = sessionAttributes.shoppingCart!>
 
-<div class="screenlet">
+<div class="screenlet" style="display:none">
     <div class="screenlet-title-bar">
         <div class="h3">${uiLabelMap.OrderOrderShortcuts}</div>
     </div>

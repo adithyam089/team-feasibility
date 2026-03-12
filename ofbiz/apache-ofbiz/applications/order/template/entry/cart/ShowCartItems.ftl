@@ -206,11 +206,11 @@ under the License.
             </#if>
 
             <#-- ship before/after date -->
-            <tr>
+            <tr style="display:none">
               <td colspan="2">
                <table border="0" cellpadding="0" cellspacing="0" width="100%">
                <tr>
-                <td>
+                <td >
                   <div>${uiLabelMap.OrderShipAfterDate}
                     <@htmlTemplate.renderDateTimeField name="shipAfterDate_${cartLineIndex}" value="${cartLine.getShipAfterDate()?default('')}" event="" action="" className="" alert="" title="Format: yyyy-MM-dd HH:mm:ss.SSS" size="15" maxlength="30" id="shipAfterDate_${cartLineIndex}" dateType="date" shortDateInput=false timeDropdownParamName="" defaultDateTimeString="" localizedIconTitle="" timeDropdown="" timeHourName="" classString="" hour1="" hour2="" timeMinutesName="" minutes="" isTwelveHour="" ampmName="" amSelected="" pmSelected="" compositeType="" formName=""/>
                   </div>

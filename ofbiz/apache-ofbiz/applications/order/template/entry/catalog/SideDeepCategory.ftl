@@ -72,7 +72,7 @@ under the License.
     <#local subCatList = Static["org.apache.ofbiz.product.category.CategoryWorker"].getRelatedCategoriesRet(request, "subCatList", category.getString("productCategoryId"), true)>
     <#if subCatList??>
       <#list subCatList as subCat>
-        <div class="browsecategorylist">
+        <div class="browsecategorylist" style="display:none">
           <@categoryList parentCategory=category category=subCat/>
         </div>
       </#list>
@@ -81,12 +81,12 @@ under the License.
 </#macro>
 
 <#if topLevelList?has_content>
-<div class="screenlet">
+<div class="screenlet" style="display:none">
     <div class="screenlet-title-bar">
         <div class="h3">${uiLabelMap.ProductBrowseCategories}</div>
     </div>
     <div class="screenlet-body">
-        <div class="browsecategorylist">
+        <div class="browsecategorylist" style="display:none">
           <#list topLevelList as category>
             <@categoryList parentCategory=category category=category/>
           </#list>

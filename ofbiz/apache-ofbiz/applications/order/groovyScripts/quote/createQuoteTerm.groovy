@@ -11,7 +11,7 @@ import org.apache.ofbiz.product.config.ProductConfigWrapper
 import org.apache.ofbiz.service.ExecutionServiceException
 import org.apache.ofbiz.service.ModelService
 import org.apache.ofbiz.service.ServiceUtil
-
+logInfo("quoteId: ${parameters.orderId}")
 if (parameters.quoteId) {
     logInfo("quoteId: ${parameters.quoteId}")
     
@@ -45,6 +45,72 @@ if (parameters.workOrderId) {
                 userLogin: userLogin
             ]
             dispatcher.runSync("createWorkOrderTerm", serviceCtx)
+        }
+    }
+}
+
+
+if (parameters.orderId) {
+    logInfo("orderId: ${parameters.orderId}")
+    logInfo("It is working Here")
+    if (parameters.termType == "forging") {   
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","FORGINGS").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
+        }
+        logInfo("It is working Here forging")
+    } else if(parameters.termType == "casting1") {
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","CASTING").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
+             
+        }
+        logInfo("It is working Here forging")
+    } else if(parameters.termType == "casting2") {
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","CASTING1").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
+        }
+         logInfo("It is working Here forging")
+    } else if(parameters.termType == "rawMaterial") {
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","RAW_MATERIAL").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
+        }
+    } else if (parameters.termType == "boItems"){
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","BOITEMS").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
         }
     }
 }

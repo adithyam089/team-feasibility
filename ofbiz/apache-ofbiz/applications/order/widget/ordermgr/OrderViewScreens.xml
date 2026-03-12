@@ -108,7 +108,7 @@ under the License.
                         <platform-specific>
                             <html><html-template location="component://order/template/order/Transitions.ftl"/></html>
                         </platform-specific>
-                        <include-screen name="OrderConversations"/>
+                        <!-- <include-screen name="OrderConversations"/> -->
                     </decorator-section>
                 </decorator-screen>
             </widgets>
@@ -502,6 +502,7 @@ under the License.
             <actions>
                 <set field="titleProperty" value="OrderOrderTerms"/>
                 <set field="headerItem" value="findorders"/>
+                <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
                 <entity-and entity-name="OrderTerm" list="orderTerms">
                     <field-map field-name="orderId" from-field="parameters.orderId"/>
                 </entity-and>
@@ -509,6 +510,10 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonOrderViewDecorator">
                     <decorator-section name="body">
+                        <include-menu name="orderTermBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                        <container>
+                                <link target="orderview?orderId=${parameters.orderId}" text="${uiLabelMap.OrderBackToOrder}" style="buttontext"/>
+                            </container>
                         <screenlet id="AddOrderTermPanel" title="${uiLabelMap.CommonAdd} ${uiLabelMap.OrderOrderTerms}" collapsible="true">
                             <include-form name="AddOrderTerm" location="component://order/widget/ordermgr/OrderForms.xml"/>
                         </screenlet>

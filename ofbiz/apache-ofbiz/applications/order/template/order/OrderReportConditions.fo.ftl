@@ -61,21 +61,37 @@ under the License.
 
   <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
 
-    <fo:block font-weight="bold"  padding="2pt">TERMS AND CONDITIONS:</fo:block>
-    <#if orderTerms?has_content && orderTerms.size() gt 0>
-        
+    <fo:block font-weight="bold" font-size="11pt"  padding="2pt">TERMS AND CONDITIONS:</fo:block>
+    <#if orderTerms?has_content>
+    <fo:list-block provisional-distance-between-starts="20pt"
+                   provisional-label-separation="5pt"
+                   font-size="10pt">
+
         <#list orderTerms as orderTerm>
-            <fo:block text-indent="0.2in"  padding="2pt">
-                ${orderTerm.getRelatedOne("TermType", false).get("description",locale)} : ${orderTerm.description?default("")} 
-            </fo:block>
+            <#assign termType = orderTerm.getRelatedOne("TermType", false)!>
+
+            <fo:list-item>
+                <fo:list-item-label end-indent="label-end()">
+                    <fo:block>${orderTerm_index + 1}.</fo:block>
+                </fo:list-item-label>
+
+                <fo:list-item-body start-indent="body-start()">
+                    <fo:block>
+                        ${termType.get("description", locale)!} :
+                        ${orderTerm.description!}
+                    </fo:block>
+                </fo:list-item-body>
+            </fo:list-item>
+
         </#list>
-    </#if>
+    </fo:list-block>
+</#if>
     <#if orderHeader.createdBy?has_content>
-        <fo:block  font-weight="bold" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
+        <fo:block  font-weight="bold" text-align="right" font-size="11pt" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
     </#if>
     <fo:block space-after="40pt"/>
     <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
-        <fo:block font-size="14pt" font-weight="bold" text-align="center">THANK YOU FOR YOUR PATRONAGE!</fo:block>
+        <fo:block font-size="11pt" font-weight="bold" text-align="center">THANK YOU FOR YOUR PATRONAGE!</fo:block>
         <fo:block font-size="8pt">
           <#--    Here is a good place to put policies and return information. -->
         </fo:block>

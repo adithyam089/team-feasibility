@@ -314,48 +314,12 @@ under the License.
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell number-columns-spanned="2" padding="5pt" >
-                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalDue}</fo:block>
+                            <fo:block font-weight="bold">Total Amount:</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
                             <fo:block font-family="NotoSans"><@ofbizCurrency amount=grandTotal isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
-                </#if>
-                <#-- notes -->
-                <#if orderNotes?has_content>
-                    <#if showNoteHeadingOnPDF>
-                        <fo:table-row>
-                            <fo:table-cell number-columns-spanned="3">
-                                <fo:block>
-                                    <fo:leader leader-length="19cm" leader-pattern="rule"/>
-                                </fo:block>
-                                <fo:block font-weight="bold">${uiLabelMap.OrderNotes}</fo:block>
-                                <fo:block>
-                                    <fo:leader leader-length="19cm" leader-pattern="rule"/>
-                                </fo:block>
-                            </fo:table-cell>
-                        </fo:table-row>
-                    </#if>
-                    <#list orderNotes as note>
-                        <#if (note.internalNote?has_content) && (note.internalNote != "Y")>
-                            <fo:table-row>
-                                <fo:table-cell number-columns-spanned="1" padding="5pt">
-                                    <fo:block>${note.noteInfo!}</fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell number-columns-spanned="2" padding="5pt">
-                                    <fo:block>
-                                    <#if note.noteParty?has_content>
-                                        <#assign notePartyNameResult = dispatcher.runSync("getPartyNameForDate", Static["org.apache.ofbiz.base.util.UtilMisc"].toMap("partyId", note.noteParty, "compareDate", note.noteDateTime, "lastNameFirst", "Y", "userLogin", userLogin))/>
-                                        ${uiLabelMap.CommonBy}: ${notePartyNameResult.fullName?default("${uiLabelMap.OrderPartyNameNotFound}")}
-                                    </#if>
-                                    </fo:block>
-                                </fo:table-cell>
-                                <fo:table-cell number-columns-spanned="1" padding="5pt">
-                                    <fo:block>${uiLabelMap.CommonAt}: ${note.noteDateTime?string!}</fo:block>
-                                </fo:table-cell>
-                            </fo:table-row>
-                        </#if>
-                    </#list>
                 </#if>
             </fo:table-body>
         </fo:table>

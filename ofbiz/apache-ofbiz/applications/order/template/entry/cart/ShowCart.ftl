@@ -118,7 +118,7 @@ under the License.
                   <td><input type="text" size="6" name="order_item_attr_GST_PERCENT" value=""/></td>
                 </tr>
                 <tr>
-                  <td align="right"><div>Discount % :</div></td>
+                  <td align="right" ><div>Discount % :</div></td>
                   <td><input type="text" size="6" name="order_item_attr_DISCOUNT_PERCENT" value=""/></td>
                 </tr>
                 <tr>
@@ -129,14 +129,14 @@ under the License.
                         <#assign value = defaultDesiredDeliveryDate>
                       </#if>
                       <@htmlTemplate.renderDateTimeField name="itemDesiredDeliveryDate" value="${value!''}" className="" alert="" title="Format: yyyy-MM-dd HH:mm:ss.SSS" size="25" maxlength="30" id="item1" dateType="date" shortDateInput=false timeDropdownParamName="" defaultDateTimeString="" localizedIconTitle="" timeDropdown="" timeHourName="" classString="" hour1="" hour2="" timeMinutesName="" minutes="" isTwelveHour="" ampmName="" amSelected="" pmSelected="" compositeType="" formName=""/>
-                      <label>
+                      <label style="display:none">
                       <input type="checkbox" name="useAsDefaultDesiredDeliveryDate" value="true"<#if useAsDefaultDesiredDeliveryDate??> checked="checked"</#if>/>
                       ${uiLabelMap.OrderUseDefaultDesiredDeliveryDate}
                       </label>
                     </div>
                   </td>
                 </tr>
-                <tr>
+                <tr style="display:none">
                   <td align="right"><div>${uiLabelMap.OrderShipAfterDate} :</div></td>
                   <td>
                     <div>
@@ -144,7 +144,7 @@ under the License.
                     </div>
                   </td>
                 </tr>
-                <tr>
+                <tr style="display:none">
                   <td align="right"><div>${uiLabelMap.OrderShipBeforeDate} :</div></td>
                   <td>
                     <div>
@@ -153,7 +153,7 @@ under the License.
                   </td>
                 </tr>
                 <#if "SALES_ORDER" == shoppingCart.getOrderType()>
-                  <tr>
+                  <tr style="display:none">
                     <td align="right"><div>${uiLabelMap.OrderReserveAfterDate} :</div></td>
                     <td>
                       <div>
@@ -163,7 +163,7 @@ under the License.
                   </tr>
                 </#if>
                 <#if "PURCHASE_ORDER" == shoppingCart.getOrderType()>
-                <tr>
+                <tr style="display:none">
                   <td align="right"><div>${uiLabelMap.OrderOrderItemType} :</div></td>
                   <td>
                     <div>
@@ -183,7 +183,7 @@ under the License.
                   <td>
                     <div>
                       <input type="text" size="25" name="itemComment" value="${defaultComment!}" />
-                      <label>
+                      <label style="display:none">
                       <input type="checkbox" name="useAsDefaultComment" value="true" <#if useAsDefaultComment??>checked="checked"</#if> />
                       ${uiLabelMap.OrderUseDefaultComment}
                       </label>
@@ -215,7 +215,7 @@ under the License.
         </tr>
         <#if "PURCHASE_ORDER" == shoppingCart.getOrderType()>
         <tr><td><hr /></td></tr>
-        <tr>
+        <tr style="display:none">
           <td>
             <form method="post" action="<@ofbizUrl>additem</@ofbizUrl>" name="bulkworkaddform" style="margin: 0;">
                 <div>
