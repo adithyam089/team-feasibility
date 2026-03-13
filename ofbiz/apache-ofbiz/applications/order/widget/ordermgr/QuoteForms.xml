@@ -315,7 +315,7 @@ under the License.
                 <entity-options description="${uomId} - ${description}" entity-name="Uom" key-field-name="uomId">
                     <!--<entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>-->
                     <!-- Exclude currency UOMs -->
-                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>                
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>                
                     <entity-order-by field-name="uomId"/>
                 </entity-options>
             </drop-down>
