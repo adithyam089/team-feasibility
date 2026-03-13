@@ -3465,9 +3465,9 @@ public class OrderReadHelper {
             for (GenericValue orderAdjustment : adjustments) {
                 boolean includeAdjustment = false;
 
-                if ("SALES_TAX".equals(orderAdjustment.getString("orderAdjustmentTypeId"))
-                        || "VAT_TAX".equals(orderAdjustment.getString("orderAdjustmentTypeId"))
-                        || "VAT_PRICE_CORRECT".equals(orderAdjustment.getString("orderAdjustmentTypeId"))) {
+                if ("SGST".equals(orderAdjustment.getString("orderAdjustmentTypeId"))
+                        || "CGST".equals(orderAdjustment.getString("orderAdjustmentTypeId"))
+                        || "IGST".equals(orderAdjustment.getString("orderAdjustmentTypeId"))) {
                     if (includeTax) {
                         includeAdjustment = true;
                     }

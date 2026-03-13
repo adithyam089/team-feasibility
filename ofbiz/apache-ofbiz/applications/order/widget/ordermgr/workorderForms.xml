@@ -276,6 +276,11 @@ under the License.
         <field name="termTypeId" use-when="termTypeId!=null">
             <display-entity entity-name="TermType" description="${description} [${termTypeId}]" key-field-name="termTypeId"/>
         </field>
+        <field name="termValue"><hidden/></field>
+        <field name="termDays"><hidden/></field>
+        <field name="textValue"><hidden/></field>
+        <field name="workorderItemSeqId"><hidden/></field>
+        <field name="workOrderId"><hidden/></field>
         <field name="workOrderId"><hidden/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>

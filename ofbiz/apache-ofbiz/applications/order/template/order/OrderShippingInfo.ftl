@@ -686,30 +686,7 @@ under the License.
             </td>
           </tr>
 
-          <#if shipGroup.isGift?has_content && noShipment?default("false") != "true">
-          <tr><td colspan="3"><hr /></td></tr>
-          <tr>
-            <td class="label">
-              <span class="label">&nbsp;${uiLabelMap.OrderGiftMessage}</span>
-            </td>
-            <td>
-              <#if "ORDER_COMPLETED" != orderHeader.statusId!>
-              <form id="setGiftMessageForm_${shipGroup.shipGroupSeqId}" name="setGiftMessageForm" method="post" action="<@ofbizUrl>setGiftMessage</@ofbizUrl>">
-                <input type="hidden" name="orderId" value="${orderHeader.orderId}"/>
-                <input type="hidden" name="shipGroupSeqId" value="${shipGroup.shipGroupSeqId}"/>
-                <#if shipGroup.giftMessage?has_content>
-                  <label>${shipGroup.giftMessage}</label>
-                  <a href="javascript:editGiftMessage('${shipGroup.shipGroupSeqId}');" class="buttontext" id="editGiftMessage_${shipGroup.shipGroupSeqId}">${uiLabelMap.CommonEdit}</a>
-                <#else>
-                  <a href="javascript:addGiftMessage('${shipGroup.shipGroupSeqId}');" class="buttontext" id="addGiftMessage_${shipGroup.shipGroupSeqId}">${uiLabelMap.CommonAdd}</a>
-                </#if>
-              <textarea name="giftMessage" id="giftMessage_${shipGroup.shipGroupSeqId}" style="display:none" rows="0" cols="0">${shipGroup.giftMessage!}</textarea>
-                <a href="javascript:saveGiftMessage('${shipGroup.shipGroupSeqId}');" class="buttontext" id="saveGiftMessage_${shipGroup.shipGroupSeqId}" style="display:none">${uiLabelMap.CommonSave}</a>
-              </form>
-              </#if>
-          </td>
-        </tr>
-              </#if>
+       
            <tr><td colspan="3"><hr /></td></tr>
            <tr>
               <td class="label">

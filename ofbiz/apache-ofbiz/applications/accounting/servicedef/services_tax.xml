@@ -33,6 +33,7 @@ under the License.
         <attribute name="billToPartyId" type="String" mode="IN" optional="true"><!-- would like to have this not-optional, but in some circumstances may need a tax estimate without knowing who the customer is --></attribute>
         <attribute name="itemProductList" type="java.util.List" mode="IN" optional="false"><!-- List of GenericValues --></attribute>
         <attribute name="gstPercentList" type="java.util.List" mode="IN" optional="true"><!-- List of GenericValues --></attribute>
+        <attribute name="discountPercentList" type="java.util.List" mode="IN" optional="true"><!-- List of GenericValues --></attribute>
         <attribute name="gstTypeList" type="java.util.List" mode="IN" optional="true"><!-- List of GenericValues --></attribute>
         <attribute name="itemAmountList" type="java.util.List" mode="IN" optional="false"><!-- List of BigDecimals --></attribute>
         <attribute name="itemPriceList" type="java.util.List" mode="IN" optional="false"><!-- List of BigDecimals --></attribute>

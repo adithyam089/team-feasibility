@@ -34,7 +34,8 @@ under the License.
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
   <fo:block>
     <fo:table table-layout="fixed" width="100%" border="0.7pt solid lightgrey">
-        <fo:table-column column-width="100%"/>
+        <fo:table-column column-width="90%"/>
+        <fo:table-column column-width="10%"/>
           <fo:table-body>
             <fo:table-row>
               <fo:table-cell padding="4pt">
@@ -42,7 +43,17 @@ under the License.
                   PURCHASE ORDER
                 </fo:block>
               </fo:table-cell>
-            </fo:table-row> 
+               <fo:table-cell padding="4pt" border="0.7pt solid lightgrey">
+                <fo:block text-align="center"   font-size="9pt">
+                  IY/PUR/01
+                </fo:block>
+              </fo:table-cell>
+            </fo:table-row>
+      </fo:table-body>
+    </fo:table> 
+    <fo:table table-layout="fixed" width="100%" border="0.7pt solid lightgrey">
+        <fo:table-column column-width="100%"/>
+          <fo:table-body>
             <fo:table-row> 
               <fo:table-cell padding="4pt" border-top="0.7pt solid lightgrey">
       

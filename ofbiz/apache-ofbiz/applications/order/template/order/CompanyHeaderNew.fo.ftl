@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
 
-<fo:table  table-layout="fixed" width="100%"  <#if invoicehas?has_content> border="0pt" <#else>border="<#if delivery?has_content><#elseif payment?has_content>
+<fo:table  table-layout="fixed" width="100%"  <#if invoicehas?has_content> border="0pt" <#else>border="0pt<#if delivery?has_content><#elseif payment?has_content>
             <#else>1pt solid grey</#if>" </#if>>
            <#if invoicehas?has_content>
            <fo:table-column column-width="0.7in"/>

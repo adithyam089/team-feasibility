@@ -133,10 +133,10 @@ under the License.
                 </td>
             </tr>
         </#if>
-            <tr><td colspan="7"><hr /></td></tr>
-        <#if orderType != "PURCHASE_ORDER" && (productStore.showCheckoutGiftOptions)! != "N">
+            <#--  <tr><td colspan="7"><hr /></td></tr>  -->
+        <#--  <#if orderType != "PURCHASE_ORDER" && (productStore.showCheckoutGiftOptions)! != "N">  -->
         <#-- gift settings -->
-            <tr>
+            <#--  <tr>
                 <td align="right" valign="top" width="15%">
                     <div>&nbsp;<b>${uiLabelMap.OrderGift}</b></div>
                 </td>
@@ -149,19 +149,8 @@ under the License.
                 </td>
             </tr>
             <tr><td colspan="7"><hr /></td></tr>
-            <#if giftMessage?has_content>
-            <tr>
-                <td align="right" valign="top" width="15%">
-                    <div>&nbsp;<b>${uiLabelMap.OrderGiftMessage}</b></div>
-                </td>
-                <td width="5">&nbsp;</td>
-                <td valign="top" width="80%">
-                    <div>${giftMessage}</div>
-                </td>
-            </tr>
-            <tr><td colspan="7"><hr /></td></tr>
-            </#if>
-        </#if>
+           
+        </#if>  -->
         <#if shipAfterDate?has_content>
             <tr>
                 <td align="right" valign="top" width="15%">

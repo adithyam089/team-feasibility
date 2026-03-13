@@ -3322,6 +3322,7 @@ under the License.
     title="Quote Term Type">
     <field name="quoteTermId" type="id"></field>
     <field name="termTypeId" type="id"></field>
+    <field name="termType" type="id"></field>
     <field name="hasTable" type="indicator"></field>
     <field name="description" type="description"></field>
     <prim-key field="quoteTermId" />
