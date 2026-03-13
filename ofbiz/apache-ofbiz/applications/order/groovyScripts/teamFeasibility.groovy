@@ -4,6 +4,7 @@ import org.apache.ofbiz.entity.Delegator
 import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.base.util.Debug
 import org.apache.ofbiz.service.ServiceUtil
+import org.apache.ofbiz.base.util.UtilDateTime
 
 def createTeamFeasibility() {
 
@@ -657,39 +658,3 @@ if (!purposeList) {
         return ServiceUtil.returnError(e.getMessage())
     }
 }
-
-def sendFeasibility(){
-
-    def delegator = request.getAttribute("delegator")
-    def userLogin = request.getSession().getAttribute("userLogin")
-    def feasibilityId = parameters.feasibilityId
-    def approver = parameters.senderApprover
-
-    if(!feasibilityId || !approver){
-        return "error"
-    }
-
-    // update document status
-
-    GenericValue doc = EntityQuery.use(delegator)
-            .from("TeamFeasibilityHeader")
-            .where("feasibilityId", feasibilityId)
-            .queryOne()
-
-    doc.set("docStatus","IN_APPROVAL")
-    doc.store()
-
-    // create approval record
-
-    delegator.create("TeamFeasibilityApproval",[
-            approvalId : delegator.getNextSeqId("TeamFeasibilityApproval"),
-            feasibilityId : feasibilityId,
-            sender : userLogin.userLoginId,
-            approver : approver,
-            status : "PENDING",
-            createdDate : UtilDateTime.nowTimestamp()
-    ])
-
-    return "success"
-}
-

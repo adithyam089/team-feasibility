@@ -587,7 +587,6 @@ NOT FEASIBLE
 </div>
 
 <!-- ================= TRAINING ================= -->
-
 <div class="section-bar" onclick="toggleSection('trainingSection')">
 Training Details
 </div>
@@ -595,7 +594,6 @@ Training Details
 <div id="trainingSection">
 
 <table class="team-table">
-
 <thead>
 <tr>
 <th>S.No</th>
@@ -605,6 +603,7 @@ Training Details
 <th>Manual</th>
 <th>Completion Date</th>
 <th>Signature</th>
+<th>Action</th>
 </tr>
 </thead>
 
@@ -613,50 +612,29 @@ Training Details
 <#assign trainingData = trainingList![]>
 <#assign sno = 1>
 
-<#list trainingData as t>
-
-<tr>
-
-<td>${sno}</td>
-
-<td>
-<textarea name="trainingPurpose" rows="2" style="width:100%">${t.trainingPurpose!""}</textarea>
-</td>
-
-<td>
-<input type="date" name="trainingDate" value="${t.trainingDate?string('yyyy-MM-dd')!""}">
-</td>
-
-<td>
-<textarea name="trainee" rows="2" style="width:100%">${t.trainee!""}</textarea>
-</td>
-
-<td>
-<textarea name="trainingManual" rows="2" style="width:100%">${t.trainingManual!""}</textarea>
-</td>
-
-<td>
-<input type="date" name="completionDate" value="${t.completionDate?string('yyyy-MM-dd')!""}">
-</td>
-
-<td>
-<textarea name="signature" rows="2" style="width:100%">${t.signature!""}</textarea>
-</td>
-
-
-
-</tr>
-
-<#assign sno++>
-</#list>
+<#if trainingData?has_content>
+    <#list trainingData as t>
+    <tr>
+        <td>${sno}</td>
+        <td><textarea name="trainingPurpose" rows="2" style="width:100%">${t.trainingPurpose!""}</textarea></td>
+        <td><input type="date" name="trainingDate" value="${(t.trainingDate?string('yyyy-MM-dd'))!''}"></td>
+        <td><textarea name="trainee" rows="2" style="width:100%">${t.trainee!""}</textarea></td>
+        <td><textarea name="trainingManual" rows="2" style="width:100%">${t.trainingManual!""}</textarea></td>
+        <td><input type="date" name="completionDate" value="${(t.completionDate?string('yyyy-MM-dd'))!''}"></td>
+        <td><textarea name="signature" rows="2" style="width:100%">${t.signature!""}</textarea></td>
+        <td><button type="button" onclick="deleteRow(this,'trainingBody')">Delete</button></td>
+    </tr>
+    <#assign sno++>
+    </#list>
+</#if>
 
 </tbody>
-
 </table>
 
+<br>
+<button type="button" onclick="addTrainingRow()">+ Add Row</button>
 
 </div>
-
 <br>
 
 <!-- ================= CFT ================= -->
@@ -673,34 +651,51 @@ CFT MOM SIGN OFF
 <tr>
 <th>S.No</th>
 <th>CFT Sign Off</th>
+    <th style="width:30px;">Action</th> 
 </tr>
 </thead>
-
 <tbody id="cftBody">
 
 <#assign cftData = cftList![]>
 <#assign sno = 1>
 
-<#list cftData as c>
+<#if cftData?has_content>
+
+    <#list cftData as c>
+
+    <tr>
+
+        <td>${sno}</td>
+
+        <td>
+        <input type="text" name="cftSignOff" value="${c.signOff!''}" style="width:100%">
+        </td>
+
+    </tr>
+
+    <#assign sno++>
+
+    </#list>
+
+</#if>
+
+<!-- Always one empty row -->
 
 <tr>
 
 <td>${sno}</td>
 
 <td>
-<input type="text" name="cftSignOff" value="${c.signOff!""}">
+<input type="text" name="cftSignOff" style="width:100%">
 </td>
 
 </tr>
 
-<#assign sno++>
-</#list>
-
 </tbody>
-
 </table>
 
 </div>
+<button type="button" onclick="addCFTRow()">+ Add Row</button>
 
 <br>
 
@@ -770,7 +765,7 @@ No Revision Data Found
 <button type="button" onclick="submitFeasibilityUpdate()" class="submit-btn">
 Update
 </button>
-
+<button type="button" class="submit-btn" onclick="printFeasibilityA3()">Print</button>
 <a href="<@ofbizUrl>FindTeamFeasibility</@ofbizUrl>">
 <button class="submit-btn" type="button">
 Back
@@ -783,7 +778,6 @@ Back
 
 </div>
 <script>
-
 function submitFeasibilityUpdate() {
 
     console.log("=== submitFeasibilityUpdate START ===");
@@ -965,5 +959,144 @@ bar.innerHTML = "Not Feasible - Product cannot be produced with current specific
 }
 
 window.onload = updateConclusionBar;
+
+function deleteRow(btn){
+var row = btn.parentNode.parentNode;
+row.parentNode.removeChild(row);
+}
+
+
+// Add row dynamically
+function addTrainingRow(){
+    var tableBody = document.getElementById("trainingBody");
+    var rowCount = tableBody.rows.length + 1;
+    var row = tableBody.insertRow();
+    row.innerHTML =
+        '<td>'+rowCount+'</td>'+
+        '<td><textarea name="trainingPurpose" rows="2" style="width:100%"></textarea></td>'+
+        '<td><input type="date" name="trainingDate"></td>'+
+        '<td><textarea name="trainee" rows="2" style="width:100%"></textarea></td>'+
+        '<td><textarea name="trainingManual" rows="2" style="width:100%"></textarea></td>'+
+        '<td><input type="date" name="completionDate"></td>'+
+        '<td><textarea name="signature" rows="2" style="width:100%"></textarea></td>'+
+        '<td><button type="button" onclick="deleteRow(this,\'trainingBody\')">Delete</button></td>';
+}
+
+function addCFTRow(){
+    var tableBody = document.getElementById("cftBody");
+    var rowCount = tableBody.rows.length + 1;
+    var row = tableBody.insertRow();
+    row.innerHTML =
+        '<td>'+rowCount+'</td>'+
+        '<td><input type="text" name="cftSignOff" style="width:100%"></td>'+
+        '<td><button type="button" onclick="deleteRow(this,\'cftBody\')">Delete</button></td>';
+}
+
+function deleteRow(btn, tableId){
+    var row = btn.parentNode.parentNode;
+    var tableBody = document.getElementById(tableId);
+    tableBody.removeChild(row);
+
+    // Recalculate S.No
+    var rows = tableBody.rows;
+    for(var i=0;i<rows.length;i++){
+        rows[i].cells[0].innerHTML = i + 1;
+    }
+}
+
+function deleteRow(btn, tableBodyId){
+    var row = btn.parentNode.parentNode;
+    var tableBody = document.getElementById(tableBodyId);
+    tableBody.removeChild(row);
+
+    // Update S.No
+    var rows = tableBody.rows;
+    for(var i=0; i<rows.length; i++){
+        rows[i].cells[0].innerHTML = i + 1;
+    }
+}
+
+function printFeasibilityA3() {
+    // Get the main container
+    const container = document.querySelector(".team-container");
+    if (!container) {
+        alert("Feasibility form not found!");
+        return;
+    }
+
+    // Clone the container to avoid modifying the page
+    const clone = container.cloneNode(true);
+
+    // Remove all buttons (delete, add, submit, print)
+    clone.querySelectorAll("button").forEach(btn => btn.remove());
+
+    // Expand all sections
+    clone.querySelectorAll(".section-bar").forEach(bar => {
+        const match = bar.getAttribute('onclick')?.match(/toggleSection\('(.+?)'\)/);
+        if (match) {
+            const section = clone.querySelector('#' + match[1]);
+            if (section) section.style.display = 'block';
+        }
+    });
+
+    // Convert all selects to plain text
+    clone.querySelectorAll("select").forEach(sel => {
+        const text = sel.options[sel.selectedIndex]?.text || "";
+        const span = document.createElement("span");
+        span.textContent = text;
+        sel.parentNode.replaceChild(span, sel);
+    });
+
+    // Convert all input and textarea to plain text
+    clone.querySelectorAll("input, textarea").forEach(el => {
+        if(el.type === "hidden") return;
+        const span = document.createElement("span");
+        span.textContent = el.value;
+        el.parentNode.replaceChild(span, el);
+    });
+
+    // Open a new print window
+    const printWindow = window.open("", "_blank", "width=1600,height=900");
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Team Feasibility</title>
+            <style>
+                @page { size: A3 landscape; margin: 12mm; }
+                body { font-family: Arial; font-size: 13px; line-height: 1.4; }
+                .team-title { font-size:22px; font-weight:600; color:#1f3c88; margin-bottom:20px; text-align:center; }
+                
+                /* Hide non-needed elements */
+                .section-bar, .submit-btn { display:none; }
+
+                /* Table styling */
+                table { width:100%; border-collapse:collapse; margin-bottom:15px; table-layout:fixed; }
+                th, td { border:1px solid #000; padding:6px 8px; vertical-align:top; word-wrap:break-word; }
+                th { background:#174483; color:#fff; text-align:left; }
+                td:first-child { text-align:center; width:50px; }
+                tr { page-break-inside: avoid; }
+
+                textarea, input { width:100%; border:none; font-size:13px; }
+                
+                /* Conclusion Box */
+                .feasible { background:#d4edda; color:#155724; border:1px solid #28a745; padding:4px; display:inline-block; }
+                .conditional { background:#fff3cd; color:#856404; border:1px solid #ffc107; padding:4px; display:inline-block; }
+                .notfeasible { background:#f8d7da; color:#721c24; border:1px solid #dc3545; padding:4px; display:inline-block; }
+            </style>
+        </head>
+        <body>
+            ${clone.innerHTML}
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    printWindow.focus();
+
+    // Delay to ensure content renders before print
+    setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+    }, 500);
+}
 
 </script>
