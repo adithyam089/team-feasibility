@@ -27,6 +27,28 @@ under the License.
         </div>
         <div class="h3">${uiLabelMap.OrderOrderItems}</div>
     </div>
+    <#assign itemTotalWithGST = 0>
+
+<#list orderItems! as orderItem>
+
+    <#assign itemAdjustments = localOrderReadHelper.getOrderItemAdjustments(orderItem)>
+
+    <#list itemAdjustments as orderItemAdjustment>
+
+        <#if orderItemAdjustment.orderAdjustmentTypeId == "SGST"
+            || orderItemAdjustment.orderAdjustmentTypeId == "CGST"
+            || orderItemAdjustment.orderAdjustmentTypeId == "IGST">
+
+            <#assign taxAmount =
+                localOrderReadHelper.getOrderItemAdjustmentTotal(orderItem, orderItemAdjustment)>
+
+            <#assign itemTotalWithGST = itemTotalWithGST + taxAmount>
+
+        </#if>
+
+    </#list>
+
+</#list>
     <div class="screenlet-body">
         <table width="100%" border="0" cellpadding="0">
           <tr valign="bottom">
@@ -89,7 +111,7 @@ under the License.
             <#-- now show adjustment details per line item -->
             <#assign itemAdjustments = localOrderReadHelper.getOrderItemAdjustments(orderItem)>
             <#list itemAdjustments as orderItemAdjustment>
-            
+
               <tr>
               <#if orderItemAdjustment.orderAdjustmentTypeId == "SGST" || orderItemAdjustment.orderAdjustmentTypeId == "CGST" ||orderItemAdjustment.orderAdjustmentTypeId == "IGST">
 
@@ -105,6 +127,8 @@ under the License.
                 <td align="right">
                   <div style="font-size: xx-small;">
                     <#if orderItemAdjustment.amountAlreadyIncluded?has_content>
+                   
+
                       <@ofbizCurrency amount=orderItemAdjustment.amountAlreadyIncluded isoCode=currencyUomId/>
                     <#else>
                       <@ofbizCurrency amount=localOrderReadHelper.getOrderItemAdjustmentTotal(orderItem, orderItemAdjustment) isoCode=currencyUomId/>
@@ -147,7 +171,7 @@ under the License.
 
           <tr><td colspan="8"><hr /></td></tr>
           <tr>
-            <td align="right" colspan="4"><div><b>${uiLabelMap.OrderSubTotal}</b></div></td>
+            <td align="right" colspan="4"><div><b>${uiLabelMap.OrderSubTotal} </b></div></td>
             <td align="right" nowrap="nowrap"><div>&nbsp;<#if orderSubTotal??><@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/></#if></div></td>
           </tr>
           <#--  <#list headerAdjustmentsToShow! as orderHeaderAdjustment>
@@ -164,12 +188,17 @@ under the License.
             <td align="right" colspan="4"><div><b>GST</b></div></td>
             <td align="right" nowrap="nowrap"><div><#if orderTaxTotal??><@ofbizCurrency amount=orderTaxTotal isoCode=currencyUomId/></#if></div></td>
           </tr>  -->
-
+        <tr>
+            <td align="right" colspan="4"><div><b>Total Tax</b></div></td>
+            <td align="right" nowrap="nowrap">
+              <div><#if itemTotalWithGST??><@ofbizCurrency amount=itemTotalWithGST isoCode=currencyUomId/></#if></div>
+            </td>
+          </tr>
           <tr><td colspan=2></td><td colspan="8"><hr /></td></tr>
           <tr>
             <td align="right" colspan="4"><div><b>${uiLabelMap.OrderGrandTotal}</b></div></td>
             <td align="right" nowrap="nowrap">
-              <div><#if orderGrandTotal??><@ofbizCurrency amount=orderGrandTotal isoCode=currencyUomId/></#if></div>
+              <div><#if orderGrandTotal??><@ofbizCurrency amount=orderGrandTotal+itemTotalWithGST isoCode=currencyUomId/></#if></div>
             </td>
           </tr>
         </table>
