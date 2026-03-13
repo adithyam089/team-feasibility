@@ -17,6 +17,47 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
+<#assign taxGroup = {}>
+<#assign cgstMap = {}>
+<#assign sgstMap = {}>
+<#assign igstMap = {}>
+
+<#list orderAdjustments as adj>
+
+    <#assign percent = adj.sourcePercentage!0>
+    <#assign key = percent?string>
+
+    <#if adj.orderAdjustmentTypeId == "CGST">
+
+        <#if cgstMap[key]?has_content>
+            <#assign cgstMap = cgstMap + {key : cgstMap[key] + adj.amount}>
+        <#else>
+            <#assign cgstMap = cgstMap + {key : adj.amount}>
+        </#if>
+
+    </#if>
+
+    <#if adj.orderAdjustmentTypeId == "SGST">
+
+        <#if sgstMap[key]?has_content>
+            <#assign sgstMap = sgstMap + {key : sgstMap[key] + adj.amount}>
+        <#else>
+            <#assign sgstMap = sgstMap + {key : adj.amount}>
+        </#if>
+
+    </#if>
+
+    <#if adj.orderAdjustmentTypeId == "IGST">
+
+        <#if igstMap[key]?has_content>
+            <#assign igstMap = igstMap + {key : igstMap[key] + adj.amount}>
+        <#else>
+            <#assign igstMap = igstMap + {key : adj.amount}>
+        </#if>
+
+    </#if>
+
+</#list>
     <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
     <!-- Item table: S.NO | Make Part/Drawing No | Item Description | HSN | Tax | UOM | Qty | Delivery Date | Unit Rate | Value -->
     <fo:block>
@@ -179,14 +220,15 @@ under the License.
                     <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderProduct}</fo:block>
                     </fo:table-cell>
-                    <fo:table-cell padding="5pt" >
-                        <fo:block></fo:block>
-                    </fo:table-cell>
+                    
                     <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderQuantity}</fo:block>
                     </fo:table-cell>
                     <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderUnitList}</fo:block>
+                    </fo:table-cell>
+                    <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-weight="bold">
+                        <fo:block >GST</fo:block>
                     </fo:table-cell>
                     <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderSubTotal}</fo:block>
@@ -201,7 +243,7 @@ under the License.
                     <#assign itemAdjustment = Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false)>
                     <#assign internalImageUrl = Static["org.apache.ofbiz.product.imagemanagement.ImageManagementHelper"].getInternalImageUrl(request, productId!)!>
                     <fo:table-row border="0.5pt solid black">
-                        <fo:table-cell padding="5pt" border="0.5pt solid black" number-columns-spanned="2">
+                        <fo:table-cell padding="5pt" border="0.5pt solid black">
                             <fo:block>
                                 <#if orderItem.supplierProductId?has_content>
                                     ${orderItem.supplierProductId} - ${orderItem.itemDescription!}
@@ -219,6 +261,28 @@ under the License.
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
                             <fo:block><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block>
+                        </fo:table-cell>
+                        <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
+                            <fo:block>
+
+                            <#list orderAdjustments as adj>
+                                <#if adj.orderItemSeqId == orderItem.orderItemSeqId 
+                                    && (adj.orderAdjustmentTypeId == "CGST" 
+                                    || adj.orderAdjustmentTypeId == "SGST" 
+                                    || adj.orderAdjustmentTypeId == "IGST")>
+
+                                    <#assign percent = adj.sourcePercentage!0>
+
+                                    <fo:block>
+                                        GST ${percent}% (
+                                        <@ofbizCurrency amount=adj.amount isoCode=currencyUomId/>
+                                        )
+                                    </fo:block>
+
+                                </#if>
+                            </#list>
+
+                            </fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
                             <fo:block font-family="NotoSans">
@@ -241,27 +305,7 @@ under the License.
                         </fo:table-row>
                     </#if>  -->
                 </#list>
-                <#list orderHeaderAdjustments as orderHeaderAdjustment>
-                    <#assign adjustmentType = orderHeaderAdjustment.getRelatedOne("OrderAdjustmentType", false)>
-                    <#assign adjustmentAmount = Static["org.apache.ofbiz.order.order.OrderReadHelper"].calcOrderAdjustment(orderHeaderAdjustment, orderSubTotal)>
-                    <#if adjustmentAmount != 0>
-                        <fo:table-row >
-                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                            <fo:table-cell number-columns-spanned="2" padding="5pt">
-                                <fo:block font-weight="bold">
-                                    ${adjustmentType.get("description",locale)} :
-                                    <#if orderHeaderAdjustment.get("description")?has_content>
-                                        (${orderHeaderAdjustment.get("description")!})
-                                    </#if>
-                                </fo:block>
-                            </fo:table-cell>
-                            <fo:table-cell padding="5pt" text-align="right">
-                                <fo:block font-family="NotoSans"><@ofbizCurrency amount=adjustmentAmount isoCode=currencyUomId/></fo:block>
-                            </fo:table-cell>
-                        </fo:table-row>
-                    </#if>
-                </#list>
+               
                 <#-- summary of order amounts -->
                 <fo:table-row >
                     <fo:table-cell padding="5pt" ><fo:block></fo:block></fo:table-cell>
@@ -273,18 +317,7 @@ under the License.
                         <fo:block font-family="NotoSans"><@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/></fo:block>
                     </fo:table-cell>
                 </fo:table-row>
-                <#if otherAdjAmount != 0>
-                    <fo:table-row>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell number-columns-spanned="2" padding="5pt">
-                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalOtherOrderAdjustments}</fo:block>
-                        </fo:table-cell>
-                        <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"> <@ofbizCurrency amount=otherAdjAmount isoCode=currencyUomId/></fo:block>
-                        </fo:table-cell>
-                    </fo:table-row>
-                </#if>
+                
                 <#if shippingAmount != 0>
                     <fo:table-row>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
@@ -297,6 +330,55 @@ under the License.
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
+                <#list igstMap?keys as p>
+
+                <fo:table-row>
+                <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                    <fo:table-cell number-columns-spanned="2" padding="5pt">
+                        <fo:block font-weight="bold">IGST @ ${p}%</fo:block>
+                    </fo:table-cell>
+
+                    <fo:table-cell padding="5pt" text-align="right">
+                        <fo:block>
+                            <@ofbizCurrency amount=igstMap[p] isoCode=currencyUomId/>
+                        </fo:block>
+                    </fo:table-cell>
+
+                </fo:table-row>
+
+                </#list>
+                <#list cgstMap?keys as p>
+
+                    <fo:table-row>
+                    <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                        <fo:table-cell number-columns-spanned="2" padding="5pt">
+                            <fo:block font-weight="bold">CGST @ ${p}%</fo:block>
+                        </fo:table-cell>
+
+                        <fo:table-cell padding="5pt" text-align="right">
+                            <fo:block>
+                                <@ofbizCurrency amount=cgstMap[p] isoCode=currencyUomId/>
+                            </fo:block>
+                        </fo:table-cell>
+                    </fo:table-row>
+
+                    <fo:table-row>
+                    <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                        <fo:table-cell number-columns-spanned="2" padding="5pt">
+                            <fo:block font-weight="bold">SGST @ ${p}%</fo:block>
+                        </fo:table-cell>
+
+                        <fo:table-cell text-align="right">
+                            <fo:block>
+                                <@ofbizCurrency amount=sgstMap[p] isoCode=currencyUomId/>
+                            </fo:block>
+                        </fo:table-cell>
+                    </fo:table-row>
+
+                    </#list>
                 <#if taxAmount != 0>
                     <fo:table-row>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
@@ -325,4 +407,5 @@ under the License.
         </fo:table>
     </#if>
     </#if>
+    
 </#escape>
