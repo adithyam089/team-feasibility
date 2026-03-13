@@ -97,7 +97,7 @@ under the License.
         <field position="1" name="productName" title="${uiLabelMap.ProductProductName}"><text size="30" maxlength="255"/></field>
         <field position="2" name="partDescription" title="Part Description"><text size="30" maxlength="255"/></field>
         <field position="1" name="comments" title="${uiLabelMap.CommonComments}"><text size="30" maxlength="250"/></field>
-        <field position="2" name="hsnCode" title="HSN Code"><text size="30" maxlength="250"/></field>
+        <field position="2" name="hsnCode" title="HSN/SAC Code"><text size="30" maxlength="250"/></field>
         <!-- <field position="1" name="introductionDate" title="${uiLabelMap.CommonIntroductionDate}" red-when="after-now"><date-time/></field>
         <field position="2" name="releaseDate" title="${uiLabelMap.CommonReleaseDate}" red-when="after-now"><date-time/></field>
         <field position="1" name="salesDiscontinuationDate" title="${uiLabelMap.ProductSalesThruDate}" red-when="before-now"><date-time/></field>
