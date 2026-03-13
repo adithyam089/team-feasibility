@@ -97,6 +97,7 @@ under the License.
         <field position="1" name="productName" title="${uiLabelMap.ProductProductName}"><text size="30" maxlength="255"/></field>
         <field position="2" name="partDescription" title="Part Description"><text size="30" maxlength="255"/></field>
         <field position="1" name="comments" title="${uiLabelMap.CommonComments}"><text size="30" maxlength="250"/></field>
+        <field position="2" name="hsnCode" title="HSN/SAC Code"><text size="30" maxlength="250"/></field>
         <!-- <field position="1" name="introductionDate" title="${uiLabelMap.CommonIntroductionDate}" red-when="after-now"><date-time/></field>
         <field position="2" name="releaseDate" title="${uiLabelMap.CommonReleaseDate}" red-when="after-now"><date-time/></field>
         <field position="1" name="salesDiscontinuationDate" title="${uiLabelMap.ProductSalesThruDate}" red-when="before-now"><date-time/></field>
@@ -200,9 +201,9 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>-->
-        <field position="1" name="quantityIncluded" title=" " widget-style="merge-field"><text size="10" maxlength="20"/></field>
+        <!-- <field position="1" name="quantityIncluded" title=" " widget-style="merge-field"><text size="10" maxlength="20"/></field> -->
         <!-- <field position="2" name="quantityUomId" title="${uiLabelMap.ProductQuantityUomId}"></field> -->
-        <field position="2" name="quantityUomId" title=" " widget-style="merge-field">
+        <!-- <field position="2" name="quantityUomId" title=" " widget-style="merge-field">
             <drop-down allow-empty="true">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
                     <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
@@ -211,8 +212,65 @@ under the License.
             </drop-down>
         </field>        
         <field position="3" name="shippingWeight" title="Unit Of measure" widget-style="merge-field"><display/></field> 
-        
-
+         -->
+<!-- <field position="1" title="${uiLabelMap.ProductProductHeight}" name="productHeight"><text size="10" maxlength="20"/></field>
+        <field position="2" name="heightUomId" title="${uiLabelMap.ProductHeightUomId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Uom" key-field-name="uomId" description="${description} [${abbreviation}]">
+                    <entity-constraint name="uomTypeId" value="LENGTH_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="3" title="${uiLabelMap.ProductShippingHeight}" name="shippingHeight"><text size="10" maxlength="20"/></field>
+        <field position="1" title="${uiLabelMap.ProductProductWidth}" name="productWidth"><text size="10" maxlength="20"/></field>
+        <field position="2" name="widthUomId" title="${uiLabelMap.ProductWidthUomId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Uom" key-field-name="uomId" description="${description} [${abbreviation}]">
+                    <entity-constraint name="uomTypeId" value="LENGTH_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="3" title="${uiLabelMap.ProductShippingWidth}" name="shippingWidth"><text size="10" maxlength="20"/></field>
+        <field position="1" title="${uiLabelMap.ProductProductDepth}" name="productDepth"><text size="10" maxlength="20"/></field>
+        <field position="2" name="depthUomId" title="${uiLabelMap.ProductDepthUomId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Uom" key-field-name="uomId" description="${description} [${abbreviation}]">
+                    <entity-constraint name="uomTypeId" value="LENGTH_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="3" title="${uiLabelMap.ProductShippingDepth}" name="shippingDepth"><text size="10" maxlength="20"/></field>
+        <field position="1" title="${uiLabelMap.ProductProductDiameter}" name="productDiameter"><text size="10" maxlength="20"/></field>
+        <field position="2" name="diameterUomId" title="${uiLabelMap.ProductDiameterUomId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Uom" key-field-name="uomId" description="${description} [${abbreviation}]">
+                    <entity-constraint name="uomTypeId" value="LENGTH_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="1" name="productWeight" title="${uiLabelMap.ProductProductWeight}"><text size="10" maxlength="20"/></field>
+        <field position="2" name="weightUomId" title="${uiLabelMap.ProductWeightUomId}">
+            <drop-down allow-empty="true">
+                <entity-options entity-name="Uom" key-field-name="uomId" description="${description} [${abbreviation}]">
+                    <entity-constraint name="uomTypeId" value="WEIGHT_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
+        <field position="3" name="shippingWeight" title="${uiLabelMap.ProductShippingWeight}"><text size="10" maxlength="20"/></field> -->
+        <field position="1" name="quantityIncluded" title="Dimensional Specification"><text size="40" maxlength="200"/></field>
+        <field position="1" name="quantityUomId" title="Unit Of Measure">
+            <drop-down allow-empty="true">
+                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
+                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
+                    <entity-order-by field-name="description"/>
+                </entity-options>
+            </drop-down>
+        </field>
         <!-- <field position="1" name="piecesIncluded" title="${uiLabelMap.ProductPiecesIncluded}"><text size="10" maxlength="20"/></field>
         <field position="2" name="inShippingBox" title="${uiLabelMap.ProductShippingBox}">
             <drop-down><option key="N" description="${uiLabelMap.CommonN}"/><option key="Y" description="${uiLabelMap.CommonY}"/></drop-down>
@@ -264,6 +322,7 @@ under the License.
                 <sort-field name="productName"/>
                 <sort-field name="partDescription"/>
                 <sort-field name="comments"/>
+                <sort-field name="hsnCode"/>
             </field-group>
             <!-- <field-group title="${uiLabelMap.ProductVirtualFieldGroup}" collapsible="true" initially-collapsed="true">
                 <sort-field name="isVirtual"/>
@@ -289,7 +348,7 @@ under the License.
                 <sort-field name="amountUomTypeId"/>
             </field-group> -->
             <!-- <field-group title="${uiLabelMap.CommonMeasures}" collapsible="true" initially-collapsed="true"> -->
-            <field-group title="Dimensional Specifications" collapsible="true" style="dimensional-specs">
+            <field-group title="${uiLabelMap.CommonMeasures}" collapsible="true" initially-collapsed="true">
                 <!-- <sort-field name="productHeight"/>
                 <sort-field name="heightUomId"/>
                 <sort-field name="shippingHeight"/>
@@ -303,13 +362,11 @@ under the License.
                 <sort-field name="diameterUomId"/>
                 <sort-field name="productWeight"/>
                 <sort-field name="weightUomId"/>
-                
-                <sort-field name="quantityIncluded"/>
-                <sort-field name="quantityUomId"/>-->
-                
-                <sort-field name="quantityIncluded"/> 
-                <sort-field name="quantityUomId"/>
                 <sort-field name="shippingWeight"/>
+                <sort-field name="quantityIncluded"/>
+                <sort-field name="quantityUomId"/> -->
+                <sort-field name="quantityIncluded"/>
+                <sort-field name="quantityUomId"/>
             </field-group>
             <field-group title="${uiLabelMap.CommonInventory}" collapsible="true" >
                 <sort-field name="salesDiscWhenNotAvail"/>
