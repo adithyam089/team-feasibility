@@ -2826,6 +2826,7 @@ under the License.
       <field name="largeImageUrl" type="url"></field>
       <field name="detailImageUrl" type="url"></field>
       <field name="originalImageUrl" type="url"></field>
+      <field name="hsnCode" type="long-varchar"></field>
       <field name="detailScreen" type="long-varchar"></field>
       <field name="inventoryMessage" type="description"></field>
       <field name="inventoryItemTypeId" type="id"></field>
