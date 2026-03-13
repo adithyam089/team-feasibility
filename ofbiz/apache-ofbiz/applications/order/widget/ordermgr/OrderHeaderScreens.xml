@@ -137,4 +137,116 @@ under the License.
             </widgets>
         </section>
     </screen>
+
+    
+    <screen name="teamFeasibility">
+    <section>
+        <actions>
+            
+        </actions>
+
+        <widgets>
+                <decorator-screen name="CommonOrderHeaderDecorator">
+                    <decorator-section name="body">
+                        <screenlet title="">
+                            <platform-specific>
+                    <html>
+                        <html-template
+                           location="component://order/template/order/teamFeasibility.ftl"/>
+                    </html>
+                </platform-specific>
+                        </screenlet>
+                    </decorator-section>
+                </decorator-screen>
+                
+            </widgets>
+    </section>
+</screen>
+<screen name="FindTeamFeasibility">
+    <section>
+        <widgets>
+
+            <decorator-screen name="CommonOrderHeaderDecorator">
+
+                <decorator-section name="body">
+
+                    <decorator-screen name="FindScreenDecorator"
+                        location="component://common/widget/CommonScreens.xml">
+
+                        <!-- SEARCH -->
+                        <decorator-section name="search-options">
+<container style="button-bar">
+        <link target="teamFeasibility" text="Create Feasibility" style="buttontext"/>
+    </container>
+
+                            <include-form name="FindTeamFeasibilityForm"
+                               location="component://order/widget/ordermgr/OrderForms.xml"/>
+
+                        </decorator-section>
+
+                        <!-- RESULTS -->
+                        <decorator-section name="search-results">
+
+                            <include-grid name="ListTeamFeasibility"
+                                location="component://order/widget/ordermgr/OrderForms.xml"/>
+
+                        </decorator-section>
+
+                    </decorator-screen>
+
+                </decorator-section>
+
+            </decorator-screen>
+
+        </widgets>
+    </section>
+</screen>
+<screen name="ViewTeamFeasibilityScreen">
+    <section>
+        <actions>
+
+            <!-- Get ID -->
+            <set field="feasibilityId" from-field="parameters.feasibilityId"/>
+
+            <!-- Call service -->
+            <service service-name="getTeamFeasibilityDetail"
+                     result-map="resultMap">
+
+                <field-map field-name="feasibilityId"
+                           from-field="parameters.feasibilityId"/>
+
+            </service>
+
+            <!-- Set values for FTL -->
+
+            <set field="header"
+                 from-field="resultMap.header"/>
+
+            <set field="dataList"
+                 from-field="resultMap.dataList"/>
+                   <set field="trainingList" from-field="resultMap.trainingList"/>
+    <set field="cftList" from-field="resultMap.cftList"/>
+    <set field="revisionList" from-field="resultMap.revisionList"/>
+
+        </actions>
+
+        <widgets>
+          
+            <decorator-screen name="CommonOrderHeaderDecorator">
+
+                <decorator-section name="body">
+
+                    <platform-specific>
+                        <html>
+                            <html-template
+                                location="component://order/template/order/teamFeasibilityView.ftl"/>
+                        </html>
+                    </platform-specific>
+
+                </decorator-section>
+
+            </decorator-screen>
+        </widgets>
+    </section>
+</screen>
 </screens>

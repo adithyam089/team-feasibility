@@ -1792,4 +1792,204 @@ under the License.
          auth="true">
     <attribute name="genId" type="String" mode="IN" optional="false"/>
 </service>
+
+<service name="createTeamFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="createTeamFeasibility"
+         auth="true">
+
+    <description>Create Team Feasibility</description>
+
+    <!-- HEADER FIELDS -->
+    <attribute name="documentNo" type="String" mode="IN"/>
+    <attribute name="date" type="String" mode="IN"/>
+    <attribute name="customer" type="String" mode="IN"/>
+    <attribute name="partNo" type="String" mode="IN"/>
+    <attribute name="partName" type="String" mode="IN"/>
+    <attribute name="revNo" type="String" mode="IN"/>
+    <attribute name="conclusion" type="String" mode="IN"/>
+    <attribute name="targetDate" type="String" mode="IN"/>
+    <attribute name="responsibility" type="String" mode="IN"/>
+
+    <!-- APPROVAL -->
+    <attribute name="preparedBy" type="String" mode="IN" optional="true"/>
+    <attribute name="reviewedBy" type="String" mode="IN" optional="true"/>
+    <attribute name="approvedBy" type="String" mode="IN" optional="true"/>
+
+    <!-- MAIN QUESTIONS -->
+    <attribute name="q1" type="String" mode="IN" optional="true"/>
+    <attribute name="c1" type="String" mode="IN" optional="true"/>
+    <attribute name="q2" type="String" mode="IN" optional="true"/>
+    <attribute name="c2" type="String" mode="IN" optional="true"/>
+    <attribute name="q3" type="String" mode="IN" optional="true"/>
+    <attribute name="c3" type="String" mode="IN" optional="true"/>
+    <attribute name="q4" type="String" mode="IN" optional="true"/>
+    <attribute name="c4" type="String" mode="IN" optional="true"/>
+    <attribute name="q5" type="String" mode="IN" optional="true"/>
+    <attribute name="c5" type="String" mode="IN" optional="true"/>
+    <attribute name="q6" type="String" mode="IN" optional="true"/>
+    <attribute name="c6" type="String" mode="IN" optional="true"/>
+    <attribute name="q7" type="String" mode="IN" optional="true"/>
+    <attribute name="c7" type="String" mode="IN" optional="true"/>
+    <attribute name="q8" type="String" mode="IN" optional="true"/>
+    <attribute name="c8" type="String" mode="IN" optional="true"/>
+    <attribute name="q9" type="String" mode="IN" optional="true"/>
+    <attribute name="c9" type="String" mode="IN" optional="true"/>
+    <attribute name="q10" type="String" mode="IN" optional="true"/>
+    <attribute name="c10" type="String" mode="IN" optional="true"/>
+
+    <!-- SUB QUESTIONS -->
+    <attribute name="q6aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6a" type="String" mode="IN" optional="true"/>
+    <attribute name="q6bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6b" type="String" mode="IN" optional="true"/>
+    <attribute name="q6cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6c" type="String" mode="IN" optional="true"/>
+    <attribute name="q9aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9a" type="String" mode="IN" optional="true"/>
+    <attribute name="q9bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9b" type="String" mode="IN" optional="true"/>
+    <attribute name="q9cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9c" type="String" mode="IN" optional="true"/>
+    <attribute name="q10aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10a" type="String" mode="IN" optional="true"/>
+    <attribute name="q10bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10b" type="String" mode="IN" optional="true"/>
+    <attribute name="q10cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10c" type="String" mode="IN" optional="true"/>
+    <attribute name="q10dAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10d" type="String" mode="IN" optional="true"/>
+
+    <!-- TRAINING SECTION -->
+    <attribute name="trainingPurpose" type="List" mode="IN" optional="true"/>
+    <attribute name="trainingDate" type="List" mode="IN" optional="true"/>
+    <attribute name="trainee" type="List" mode="IN" optional="true"/>
+    <attribute name="trainingManual" type="List" mode="IN" optional="true"/>
+    <attribute name="completionDate" type="List" mode="IN" optional="true"/>
+    <attribute name="signature" type="List" mode="IN" optional="true"/>
+
+    <!-- CFT SIGN OFF -->
+    <attribute name="cftSignOff" type="List" mode="IN" optional="true"/>
+
+    <!-- REVISION -->
+    <attribute name="revDate" type="List" mode="IN" optional="true"/>
+    <attribute name="revReason" type="List" mode="IN" optional="true"/>
+
+    <!-- OUTPUT -->
+    <attribute name="feasibilityId" type="String" mode="OUT"/>
+
+</service>
+<service name="getTeamFeasibilityDetail"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="getTeamFeasibilityDetail"
+         auth="true">
+
+    <description>Get Team Feasibility Details</description>
+
+    <!-- INPUT -->
+    <attribute name="feasibilityId" type="String" mode="IN"/>
+
+    <!-- OUTPUT -->
+    <attribute name="header" type="GenericValue" mode="OUT"/>
+    <attribute name="dataList" type="List" mode="OUT"/>
+
+    <!-- ADD THESE -->
+    <attribute name="trainingList" type="List" mode="OUT"/>
+    <attribute name="cftList" type="List" mode="OUT"/>
+    <attribute name="revisionList" type="List" mode="OUT"/>
+
+</service>
+
+<service name="updateTeamFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="updateTeamFeasibility"
+         auth="true">
+
+    <description>Update Team Feasibility</description>
+
+    <!-- Primary Key -->
+    <attribute name="feasibilityId" type="String" mode="IN" optional="false"/>
+
+    <!-- HEADER FIELDS -->
+    <attribute name="documentNo" type="String" mode="IN" optional="true"/>
+    <attribute name="date" type="String" mode="IN" optional="true"/>
+    <attribute name="customer" type="String" mode="IN" optional="true"/>
+    <attribute name="partNo" type="String" mode="IN" optional="true"/>
+    <attribute name="partName" type="String" mode="IN" optional="true"/>
+    <attribute name="revNo" type="String" mode="IN" optional="true"/>
+    <attribute name="conclusion" type="String" mode="IN" optional="true"/>
+    <attribute name="targetDate" type="String" mode="IN" optional="true"/>
+    <attribute name="responsibility" type="String" mode="IN" optional="true"/>
+
+    <!-- APPROVAL -->
+    <attribute name="preparedBy" type="String" mode="IN" optional="true"/>
+    <attribute name="reviewedBy" type="String" mode="IN" optional="true"/>
+    <attribute name="approvedBy" type="String" mode="IN" optional="true"/>
+
+    <!-- MAIN QUESTIONS -->
+    <attribute name="q1" type="String" mode="IN" optional="true"/>
+    <attribute name="c1" type="String" mode="IN" optional="true"/>
+    <attribute name="q2" type="String" mode="IN" optional="true"/>
+    <attribute name="c2" type="String" mode="IN" optional="true"/>
+    <attribute name="q3" type="String" mode="IN" optional="true"/>
+    <attribute name="c3" type="String" mode="IN" optional="true"/>
+    <attribute name="q4" type="String" mode="IN" optional="true"/>
+    <attribute name="c4" type="String" mode="IN" optional="true"/>
+    <attribute name="q5" type="String" mode="IN" optional="true"/>
+    <attribute name="c5" type="String" mode="IN" optional="true"/>
+    <attribute name="q6" type="String" mode="IN" optional="true"/>
+    <attribute name="c6" type="String" mode="IN" optional="true"/>
+    <attribute name="q7" type="String" mode="IN" optional="true"/>
+    <attribute name="c7" type="String" mode="IN" optional="true"/>
+    <attribute name="q8" type="String" mode="IN" optional="true"/>
+    <attribute name="c8" type="String" mode="IN" optional="true"/>
+    <attribute name="q9" type="String" mode="IN" optional="true"/>
+    <attribute name="c9" type="String" mode="IN" optional="true"/>
+    <attribute name="q10" type="String" mode="IN" optional="true"/>
+    <attribute name="c10" type="String" mode="IN" optional="true"/>
+
+    <!-- SUB QUESTIONS -->
+    <attribute name="q6aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6a" type="String" mode="IN" optional="true"/>
+    <attribute name="q6bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6b" type="String" mode="IN" optional="true"/>
+    <attribute name="q6cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q6c" type="String" mode="IN" optional="true"/>
+
+    <attribute name="q9aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9a" type="String" mode="IN" optional="true"/>
+    <attribute name="q9bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9b" type="String" mode="IN" optional="true"/>
+    <attribute name="q9cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q9c" type="String" mode="IN" optional="true"/>
+
+    <attribute name="q10aAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10a" type="String" mode="IN" optional="true"/>
+    <attribute name="q10bAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10b" type="String" mode="IN" optional="true"/>
+    <attribute name="q10cAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10c" type="String" mode="IN" optional="true"/>
+    <attribute name="q10dAns" type="String" mode="IN" optional="true"/>
+    <attribute name="q10d" type="String" mode="IN" optional="true"/>
+
+    <!-- TRAINING SECTION -->
+    <attribute name="trainingPurpose" type="List" mode="IN" optional="true"/>
+    <attribute name="trainingDate" type="List" mode="IN" optional="true"/>
+    <attribute name="trainee" type="List" mode="IN" optional="true"/>
+    <attribute name="trainingManual" type="List" mode="IN" optional="true"/>
+    <attribute name="completionDate" type="List" mode="IN" optional="true"/>
+    <attribute name="signature" type="List" mode="IN" optional="true"/>
+
+    <!-- CFT SIGN OFF -->
+    <attribute name="cftSignOff" type="List" mode="IN" optional="true"/>
+
+    <!-- REVISION -->
+    <attribute name="revNo" type="List" mode="IN" optional="true"/>
+    <attribute name="revDate" type="List" mode="IN" optional="true"/>
+    <attribute name="revReason" type="List" mode="IN" optional="true"/>
+
+</service>
 </services>
