@@ -525,7 +525,7 @@ under the License.
             <drop-down allow-empty="false">
                 <option key="${defaultWeightUom.uomId}" description="${defaultWeightUom.description}"/>
                 <entity-options entity-name="Uom" key-field-name="uomId">
-                    <entity-constraint name="uomTypeId" operator="equals" value="WEIGHT_MEASURE"/>
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
                 </entity-options>
             </drop-down>
         </field>
