@@ -3510,4 +3510,109 @@ under the License.
     <field name="seriesComment" type="long-varchar" />
     <prim-key field="genId" />
   </entity>
+
+  
+  <entity entity-name="TeamFeasibilityHeader"
+        package-name="org.apache.ofbiz.order.order"
+        title="Team Feasibility Header">
+
+    <field name="feasibilityId" type="id"/>
+    <field name="documentNo" type="name"/>
+    <field name="date" type="date"/>
+    <field name="customer" type="name"/>
+    <field name="partNo" type="id"/>
+    <field name="partName" type="name"/>
+    <field name="revNo" type="description"/>
+    <field name="conclusion" type="description"/>
+    <field name="targetDate" type="date"/>
+    <field name="responsibility" type="name"/>
+
+    <!-- APPROVAL FIELDS -->
+    <field name="preparedBy" type="name"/>
+    <field name="reviewedBy" type="name"/>
+    <field name="approvedBy" type="name"/>
+
+    <prim-key field="feasibilityId"/>
+
+</entity>
+    <entity entity-name="TeamFeasibilityData"
+            package-name="org.apache.ofbiz.order.order"
+            title="Team Feasibility Data">
+
+        <field name="feasibilityDataId" type="id"/>
+        <field name="feasibilityId" type="id"/>
+
+        <!-- Main Question Fields -->
+        <field name="questionNo" type="integer"/>
+        <field name="consideration" type="very-long"/>
+        <field name="answer" type="indicator"/>
+
+        <!-- Sub Question Fields -->
+        <field name="subQuestionCode" type="id"/>
+        <field name="subConsideration" type="very-long"/>
+        <field name="subAnswer" type="indicator"/>
+
+        <prim-key field="feasibilityDataId"/>
+
+        <relation type="one" rel-entity-name="TeamFeasibilityHeader">
+            <key-map field-name="feasibilityId"/>
+        </relation>
+    </entity>
+    
+<entity entity-name="TeamFeasibilityTraining"
+        package-name="org.apache.ofbiz.order.order"
+        title="Team Feasibility Training">
+
+    <field name="trainingId" type="id"/>
+    <field name="feasibilityId" type="id"/>
+
+    <field name="trainingPurpose" type="description"/>
+    <field name="trainingDate" type="date"/>
+    <field name="trainee" type="name"/>
+    <field name="trainingManual" type="description"/>
+    <field name="completionDate" type="date"/>
+    <field name="signature" type="name"/>
+
+    <prim-key field="trainingId"/>
+
+    <relation type="one" rel-entity-name="TeamFeasibilityHeader" fk-name="TF_TRAINING_HDR">
+        <key-map field-name="feasibilityId" rel-field-name="feasibilityId"/>
+    </relation>
+
+</entity>
+
+<entity entity-name="TeamFeasibilityCft"
+        package-name="org.apache.ofbiz.order.order"
+        title="Team Feasibility CFT Sign Off">
+
+    <field name="cftId" type="id"/>
+    <field name="feasibilityId" type="id"/>
+    <field name="signOff" type="description"/>
+
+    <prim-key field="cftId"/>
+
+    <relation type="one" rel-entity-name="TeamFeasibilityHeader" fk-name="TF_CFT_HDR">
+        <key-map field-name="feasibilityId" rel-field-name="feasibilityId"/>
+    </relation>
+
+</entity>
+
+<entity entity-name="TeamFeasibilityRevision"
+        package-name="org.apache.ofbiz.order.order"
+        title="Team Feasibility Revision Details">
+
+    <field name="revisionId" type="id"/>
+    <field name="feasibilityId" type="id"/>
+
+    <field name="revNo" type="name"/>
+    <field name="revDate" type="date"/>
+    <field name="reason" type="description"/>
+
+    <prim-key field="revisionId"/>
+
+    <relation type="one" rel-entity-name="TeamFeasibilityHeader" fk-name="TF_REV_HDR">
+        <key-map field-name="feasibilityId" rel-field-name="feasibilityId"/>
+    </relation>
+
+</entity>
 </entitymodel>

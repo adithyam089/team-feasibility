@@ -286,4 +286,75 @@ under the License.
         </field>
     </form>
     
+    
+    <form name="FindTeamFeasibilityForm"
+      type="single"
+      target="FindTeamFeasibility"
+      default-table-style="basic-table">
+
+    <field name="noConditionFind">
+        <hidden value="Y"/>
+    </field>
+
+    <field name="documentNo" title="Document No">
+        <text/>
+    </field>
+
+    <field name="customer" title="Customer">
+        <text/>
+    </field>
+
+    <field name="submitButton" title="Find">
+        <submit button-type="button"/>
+    </field>
+
+</form>
+<grid name="ListTeamFeasibility"
+      list-name="list"
+      paginate-target="FindTeamFeasibility"
+      default-table-style="basic-table hover-bar">
+
+    <actions>
+
+        <set field="entityName" value="TeamFeasibilityHeader"/>
+
+        <service service-name="performFindList"
+                 result-map="result"
+                 result-map-list="list">
+
+            <field-map field-name="inputFields" from-field="requestParameters"/>
+            <field-map field-name="entityName" from-field="entityName"/>
+            <field-map field-name="viewIndex" from-field="viewIndex"/>
+            <field-map field-name="viewSize" from-field="viewSize"/>
+
+        </service>
+
+    </actions>
+<field name="documentNo" widget-style="buttontext">
+    <hyperlink description="${documentNo}" target="ViewTeamFeasibility">
+        <parameter param-name="feasibilityId"/>
+    </hyperlink>
+</field>
+
+    <field name="customer">
+        <display/>
+    </field>
+
+    <field name="partNo">
+        <display/>
+    </field>
+
+    <field name="partName">
+        <display/>
+    </field>
+
+    <field name="revNo">
+        <display/>
+    </field>
+
+    <field name="date">
+        <display/>
+    </field>
+
+</grid>
 </forms>

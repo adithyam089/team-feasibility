@@ -88,6 +88,9 @@ under the License.
         <menu-item name="numberSeries" title="Number Series">
             <link target="NumberSeries"/>
         </menu-item>
+         <menu-item name="teamFeasibility" title="Team Feasibility">
+    <link target="FindTeamFeasibility"/>
+</menu-item>
     </menu>
     <menu name="MainActionMenu" menu-container-style="button-bar button-style-2" default-selected-style="selected">
         <menu-item name="NewOrder" title="${uiLabelMap.CommonNew} ${uiLabelMap.CommonOrder}">
@@ -846,4 +849,6 @@ under the License.
             </link>
         </menu-item>
     </menu>
+
+
 </menus>
