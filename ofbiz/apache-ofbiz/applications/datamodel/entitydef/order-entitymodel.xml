@@ -3512,6 +3512,118 @@ under the License.
     <prim-key field="genId" />
   </entity>
 
+<entity entity-name="ContractReview"
+      package-name="org.apache.ofbiz.order.order"
+      title="Contract Review Form">
+
+    <description>Stores Contract Review form data</description>
+
+    <!-- Primary Key -->
+    <field name="contractReviewId"  type="id"/>
+
+    <!-- Meta / Header Fields -->
+    <field name="customerPoNo"      type="short-varchar"/>
+    <field name="workOrderNo"       type="short-varchar"/>
+    <field name="quotationRefNo"    type="short-varchar"/>
+    <field name="gstRate"           type="short-varchar"/>
+    <field name="status"           type="short-varchar"/>
+
+    <!-- Row 1-9: Acceptable & Deviation -->
+    <field name="row1Acceptable"    type="short-varchar"/>
+    <field name="row1Deviation"     type="long-varchar"/>
+
+    <field name="row2Acceptable"    type="short-varchar"/>
+    <field name="row2Deviation"     type="long-varchar"/>
+
+    <field name="row3Acceptable"    type="short-varchar"/>
+    <field name="row3Deviation"     type="long-varchar"/>
+
+    <field name="row4Acceptable"    type="short-varchar"/>
+    <field name="row4Deviation"     type="long-varchar"/>
+
+    <field name="row5Acceptable"    type="short-varchar"/>
+    <field name="row5Deviation"     type="long-varchar"/>
+
+    <field name="row6Acceptable"    type="short-varchar"/>
+    <field name="row6Deviation"     type="long-varchar"/>
+
+    <field name="row7Acceptable"    type="short-varchar"/>
+    <field name="row7Deviation"     type="long-varchar" />
+
+    <field name="row8Acceptable"    type="short-varchar"/>
+    <field name="row8Deviation"     type="long-varchar"/>
+
+    <!-- Row 9 has sub-rows a, b, c (Despatch Details) -->
+    <field name="row9Acceptable"    type="short-varchar"/>
+    <field name="row9Deviation"     type="long-varchar"/>
+
+    <field name="row9aAcceptable"   type="short-varchar"/>
+    <field name="row9aDeviation"    type="long-varchar"/>
+
+    <field name="row9bAcceptable"   type="short-varchar"/>
+    <field name="row9bDeviation"    type="long-varchar"/>
+
+    <field name="row9cAcceptable"   type="short-varchar"/>
+    <field name="row9cDeviation"    type="long-varchar"/>
+
+    <!-- Row 10-23 -->
+    <field name="row10Acceptable"   type="short-varchar"/>
+    <field name="row10Deviation"    type="long-varchar"/>
+
+    <field name="row11Acceptable"   type="short-varchar"/>
+    <field name="row11Deviation"    type="long-varchar"/>
+
+    <field name="row12Acceptable"   type="short-varchar"/>
+    <field name="row12Deviation"    type="long-varchar"/>
+
+    <field name="row13Acceptable"   type="short-varchar"/>
+    <field name="row13Deviation"    type="long-varchar"/>
+
+    <field name="row14Acceptable"   type="short-varchar"/>
+    <field name="row14Deviation"    type="long-varchar"/>
+
+    <field name="row15Acceptable"   type="short-varchar"/>
+    <field name="row15Deviation"    type="long-varchar"/>
+
+    <field name="row16Acceptable"   type="short-varchar"/>
+    <field name="row16Deviation"    type="long-varchar"/>
+
+    <field name="row17Acceptable"   type="short-varchar"/>
+    <field name="row17Deviation"    type="long-varchar"/>
+
+    <field name="row18Acceptable"   type="short-varchar"/>
+    <field name="row18Deviation"    type="long-varchar"/>
+
+    <field name="row19Acceptable"   type="short-varchar"/>
+    <field name="row19Deviation"    type="long-varchar"/>
+
+    <field name="row20Acceptable"   type="short-varchar"/>
+    <field name="row20Deviation"    type="long-varchar"/>
+
+    <field name="row21Acceptable"   type="short-varchar"/>
+    <field name="row21Deviation"    type="long-varchar"/>
+
+    <field name="row22Acceptable"   type="short-varchar"/>
+    <field name="row22Deviation"    type="long-varchar"/>
+
+    <field name="row23Acceptable"   type="short-varchar"/>
+    <field name="row23Remarks"      type="very-long"/>
+
+    <!-- Signatures -->
+    <field name="preparedBy"        type="short-varchar"/>
+    <field name="reviewedBy"        type="short-varchar"/>
+    <field name="approvedBy"        type="short-varchar"/>
+
+    <!-- Audit fields -->
+    <field name="createdDate"             type="date-time"/>
+    <field name="createdByUserLogin"      type="short-varchar"/>
+    <field name="lastModifiedDate"        type="date-time"/>
+    <field name="lastModifiedByUserLogin" type="short-varchar"/>
+
+    <prim-key field="contractReviewId"/>
+
+  </entity>
+
   
   <entity entity-name="TeamFeasibilityHeader"
         package-name="org.apache.ofbiz.order.order"

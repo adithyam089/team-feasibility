@@ -328,4 +328,175 @@ under the License.
         <auto-attributes include="pk" mode="IN" optional="false"/>
     </service>
 
+  <service name="createContractReview" engine="groovy"
+      location="component://order/groovyScripts/ContractReviewServices.groovy"
+      invoke="createContractReview" auth="true">
+    <description>Create a new Contract Review record</description>
+
+    <!-- Meta -->
+    <attribute name="customerPoNo"    type="String" mode="IN" optional="true"/>
+    <attribute name="workOrderNo"     type="String" mode="IN" optional="true"/>
+    <attribute name="quotationRefNo"  type="String" mode="IN" optional="true"/>
+
+    <!-- Rows 1-9c Acceptable -->
+    <attribute name="row1Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row2Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row3Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row4Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row5Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row6Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row7Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row8Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9aAcceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row9bAcceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row9cAcceptable" type="String" mode="IN" optional="true"/>
+
+    <!-- Rows 10-23 Acceptable -->
+    <attribute name="row10Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row11Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row12Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row13Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row14Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row15Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row16Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row17Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row18Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row19Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row20Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row21Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row22Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row23Acceptable" type="String" mode="IN" optional="true"/>
+
+    <!-- Deviations -->
+    <attribute name="row1Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row2Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row3Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row4Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row5Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row6Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row7Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row8Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row9aDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9bDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9cDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row10Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row11Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row12Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row13Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row14Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row15Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row16Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row17Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row18Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row19Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row20Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row21Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row22Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row23Remarks"    type="String" mode="IN" optional="true"/>
+
+    <!-- Special fields -->
+    <attribute name="gstRate"         type="String" mode="IN" optional="true"/>
+
+    <!-- Signatures -->
+    <attribute name="preparedBy"      type="String" mode="IN" optional="true"/>
+    <attribute name="reviewedBy"      type="String" mode="IN" optional="true"/>
+    <attribute name="approvedBy"      type="String" mode="IN" optional="true"/>
+
+    <!-- Output -->
+    <attribute name="contractReviewId" type="String" mode="OUT" optional="false"/>
+  </service>
+
+
+  <!-- ============================================================
+       UPDATE CONTRACT REVIEW
+       ============================================================ -->
+  <service name="updateContractReview" engine="groovy"
+      location="component://order/groovyScripts/ContractReviewServices.groovy"
+      invoke="updateContractReview" auth="true">
+    <description>Update an existing Contract Review record</description>
+    <attribute name="contractReviewId" type="String" mode="IN" optional="false"/>
+
+    <!-- All same IN attributes as create -->
+    <attribute name="customerPoNo"    type="String" mode="IN" optional="true"/>
+    <attribute name="workOrderNo"     type="String" mode="IN" optional="true"/>
+    <attribute name="quotationRefNo"  type="String" mode="IN" optional="true"/>
+    <attribute name="row1Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row2Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row3Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row4Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row5Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row6Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row7Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row8Acceptable"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9aAcceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row9bAcceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row9cAcceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row10Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row11Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row12Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row13Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row14Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row15Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row16Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row17Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row18Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row19Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row20Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row21Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row22Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row23Acceptable" type="String" mode="IN" optional="true"/>
+    <attribute name="row1Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row2Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row3Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row4Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row5Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row6Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row7Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row8Deviation"   type="String" mode="IN" optional="true"/>
+    <attribute name="row9aDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9bDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row9cDeviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row10Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row11Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row12Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row13Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row14Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row15Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row16Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row17Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row18Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row19Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row20Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row21Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row22Deviation"  type="String" mode="IN" optional="true"/>
+    <attribute name="row23Remarks"    type="String" mode="IN" optional="true"/>
+    <attribute name="gstRate"         type="String" mode="IN" optional="true"/>
+    <attribute name="preparedBy"      type="String" mode="IN" optional="true"/>
+    <attribute name="reviewedBy"      type="String" mode="IN" optional="true"/>
+    <attribute name="approvedBy"      type="String" mode="IN" optional="true"/>
+  </service>
+
+
+  <!-- ============================================================
+       GET CONTRACT REVIEW
+       ============================================================ -->
+  <service name="getContractReview" engine="groovy"
+      location="component://order/groovyScripts/ContractReviewServices.groovy"
+      invoke="getContractReview" auth="true">
+    <description>Fetch a single Contract Review record by ID</description>
+    <attribute name="contractReviewId" type="String" mode="IN" optional="false"/>
+    <attribute name="contractReview"   type="org.apache.ofbiz.entity.GenericValue" mode="OUT" optional="false"/>
+  </service>
+
+
+  <!-- ============================================================
+       DELETE CONTRACT REVIEW
+       ============================================================ -->
+  <service name="deleteContractReview" engine="groovy"
+      location="component://order/groovyScripts/ContractReviewServices.groovy"
+      invoke="deleteContractReview" auth="true">
+    <description>Delete a Contract Review record</description>
+    <attribute name="contractReviewId" type="String" mode="IN" optional="false"/>
+  </service>
+
 </services>

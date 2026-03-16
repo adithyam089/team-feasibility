@@ -2381,34 +2381,85 @@ under the License.
     <event type="service" invoke="deleteNumberSeries"/>
     <response name="success" type="view" value="NumberSeries"/>
     <response name="error" type="view" value="NumberSeries"/>
-</request-map>
+    </request-map>
 
+    <!-- Show create form -->
+    <request-map uri="contractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="FindContractReview"/>
+    </request-map>
 
-<request-map uri="teamFeasibility">
-    <security https="true" auth="true"/>
-    <response name="success" type="view" value="teamFeasibility"/>
-</request-map>
-<request-map uri="createTeamFeasibility">
-    <security https="true" auth="true"/>
-    <event type="service" invoke="createTeamFeasibility"/>
-    <response name="success" type="view" value="teamFeasibility"/>
-    <response name="error" type="view" value="teamFeasibility"/>
-</request-map>
-<request-map uri="FindTeamFeasibility">
-    <security https="true" auth="true"/>
-    <response name="success" type="view" value="FindTeamFeasibility"/>
-</request-map>
-<request-map uri="ViewTeamFeasibility">
-    <security https="true" auth="true"/>
+    <request-map uri="createContractReviewForm">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+    </request-map>
 
-    <event type="service"
+    <request-map uri="ViewContractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="ViewContractReview"/>
+    </request-map>    
+
+    <!-- Process create -->
+    <request-map uri="createContractReview">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="createContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <!-- Show edit form -->
+    <request-map uri="editContractReviewForm">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="getContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="contractReview"/>
+    </request-map>
+
+    <!-- Process update -->
+    <request-map uri="updateContractReview">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="updateContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <!-- Delete -->
+    <request-map uri="deleteContractReview">
+      <security https="true" auth="true"/>
+        <event type="service" invoke="deleteContractReview"/>
+      <response name="success" type="view" value="contractReview"/>
+      <response name="error" type="view" value="contractReview"/>
+    </request-map>
+
+    <!-- Print -->
+    <request-map uri="printContractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="printContractReview"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <request-map uri="teamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="teamFeasibility"/>
+    </request-map>
+    <request-map uri="createTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createTeamFeasibility"/>
+        <response name="success" type="view" value="teamFeasibility"/>
+        <response name="error" type="view" value="teamFeasibility"/>
+    </request-map>
+    <request-map uri="FindTeamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="FindTeamFeasibility"/>
+    </request-map>
+    <request-map uri="ViewTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service"
            invoke="getTeamFeasibilityDetail"/>
-
-    <response name="success"
+        <response name="success"
               type="view"
               value="ViewTeamFeasibilityScreen"/>
-
-    <response name="error"
+        <response name="error"
               type="view"
               value="error"/>
 </request-map>
@@ -2421,6 +2472,19 @@ under the License.
 
 
 
+    </request-map>
+    <request-map uri="updateTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateTeamFeasibility"/>
+        <response name="success" type="none"/>
+        <response name="error" type="none"/>
+    </request-map>
+    <request-map uri="printTeamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success"
+              type="view"
+              value="printTeamFeasibility"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2429,6 +2493,11 @@ under the License.
     <view-map name="FindTeamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#FindTeamFeasibility"/>
     <view-map name="ViewTeamFeasibilityScreen" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#ViewTeamFeasibilityScreen"/>
     
+    <view-map name="printTeamFeasibility"
+          type="screenfop"
+          page="component://order/widget/ordermgr/OrderHeaderScreens.xml#printTeamFeasibility"
+          content-type="application/pdf"
+          encoding="none"/>
     <view-map name="NumberSeries" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#NumberSeries"/>
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>
@@ -2653,5 +2722,11 @@ under the License.
     <view-map name="PreFeasibilitySearch" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#FindPreFeasibility"/>
     <view-map name="ListPreFeasibilityPoints" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityPoints"/>
     <view-map name="ListPreFeasibilityCon" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityCon"/>
+
+    <!-- List all contract reviews -->
+    <view-map name="FindContractReview" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#FindContractReview"/>
+    <view-map name="createContractReviewForm" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#createContractReviewForm"/>
+    <view-map name="ViewContractReview" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#ViewContractReview"/>
+    <view-map name="printContractReview" type="screenfop" page="component://order/widget/ordermgr/ContractReviewScreens.xml#PrintContractReview" content-type="application/pdf" encoding="none"/>
 
 </site-conf>
