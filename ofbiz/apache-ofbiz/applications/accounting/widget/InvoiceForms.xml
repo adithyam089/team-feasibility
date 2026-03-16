@@ -489,7 +489,7 @@ under the License.
         <field position="2" name="uomId">
             <drop-down allow-empty="true">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
-                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
                     <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>

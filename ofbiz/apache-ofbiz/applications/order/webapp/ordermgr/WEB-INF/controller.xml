@@ -461,10 +461,16 @@ under the License.
         <response name="cart" type="view" value="showcart"/>
         <response name="error" type="view" value="checkinits"/>
     </request-map>
+     <request-map uri="resetOrderEntry">
+        <security https="true" auth="true"/>
+        <event type="java" path="org.apache.ofbiz.order.shoppingcart.ShoppingCartEvents" invoke="destroyCart"/>
+        <response name="success" type="view" value="checkinits"/>
+        <response name="error" type="view" value="checkinits"/>
+    </request-map>
     <request-map uri="initorderentry">
         <security https="true" auth="true"/>
         <event type="java" path="org.apache.ofbiz.order.shoppingcart.ShoppingCartEvents" invoke="initializeOrderEntry"/>
-        <response name="success" type="request" value="orderentry"/>
+          <response name="success" type="request" value="setOrderCurrency"/>
         <response name="error" type="view" value="checkinits"/>
     </request-map>
     <request-map uri="checkinits">
@@ -498,7 +504,7 @@ under the License.
     <request-map uri="setOrderCurrency">
         <security https="true" auth="true"/>
         <event type="java" path="org.apache.ofbiz.order.shoppingcart.ShoppingCartEvents" invoke="setCurrency"/>
-        <response name="success" type="request" value="orderentry"/>
+        <response name="success" type="request-redirect" value="orderentry"/>
         <response name="error" type="request" value="orderagreements"/>
     </request-map>
     <request-map uri="setOrderName">
@@ -2371,9 +2377,62 @@ under the License.
       <response name="error" type="view" value="createContractReviewForm"/>
     </request-map>
 
+</request-map>
+
+
+<request-map uri="teamFeasibility">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="teamFeasibility"/>
+</request-map>
+<request-map uri="createTeamFeasibility">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="createTeamFeasibility"/>
+    <response name="success" type="view" value="teamFeasibility"/>
+    <response name="error" type="view" value="teamFeasibility"/>
+</request-map>
+<request-map uri="FindTeamFeasibility">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="FindTeamFeasibility"/>
+</request-map>
+<request-map uri="ViewTeamFeasibility">
+    <security https="true" auth="true"/>
+
+    <event type="service"
+           invoke="getTeamFeasibilityDetail"/>
+
+    <response name="success"
+              type="view"
+              value="ViewTeamFeasibilityScreen"/>
+
+    <response name="error"
+              type="view"
+              value="error"/>
+</request-map>
+<request-map uri="updateTeamFeasibility">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="updateTeamFeasibility"/>
+    <response name="success" type="none"/>
+    <response name="error" type="none"/>
+</request-map>
+<request-map uri="printTeamFeasibility">
+    <security https="true" auth="true"/>
+
+    <response name="success"
+              type="view"
+              value="printTeamFeasibility"/>
+</request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
+
+    <view-map name="teamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#teamFeasibility"/>
+    <view-map name="FindTeamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#FindTeamFeasibility"/>
+    <view-map name="ViewTeamFeasibilityScreen" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#ViewTeamFeasibilityScreen"/>
+    <view-map name="printTeamFeasibility"
+          type="screenfop"
+          page="component://order/widget/ordermgr/OrderHeaderScreens.xml#printTeamFeasibility"
+          content-type="application/pdf"
+          encoding="none"/>
     <view-map name="NumberSeries" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#NumberSeries"/>
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>

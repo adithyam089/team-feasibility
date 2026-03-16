@@ -135,6 +135,21 @@ under the License.
                   <td><div><input size="60" type="text" name="comment_${cartLineIndex}" value="${StringUtil.wrapString(cartLine.getItemComment())?default("")}"/><br /></div></td>
               </tr>
             </#if>
+              <#assign gstType = cartLine.getOrderItemAttribute("GST_TYPE")!>
+            <#assign gstPercent = cartLine.getOrderItemAttribute("GST_PERCENT")!>
+            <#assign discountPercent = cartLine.getOrderItemAttribute("DISCOUNT_PERCENT")!>
+            <#if gstType?has_content || gstPercent?has_content || discountPercent?has_content>
+              <tr>
+                <td><div>GST/Discount :</div></td>
+                <td>
+                  <div>
+                    GST Type: ${gstType!"-"}
+                    &nbsp;|&nbsp;GST %: ${gstPercent!"-"}
+                    &nbsp;|&nbsp;Discount %: ${discountPercent!"-"}
+                  </div>
+                </td>
+              </tr>
+            </#if>
             <#if cartLine.getDesiredDeliveryDate()?has_content>
               <tr><td><div>${uiLabelMap.OrderDesiredDeliveryDate}: </div></td>
                   <td><div>${cartLine.getDesiredDeliveryDate()!}</div>
@@ -191,11 +206,11 @@ under the License.
             </#if>
 
             <#-- ship before/after date -->
-            <tr>
+            <tr style="display:none">
               <td colspan="2">
                <table border="0" cellpadding="0" cellspacing="0" width="100%">
                <tr>
-                <td>
+                <td >
                   <div>${uiLabelMap.OrderShipAfterDate}
                     <@htmlTemplate.renderDateTimeField name="shipAfterDate_${cartLineIndex}" value="${cartLine.getShipAfterDate()?default('')}" event="" action="" className="" alert="" title="Format: yyyy-MM-dd HH:mm:ss.SSS" size="15" maxlength="30" id="shipAfterDate_${cartLineIndex}" dateType="date" shortDateInput=false timeDropdownParamName="" defaultDateTimeString="" localizedIconTitle="" timeDropdown="" timeHourName="" classString="" hour1="" hour2="" timeMinutesName="" minutes="" isTwelveHour="" ampmName="" amSelected="" pmSelected="" compositeType="" formName=""/>
                   </div>

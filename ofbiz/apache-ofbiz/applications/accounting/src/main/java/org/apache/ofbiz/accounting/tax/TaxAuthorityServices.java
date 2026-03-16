@@ -178,6 +178,7 @@ public class TaxAuthorityServices {
         List<BigDecimal> itemShippingList = UtilGenerics.cast(context.get("itemShippingList"));
         List<String> gstTypeList = UtilGenerics.cast(context.get("gstTypeList"));
         List<BigDecimal> gstPercentList = UtilGenerics.cast(context.get("gstPercentList"));
+        List<BigDecimal> discountPercentList = UtilGenerics.cast(context.get("discountPercentList"));
         BigDecimal orderShippingAmount = (BigDecimal) context.get("orderShippingAmount");
         BigDecimal orderPromotionsAmount = (BigDecimal) context.get("orderPromotionsAmount");
         GenericValue shippingAddress = (GenericValue) context.get("shippingAddress");
@@ -259,12 +260,14 @@ public class TaxAuthorityServices {
             BigDecimal itemQuantity = itemQuantityList != null ? itemQuantityList.get(i) : null;
             BigDecimal shippingAmount = itemShippingList != null ? itemShippingList.get(i) : null;
             BigDecimal taxPercentage = gstPercentList.get(i);
+            BigDecimal discountPercentage = discountPercentList.get(i);
             String taxType = gstTypeList.get(i);
             totalPrice = totalPrice.add(itemAmount);
-
+            Debug.logInfo("Tax percentage" + taxPercentage + "]", MODULE);
+            Debug.logInfo("discount percentage" + discountPercentage + "]", MODULE);
             List<GenericValue> taxList = getTaxCustomAdjustments(delegator, product, productStore, payToPartyId,
                     billToPartyId, taxAuthoritySet, itemPrice, itemQuantity, itemAmount, shippingAmount, ZERO_BASE,
-                    null, taxPercentage, taxType);
+                    null, taxPercentage, taxType, discountPercentage);
 
             // this is an add and not an addAll because we want a List of Lists of
             // GenericValues, one List of Adjustments per item
@@ -636,7 +639,7 @@ public class TaxAuthorityServices {
             String payToPartyId, String billToPartyId, Set<GenericValue> taxAuthoritySet,
             BigDecimal itemPrice, BigDecimal itemQuantity, BigDecimal itemAmount,
             BigDecimal shippingAmount, BigDecimal orderPromotionsAmount, BigDecimal weight,
-            BigDecimal taxpercentage, String taxType) {
+            BigDecimal taxpercentage, String taxType, BigDecimal discountPercentage) {
         Timestamp nowTimestamp = UtilDateTime.nowTimestamp();
         List<GenericValue> adjustments = new LinkedList<>();
         if (weight == null) {
@@ -662,6 +665,27 @@ public class TaxAuthorityServices {
                 Debug.logWarning("In TaxAuthority Product Rate no records were found for condition:", MODULE);
                 return adjustments;
             }
+            BigDecimal discountAmount = ZERO_BASE;
+            if (discountPercentage.compareTo(ZERO_BASE) > 0) {
+
+                BigDecimal disRate = discountPercentage;
+
+                disRate = disRate.multiply(weight);
+
+                BigDecimal discountAmt = (itemAmount.multiply(disRate))
+                        .divide(PERCENT_SCALE, TAX_SCALE, TAX_ROUNDING);
+
+                GenericValue disAdjValue = delegator.makeValue("OrderAdjustment");
+
+                Debug.logInfo("Discount Amount: " + discountAmt, MODULE);
+
+                disAdjValue.set("orderAdjustmentTypeId", "DISCOUNT_ADJUSTMENT");
+                disAdjValue.set("amount", discountAmt.negate());   // important
+                disAdjValue.set("sourcePercentage", discountPercentage);
+                disAdjValue.set("comments", "Discount");
+
+                adjustments.add(disAdjValue);
+            }
 
             // find the right entry(s) based on purchase amount
             for (String taxAuthorityRateProduct : lookupList) {
@@ -671,7 +695,6 @@ public class TaxAuthorityServices {
                 }
                 taxRate = taxRate.multiply(weight);
                 BigDecimal taxable = ZERO_BASE;
-
                 if (product != null && (product.get("taxable") == null || (product.get("taxable") != null && product
                         .getBoolean("taxable")))) {
                     taxable = taxable.add(itemAmount);
@@ -717,7 +740,6 @@ public class TaxAuthorityServices {
                 // secondary would just be to define a parent or wrapping jurisdiction of the
                 // primary);
                 taxAdjValue.set("comments", taxAuthorityRateProduct);
-
                 // check to see if this party has a tax ID for this, and if the party is tax
                 // exempt in the primary (most-local) jurisdiction
                 if (UtilValidate.isNotEmpty(billToPartyId) && UtilValidate.isNotEmpty(taxAuthGeoId)) {

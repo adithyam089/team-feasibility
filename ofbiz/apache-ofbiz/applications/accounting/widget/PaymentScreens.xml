@@ -458,9 +458,8 @@ under the License.
                 <set field="tabButtonItem" value="paymentAttributes"/>
                 <set field="paymentId" from-field="parameters.paymentId"/>
                 <entity-one entity-name="Payment" value-field="payment"/>
-                <entity-and entity-name="PaymentAttribute" list="paymentAttributes">
+                <entity-and entity-name="Deduction" list="paymentAttributes">
                     <field-map field-name="paymentId" from-field="paymentId"/>
-                    <order-by field-name="attrName"/>
                 </entity-and>
             </actions>
             <widgets>
@@ -468,8 +467,11 @@ under the License.
                     <decorator-section name="body">
                         <section>
                             <widgets>
-                                <screenlet title="${uiLabelMap.CommonAttributes}">
-                                    <include-grid name="PaymentAttributes" location="component://accounting/widget/PaymentForms.xml"/>
+                                  <screenlet  title="Add Deduction Details" >
+                                     <include-form name="EditpaymentDeductionDetails" location="component://accounting/widget/PaymentForms.xml"/>
+                                </screenlet>
+                                <screenlet title="List Of Deduction Details">
+                                     <include-form name="ListpaymentDeductionDetails" location="component://accounting/widget/PaymentForms.xml"/>
                                 </screenlet>
                             </widgets>
                         </section>
@@ -621,6 +623,10 @@ under the License.
         <section>
             <actions>
                 <set field="paymentId" from-field="parameters.paymentId"/>
+                <entity-one entity-name="Payment" value-field="payment"/>
+                <entity-and entity-name="Deduction" list="paymentAttributes">
+                    <field-map field-name="paymentId" from-field="paymentId"/>
+                </entity-and>
                 <set field="payment" value="ste"/>
                 <property-map resource="AccountingUiLabels" map-name="uiLabelMap" global="true"/>
                 <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>

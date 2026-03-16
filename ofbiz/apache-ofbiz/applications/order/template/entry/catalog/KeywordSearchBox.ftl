@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<div id="keywordsearchbox" class="screenlet">
+<div id="keywordsearchbox" class="screenlet" style="display:none">
   <div class="screenlet-title-bar">
     <ul>
       <li class="h3">${uiLabelMap.ProductSearchCatalog}</li>

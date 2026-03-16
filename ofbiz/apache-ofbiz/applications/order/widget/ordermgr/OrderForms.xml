@@ -99,8 +99,13 @@ under the License.
         odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar" paginate-target="ListOrderTerms">
         <auto-fields-entity entity-name="OrderTerm" default-field-type="edit"/>
         <field name="termTypeId"><display-entity also-hidden="true" entity-name="TermType"/></field>
+        <field name="description"><textarea rows="4" cols="80"/></field>
         <field name="orderId"><hidden/></field>
-        <field name="orderItemSeqId"><display/></field>
+         <field name="orderItemSeqId"><hidden/></field>
+          <field name="termValue"><hidden/></field>
+           <field name="termDays"><hidden/></field>
+            <field name="textValue"><hidden/></field>
+            <field name="uomId"><hidden/></field>
         <field name="submitButton" title="${uiLabelMap.CommonUpdate}" widget-style="smallSubmit"><submit button-type="button"/></field>
         <field name="deleteLink" title=" " widget-style="buttontext">
             <hyperlink description="${uiLabelMap.CommonRemove}" target="removeOrderTerm" also-hidden="false">
@@ -131,6 +136,11 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+         <field name="termValue"><hidden/></field>
+        <field name="termDays"><hidden/></field>
+        <field name="orderItemSeqId"><hidden/></field>
+        <field name="textValue"><hidden/></field>
+        <field name="uomId"><hidden/></field>
         <field name="addButton" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="LookupBulkAddSupplierProductsInApprovedOrder" type="multi" use-row-submit="true" list-name="productList" title="" target="bulkAddProductsInApprovedOrder"
@@ -286,4 +296,75 @@ under the License.
         </field>
     </form>
     
+    
+    <form name="FindTeamFeasibilityForm"
+      type="single"
+      target="FindTeamFeasibility"
+      default-table-style="basic-table">
+
+    <field name="noConditionFind">
+        <hidden value="Y"/>
+    </field>
+
+    <field name="documentNo" title="Document No">
+        <text/>
+    </field>
+
+    <field name="customer" title="Customer">
+        <text/>
+    </field>
+
+    <field name="submitButton" title="Find">
+        <submit button-type="button"/>
+    </field>
+
+</form>
+<grid name="ListTeamFeasibility"
+      list-name="list"
+      paginate-target="FindTeamFeasibility"
+      default-table-style="basic-table hover-bar">
+
+    <actions>
+
+        <set field="entityName" value="TeamFeasibilityHeader"/>
+
+        <service service-name="performFindList"
+                 result-map="result"
+                 result-map-list="list">
+
+            <field-map field-name="inputFields" from-field="requestParameters"/>
+            <field-map field-name="entityName" from-field="entityName"/>
+            <field-map field-name="viewIndex" from-field="viewIndex"/>
+            <field-map field-name="viewSize" from-field="viewSize"/>
+
+        </service>
+
+    </actions>
+<field name="documentNo" widget-style="buttontext">
+    <hyperlink description="${documentNo}" target="ViewTeamFeasibility">
+        <parameter param-name="feasibilityId"/>
+    </hyperlink>
+</field>
+
+    <field name="customer">
+        <display/>
+    </field>
+
+    <field name="partNo">
+        <display/>
+    </field>
+
+    <field name="partName">
+        <display/>
+    </field>
+
+    <field name="revNo">
+        <display/>
+    </field>
+
+    <field name="date">
+        <display/>
+    </field>
+
+</grid>
 </forms>

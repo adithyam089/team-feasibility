@@ -143,7 +143,7 @@ under the License.
                               </fo:table-cell>
                                <fo:table-cell  padding="2pt" text-align="left"  border="0.5pt solid black">
                                 <fo:block  line-height="12pt"><#if dueDate?has_content>
-                                 <#assign dueDatepayment = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((dueDate)!)/>${dueDatepayment!""}</#if></fo:block>
+                                 ${dueDate}</#if></fo:block>
                               </fo:table-cell>
                             </fo:table-row>
                             <fo:table-row >
@@ -389,11 +389,11 @@ under the License.
                   </fo:table-body>
               </fo:table> 
              </#if> -->
+             <fo:block visibility="hidden">Authorized Signatory</fo:block>
            </fo:table-cell>
            <fo:table-cell padding="10pt"> 
               <fo:block space-after="0.6in" text-align="right" font-size="8.6pt" font-weight="bold">For IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED</fo:block>
-              <fo:block space-after="1.5in" text-align="right">Authorized Signatory</fo:block>
-              <fo:block visibility="hidden">Authorized Signatory</fo:block>
+              <fo:block  space-after="0.6in" text-align="right">Authorized Signatory</fo:block>
            </fo:table-cell>
         </fo:table-row>
     </fo:table-body>

@@ -84,13 +84,13 @@ under the License.
                     <decorator-section name="body">
                         <platform-specific><html><html-template multi-block="true" location="component://order/template/entry/cart/Javascript.ftl"/></html></platform-specific>
                         <platform-specific><html><html-template multi-block="true" location="component://order/template/entry/cart/ShowCart.ftl"/></html></platform-specific>
-                        <platform-specific><html><html-template location="component://order/template/entry/cart/AddItemsToShoppingList.ftl"/></html></platform-specific>
+                        <!-- <platform-specific><html><html-template location="component://order/template/entry/cart/AddItemsToShoppingList.ftl"/></html></platform-specific> -->
                         <platform-specific><html><html-template location="component://order/template/entry/cart/ShowCartItems.ftl"/></html></platform-specific>
-                        <platform-specific><html><html-template location="component://order/template/entry/cart/PromoCodes.ftl"/></html></platform-specific>
+                        <!-- <platform-specific><html><html-template location="component://order/template/entry/cart/PromoCodes.ftl"/></html></platform-specific>
                         <platform-specific><html><html-template location="component://order/template/entry/cart/ManualPromotions.ftl"/></html></platform-specific>
                         <platform-specific><html><html-template location="component://order/template/entry/cart/PromoText.ftl"/></html></platform-specific>
                         <platform-specific><html><html-template location="component://order/template/entry/cart/AssociatedProducts.ftl"/></html></platform-specific>
-                        <platform-specific><html><html-template location="component://order/template/entry/cart/PromotionsApplied.ftl"/></html></platform-specific>
+                        <platform-specific><html><html-template location="component://order/template/entry/cart/PromotionsApplied.ftl"/></html></platform-specific> -->
                     </decorator-section>
                 </decorator-screen>
             </widgets>

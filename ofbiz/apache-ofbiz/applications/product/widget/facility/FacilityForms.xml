@@ -122,7 +122,7 @@ under the License.
             </hyperlink>
         </field>
         <field name="internalName"><display/></field>
-        <field name="partyId"><display/></field>
+        <field name="partyId"><hidden/></field>
         <field name="locationSeqId" widget-style="buttontext">
             <hyperlink description="${areaId}:${aisleId}:${sectionId}:${levelId}:${positionId} [${locationSeqId}]" target="EditFacilityLocation">
                 <parameter param-name="facilityId"/>
@@ -135,8 +135,8 @@ under the License.
         <field name="lotId" title="${uiLabelMap.ProductLotId}"><display/></field>
         <field name="binNumber" title="${uiLabelMap.ProductBinNumber}"><display/></field>
         <field name="serialNumber"><display/></field>
-        <field name="softIdentifier"><display/></field>
-        <field name="quantityOnHandTotal"><display description="${availableToPromiseTotal} / ${quantityOnHandTotal}"/></field>
+        <field name="softIdentifier" ><hidden/></field>
+        <field name="quantityOnHandTotal" title="Total Stock / Reserved stock"><display description="${availableToPromiseTotal} / ${quantityOnHandTotal}"/></field>
         <field name="transfer" title="${uiLabelMap.ProductTransfer}" entry-name="inventoryItemId" widget-style="buttontext">
             <hyperlink description="${uiLabelMap.ProductTransfer}" target="TransferInventoryItem">
                 <parameter param-name="facilityId"/>
@@ -236,18 +236,18 @@ under the License.
                 <parameter param-name="productId"/>
             </hyperlink>
         </field>
-        <field name="quantityOnHandTotal" position="1" use-when="showPosition1">
+        <field name="quantityOnHandTotal" title="Reserved stock" position="1" use-when="showPosition1">
             <display description="${quantityOnHandTotal}"/>
         </field>
-        <field name="availableToPromiseTotal" position="1" use-when="showPosition1">
+        <field name="availableToPromiseTotal" title="Total stock ( On hand stock)" position="1" use-when="showPosition1">
             <display description="${availableToPromiseTotal}"/>
         </field>
         <field name="serialNumber" position="1" use-when="showPosition1"><display/></field>
         <field name="softIdentifier" position="1" use-when="showPosition1"><display/></field>
         <field name="inventoryItemDetailSeqId" position="2"><display/></field>
         <field name="effectiveDate" position="2"><display/></field>
-        <field name="quantityOnHandDiff" position="2"><display/></field>
-        <field name="availableToPromiseDiff" position="2"><display/></field>
+        <field name="quantityOnHandDiff" position="2"><hidden/></field>
+        <field name="availableToPromiseDiff" position="2"><hidden/></field>
         <field name="reasonEnumId" position="2">
             <display-entity entity-name="Enumeration" key-field-name="enumId"/>
         </field>
@@ -299,8 +299,8 @@ under the License.
             </hyperlink>
         </field>
         <field name="inventoryItemDetailSeqId" position="2"><display/></field>
-        <field name="quantityOnHandDiff" position="2"><display/></field>
-        <field name="availableToPromiseDiff" position="2"><display/></field>
+        <field name="quantityOnHandDiff" position="2"><hidden/></field>
+        <field name="availableToPromiseDiff" position="2"><hidden/></field>
         <field name="reasonEnumId" position="2">
             <display-entity entity-name="Enumeration" key-field-name="enumId"/>
         </field>
@@ -349,8 +349,8 @@ under the License.
             </hyperlink>
         </field>
         <field name="inventoryItemDetailSeqId"><display/></field>
-        <field name="quantityOnHandDiff"><display/></field>
-        <field name="availableToPromiseDiff"><display/></field>
+        <field name="quantityOnHandDiff" ><hidden/></field>
+        <field name="availableToPromiseDiff"><hidden/></field>
         <field name="reasonEnumId">
             <display-entity entity-name="Enumeration" key-field-name="enumId"/>
         </field>
@@ -445,14 +445,14 @@ under the License.
                 </sub-hyperlink>
             </display-entity>
         </field>
-        <field name="totalAvailableToPromise" title="${uiLabelMap.CommonTotal} ${uiLabelMap.ProductAtp}"><display/></field>
-        <field name="totalQuantityOnHand" title="${uiLabelMap.CommonTotal} ${uiLabelMap.ProductQoh}"><display/></field>
+        <field name="totalAvailableToPromise" title="${uiLabelMap.CommonTotal} Reserved stock"><display/></field>
+        <field name="totalQuantityOnHand" title="${uiLabelMap.CommonTotal} stock ( On hand stock)"><display/></field>
         <field name="quantityOnOrder" title="${uiLabelMap.ProductOrderedQuantity}"><display/></field>
         <field name="minimumStock" title="${uiLabelMap.ProductMinimumStock}"><display/></field>
         <field name="reorderQuantity" title="${uiLabelMap.ProductReorderQuantity}"><display/></field>
         <field name="daysToShip" title="${uiLabelMap.ProductDaysToShip}"><display/></field>
-        <field name="offsetQOHQtyAvailable" title="${uiLabelMap.ProductQtyOffsetQOH}"><display/></field>
-        <field name="offsetATPQtyAvailable" title="${uiLabelMap.ProductQtyOffsetATP}"><display/></field>
+        <field name="offsetQOHQtyAvailable" title="${uiLabelMap.ProductQtyOffsetQOH}"><hidden /></field>
+        <field name="offsetATPQtyAvailable" title="${uiLabelMap.ProductQtyOffsetATP}"><hidden/></field>
         <field name="quantityUom" title="${uiLabelMap.ProductQuantityUomId}">
             <display-entity entity-name="Uom" key-field-name="uomId" description="${abbreviation}"/>
         </field>
@@ -525,7 +525,7 @@ under the License.
             <drop-down allow-empty="false">
                 <option key="${defaultWeightUom.uomId}" description="${defaultWeightUom.description}"/>
                 <entity-options entity-name="Uom" key-field-name="uomId">
-                    <entity-constraint name="uomTypeId" operator="equals" value="WEIGHT_MEASURE"/>
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
                 </entity-options>
             </drop-down>
         </field>

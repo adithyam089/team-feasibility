@@ -657,7 +657,7 @@ under the License.
                                 <screenlet id="shipmentItemPanel" title="Add Shipment Details" initially-collapsed="true">
                                      <include-form name="EditShipmentDetails" location="component://product/widget/facility/ShipmentForms.xml"/>
                                 </screenlet>
-                                <screenlet id="shipmentPackagePanel" title="List Of Shipment Details" initially-collapsed="true">
+                                <screenlet id="shipmentPackagePanel" title="List Of Shipment Details" initially-collapsed="false">
                                      <include-form name="ListShipmentDetails" location="component://product/widget/facility/ShipmentForms.xml"/>
                                 </screenlet>
                             </decorator-section>

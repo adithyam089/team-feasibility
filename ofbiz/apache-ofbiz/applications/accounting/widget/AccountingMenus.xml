@@ -563,7 +563,7 @@ under the License.
                 <parameter param-name="paymentId" from-field="payment.paymentId"/>
             </link>
         </menu-item>
-        <menu-item name="paymentAttributes" title="${uiLabelMap.CommonAttributes}">
+        <menu-item name="paymentAttributes" title="Deduction">
             <condition>
                 <not><if-empty field="payment.paymentId"/></not>
             </condition>

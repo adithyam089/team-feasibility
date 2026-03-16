@@ -952,6 +952,7 @@ public class CheckOutHelper {
         List<BigDecimal> quantity = new ArrayList<>(totalItems);
         List<BigDecimal> shipAmt = new ArrayList<>(totalItems);
         List<BigDecimal> gstPercentList = new ArrayList<>(totalItems);
+        List<BigDecimal> discountPercentList = new ArrayList<>(totalItems);
         List<String> gstTypeList = new ArrayList<>(totalItems);
 
 
@@ -962,9 +963,30 @@ public class CheckOutHelper {
             product.add(i, cartItem.getProduct());
             amount.add(i, cartItem.getItemSubTotal(itemInfo.getItemQuantity()));
             price.add(i, cartItem.getBasePrice());
+            BigDecimal itemSubTotal = cartItem.getItemSubTotal(itemInfo.getItemQuantity());
+            Object discountPercentObj = cartItem.getOrderItemAttribute("DISCOUNT_PERCENT");
+            if (UtilValidate.isEmpty(discountPercentObj)) {
+                discountPercentObj = cartItem.getAttribute("DISCOUNT_PERCENT");
+            }
+            BigDecimal discountPercent = BigDecimal.ZERO;
+            if (discountPercentObj instanceof BigDecimal) {
+                discountPercent = (BigDecimal) discountPercentObj;
+            } else if (discountPercentObj != null) {
+                try {
+                    discountPercent = new BigDecimal(discountPercentObj.toString());
+                } catch (NumberFormatException e) {
+                    Debug.logWarning("Invalid GST_PERCENT value: " + discountPercentObj, MODULE);
+                    discountPercent = BigDecimal.ZERO;
+                }
+            }
+            amount.add(i, itemSubTotal);
             quantity.add(i, cartItem.getQuantity());
             shipAmt.add(i, BigDecimal.ZERO); // no per item shipping yet
             Object gstPercentObj = cartItem.getAttribute("GST_PERCENT");
+            Object gstTypeObj = cartItem.getAttribute("GST_TYPE");
+            if (UtilValidate.isEmpty(gstPercentObj)) {
+                gstPercentObj = cartItem.getOrderItemAttribute("GST_PERCENT");
+            }
             BigDecimal gstPercent = BigDecimal.ZERO;
             if (gstPercentObj instanceof BigDecimal) {
                 gstPercent = (BigDecimal) gstPercentObj;
@@ -976,9 +998,12 @@ public class CheckOutHelper {
                     gstPercent = BigDecimal.ZERO;
                 }
             }
+            discountPercentList.add(i, discountPercent);
             gstPercentList.add(i, gstPercent);
             // Handle GST_TYPE with explicit casting
-            Object gstTypeObj = cartItem.getAttribute("GST_TYPE");
+            if (UtilValidate.isEmpty(gstTypeObj)) {
+                gstTypeObj = cartItem.getOrderItemAttribute("GST_TYPE");
+            }
             String gstType = null;
             if (gstTypeObj instanceof String) {
                 gstType = (String) gstTypeObj;
@@ -1054,6 +1079,7 @@ public class CheckOutHelper {
         serviceContext.put("shippingAddress", shipAddress);
         serviceContext.put("orderPromotionsAmount", orderPromoAmt);
         serviceContext.put("gstPercentList", gstPercentList);
+        serviceContext.put("discountPercentList", discountPercentList);
         serviceContext.put("gstTypeList", gstTypeList);
 
         return serviceContext;

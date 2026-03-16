@@ -834,9 +834,9 @@ public class CheckOutEvents {
             cart.setAttribute("addpty", "Y");
         }
 
-        if ("term".equals(mode)) {
-            cart.setOrderTermSet(true);
-        }
+        // if ("term".equals(mode)) {
+        //     cart.setOrderTermSet(true);
+        // }
 
         CheckOutHelper checkOutHelper = new CheckOutHelper(dispatcher, delegator, cart);
         if ("taxEntry".equals(mode)) {
@@ -1088,16 +1088,16 @@ public class CheckOutEvents {
 
         String customerPartyId = cart.getPartyId();
 
-        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "term", "taxEntry", "payment",
-                "addparty", "paysplit"};
+        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "payment",
+                "paysplit"};
 
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
             // Force checks for the following
             requireCustomer = true;
             requireShipping = true;
             requireOptions = true;
-            processOrder = new String[]{"customer", "term", "shipping", "shipGroups", "options", "taxEntry",
-                    "payment", "addparty", "paysplit"};
+            processOrder = new String[]{"customer", "shipping", "shipGroups", "options",
+                    "payment", "paysplit"};
         }
 
         for (String currProcess : processOrder) {
@@ -1121,24 +1121,24 @@ public class CheckOutEvents {
                 if (requireOptions && !shippingOptionsSet) {
                     return "options";
                 }
-            } else if ("term".equals(currProcess)) {
-                if (requireTerm && !cart.isOrderTermSet()) {
-                    return "term";
-                }
-            } else if ("taxEntry".equals(currProcess)) {
-                if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
-                    return "taxEntry";
-                }
+            // } else if ("term".equals(currProcess)) {
+            //     if (requireTerm && !cart.isOrderTermSet()) {
+            //         return "term";
+            //     }
+            // } else if ("taxEntry".equals(currProcess)) {
+            //     if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+            //         return "taxEntry";
+            //     }
             } else if ("payment".equals(currProcess)) {
                 List<String> paymentMethodIds = cart.getPaymentMethodIds();
                 List<String> paymentMethodTypeIds = cart.getPaymentMethodTypeIds();
                 if (requirePayment && UtilValidate.isEmpty(paymentMethodIds) && UtilValidate.isEmpty(paymentMethodTypeIds)) {
                     return "payment";
                 }
-            } else if ("addparty".equals(currProcess)) {
-                if (requireAdditionalParty && cart.getAttribute("addpty") == null) {
-                    return "addparty";
-                }
+            // } else if ("addparty".equals(currProcess)) {
+            //     if (requireAdditionalParty && cart.getAttribute("addpty") == null) {
+            //         return "addparty";
+            //     }
             } else if ("paysplit".equals(currProcess)) {
                 if (isSingleUsePayment) {
                     return "paysplit";

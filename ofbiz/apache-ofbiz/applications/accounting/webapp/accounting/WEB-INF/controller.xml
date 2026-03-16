@@ -398,6 +398,24 @@ under the License.
         <security https="true" auth="true"/>
         <response name="success" type="view" value="paymentAttributes"/>
     </request-map>
+    <request-map uri="createpaymentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createDeduction"/>
+        <response name="success" type="view" value="paymentAttributes"/>
+        <response name="error" type="view" value="paymentAttributes"/>
+    </request-map>
+    <request-map uri="updatepaymentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateDeduction"/>
+        <response name="success" type="view" value="paymentAttributes"/>
+        <response name="error" type="view" value="paymentAttributes"/>
+    </request-map>
+    <request-map uri="deletepaymentDetails">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="deleteDeduction"/>
+        <response name="success" type="view" value="paymentAttributes"/>
+        <response name="error" type="view" value="paymentAttributes"/>
+    </request-map>
     <request-map uri="editPaymentApplications">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="editPaymentApplications"/>
