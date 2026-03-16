@@ -1992,4 +1992,39 @@ under the License.
     <attribute name="revReason" type="List" mode="IN" optional="true"/>
 
 </service>
+
+
+ <service name="createPreFeasibilityHeader" default-entity-name="PreFeasibilityHeader" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a Customer PO</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+    </service>
+
+    <service name="updatePreFeasibilityHeader" default-entity-name="PreFeasibilityHeader" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a Customer po</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="createPreFeasibilityPoints" default-entity-name="PreFeasibilityPoints" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a Customer PO</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+    </service>
+
+    <service name="updatePreFeasibilityPoints" default-entity-name="PreFeasibilityPoints" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a Customer po</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="createPreFeasibilityAddDetails" default-entity-name="PreFeasibilityAddDetails" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a Customer PO</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+    </service>
+
+    <service name="updatePreFeasibilityAddDetails" default-entity-name="PreFeasibilityAddDetails" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a Customer po</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
 </services>

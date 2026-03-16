@@ -2291,7 +2291,68 @@ under the License.
     <request-map uri="ViewShipment">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="ViewShipment"/>
-    </request-map>      
+    </request-map>
+    <request-map uri="feasibilityMenu">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="feasibilityMenu"/>
+    </request-map>
+    <request-map uri="PreFeasibilitySearch">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="PreFeasibilitySearch"/>
+    </request-map>  
+    <request-map uri="createPreFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createPreFeasibilityHeader"/>
+        <response name="success" type="view" value="EditPreFeasibility"/>
+        <response name="error" type="view" value="EditPreFeasibility"/>
+    </request-map>
+    <request-map uri="UpdatePreFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updatePreFeasibilityHeader"/>
+        <response name="success" type="view" value="EditPreFeasibility"/>
+        <response name="error" type="view" value="EditPreFeasibility"/>
+    </request-map> 
+    <request-map uri="EditPreFeasibility"><security https="true" auth="true"/><response name="success" type="view" value="EditPreFeasibility"/></request-map> 
+    <request-map uri="ViewPreFeasibility"><security https="true" auth="true"/><response name="success" type="view" value="ViewPreFeasibility"/></request-map>
+    <request-map uri="ListPreFeasibilityPoints"><security https="true" auth="true"/><response name="success" type="view" value="ListPreFeasibilityPoints"/></request-map>
+    <request-map uri="createPreFeasibilityPoint">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createPreFeasibilityPoints"/>
+        <response name="success" type="view" value="ListPreFeasibilityPoints"/>
+        <response name="error" type="view" value="ListPreFeasibilityPoints"/>
+    </request-map>
+    <request-map uri="updatePreFeasibilityPoint">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updatePreFeasibilityPoints"/>
+        <response name="success" type="view" value="ListPreFeasibilityPoints"/>
+        <response name="error" type="view" value="ListPreFeasibilityPoints"/>
+    </request-map>
+    <request-map uri="ListPreFeasibilityCon"><security https="true" auth="true"/><response name="success" type="view" value="ListPreFeasibilityCon"/></request-map>
+    <request-map uri="createPreFeasibilityCon">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createPreFeasibilityAddDetails"/>
+        <response name="success" type="view" value="ListPreFeasibilityCon"/>
+        <response name="error" type="view" value="ListPreFeasibilityCon"/>
+    </request-map>
+    <request-map uri="updatePreFeasibilityCon">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updatePreFeasibilityAddDetails"/>
+        <response name="success" type="view" value="ListPreFeasibilityCon"/>
+        <response name="error" type="view" value="ListPreFeasibilityCon"/>
+    </request-map>
+    <!-- <request-map uri="createQuoteItem">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createQuoteItem"/>
+        <response name="success" type="view" value="ListQuoteItems"/>
+        <response name="error" type="view" value="EditQuoteItem"/>
+    </request-map>
+    <request-map uri="updateQuoteItem">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateQuoteItem"/>
+        <response name="success" type="view" value="ListQuoteItems"/>
+        <response name="error" type="view" value="EditQuoteItem"/>
+    </request-map>  -->
+
     <request-map uri="NumberSeries">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="NumberSeries"/>
@@ -2358,6 +2419,8 @@ under the License.
     <response name="error" type="none"/>
 </request-map>
 
+
+
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2365,6 +2428,7 @@ under the License.
     <view-map name="teamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#teamFeasibility"/>
     <view-map name="FindTeamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#FindTeamFeasibility"/>
     <view-map name="ViewTeamFeasibilityScreen" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#ViewTeamFeasibilityScreen"/>
+    
     <view-map name="NumberSeries" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#NumberSeries"/>
     <view-map name="requestPDF" type="screenfop" page="component://order/widget/ordermgr/CustRequestScreens.xml#requestPDF" content-type="application/pdf" encoding="none"/>
     <view-map name="EditRequestReportMail" type="screen" page="component://order/widget/ordermgr/CustRequestScreens.xml#EditRequestReportMail"/>
@@ -2582,5 +2646,12 @@ under the License.
     <view-map name="PackingSlip.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#PackingSlip.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ShipmentManifest.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#ShipmentManifest.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ViewShipment" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#ViewShipment"/>
-   
+    <view-map name="ViewShipment" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#ViewShipment"/>
+    
+    <view-map name="ViewPreFeasibility" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ViewPreFeasibility"/>
+    <view-map name="EditPreFeasibility" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#EditPreFeasibility"/>
+    <view-map name="PreFeasibilitySearch" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#FindPreFeasibility"/>
+    <view-map name="ListPreFeasibilityPoints" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityPoints"/>
+    <view-map name="ListPreFeasibilityCon" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityCon"/>
+
 </site-conf>

@@ -37,6 +37,9 @@ under the License.
             </condition>
             <link target="FindQuote"/>
         </menu-item>
+        <menu-item name="feasibility" title="Feasibility">
+            <link target="PreFeasibilitySearch"/>
+        </menu-item>
         <menu-item name="workOrder" title="Work Order">
             <link target="FindWorkOrder"/>
         </menu-item>
@@ -855,7 +858,6 @@ under the License.
         </menu-item>
     </menu>
 
-
     <menu name="orderTermBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="forging" title="Add Forging Term">
             <link target="ListOrderTerms" >
@@ -885,6 +887,42 @@ under the License.
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="boItems"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="PreFeasibilityTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
+        <menu-item name="ViewPreFeasibility" title="View Pre Feasibility">
+            <link target="ViewPreFeasibility">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="ListPreFeasibilityPoints" title="Check / Evalution Points">
+            <link target="ListPreFeasibilityPoints">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        
+        <menu-item name="ListPreFeasibilityCon" title="Conclusion Details">
+            <link target="ListPreFeasibilityCon">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="preFeasibilityApprovalDetails" title="Document Handle Details">
+            <link target="preFeasibilityApprovalDetails">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="FeasibilitySubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+        menu-container-style="button-bar button-style-2">
+        <menu-item name="EditPreFeasibility" title="Edit Feasibility">
+            <link target="EditPreFeasibility">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="feasibilityReport" title="${uiLabelMap.CommonPdf}">
+            <link target="FeasibilityReport" >
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
             </link>
         </menu-item>
     </menu>
