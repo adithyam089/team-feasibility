@@ -1,5 +1,7 @@
 <style>
-
+body{
+    font-size:17px;
+}
 .training-tab{
     background:#2f6fad;
     color:#fff;
@@ -66,32 +68,71 @@
 
 .team-title{
     text-align:center;
-    font-size:28px;
+    font-size:35px;
     font-weight:600;
     color:#1f3c88;
     margin-bottom:25px;
     letter-spacing:0.5px;
 }
 
-/* ===== HEADER TABLE ===== */
+/* CARD STYLE */
+
+.team-info-card{
+    background:#ffffff;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:25px;
+    border:1px solid #e5e7eb;
+
+    /* elevation shadow */
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    transition:all .3s ease;
+    overflow:hidden;
+}
+
+/* hover animation */
+
+.team-info-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+
+/* TABLE */
 
 .team-info-table{
     width:100%;
     border-collapse:collapse;
-    margin-bottom:20px;
 }
 
 .team-info-table td{
-    border:1px solid #dcdcdc;
+    border:1px solid #e6e6e6;
     padding:10px;
     font-size:14px;
-    background:#fafafa;
 }
 
 .team-info-table td:first-child,
 .team-info-table td:nth-child(3){
     font-weight:600;
     width:15%;
+    background:#f7f8fb;
+}
+
+
+/* INPUT */
+
+.team-info-table input{
+    width:100%;
+    padding:6px 8px;
+    border:1px solid #dcdcdc;
+    border-radius:6px;
+    outline:none;
+}
+
+.team-info-table input:focus{
+    border-color:#173384;
+    box-shadow:0 0 0 2px rgba(23,51,132,0.08);
 }
 
 /* ===== FEASIBILITY BOX ===== */
@@ -132,14 +173,14 @@
     color:white;
     border:1px solid #1a3272;
     padding:10px;
-    font-size:16px;
+    font-size:18px;
     text-align:left;
 }
 
 .team-table td{
     border:1px solid #dcdcdc;
     padding:8px;
-    font-size:15px;
+    font-size:17px;
     vertical-align:middle;
 }
 
@@ -182,13 +223,12 @@ input[type=date],
 textarea,
 select{
     width:100%;
-    padding:7px 8px;
+    padding:10px 12px;
     border:1px solid #cfd6e4;
-    border-radius:5px;
-    font-size:13px;
+    border-radius:6px;
+    font-size:16px;
     background:white;
 }
-
 /* consideration text field */
 
 .team-table input[type=text]{
@@ -264,7 +304,7 @@ font-size:12px;
     border:1px solid #d6dce5;
     border-top:none;
     padding:14px;
-    font-size:13px;
+    font-size:15px;
     line-height:1.7;
     background:#ffffff;
     color:#444;
@@ -351,34 +391,39 @@ TEAM FEASIBILITY COMMITMENT
 <form id="feasibilityForm">
 
 <!-- HEADER DETAILS -->
+<!-- HEADER DETAILS CARD -->
+
+<div class="team-info-card">
 
 <table class="team-info-table">
 
 <tr>
 <td>Document No</td>
-<td><input type="text" name="documentNo"/></td>
+<td><input type="text" name="documentNo"></td>
 
 <td>Date</td>
-<td><input type="date" name="date"/></td>
+<td><input type="date" name="date"></td>
 </tr>
 
 <tr>
 <td>Customer</td>
-<td><input type="text" name="customer"/></td>
+<td><input type="text" name="customer"></td>
 
 <td>Part No</td>
-<td><input type="text" name="partNo"/></td>
+<td><input type="text" name="partNo"></td>
 </tr>
 
 <tr>
 <td>Part Name</td>
-<td><input type="text" name="partName"/></td>
+<td><input type="text" name="partName"></td>
 
 <td>Rev No / Date</td>
-<td><input type="text" name="revNo"/></td>
+<td><input type="text" name="revNo"></td>
 </tr>
 
 </table>
+
+</div>
 <table style="width:100%; border-collapse:collapse; margin-top:10px;">
 
 <tr>
@@ -971,12 +1016,17 @@ Revision Details
 <script>
 function validateHeaderFields(){
 
-    var documentNo = document.querySelector('[name="documentNo"]').value.trim();
+var documentNo = document.querySelector('[name="documentNo"]').value.trim();
     var date = document.querySelector('[name="date"]').value.trim();
     var customer = document.querySelector('[name="customer"]').value.trim();
     var partNo = document.querySelector('[name="partNo"]').value.trim();
     var partName = document.querySelector('[name="partName"]').value.trim();
     var revNo = document.querySelector('[name="revNo"]').value.trim();
+
+    var conclusion = document.querySelector('[name="conclusion"]').value.trim();
+    var targetDate = document.querySelector('[name="targetDate"]').value.trim();
+    var responsibility = document.querySelector('[name="responsibility"]').value.trim();
+
 
     if(documentNo === ""){
         alert("Please enter Document No");
@@ -1005,6 +1055,21 @@ function validateHeaderFields(){
 
     if(revNo === ""){
         alert("Please enter Revision No / Date");
+        return false;
+    }
+
+    if(conclusion === ""){
+        alert("Please select Conclusion");
+        return false;
+    }
+
+    if(targetDate === ""){
+        alert("Please select Target Date");
+        return false;
+    }
+
+    if(responsibility === ""){
+        alert("Please enter Responsibility");
         return false;
     }
 

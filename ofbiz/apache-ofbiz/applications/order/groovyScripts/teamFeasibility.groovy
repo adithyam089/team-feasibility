@@ -612,39 +612,105 @@ if (!purposeList) {
         Debug.logInfo("===== CFT UPDATE END =====", module)
 
 
+    /* ===============================
+   UPDATE REVISION TABLE
+=============================== */
+
+Debug.logInfo("===== REVISION SAVE START =====", module)
+
+def revIdList   = params.revisionId
+def revNoList   = params.revNo
+def revDateList = params.revDate
+def reasonList  = params.revReason
+
+if (revNoList) {
+
+    for (int i = 0; i < revNoList.size(); i++) {
+
+        def revisionId = revIdList?.getAt(i)
+        def revNo      = revNoList?.getAt(i)?.trim()
+        def revDate    = revDateList?.getAt(i)
+        def reason     = reasonList?.getAt(i)?.trim()
+
+        /* Skip completely empty row */
+        if (!revNo && !revDate && !reason) {
+            continue
+        }
+
         /* ===============================
-           UPDATE REVISION TABLE
+           UPDATE EXISTING RECORD
         =============================== */
 
-        Debug.logInfo("===== REVISION UPDATE START =====", module)
+        if (revisionId) {
 
-        def revRows = delegator.findByAnd(
-                "TeamFeasibilityRevision",
-                [feasibilityId: feasibilityId],
-                null,
-                false
-        )
+            def row = delegator.findOne(
+                    "TeamFeasibilityRevision",
+                    [revisionId: revisionId],
+                    false
+            )
 
-        def revNoList = params.revNo
-        def revDateList = params.revDate
-        def reasonList = params.revReason
+            if (row) {
 
-        if (revRows && revNoList) {
+                boolean changed = false
 
-            for (int i = 0; i < revRows.size(); i++) {
+                if (row.revNo != revNo) {
+                    row.revNo = revNo
+                    changed = true
+                }
 
-                def row = revRows[i]
+                if (row.revDate != revDate) {
+                    row.revDate = revDate
+                    changed = true
+                }
 
-                row.revNo = revNoList?.getAt(i)
-                row.revDate = revDateList?.getAt(i)
-                row.reason = reasonList?.getAt(i)
+                if (row.reason != reason) {
+                    row.reason = reason
+                    changed = true
+                }
 
-                row.store()
+                if (changed) {
+                    row.store()
+                }
+            }
+
+        }
+
+        /* ===============================
+           CREATE NEW RECORD
+        =============================== */
+
+        else {
+
+            /* Check duplicate revision */
+            def existingRev = org.apache.ofbiz.entity.util.EntityQuery.use(delegator)
+                    .from("TeamFeasibilityRevision")
+                    .where("feasibilityId", feasibilityId,
+                           "revNo", revNo)
+                    .queryFirst()
+
+            if (!existingRev) {
+
+                delegator.create("TeamFeasibilityRevision", [
+                        revisionId   : delegator.getNextSeqId("TeamFeasibilityRevision"),
+                        feasibilityId: feasibilityId,
+                        revNo        : revNo,
+                        revDate      : revDate,
+                        reason       : reason
+                ])
+
+                Debug.logInfo("New revision created : " + revNo, module)
+
+            } else {
+
+                Debug.logInfo("Duplicate revision skipped : " + revNo, module)
+
             }
         }
 
-        Debug.logInfo("===== REVISION UPDATE END =====", module)
+    }
+}
 
+Debug.logInfo("===== REVISION SAVE END =====", module)
         Debug.logInfo("=== UPDATE TEAM FEASIBILITY SUCCESS ===", module)
 
         return ServiceUtil.returnSuccess("Feasibility Updated Successfully")
