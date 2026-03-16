@@ -2377,50 +2377,43 @@ under the License.
       <response name="error" type="view" value="createContractReviewForm"/>
     </request-map>
 
-</request-map>
-
-
-<request-map uri="teamFeasibility">
-    <security https="true" auth="true"/>
-    <response name="success" type="view" value="teamFeasibility"/>
-</request-map>
-<request-map uri="createTeamFeasibility">
-    <security https="true" auth="true"/>
-    <event type="service" invoke="createTeamFeasibility"/>
-    <response name="success" type="view" value="teamFeasibility"/>
-    <response name="error" type="view" value="teamFeasibility"/>
-</request-map>
-<request-map uri="FindTeamFeasibility">
-    <security https="true" auth="true"/>
-    <response name="success" type="view" value="FindTeamFeasibility"/>
-</request-map>
-<request-map uri="ViewTeamFeasibility">
-    <security https="true" auth="true"/>
-
-    <event type="service"
+    <request-map uri="teamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="teamFeasibility"/>
+    </request-map>
+    <request-map uri="createTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="createTeamFeasibility"/>
+        <response name="success" type="view" value="teamFeasibility"/>
+        <response name="error" type="view" value="teamFeasibility"/>
+    </request-map>
+    <request-map uri="FindTeamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="FindTeamFeasibility"/>
+    </request-map>
+    <request-map uri="ViewTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service"
            invoke="getTeamFeasibilityDetail"/>
-
-    <response name="success"
+        <response name="success"
               type="view"
               value="ViewTeamFeasibilityScreen"/>
-
-    <response name="error"
+        <response name="error"
               type="view"
               value="error"/>
-</request-map>
-<request-map uri="updateTeamFeasibility">
-    <security https="true" auth="true"/>
-    <event type="service" invoke="updateTeamFeasibility"/>
-    <response name="success" type="none"/>
-    <response name="error" type="none"/>
-</request-map>
-<request-map uri="printTeamFeasibility">
-    <security https="true" auth="true"/>
-
-    <response name="success"
+    </request-map>
+    <request-map uri="updateTeamFeasibility">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="updateTeamFeasibility"/>
+        <response name="success" type="none"/>
+        <response name="error" type="none"/>
+    </request-map>
+    <request-map uri="printTeamFeasibility">
+        <security https="true" auth="true"/>
+        <response name="success"
               type="view"
               value="printTeamFeasibility"/>
-</request-map>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
