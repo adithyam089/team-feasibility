@@ -2314,7 +2314,63 @@ under the License.
     <event type="service" invoke="deleteNumberSeries"/>
     <response name="success" type="view" value="NumberSeries"/>
     <response name="error" type="view" value="NumberSeries"/>
-</request-map>
+    </request-map>
+
+    <!-- Show create form -->
+    <request-map uri="contractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="FindContractReview"/>
+    </request-map>
+
+    <request-map uri="createContractReviewForm">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <request-map uri="ViewContractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="ViewContractReview"/>
+    </request-map>    
+
+    <!-- Process create -->
+    <request-map uri="createContractReview">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="createContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <!-- Show edit form -->
+    <request-map uri="editContractReviewForm">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="getContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="contractReview"/>
+    </request-map>
+
+    <!-- Process update -->
+    <request-map uri="updateContractReview">
+      <security https="true" auth="true"/>
+      <event type="service" invoke="updateContractReview"/>
+      <response name="success" type="view" value="createContractReviewForm"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
+    <!-- Delete -->
+    <request-map uri="deleteContractReview">
+      <security https="true" auth="true"/>
+        <event type="service" invoke="deleteContractReview"/>
+      <response name="success" type="view" value="contractReview"/>
+      <response name="error" type="view" value="contractReview"/>
+    </request-map>
+
+    <!-- Print -->
+    <request-map uri="printContractReview">
+      <security https="true" auth="true"/>
+      <response name="success" type="view" value="printContractReview"/>
+      <response name="error" type="view" value="createContractReviewForm"/>
+    </request-map>
+
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2535,5 +2591,11 @@ under the License.
     <view-map name="PackingSlip.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#PackingSlip.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ShipmentManifest.pdf" type="screenfop" page="component://product/widget/facility/ShipmentScreens.xml#ShipmentManifest.fo" content-type="application/pdf" encoding="none"/>
     <view-map name="ViewShipment" type="screen" page="component://product/widget/facility/ShipmentScreens.xml#ViewShipment"/>
-   
+
+    <!-- List all contract reviews -->
+    <view-map name="FindContractReview" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#FindContractReview"/>
+    <view-map name="createContractReviewForm" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#createContractReviewForm"/>
+    <view-map name="ViewContractReview" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#ViewContractReview"/>
+    <view-map name="printContractReview" type="screenfop" page="component://order/widget/ordermgr/ContractReviewScreens.xml#PrintContractReview" content-type="application/pdf" encoding="none"/>
+
 </site-conf>

@@ -204,7 +204,7 @@ def createAuditNC() {
     delegator.create("DocumentApprovel", [
         genId    : delegator.getNextSeqId("DocumentApprovel"),
         docId    : ncReportId,
-        docType :"NC"
+        docType  : "NC",
         statusId : "Send Approval to MR",
         partyId  : data.sendToApprover
     ])

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xmlns="http://ofbiz.apache.org/Widget-Form" xsi:schemaLocation="http://ofbiz.apache.org/Widget-Form http://ofbiz.apache.org/dtds/widget-form.xsd">
+
+
+<form name="FindContractReview"
+      target="contractReview"
+      title=""
+      type="single"
+      default-map-name="parameters"
+      header-row-style="header-row"
+      default-table-style="basic-table">
+
+    <!-- ================= Contract Review Id ================= -->
+    <field name="contractReviewId" title="Contract Review Id">
+        <text/>
+    </field>
+    <field name="contractReviewId_op"><hidden value="starts-with"/></field>
+    <field name="contractReviewId_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Customer PO Number ================= -->
+    <field name="customerPoNo" title="Customer PO No.">
+        <text/>
+    </field>
+    <field name="customerPoNo_op"><hidden value="starts-with"/></field>
+    <field name="customerPoNo_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Work Order Number ================= -->
+    <field name="workOrderNo" title="Work Order No.">
+        <text/>
+    </field>
+    <field name="workOrderNo_op"><hidden value="starts-with"/></field>
+    <field name="workOrderNo_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Quotation Reference No ================= -->
+    <field name="quotationRefNo" title="Quotation Ref. No.">
+        <text/>
+    </field>
+    <field name="quotationRefNo_op"><hidden value="starts-with"/></field>
+    <field name="quotationRefNo_ic"><hidden value="Y"/></field>
+
+    <!-- ================= Prepared By ================= -->
+    <field name="preparedBy" title="Prepared By">
+        <text/>
+    </field>
+    <field name="preparedBy_op"><hidden value="starts-with"/></field>
+    <field name="preparedBy_ic"><hidden value="Y"/></field>
+
+    <!-- Hidden -->
+    <field name="noConditionFind"><hidden value="Y"/></field>
+    <field name="action"><hidden value="search"/></field>
+    <field name="listAll"><hidden value="Y"/></field>
+
+    <!-- ================= Submit ================= -->
+    <field name="submitButton"
+           title="${uiLabelMap.CommonFind}"
+           widget-style="smallSubmit">
+        <submit button-type="button"/>
+    </field>
+
+</form>
+
+
+<!-- ================================================================
+     LIST FORM
+     ================================================================ -->
+<form name="ListContractReview"
+      list-name="contractReviewList"
+      target=""
+      title=""
+      type="list"
+      odd-row-style="alternate-row"
+      default-table-style="basic-table hover-bar"
+      paginate-target="contractReview">
+
+    <actions>
+        <service service-name="performFind" result-map="result" result-map-list="contractReviewList">
+            <field-map field-name="inputFields" from-field="parameters"/>
+            <field-map field-name="entityName" value="ContractReview"/>
+            <field-map field-name="viewIndex" from-field="viewIndex"/>
+            <field-map field-name="viewSize" from-field="viewSize"/>
+            <field-map field-name="orderBy" from-field="-createdDate"/>
+        </service>
+    </actions>
+
+    <auto-fields-entity entity-name="ContractReview" default-field-type="display"/>
+
+    <!-- Contract Review Id as hyperlink -->
+    <field name="contractReviewId" title="Contract Review Id" widget-style="buttontext">
+        <hyperlink description="${contractReviewId}" target="ViewContractReview" also-hidden="false">
+            <parameter param-name="contractReviewId"/>
+            <parameter param-name="printDoc" value="done"/>
+        </hyperlink>
+    </field>
+
+    <field name="customerPoNo"   title="Customer PO No."></field>
+    <field name="workOrderNo"    title="Work Order No."></field>
+    <field name="quotationRefNo" title="Quotation Ref. No."></field>
+    <field name="gstRate"        title="GST Rate (%)"></field>
+    <field name="preparedBy"     title="Prepared By"></field>
+    <field name="reviewedBy"     title="Reviewed By"></field>
+    <field name="approvedBy"     title="Approved By"></field>
+
+    <field name="createdDate" title="Created Date">
+        <display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(createdDate)}"/>
+    </field>
+
+    <!-- Hide all row-level detail fields from list view -->
+    <field name="row1Acceptable"><hidden/></field>
+    <field name="row1Deviation"><hidden/></field>
+    <field name="row2Acceptable"><hidden/></field>
+    <field name="row2Deviation"><hidden/></field>
+    <field name="row3Acceptable"><hidden/></field>
+    <field name="row3Deviation"><hidden/></field>
+    <field name="row4Acceptable"><hidden/></field>
+    <field name="row4Deviation"><hidden/></field>
+    <field name="row5Acceptable"><hidden/></field>
+    <field name="row5Deviation"><hidden/></field>
+    <field name="row6Acceptable"><hidden/></field>
+    <field name="row6Deviation"><hidden/></field>
+    <field name="row7Acceptable"><hidden/></field>
+    <field name="row7Deviation"><hidden/></field>
+    <field name="row8Acceptable"><hidden/></field>
+    <field name="row8Deviation"><hidden/></field>
+    <field name="row9Acceptable"><hidden/></field>
+    <field name="row9Deviation"><hidden/></field>
+    <field name="row9aAcceptable"><hidden/></field>
+    <field name="row9aDeviation"><hidden/></field>
+    <field name="row9bAcceptable"><hidden/></field>
+    <field name="row9bDeviation"><hidden/></field>
+    <field name="row9cAcceptable"><hidden/></field>
+    <field name="row9cDeviation"><hidden/></field>
+    <field name="row10Acceptable"><hidden/></field>
+    <field name="row10Deviation"><hidden/></field>
+    <field name="row11Acceptable"><hidden/></field>
+    <field name="row11Deviation"><hidden/></field>
+    <field name="row12Acceptable"><hidden/></field>
+    <field name="row12Deviation"><hidden/></field>
+    <field name="row13Acceptable"><hidden/></field>
+    <field name="row13Deviation"><hidden/></field>
+    <field name="row14Acceptable"><hidden/></field>
+    <field name="row14Deviation"><hidden/></field>
+    <field name="row15Acceptable"><hidden/></field>
+    <field name="row15Deviation"><hidden/></field>
+    <field name="row16Acceptable"><hidden/></field>
+    <field name="row16Deviation"><hidden/></field>
+    <field name="row17Acceptable"><hidden/></field>
+    <field name="row17Deviation"><hidden/></field>
+    <field name="row18Acceptable"><hidden/></field>
+    <field name="row18Deviation"><hidden/></field>
+    <field name="row19Acceptable"><hidden/></field>
+    <field name="row19Deviation"><hidden/></field>
+    <field name="row20Acceptable"><hidden/></field>
+    <field name="row20Deviation"><hidden/></field>
+    <field name="row21Acceptable"><hidden/></field>
+    <field name="row21Deviation"><hidden/></field>
+    <field name="row22Acceptable"><hidden/></field>
+    <field name="row22Deviation"><hidden/></field>
+    <field name="row23Acceptable"><hidden/></field>
+    <field name="row23Remarks"><hidden/></field>
+    <field name="createdByUserLogin"><hidden/></field>
+    <field name="lastModifiedDate"><hidden/></field>
+    <field name="lastModifiedByUserLogin"><hidden/></field>
+
+</form>
+
+</forms>
