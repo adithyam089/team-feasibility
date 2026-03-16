@@ -21,9 +21,23 @@ under the License.
 <#assign cgstMap = {}>
 <#assign sgstMap = {}>
 <#assign igstMap = {}>
+<#assign totalTaxAmount =0 >
+<#assign gstTotal = 0>
 
 <#list orderAdjustments as adj>
 
+    <#if adj.orderItemSeqId == orderItem.orderItemSeqId
+        && (adj.orderAdjustmentTypeId == "IGST"
+        || adj.orderAdjustmentTypeId == "CGST"
+        || adj.orderAdjustmentTypeId == "SGST")>
+        <#assign gstTotal = gstTotal + adj.amount>
+         
+    </#if>
+
+</#list>
+<#assign totalTaxAmount = totalTaxAmount + gstTotal>
+<#list orderAdjustments as adj>
+    
     <#assign percent = adj.sourcePercentage!0>
     <#assign key = percent?string>
 
@@ -340,7 +354,7 @@ under the License.
                     </fo:table-cell>
 
                     <fo:table-cell padding="5pt" text-align="right">
-                        <fo:block>
+                        <fo:block font-family="NotoSans">
                             <@ofbizCurrency amount=igstMap[p] isoCode=currencyUomId/>
                         </fo:block>
                     </fo:table-cell>
@@ -358,7 +372,7 @@ under the License.
                         </fo:table-cell>
 
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block>
+                            <fo:block font-family="NotoSans">
                                 <@ofbizCurrency amount=cgstMap[p] isoCode=currencyUomId/>
                             </fo:block>
                         </fo:table-cell>
@@ -372,7 +386,7 @@ under the License.
                         </fo:table-cell>
 
                         <fo:table-cell text-align="right">
-                            <fo:block>
+                            <fo:block font-family="NotoSans">
                                 <@ofbizCurrency amount=sgstMap[p] isoCode=currencyUomId/>
                             </fo:block>
                         </fo:table-cell>
@@ -399,7 +413,7 @@ under the License.
                             <fo:block font-weight="bold">Total Amount:</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=grandTotal isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=grandTotal+totalTaxAmount isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
