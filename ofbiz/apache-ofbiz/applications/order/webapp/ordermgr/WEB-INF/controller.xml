@@ -2470,9 +2470,6 @@ under the License.
     <response name="error" type="none"/>
 </request-map>
 
-
-
-    </request-map>
     <request-map uri="updateTeamFeasibility">
         <security https="true" auth="true"/>
         <event type="service" invoke="updateTeamFeasibility"/>
