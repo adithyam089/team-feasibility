@@ -281,7 +281,6 @@
                                 <label>Reviewed By</label>
                                 <input type="text" name="review" required />
                             </div>
-
                         <#elseif !auditHeader.approveBy?has_content>
                             <div class="form-group">
                                 <label>Acknowledged By</label>

@@ -250,8 +250,6 @@ under the License.
     </section>
 </screen>
 
-
-
 <screen name="PreTeamFeasibility">
     <section>
         <actions>
@@ -296,32 +294,7 @@ under the License.
         </widgets>
     </section>
 </screen>
-<screen name="ViewPreTeamFeasibilityScreen">
-    <section>
-        <actions>
-            <set field="feasibilityId" from-field="parameters.feasibilityId"/>
-            <service service-name="getTeamFeasibilityDetail" result-map="resultMap">
-                <field-map field-name="feasibilityId" from-field="parameters.feasibilityId"/>
-            </service>
-            <set field="header" from-field="resultMap.header"/>
-            <set field="dataList" from-field="resultMap.dataList"/>
-            <set field="trainingList" from-field="resultMap.trainingList"/>
-            <set field="cftList" from-field="resultMap.cftList"/>
-            <set field="revisionList" from-field="resultMap.revisionList"/>
-        </actions>
-        <widgets>
-            <decorator-screen name="CommonOrderHeaderDecorator">
-                <decorator-section name="body">
-                    <platform-specific>
-                        <html>
-                            <html-template
-                                location="component://order/template/order/PreTeamFeasibilityView.ftl"/>
-                        </html>
-                    </platform-specific>
-                </decorator-section>
-            </decorator-screen>
-        </widgets>
-    </section>
+
 <screen name="printTeamFeasibility">
 
     <section>

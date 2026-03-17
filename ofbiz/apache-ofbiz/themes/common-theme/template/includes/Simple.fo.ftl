@@ -22,7 +22,7 @@ under the License.
     <#if defaultFontFamily?has_content>font-family="${defaultFontFamily}"</#if>>
   <fo:layout-master-set>
     <fo:simple-page-master master-name="simple-portrait"
-        page-width="8.5in" page-height="11in"
+        page-width="${pageLayoutWidth?default("8.5in")}" page-height="11in"
         margin-top="0.3in" margin-bottom="0.3in"
         margin-left="0.4in" margin-right="0.3in">
       <fo:region-body margin-left="<#if isQspDoc?? && isQspDoc == "Y">0.2in</#if>" margin-top="<#if isQspDoc?? && isQspDoc == "Y">1.2in<#else>1in</#if>" margin-bottom="0.5in"/>
@@ -147,7 +147,98 @@ under the License.
     </fo:table-body>
   </fo:table>
     </fo:block>
+  <#elseif preFeasibility?has_content>
+     <fo:block>
+  <fo:table width="100%" table-layout="fixed" border="1pt solid black" >
+    <fo:table-column column-width="18%"/>
+    <fo:table-column column-width="52%"/>
+    <fo:table-column column-width="30%"/>
 
+    <fo:table-body>
+      <fo:table-row >
+
+        <!-- LOGO -->
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
+          <fo:block text-align="center">
+            <#if logoImageUrl??>
+              <fo:external-graphic src="${logoImageUrl}"
+                                   height="48px"
+                                   content-height="scale-to-fit"/>
+            </#if>
+          </fo:block>
+        </fo:table-cell>
+
+        <!-- TITLE -->
+        <fo:table-cell padding="6pt" display-align="center" border-right="1pt solid black">
+          <fo:block text-align="center"
+                    font-size="13pt"
+                    font-weight="bold"
+                    letter-spacing="0.5pt">
+            Pre Feasibility Report
+          </fo:block>
+         
+        </fo:table-cell>
+
+        <!-- DOCUMENT DETAILS -->
+        <fo:table-cell >
+<fo:table width="100%" table-layout="fixed" >
+
+  <fo:table-column column-width="45%"/>
+  <fo:table-column column-width="55%"/>
+
+  <fo:table-body>
+
+    <!-- Doc No -->
+    <fo:table-row>
+      <fo:table-cell padding="4pt" border="1pt solid black">
+        <fo:block font-size="8.5pt" font-weight="bold">Formate No</fo:block>
+      </fo:table-cell>
+      <fo:table-cell padding="4pt" border="1pt solid black">
+        <fo:block font-size="8.5pt">IY / NPD / D / R / 03 </fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+
+    <!-- Issue No / Date -->
+    <fo:table-row>
+      <fo:table-cell padding="4pt" border="1pt solid black">
+        <fo:block font-size="8.5pt" font-weight="bold">Rev No / Date</fo:block>
+      </fo:table-cell>
+      <fo:table-cell padding="4pt" border="1pt solid black">
+        <fo:block font-size="8.5pt">
+           06 / 16.09.2024
+        </fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+
+    <!-- Rev No / Date -->
+    <fo:table-row>
+      <fo:table-cell border="1pt solid black" padding="4pt">
+        <fo:block font-size="8.5pt" font-weight="bold">Doc No</fo:block>
+      </fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
+        <fo:block font-size="8.5pt">
+          ${feasibility.docId!""}
+        </fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+    <fo:table-row>
+      <fo:table-cell border="1pt solid black" padding="4pt">
+        <fo:block font-size="8.5pt" font-weight="bold">Rev No</fo:block>
+      </fo:table-cell>
+      <fo:table-cell border="1pt solid black" padding="4pt">
+        <fo:block font-size="8.5pt">
+          ${feasibility.revNo!""}
+        </fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+  </fo:table-body>
+</fo:table>
+        </fo:table-cell>
+
+      </fo:table-row>
+    </fo:table-body>
+  </fo:table>
+    </fo:block>
   <#else>
       <fo:table table-layout="fixed">
         <fo:table-column column-number="1" column-width="proportional-column-width(50)"/>

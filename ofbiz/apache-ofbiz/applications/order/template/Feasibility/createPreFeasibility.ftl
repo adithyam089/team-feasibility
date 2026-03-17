@@ -448,7 +448,7 @@ font-weight:bold;
 
 <div class="top-title-container">
     <h1></h1>
-    <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
+    <a style="color:white;font-size:1.2rem;" href="PreFeasibilitySearch"><button id="printBtn">Back</button></a> 
   </div>
 <div class="container">
   <header class="header">
@@ -525,15 +525,17 @@ font-weight:bold;
 </tr>
 </thead>
       <tbody>
+      <#list points as data>
          <tr>
-            <td><div class="cell-editable" contenteditable="true">1</div></td>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
+            <td><div class="cell-editable" contenteditable="true">${data_index}</div></td>
+            <td><div class="cell-editable" contenteditable="true">${data.points}</div></td>
              <td><select class="select-risk">
                     <option value=" "></option>
                     <option value="Y">Yes</option>
                     <option value="N">No</option>
                 </select></td>
             <td><select class="select-risk o1">
+                    <option value=" "></option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -541,6 +543,7 @@ font-weight:bold;
                     <option value="5">5</option>
                 </select></td>
             <td><select class="select-risk c1">
+                    <option value=" "></option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -551,11 +554,34 @@ font-weight:bold;
              <td><div class="cell-editable criteria" contenteditable="true"></div></td>
             <td><div class="cell-editable" contenteditable="true"></div></td>
         </tr>
+        </#list>
       </tbody>
     </table>
   </div>
 
-  
+   <footer class="footer">
+      <div>
+      <label for="preparer">Conclusion</label>
+      <select id="conclusion">
+                    <option value=""></option>
+                    <option value="Feasibile">Feasibile</option>
+                    <option value="Attention Required">Attention Required</option>
+                    <option value="Not Feasible">Not Feasible</option>
+                </select></div>
+      <div><label for="reason">Reason if Not Feasible: </label>
+      <input id="hod" type="text" /></div>
+      <div><label for="hod">Regret Letter to Customer sent on: </label>
+      <input id="letter" type="text" /></div>
+      <div>
+      <label for="preparer">Training topic's</label>
+      <select id="training">
+                    <option value=""></option>
+                    <option value="Qc - Testing Training">Qc - Testing Training</option>
+                    <option value="Production - Assembly Training">Production - Assembly Training</option>
+                    <option value="Product Training"> Product Training  </option>
+                    <option value="Not Required">  Not Required  </option>
+                </select></div>
+    </footer>
   <#if ramsOutputTitle?has_content>  
     <footer class="footer">
       <div>
@@ -565,23 +591,7 @@ font-weight:bold;
       <input id="hod" type="text" value="${ramsOutputTitle.hod!""}"/></div>
     </footer>
     <#else>
-    <footer class="footer">
-  <div>
-      <label for="preparer">submit for review/ approval</label>
-      <select id="senderApprover">
-      <option value=""></option>
-        <#list userLoginList as login>
-          <option value="${login.userLoginId}">${login.partyId}</option>
-        </#list>
-      </select>
-      <label for="preparer">Acknowledgement needed</label>
-      <select id="mergeCheckbox">
-        <option value=""></option>
-        <option value="Y">Yes</option>
-        <option value="N">No</option>
-      </select>
-  </div>
-    </footer>
+    
   </#if>
 
 <div id="toast" class="toast"></div>
@@ -781,22 +791,11 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
     else rpn1Div.classList.add("low");
   }
 
-  function updateRPN2() {
-    const a = parseInt(o2Select.value, 10) || 0;
-    const b = parseInt(c2Select.value, 10) || 0;
-    rpn2Div.textContent = a * b || "";
-    rpn2Div.classList.remove("low","medium","high");
-    const v2 = a * b;
-    if (v2 >= 9) rpn2Div.classList.add("high");
-    else if (v2 >= 4) rpn2Div.classList.add("medium");
-    else rpn2Div.classList.add("low");
-  }
+
 
   // Attach listeners
   o1Select.addEventListener("change", updateRPN1);
   c1Select.addEventListener("change", updateRPN1);
-  o2Select.addEventListener("change", updateRPN2);
-  c2Select.addEventListener("change", updateRPN2);
 
   // Initial calculation
   updateRPN1();
@@ -852,129 +851,102 @@ function setupRiskCalculations(row) {
 
 }
 document.addEventListener("DOMContentLoaded", () => {
-
- function updateFemaNumber(femano, rev) {
-    let cleaned = femano.replace(/_R\d+$/, ""); // remove _R followed by digits at the end
-    return cleaned + "_R" + rev;
-}
-
-// Apply to existing rows on page load
-document.querySelectorAll("table tbody tr").forEach(setupRiskCalculations);
-let riskDocId;
+document.querySelectorAll(".scroll-wrapper tbody tr").forEach(row => {
+    setupRiskCalculations(row);
+});
 document.getElementById("SaveBtn").addEventListener("click", function () {
-  const acknolwedge = document.getElementById("mergeCheckbox").value;
-  const sender = document.getElementById("senderApprover").value;
-  const saveDate = document.getElementById("saveDate").value;
-  const data = [];
+  let result = {};
 
- ;
-  const rows = document.querySelectorAll("table tbody tr");
-  rows.forEach(row => {
-    const rowData = {};
+    // HEADER VALUES
+    result.header = {
+        docId: document.getElementById("docId").value,
+        revision: document.getElementById("revision").value,
+        enquiryRefNo: document.getElementById("enquiryRefNo").value,
+        customerName: document.getElementById("customerName").value,
+        partNumber: document.getElementById("partNumber").value,
+        drgRevNo: document.getElementById("drgRevNo").value,
+        partName: document.getElementById("partName").value,
+        feasibilityDate: document.getElementById("feasibilityDate").value
+    };
 
-    const cells = row.querySelectorAll("td");
-    const inputTypes = Array.from(cells).map(cell => {
-      if (cell.querySelector("input[type='date']")) return "date";
-      if (cell.querySelector("select")) return "select";
-      if (cell.querySelector("div.cell-editable")) return "editable";
-      return "text";
+    // TABLE ROW DATA
+    result.points = [];
+
+    document.querySelectorAll(".scroll-wrapper tbody tr").forEach((row, index) => {
+
+        let rowData = {
+            slNo: row.cells[0].innerText.trim(),
+            checkPoint: row.cells[1].innerText.trim(),
+            status: row.querySelector(".select-risk")?.value,
+            occurrence: row.querySelector(".o1")?.value,
+            consequence: row.querySelector(".c1")?.value,
+            rpn: row.querySelector(".risk-sum")?.innerText,
+            criteria: row.querySelector(".criteria")?.innerText,
+            responsibility: row.cells[7].innerText.trim()
+        };
+
+        result.points.push(rowData);
     });
-    
-    let index = 0;
-    const interestedParties = cells[1].innerText.trim();
 
-    if(interestedParties){
-    rowData["serialNo"] = cells[0].innerText.trim();
-    rowData["interestedParties"] = cells[1].innerText.trim();
-    rowData["riskIdentified"] = cells[2].innerText.trim();
-    
-    rowData["consequences"] = cells[3].innerText.trim();
-    
-    rowData["opportunities"] = cells[4].innerText.trim();
-  
-    rowData["O1"] = cells[5].querySelector("select")?.value || "";
-    rowData["C1"] = cells[6].querySelector("select")?.value || "";
-    rowData["rpn1"] = cells[7].innerText.trim();
-    rowData["controlsAvailable"] = cells[8].innerText.trim();
-
-    rowData["O2"] = cells[9].querySelector("select")?.value || "";
-    rowData["C2"] = cells[10].querySelector("select")?.value || "";
-    rowData["rpn2"] = cells[11].innerText.trim();  // this is auto-calculated
-
-    rowData["riskAcceptance"] = cells[12].innerText.trim();
-    rowData["actionPlan"] = cells[13].innerText.trim();
-    rowData["responsibility"] = cells[14].innerText.trim();
-    rowData["targetDate"] = cells[15].querySelector("input")?.value || "";
-
-    data.push(rowData);
-    }
-  });
-
-  rowDataHeader={
-    nextSender:sender,
-    acknolwedge:acknolwedge,
-    saveDate:saveDate,
-    type:"As9100"
-  }
-  console.log("running")
-   data.push(rowDataHeader);
-   console.log(data)
-const payload = JSON.stringify({ riskManagement : data });
+    // FOOTER VALUES
+    result.footer = {
+        conclusion: document.getElementById("conclusion").value,
+        reason: document.getElementById("hod").value,
+        letterDate: document.getElementById("letter").value,
+        training: document.getElementById("training").value
+    };
+   
+   console.log(result)
+   const payload = JSON.stringify({ PreFeasibility : result });
     document.getElementById("loadingOverlay").style.display = "flex";
 
       // Prepare the XHR request
       const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/AuditReport/control/createRiskManagement", true);
+      xhr.open("POST", "/ordermgr/control/createPreFeasibility", true);
       xhr.setRequestHeader("Content-Type", "application/json");
       setTimeout
       xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
            document.getElementById("loadingOverlay").style.display = "none";
-           document.getElementById("SaveBtn").style.display="none";
            document.getElementById("addRowBtn").style.display="none";
           if (xhr.status === 200) {
             console.log("Success:", xhr.responseText);
             alert("Data Stored successfully.");
-            window.location.href = "/AuditReport/control/viewriskManagement?printdoc=done&docId=" + encodeURIComponent(docIdNew);
+            
           } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");
           }
         }
       };
-  
-      // Send the request
-      xhr.send(payload);
+      xhr.send(payload);  
 });
 
-document.getElementById("submitForApproval").addEventListener("click", function () {
-    document.getElementById("loadingOverlay").style.display = "flex";
-  fetch("/AuditReport/control/submitRiskForApproval", {
-    method: "POST",
-    headers: {"Content-Type":"application/x-www-form-urlencoded"},
-    body: new URLSearchParams({
-    docId: riskDocId,
-    revision: document.getElementById("revision").value
-  })
-  }).then(response => {
-    document.getElementById("loadingOverlay").style.display = "none";
 
-    if (!response.ok) {
-      throw new Error("Submission failed");
-    }
-
-    document.getElementById("submitForApproval").style.display = "none";
-    alert("Document Submitted successfully.");
-    })
-    .catch(error => {
-      document.getElementById("loadingOverlay").style.display = "none";
-      console.error(error);
-      alert("Failed to submit document.");
-    });
-  });
 
 })
+const container = document.querySelector(".scroll-wrapper");
 
+container.addEventListener("mousemove", function(e) {
+
+    const rect = container.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const edge = 70; // distance from edge to start scrolling
+    const speed = 40;
+
+    // LEFT
+    if (x < edge) {
+        container.scrollLeft -= speed;
+    }
+
+    // RIGHT
+    if (x > rect.width - edge) {
+        container.scrollLeft += speed;
+    }
+
+});
 </script>
 
 

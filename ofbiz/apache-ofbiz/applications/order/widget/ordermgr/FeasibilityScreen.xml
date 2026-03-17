@@ -104,7 +104,8 @@ under the License.
                 <set field="tabButtonItem" value="EditQuote"/>
                 <set field="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
                 <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility"/>
-                <entity-one entity-name="PreFeasibilityAddPoints" value-field="feasibility"/>
+                <script location="component://order/groovyScripts/Feasibility/editFeasibility.groovy"/>
+
             </actions>
             <widgets>
                 <decorator-screen name="main-decorator" location="${parameters.mainDecoratorLocation}">
@@ -129,170 +130,63 @@ under the License.
                 <set field="showQuoteManagementLinks" value="Y"/>
                 <set field="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
                 <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility"/>
-                <get-related-one value-field="quote" relation-name="QuoteType" to-value-field="quoteType"/>
-                <!-- <get-related-one value-field="quote" relation-name="StatusItem" to-value-field="statusItem"/>
-                <get-related-one value-field="quote" relation-name="SalesChannelEnumeration" to-value-field="salesChannel"/>
-                <get-related-one value-field="quote" relation-name="Uom" to-value-field="currency"/>
-                <get-related-one value-field="quote" relation-name="ProductStore" to-value-field="store"/>
-
-                <set field="listOrderBy[]" value="quoteItemSeqId"/>
-                <get-related value-field="quote" relation-name="QuoteItem" list="quoteItems" order-by-list="listOrderBy"/>
-                <get-related value-field="quote" relation-name="QuoteAdjustment" list="quoteAdjustments"/>
-                <get-related value-field="quote" relation-name="QuoteRole" list="quoteRoles"/> -->
-                <!--
-                <get-related value-name="quote" relation-name="QuoteAttribute" list-name="quoteAttributes"/>
-                <get-related value-name="quote" relation-name="QuoteCoefficient" list-name="quoteCoefficients"/>
-                -->
-                <!-- <script location="component://order/groovyScripts/quote/editQuote.groovy"/>-->
-                <property-map resource="OrderUiLabels" map-name="uiLabelMap"/> 
-            </actions>
-            <widgets>
-                <decorator-screen name="FeasibilityQuoteDecorator">
-                    <decorator-section name="body">
-                        <container>
-                            <include-menu name="FeasibilitySubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                        </container>
-                        <include-screen name="ViewPreFeasibilityTemplate"/>
-                        <screenlet title="Revision The PreFeasibility">
-                            <platform-specific>
-                                <html><html-template location="component://order/template/quote/CopyQuote.ftl"/></html>
-                            </platform-specific>
-                        </screenlet>
-                    </decorator-section>
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>
-    <screen name="ViewPreFeasibilityTemplate">
-        <section>
-            <condition>
-                <not><if-empty field="feasibility"/></not>
-            </condition>
-            <widgets>
                 
-                <include-screen name="ViewPreFeasibilityInfo"/>
-                <container style="clear"/>
-                    <include-screen name="ViewPreFeasibilityPointInfo"/>
-            </widgets>
-            <fail-widgets>
-                <label style="h3">${uiLabelMap.OrderNoQuoteFound}</label>
-            </fail-widgets>
-        </section>
-    </screen>
-    <screen name="ViewPreFeasibilityInfo">
-        <section>
-            <actions>
-                <entity-and entity-name="QuoteTerm" list="quoteTerms">
-                    <field-map field-name="quoteId"  from-field="parameters.quoteId"/>
-                    <field-map field-name="quoteItemSeqId" value="_NA_"/>
-                </entity-and>
-                
-            </actions>
-            <widgets>
-                <container style="lefthalf">
-                    <include-screen name="preFeasibilityInfo"/>
-                </container>
-                <container style="righthalf">
-                    <include-screen name="preFeasibilityHeader"/>
-                    <!-- <include-screen name="quoteRoles"/>
-                    <include-screen name="EditquoteCustomer" />
-                    <include-screen name="ShowquoteCustomer" />
-                    <include-screen name="ListQuoteInfo"/>
-                    <include-screen name="ListQuoteNoteInfo"/> -->
-                </container>
-            </widgets>
-        </section>
-    </screen>
-    <screen name="preFeasibilityInfo">
-        <section>
-           
-            <widgets>
-                <platform-specific>
-                    <html><html-template location="component://order/template/Feasibility/PreFeasibilitInfo.ftl"/></html>
-                </platform-specific>
-            </widgets>
-        </section>
-    </screen>
-    <screen name="preFeasibilityHeader">
-        <section>
-            <widgets>
-                <platform-specific>
-                    <html><html-template location="component://order/template/Feasibility/PreFeasibilityHeader.ftl"/></html>
-                </platform-specific>
-            </widgets>
-        </section>
-    </screen>
-    <screen name="ViewPreFeasibilityPointInfo">
-        <section>
-            <actions>
                 <entity-and entity-name="PreFeasibilityPoints" list="pointsList">
                     <field-map field-name="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
                 </entity-and>
                 <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility">
                     <field-map field-name="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
                 </entity-one>
-               
-            </actions>
-            <widgets>
-                <platform-specific>
-                    <html><html-template location="component://order/template/Feasibility/ViewPreFeasibilityPoint.ftl"/></html>
-                </platform-specific>
-            </widgets>
-        </section>
-    </screen>
-     <screen name="ListPreFeasibilityPoints">
-        <section>
-            <actions>
-                <set field="titleProperty" value="OrderOrderQuoteListItems"/>
-                <set field="tabButtonItem" value="ListPreFeasibilityPoints"/>
-
-                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
-                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
-                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
-                <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility" auto-field-map="true"/>
-                <entity-and entity-name="PreFeasibilityPoints" list="pointsList">
-                    <field-map field-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
-                </entity-and>
                 <script location="component://order/groovyScripts/Feasibility/editFeasibility.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="FeasibilityQuoteDecorator">
                     <decorator-section name="body">
-                       <platform-specific>
-                    <html><html-template location="component://order/template/Feasibility/FeasibilityPoint.ftl"/></html>
-                </platform-specific>
+                          <platform-specific>
+                                <html><html-template location="component://order/template/Feasibility/viewPreFeasibility.ftl"/></html>
+                            </platform-specific>
                     </decorator-section>
                 </decorator-screen>
             </widgets>
         </section>
     </screen>
-    <screen name="ListPreFeasibilityCon">
+   
+    
+    <screen name="PreFeasibilityReport">
         <section>
-            <actions>
-                <set field="titleProperty" value="OrderOrderQuoteListItems"/>
-                <set field="tabButtonItem" value="ListPreFeasibilityCon"/>
-
-                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
-                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
-                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
-                <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility" auto-field-map="true"/>
-                <entity-and entity-name="PreFeasibilityAddDetails" list="conclusionList">
-                    <field-map field-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+                <actions>
+                    <set field="ender" value="ender"/>
+                    
+                    <set field="viewSize" value="99999"/>
+                   <set field="headerFontSize" value="19pt" type="String"/>
+                   <set field="pageLayoutWidth" value="12in" type="String"/>
+                    <set field="footerFontSize" value="13pt" type="String"/>
+                    <set field="preFeasibility" value="Y"/>
+                    <property-map resource="CommonUiLabels" map-name="uiLabelMap" global="true"/>
+                    <set field="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
+                <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility"/>
+                
+                <entity-and entity-name="PreFeasibilityPoints" list="pointsList">
+                    <field-map field-name="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
                 </entity-and>
-                 <entity-and entity-name="PreFeasibilityPoints" list="pointsList">
-                    <field-map field-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
-                </entity-and>
-                <script location="component://order/groovyScripts/Feasibility/ConclusionFeasibility.groovy"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="FeasibilityQuoteDecorator">
-                    <decorator-section name="body">
-                       <platform-specific>
-                    <html><html-template location="component://order/template/Feasibility/FeasibilityConclusion.ftl"/></html>
-                </platform-specific>
-                    </decorator-section>
-                </decorator-screen>
-            </widgets>
-        </section>
+                <entity-one entity-name="PreFeasibilityHeader" value-field="feasibility">
+                    <field-map field-name="preFeasibilityId" from-field="parameters.preFeasibilityId"/>
+                </entity-one>
+                <script location="component://order/groovyScripts/Feasibility/editFeasibility.groovy"/>
+                </actions>
+                <widgets>
+                    <decorator-screen name="SimpleDecorator" location="component://common/widget/CommonScreens.xml">
+                        <decorator-section name="body">
+                            <container>
+                                <platform-specific>
+                                    <xsl-fo>
+                                        <html-template location="component://order/template/Feasibility/PreFeasibilityReport.fo.ftl"/>
+                                    </xsl-fo>
+                                </platform-specific>
+                            </container>
+                        </decorator-section>
+                    </decorator-screen>
+                </widgets>
+            </section>
     </screen>
 </screens>

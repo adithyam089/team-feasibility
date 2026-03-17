@@ -3785,4 +3785,16 @@ under the License.
     <field name="points" type="description"></field>
     <prim-key field="pointsId" />
   </entity>
+   <entity entity-name="PreFeasibilityFooter"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    default-resource-name="OrderEntityLabels"
+    title="Feasibility Conclusion">
+    <field name="preFeasibilityId" type="short-varchar"></field>
+    <field name="preFeasibilityFooterId" type="id"></field>
+    <field name="conclusion" type="description"></field>
+    <field name="letter" type="description"></field>
+    <field name="training" type="description"></field>
+    <field name="reason" type="description"></field>
+    <prim-key field="preFeasibilityFooterId" />
+  </entity>
 </entitymodel>

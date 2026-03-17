@@ -2302,18 +2302,19 @@ under the License.
     </request-map>  
     <request-map uri="createPreFeasibility">
         <security https="true" auth="true"/>
-        <event type="service" path="" invoke="createPreFeasibilityHeader"/>
+        <event type="service" path="" invoke="createPreTestFeasibility"/>
         <response name="success" type="view" value="EditPreFeasibility"/>
         <response name="error" type="view" value="EditPreFeasibility"/>
     </request-map>
     <request-map uri="UpdatePreFeasibility">
         <security https="true" auth="true"/>
-        <event type="service" path="" invoke="updatePreFeasibilityHeader"/>
-        <response name="success" type="view" value="EditPreFeasibility"/>
-        <response name="error" type="view" value="EditPreFeasibility"/>
+        <event type="service" path="" invoke="updatePreTestFeasibility"/>
+        <response name="success" type="view" value="FindContractReview"/>
+        <response name="error" type="view" value="ViewPreFeasibility"/>
     </request-map> 
     <request-map uri="EditPreFeasibility"><security https="true" auth="true"/><response name="success" type="view" value="EditPreFeasibility"/></request-map> 
     <request-map uri="ViewPreFeasibility"><security https="true" auth="true"/><response name="success" type="view" value="ViewPreFeasibility"/></request-map>
+    <request-map uri="PreFeasibilityReport"><security https="true" auth="true"/><response name="success" type="view" value="ReportPreFeasibility"/></request-map>
     <request-map uri="ListPreFeasibilityPoints"><security https="true" auth="true"/><response name="success" type="view" value="ListPreFeasibilityPoints"/></request-map>
     <request-map uri="createPreFeasibilityPoint">
         <security https="true" auth="true"/>
@@ -2719,7 +2720,7 @@ under the License.
     <view-map name="PreFeasibilitySearch" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#FindPreFeasibility"/>
     <view-map name="ListPreFeasibilityPoints" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityPoints"/>
     <view-map name="ListPreFeasibilityCon" type="screen" page="component://order/widget/ordermgr/FeasibilityScreen.xml#ListPreFeasibilityCon"/>
-
+     <view-map name="ReportPreFeasibility" type="screenfop" page="component://order/widget/ordermgr/FeasibilityScreen.xml#PreFeasibilityReport" content-type="application/pdf" encoding="none"/>
     <!-- List all contract reviews -->
     <view-map name="FindContractReview" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#FindContractReview"/>
     <view-map name="createContractReviewForm" type="screen" page="component://order/widget/ordermgr/ContractReviewScreens.xml#createContractReviewForm"/>
