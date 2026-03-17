@@ -889,6 +889,12 @@ under the License.
     <request-map uri="classNine"><security https="true" auth="true"/><response name="success" type="view" value="classNine"/></request-map>
     <request-map uri="classTen"><security https="true" auth="true"/><response name="success" type="view" value="classTen"/></request-map>
     <request-map uri="KpiDashBoard"><security https="true" auth="true"/><response name="success" type="view" value="KpiDashBoard"/></request-map>
+    <request-map uri="sendEmailNotification">
+    <security https="true" auth="true"/>
+    <event type="service" invoke="sendEmailNotification"/>
+    <response name="success" type="request" value="ViewAuditSchedule"/>
+    <response name="error" type="request" value="ViewAuditSchedule"/>
+</request-map>
 
     <!-- <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map> -->
     <!-- View Mappings -->

@@ -8,7 +8,7 @@
 
 <!-- ================= TITLE ================= -->
 
-<fo:block font-size="20pt"
+<fo:block font-size="12pt"
           font-weight="bold"
           text-align="center"
           space-after="10pt">
@@ -17,7 +17,7 @@ TEAM FEASIBILITY
 
 <!-- ================= HEADER TABLE ================= -->
 
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
 <fo:table-column column-width="25%"/>
 <fo:table-column column-width="25%"/>
@@ -92,13 +92,13 @@ TEAM FEASIBILITY
 <!-- ================= QUESTIONS ================= -->
 
 <fo:block font-weight="bold"
-          font-size="14pt"
+          font-size="12pt"
           space-before="12pt"
           space-after="5pt">
 Feasibility Questions
 </fo:block>
 
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
 <fo:table-column column-width="10%"/>
 <fo:table-column column-width="60%"/>
@@ -212,13 +212,13 @@ No Data Available
 <!-- ================= TRAINING ================= -->
 
 <fo:block font-weight="bold"
-          font-size="14pt"
+          font-size="12pt"
           space-before="12pt"
           space-after="5pt">
 Training Details
 </fo:block>
 
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
 <fo:table-column column-width="10%"/>
 <fo:table-column column-width="30%"/>
@@ -314,13 +314,13 @@ No Training Data
 <!-- ================= CFT ================= -->
 
 <fo:block font-weight="bold"
-          font-size="14pt"
+          font-size="12pt"
           space-before="12pt"
           space-after="5pt">
 CFT Members
 </fo:block>
 
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
 <fo:table-column column-width="10%"/>
 <fo:table-column column-width="30%"/>
@@ -407,13 +407,13 @@ No CFT Members
 <!-- ================= REVISION ================= -->
 
 <fo:block font-weight="bold"
-          font-size="14pt"
+          font-size="12pt"
           space-before="12pt"
           space-after="5pt">
 Revision History
 </fo:block>
 
-<fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
 <fo:table-column column-width="20%"/>
 <fo:table-column column-width="30%"/>
