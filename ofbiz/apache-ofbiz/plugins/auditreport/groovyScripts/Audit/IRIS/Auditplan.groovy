@@ -31,38 +31,66 @@ if (parameters.docId ) {
 
 if (parameters.docId && parameters.printdoc) {
         def fematitle = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
-        if (parameters.senderApprover){
-                def completeCond = EntityCondition.makeCondition([
-                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
-                    EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View"),
-                    EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, parameters.senderApprover),
-                ], EntityOperator.AND)
-                docSender=from('DocumentApprovel').where(completeCond).queryFirst()
-                if(!docSender){
-                        Map<String,Object> newApproval =[
-                                genId : delegator.getNextSeqId("DocumentApprovel"),
-                                docType:"plan",
-                                docId:parameters.docId,
-                                statusId     : "Send For View",
-                                partyId:parameters.senderApprover,
-                        ]
-                        delegator.create("DocumentApprovel",newApproval)
-                         user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-                        logInfo("tested email" + user)
-                        emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-                        emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-                        def sendTo = emailDetail.infoString
-                        
-                        if (!sendTo) {
-                                return ServiceUtil.returnError("Email address missing")
+        logInfo("Audit Document: " + fematitle)
+        if (parameters.senderApprover) {
+                // Guard: only the preparer can send, and only if document is approved
+                def auditDoc = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
+                logInfo("Inside if condition Document: " + auditDoc)
+                if (auditDoc && auditDoc.statusId == "Document Approved By MR"
+                        && auditDoc.preparedBy?.equalsIgnoreCase(userLogin.userLoginId)) {
+
+                        // Normalize — multi-select sends a list; single select sends a string
+                        def senderList = parameters.senderApprover instanceof List
+                                        ? parameters.senderApprover
+                                        : [parameters.senderApprover]
+
+                        senderList.each { recipientId ->
+                                // Avoid duplicate sends
+                                def alreadySent = from('DocumentApprovel').where(
+                                        EntityCondition.makeCondition([
+                                        EntityCondition.makeCondition("docId",    EntityOperator.EQUALS, parameters.docId),
+                                        EntityCondition.makeCondition("docType",  EntityOperator.EQUALS, "plan"),
+                                        EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View"),
+                                        EntityCondition.makeCondition("partyId",  EntityOperator.EQUALS, recipientId),
+                                ], EntityOperator.AND)
+                                ).queryFirst()
+
+                        //if (!alreadySent) {
+                                // Record the send
+                                // delegator.create("DocumentApprovel", [
+                                //         genId    : delegator.getNextSeqId("DocumentApprovel"),
+                                //         docType  : "plan",
+                                //         docId    : parameters.docId,
+                                //         statusId : "Send For View",
+                                //         partyId  : recipientId,
+                                // ])
+
+                        // Fetch email and send notification
+                                try {
+                                def recipient = from("UserLogin").where('userLoginId', recipientId).queryFirst()
+                                def emailPurpose = from("PartyContactMechPurpose").where([
+                                        'partyId'                  : recipient.partyId,
+                                        contactMechPurposeTypeId   : "PRIMARY_EMAIL"
+                                ]).queryFirst()
+                                def emailDetail = from("PartyAndContactMech")
+                                        .where('contactMechId', emailPurpose.contactMechId).queryFirst()
+
+                                if (emailDetail?.infoString) {
+                                        dispatcher.runAsync("sendDocumentNotification", [
+                                                userLogin : userLogin,
+                                                docId     : parameters.docId,
+                                                docType   : "plan",
+                                                partyId   : recipientId
+                                        ])
+                                logInfo("Email sent to: " + emailDetail.infoString)
+                                } else {
+                                        logError("No email found for user: " + recipientId)
+                                }
+                                } catch (Exception e) {
+                                logError("Failed to send email to " + recipientId + ": " + e.message)
+                                }
+                        //}
                         }
-                        dispatcher.runAsync("sendEmailNotification", [
-                                userLogin : userLogin,
-                                docId     : parameters.docId,
-                                docType   : "plan",
-                                partyId   : parameters.senderApprover
-                        ])
                 }
         }
         if(parameters.approved == "ti"){
@@ -114,7 +142,7 @@ if (parameters.docId && parameters.printdoc) {
         
         }
         
-        def docId = parameters.docId
+        def tempdocId = parameters.docId
         def delegator = delegator
         def security = context.security
         
@@ -128,13 +156,14 @@ if (parameters.docId && parameters.printdoc) {
         shiftCond
         ], EntityOperator.AND)
         approval=from('DocumentApprovel').where(statusCond).queryFirst()
+        logInfo("It is working here" + tempdocId)
         logInfo("It is working here" + approval)
                 context.approval=approval
 // Fetch departments for this document
         
         def departments = delegator.findByAnd(
                 "InternalAuditDepartment",
-                [docId: docId],
+                [docId: tempdocId],
                 null,
                 false
         )?.collect { deptGV ->
@@ -222,18 +251,18 @@ def sortedMonthNames = monthList
 
 logInfo("month ${sortedMonthNames}")
 context.months=sortedMonthNames
-context.docuData=from('InternalAuditHeader').where("docId",docId).queryFirst()
+context.docuData=from('InternalAuditHeader').where("docId",tempdocId).queryFirst()
 logInfo("intrnal" + context.docuData)
 remarksCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, docId),
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, tempdocId),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         EntityCondition.makeCondition("remarksContent", EntityOperator.NOT_EQUAL, null),
         ], EntityOperator.AND)
         context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
         logInfo("intrnal" + context.remark)
         context.departments = departments
-        context.docId = docId
-        return ["departments": departments, "docId": docId]
+        context.docId = tempdocId
+        return ["departments": departments, "docId": tempdocId]
 
 
 

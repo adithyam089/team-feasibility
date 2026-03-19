@@ -162,13 +162,18 @@
         </#if>
       </div>
     </div>
-    <div class="header-info">
-      <span>Created: ${cr.createdDate!""}</span>
-    </div>
   </header>
 
   <!-- Reference Numbers -->
   <div class="cr-meta">
+    <div>
+      <label>Doc No.</label>
+      <span>${cr.docNo!"-"}</span>
+    </div>
+    <div>
+      <label>Date</label>
+      <span>${cr.reviewDate!"-"}</span>
+    </div>  
     <div>
       <label>Customer PO No.</label>
       <span>${cr.customerPoNo!"-"}</span>
@@ -322,9 +327,7 @@
   </a>
 
   <!-- Edit button -->
-  <a href="<@ofbizUrl>EditContractReview?contractReviewId=${cr.contractReviewId!""}</@ofbizUrl>">
-    <button>&#9998; Edit</button>
-  </a>
+  <button id="SaveBtn">Edit</button>
 
   <#-- ============================================================
        APPROVAL ACTION SECTION
@@ -426,5 +429,73 @@ document.getElementById("approveBtn")?.addEventListener("click", function () {
 document.getElementById("rejectBtn")?.addEventListener("click", function () {
   document.getElementById("approvedFlag").value = "reject";
   document.getElementById("actionForm").submit();
+});
+
+document.getElementById("SaveBtn").addEventListener("click", function () {
+
+  const fields = [
+    "docNo","reviewDate","customerPoNo","workOrderNo","quotationRefNo","gstRate",
+    "row1Acceptable","row1Deviation",
+    "row2Acceptable","row2Deviation",
+    "row3Acceptable","row3Deviation",
+    "row4Acceptable","row4Deviation",
+    "row5Acceptable","row5Deviation",
+    "row6Acceptable","row6Deviation",
+    "row7Acceptable","row7Deviation",
+    "row8Acceptable","row8Deviation",
+    "row9aAcceptable","row9aDeviation",
+    "row9bAcceptable","row9bDeviation",
+    "row9cAcceptable","row9cDeviation",
+    "row10Acceptable","row10Deviation",
+    "row11Acceptable","row11Deviation",
+    "row12Acceptable","row12Deviation",
+    "row13Acceptable","row13Deviation",
+    "row14Acceptable","row14Deviation",
+    "row15Acceptable","row15Deviation",
+    "row16Acceptable","row16Deviation",
+    "row17Acceptable","row17Deviation",
+    "row18Acceptable","row18Deviation",
+    "row19Acceptable","row19Deviation",
+    "row20Acceptable","row20Deviation",
+    "row21Acceptable","row21Deviation",
+    "row22Acceptable","row22Deviation",
+    "row23Acceptable",
+    "preparedBy","reviewedBy","approvedBy"
+  ];
+
+  const payload = {};
+  fields.forEach(f => {
+    const el = document.getElementById(f);
+    if (el) payload[f] = el.value;
+  });
+
+  payload["row23Remarks"]    = document.getElementById("row23Remarks").value;
+  payload["sendToApprover"]  = document.getElementById("senderApprover").value;
+  payload["action"]          = "create";
+
+  console.log("Payload"+payload)
+
+  document.getElementById("loadingOverlay").style.display = "flex";
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "<@ofbizUrl>updateContractReview</@ofbizUrl>", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4) {
+      document.getElementById("loadingOverlay").style.display = "none";
+      if (xhr.status === 200) {
+        alert("Contract Review saved successfully.");
+      } else {
+        alert("Failed to save. Please try again.");
+      }
+    }
+  };
+
+  const params = Object.keys(payload)
+    .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(payload[k]))
+    .join("&");
+
+  xhr.send(params);
 });
 </script>

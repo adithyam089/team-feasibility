@@ -9,10 +9,41 @@ import java.text.SimpleDateFormat
  */
 def userLogin = context.userLogin
 context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+if (parameters.docId ) {
+    
+        planCreatr= from("InternalAuditObservationHeader").where(["docId":parameters.docId,"stautsId":"Closed"]).queryOne()
+        if(planCreatr){
+            context.docSender=planCreatr
+        }
+        logInfo("work here")
+        context.sender=from('DocumentRoles').where(["docId":parameters.docId,"docType":"schedule"]).queryList()
+        def viewCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "obs"),
+    EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View")]
+    , EntityOperator.AND)
+context.listOfView=from('DocumentApprovel').where(viewCond).queryList()
+logInfo("test" + context.listOfView)
+}
 if (parameters.docId && parameters.observation) {
     logInfo("It is working here" + parameters.docId)
     def fematitle = from("InternalAuditObservationHeader").where("docId",parameters.docId).queryOne()
+    if (parameters.senderApprover){
+        logInfo("It is working here" + parameters.send)
         
+        if(parameters.send){
+            logInfo("It is working here" + parameters.docId)
+            Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docType:"obs",
+                    docId:parameters.docId,
+                    statusId     : "Send For View",
+                    partyId:parameters.senderApprover,
+                ]
+            delegator.create("DocumentApprovel",newApproval)
+             logInfo("It is working here" + parameters.docId)
+        }
+    }
     if(parameters.approved == "ti"){
         logInfo("It is working capprove condition" + parameters.flowId)
         documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
@@ -24,7 +55,7 @@ if (parameters.docId && parameters.observation) {
             documentFlow.store()
             if(parameters.acknowldge){
                 fematitle.approveBy=parameters.acknowldge
-                fematitle.statusId="Document Acknowledged"
+                fematitle.statusId="Closed"
             }
             if(parameters.review){
                 fematitle.reviewBy=parameters.review
@@ -76,10 +107,7 @@ if (parameters.docId && parameters.observation) {
                     fematitle.approveBy=parameters.acknowldge
                     fematitle.statusId="Document Acknowledged Reject"
                 }
-                if(parameters.review){
-                    fematitle.reviewBy=parameters.review
-                    fematitle.statusId="Document Reviewed Reject"
-                }
+               
                 fematitle.store()
                 }
                 if(parameters.senderApprover){
@@ -156,7 +184,7 @@ def createAuditObservation() {
             genId : delegator.getNextSeqId("DocumentApprovel"),
             docId:header.docId,
             docType:"obs",
-            statusId     : "Send Approval to MR",
+            statusId     : "Send Approval",
             partyId:header.senderApprover,
         ]
     delegator.create("DocumentApprovel",newApproval)

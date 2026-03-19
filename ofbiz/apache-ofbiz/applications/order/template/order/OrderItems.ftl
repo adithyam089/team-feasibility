@@ -18,6 +18,11 @@ under the License.
 -->
 
 <#if orderHeader?has_content>
+  <#assign itemTotal = 0>
+<#list orderItems! as orderItem>
+     <#assign amount=orderItem.unitPrice * orderItem.quantity >
+     <#assign itemTotal=itemTotal+amount>
+</#list>
     <div class="screenlet">
         <div class="screenlet-title-bar">
             <ul>
@@ -26,7 +31,7 @@ under the License.
             <br class="clear" />
         </div>
         <#assign totalTaxAmount =0 >
-        
+        <#assign totalDisAmount =0 >
         <div class="screenlet-body">
             <table class="order-items basic-table" cellspacing='0'>
                 <tr valign="bottom" class="header-row">
@@ -317,6 +322,7 @@ under the License.
                                     <@ofbizCurrency amount=orderItem.unitPrice * orderItem.quantity isoCode=currencyUomId/>
                                 </td>
                                 <#assign gstTotal = 0>
+                                <#assign discountTotal = 0>
 
 <#list orderAdjustments as adj>
 
@@ -327,9 +333,15 @@ under the License.
         <#assign gstTotal = gstTotal + adj.amount>
          
     </#if>
+     <#if adj.orderItemSeqId == orderItem.orderItemSeqId
+        && (adj.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT")>
+        <#assign discountTotal = discountTotal + adj.amount>
+         
+    </#if>
 
 </#list>
 <#assign totalTaxAmount = totalTaxAmount + gstTotal>
+<#assign totalDisAmount = totalDisAmount + discountTotal>
 <td align="center" valign="top" nowrap="nowrap">
     <@ofbizCurrency amount=gstTotal isoCode=currencyUomId/>
 </td>
@@ -784,7 +796,7 @@ under the License.
                         <span class="label">${uiLabelMap.OrderItemsSubTotal}</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=orderSubTotal - totalTaxAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal  isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
@@ -819,13 +831,23 @@ under the License.
                     </td>
                     <td>&nbsp;</td>
                 </tr>
+                <tr>
+                    <td align="right" colspan="5">
+                        <span class="label">Total Discount</span>
+                    </td>
+                    
+                    <td align="right" nowrap="nowrap">
+                        <@ofbizCurrency amount=totalDisAmount isoCode=currencyUomId/>
+                    </td>
+                    <td>&nbsp;</td>
+                </tr>
                 <#-- grand total -->
                 <tr>
                     <td align="right" colspan="5">
                         <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=grandTotal+totalTaxAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal+totalDisAmount+totalTaxAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>

@@ -29,10 +29,12 @@ under the License.
     </div>
     <#assign itemTotalWithGST = 0>
     <#assign itemTotalWithDiscount = 0>
+    <#assign itemTotal = 0>
 <#list orderItems! as orderItem>
 
     <#assign itemAdjustments = localOrderReadHelper.getOrderItemAdjustments(orderItem)>
-
+     <#assign amount=localOrderReadHelper.getOrderItemSubTotal(orderItem)>
+     <#assign itemTotal=itemTotal+amount>
     <#list itemAdjustments as orderItemAdjustment>
 
         <#if orderItemAdjustment.orderAdjustmentTypeId == "SGST"
@@ -44,13 +46,12 @@ under the License.
 
             <#assign itemTotalWithGST = itemTotalWithGST + taxAmount>
 
+      
         </#if>
-        <#if orderItemAdjustment.orderAdjustmentTypeId == "DISCOUNT_PERCENT">
+        <#if orderItemAdjustment.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT">
             <#assign discountAmount =
                 localOrderReadHelper.getOrderItemAdjustmentTotal(orderItem, orderItemAdjustment)>
-            <#assign itemTotalWithGST = itemTotalWithDiscount + discountAmount>
-        </#if>
-
+            <#assign itemTotalWithDiscount = itemTotalWithDiscount - discountAmount></#if>
     </#list>
 
 </#list>
@@ -209,7 +210,7 @@ under the License.
           <tr>
             <td align="right" colspan="4"><div><b>${uiLabelMap.OrderGrandTotal}</b></div></td>
             <td align="right" nowrap="nowrap">
-              <div><#if orderGrandTotal??><@ofbizCurrency amount=orderGrandTotal+itemTotalWithGST-itemTotalWithDiscount isoCode=currencyUomId/></#if></div>
+              <div><#if orderGrandTotal??><@ofbizCurrency amount=itemTotal+itemTotalWithGST isoCode=currencyUomId/></#if></div>
             </td>
           </tr>
         </table>
