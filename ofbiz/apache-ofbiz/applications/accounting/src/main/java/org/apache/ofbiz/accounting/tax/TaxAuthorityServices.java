@@ -672,7 +672,6 @@ public class TaxAuthorityServices {
                 BigDecimal disRate = discountPercentage;
 
                 disRate = disRate.multiply(weight);
-                
                 BigDecimal discountAmt = (itemAmount.multiply(disRate))
                         .divide(PERCENT_SCALE, TAX_SCALE, TAX_ROUNDING);
 
@@ -801,7 +800,6 @@ public class TaxAuthorityServices {
                     }
                 }
             }
-            
         } catch (GenericEntityException e) {
             Debug.logError(e, "Problems looking up tax rates", MODULE);
             return new LinkedList<>();
