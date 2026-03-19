@@ -37,15 +37,18 @@ under the License.
             </condition>
             <link target="FindQuote"/>
         </menu-item>
+        <menu-item name="feasibility" title="Feasibility">
+            <link target="PreFeasibilitySearch"/>
+        </menu-item>
         <menu-item name="workOrder" title="Work Order">
             <link target="FindWorkOrder"/>
         </menu-item>
-        <menu-item name="orderlist" title="${uiLabelMap.OrderOrderList}">
+        <!-- <menu-item name="orderlist" title="${uiLabelMap.OrderOrderList}">
             <condition>
                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
             </condition>
             <link target="orderlist"/>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="findorders" title="${uiLabelMap.OrderFindOrder}">
             <condition>
                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
@@ -76,19 +79,19 @@ under the License.
             </condition>
             <link target="FindRequirements"/>
         </menu-item>
-        <menu-item name="reports" title="${uiLabelMap.CommonReports}">
+        <!-- <menu-item name="reports" title="${uiLabelMap.CommonReports}">
             <link target="OrderPurchaseReportOptions"/>
         </menu-item>
         <menu-item name="stats" title="${uiLabelMap.CommonStats}">
             <link target="orderstats"/>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="allocationPlan" title="${uiLabelMap.OrderAllocationPlan}">
             <link target="FindAllocationPlan"/>
         </menu-item>
-        <menu-item name="numberSeries" title="Number Series">
+        <!-- <menu-item name="numberSeries" title="Number Series">
             <link target="NumberSeries"/>
-        </menu-item>
-        <menu-item name="ContractReview" title="Contract Review Document">
+        </menu-item> -->
+        <menu-item name="ContractReview" title="CRD">
             <link target="contractReview"/>
         </menu-item>
          <menu-item name="teamFeasibility" title="Team Feasibility">
@@ -858,7 +861,6 @@ under the License.
         </menu-item>
     </menu>
 
-
     <menu name="orderTermBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="forging" title="Add Forging Term">
             <link target="ListOrderTerms" >
@@ -888,6 +890,42 @@ under the License.
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="boItems"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="PreFeasibilityTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
+        <menu-item name="ViewPreFeasibility" title="View Pre Feasibility">
+            <link target="ViewPreFeasibility">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="ListPreFeasibilityPoints" title="Check / Evalution Points">
+            <link target="ListPreFeasibilityPoints">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        
+        <menu-item name="ListPreFeasibilityCon" title="Conclusion Details">
+            <link target="ListPreFeasibilityCon">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="preFeasibilityApprovalDetails" title="Document Handle Details">
+            <link target="preFeasibilityApprovalDetails">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+    </menu>
+    <menu name="FeasibilitySubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
+        menu-container-style="button-bar button-style-2">
+        <menu-item name="EditPreFeasibility" title="Edit Feasibility">
+            <link target="EditPreFeasibility">
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
+            </link>
+        </menu-item>
+        <menu-item name="feasibilityReport" title="${uiLabelMap.CommonPdf}">
+            <link target="FeasibilityReport" >
+                <parameter param-name="preFeasibilityId" from-field="feasibility.preFeasibilityId"/>
             </link>
         </menu-item>
     </menu>

@@ -3730,4 +3730,73 @@ under the License.
     </relation>
 
 </entity>
+
+
+<!-- Pre Feasibility -->
+
+<entity entity-name="PreFeasibilityHeader"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    title="Pre Feasibility">
+    <field name="preFeasibilityId" type="short-varchar"></field>
+    <field name="formateId" type="short-varchar"></field>
+    <field name="forRevNo" type="short-varchar"></field>
+    <field name="docId" type="comment"></field>
+    <field name="revNo" type="id"></field>
+    <field name="enquiryRefNo" type="id-long"></field>
+    <field name="partNo" type="name"></field>
+    <field name="partName" type="name"></field>
+    <field name="partyId" type="id"></field>
+    <field name="drgRevNo" type="id"></field>
+    <field name="drgRevDate" type="date-time"></field>
+    <field name="docDate" type="date-time"></field>
+    <field name="description" type="description"></field>
+    <prim-key field="preFeasibilityId" />
+  </entity>
+  <entity entity-name="PreFeasibilityPoints"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    default-resource-name="OrderEntityLabels"
+    title="Feasibility Task">
+    <field name="preFeasibilityId" type="short-varchar"></field>
+    <field name="preFeasibilitypointId" type="id"></field>
+    <field name="evaluationPoint" type="description"></field>
+    <field name="status" type="indicator"></field>
+    <field name="occurence" type="description"></field>
+    <field name="consequence" type="description"></field>
+    <field name="rpn" type="description"></field>
+    <field name="criteria" type="description"></field>
+    <field name="responsibility" type="description"></field>
+    <field name="clarification" type="description"></field>
+    <field name="remarks" type="description"></field>
+    <prim-key field="preFeasibilitypointId" />
+  </entity>
+  <entity entity-name="PreFeasibilityAddDetails"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    default-resource-name="OrderEntityLabels"
+    title="Feasibility Conclusion">
+    <field name="preFeasibilityId" type="short-varchar"></field>
+    <field name="preFeasibilityConId" type="id"></field>
+    <field name="AttrHeader" type="description"></field>
+    <field name="AttrValue" type="description"></field>
+    <prim-key field="preFeasibilityConId" />
+  </entity>
+  <entity entity-name="PreFeasibilityAddPoints"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    default-resource-name="OrderEntityLabels"
+    title="Feasibility Points">
+    <field name="pointsId" type="short-varchar"></field>
+    <field name="points" type="description"></field>
+    <prim-key field="pointsId" />
+  </entity>
+   <entity entity-name="PreFeasibilityFooter"
+    package-name="org.apache.ofbiz.order.Feasibility"
+    default-resource-name="OrderEntityLabels"
+    title="Feasibility Conclusion">
+    <field name="preFeasibilityId" type="short-varchar"></field>
+    <field name="preFeasibilityFooterId" type="id"></field>
+    <field name="conclusion" type="description"></field>
+    <field name="letter" type="description"></field>
+    <field name="training" type="description"></field>
+    <field name="reason" type="description"></field>
+    <prim-key field="preFeasibilityFooterId" />
+  </entity>
 </entitymodel>

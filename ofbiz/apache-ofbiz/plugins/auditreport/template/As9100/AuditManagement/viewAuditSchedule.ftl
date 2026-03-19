@@ -326,6 +326,9 @@ td .cell-editable:focus {
     </#if>
        
       <div class="form-actions">
+      <button type="button" id="emailBtn" class="btn btn-primary">
+Send Email
+</button>
         <button ><a style="color:white; font-size:1.2rem;" href="AuditScheduleReport?printDoc=done&docId=${auditSchedule.docId}">Print Document</a></button>
       </div>
     </main>
@@ -343,6 +346,51 @@ document.getElementById("SendBtn")?.addEventListener("click", function () {
             document.getElementById("approvedFlag").value = "re"; // reject
             document.getElementById("actionForm").submit();
         });
+        document.getElementById("emailBtn").addEventListener("click", function () {
+    document.getElementById("emailPopup").style.display = "block";
+});
+
+function closeEmail(){
+    document.getElementById("emailPopup").style.display = "none";
+}
 </script>
 
 
+<div id="emailPopup" style="display:none; position:fixed; top:25%; left:35%; 
+background:#fff; padding:20px; border-radius:8px; 
+box-shadow:0 0 10px rgba(0,0,0,0.2); width:350px; z-index:999;">
+
+<form id="emailForm" method="post" action="sendEmailNotification">
+
+<input type="hidden" name="docId" value="${auditSchedule.docId}">
+<input type="hidden" name="docType" value="AuditSchedule">
+
+<div class="form-group">
+<label>From</label>
+<input type="text" value="${userLogin.userLoginId}" readonly>
+</div>
+<div class="form-group">
+<label>Send To</label>
+
+<select name="partyId">
+<option value="">Select User</option>
+
+<#list userLoginList as login>
+<#if login??>
+<option value="${login.userLoginId!""}">
+${login.partyId!login.userLoginId!""}
+</option>
+</#if>
+</#list>
+
+</select>
+
+</div>
+<div style="margin-top:15px;text-align:right;">
+<button type="button" onclick="closeEmail()">Cancel</button>
+<button type="submit" class="btn btn-primary">Send</button>
+</div>
+
+</form>
+
+</div>

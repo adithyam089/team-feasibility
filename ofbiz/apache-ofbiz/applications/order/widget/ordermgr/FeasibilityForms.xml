@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="http://ofbiz.apache.org/Widget-Form"
+       xsi:schemaLocation="http://ofbiz.apache.org/Widget-Form http://ofbiz.apache.org/dtds/widget-form.xsd">
+   <form name="FindPreFeasibility" target="PreFeasibilitySearch" title="" type="single" default-map-name="parameters"
+        header-row-style="header-row" default-table-style="basic-table">
+        <auto-fields-entity entity-name="PreFeasibilityHeader" default-field-type="find"/>
+        <field name="formateId" ><hidden/></field>
+        <field name="docId" >
+        </field>
+        <field name="enquiryRefNo">
+        </field>
+        <field name="partNo" >
+        </field>
+        <field name="partName" >
+        </field>
+        <field name="partyId" title="Customer Name">
+            <lookup target-form-name="LookupPartyName"/>
+        </field>
+        <field name="docDate" title="Date"></field>
+       
+        <field name="drgRevNo"><hidden/></field>
+        <field name="drgRevDate"><hidden/></field>
+        <field name="description"><hidden/></field>
+        <field name="forRevNo"><hidden/></field>
+        <field name="revNo"><hidden/></field>
+        <field name="submitButton" title="${uiLabelMap.CommonFind}" widget-style="smallSubmit">
+            <submit button-type="button"/>
+        </field>
+        <field name="noConditionFind"><hidden value="Y"/><!-- if this isn't there then with all fields empty no query will be done --></field>
+    </form>
+    <form name="ListPreFeasibility" list-name="listIt" target="" title="" type="list"
+        odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="PreFeasibilitySearch">
+          <actions>
+              <service service-name="performFind" result-map="result" result-map-list="listIt">
+                  <field-map field-name="inputFields" from-field="parameters"/>
+                  <field-map field-name="entityName" value="PreFeasibilityHeader"/>
+                  <field-map field-name="viewIndex" from-field="viewIndex"/>
+                  <field-map field-name="viewSize" from-field="viewSize"/>
+                  <field-map field-name="orderBy" from-field="-createdStamp"/>
+              </service>
+          </actions>
+        <auto-fields-entity entity-name="PreFeasibilityHeader" default-field-type="display"/>
+        <field name="formateId"  widget-style="buttontext">
+           <hidden/>
+        </field>
+        <field name="forRevNo"  widget-style="buttontext">
+           <hidden/>
+        </field>
+        <field name="docId" title="Document Number" widget-style="buttontext"> 
+            <hyperlink description="${docId}" target="ViewPreFeasibility" also-hidden="false">
+                <parameter param-name="preFeasibilityId"/>
+            </hyperlink></field>
+        <field name="revNo" ><display/></field>
+        <field name="enquiryRefNo" ><display/></field>
+        <field name="partNo" ><display/></field>
+        <field name="partName" ><display/></field>
+        <field name="partyId" title="Customer Name"><display/></field>
+        <field name="docDate" title="Date"><display/></field>
+      <field name="description"><hidden/></field>
+      <field name="preFeasibilityId"><hidden/></field>
+        <field name="drgRevDate"><hidden/></field>
+        <field name="drgRevNo"><hidden/></field>
+         <sort-order>
+            <sort-field name="docId"/>
+            <sort-field name="revNo"/>
+            <sort-field name="enquiryRefNo"/>
+            <sort-field name="partNo"/>
+            <sort-field name="partName"/>
+            <sort-field name="finAccountTransId"/>
+            <sort-field name="partyId"/>
+            <sort-field name="docDate"/>
+        </sort-order>
+    </form>
+     <form name="EditPreFeasibility" type="single" target="UpdatePreFeasibility" title="" default-map-name="feasibility"
+        header-row-style="header-row" default-table-style="basic-table">
+        <alt-target use-when="feasibility==null" target="createPreFeasibility"/>
+        <auto-fields-entity entity-name="PreFeasibilityHeader" default-field-type="edit"/>
+        <field name="preFeasibilityId" use-when="feasibility!=null" title="${uiLabelMap.OrderOrderQuoteId}"><hidden/></field>
+        <field name="preFeasibilityId" use-when="feasibility==null" title="${uiLabelMap.OrderOrderQuoteId}"><hidden/></field>
+        <field name="formateId" title="Formate Id" required-field="true"></field>
+        <field name="forRevNo" title="Formate Rev No" required-field="true"></field>
+        <field name="docId" title="Doc Id" required-field="true"> <text default-value="0" size="40"/></field>
+        <field name="revNo" title="Rev No" required-field="true"></field>
+        <field name="partNo" title="Part No" required-field="true"></field>
+        <field name="partName" title="Part Name" required-field="true"></field>
+        <field name="drgRevNo" title="Drawing Rev NO" required-field="true"></field>
+        <field name="drgRevDate" title="Drawing Rev Date" required-field="true"></field>
+        <field name="partyId" title="${uiLabelMap.PartyPartyId}" required-field="true"><lookup target-form-name="LookupPartyName"/></field>
+        <field name="docDate" title="Date" required-field="true"></field>
+        <field name="description"><hidden /></field>
+        <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
+    </form>
+    <form name="ListOfPreFeasibilityPoints" type="list" list-name="pointsList" target="updatePreFeasibilityPoint"
+        odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
+        <auto-fields-service service-name="updatePreFeasibilityPoints"/>
+        <field name="preFeasibilityId"><hidden/></field>
+        <field name="preFeasibilitypointId"><hidden/></field>
+         <field name="evaluationPoint" title="Title" ><display></display></field>
+        <field name="status"><hidden/></field>
+        <field name="occurence" ><text size="5"></text></field>
+        <field name="consequence"> <text size="5"></text></field>
+        <field name="rpn" title="RPN"><display></display></field>
+        <field name="criteria"><text size="5"></text></field>
+        <field name="responsibility"><text size="25"></text></field>
+        <field name="clarification" ><text size="25"></text></field>
+        <field name="remarks" ><text size="25"></text></field>
+        <field name="submitButton" ><submit button-type="button"/></field>
+        
+    </form>
+</forms>

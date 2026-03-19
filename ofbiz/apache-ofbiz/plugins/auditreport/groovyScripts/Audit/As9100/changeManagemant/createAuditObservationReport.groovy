@@ -160,21 +160,21 @@ def createAuditObservation() {
             partyId:header.senderApprover,
         ]
     delegator.create("DocumentApprovel",newApproval)
-    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
-    logInfo("tested email" + user)
-    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    def sendTo = emailDetail.infoString
+    // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+    // logInfo("tested email" + user)
+    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    // def sendTo = emailDetail.infoString
    
-    if (!sendTo) {
-        return ServiceUtil.returnError("Email address missing")
-    }
-    dispatcher.runAsync("sendEmailNotification", [
-        userLogin : userLogin,
-        docId     : header.docId,
-        docType   : "obs",
-        partyId   : parameters.senderApprover
-    ])
+    // if (!sendTo) {
+    //     return ServiceUtil.returnError("Email address missing")
+    // }
+    // dispatcher.runAsync("sendEmailNotification", [
+    //     userLogin : userLogin,
+    //     docId     : header.docId,
+    //     docType   : "obs",
+    //     partyId   : parameters.senderApprover
+    // ])
     logInfo("Header saved: ${headerRecord}")
 
     // -------------------------------
