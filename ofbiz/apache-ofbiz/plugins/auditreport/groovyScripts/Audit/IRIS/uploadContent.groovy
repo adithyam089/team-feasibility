@@ -1,5 +1,6 @@
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilMisc
+import org.apache.ofbiz.base.util.Debug
 
 def uploadDoumnents() {
     documentDetails=parameters.documentDetails
@@ -108,4 +109,83 @@ def sendNotification() {
     }
 
     return ServiceUtil.returnSuccess("Email sent successfully")
+}
+
+def sendDocumentNotification() {
+def partyId  = context.partyId
+def docType  = context.docType
+def docId    = context.docId
+
+// ---------- FETCH USER ----------
+def user = from("UserLogin").where('userLoginId', partyId).queryFirst()
+if (!user) {
+    return ServiceUtil.returnError("User not found: " + partyId)
+}
+logInfo("Sending document notification to: " + user)
+
+// ---------- FETCH EMAIL ----------
+def emailPurpose = from("PartyContactMechPurpose").where([
+    'partyId'                : user.partyId,
+    contactMechPurposeTypeId : "PRIMARY_EMAIL"
+]).queryFirst()
+
+def emailDetail = from("PartyAndContactMech")
+    .where('contactMechId', emailPurpose.contactMechId).queryFirst()
+
+def sendTo = emailDetail?.infoString
+if (!sendTo) {
+    return ServiceUtil.returnError("Email address missing for user: " + partyId)
+}
+
+// ---------- FETCH FROM EMAIL ----------
+def fromEmailProp = from('SystemProperty')
+    .where('systemPropertyId', 'mail.smtp.auth.user').queryFirst()
+def sendFrom = fromEmailProp?.systemPropertyValue
+
+// ---------- BUILD BODY PARAMETERS ----------
+// These are passed into both the email body screen and the .fo.ftl screen
+Map<String, Object> bodyParameters = [
+    docId     : docId,
+    docType   : docType,
+    partyId   : user.partyId,
+    userLogin : userLogin,
+    locale    : context.locale,
+]
+
+// ---------- BUILD SEND MAP (same pattern as Java sendWorkOrderReportMail) ----------
+Map<String, Object> sendMap = [:]
+
+// Email body screen — the HTML body of the email
+sendMap.put("bodyScreenUri",
+    "component://AuditReport/widget/AuditReportScreens.xml#auditPlanEmailTemplate")
+
+// *** KEY: This is how the PDF attachment works ***
+// OFBiz renders this screen as XSL-FO → PDF and attaches it automatically
+sendMap.put("xslfoAttachScreenLocation",
+    "component://AuditReport/widget/AuditReportScreens.xml#AuditPlanReport")
+
+sendMap.put("bodyParameters", bodyParameters)
+sendMap.put("userLogin",      userLogin)
+sendMap.put("subject",        "Audit Plan Document - " + docId)
+sendMap.put("sendFrom",       sendFrom)
+sendMap.put("sendTo",         sendTo)
+sendMap.put("sendCc",         null)
+sendMap.put("sendBcc",        null)
+sendMap.put("contentType",    null)
+
+// ---------- SEND EMAIL ----------
+try {
+    Map<String, Object> sendResp = dispatcher.runSync("sendMailFromScreen", sendMap)
+    logInfo("Mail Result: " + sendResp)
+
+    if (ServiceUtil.isError(sendResp)) {
+        return ServiceUtil.returnError(ServiceUtil.getErrorMessage(sendResp))
+    }
+
+    return ServiceUtil.returnSuccess("Email with PDF sent successfully to: " + sendTo)
+
+} catch (Exception e) {
+    logError("Failed to send email: " + e.getMessage())
+    return ServiceUtil.returnError(e.getMessage())
+}
 }

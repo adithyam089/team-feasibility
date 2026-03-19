@@ -3522,6 +3522,8 @@ under the License.
     <field name="contractReviewId"  type="id"/>
 
     <!-- Meta / Header Fields -->
+    <field name="docNo"             type="short-varchar"/>
+    <field name="reviewDate"        type="date"/>    
     <field name="customerPoNo"      type="short-varchar"/>
     <field name="workOrderNo"       type="short-varchar"/>
     <field name="quotationRefNo"    type="short-varchar"/>

@@ -35,7 +35,7 @@
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="6pt" display-align="center">
                 <fo:block font-size="11pt" font-weight="bold" text-align="center">
-                    cr.contractReviewId!""
+                    cr.docNo!""
                 </fo:block>
             </fo:table-cell>
         </fo:table-row>
@@ -237,51 +237,48 @@
             </fo:table-cell>
         </fo:table-row>
 
-        <!-- Row 9a -->
+        <!-- Row 9a — shows the selected mode (By Road / By Air / RPP Courier) -->
         <fo:table-row>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
                 <fo:block>9a</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block font-weight="bold">a. Mode of Despatch</fo:block>
-                <fo:block font-size="8pt">(By Road / RPP Courier)</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
-                <fo:block><@showAcc cr.row9aAcceptable!""/></fo:block>
+                <fo:block>${cr.row9aAcceptable!""}</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block>${cr.row9aDeviation!""}</fo:block>
             </fo:table-cell>
         </fo:table-row>
 
-        <!-- Row 9b -->
+        <!-- Row 9b — shows the selected destination (Go-down / Door Delivery) -->
         <fo:table-row>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
                 <fo:block>9b</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block font-weight="bold">b. Delivery Destination</fo:block>
-                <fo:block font-size="8pt">(Go-down / Door Delivery)</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
-                <fo:block><@showAcc cr.row9bAcceptable!""/></fo:block>
+                <fo:block>${cr.row9bAcceptable!""}</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block>${cr.row9bDeviation!""}</fo:block>
             </fo:table-cell>
         </fo:table-row>
 
-        <!-- Row 9c -->
+        <!-- Row 9c — shows the selected freight type -->
         <fo:table-row>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
                 <fo:block>9c</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block font-weight="bold">c. Freight</fo:block>
-                <fo:block font-size="8pt">(To-pay / Paid / Prepaid and Claim Basis / None)</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" text-align="center" display-align="center">
-                <fo:block><@showAcc cr.row9cAcceptable!""/></fo:block>
+                <fo:block>${cr.row9cAcceptable!""}</fo:block>
             </fo:table-cell>
             <fo:table-cell border="1pt solid black" padding="4pt" display-align="center">
                 <fo:block>${cr.row9cDeviation!""}</fo:block>
