@@ -44,13 +44,12 @@ under the License.
 
             <#assign itemTotalWithGST = itemTotalWithGST + taxAmount>
 
+      
         </#if>
-        <#if orderItemAdjustment.orderAdjustmentTypeId == "DISCOUNT_PERCENT">
+        <#if orderItemAdjustment.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT">
             <#assign discountAmount =
                 localOrderReadHelper.getOrderItemAdjustmentTotal(orderItem, orderItemAdjustment)>
-            <#assign itemTotalWithGST = itemTotalWithDiscount + discountAmount>
-        </#if>
-
+            <#assign itemTotalWithDiscount = itemTotalWithDiscount - discountAmount></#if>
     </#list>
 
 </#list>
