@@ -1,4 +1,60 @@
 <style>
+.approval-container {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.approval-card {
+    flex: 1;
+    min-width: 250px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    border-top: 4px solid #1f3c88;
+}
+
+.approval-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.approval-card h3 {
+    margin-bottom: 12px;
+    color: #1f3c88;
+    font-size: 18px;
+}
+
+.approval-card input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.approval-card input:focus {
+    border-color: #1f3c88;
+    box-shadow: 0 0 5px rgba(31,60,136,0.2);
+}
+
+/* Button */
+.submit-btn {
+    background: #1f3c88;
+    color: #fff;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #4facfe;
+}
 body{
     font-size:17px;
 }
@@ -663,7 +719,7 @@ value="Is statistical process control presently used on similar products?">
 
 <td>
 <input type="text" name="c9"
-value="TCan provide Training plan to operators & New Man Power:">
+value="Can provide Training plan to operators & New Man Power:">
 </td>
 </tr>
 
@@ -949,6 +1005,8 @@ CFT MOM SIGN OFF
 <button type="button" onclick="addCftRow()">+ Add Row</button>
 
 </div>
+
+
 <!-- ================= REVISION ================= -->
 
 <div class="training-tab" onclick="toggleSection('revisionSection')">
@@ -991,32 +1049,32 @@ Revision Details
 
 <br>
 </div>
-
+<br>
 
 <!-- ================= APPROVAL ================= -->
 
-<table class="team-table" width="100%" border="1">
 
-<thead>
-<tr>
-<th>Prepared By</th>
-</tr>
-</thead>
+<div class="approval-container">
 
-<tbody>
+  <div class="approval-card">
+    <h3>Prepared By</h3>
+    <input type="text" id="preparedBy" name="preparedBy" placeholder="Enter name">
+  </div>
 
-<tr>
+  <div class="approval-card">
+    <h3>Reviewed By</h3>
+    <input type="text" id="reviewedBy" name="reviewedBy" placeholder="Enter name">
+  </div>
 
-<td>
-<input id="preparedBy" type="text" name="preparedBy" style="width:100%">
-</td>
-</tr>
+  <div class="approval-card">
+    <h3>Approved By</h3>
+    <input type="text" id="approvedBy" name="approvedBy" placeholder="Enter name">
+  </div>
 
-</tbody>
-
-</table>
+</div>
 
 <br>
+
 
 <input type="button" value="Submit Feasibility" class="submit-btn" onclick="submitFeasibility()">
 

@@ -472,6 +472,9 @@ def updateTeamFeasibility() {
             header.conclusion = params.conclusion
             header.targetDate = params.targetDate
             header.responsibility = params.responsibility
+            header.preparedBy = params.preparedBy
+            header.reviewedBy = params.reviewedBy
+            header.approvedBy = params.approvedBy
 
             header.store()
         }
