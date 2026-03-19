@@ -847,7 +847,7 @@ under the License.
                         <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=itemTotal+totalDisAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal+totalDisAmount+totalTaxAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
