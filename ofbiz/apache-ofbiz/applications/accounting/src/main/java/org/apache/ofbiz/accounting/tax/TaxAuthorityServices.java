@@ -665,28 +665,7 @@ public class TaxAuthorityServices {
                 Debug.logWarning("In TaxAuthority Product Rate no records were found for condition:", MODULE);
                 return adjustments;
             }
-            BigDecimal discountAmount = ZERO_BASE;
-            if (discountPercentage.compareTo(ZERO_BASE) > 0) {
-
-                BigDecimal disRate = discountPercentage;
-
-                disRate = disRate.multiply(weight);
-
-                BigDecimal discountAmt = (itemAmount.multiply(disRate))
-                        .divide(PERCENT_SCALE, TAX_SCALE, TAX_ROUNDING);
-
-                GenericValue disAdjValue = delegator.makeValue("OrderAdjustment");
-
-                Debug.logInfo("Discount Amount: " + discountAmt, MODULE);
-
-                disAdjValue.set("orderAdjustmentTypeId", "DISCOUNT_ADJUSTMENT");
-                disAdjValue.set("amount", discountAmt.negate());   // important
-                disAdjValue.set("sourcePercentage", discountPercentage);
-                disAdjValue.set("comments", "Discount");
-
-                adjustments.add(disAdjValue);
-            }
-
+            BigDecimal taxAmountUpdate = ZERO_BASE;
             // find the right entry(s) based on purchase amount
             for (String taxAuthorityRateProduct : lookupList) {
                 BigDecimal taxRate = taxpercentage;
@@ -715,7 +694,7 @@ public class TaxAuthorityServices {
                 // taxRate is in percentage, so needs to be divided by 100
                 BigDecimal taxAmount = (taxable.multiply(taxRate)).divide(PERCENT_SCALE, TAX_SCALE,
                         TAX_ROUNDING);
-
+                taxAmountUpdate = taxAmountUpdate.add(taxAmount);
                 String taxAuthGeoId = null;
                 String taxAuthPartyId = null;
                 GenericValue productPrice = null;
@@ -800,6 +779,27 @@ public class TaxAuthorityServices {
                         adjustments.add(correctionAdjValue);
                     }
                 }
+            }
+            BigDecimal discountAmount = ZERO_BASE;
+            if (discountPercentage.compareTo(ZERO_BASE) > 0) {
+
+                BigDecimal disRate = discountPercentage;
+
+                disRate = disRate.multiply(weight);
+                BigDecimal finalAmount = itemAmount.subtract(taxAmountUpdate);
+                BigDecimal discountAmt = (itemAmount.multiply(disRate))
+                        .divide(PERCENT_SCALE, TAX_SCALE, TAX_ROUNDING);
+
+                GenericValue disAdjValue = delegator.makeValue("OrderAdjustment");
+
+                Debug.logInfo("Discount Amount: " + discountAmt, MODULE);
+
+                disAdjValue.set("orderAdjustmentTypeId", "DISCOUNT_ADJUSTMENT");
+                disAdjValue.set("amount", discountAmt.negate());   // important
+                disAdjValue.set("sourcePercentage", discountPercentage);
+                disAdjValue.set("comments", "Discount");
+
+                adjustments.add(disAdjValue);
             }
         } catch (GenericEntityException e) {
             Debug.logError(e, "Problems looking up tax rates", MODULE);
