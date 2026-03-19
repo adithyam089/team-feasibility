@@ -322,6 +322,7 @@ under the License.
             </decorator-screen>
         </widgets>
     </section>
+</screen>
 <screen name="printTeamFeasibility">
 
     <section>

@@ -18,6 +18,11 @@ under the License.
 -->
 
 <#if orderHeader?has_content>
+  <#assign itemTotal = 0>
+<#list orderItems! as orderItem>
+     <#assign amount=orderItem.unitPrice * orderItem.quantity >
+     <#assign itemTotal=itemTotal+amount>
+</#list>
     <div class="screenlet">
         <div class="screenlet-title-bar">
             <ul>
@@ -318,6 +323,7 @@ under the License.
                                 </td>
                                 <#assign gstTotal = 0>
                                 <#assign discountTotal = 0>
+
 <#list orderAdjustments as adj>
 
     <#if adj.orderItemSeqId == orderItem.orderItemSeqId
@@ -790,7 +796,7 @@ under the License.
                         <span class="label">${uiLabelMap.OrderItemsSubTotal}</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=orderSubTotal - totalTaxAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal  isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
@@ -841,7 +847,7 @@ under the License.
                         <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=grandTotal+totalTaxAmount-totalDisAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal+totalDisAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
