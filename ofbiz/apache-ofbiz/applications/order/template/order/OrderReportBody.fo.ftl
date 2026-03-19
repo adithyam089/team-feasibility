@@ -250,6 +250,7 @@ under the License.
                 </fo:table-row>
             </fo:table-header>
             <fo:table-body>
+             <#assign discountTotal = 0>
                 <#list orderItemList as orderItem>
                     <#assign orderItemType = orderItem.getRelatedOne("OrderItemType", false)!>
                     <#assign productId = orderItem.productId!>
@@ -278,7 +279,7 @@ under the License.
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
                             <fo:block>
-
+                           
                             <#list orderAdjustments as adj>
                                 <#if adj.orderItemSeqId == orderItem.orderItemSeqId 
                                     && (adj.orderAdjustmentTypeId == "CGST" 
@@ -294,8 +295,13 @@ under the License.
                                     </fo:block>
 
                                 </#if>
+                                 <#if adj.orderItemSeqId == orderItem.orderItemSeqId
+                                    && (adj.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT")>
+                                    <#assign discountTotal = discountTotal + adj.amount>
+                                    
+                                </#if>
                             </#list>
-
+                            <#assign totalDisAmount = totalDisAmount + discountTotal>
                             </fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
@@ -398,10 +404,10 @@ under the License.
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell number-columns-spanned="2" padding="5pt">
-                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalSalesTax}</fo:block>
+                            <fo:block font-weight="bold">Total Discount</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=taxAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=discountTotal isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
