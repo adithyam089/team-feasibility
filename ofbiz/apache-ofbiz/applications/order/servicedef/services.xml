@@ -2027,4 +2027,30 @@ under the License.
         <auto-attributes include="pk" mode="IN" optional="false"/>
         <auto-attributes include="nonpk" mode="IN" optional="true"/>
     </service>
+    <service name="createPreFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts//Reasibility/FeasibilityService.groovy"
+         invoke="run"
+         auth="true">
+
+    <attribute name="PreFeasibility" type="List" mode="IN" optional="false"/>
+    <attribute name="preFeasibilityId" type="String" mode="OUT" optional="false"/>
+</service>
+  <service name="createPreTestFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts//Feasibility/FeasibilityService.groovy"
+         invoke="createPreFeasibility"
+         auth="true">
+
+    <attribute name="PreFeasibility" type="List" mode="IN" optional="false"/>
+    <attribute name="preFeasibilityId" type="String" mode="OUT" optional="false"/>
+</service>
+  <service name="updatePreTestFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts//Feasibility/FeasibilityService.groovy"
+         invoke="updatePreFeasibility"
+         auth="true">
+
+    <attribute name="PreFeasibility" type="List" mode="IN" optional="false"/>
+</service>
 </services>

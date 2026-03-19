@@ -134,10 +134,7 @@
   }
 
 </style>
-<div class="top-title-container">
-    <h1></h1>
-    <a style="color:white;font-size:1.2rem;" href="CreateAuditNcReport?recNo=${auditHeader.docId!""}"><button >Create NC</button></a> 
-  </div>
+
 <div class="app-container">
     <div class="app-header">
         <h3>Internal Audit Observation Report</h3>
@@ -281,7 +278,6 @@
                                 <label>Reviewed By</label>
                                 <input type="text" name="review" required />
                             </div>
-
                         <#elseif !auditHeader.approveBy?has_content>
                             <div class="form-group">
                                 <label>Acknowledged By</label>

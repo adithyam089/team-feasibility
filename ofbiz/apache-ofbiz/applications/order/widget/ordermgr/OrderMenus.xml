@@ -43,12 +43,12 @@ under the License.
         <menu-item name="workOrder" title="Work Order">
             <link target="FindWorkOrder"/>
         </menu-item>
-        <menu-item name="orderlist" title="${uiLabelMap.OrderOrderList}">
+        <!-- <menu-item name="orderlist" title="${uiLabelMap.OrderOrderList}">
             <condition>
                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
             </condition>
             <link target="orderlist"/>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="findorders" title="${uiLabelMap.OrderFindOrder}">
             <condition>
                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
@@ -79,19 +79,19 @@ under the License.
             </condition>
             <link target="FindRequirements"/>
         </menu-item>
-        <menu-item name="reports" title="${uiLabelMap.CommonReports}">
+        <!-- <menu-item name="reports" title="${uiLabelMap.CommonReports}">
             <link target="OrderPurchaseReportOptions"/>
         </menu-item>
         <menu-item name="stats" title="${uiLabelMap.CommonStats}">
             <link target="orderstats"/>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="allocationPlan" title="${uiLabelMap.OrderAllocationPlan}">
             <link target="FindAllocationPlan"/>
         </menu-item>
-        <menu-item name="numberSeries" title="Number Series">
+        <!-- <menu-item name="numberSeries" title="Number Series">
             <link target="NumberSeries"/>
-        </menu-item>
-        <menu-item name="ContractReview" title="Contract Review Document">
+        </menu-item> -->
+        <menu-item name="ContractReview" title="CRD">
             <link target="contractReview"/>
         </menu-item>
          <menu-item name="teamFeasibility" title="Team Feasibility">
