@@ -64,77 +64,101 @@ body{
     font-family:'Segoe UI', Arial, sans-serif;
 }
 
-/* ===== TITLE ===== */
-
-.team-title{
-    text-align:center;
-    font-size:35px;
-    font-weight:600;
-    color:#1f3c88;
-    margin-bottom:25px;
-    letter-spacing:0.5px;
-}
-
-/* CARD STYLE */
-
+/* ===== HEADER CARD FIX ===== */
 .team-info-card{
-    background:#ffffff;
-    border-radius:16px;
-    padding:20px;
-    margin-bottom:25px;
-    border:1px solid #e5e7eb;
-
-    /* elevation shadow */
-    box-shadow:0 10px 25px rgba(0,0,0,0.08);
-
-    transition:all .3s ease;
+    padding:0;
     overflow:hidden;
+    border-radius:10px;
+    transition:0.3s ease;
 }
 
-/* hover animation */
-
+/* 🔥 CARD HOVER */
 .team-info-card:hover{
     transform:translateY(-4px);
-    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
 }
 
+/* ===== BLUE HEADER BAR ===== */
+.team-title{
+    background:#173384;
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    padding:18px 20px;
+    border-radius:10px 10px 0 0;
+    transition:0.3s ease;
+}
 
-/* TABLE */
+/* 🔥 HEADER HOVER */
+.team-title:hover{
+    background:#1e4aa8;
+}
 
+/* ===== TABLE INSIDE HEADER ===== */
 .team-info-table{
     width:100%;
     border-collapse:collapse;
+    background:#173384;
 }
 
+/* remove borders */
 .team-info-table td{
-    border:1px solid #e6e6e6;
-    padding:10px;
+    border:none;
+    padding:10px 15px;
     font-size:14px;
+    color:white;
+    transition:0.2s ease;
 }
 
-.team-info-table td:first-child,
+/* 🔥 ROW HOVER */
+.team-info-table tr:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+/* labels */
+.team-info-table td:nth-child(1),
 .team-info-table td:nth-child(3){
-    font-weight:600;
+    font-weight:500;
     width:15%;
-    background:#f7f8fb;
+    color:#dbe6ff;
+    transition:0.2s ease;
 }
 
+/* 🔥 LABEL HOVER */
+.team-info-table tr:hover td:nth-child(1),
+.team-info-table tr:hover td:nth-child(3){
+    color:#ffffff;
+}
 
-/* INPUT */
-
+/* inputs */
 .team-info-table input{
-    width:100%;
+    width:180px;
     padding:6px 8px;
-    border:1px solid #dcdcdc;
     border-radius:6px;
-    outline:none;
+    border:none;
+    background:#e6e6e6;
+    color:#000;
+    transition:0.25s ease;
 }
 
+/* 🔥 INPUT HOVER */
+.team-info-table input:hover{
+    background:#ffffff;
+    transform:scale(1.05);
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* 🔥 INPUT FOCUS */
 .team-info-table input:focus{
-    border-color:#173384;
-    box-shadow:0 0 0 2px rgba(23,51,132,0.08);
+    background:#ffffff;
+    outline:none;
+    box-shadow:0 0 0 2px rgba(255,255,255,0.5);
 }
 
+/* spacing */
+.team-info-table tr{
+    height:45px;
+}
 /* ===== FEASIBILITY BOX ===== */
 
 .feasibility-box{
@@ -384,17 +408,15 @@ font-weight:600;
 
 <div class="team-container">
 
-<div class="team-title">
-TEAM FEASIBILITY COMMITMENT
-</div>
-
 <form id="feasibilityForm">
 
 <!-- HEADER DETAILS -->
 <!-- HEADER DETAILS CARD -->
 
 <div class="team-info-card">
-
+<div class="team-title">
+TEAM FEASIBILITY COMMITMENT
+</div>
 <table class="team-info-table">
 
 <tr>
@@ -417,7 +439,7 @@ TEAM FEASIBILITY COMMITMENT
 <td>Part Name</td>
 <td><input type="text" name="partName"></td>
 
-<td>Rev No / Date</td>
+<td>Rev No</td>
 <td><input type="text" name="revNo"></td>
 </tr>
 
@@ -463,7 +485,7 @@ The drawings and / or specification provided have been used as a basis for analy
 
 <td>
 <input type="text" name="c1"
-value="Is product adequately defined to enable feasibility evaluation?">
+value="Is product adequately defined(application requirements, etc.) to enable feasibility evaluation?">
 </td>
 </tr>
 
@@ -535,32 +557,25 @@ value="Is there adequate capacity to produce product?">
 
 <td>
 <input type="text" name="c5"
-value="Does the design allow efficient material handling techniques?">
+value="Does the design allow the use of efficient material handling techniques ?">
 </td>
 </tr>
-
 
 <tr>
 <td>6</td>
 
-<td>
-<select name="q6" onchange="toggleQ6(this.value)">
-<option value="">Select</option>
-<option value="Y">Yes</option>
-<option value="N">No</option>
-</select>
-</td>
+<td></td> <!-- empty Yes/No column -->
 
 <td>
 <input type="text" name="c6"
-value="Can the product be manufactured without unusual costs?">
+value="Can the product be manufactured without incurring any unusual:">
 </td>
 </tr>
 
-
-<tr id="q6Options" style="display:none;">
+<tr id="q6Options">
 <td></td>
-<td colspan="2">
+<td></td> <!-- keep structure -->
+<td>
 
 <div class="sub-options">
 
@@ -576,7 +591,6 @@ value="Can the product be manufactured without unusual costs?">
 <input type="text" name="q6a" value="Costs for Capital Equipment?">
 </div>
 
-
 <div class="sub-item">
 <span class="sub-label">b)</span>
 
@@ -588,7 +602,6 @@ value="Can the product be manufactured without unusual costs?">
 
 <input type="text" name="q6b" value="Costs for tooling?">
 </div>
-
 
 <div class="sub-item">
 <span class="sub-label">c)</span>
@@ -637,31 +650,27 @@ value="Is statistical process control required on product?">
 
 <td>
 <input type="text" name="c8"
-value="Is statistical process control used on similar products?">
+value="Is statistical process control presently used on similar products?">
 </td>
 </tr>
 
 
-<tr>
+<tr><tr>
 <td>9</td>
 
 <td>
-<select name="q9" onchange="toggleQ9(this.value)">
-<option value="">Select</option>
-<option value="Y">Yes</option>
-<option value="N">No</option>
-</select>
 </td>
 
 <td>
 <input type="text" name="c9"
-value="Training plan required for operators / manpower?">
+value="TCan provide Training plan to operators & New Man Power:">
 </td>
 </tr>
 
-<tr id="q9Options" style="display:none;">
+<tr id="q9Options">
 <td></td>
-<td colspan="2">
+<td></td>
+<td>
 
 <div class="sub-options">
 
@@ -674,7 +683,8 @@ value="Training plan required for operators / manpower?">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q9a" value="New process/New experience of products? If yes mention training topics in conclusion?">
+<input type="text" name="q9a"
+value="New process/New experience of products? If yes mention training topics in conclusion?">
 </div>
 
 <div class="sub-item">
@@ -686,7 +696,8 @@ value="Training plan required for operators / manpower?">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q9b" value="Its same as existing products.">
+<input type="text" name="q9b"
+value="Its same as existing products.">
 </div>
 
 <div class="sub-item">
@@ -698,22 +709,18 @@ value="Training plan required for operators / manpower?">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q9c" value="If required additional manpower to produce this part?">
+<input type="text" name="q9c"
+value="If required additional manpower to produce this part?">
 </div>
 
 </div>
 
 </td>
 </tr>
-<tr>
+<tr><tr>
 <td>10</td>
 
 <td>
-<select name="q10" onchange="toggleQ10(this.value)">
-<option value="">Select</option>
-<option value="Y">Yes</option>
-<option value="N">No</option>
-</select>
 </td>
 
 <td>
@@ -722,9 +729,10 @@ value="Pre-Feasibility score">
 </td>
 </tr>
 
-<tr id="q10Options" style="display:none;">
+<tr id="q10Options">
 <td></td>
-<td colspan="2">
+<td></td>
+<td>
 
 <div class="sub-options">
 
@@ -737,7 +745,8 @@ value="Pre-Feasibility score">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q10a" value="Is Pre Feasibility Score Achevied with in the Target Rating ? ">
+<input type="text" name="q10a"
+value="Is Pre Feasibility Score Achevied with in the Target Rating ? ">
 </div>
 
 <div class="sub-item">
@@ -749,7 +758,8 @@ value="Pre-Feasibility score">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q10b" value="Score of Pre Feasibility ? ">
+<input type="text" name="q10b"
+value="Score of Pre Feasibility ? ">
 </div>
 
 <div class="sub-item">
@@ -761,7 +771,8 @@ value="Pre-Feasibility score">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q10c" value="Is there any risks involved in this project while Pre Feasibility statge?">
+<input type="text" name="q10c"
+value="Is there any risks involved in this project while Pre Feasibility statge?">
 </div>
 
 <div class="sub-item">
@@ -773,9 +784,8 @@ value="Pre-Feasibility score">
 <option value="N">No</option>
 </select>
 
-<input type="text" name="q10d" value="If yes are the recommended actions taken /Planned? ">
-</div>
-
+<input type="text" name="q10d"
+value="If yes are the recommended actions taken /Planned? ">
 </div>
 
 </div>
@@ -1074,43 +1084,6 @@ var documentNo = document.querySelector('[name="documentNo"]').value.trim();
     }
 
     return true;
-}
-
-function toggleQ6(value){
-
-var section = document.getElementById("q6Options");
-
-if(value === "Y"){
-section.style.display = "table-row";
-}
-else{
-section.style.display = "none";
-}
-
-}
-function toggleQ9(value){
-
-var section = document.getElementById("q9Options");
-
-if(value === "Y"){
-section.style.display = "table-row";
-}
-else{
-section.style.display = "none";
-}
-
-}
-function toggleQ10(value){
-
-var section = document.getElementById("q10Options");
-
-if(value === "Y"){
-section.style.display = "table-row";
-}
-else{
-section.style.display = "none";
-}
-
 }
 
 function setConclusionColor(select){
