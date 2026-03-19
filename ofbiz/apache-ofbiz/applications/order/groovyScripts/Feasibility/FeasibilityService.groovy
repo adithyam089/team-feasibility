@@ -69,6 +69,7 @@ def updatePreFeasibility(){
         logInfo("test"+ point)
         def feasibilityPoint=from('PreFeasibilityPoints').where("preFeasibilitypointId",point.preFeasibilitypointId).queryFirst()
         if(feasibilityPoint){
+            feasibilityPoint.status=point.status
             feasibilityPoint.responsibility=point.responsibility
             feasibilityPoint.remarks=point.remark
             feasibilityPoint.clarification=point.clarification

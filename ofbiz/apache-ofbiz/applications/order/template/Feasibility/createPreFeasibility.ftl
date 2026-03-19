@@ -444,6 +444,7 @@ background:#ff0000;
 color:white;
 font-weight:bold;
 }
+
 </style>
 
 <div class="top-title-container">
@@ -507,27 +508,27 @@ font-weight:bold;
 
 </div>
   <div class="scroll-wrapper">
-    <table>
+    <table style="min-width: 700px;">
 <thead>
 <tr>
-<th rowspan="2">Sl No</th>
-<th rowspan="2">Feasibility Check Point & Evaluation</th>
-<th rowspan="2">Status (Y/N)</th>
-<th colspan="4">Feasibility Risk Factor</th>
-<th rowspan="2">Responsibility</th>
+<th rowspan="2" style="width:4%">Sl No</th>
+<th rowspan="2" style="width:30%">Feasibility Check Point & Evaluation</th>
+<th rowspan="2" style="width:5%">Status (Y/N)</th>
+<th colspan="4" >Feasibility Risk Factor</th>
+<th rowspan="2" >Responsibility</th>
 </tr>
 
 <tr>
-<th>Occurrence</th>
-<th>Consequence</th>
-<th>RPN</th>
-<th>Criteria</th>
+<th style="width:5%">Occurrence</th>
+<th style="width:5%">Consequence</th>
+<th style="width:5%">RPN</th>
+<th style="width:5%">Criteria</th>
 </tr>
 </thead>
       <tbody>
       <#list points as data>
          <tr>
-            <td><div class="cell-editable" contenteditable="true">${data_index}</div></td>
+            <td>${data_index + 1}</td>
             <td><div class="cell-editable" contenteditable="true">${data.points}</div></td>
              <td><select class="select-risk">
                     <option value=" "></option>

@@ -24,7 +24,7 @@ under the License.
    <form name="FindPreFeasibility" target="PreFeasibilitySearch" title="" type="single" default-map-name="parameters"
         header-row-style="header-row" default-table-style="basic-table">
         <auto-fields-entity entity-name="PreFeasibilityHeader" default-field-type="find"/>
-        <field name="formateId" ></field>
+        <field name="formateId" ><hidden/></field>
         <field name="docId" >
         </field>
         <field name="enquiryRefNo">
@@ -63,7 +63,10 @@ under the License.
         <field name="formateId"  widget-style="buttontext">
            <hidden/>
         </field>
-        <field name="docId" title="Document Number"> 
+        <field name="forRevNo"  widget-style="buttontext">
+           <hidden/>
+        </field>
+        <field name="docId" title="Document Number" widget-style="buttontext"> 
             <hyperlink description="${docId}" target="ViewPreFeasibility" also-hidden="false">
                 <parameter param-name="preFeasibilityId"/>
             </hyperlink></field>
@@ -77,6 +80,16 @@ under the License.
       <field name="preFeasibilityId"><hidden/></field>
         <field name="drgRevDate"><hidden/></field>
         <field name="drgRevNo"><hidden/></field>
+         <sort-order>
+            <sort-field name="docId"/>
+            <sort-field name="revNo"/>
+            <sort-field name="enquiryRefNo"/>
+            <sort-field name="partNo"/>
+            <sort-field name="partName"/>
+            <sort-field name="finAccountTransId"/>
+            <sort-field name="partyId"/>
+            <sort-field name="docDate"/>
+        </sort-order>
     </form>
      <form name="EditPreFeasibility" type="single" target="UpdatePreFeasibility" title="" default-map-name="feasibility"
         header-row-style="header-row" default-table-style="basic-table">

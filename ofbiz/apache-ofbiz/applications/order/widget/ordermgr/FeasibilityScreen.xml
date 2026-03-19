@@ -37,11 +37,7 @@ under the License.
                                 <if-has-permission permission="ORDERMGR" action="_VIEW"/>
                             </condition>
                             <widgets>
-                                <section>
-                                    <widgets>
-                                        <include-menu name="PreFeasibilityTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
-                                    </widgets>
-                                </section>
+                                
                                 <decorator-section-include name="body"/>
                             </widgets>
                             <fail-widgets>

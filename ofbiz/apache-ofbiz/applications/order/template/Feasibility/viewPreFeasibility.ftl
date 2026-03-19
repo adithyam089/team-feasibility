@@ -472,7 +472,7 @@ font-weight:bold;
 
 <div class="top-title-container">
     <h1></h1>
-    <a style="color:white;font-size:1.2rem;" href="riskManagementSearch?list=it+is"><button id="printBtn">Back</button></a> 
+    <a style="color:white;font-size:1.2rem;" href="PreFeasibilitySearch"><button id="printBtn">Back</button></a> 
   </div>
 <div class="container">
   <header class="header">
@@ -531,13 +531,13 @@ font-weight:bold;
 
 </div>
   <div class="scroll-wrapper">
-    <table>
+    <table style="min-width:1800px;">
 <thead>
 <tr>
 <th style="display:none">no</th>
-<th rowspan="2">Sl No</th>
-<th rowspan="2">Feasibility Check Point & Evaluation</th>
-<th rowspan="2">Status (Y/N)</th>
+<th rowspan="2" style="width:2%">Sl No</th>
+<th rowspan="2" style="width:20%">Feasibility Check Point & Evaluation</th>
+<th rowspan="2" style="width:5%">Status (Y/N)</th>
 <th colspan="4">Feasibility Risk Factor</th>
 <th rowspan="2">Responsibility</th>
 <th rowspan="2">Clarification Req</th>
@@ -546,18 +546,18 @@ font-weight:bold;
 </tr>
 
 <tr>
-<th>Occurrence</th>
-<th>Consequence</th>
-<th>RPN</th>
-<th>Criteria</th>
+<th style="width:5%">Occurrence</th>
+<th style="width:5%">Consequence</th>
+<th style="width:5%">RPN</th>
+<th style="width:5%">Criteria</th>
 </tr>
 </thead>
       <tbody>
       <#list pointsList as point>
          <tr>
             <td style="display:none"><div class="cell-editable" contenteditable="true">${point.preFeasibilitypointId}</div></td>
-            <td><div class="cell-editable" contenteditable="true">${point_index}</div></td>
-            <td><div class="cell-editable" contenteditable="true">${point.evaluationPoint}</div></td>
+            <td>${point_index + 1}</td>
+            <td>${point.evaluationPoint}</td>
              <td>
              <select name="status">
                 <option value="" <#if !(point.status?has_content)>selected</#if>></option>
@@ -737,9 +737,6 @@ document.getElementById('editorModal').addEventListener('click', function (e) {
     closeEditor(true);
   }
 });
-
-
-
 function setupRiskCalculations(row) {
   const o1 = row.querySelector(".select-risk.o1");
   const c1 = row.querySelector(".select-risk.c1");
