@@ -460,93 +460,70 @@ Feasibility Questions
 
 <#list dataList as item>
 
-<tr <#if item.subQuestionCode??>class="subq subq-${item.questionNo}"</#if>>
+<tr>
 
 <td>
-
 <#if item.subQuestionCode?? && item.subQuestionCode?has_content>
 &nbsp;&nbsp;&nbsp; ${item.subQuestionCode}
 <#else>
 ${item.questionNo}
 </#if>
-
 </td>
-
 
 <td>
 
 <#-- MAIN QUESTION -->
-
 <#if !(item.subQuestionCode??)>
 
-<select name="q${item.questionNo}"
-        class="form-dropdown"
-        onchange="toggleSubQuestion('${item.questionNo}', this.value)">
+    <#assign qNo = (item.questionNo!0)?string>
 
-<option value="">--Select--</option>
+    <#if qNo == "6" || qNo == "9" || qNo == "10">
+        <!-- No dropdown for 6,9,10 -->
+    <#else>
 
-<option value="Y"
-<#if item.answer == "Y">selected</#if>>
-Y
-</option>
+        <select name="q${item.questionNo}" class="form-dropdown">
+            <option value="">--Select--</option>
+            <option value="Y" <#if item.answer == "Y">selected</#if>>Y</option>
+            <option value="N" <#if item.answer == "N">selected</#if>>N</option>
+        </select>
 
-<option value="N"
-<#if item.answer == "N">selected</#if>>
-N
-</option>
-
-</select>
+    </#if>
 
 <#-- SUB QUESTION -->
-
 <#else>
 
-<select name="q${item.subQuestionCode}Ans"
-class="form-dropdown">
-
-<option value="">--Select--</option>
-
-<option value="Y"
-<#if item.subAnswer == "Y">selected</#if>>
-Y
-</option>
-
-<option value="N"
-<#if item.subAnswer == "N">selected</#if>>
-N
-</option>
-
-</select>
+    <select name="q${item.subQuestionCode}Ans" class="form-dropdown">
+        <option value="">--Select--</option>
+        <option value="Y" <#if item.subAnswer == "Y">selected</#if>>Y</option>
+        <option value="N" <#if item.subAnswer == "N">selected</#if>>N</option>
+    </select>
 
 </#if>
 
 </td>
 
-
 <td>
 
-<#-- MAIN QUESTION -->
-
+<#-- MAIN -->
 <#if !(item.subQuestionCode??)>
 
 <input type="text"
 name="c${item.questionNo}"
 value="${item.consideration!}">
 
-<#-- SUB QUESTION -->
-
+<#-- SUB -->
 <#else>
 
 <input type="text"
 name="q${item.subQuestionCode}"
-value="${item.subConsideration!}">
+value="${item.subConsideration!}"
+style="margin-left:20px;">  <!-- indent -->
 
 </#if>
 
 </td>
 
 </tr>
-
 </#list>
 
 <#else>
@@ -1042,22 +1019,6 @@ function submitFeasibilityUpdate() {
         });
 
     }
-
-}
-
-function toggleSubQuestion(qNo, value) {
-
-    var rows = document.querySelectorAll(".subq-" + qNo);
-
-    rows.forEach(function(row){
-
-        if(value === "Y"){
-            row.style.display = "table-row";
-        }else{
-            row.style.display = "none";
-        }
-
-    });
 
 }
 
