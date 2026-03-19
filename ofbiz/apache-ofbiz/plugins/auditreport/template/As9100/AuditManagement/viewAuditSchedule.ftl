@@ -296,7 +296,6 @@ td .cell-editable:focus {
        </section>
 </#if>
 <#if docSender?has_content>
-    
     <section class="card">
             <form method="post" id="sendForm" action="ViewAuditSchedule">
                 <input type="hidden" name="docId" value="${docId}" />

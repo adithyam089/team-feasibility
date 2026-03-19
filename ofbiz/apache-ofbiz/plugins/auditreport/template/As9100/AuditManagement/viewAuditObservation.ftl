@@ -273,23 +273,58 @@
                         <label>Remarks</label>
                         <input type="text" name="remarks" required />
                     </div>
-                        <#if !auditHeader.reviewBy?has_content>
-                            <div class="form-group">
-                                <label>Reviewed By</label>
-                                <input type="text" name="review" required />
-                            </div>
-                        <#elseif !auditHeader.approveBy?has_content>
                             <div class="form-group">
                                 <label>Acknowledged By</label>
                                 <input type="text" name="acknowldge" required />
-                            </div>
-                        </#if>                
+                            </div>               
                         </div>
                 </form>
                     <button type="button" id="approveBtn">Accept</button>
-                    <button type="button" id="rejectBtn" style="display:none">Reject</button>
+                    <button type="button" id="rejectBtn" >Reject</button>
                     </section>
                 </#if>
+                <#if docSender?has_content>
+        <section class="card">
+            <form method="post"  action="ViewAuditObservation">
+                 <input type="hidden" name="docId" value="${docId}" />
+                <input type="hidden" name="send" value="done" />
+                <input type="hidden" name="observation" value="done" />
+                <input type="hidden" name="printDoc" value="done" />
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="preparer">Send Document To</label>
+                        <select name="senderApprover">
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
+                    </div>   
+                </div>
+                 <button type="submit" >Send</button>
+            </form>
+           
+         </section>
+    </#if>
+                <#if listOfView?has_content>
+       <section class="card">
+     <h2 class="card-title">Document Shared  Details</h2>
+    <table >
+            <#list listOfView as data>
+                <tr>
+                    <td class="label">Sent To</td>
+                    <td class="value">
+                        <span class="sender-name">${data.partyId}</span>
+                    </td>
+
+                    <td class="label">Sent On</td>
+                    <td class="value">
+                        ${data.createdStamp?string("dd-MMM-yyyy HH:mm")}
+                    </td>
+                </tr>
+            </#list>
+        </table>
+         </section>
+    </#if>
             <#if auditHeader.approveBy?has_content>
             <#else> 
                 <button type="button" class="submit-btn" id="saveBtn">Update Report</button>
