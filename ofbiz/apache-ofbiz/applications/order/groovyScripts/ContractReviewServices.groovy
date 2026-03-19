@@ -27,7 +27,7 @@ context.userLoginList = from("UserLogin").where("enabled", "Y").queryList()
 // ============================================================
 // CREATE CONTRACT REVIEW
 // ============================================================
-if (parameters.action == "create") {
+def createContractReview() {
 
     logInfo("Creating Contract Review ...")
 
@@ -35,6 +35,8 @@ if (parameters.action == "create") {
 
     Map<String, Object> data = [
         contractReviewId        : contractReviewId,
+        docNo                   : parameters.docNo,
+        reviewDate              : parameters.reviewDate,        
         customerPoNo            : parameters.customerPoNo,
         workOrderNo             : parameters.workOrderNo,
         quotationRefNo          : parameters.quotationRefNo,
@@ -137,12 +139,14 @@ if (parameters.action == "create") {
     logInfo("Contract Review created: ${contractReviewId}")
     context.contractReviewId = contractReviewId
     context.successMessage   = "Contract Review ${contractReviewId} created successfully."
+
+    return [contractReviewId: contractReviewId]
 }
 
 // ============================================================
 // UPDATE CONTRACT REVIEW
 // ============================================================
-if (parameters.action == "update" && parameters.contractReviewId) {
+def updateContractReview() {
 
     logInfo("Updating Contract Review: ${parameters.contractReviewId}")
 

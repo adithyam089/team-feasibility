@@ -402,27 +402,29 @@ td .cell-editable:focus {
             <button type="button" id="rejectBtn">Reject</button>
          </section>
     </#if>
-    <#if docSender?has_content>
-    
-    <section class="card">
-            <form method="post" id="sendForm" action="ViewAuditPlan">
-                <input type="hidden" name="docId" value="${docId}" />
-                <input type="hidden" name="printdoc" value="done" />
-                <div class="grid">
-                    <div class="form-group">
-                        <label for="preparer">Send Document To</label>
-                        <select name="senderApprover">
-                            <#list userLoginList as login>
-                            <option value="${login.userLoginId}">${login.partyId}</option>
-                            </#list>
-                        </select>
-                    </div>   
-                </div>
-                 <button type="button" id="SendBtn">Send</button>
-            </form>
-           
-         </section>
-    </#if>
+<#if docSender?has_content && docuData.statusId == "Document Approved By MR" && (docuData.preparedBy!"")?lower_case == (userLogin.userLoginId!"")?lower_case>
+<section class="card">
+    <h2 class="card-title">Send Approved Document To Process Owners</h2>
+    <form method="post" id="sendForm" action="ViewAuditPlan">
+        <input type="hidden" name="docId" value="${docId}" />
+        <input type="hidden" name="printdoc" value="done" />
+        <div class="grid">
+            <div class="form-group full">
+                <label for="senderApprover">Select Process Owners</label>
+                <select name="senderApprover" id="senderApprover" multiple size="6"
+                    style="width:100%; padding:6px; border:1px solid #aaa; border-radius:4px; font-size:13px;">
+                    <#list userLoginList as login>
+                        <option value="${login.userLoginId}">${login.userLoginId} - ${login.partyId!""}</option>
+                    </#list>
+                </select>
+                <small style="color:#777; margin-top:4px;">Hold Ctrl (Windows) or Cmd (Mac) to select multiple users</small>
+            </div>
+        </div>
+        <button type="button" id="SendBtn" style="margin-top:12px;">Send Document</button>
+    </form>
+</section>
+</#if>
+
      <section class="card">
     <#if listOfView?has_content>
      <h2 class="card-title">Document Shared Details</h2>

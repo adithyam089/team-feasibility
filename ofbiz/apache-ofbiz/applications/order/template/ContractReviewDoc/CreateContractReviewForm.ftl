@@ -118,10 +118,17 @@
 
   <header class="header">
     <h1 style="color:white;">CONTRACT REVIEW &nbsp;</h1>
-    <div class="header-info">
-      <label>Date</label>
-      <input type="text" id="crDate" value="${.now?string('dd-MM-yyyy')}" readonly/>
-    </div>
+      <div class="header-info">
+        <div>
+          <label>Doc No.</label>
+          <input type="text" name="docNo" id="docNo"/>
+        </div>
+        <div>
+          <label>Date</label>
+          <!-- FIX 2: date picker -->
+          <input type="date" name="reviewDate" id="reviewDate"/>
+        </div>
+      </div>
   </header>
 
   <!-- Reference Numbers -->
@@ -205,30 +212,56 @@
         <td><input class="dev-input" type="text" id="row8Deviation" /></td>
       </tr>
 
-      <!-- Row 9 — Despatch header -->
-      <tr class="section-divider">
-        <td style="text-align:center;">9</td>
-        <td colspan="3">Despatch Details</td>
-      </tr>
+          <#-- Row 9 header -->
+          <tr class="section-divider">
+            <td>9</td>
+            <td colspan="3">Despatch Details</td>
+          </tr>
 
-      <#list [
-        {"sl":"9a", "name":"a. Mode of Despatch",     "sub":"By Road / RPP Courier",              "field":"row9a"},
-        {"sl":"9b", "name":"b. Delivery Destination", "sub":"Go-down / Door Delivery",            "field":"row9b"},
-        {"sl":"9c", "name":"c. Freight",               "sub":"To-pay / Paid / Prepaid and Claim Basis / None","field":"row9c"}
-      ] as row>
-      <tr>
-        <td style="text-align:center;color:#555;">${row.sl}</td>
-        <td>${row.name}<br/><small style="color:#666;">${row.sub}</small></td>
-        <td>
-          <select class="acc-select" id="${row.field}Acceptable">
-            <option value="">-- Select --</option>
-            <option value="ACCEPTABLE">Acceptable</option>
-            <option value="NOT_ACCEPTABLE">Not Acceptable</option>
-          </select>
-        </td>
-        <td><input class="dev-input" type="text" id="${row.field}Deviation" /></td>
-      </tr>
-      </#list>
+          <#-- Row 9a — Mode of Despatch: options in the "Acceptable" column -->
+          <tr>
+            <td style="color:#555;">9a</td>
+            <td><strong>a. Mode of Despatch</strong></td>
+            <td>
+              <select class="acc-select" name="row9aAcceptable">
+                <option value="">-- Select --</option>
+                <option value="By Road">By Road</option>
+                <option value="By Air">By Air</option>
+                <option value="RPP Courier">RPP Courier</option>
+              </select>
+            </td>
+            <td><input class="dev-input" type="text" name="row9aDeviation"/></td>
+          </tr>
+
+          <#-- Row 9b — Delivery Destination: options in the "Acceptable" column -->
+          <tr>
+            <td style="color:#555;">9b</td>
+            <td><strong>b. Delivery Destination</strong></td>
+            <td>
+              <select class="acc-select" name="row9bAcceptable">
+                <option value="">-- Select --</option>
+                <option value="Go-down">Go-down</option>
+                <option value="Door Delivery">Door Delivery</option>
+              </select>
+            </td>
+            <td><input class="dev-input" type="text" name="row9bDeviation"/></td>
+          </tr>
+
+          <#-- Row 9c — Freight: options in the "Acceptable" column -->
+          <tr>
+            <td style="color:#555;">9c</td>
+            <td><strong>c. Freight</strong></td>
+            <td>
+              <select class="acc-select" name="row9cAcceptable">
+                <option value="">-- Select --</option>
+                <option value="To-pay">To-pay</option>
+                <option value="Paid">Paid</option>
+                <option value="Prepaid and Claim Basis">Prepaid and Claim Basis</option>
+                <option value="None">None</option>
+              </select>
+            </td>
+            <td><input class="dev-input" type="text" name="row9cDeviation"/></td>
+          </tr>
 
       <#list [
         {"sl":"10", "name":"EMD Paid or Not",                             "field":"row10"},
@@ -290,7 +323,7 @@
   <footer class="footer">
     <div>
       <label>Prepared By</label>
-      <input type="text" id="preparedBy" value="${userLogin.userLoginId!""}" readonly />
+      <input type="text" id="preparedBy" value="${userLogin.userLoginId!""}" />
     </div>
     <div>
       <label>Reviewed By</label>
@@ -318,7 +351,7 @@
 document.getElementById("SaveBtn").addEventListener("click", function () {
 
   const fields = [
-    "customerPoNo","workOrderNo","quotationRefNo","gstRate",
+    "docNo","reviewDate","customerPoNo","workOrderNo","quotationRefNo","gstRate",
     "row1Acceptable","row1Deviation",
     "row2Acceptable","row2Deviation",
     "row3Acceptable","row3Deviation",
@@ -357,6 +390,8 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
   payload["sendToApprover"]  = document.getElementById("senderApprover").value;
   payload["action"]          = "create";
 
+  console.log("Payload"+payload)
+
   document.getElementById("loadingOverlay").style.display = "flex";
 
   const xhr = new XMLHttpRequest();
@@ -368,7 +403,6 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
       document.getElementById("loadingOverlay").style.display = "none";
       if (xhr.status === 200) {
         alert("Contract Review saved successfully.");
-        //location.href = "<@ofbizUrl>ViewContractReview?contractReviewId=${cr.contractReviewId!""}&printDoc=Y</@ofbizUrl>";
       } else {
         alert("Failed to save. Please try again.");
       }

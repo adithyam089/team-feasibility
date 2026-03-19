@@ -1635,4 +1635,18 @@
             </widgets>
         </section>
     </screen>
+    <screen name="auditPlanEmailTemplate">
+        <section>
+            <actions>
+                <script location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/email.groovy"/>
+            </actions>
+            <widgets>
+                
+                        <platform-specific>
+                                    <html><html-template location="component://AuditReport/template/auditPlanAck.ftl"/></html>
+                        </platform-specific>
+                    
+            </widgets>
+        </section>
+    </screen>
 </screens>
