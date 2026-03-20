@@ -92,6 +92,12 @@
                                placeholder="e.g. 18"
                                min="0" max="100" step="0.01"/>
                     </td>
+                     <td>
+                        <input type="number"
+                               name="discountPercent_${idx}"
+                               placeholder="e.g. 30"
+                               min="0" max="100" step="0.01"/>
+                    </td>
                 </tr>
                 <#assign idx=idx+1>
             </#list>
