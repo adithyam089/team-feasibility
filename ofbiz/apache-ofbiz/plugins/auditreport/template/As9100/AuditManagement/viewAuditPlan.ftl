@@ -402,7 +402,7 @@ td .cell-editable:focus {
             <button type="button" id="rejectBtn">Reject</button>
          </section>
     </#if>
-<#if docSender?has_content && docuData.statusId == "Document Approved By MR" && (docuData.preparedBy!"")?lower_case == (userLogin.userLoginId!"")?lower_case>
+<#if docSender?has_content && docuData.statusId == "Document Approved By MR">
 <section class="card">
     <h2 class="card-title">Send Approved Document To Process Owners</h2>
     <form method="post" id="sendForm" action="ViewAuditPlan">
