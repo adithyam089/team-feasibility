@@ -764,8 +764,9 @@ def QuoteFinalService(){
     // amount for individual item
     quoteItem.quoteUnitPrice = quoteCompareList.selectedAmount
     // discount store in this variable only foe the quote compare
-    quoteItem.leadTimeDays = quoteCompareList.discountPct
+    quoteItem.leadTimeDays = discountPct
     quoteItem.store()
+    logInfo("It is working" + quoteItem)
     def serviceContext = [
                 productId            : quoteCompareList.productId,
                 partyId              : quoteCompareList.supplierId,

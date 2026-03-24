@@ -71,6 +71,7 @@
                 <th>Quantity</th>
                 <th>GST Type</th>
                 <th>GST %</th>
+                <th>Discount %</th>
             </tr>
             <#assign idx=0/>
             <#list cart.items() as item>
