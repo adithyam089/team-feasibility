@@ -385,7 +385,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
+        <field name="story" required-field="true" title="Detailed Description" ><textarea cols="30" rows="8" /></field>
         <field name="maximumAmountUomId">
             
             <hidden />
@@ -404,7 +404,7 @@ under the License.
             <!-- <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/> -->
              <hidden/>
         </field>
-        <field name="requirementId" required-field="true"><lookup target-form-name="LookupRequirement"/></field>
+        <field name="requirementId" ><lookup target-form-name="LookupRequirement"/></field>
         <field name="requirementDate" required-field="true"></field>         
         <field name="referenceId"><hidden/></field>
         <field name="referenceDate"><hidden/></field>
@@ -984,7 +984,7 @@ under the License.
         <field name="actualHours" map-name="taskResult.taskInfo"><display/></field>
     </form>
     <form name="EditRequestCustomer" extends="EditSmallCustRequest">
-        <field name="story" title="${uiLabelMap.CommonContent}"><textarea cols="30" rows="10"/></field>
+        <field name="story" title="Detailed Description"><textarea cols="30" rows="10"/></field>
         <field name="custRequestDate"><ignored/></field>
         <field name="description"><ignored/></field>
         <field name="custRequestName"><ignored/></field>

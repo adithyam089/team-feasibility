@@ -117,6 +117,9 @@ under the License.
                   <td align="right"><div>GST % :</div></td>
                   <td><input type="text" size="6" name="order_item_attr_GST_PERCENT" value=""/></td>
                 </tr>
+                <tr style="display:none">
+                  <td><input type="text" style="display:none" size="6" name="order_item_attr_taxEntryDone" value="Y"/></td>
+                </tr>
                 <tr>
                   <td align="right" ><div>Discount % :</div></td>
                   <td><input type="text" size="6" name="order_item_attr_DISCOUNT_PERCENT" value=""/></td>

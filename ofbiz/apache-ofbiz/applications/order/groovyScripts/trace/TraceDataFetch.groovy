@@ -133,7 +133,7 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
         }.findAll { it }
         if(orderIds){
            def invoices = from("OrderItemBilling")
-                .where("orderId", orderIds)
+                .where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds))
                 .queryList()
                 .collect { it.invoiceId }
                 .unique()
@@ -245,7 +245,7 @@ if (order && order.invoiceId) {
         }.findAll { it }
         if(orderIds){
            def invoices = from("OrderItemBilling")
-                .where("orderId", orderIds)
+                .where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds))
                 .queryList()
                 .collect { it.invoiceId }
                 .unique()
@@ -367,7 +367,7 @@ if (order && order.invoiceId) {
             }.findAll { it }
             if(orderIds){
                 def invoices = from("OrderItemBilling")
-                        .where("orderId", orderIds)
+                        .where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds))
                         .queryList()
                         .collect { it.invoiceId }
                         .unique()
@@ -851,7 +851,7 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
             }.findAll { it }
             if(orderIds){
             def invoices = from("OrderItemBilling")
-                    .where("orderId", orderIds)
+                    .where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds))
                     .queryList()
                     .collect { it.invoiceId }
                     .unique()

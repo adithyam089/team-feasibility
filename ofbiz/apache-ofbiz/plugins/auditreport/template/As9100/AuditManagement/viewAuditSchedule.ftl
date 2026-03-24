@@ -268,22 +268,34 @@ td .cell-editable:focus {
     <input type="hidden" name="approved" id="approvedFlag" />
 
     <div class="grid">
-        <div class="form-group">
-        <label>Remarks</label>
-        <input type="text" name="remarks" required />
-        </div> 
-         <div class="form-group">
-        <label>Acknowledged by</label>
-        <input type="text" name="acknowldge" required />
-        </div> 
+         
+        <div>
+                        <label>Send Document To</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Approver/Reviewer/Acknowledged</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
     </div>
     </form>
-      <button type="button" id="approveBtn">Acknowledged</button>
+      <button type="button" id="approveBtn">Accept</button>
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
 <#if docSender?has_content>
-    
     <section class="card">
             <form method="post" id="sendForm" action="ViewAuditSchedule">
                 <input type="hidden" name="docId" value="${docId}" />

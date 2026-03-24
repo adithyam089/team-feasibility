@@ -844,11 +844,15 @@ public class CheckOutEvents {
                 int idx = cart.getItemIndex(item);
                 String gstType = request.getParameter("gstType_" + idx);
                 String gstPercent = request.getParameter("gstPercent_" + idx);
+                String discountPercentage = request.getParameter("discountPercent_" + idx);
                 if (UtilValidate.isNotEmpty(gstType)) {
                     item.setAttribute("GST_TYPE", gstType);
                 }
                 if (UtilValidate.isNotEmpty(gstPercent)) {
                     item.setAttribute("GST_PERCENT", gstPercent);
+                }
+                if (UtilValidate.isNotEmpty(discountPercentage)) {
+                    item.setAttribute("DISCOUNT_PERCENT", discountPercentage);
                 }
             }
             cart.setAttribute("taxEntryDone", "Y");
@@ -1089,7 +1093,7 @@ public class CheckOutEvents {
         String customerPartyId = cart.getPartyId();
 
         String[] processOrder = {"customer", "shipping", "shipGroups", "options", "payment",
-                "paysplit"};
+                "taxEntry","paysplit"};
 
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
             // Force checks for the following
@@ -1097,7 +1101,7 @@ public class CheckOutEvents {
             requireShipping = true;
             requireOptions = true;
             processOrder = new String[]{"customer", "shipping", "shipGroups", "options",
-                    "payment", "paysplit"};
+                    "taxEntry","payment", "paysplit"};
         }
 
         for (String currProcess : processOrder) {
@@ -1125,10 +1129,10 @@ public class CheckOutEvents {
             //     if (requireTerm && !cart.isOrderTermSet()) {
             //         return "term";
             //     }
-            // } else if ("taxEntry".equals(currProcess)) {
-            //     if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
-            //         return "taxEntry";
-            //     }
+            } else if ("taxEntry".equals(currProcess)) {
+                if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
+                    return "taxEntry";
+                }
             } else if ("payment".equals(currProcess)) {
                 List<String> paymentMethodIds = cart.getPaymentMethodIds();
                 List<String> paymentMethodTypeIds = cart.getPaymentMethodTypeIds();

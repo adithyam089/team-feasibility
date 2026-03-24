@@ -178,8 +178,27 @@ ${d.consideration!""}
 
 <!-- ANSWER COLUMN -->
 
+
 <fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block>${d.answer!""}</fo:block>
+<fo:block>
+
+<#-- HIDE main answer for 6,9,10 -->
+<#if (d.questionNo?string == "6" || d.questionNo?string == "9" || d.questionNo?string == "10")
+    && !(prevQuestionNo == d.questionNo?string)>
+
+    <!-- EMPTY -->
+
+<#-- SHOW sub answer -->
+<#elseif d.subConsideration?has_content>
+    ${d.subAnswer!""}
+
+<#-- NORMAL QUESTIONS -->
+<#else>
+    ${d.answer!""}
+
+</#if>
+
+</fo:block>
 </fo:table-cell>
 
 </fo:table-row>
@@ -322,86 +341,131 @@ CFT Members
 
 <fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
-<fo:table-column column-width="10%"/>
-<fo:table-column column-width="30%"/>
-<fo:table-column column-width="30%"/>
-<fo:table-column column-width="30%"/>
+    <!-- ✅ FIXED COLUMNS -->
+    <fo:table-column column-width="20%"/>
+    <fo:table-column column-width="80%"/>
 
-<!-- ===== TABLE HEADER ===== -->
+    <!-- ===== TABLE HEADER ===== -->
+    <fo:table-header>
 
-<fo:table-header>
+        <fo:table-row>
 
-<fo:table-row>
+            <fo:table-cell border="1pt solid black" padding="6pt">
+                <fo:block font-weight="bold">S.No</fo:block>
+            </fo:table-cell>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block font-weight="bold">S.No</fo:block>
-</fo:table-cell>
+            <fo:table-cell border="1pt solid black" padding="6pt">
+                <fo:block font-weight="bold">CFT Sign Off</fo:block>
+            </fo:table-cell>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block font-weight="bold">Department</fo:block>
-</fo:table-cell>
+        </fo:table-row>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block font-weight="bold">Name</fo:block>
-</fo:table-cell>
+    </fo:table-header>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block font-weight="bold">Designation</fo:block>
-</fo:table-cell>
+    <!-- ===== TABLE BODY ===== -->
+    <fo:table-body>
 
-</fo:table-row>
+        <#if cftList?has_content>
 
-</fo:table-header>
+            <#list cftList as c>
 
-<!-- ===== TABLE BODY ===== -->
+                <fo:table-row>
 
-<fo:table-body>
+                    <fo:table-cell border="1pt solid black" padding="6pt">
+                        <fo:block>${c_index+1}</fo:block>
+                    </fo:table-cell>
 
-<#if cftList?has_content>
+                    <fo:table-cell border="1pt solid black" padding="6pt">
+                        <fo:block>${c.signOff!""}</fo:block>
+                    </fo:table-cell>
 
-<#list cftList as c>
+                </fo:table-row>
 
-<fo:table-row>
+            </#list>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block>${c_index+1}</fo:block>
-</fo:table-cell>
+        <#else>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block>${c.signOff!""}</fo:block>
-</fo:table-cell>
+            <!-- ✅ FIXED SPAN -->
+            <fo:table-row>
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block>-</fo:block>
-</fo:table-cell>
+                <fo:table-cell border="1pt solid black"
+                               number-columns-spanned="2"
+                               padding="6pt">
 
-<fo:table-cell border="1pt solid black" padding="6pt">
-<fo:block>-</fo:block>
-</fo:table-cell>
+                    <fo:block text-align="center">
+                        No CFT Members
+                    </fo:block>
 
-</fo:table-row>
+                </fo:table-cell>
 
-</#list>
+            </fo:table-row>
 
-<#else>
+        </#if>
 
-<fo:table-row>
+    </fo:table-body>
 
-<fo:table-cell border="1pt solid black"
-               number-columns-spanned="4"
-               padding="6pt">
+</fo:table>
 
-<fo:block text-align="center">
-No CFT Members
+<!-- ================= APPROVAL ================= -->
+
+<fo:block font-weight="bold"
+          font-size="12pt"
+          space-before="12pt"
+          space-after="5pt">
+Approval
 </fo:block>
 
-</fo:table-cell>
+<fo:table table-layout="fixed" width="100%" border-collapse="collapse" font-size="10pt">
 
-</fo:table-row>
+    <fo:table-column column-width="33%"/>
+    <fo:table-column column-width="33%"/>
+    <fo:table-column column-width="34%"/>
 
-</#if>
+    <fo:table-body>
 
-</fo:table-body>
+        <!-- ===== HEADER ===== -->
+
+        <fo:table-row>
+
+            <fo:table-cell border="1pt solid black" padding="6pt">
+                <fo:block font-weight="bold" text-align="center">Prepared By</fo:block>
+            </fo:table-cell>
+
+            <fo:table-cell border="1pt solid black" padding="6pt">
+                <fo:block font-weight="bold" text-align="center">Reviewed By</fo:block>
+            </fo:table-cell>
+
+            <fo:table-cell border="1pt solid black" padding="6pt">
+                <fo:block font-weight="bold" text-align="center">Approved By</fo:block>
+            </fo:table-cell>
+
+        </fo:table-row>
+
+        <!-- ===== VALUES ===== -->
+
+        <fo:table-row>
+
+            <fo:table-cell border="1pt solid black" padding="10pt">
+                <fo:block text-align="center">
+                    ${header.preparedBy!""}
+                </fo:block>
+            </fo:table-cell>
+
+            <fo:table-cell border="1pt solid black" padding="10pt">
+                <fo:block text-align="center">
+                    ${header.reviewedBy!""}
+                </fo:block>
+            </fo:table-cell>
+
+            <fo:table-cell border="1pt solid black" padding="10pt">
+                <fo:block text-align="center">
+                    ${header.approvedBy!""}
+                </fo:block>
+            </fo:table-cell>
+
+        </fo:table-row>
+
+    </fo:table-body>
 
 </fo:table>
 <!-- ================= REVISION ================= -->

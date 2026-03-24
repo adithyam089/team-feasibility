@@ -527,6 +527,18 @@ under the License.
                 <parameter param-name="finalizeMode" value="customer"/>
             </link>
         </menu-item>
+        <menu-item name="createPurchase" title="Create Purchase Order">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <if-compare operator="equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
+            </condition>
+            <link target="createSupplierForPurchaseOrder">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="finalizeMode" value="customer"/>
+            </link>
+        </menu-item>
         <menu-item name="createWorkOrder" title="Create Work Order">
             <condition disabled-style="disabled">
                 <and>

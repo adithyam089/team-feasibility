@@ -219,7 +219,7 @@ under the License.
     <request-map uri="createOrderAdjustment">
         <security https="true" auth="true"/>
         <event type="service" invoke="createOrderAdjustment"/>
-        <response name="success" type="request" value="recalcTax"/>
+        <response name="success" type="request" value="orderview"/>
         <response name="error" type="view" value="editorderitems"/>
     </request-map>
     <request-map uri="updateOrderAdjustment">
@@ -2483,6 +2483,12 @@ under the License.
               type="view"
               value="printTeamFeasibility"/>
     </request-map>
+
+    <request-map uri="createSupplierForPurchaseOrder">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="supplierQuote"/>
+        <response name="error" type="view" value="EditQuote"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2618,6 +2624,7 @@ under the License.
     <view-map name="ListQuoteNotes" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteNotes"/>
     <view-map name="EditQuoteNote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteNote"/>
     <view-map name="sendReminderForm" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#sendReminderForm"/>
+    <view-map name="supplierQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteOrderCreate"/>
 
     <view-map name="FindRequest" type="screen"
               page="component://order/widget/ordermgr/CustRequestScreens.xml#FindRequest"/>

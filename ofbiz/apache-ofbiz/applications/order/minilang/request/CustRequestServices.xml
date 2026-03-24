@@ -107,7 +107,7 @@ under the License.
         </if-not-empty>
         
         <!-- create also the item if key fields are provided -->
-        <if>
+        <!-- <if>
             <condition>
                 <or>
                     <not><if-empty field="parameters.productId"/></not>
@@ -121,7 +121,7 @@ under the License.
                 <set field="createItem.custRequestId" from-field="newEntity.custRequestId"/>
                 <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
             </then>
-        </if>
+        </if> -->
         <if>
             <condition>
                 <or>

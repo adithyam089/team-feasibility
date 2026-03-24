@@ -1209,4 +1209,33 @@ under the License.
                 </widgets>
             </section>
         </screen>
+         <screen name="QuoteOrderCreate">
+        <section>
+            <actions>
+                <set field="titleProperty" value="OrderOrderQuoteListItems"/>
+                <set field="tabButtonItem" value="ListQuoteItems"/>
+
+                <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
+                <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
+                <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
+                <entity-one entity-name="Quote" value-field="quote" auto-field-map="true"/>
+                <entity-and entity-name="QuoteItem" list="quoteItems">
+                    <field-map field-name="quoteId" from-field="quote.quoteId"/>
+                    <order-by field-name="quoteItemSeqId"/>
+                </entity-and>
+                <script location="component://order/groovyScripts/quote/QuoteList.groovy"/>
+            </actions>
+            <widgets>
+                <decorator-screen name="CommonQuoteDecorator">
+                    <decorator-section name="body">
+                        <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
+                       
+                           <platform-specific>
+                                <html><html-template location="component://order/template/quote/supplierList.ftl"/></html>
+                            </platform-specific>
+                    </decorator-section>
+                </decorator-screen>
+            </widgets>
+        </section>
+    </screen>
 </screens>

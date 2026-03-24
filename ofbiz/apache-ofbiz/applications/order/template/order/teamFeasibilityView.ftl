@@ -1,4 +1,97 @@
 <style>
+/* ================= APPROVAL CARD ================= */
+
+.approval-card {
+    background: #ffffff;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #173384;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.approval-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* Title */
+.approval-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #173384;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.approval-title::after {
+    content: "";
+    width: 45px;
+    height: 3px;
+    background: #173384;
+    display: block;
+    margin-top: 6px;
+    border-radius: 2px;
+}
+
+/* Grid Layout */
+.approval-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* Form Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Label */
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+/* Input Box */
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 14px;
+    background: #fafafa;
+    transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+.form-group input:hover {
+    border-color: #999;
+}
+
+/* Focus Effect (Important ✨) */
+.form-group input:focus {
+    background: #fff;
+    border-color: #173384;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(23, 51, 132, 0.12);
+}
+
+/* Placeholder Style */
+.form-group input::placeholder {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* Responsive Fix */
+@media (max-width: 600px) {
+    .approval-card {
+        padding: 15px;
+    }
+}
 body{
     font-size:17px;
 }
@@ -805,6 +898,45 @@ style="width:100%">
 </tbody>
 
 </table>
+<!-- ================= APPROVAL ================= -->
+
+<div class="approval-card">
+
+    <div class="approval-title">Approval Details</div>
+
+    <div class="approval-grid">
+
+        <!-- PREPARED BY (Editable + Default Value) -->
+        <div class="form-group">
+            <label>Prepared By</label>
+
+            <input type="text"
+                   name="preparedBy"
+                   value="${(header.preparedBy)!userLogin.userLoginId}"
+                   placeholder="Enter Prepared By">
+        </div>
+
+        <!-- REVIEWED BY -->
+        <div class="form-group">
+            <label>Reviewed By</label>
+            <input type="text"
+                   name="reviewedBy"
+                   value="${header.reviewedBy!}"
+                   placeholder="Enter Reviewer Name">
+        </div>
+
+        <!-- APPROVED BY -->
+        <div class="form-group">
+            <label>Approved By</label>
+            <input type="text"
+                   name="approvedBy"
+                   value="${header.approvedBy!}"
+                   placeholder="Enter Approver Name">
+        </div>
+
+    </div>
+
+</div>
 <#-- ================= BUTTONS ================= -->
 
 <button type="button" onclick="submitFeasibilityUpdate()" class="submit-btn">
