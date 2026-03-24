@@ -785,7 +785,6 @@ public class ShoppingCartServices {
             return ServiceUtil.returnError(e.getMessage());
         }
         // set the role information
-        
         if (UtilValidate.isNotEmpty(quoteRoles)) {
             for (GenericValue quoteRole : quoteRoles) {
                 String quoteRoleTypeId = quoteRole.getString("roleTypeId");
@@ -805,26 +804,6 @@ public class ShoppingCartServices {
                 }
             }
         }
-
-        // set the order term
-        // if (UtilValidate.isNotEmpty(quoteTerms)) {
-        //    
-        //     for (GenericValue quoteTerm : quoteTerms) {
-        //         BigDecimal termValue = BigDecimal.ZERO;
-        //         if (UtilValidate.isNotEmpty(quoteTerm.getString("termValue"))) {
-        //             termValue = new BigDecimal(quoteTerm.getString("termValue"));
-        //         }
-        //         long termDays = 0;
-        //         if (UtilValidate.isNotEmpty(quoteTerm.getString("termDays"))) {
-        //             termDays = Long.parseLong(quoteTerm.getString("termDays").trim());
-        //         }
-        //         String orderItemSeqId = quoteTerm.getString("quoteItemSeqId");
-        //         cart.addOrderTerm(quoteTerm.getString("termTypeId"), orderItemSeqId, termValue, termDays, quoteTerm.getString("textValue"),
-        //                 quoteTerm.getString("description"));
-        //     }
-        // }
-
-        // set the attribute information
         if (UtilValidate.isNotEmpty(quoteAttributes)) {
             for (GenericValue quoteAttribute : quoteAttributes) {
                 cart.setOrderAttribute(quoteAttribute.getString("attrName"), quoteAttribute.getString("attrValue"));
@@ -953,7 +932,6 @@ public class ShoppingCartServices {
                         return ServiceUtil.returnError(e.getMessage());
                     }
                 }
-                
                 // flag the item w/ the orderItemSeqId so we can reference it
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
@@ -971,9 +949,7 @@ public class ShoppingCartServices {
                 cartItem.setQuoteItemSeqId(quoteItem.getString("quoteItemSeqId"));
                 cartItem.setIsPromo(isPromo);
             }
-
         }
-
         // If applyQuoteAdjustments is set to false then standard cart adjustments are used.
         if (applyQuoteAdjustments) {
             // The cart adjustments, derived from quote adjustments, are added to the cart
