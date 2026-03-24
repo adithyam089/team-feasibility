@@ -1093,7 +1093,7 @@ public class CheckOutEvents {
         String customerPartyId = cart.getPartyId();
 
         String[] processOrder = {"customer", "shipping", "shipGroups", "options", "payment",
-                "paysplit"};
+                "taxEntry","paysplit"};
 
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
             // Force checks for the following
@@ -1101,7 +1101,7 @@ public class CheckOutEvents {
             requireShipping = true;
             requireOptions = true;
             processOrder = new String[]{"customer", "shipping", "shipGroups", "options",
-                    "payment", "paysplit"};
+                    "taxEntry","payment", "paysplit"};
         }
 
         for (String currProcess : processOrder) {

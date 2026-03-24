@@ -758,11 +758,15 @@ def QuoteFinalService(){
             def finalAmount = quoteCompareList.selectedAmount ? (
                 quoteCompareList.selectedAmount - discountAmount
             ) : null
+    def quoteItem=from('QuoteItem').where(["quoteId":quoteCompareList.quoteId,"productId":quoteCompareList.productId]).queryFirst()
+    quoteItem.configId=quoteCompareList.supplierId
+    quoteItem.store()
     def serviceContext = [
                 productId            : quoteCompareList.productId,
                 partyId              : quoteCompareList.supplierId,
                 currencyUomId        : "INR", // default if null
                 lastPrice            : finalAmount ?: 0,
+                discount             : discountPct ,
                 minimumOrderQuantity : quoteCompareList.quantity ?: 1,
                  userLogin: userLogin,
                  availableFromDate:UtilDateTime.nowTimestamp(),

@@ -105,7 +105,7 @@
 
         <div class="tax-actions">
             <button type="submit" class="btn-primary">
-                Continue to Payment
+                Continue
             </button>
         </div>
     </div>

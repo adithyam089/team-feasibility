@@ -133,7 +133,7 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
         }.findAll { it }
         if(orderIds){
            def invoices = from("OrderItemBilling")
-                .where("orderId", orderIds)
+                .where(EntityCondition.makeCondition("orderId", EntityOperator.IN, orderIds))
                 .queryList()
                 .collect { it.invoiceId }
                 .unique()

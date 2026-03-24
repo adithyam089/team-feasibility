@@ -984,6 +984,9 @@ under the License.
         <field name="lastPrice" sort-field="true">
             <display type="currency" currency="${currencyUomId}"/>
         </field>
+        <field name="discount" sort-field="true">
+            <display/>
+        </field>
         <field name="shippingPrice">
             <display type="currency" currency="${currencyUomId}"/>
         </field>
