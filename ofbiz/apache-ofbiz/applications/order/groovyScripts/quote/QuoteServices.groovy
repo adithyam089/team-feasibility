@@ -759,7 +759,12 @@ def QuoteFinalService(){
                 quoteCompareList.selectedAmount - discountAmount
             ) : null
     def quoteItem=from('QuoteItem').where(["quoteId":quoteCompareList.quoteId,"productId":quoteCompareList.productId]).queryFirst()
+    // supplier stored
     quoteItem.configId=quoteCompareList.supplierId
+    // amount for individual item
+    quoteItem.quoteUnitPrice = quoteCompareList.selectedAmount
+    // discount store in this variable only foe the quote compare
+    quoteItem.leadTimeDays = quoteCompareList.discountPct
     quoteItem.store()
     def serviceContext = [
                 productId            : quoteCompareList.productId,

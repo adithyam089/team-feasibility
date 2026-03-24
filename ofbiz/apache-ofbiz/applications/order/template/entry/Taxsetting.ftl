@@ -95,6 +95,7 @@
                      <td>
                         <input type="number"
                                name="discountPercent_${idx}"
+                               value="${item.getAttribute('DISCOUNT_PERCENT')!''}"
                                placeholder="e.g. 30"
                                min="0" max="100" step="0.01"/>
                     </td>

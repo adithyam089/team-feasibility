@@ -807,22 +807,22 @@ public class ShoppingCartServices {
         }
 
         // set the order term
-        if (UtilValidate.isNotEmpty(quoteTerms)) {
-            // create order term from quote term
-            for (GenericValue quoteTerm : quoteTerms) {
-                BigDecimal termValue = BigDecimal.ZERO;
-                if (UtilValidate.isNotEmpty(quoteTerm.getString("termValue"))) {
-                    termValue = new BigDecimal(quoteTerm.getString("termValue"));
-                }
-                long termDays = 0;
-                if (UtilValidate.isNotEmpty(quoteTerm.getString("termDays"))) {
-                    termDays = Long.parseLong(quoteTerm.getString("termDays").trim());
-                }
-                String orderItemSeqId = quoteTerm.getString("quoteItemSeqId");
-                cart.addOrderTerm(quoteTerm.getString("termTypeId"), orderItemSeqId, termValue, termDays, quoteTerm.getString("textValue"),
-                        quoteTerm.getString("description"));
-            }
-        }
+        // if (UtilValidate.isNotEmpty(quoteTerms)) {
+        //    
+        //     for (GenericValue quoteTerm : quoteTerms) {
+        //         BigDecimal termValue = BigDecimal.ZERO;
+        //         if (UtilValidate.isNotEmpty(quoteTerm.getString("termValue"))) {
+        //             termValue = new BigDecimal(quoteTerm.getString("termValue"));
+        //         }
+        //         long termDays = 0;
+        //         if (UtilValidate.isNotEmpty(quoteTerm.getString("termDays"))) {
+        //             termDays = Long.parseLong(quoteTerm.getString("termDays").trim());
+        //         }
+        //         String orderItemSeqId = quoteTerm.getString("quoteItemSeqId");
+        //         cart.addOrderTerm(quoteTerm.getString("termTypeId"), orderItemSeqId, termValue, termDays, quoteTerm.getString("textValue"),
+        //                 quoteTerm.getString("description"));
+        //     }
+        // }
 
         // set the attribute information
         if (UtilValidate.isNotEmpty(quoteAttributes)) {
@@ -960,6 +960,11 @@ public class ShoppingCartServices {
                 // attach additional item information
                 if (requirementId != null) {
                     cartItem.setRequirementId(requirementId);
+                }
+                if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))
+                        && UtilValidate.isNotEmpty(partyId)) {
+                    String discount = quoteItem.getString("leadTimeDays");
+                    cartItem.setAttribute("DISCOUNT_PERCENT", discount);
                 }
                 cartItem.setItemComment(quoteItem.getString("comments"));
                 cartItem.setQuoteId(quoteItem.getString("quoteId"));
