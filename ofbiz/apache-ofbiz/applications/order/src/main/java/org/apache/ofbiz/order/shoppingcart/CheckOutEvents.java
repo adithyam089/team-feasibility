@@ -847,6 +847,7 @@ public class CheckOutEvents {
                 String discountPercentage = request.getParameter("discountPercent_" + idx);
                 if (UtilValidate.isNotEmpty(gstType)) {
                     item.setAttribute("GST_TYPE", gstType);
+                    cart.setAttribute("taxEntryDone", "Y");
                 }
                 if (UtilValidate.isNotEmpty(gstPercent)) {
                     item.setAttribute("GST_PERCENT", gstPercent);
@@ -855,7 +856,6 @@ public class CheckOutEvents {
                     item.setAttribute("DISCOUNT_PERCENT", discountPercentage);
                 }
             }
-            cart.setAttribute("taxEntryDone", "Y");
             Debug.logInfo("GST attributes set on cart items", MODULE);
             if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
                 return "taxEntry";

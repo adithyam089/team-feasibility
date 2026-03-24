@@ -31,12 +31,10 @@ under the License.
         </#if>
         :&nbsp;${stepTitle!}
       </li>
-
-      <#if "N" == isLastStep>
         <li><a href="javascript:document.checkoutsetupform.submit();">${uiLabelMap.CommonContinue}</a></li>
-      <#else>
+      
         <li><a href="<@ofbizUrl>processorder</@ofbizUrl>">${uiLabelMap.OrderCreateOrder}</a></li>
-      </#if>
+ 
 
       <#list checkoutSteps?reverse as checkoutStep>
         <#assign stepUiLabel = uiLabelMap.get(checkoutStep.label)>

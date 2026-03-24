@@ -37,7 +37,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document
   .getElementById("tableBody")
   .insertAdjacentHTML("beforeend", deptrow);
-  
+  // Clear department field
+document.getElementById("department").value = "";
+
+// Clear all month inputs
+ month = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+month.forEach(m => {
+    let input = document.getElementById(`${m}_plan`);
+    if (input) input.value = "";
+});
 
 });
 

@@ -751,6 +751,7 @@ public class ShoppingCartServices {
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
         } else if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))) {
             cart.setOrderType("PURCHASE_ORDER");
+            cart.setAttribute("supplierPartyId", partyId);
             cart.setBillFromVendorPartyId(partyId);
             cart.setOrderPartyId(partyId);
         } else {

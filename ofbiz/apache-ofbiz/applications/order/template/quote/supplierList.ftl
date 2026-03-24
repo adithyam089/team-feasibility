@@ -100,7 +100,7 @@
     <form method="post" action="loadCartFromQuote">
 
         <input type="hidden" name="quoteId" value="${parameters.quoteId}" />
-
+        <input type="hidden" name="finalizeMode" value="taxEntry" />
         <#list supplierList as supplierBlock>
 
             <div class="supplier-card">

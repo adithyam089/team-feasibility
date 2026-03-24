@@ -404,7 +404,7 @@ td .cell-editable:focus {
     </#if>
 <#if docSender?has_content && docuData.statusId == "Document Approved By MR">
 <section class="card">
-    <h2 class="card-title">Send Approved Document To Process Owners</h2>
+    <h2 class="card-title">Send Document To Process Owners</h2>
     <form method="post" id="sendForm" action="ViewAuditPlan">
         <input type="hidden" name="docId" value="${docId}" />
         <input type="hidden" name="printdoc" value="done" />
