@@ -145,7 +145,7 @@ under the License.
 
                                     <#assign percent = adj.sourcePercentage!0>
 
-                                    <fo:block>
+                                    <fo:block font-family="NotoSans">
                                         GST ${percent}% (
                                         <@ofbizCurrency amount=adj.amount isoCode=currencyUomId/>
                                         )
@@ -213,12 +213,12 @@ under the License.
     <fo:block text-align="right">
     <fo:table table-layout="fixed" width="100%" font-size="9pt" margin-left="auto">
         <fo:table-column column-width="80%"/>
-        <fo:table-column column-width="20%"/>      
+        <fo:table-column column-width="80%"/>
+              
         <fo:table-body>   
              <#list igstMap?keys as p>
 
                 <fo:table-row>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                     <fo:table-cell number-columns-spanned="1" padding="5pt">
                         <fo:block font-weight="bold">IGST @ ${p}%</fo:block>
                     </fo:table-cell>

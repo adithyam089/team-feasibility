@@ -777,6 +777,13 @@ def setPaymentStatus() {
                 PaymentWorker.getPaymentNotApplied(payment) != 0) {
             return failure(label("AccountingUiLabels", "AccountingPSNotConfirmedNotFullyApplied"))
         }
+        if("PMNT_CONFIRMED" == parameters.statusId){
+            GenericValue orderPayPref = payment.getRelatedOne("OrderPaymentPreference", false)
+        if (orderPayPref) {
+            run service: 'updateOrderPaymentPreference', with: [orderPaymentPreferenceId: orderPayPref.orderPaymentPreferenceId,
+                                                                statusId                : "PAYMENT_RECEIVED"]
+        }
+        }
     }
 
     // if new status is cancelled delete existing payment applications
