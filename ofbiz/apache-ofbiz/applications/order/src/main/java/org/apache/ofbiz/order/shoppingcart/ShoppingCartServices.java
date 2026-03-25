@@ -753,6 +753,7 @@ public class ShoppingCartServices {
             cart.setOrderType("PURCHASE_ORDER");
             cart.setAttribute("supplierPartyId", partyId);
             cart.setBillFromVendorPartyId(partyId);
+            cart.setBillToCustomerPartyId("Company");
             cart.setOrderPartyId(partyId);
         } else {
             cart.setOrderType("SALES_ORDER");
