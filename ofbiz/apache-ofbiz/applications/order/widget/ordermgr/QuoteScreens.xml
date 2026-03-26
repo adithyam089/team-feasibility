@@ -149,11 +149,11 @@ under the License.
                             <include-menu name="QuoteSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         </container>
                         <include-screen name="ViewQuoteTemplate"/>
-                        <screenlet title="${uiLabelMap.OrderCopyQuote}">
+                        <!-- <screenlet title="${uiLabelMap.OrderCopyQuote}">
                             <platform-specific>
                                 <html><html-template location="component://order/template/quote/CopyQuote.ftl"/></html>
                             </platform-specific>
-                        </screenlet>
+                        </screenlet> -->
                     </decorator-section>
                 </decorator-screen>
             </widgets>
@@ -989,6 +989,11 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonQuoteDecorator">
                     <decorator-section name="body">
+                        <container>
+                                <link target="ListQuoteTerms" text="Back" style="buttontext">
+                                    <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                                </link>
+                            </container>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteEditTerm}">
                             <include-form name="EditQuoteTerm" location="component://order/widget/ordermgr/QuoteForms.xml"/>
                         </screenlet>

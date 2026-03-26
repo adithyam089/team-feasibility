@@ -69,26 +69,26 @@ under the License.
                 <script location="component://order/groovyScripts/order/OrderViewWebSecure.groovy"/>
                 <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
                               <!-- Get BILL TO contact -->
-<entity-condition entity-name="OrderContactMech" list="billContactList">
-    <condition field-name="orderId" from-field="orderId"/>
-    <condition field-name="contactMechPurposeTypeId" value="BILLING_LOCATION"/>
-</entity-condition>
+                <entity-condition entity-name="OrderContactMech" list="billContactList">
+                    <condition field-name="orderId" from-field="orderId"/>
+                    <condition field-name="contactMechPurposeTypeId" value="BILLING_LOCATION"/>
+                </entity-condition>
 
-<!-- Get SHIPPING contact -->
-<entity-condition entity-name="OrderContactMech" list="shipContactList">
-    <condition field-name="orderId" from-field="orderId"/>
-    <condition field-name="contactMechPurposeTypeId" value="SHIPPING_LOCATION"/>
-</entity-condition>
+                <!-- Get SHIPPING contact -->
+                <entity-condition entity-name="OrderContactMech" list="shipContactList">
+                    <condition field-name="orderId" from-field="orderId"/>
+                    <condition field-name="contactMechPurposeTypeId" value="SHIPPING_LOCATION"/>
+                </entity-condition>
 
-<!-- Fetch Bill Address -->
-<entity-one entity-name="PostalAddress" value-field="billToAddress">
-    <field-map field-name="contactMechId" from-field="billContactList[0].contactMechId"/>
-</entity-one>
+                    <!-- Fetch Bill Address -->
+                    <entity-one entity-name="PostalAddress" value-field="billToAddress">
+                        <field-map field-name="contactMechId" from-field="billContactList[0].contactMechId"/>
+                    </entity-one>
 
-<!-- Fetch Ship Address -->
-<entity-one entity-name="PostalAddress" value-field="shipToAddress">
-    <field-map field-name="contactMechId" from-field="shipContactList[0].contactMechId"/>
-</entity-one>
+                    <!-- Fetch Ship Address -->
+                    <entity-one entity-name="PostalAddress" value-field="shipToAddress">
+                        <field-map field-name="contactMechId" from-field="shipContactList[0].contactMechId"/>
+                    </entity-one>
             </actions>
             <widgets>
                 <decorator-screen name="CommonOrderViewDecorator">
@@ -502,6 +502,7 @@ under the License.
             <actions>
                 <set field="titleProperty" value="OrderOrderTerms"/>
                 <set field="headerItem" value="findorders"/>
+                <entity-one entity-name="OrderHeader" value-field="order"/>
                 <script location="component://order/groovyScripts/quote/createQuoteTerm.groovy"/>
                 <entity-and entity-name="OrderTerm" list="orderTerms">
                     <field-map field-name="orderId" from-field="parameters.orderId"/>
@@ -510,6 +511,7 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonOrderViewDecorator">
                     <decorator-section name="body">
+
                         <include-menu name="orderTermBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <container>
                                 <link target="orderview?orderId=${parameters.orderId}" text="${uiLabelMap.OrderBackToOrder}" style="buttontext"/>

@@ -11,12 +11,19 @@ import org.apache.ofbiz.product.config.ProductConfigWrapper
 import org.apache.ofbiz.service.ExecutionServiceException
 import org.apache.ofbiz.service.ModelService
 import org.apache.ofbiz.service.ServiceUtil
-logInfo("quoteId: ${parameters.orderId}")
+logInfo("quoteId: ${order}")
+def statusCloseCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "BOITEMS"),
+        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "RAW_MATERIAL"),
+        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "CASTING1"),
+        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "CASTING"),
+         EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "FORGINGS"),
+    ], EntityOperator.AND)
 if (parameters.quoteId) {
     logInfo("quoteId: ${parameters.quoteId}")
     
-    if (parameters.sender) {   // ✅ fixed here
-        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").queryList()
+    if (parameters.sender) {  
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where(statusCloseCond).queryList()
         defaultTerms.each { GenericValue defaultItem ->
             Map serviceCtx = [:]
             serviceCtx.putAll(defaultItem)        // copy GenericValue fields
@@ -34,8 +41,8 @@ if (parameters.quoteId) {
 if (parameters.workOrderId) {
     logInfo("quoteId: ${parameters.workOrderId}")
 
-    if (parameters.sender) {   // ✅ fixed here
-        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").queryList()
+    if (parameters.sender) {   
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where(statusCloseCond).queryList()
         defaultTerms.each { term ->
             Map serviceCtx = [
                 workOrderId: parameters.workOrderId,
@@ -103,6 +110,17 @@ if (parameters.orderId) {
         }
     } else if (parameters.termType == "boItems"){
         List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where("termType","BOITEMS").queryList()
+        defaultTerms.each { term ->
+            Map serviceCtx = [
+                orderId: parameters.orderId,
+                termTypeId: term.get("termTypeId"),
+                description: term.get("description"),
+                userLogin: userLogin
+            ]
+            dispatcher.runSync("createOrderTerm", serviceCtx)
+        }
+    } else if (parameters.termType == "saleOrder"){
+        List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where(statusCloseCond).queryList()
         defaultTerms.each { term ->
             Map serviceCtx = [
                 orderId: parameters.orderId,
