@@ -68,6 +68,8 @@ under the License.
                 <script location="component://order/groovyScripts/order/orderAcknowldgement.groovy"/>
                 <script location="component://order/groovyScripts/order/OrderViewWebSecure.groovy"/>
                 <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
+                <entity-one entity-name="OrderHeader" value-field="order"/>
+                
                               <!-- Get BILL TO contact -->
                 <entity-condition entity-name="OrderContactMech" list="billContactList">
                     <condition field-name="orderId" from-field="orderId"/>
