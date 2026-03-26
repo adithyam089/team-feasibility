@@ -1463,7 +1463,7 @@ under the License.
     <field name="quoteId" type="short-varchar"></field>
     <field name="quoteTypeId" type="id"></field>
     <field name="partyId" type="id"></field>
-    <field name="referenceId" type="id"></field>
+    <field name="referenceId" type="id-long"></field>
     <field name="referenceDate" type="date-time"></field>
     <field name="issueDate" type="date-time"></field>
     <field name="statusId" type="id"></field>
@@ -1822,7 +1822,7 @@ under the License.
     </field>
     <field name="requirementId" type="short-varchar"></field>
     <field name="requirementDate" type="date-time"></field>
-    <field name="referenceId" type="id"></field>
+    <field name="referenceId" type="id-long"></field>
     <field name="referenceDate" type="date-time"></field>
     <field name="responseRequiredDate" type="date-time">
       <description>
