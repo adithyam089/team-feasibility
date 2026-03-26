@@ -12,12 +12,11 @@ import org.apache.ofbiz.service.ExecutionServiceException
 import org.apache.ofbiz.service.ModelService
 import org.apache.ofbiz.service.ServiceUtil
 def statusCloseCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "BOITEMS"),
-        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "RAW_MATERIAL"),
-        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "CASTING1"),
-        EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "CASTING"),
-         EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "FORGINGS"),
-    ], EntityOperator.AND)
+    EntityCondition.makeCondition("termType", EntityOperator.EQUALS, ""),
+    EntityCondition.makeCondition("termType", EntityOperator.EQUALS, null)
+], EntityOperator.OR)
+
+
 if (parameters.quoteId) {
     logInfo("quoteId: ${parameters.quoteId}")
     
@@ -119,7 +118,9 @@ if (parameters.orderId) {
             dispatcher.runSync("createOrderTerm", serviceCtx)
         }
     } else if (parameters.termType == "saleOrder"){
+        logInfo("working")
         List<GenericValue> defaultTerms = from("QuoteDefaultTerm").where(statusCloseCond).queryList()
+        logInfo("working" + defaultTerms)
         defaultTerms.each { term ->
             Map serviceCtx = [
                 orderId: parameters.orderId,
