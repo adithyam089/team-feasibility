@@ -1450,7 +1450,7 @@ under the License.
     <request-map uri="updaterequest">
         <security https="true" auth="true"/>
         <event type="service" invoke="updateCustRequest"/>
-        <response name="success" type="view" value="ViewEditRequest"/>
+        <response name="success" type="view" value="ViewRequest"/>
         <response name="error" type="view" value="EditRequest"/>
     </request-map>
     <request-map uri="setCustRequestStatus">
