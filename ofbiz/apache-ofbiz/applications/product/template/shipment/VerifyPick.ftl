@@ -351,9 +351,9 @@ under the License.
                 </#if>
               </#list>
             </table>
-            <div align="right">
+            <#--  <div align="right">
               <a href="javascript:document.completePickForm.submit()" class="buttontext">${uiLabelMap.ProductComplete}</a>
-            </div>
+            </div>  -->
           </div>
         </div>
       </#if>
