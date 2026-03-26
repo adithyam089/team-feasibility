@@ -9,4 +9,10 @@ if(parameters.custRequestId){
     context.itemData=custRequestItem
     logInfo("it is working" +  context.category)
     logInfo("it is working" +  custRequestItem)
+    int counter = 1;
+custRequestItems?.each { item ->
+    item.reservPersons = counter++;
 }
+context.custRequestItems = custRequestItems;
+}
+

@@ -204,6 +204,18 @@ under the License.
                     <set field="setStat.webSiteId" from-field="parameters.webSiteId"/>
                 </if-not-empty>
                 <call-service service-name="setCustRequestStatus" in-map-name="setStat"/>
+                <!-- Update all CustRequestItems status same as CustRequest -->
+                <entity-and entity-name="CustRequestItem" list="custRequestItems">
+                    <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
+                </entity-and>
+
+                <if-not-empty field="custRequestItems">
+                    <iterate list="custRequestItems" entry="item">
+                        <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>
+                        <set field="updItem.statusId" from-field="parameters.statusId"/>
+                        <call-service service-name="updateCustRequestItem" in-map-name="updItem"/>
+                    </iterate>
+                </if-not-empty>
                 <if-not-empty field="isShowEvent">
                     <clear-field field="successMessage"/>
                 </if-not-empty>

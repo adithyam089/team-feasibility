@@ -377,10 +377,10 @@ under the License.
                 <set field="statusId" from-field="custRequestItem.statusId"/>
                 <entity-one entity-name="StatusItem" value-field="currentStatus"/>
                 <set field="asm_multipleSelectForm" value="EditCustRequestItem"/>
-                <set field="supplierId.asm_multipleSelect"  value="EditCustRequestItem_supplierId"/>
-                <set field="supplierId.asm_sortable" value="true"/>
-                <set field="supplierId.asm_title" value=" "/>
-                <set field="asm_listField[]" from-field="supplierId"/>
+                <set field="configId.asm_multipleSelect"  value="EditCustRequestItem_configId"/>
+                <set field="configId.asm_sortable" value="true"/>
+                <set field="configId.asm_title" value=" "/>
+                <set field="asm_listField[]" from-field="configId"/>
                 <script location="component://order/groovyScripts/entry/setterRequired.groovy"/>
                 <script location="component://order/groovyScripts/request/GetNextSequenceNum.groovy"/>
             </actions>
@@ -396,9 +396,9 @@ under the License.
                            
                             <include-form name="EditCustRequestItem" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
                                    
-                            <platform-specific>
+                            <!-- <platform-specific>
                                 <html><html-template location="component://order/template/request/CopyRequestItem.ftl"/></html>
-                            </platform-specific>
+                            </platform-specific> -->
                              <platform-specific>
                                     <html>
                                         <html-template multi-block="true"
@@ -938,7 +938,7 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.OrderWorkOrderEditReportMail}">
+                        <screenlet title="Request Email">
                             <include-form name="EditRequestReportMail" location="component://order/widget/ordermgr/CustRequestForms.xml"/>
                         </screenlet>
                     </decorator-section>
