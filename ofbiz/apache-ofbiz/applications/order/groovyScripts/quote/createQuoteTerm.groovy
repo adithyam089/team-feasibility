@@ -11,7 +11,6 @@ import org.apache.ofbiz.product.config.ProductConfigWrapper
 import org.apache.ofbiz.service.ExecutionServiceException
 import org.apache.ofbiz.service.ModelService
 import org.apache.ofbiz.service.ServiceUtil
-logInfo("quoteId: ${order}")
 def statusCloseCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "BOITEMS"),
         EntityCondition.makeCondition("termType", EntityOperator.NOT_EQUAL, "RAW_MATERIAL"),
