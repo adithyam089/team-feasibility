@@ -16,8 +16,22 @@ KIND, either express or implied.  See the License for the
 specific language governing permissions and limitations
 under the License.
 -->
+<style>
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
+</style>
 
 <#if security.hasEntityPermission("FACILITY", "_VIEW", session)>
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="EditFacility?facilityId=${facility.facilityId}"><button id="printBtn">Back</button></a> 
+  </div>
   <#assign showInput = "Y">
   <div class="screenlet">
     <div class="screenlet-title-bar">
@@ -355,6 +369,10 @@ under the License.
               <a href="javascript:document.completePickForm.submit()" class="buttontext">${uiLabelMap.ProductComplete}</a>
             </div>  -->
           </div>
+        </div>
+        <div class="top-title-container">
+          <h1></h1>
+          <a style="color:white;font-size:1.2rem;" href="PackOrder?facilityId=${facility.facilityId!""}&amp;orderId=${orderId!""}"><button id="printBtn">Create Packing</button></a> 
         </div>
       </#if>
     </form>

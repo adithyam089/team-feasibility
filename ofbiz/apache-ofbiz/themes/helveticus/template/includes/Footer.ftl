@@ -21,7 +21,7 @@ under the License.
 
     <#else>
 <div class="botHolder">
-<img class="botImg" src="/helveticus/images/bot-removebg.png" id="bot-img" alt="hello">
+
 <div class="chat-container" id="chat-holder">
     <button id="close-btn">X</button>
     <div id="chat-box" class="chat-box">
