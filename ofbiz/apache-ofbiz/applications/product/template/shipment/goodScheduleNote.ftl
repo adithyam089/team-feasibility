@@ -602,7 +602,7 @@ $(document).ready(function () {
 
 });
 $(document).on('submit', '.deleteGSForm', function (e) {
-    e.preventDefault(); // 🚫 stop browser submit
+    e.preventDefault(); //  stop browser submit
 
     if (!confirm("Are you sure you want to delete this GSNote?")) return;
 
