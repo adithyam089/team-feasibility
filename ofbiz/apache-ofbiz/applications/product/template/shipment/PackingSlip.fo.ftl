@@ -155,25 +155,16 @@ under the License.
             <fo:block space-after.optimum="10pt" font-size="10pt">
             <fo:table>
                 <fo:table-column column-width="10%"/>
-                <fo:table-column column-width="38%"/>
-                <#if (packages?size > 1)>
-                    <fo:table-column column-width="13%"/>
-                    <fo:table-column column-width="13%"/>
-                    <fo:table-column column-width="13%"/>
-                    <fo:table-column column-width="13%"/>
-                <#else>
-                    <fo:table-column column-width="17%"/>
-                    <fo:table-column column-width="17%"/>
-                    <fo:table-column column-width="18%"/>
-                </#if>
+                <fo:table-column column-width="50%"/>
+                    <fo:table-column column-width="20%"/>
+                    <fo:table-column column-width="20%"/>
+                
                 <fo:table-header>
                     <fo:table-row font-weight="bold">
                         <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>Item</fo:block></fo:table-cell>
                         <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>Item Description</fo:block></fo:table-cell>
                         <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityRequested}</fo:block></fo:table-cell>
                         <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityOfPackage}</fo:block></fo:table-cell>
-                        <#if (packages?size > 1)><fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityShippedOfPackage}</fo:block></fo:table-cell></#if>
-                        <fo:table-cell padding="4pt" border="1pt solid black"><fo:block>${uiLabelMap.ProductQuantityShipped}</fo:block></fo:table-cell>
                     </fo:table-row>
                 </fo:table-header>
                 <fo:table-body>
@@ -196,17 +187,14 @@ under the License.
                                
                                     <fo:block> ${line.product.productId} - ${line.product.partDescription!""}</fo:block>
                                 </fo:table-cell>
-                                <fo:table-cell padding="4pt" border="1pt solid black">
-                                    <fo:block>${line.quantityInPackage?default(0)}</fo:block>
-                                </fo:table-cell>
-                              
+                                
                                     <fo:table-cell padding="4pt" border="1pt solid black">
                                         <fo:block>${line.quantityInShipment?default(0)}</fo:block>
                                     </fo:table-cell>
-                               
-                                <fo:table-cell padding="4pt" border="1pt solid black">
-                                    <fo:block>${line.quantityShipped?default(0)}</fo:block>
+                                    <fo:table-cell padding="4pt" border="1pt solid black">
+                                    <fo:block>${line.quantityInPackage?default(0)}</fo:block>
                                 </fo:table-cell>
+                              
                             </fo:table-row>
                     </#list>
                 </fo:table-body>
