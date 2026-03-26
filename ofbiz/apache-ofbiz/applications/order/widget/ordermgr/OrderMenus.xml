@@ -666,7 +666,6 @@ under the License.
                 <and>
                     <not><if-empty field="custRequest"/></not>
                     <if-compare field="custRequest.statusId" operator="equals" value="CRQ_DRAFT"/>
-                    
                 </and>
             </condition>
             <link target="updaterequest">

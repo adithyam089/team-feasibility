@@ -187,7 +187,7 @@ under the License.
         <!--<auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>-->
      <!--  <field name="sequenceNum" required-field="true"></field>-->
        <actions>
-        <script location="component://order/groovyScripts/request/reportServiceRequest.groovy" />
+        <script location="component://order/groovyScripts/request/RequestNewService.groovy" />
        </actions>
         <field name="reservPersons" title="S.No">
             <display />
