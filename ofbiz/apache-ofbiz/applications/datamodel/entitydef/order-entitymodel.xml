@@ -568,6 +568,8 @@ under the License.
     <field name="correspondingPoId" type="id"></field>
     <field name="statusId" type="id"></field>
     <field name="syncStatusId" type="id"></field>
+    <field name="actualDeliveryDate" type="date-time"></field>
+    <field name="deliveryStatus" type="id-long"></field>
     <field name="estimatedShipDate" type="date-time"></field>
     <field name="estimatedDeliveryDate" type="date-time"></field>
     <field name="autoCancelDate" type="date-time"></field>
