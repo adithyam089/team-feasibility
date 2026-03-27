@@ -22,40 +22,53 @@ if(reqId){
         EntityCondition.makeCondition("requirementId", EntityOperator.EQUALS, reqId),
         null, null, null, false
     )
-    Set orderedReqIds = new HashSet()
-    List orderedItems = []
+    Set orderedProductIds = new HashSet()
+List orderedItems = []
 
-    commitments.each { c ->
+commitments.each { c ->
 
-        orderedReqIds.add(c.requirementId)
-        def item = delegator.findOne("OrderItem", [
-            orderId: c.orderId,
-            orderItemSeqId: c.orderItemSeqId
-        ], false)
-        
-        if (item) {
-            requirementPro=from('RequirementProduct').where(['requirementId':c.requirementId,'productId':item.productId]).queryFirst()
-            delivaryDate=item.estimatedDeliveryDate
-            if(delivaryDate){
-                
-            }else{
-                orderId=item.orderId
-                quoteItem=from('QuoteItem').where(['quoteId':item.quoteId,'productId':item.productId]).queryFirst()
-                delivaryDate=quoteItem.estimatedDeliveryDate
-            }
-            orderedItems<< [
-                orderId         : item.orderId,
-                orderItemSeqId  : item.orderItemSeqId,
-                productId       : item.productId,
-                requiredByDate  : requirementPro.requiredByDate,
-                quantity        : item.quantity,
-                estimatedDeliveryDate:delivaryDate,
-                actualDeliveryDate:item.actualDeliveryDate,
-                deliveryStatus:item.deliveryStatus,
-                requirementId   : c.requirementId
-            ]
+    def item = delegator.findOne("OrderItem", [
+        orderId: c.orderId,
+        orderItemSeqId: c.orderItemSeqId
+    ], false)
+
+    if (item) {
+
+        orderedProductIds.add(item.productId)
+
+        def requirementPro = from('RequirementProduct')
+            .where([
+                requirementId: c.requirementId,
+                productId: item.productId
+            ])
+            .queryFirst()
+
+        def deliveryDate = item.estimatedDeliveryDate
+
+        if (!deliveryDate) {
+            def quoteItem = from('QuoteItem')
+                .where([
+                    quoteId: item.quoteId,
+                    productId: item.productId
+                ])
+                .queryFirst()
+
+            deliveryDate = quoteItem?.estimatedDeliveryDate
         }
+
+        orderedItems << [
+            orderId: item.orderId,
+            orderItemSeqId: item.orderItemSeqId,
+            productId: item.productId,
+            requiredByDate: requirementPro?.requiredByDate,
+            quantity: item.quantity,
+            estimatedDeliveryDate: deliveryDate,
+            actualDeliveryDate: item.actualDeliveryDate,
+            deliveryStatus: item.deliveryStatus,
+            requirementId: c.requirementId
+        ]
     }
+}
 
     
 
@@ -68,25 +81,23 @@ if(reqId){
     null, null, null, false
 )
 
-    // Result list 2: Unordered Requirements
     List unorderedRequirements = []
 
-    allReqProducts.each { r ->
+allReqProducts.each { r ->
 
-        // Check if NOT in commitments
-        if (!orderedReqIds.contains(r.RequireProductId)) {
+    if (!orderedProductIds.contains(r.productId)) {
 
-            unorderedRequirements << [
-                requirementId    : r.RequireProductId,
-                productId        : r.productId,
-                requirementTypeId: r.requirementTypeId,
-                quantity         : r.quantity,
-                statusId         : r.statusId,
-                description      : r.description,
-                requiredByDate   : r.requiredByDate
-            ]
-        }
+        unorderedRequirements << [
+            requirementId    : r.requirementId,
+            productId        : r.productId,
+            requirementTypeId: r.requirementTypeId,
+            quantity         : r.quantity,
+            statusId         : r.statusId,
+            description      : r.description,
+            requiredByDate   : r.requiredByDate
+        ]
     }
+}
         context.orderedItems=orderedItems
     context.unorderedRequirements=unorderedRequirements
     logInfo("test-order" + orderedItems)
