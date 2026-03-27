@@ -16,7 +16,7 @@ if(parameters.update){
     }
 }
     String reqId = parameters.requirementId
-    def orderId=parameters.orderId
+if(reqId){
     List commitments = delegator.findList(
         "OrderRequirementCommitment",
         EntityCondition.makeCondition("requirementId", EntityOperator.EQUALS, reqId),
@@ -35,14 +35,21 @@ if(parameters.update){
         
         if (item) {
             requirementPro=from('RequirementProduct').where(['requirementId':c.requirementId,'productId':item.productId]).queryFirst()
-
-            orderedItems << [
+            delivaryDate=item.estimatedDeliveryDate
+            if(delivaryDate){
+                
+            }else{
+                orderId=item.orderId
+                quoteItem=from('QuoteItem').where(['quoteId':item.quoteId,'productId':item.productId]).queryFirst()
+                delivaryDate=quoteItem.estimatedDeliveryDate
+            }
+            orderedItems<< [
                 orderId         : item.orderId,
                 orderItemSeqId  : item.orderItemSeqId,
                 productId       : item.productId,
                 requiredByDate  : requirementPro.requiredByDate,
                 quantity        : item.quantity,
-                estimatedDeliveryDate:item.estimatedDeliveryDate,
+                estimatedDeliveryDate:delivaryDate,
                 actualDeliveryDate:item.actualDeliveryDate,
                 deliveryStatus:item.deliveryStatus,
                 requirementId   : c.requirementId
@@ -55,10 +62,11 @@ if(parameters.update){
     // ─────────────────────────────────────────────
     // STEP 2: Get ALL RequirementProduct
     // ─────────────────────────────────────────────
-    List allReqProducts = delegator.findList(
-        "RequirementProduct",
-        null, null, null, null, false
-    )
+   List allReqProducts = delegator.findList(
+    "RequirementProduct",
+    EntityCondition.makeCondition("requirementId", EntityOperator.EQUALS, reqId),
+    null, null, null, false
+)
 
     // Result list 2: Unordered Requirements
     List unorderedRequirements = []
@@ -79,7 +87,8 @@ if(parameters.update){
             ]
         }
     }
-    context.orderedItems=orderedItems
+        context.orderedItems=orderedItems
     context.unorderedRequirements=unorderedRequirements
     logInfo("test-order" + orderedItems)
     logInfo("test-notorder" + unorderedRequirements)
+}
