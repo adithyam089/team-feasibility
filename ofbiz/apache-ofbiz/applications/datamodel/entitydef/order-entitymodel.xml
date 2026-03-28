@@ -3744,6 +3744,7 @@ under the License.
     <field name="forRevNo" type="short-varchar"></field>
     <field name="docId" type="comment"></field>
     <field name="revNo" type="id"></field>
+    <field name="stuatsDoc" type="id-long"></field>
     <field name="enquiryRefNo" type="id-long"></field>
     <field name="partNo" type="name"></field>
     <field name="partName" type="name"></field>
@@ -3752,6 +3753,7 @@ under the License.
     <field name="drgRevDate" type="date-time"></field>
     <field name="docDate" type="date-time"></field>
     <field name="description" type="description"></field>
+    <field name="preparedBy" type="description"></field>
     <prim-key field="preFeasibilityId" />
   </entity>
   <entity entity-name="PreFeasibilityPoints"

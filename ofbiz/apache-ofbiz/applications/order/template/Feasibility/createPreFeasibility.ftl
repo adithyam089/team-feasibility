@@ -460,8 +460,8 @@ font-weight:bold;
             <div class="header-info">
           <div><label for="docId">Doc No: </label>
         <input id="docId" type="text" /></div>
-        <div><label for="revision">Rev No: </label>
-        <input id="revision" type="text" /></div>
+        <div><label for="revision">Doc Type: </label>
+        <input id="revision" type="text" placeHolder="NPD or Regular"/></div>
       </div>
   </header>
 <div class="container">
@@ -583,17 +583,11 @@ font-weight:bold;
                     <option value="Not Required">  Not Required  </option>
                 </select></div>
     </footer>
-  <#if ramsOutputTitle?has_content>  
     <footer class="footer">
       <div>
       <label for="preparer">Prepared By:</label>
-      <input  id="preparer" type="text" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label for="hod">HOD</label>
-      <input id="hod" type="text" value="${ramsOutputTitle.hod!""}"/></div>
+      <input  id="preparer" type="text" /></div>
     </footer>
-    <#else>
-    
-  </#if>
 
 <div id="toast" class="toast"></div>
 
@@ -867,7 +861,8 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
         partNumber: document.getElementById("partNumber").value,
         drgRevNo: document.getElementById("drgRevNo").value,
         partName: document.getElementById("partName").value,
-        feasibilityDate: document.getElementById("feasibilityDate").value
+        feasibilityDate: document.getElementById("feasibilityDate").value,
+        preparedBy:document.getElementById("preparer").value,
     };
 
     // TABLE ROW DATA

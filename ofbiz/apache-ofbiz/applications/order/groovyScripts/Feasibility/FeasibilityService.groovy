@@ -19,7 +19,9 @@ def createPreFeasibility(){
         partNo           : header.partNumber,
         partName         : header.partName,
         drgRevNo         : header.drgRevNo,
-        partyId      : header.customerName
+        partyId      : header.customerName,
+        preparedBy      :header.preparedBy,
+        stuatsDoc       :'Open',
     ])
  }
     /* ================= POINTS ================= */
