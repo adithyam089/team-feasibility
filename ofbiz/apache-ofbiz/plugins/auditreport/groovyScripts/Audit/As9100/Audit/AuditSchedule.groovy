@@ -150,6 +150,11 @@ def statusCond = EntityCondition.makeCondition([
         shiftCond], EntityOperator.AND)
 approval=from('DocumentApprovel').where(statusCond).queryFirst()
 logInfo("It  working here" + approval)
+ def roleCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule")
+    ], EntityOperator.AND)
+    context.role=from('DocumentRoles').where(roleCond).queryList()
 context.approval=approval
 
 

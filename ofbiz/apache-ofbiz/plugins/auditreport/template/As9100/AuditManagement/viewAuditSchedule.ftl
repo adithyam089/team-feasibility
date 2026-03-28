@@ -310,12 +310,11 @@ td .cell-editable:focus {
         <div class="form-group full"><label></label><textarea rows="2" id="acknowledge" style="display:none">${auditSchedule.addtionalDetail!""}</textarea></div>
          <div class="form-group full"><label></label><input type="text" id="management" style="display:none" value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <#if auditSchedule.approveBy?has_content>
-            <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
-          </#if>
-          <#if remark?has_content>
-            <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
-          </#if>           
+          <#if role?has_content>
+          <#list role as data>
+              <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
+          </#list>
+        </#if>       
         </div>
       </section>
       <#if approval?has_content>
@@ -356,7 +355,7 @@ td .cell-editable:focus {
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
-<#if docSender?has_content>
+<#--  <#if docSender?has_content>
     <section class="card">
             <form method="post" id="sendForm" action="ViewAuditSchedule">
                 <input type="hidden" name="docId" value="${docId}" />
@@ -375,9 +374,9 @@ td .cell-editable:focus {
             </form>
            
          </section>
-    </#if>
+    </#if>  -->
   
-    <#if listOfView?has_content>
+    <#--  <#if listOfView?has_content>
        <section class="card">
      <h2 class="card-title">Document Shared  Details</h2>
     <table class=" sender-table">
@@ -396,7 +395,7 @@ td .cell-editable:focus {
             </#list>
         </table>
          </section>
-    </#if>
+    </#if>  -->
        
       <div class="form-actions">
       <button type="button" id="emailBtn" class="btn btn-primary">
