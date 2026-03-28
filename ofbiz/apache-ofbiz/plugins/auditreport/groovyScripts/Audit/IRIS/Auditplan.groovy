@@ -103,7 +103,19 @@ if (parameters.docId && parameters.printdoc) {
                 fematitle.statusId="Document Approved By MR"
                 fematitle.approveBy="MR"
                 fematitle.store()
+					if(!parameters.senderApprover){
+					} else {
+						Map<String,Object> newApproval =[
+						genId : delegator.getNextSeqId("DocumentApprovel"),
+						docType:"plan",
+						docId:parameters.docId,
+						statusId     : "Document Send To " + parameters.senderApprover,
+						partyId:parameters.senderApprover,
+					]
+					delegator.create("DocumentApprovel",newApproval)
+					}
                 }
+                
         }
         if(parameters.approved == "re"){
                 documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
@@ -114,7 +126,16 @@ if (parameters.docId && parameters.printdoc) {
                 documentFlow.store()
                 fematitle.statusId="Rejected By MR"
                 fematitle.store()
-                }
+				if(parameters.senderApprover){
+                    Map<String,Object> newApproval =[
+                    genId : delegator.getNextSeqId("DocumentApprovel"),
+                    docId:parameters.preFeasibilityId,
+                    docType:"plan",
+                    statusId     : "Send Back to review",
+                    partyId:parameters.docId,
+                ]
+                    delegator.create("DocumentApprovel",newApproval)
+                }}
         }
         def viewCond = EntityCondition.makeCondition([
             EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
