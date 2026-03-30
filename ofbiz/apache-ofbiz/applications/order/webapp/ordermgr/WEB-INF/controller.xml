@@ -219,7 +219,7 @@ under the License.
     <request-map uri="createOrderAdjustment">
         <security https="true" auth="true"/>
         <event type="service" invoke="createOrderAdjustment"/>
-        <response name="success" type="request" value="recalcTax"/>
+        <response name="success" type="request" value="orderview"/>
         <response name="error" type="view" value="editorderitems"/>
     </request-map>
     <request-map uri="updateOrderAdjustment">
@@ -1450,7 +1450,7 @@ under the License.
     <request-map uri="updaterequest">
         <security https="true" auth="true"/>
         <event type="service" invoke="updateCustRequest"/>
-        <response name="success" type="view" value="ViewEditRequest"/>
+        <response name="success" type="view" value="ViewRequest"/>
         <response name="error" type="view" value="EditRequest"/>
     </request-map>
     <request-map uri="setCustRequestStatus">
@@ -2479,6 +2479,7 @@ under the License.
     <response name="success"
               type="view"
               value="printTeamFeasibility"/>
+<<<<<<< HEAD
 </request-map>
 <request-map uri="sendTeamFeasibilityForApproval">
     <security https="true" auth="true"/>
@@ -2515,6 +2516,15 @@ under the License.
     <response name="none" type="none"/>
     <response name="error" type="view" value="error"/>
 </request-map>
+=======
+    </request-map>
+
+    <request-map uri="createSupplierForPurchaseOrder">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="supplierQuote"/>
+        <response name="error" type="view" value="EditQuote"/>
+    </request-map>
+>>>>>>> 56060b101391a8b01b4fad9c0399ca15b198a264
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
@@ -2648,6 +2658,7 @@ under the License.
     <view-map name="ListQuoteNotes" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#ListQuoteNotes"/>
     <view-map name="EditQuoteNote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#EditQuoteNote"/>
     <view-map name="sendReminderForm" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#sendReminderForm"/>
+    <view-map name="supplierQuote" type="screen" page="component://order/widget/ordermgr/QuoteScreens.xml#QuoteOrderCreate"/>
 
     <view-map name="FindRequest" type="screen"
               page="component://order/widget/ordermgr/CustRequestScreens.xml#FindRequest"/>

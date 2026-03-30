@@ -32,6 +32,7 @@ under the License.
         </div>
         <#assign totalTaxAmount =0 >
         <#assign totalDisAmount =0 >
+        <#assign shippingTotal = 0>
         <div class="screenlet-body">
             <table class="order-items basic-table" cellspacing='0'>
                 <tr valign="bottom" class="header-row">
@@ -326,18 +327,29 @@ under the License.
 
 <#list orderAdjustments as adj>
 
-    <#if adj.orderItemSeqId == orderItem.orderItemSeqId
+    <#-- Safe check for orderItemSeqId -->
+    <#if adj.orderItemSeqId?? && adj.orderItemSeqId == orderItem.orderItemSeqId
         && (adj.orderAdjustmentTypeId == "IGST"
         || adj.orderAdjustmentTypeId == "CGST"
         || adj.orderAdjustmentTypeId == "SGST")>
-        <#assign gstTotal = gstTotal + adj.amount>
-         
+
+        <#assign gstTotal = gstTotal + (adj.amount!0)>
+
     </#if>
-     <#if adj.orderItemSeqId == orderItem.orderItemSeqId
-        && (adj.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT")>
-        <#assign discountTotal = discountTotal + adj.amount>
-         
+
+    <#if adj.orderItemSeqId?? && adj.orderItemSeqId == orderItem.orderItemSeqId
+        && adj.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT">
+
+        <#assign discountTotal = discountTotal + (adj.amount!0)>
+
     </#if>
+    <#list orderAdjustments as adj>
+    <#if (!adj.orderItemSeqId?? || adj.orderItemSeqId == "_NA_")
+        && adj.orderAdjustmentTypeId == "SHIPPING_CHARGES">
+
+        <#assign shippingTotal = shippingTotal + (adj.amount!0)>
+    </#if>
+</#list>
 
 </#list>
 <#assign totalTaxAmount = totalTaxAmount + gstTotal>
@@ -841,13 +853,15 @@ under the License.
                     </td>
                     <td>&nbsp;</td>
                 </tr>
+                <tr>
+  
                 <#-- grand total -->
                 <tr>
                     <td align="right" colspan="5">
                         <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=itemTotal+totalDisAmount+totalTaxAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=itemTotal+totalDisAmount+totalTaxAmount+shippingAmount isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>

@@ -568,6 +568,8 @@ under the License.
     <field name="correspondingPoId" type="id"></field>
     <field name="statusId" type="id"></field>
     <field name="syncStatusId" type="id"></field>
+    <field name="actualDeliveryDate" type="date-time"></field>
+    <field name="deliveryStatus" type="id-long"></field>
     <field name="estimatedShipDate" type="date-time"></field>
     <field name="estimatedDeliveryDate" type="date-time"></field>
     <field name="autoCancelDate" type="date-time"></field>
@@ -1463,7 +1465,7 @@ under the License.
     <field name="quoteId" type="short-varchar"></field>
     <field name="quoteTypeId" type="id"></field>
     <field name="partyId" type="id"></field>
-    <field name="referenceId" type="id"></field>
+    <field name="referenceId" type="id-long"></field>
     <field name="referenceDate" type="date-time"></field>
     <field name="issueDate" type="date-time"></field>
     <field name="statusId" type="id"></field>
@@ -1822,7 +1824,7 @@ under the License.
     </field>
     <field name="requirementId" type="short-varchar"></field>
     <field name="requirementDate" type="date-time"></field>
-    <field name="referenceId" type="id"></field>
+    <field name="referenceId" type="id-long"></field>
     <field name="referenceDate" type="date-time"></field>
     <field name="responseRequiredDate" type="date-time">
       <description>
@@ -3796,6 +3798,7 @@ under the License.
     <field name="forRevNo" type="short-varchar"></field>
     <field name="docId" type="comment"></field>
     <field name="revNo" type="id"></field>
+    <field name="stuatsDoc" type="id-long"></field>
     <field name="enquiryRefNo" type="id-long"></field>
     <field name="partNo" type="name"></field>
     <field name="partName" type="name"></field>
@@ -3804,6 +3807,7 @@ under the License.
     <field name="drgRevDate" type="date-time"></field>
     <field name="docDate" type="date-time"></field>
     <field name="description" type="description"></field>
+    <field name="preparedBy" type="description"></field>
     <prim-key field="preFeasibilityId" />
   </entity>
   <entity entity-name="PreFeasibilityPoints"

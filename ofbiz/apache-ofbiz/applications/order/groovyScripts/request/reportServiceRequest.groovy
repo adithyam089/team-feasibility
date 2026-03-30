@@ -9,4 +9,6 @@ if(parameters.custRequestId){
     context.itemData=custRequestItem
     logInfo("it is working" +  context.category)
     logInfo("it is working" +  custRequestItem)
+
 }
+

@@ -474,22 +474,25 @@ under the License.
         </field>
         <field name="termUomId">
             <drop-down allow-empty="true">
-                <entity-options entity-name="UomAndType" key-field-name="uomId" description="${typeDescription}: ${description} (${abbreviation})">
-                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="typeDescription"/>
+                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
                     <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>
         </field>
         <field name="customPriceCalcService">
-            <drop-down allow-empty="true">
+            <!-- <drop-down allow-empty="true">
                 <entity-options entity-name="CustomMethod" key-field-name="customMethodId">
                     <entity-constraint name="customMethodTypeId" operator="equals" value="PRICE_FORMULA"/>
                 </entity-options>
-            </drop-down>
+            </drop-down> -->
+            <hidden />
         </field>
-        <field name="taxAuthPartyId"><lookup target-form-name="LookupPartyName"/></field>
-        <field name="taxAuthGeoId"><lookup target-form-name="LookupGeo"/></field>
+        <field name="productStoreGroupId"><hidden value="_NA_"/></field>
+        <field name="taxInPrice"><hidden /></field>
+        <field name="taxPercentage"><hidden /></field>
+        <field name="taxAuthPartyId"><hidden /></field>
+        <field name="taxAuthGeoId"><hidden /></field>
         <field name="submitButton" title="${uiLabelMap.CommonCreate}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <grid name="UpdateProductPrice" list-name="productPrices" target="updateProductPrice" paginate-target="EditProductPrices" separate-columns="true"
@@ -499,29 +502,26 @@ under the License.
         <field name="productPriceTypeId" title="${uiLabelMap.ProductPriceType}"><display-entity entity-name="ProductPriceType"/></field>
         <field name="productPricePurposeId" title="${uiLabelMap.CommonPurpose}"><display-entity entity-name="ProductPricePurpose"/></field>
         <field name="currencyUomId" title="${uiLabelMap.ProductCurrency}" ><display-entity entity-name="Uom" key-field-name="uomId" description="${description} [${uomId}]"/></field>
-        <field name="productStoreGroupId" title="${uiLabelMap.ProductProductStoreGroup}"><display-entity entity-name="ProductStoreGroup" description="${productStoreGroupName}"/></field>
+        <field name="productStoreGroupId" title="${uiLabelMap.ProductProductStoreGroup}"><hidden /></field>
         <field name="fromDate" title="${uiLabelMap.CommonFromDateTime}"><display/></field>
         <field name="termUomId">
             <drop-down allow-empty="true">
-                <entity-options entity-name="UomAndType" key-field-name="uomId" description="${typeDescription}: ${description} (${abbreviation})">
-                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="typeDescription"/>
-                    <entity-order-by field-name="uomId"/>
+                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
+                    <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>
         </field>
+          <field name="taxInPrice"><hidden /></field>
+        <field name="taxPercentage"><hidden /></field>
         <field name="customPriceCalcService">
-            <drop-down allow-empty="true">
-                <entity-options entity-name="CustomMethod" key-field-name="customMethodId">
-                    <entity-constraint name="customMethodTypeId" operator="equals" value="PRICE_FORMULA"/>
-                </entity-options>
-            </drop-down>
+            <hidden />
         </field>
         <field name="lastUpdatedByText" title="${uiLabelMap.ProductLastModifiedBy}:">
             <display description="[${lastModifiedByUserLogin}] ${uiLabelMap.CommonOn} ${lastModifiedDate}" also-hidden="false"/>
         </field>
-        <field name="taxAuthPartyId"><lookup target-form-name="LookupPartyName"/></field>
-        <field name="taxAuthGeoId"><lookup target-form-name="LookupGeo"/></field>
+        <field name="taxAuthPartyId"><hidden /></field>
+        <field name="taxAuthGeoId"><hidden /></field>
         <field name="submitButton" title="${uiLabelMap.CommonUpdate}"><submit button-type="button"/></field>
         <field name="viewHistoryLink" title=" " widget-style="buttontext">
             <hyperlink description="${uiLabelMap.ProductHistory}" target="ProductPriceHistory" also-hidden="false">
@@ -940,20 +940,17 @@ under the License.
         </field>
         <field name="quantityUomId" title="${uiLabelMap.ProductQuantityUomId}">
             <drop-down allow-empty="true">
-                <entity-options entity-name="UomAndType" key-field-name="uomId" description="${typeDescription}: ${description} (${abbreviation})">
-                    <entity-constraint name="uomTypeId" operator="not-equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="typeDescription"/>
-                    <entity-order-by field-name="uomId"/>
+                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
+                    <entity-constraint name="numericCode" operator="equals" value="141"/>
+                    <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>
         </field>
         <field name="supplierProductId" title="${uiLabelMap.FormFieldTitle_supplierProductId}" required-field="true"></field>
         <field name="canDropShip" title="${uiLabelMap.ProductSupplierCanDropShip}">
-            <drop-down allow-empty="false" no-current-selected-key="N">
-                <option key="Y" description="${uiLabelMap.CommonY}"/>
-                <option key="N" description="${uiLabelMap.CommonN}"/>
-            </drop-down>
+           <hidden />
         </field>
+        <field name="agreementItemSeqId"><hidden /></field>
         <field name="lastPrice" title="${uiLabelMap.FormFieldTitle_lastPrice}" required-field="true"></field>
         <field use-when="supplierProduct == null" name="submitButton" title="${uiLabelMap.CommonCreate}"><submit button-type="button"/></field>
         <field use-when="supplierProduct != null" name="submitButton" title="${uiLabelMap.CommonUpdate}"><submit button-type="button"/></field>
@@ -967,6 +964,8 @@ under the License.
                 </sub-hyperlink>
             </display-entity>
         </field>
+        <field name="agreementItemSeqId"><hidden /></field>
+        <field name="agreementItemSeqId"><hidden /></field>
         <field name="supplierProductId"><display/></field>
         <field name="minimumOrderQuantity" title="${uiLabelMap.ProductMinimumOrderQuantity}" sort-field="true">
             <display/>
@@ -983,6 +982,9 @@ under the License.
         <!-- field name="supplierCommissionPerc"><display/></field--><!-- Unused field, better use commission run using agreements in accounting -->
         <field name="lastPrice" sort-field="true">
             <display type="currency" currency="${currencyUomId}"/>
+        </field>
+        <field name="discount" sort-field="true">
+            <display/>
         </field>
         <field name="shippingPrice">
             <display type="currency" currency="${currencyUomId}"/>

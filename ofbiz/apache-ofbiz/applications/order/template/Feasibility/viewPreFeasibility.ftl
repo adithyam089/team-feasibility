@@ -483,7 +483,7 @@ font-weight:bold;
             <div class="header-info">
           <div><label for="docId">Doc No: </label>
         <input id="docId" type="text" value="${feasibility.docId!""}" readonly/></div>
-        <div><label for="revision">Rev No: </label>
+        <div><label for="revision">Doc Type: </label>
         <input id="revision" type="text" value="${feasibility.revNo!""}"  readonly/></div>
       </div>
   </header>
@@ -644,40 +644,199 @@ font-weight:bold;
 
         </select>
 </div>
-    </footer>
-  <#--  <#if ramsOutputTitle?has_content>  
-    <footer class="footer">
-      <div>
-      <label for="preparer">Prepared By:</label>
-      <input  id="preparer" type="text" value="${ramsOutputTitle.prepared!""}"/></div>
-      <div><label for="hod">HOD</label>
-      <input id="hod" type="text" value="${ramsOutputTitle.hod!""}"/></div>
-    </footer>
-    <#else>
-    <footer class="footer">
-  <div>
-      <label for="preparer">submit for review/ approval</label>
-      <select id="senderApprover">
-      <option value=""></option>
-        <#list userLoginList as login>
-          <option value="${login.userLoginId}">${login.partyId}</option>
-        </#list>
-      </select>
-      <label for="preparer">Acknowledgement needed</label>
-      <select id="mergeCheckbox">
-        <option value=""></option>
-        <option value="Y">Yes</option>
-        <option value="N">No</option>
-      </select>
-  </div>
-    </footer>
-  </#if>  -->
-
+    </footer> 
+      <footer class="footer">
+        <div><label>Prepared By:</label><input type="text" id="preparer" value="${feasibility.preparedBy!""}"/></div>   
+        <#if role?has_content>
+          <#list role as data>
+              <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
+          </#list>
+        </#if>
+      </footer>
 <div id="toast" class="toast"></div>
     <button ><a style="color:white; font-size:1.2rem;" href="PreFeasibilityReport?preFeasibilityId=${feasibility.preFeasibilityId!""}">Print Document</a></button>
   <button id="SaveBtn" style="color:white; font-size:1.4rem;">Update</button>
   <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
 </div>
+<#if approver?has_content>
+<#else>
+    <section class="card">
+        <form method="post" id="sendForm" action="ViewPreFeasibility">
+            <input type="hidden" name="preFeasibilityId" value="${feasibility.preFeasibilityId!""}" />
+            <input type="hidden" name="approver" value="done" />
+            <input type="hidden" name="createApprover" value="done" />
+            <div class="grid">
+                <div class="form-group">
+                <label for="preparer">Submit for review/ approval</label>
+                <select name="senderApprover">
+                    <#list userLoginList as login>
+                    <option value="${login.userLoginId}">${login.partyId}</option>
+                    </#list>
+                </select>
+                </div>   
+            </div>
+            <button type="submit" >Send</button>
+        </form>
+    </section>
+</#if>
+<#if docStatus?has_content>
+    <#if docStatus == "Open">
+        <#if approvalBox?has_content>
+            <form id="actionForm"
+                    method="post"
+                    action="ViewPreFeasibility">
+                <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
+               <input type="hidden" name="preFeasibilityId" value="${feasibility.preFeasibilityId!""}" />
+               <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <input type="hidden" name="open" value="done" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for review/ approval</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                                <option value="${login.userLoginId}">
+                                    ${login.partyId}
+                                </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Clearence/Closed</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn">Clearence</button>
+                <button type="button" id="rejectBtn">Reject</button>
+            </form>
+        <#else>
+        <#if approvals?has_content>
+            <form id="actionForm"
+                method="post"
+                action="ViewPreFeasibility">
+                <input type="hidden" name="flowId" value="${approvals.genId}" />  
+                <input type="hidden" name="preFeasibilityId"  value="${feasibility.preFeasibilityId!""}" />
+                <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <footer class="footer">
+                    <div>
+                        <label>Send Document To</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <label>Approver/Reviewer</label>
+                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn"> Accept</button>
+                <button type="button" id="rejectBtn">Reject</button>
+            </form>
+        </#if>
+        <#if closedRequest?has_content>
+            <form id="actionForm"
+                method="post"
+                action="ViewPreFeasibility">
+                <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
+                <input type="hidden" name="preFeasibilityId"  value="${feasibility.preFeasibilityId!""}" />
+                <input type="hidden" name="closedDoc" value="done" />
+                <input type="hidden" name="approver" value="done" />
+                <input type="hidden" name="approved" id="approvedFlag" />
+                <footer class="footer">
+                    <div>
+                        <label>Submit for Close Request</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Remarks</label>
+                        <input type="text" name="remarks" required />
+                    </div>
+                    <div>
+                        <input type="hidden" name="status"  required id="statusNew"/>
+                    </div>
+                </footer>
+                <button type="button" id="approveBtn"> Send</button>
+                <button type="button" id="rejectBtn" style="display:none">Reject</button>
+            </form>
+        </#if>
+        </#if>
+    </#if>
+</#if>
+
+
+<div class="flow-container">
+     <#if cmAuditListTitle?has_content>
+    <#if cmAuditListTitle.auditor?has_content>
+        <div class="flow-item">
+            <div class="flow-circle">Auditor  ${cmAuditListTitle.auditor!''}</div>
+        </div>
+        </#if>
+    </#if>
+    <#if approvalList?has_content>
+  <#list approvalList as approval>
+
+    <div class="flow-line">
+      <span class="flow-text">Send To -</span>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-circle flex">
+        <p>
+        ${approval.partyId}
+        <br/>
+        <#if approval.shiftStatusId?has_content>
+          Approved
+        <#else>
+          ${approval.statusId}
+        </#if>
+        </p>
+        
+      
+      <#if approval.remarksContent?has_content>
+        <div class="remarks-box">
+          <strong>Remarks:</strong>
+          <div class="remarks-text">
+            ${approval.remarksContent!""}
+          </div>
+        </div>
+      </#if>
+      </div>
+    </div>
+
+  </#list>
+    </#if>
+</div>
+
 
 <#--  loading  -->
 <div id="loadingOverlay" class="loading-overlay">
@@ -697,6 +856,15 @@ font-weight:bold;
   </div>
 </div>
 <script>
+document.getElementById("approveBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "ti";
+        console.log("work here")
+        document.getElementById("actionForm").submit();
+    });
+    document.getElementById("rejectBtn")?.addEventListener("click", function () {
+        document.getElementById("approvedFlag").value = "re"; // reject
+        document.getElementById("actionForm").submit();
+    });
   let currentCell = null;
 
   function openEditor(cell) {

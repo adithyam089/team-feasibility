@@ -1433,17 +1433,28 @@ public class ShoppingCartEvents {
     /** Initialize order entry from a quote **/
     public static String loadCartFromQuote(HttpServletRequest request, HttpServletResponse response) {
         LocalDispatcher dispatcher = (LocalDispatcher) request.getAttribute("dispatcher");
+        Delegator delegator = (Delegator) request.getAttribute("delegator");
         HttpSession session = request.getSession();
         GenericValue userLogin = (GenericValue) session.getAttribute("userLogin");
 
         String quoteId = request.getParameter("quoteId");
-
+        String partyId = request.getParameter("partyId");
+        Debug.logInfo("adding item Item price " + partyId, MODULE);
         ShoppingCart cart = null;
         try {
-            Map<String, Object> outMap = dispatcher.runSync("loadCartFromQuote",
+            Map<String, Object> outMap;
+            if (UtilValidate.isNotEmpty(partyId)) {
+                outMap = dispatcher.runSync("loadCartFromQuote",
+                    UtilMisc.<String, Object>toMap("quoteId", quoteId,
+                            "applyQuoteAdjustments", "true",
+                            "userLogin", userLogin,
+                            "partyId", partyId));
+            } else {
+                outMap = dispatcher.runSync("loadCartFromQuote",
                     UtilMisc.<String, Object>toMap("quoteId", quoteId,
                             "applyQuoteAdjustments", "true",
                             "userLogin", userLogin));
+            }
             if (ServiceUtil.isError(outMap)) {
                 String errorMessage = ServiceUtil.getErrorMessage(outMap);
                 request.setAttribute("_ERROR_MESSAGE_", errorMessage);
@@ -1455,7 +1466,46 @@ public class ShoppingCartEvents {
             request.setAttribute("_ERROR_MESSAGE_", exc.getMessage());
             return "error";
         }
+        GenericValue quote = null;
+        try {
+            quote = EntityQuery.use(delegator)
+                    .from("Quote")
+                    .where("quoteId", quoteId)
+                    .queryOne();
+        } catch (GenericEntityException exc) {
+            Debug.logError(exc, MODULE);
+            request.setAttribute("_ERROR_MESSAGE_", exc.getMessage());
+            return "error";
+        }
+        List<GenericValue> quoteItems = null;
+        try {
+            quoteItems = quote.getRelated("QuoteItem", null, UtilMisc.toList("quoteItemSeqId"), false);
+        } catch (GenericEntityException exc) {
+            Debug.logError(exc, MODULE);
+            request.setAttribute("_ERROR_MESSAGE_", exc.getMessage());
+            return "error";
+        }
+        if (UtilValidate.isNotEmpty(quoteItems)) {
+            for (GenericValue quoteItem : quoteItems) {
 
+                String supplierPartyId = quoteItem.getString("configId");
+                if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))
+                        && UtilValidate.isNotEmpty(partyId)) {
+
+                    if (!partyId.equals(supplierPartyId)) {
+                        continue;
+                    }
+                }
+                quoteItem.set("skillTypeId", "Y");
+                try {
+                    quoteItem.store();
+                } catch (GenericEntityException exc) {
+                    Debug.logError(exc, MODULE);
+                    request.setAttribute("_ERROR_MESSAGE_", exc.getMessage());
+                    return "error";
+                }
+            }
+        }
         // Set the cart's default checkout options for a quick checkout
         cart.setDefaultCheckoutOptions(dispatcher);
         // Make the cart read-only

@@ -42,9 +42,9 @@ public class GoodsScheduleNoteServices {
             Timestamp requirementStartDate =
                     parseTimestamp((String) context.get("requirementStartDate"));
 
-            String genId = delegator.getNextSeqId("GSNote");
+            String genId = delegator.getNextSeqId("GSNotes");
 
-            GenericValue gsNote = delegator.makeValue("GSNote");
+            GenericValue gsNote = delegator.makeValue("GSNotes");
             gsNote.set("genId", genId);
             gsNote.set("orderId",
                     UtilValidate.isNotEmpty(orderId) ? orderId : "N/A");
@@ -71,7 +71,7 @@ public class GoodsScheduleNoteServices {
             return ServiceUtil.returnSuccess("GSNote created successfully");
 
         } catch (Exception e) {
-            Debug.logError(e, "❌ Error creating GSNote", MODULE);
+            Debug.logError(e, "Error creating GSNote", MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
     }
@@ -94,7 +94,7 @@ public class GoodsScheduleNoteServices {
             }
 
             GenericValue gsNote = delegator.findOne(
-                    "GSNote",
+                    "GSNotes",
                     UtilMisc.toMap("genId", genId),
                     false);
 
@@ -119,11 +119,11 @@ public class GoodsScheduleNoteServices {
 
             gsNote.store();
 
-            Debug.logInfo("✅ GSNote UPDATED genId=" + genId, MODULE);
+            Debug.logInfo("GSNote UPDATED genId=" + genId, MODULE);
             return ServiceUtil.returnSuccess();
 
         } catch (Exception e) {
-            Debug.logError(e, "❌ GSNote update failed", MODULE);
+            Debug.logError(e, "GSNote update failed", MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
     }
@@ -138,7 +138,7 @@ public class GoodsScheduleNoteServices {
         Delegator delegator = dctx.getDelegator();
         String genId = (String) context.get("genId");
 
-        Debug.logInfo("🗑 DELETE GSNOTE CONTEXT = " + context, MODULE);
+        Debug.logInfo("DELETE GSNOTE CONTEXT = " + context, MODULE);
 
         if (UtilValidate.isEmpty(genId)) {
             return ServiceUtil.returnError("genId is required");
@@ -146,7 +146,7 @@ public class GoodsScheduleNoteServices {
 
         try {
             GenericValue gsNote = delegator.findOne(
-                    "GSNote",
+                    "GSNotes",
                     UtilMisc.toMap("genId", genId),
                     false);
 
@@ -155,12 +155,12 @@ public class GoodsScheduleNoteServices {
             }
 
             gsNote.remove();
-            Debug.logInfo("✅ GSNote deleted genId=" + genId, MODULE);
+            Debug.logInfo("GSNote deleted genId=" + genId, MODULE);
 
             return ServiceUtil.returnSuccess("GSNote deleted successfully");
 
         } catch (Exception e) {
-            Debug.logError(e, "❌ Error deleting GSNote", MODULE);
+            Debug.logError(e, "Error deleting GSNote", MODULE);
             return ServiceUtil.returnError(e.getMessage());
         }
     }

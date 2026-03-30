@@ -43,7 +43,7 @@ under the License.
                         
                         <fo:table-row>
                             <fo:table-cell padding="6pt"  border="1pt solid black">
-                                <fo:block>${workOrderItem.workorderItemSeqId}</fo:block>
+                                <fo:block>${workOrderItem_index +1}</fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="6pt"  border="1pt solid black" >
                                 <fo:block>${(product.internalName)!} [${workOrderItem.productId!}] Drawing No: ${(product.productName)!} Description: ${(product.partDescription)!} </fo:block>
@@ -57,7 +57,9 @@ under the License.
                             </fo:table-cell>
                            
                             <fo:table-cell padding="6pt"  border="1pt solid black">
-                                <fo:block text-align="right">${workOrderItem.estimatedDeliveryDate!}</fo:block>
+                             <#assign dateFormat = Static["java.text.DateFormat"].LONG/>
+                                                <#assign transactionDate = Static["java.text.DateFormat"].getDateInstance(dateFormat, locale).format((workOrderItem.estimatedDeliveryDate)!)/>
+                                <fo:block text-align="right">${transactionDate!}</fo:block>
                             </fo:table-cell>
 
                         </fo:table-row>

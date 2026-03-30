@@ -602,6 +602,8 @@ def createPaymentFromOrder() {
 
         GenericValue agreement
         String organizationPartyId
+        logInfo("tested" + orderRoleFrom.partyId)
+        logInfo("tested" + orderRoleTo.partyId)
         if ("PURCHASE_ORDER" == orderHeader.orderTypeId) {
             agreement = from("Agreement")
                     .where(partyIdFrom: orderRoleFrom.partyId,
@@ -634,9 +636,10 @@ def createPaymentFromOrder() {
         parameters.effectiveDate = parameters.effectiveDate ?: UtilDateTime.nowTimestamp()
 
         /* check currency and when required use invoice currency rate or convert when invoice not available */
-
+    logInfo("Organidation Id"  +organizationPartyId )
         Map result = run service: 'getPartyAccountingPreferences', with: [organizationPartyId: organizationPartyId]
         GenericValue partyAcctgPreference = result.partyAccountingPreference
+        logInfo("payment"  + partyAcctgPreference)
         if (partyAcctgPreference.baseCurrencyUomId &&
                 orderHeader.currencyUom == partyAcctgPreference.baseCurrencyUomId) {
             parameters.currencyUomId = orderHeader.currencyUom
@@ -665,7 +668,7 @@ def createPaymentFromOrder() {
             parameters.currencyUomId = orderHeader.currencyUom
             parameters.amount = orderHeader.grandTotal
         }
-
+        logInfo("Payment Id" + parameters.currencyUomId)
         parameters.partyIdFrom = orderRoleFrom.partyId
         parameters.partyIdTo = orderRoleTo.partyId
         parameters.paymentMethodTypeId = "COMPANY_ACCOUNT"
@@ -773,6 +776,13 @@ def setPaymentStatus() {
         if ("PMNT_CONFIRMED" == parameters.statusId &&
                 PaymentWorker.getPaymentNotApplied(payment) != 0) {
             return failure(label("AccountingUiLabels", "AccountingPSNotConfirmedNotFullyApplied"))
+        }
+        if("PMNT_CONFIRMED" == parameters.statusId){
+            GenericValue orderPayPref = payment.getRelatedOne("OrderPaymentPreference", false)
+        if (orderPayPref) {
+            run service: 'updateOrderPaymentPreference', with: [orderPaymentPreferenceId: orderPayPref.orderPaymentPreferenceId,
+                                                                statusId                : "PAYMENT_RECEIVED"]
+        }
         }
     }
 

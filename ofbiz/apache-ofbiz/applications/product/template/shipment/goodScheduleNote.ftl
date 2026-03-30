@@ -1,22 +1,6 @@
-<#-- Safe defaults -->
-<#assign orderHeader = orderHeader!{} >
-<#assign orderItems = orderItems![] >
-<#assign requirements = requirements![] >
-<#assign goodsNotes = goodsNotes![] >
-<#assign allGSNotes = allGSNotes![] >
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
 
 <style>
-/* ===============================
-   Base & Page Animation
-================================ */
-body {
-    background: #f4f7fb;
-    opacity: 0;
-    animation: fadeIn 0.5s ease-in forwards;
-    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-}
+
 
 @keyframes fadeIn {
     from { opacity: 0; }
@@ -298,85 +282,101 @@ select:focus {
             <div><button type="submit" class="flip-btn"><i class="fas fa-search"></i> Find Requirement</button></div>
         </div>
     </form>
-
+<#--  
     <h3><i class="fas fa-search"></i> Search by Order ID</h3>
     <form method="get" action="${request.getContextPath()}/control/createGoodScheduleNote">
         <div class="form-row">
             <div><input type="text" name="orderId" value="${orderId!}" placeholder="Enter Order ID"/></div>
             <div><button type="submit" class="flip-btn"><i class="fas fa-search"></i> Find Order</button></div>
         </div>
-    </form>
+    </form>  -->
 
-    <h3><i class="fas fa-search"></i> Search by Both Requirement + Order</h3>
-    <form method="get" action="${request.getContextPath()}/control/createGoodScheduleNote">
-        <div class="form-row">
-            <div><input type="text" name="requirementId" value="${requirementId!}" placeholder="Enter Requirement ID"/></div>
-            <div><input type="text" name="orderId" value="${orderId!}" placeholder="Enter Order ID"/></div>
-            <div><button type="submit" class="flip-btn"><i class="fas fa-search"></i> Search Both</button></div>
-        </div>
-    </form>
-
-    <!-- 1️⃣ Requirement Only Table -->
-    <#if requirementId?? && !orderId?? && requirements?size gt 0>
+    
         <table class="table">
             <thead>
                 <tr>
-                    <th>Requirement ID</th>
-                    <th>Product ID</th>
-                    <th>Requirement Start Date</th>
-                    <th>Required By Date</th>
+                    <th>Requirement Id</th>
+                    <th>Purchase Order Id</th>
+                    <th>Part Number</th>
+                    <th>Require Date</th>
                     <th>Quantity</th>
+                    <th>Expected Delivery</th>
                     <th>Actual Delivery</th>
                     <th>Status</th>
-                    <th>Save</th>
+                    <th>Update</th>
                 </tr>
             </thead>
             <tbody>
-                <#list requirements as req>
-                    <#-- Fetch products safely -->
-                    <#assign products = (delegator.findByAnd("RequirementProduct", {"requirementId": req.requirementId}, null, false))![]>
-                    <#if products?size gt 0>
-                        <#list products as prod>
-                            <tr>
-                                <form class="goodsForm" method="post" action="<@ofbizUrl>createGoodsScheduleNote</@ofbizUrl>">
-                                    <input type="hidden" name="requirementId" value="${req.requirementId!}"/>
-                                    <input type="hidden" name="productId" value="${prod.productId!}"/>
-                                    <input type="hidden" name="quantity" value="${prod.quantity!}"/>
-                                      <input type="hidden" name="requiredByDate"
-           value="<#if req.requiredByDate??>${req.requiredByDate?string('yyyy-MM-dd\'T\'HH:mm')}</#if>" />
-
-    <input type="hidden" name="requirementStartDate"
-           value="<#if req.createdStamp??>${req.createdStamp?string('yyyy-MM-dd\'T\'HH:mm')}</#if>" />
-
- 
-                                    <td>${req.requirementId!}</td>
-                                    <td>${prod.productId!}</td>
-                                    <td><#if req.createdStamp??>${req.createdStamp?string("yyyy-MM-dd HH:mm")}</#if></td>
-                                    <td><#if req.requiredByDate??>${req.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
-                                    <td>${prod.quantity!}</td>
-                                    <td><input type="datetime-local" name="actualDeliveryDate" required/></td>
-                                    <td>
-                                        <select name="statusId" required>
-                                            <option value="">-- Select Status --</option>
-                                            <option value="Pending">Pending</option>
-                                            <option value="Shipped">Shipped</option>
-                                            <option value="Delivered">Delivered</option>
-                                        </select>
-                                    </td>
-                                    <td><button type="submit" class="flip-btn"><i class="fas fa-save"></i> Save</button></td>
-                                </form>
-                            </tr>
-                        </#list>
-                    <#else>
-                        <tr><td colspan="8">No products found for Requirement ${req.requirementId!}</td></tr>
-                    </#if>
+            <#if unorderedRequirements?has_content>
+             <#list unorderedRequirements as unorder>
+                    <tr>
+                        <td>${unorder.requirementId!}</td>
+                        <td></td>
+                        <td>${unorder.productId!}</td>
+                        <td><#if unorder.requiredByDate??>${unorder.requiredByDate?string("yyyy-MM-dd HH:mm")}</#if></td>
+                        <td>${unorder.quantity!}</td>
+                        <td></td>
+                        <td></td>
+                        <td>Order Not Created</td>
+                        <td></td>
+                    </tr>
                 </#list>
+            </#if>
+            <#if orderedItems?has_content>
+                <#list orderedItems as order>
+                   <form class="goodsForm" method="post" action="<@ofbizUrl>createGoodScheduleNote</@ofbizUrl>">
+                   <input type="hidden" name="requirementId" value="${order.requirementId!}"/>
+                   <input type="hidden" name="orderId" value="${order.orderId!}"/>
+                   <input type="hidden" name="productId" value="${order.productId!}"/>
+                   <input type="hidden" name="quantity" value="${order.quantity!}"/>
+                   <input type="hidden" name="update" value="${order.quantity!}"/>
+                    <tr>
+                        <td>${order.requirementId!}</td>
+                        <td>${order.orderId!}</td>
+                        <td>${order.productId!}</td>
+                        <td>${order.requiredByDate?string("yyyy-MM-dd")}</td>
+                        <td>${order.quantity!}</td>
+                        <td><#if order.estimatedDeliveryDate?has_content>${order.estimatedDeliveryDate?string("yyyy-MM-dd")!""}</#if></td>
+                        <td class="field-tip" data-tip="Select Delivery Date">
+                            <input type="date"
+                                name="actualDeliveryDate"
+                                class="editable"
+                                <#if order.actualDeliveryDate??>
+                                    value="${order.actualDeliveryDate?string("yyyy-MM-dd")}"
+                                </#if> />
+                        </td>
+                        <td class="field-tip" data-tip="Choose Status">
+                            <select name="statusId" class="editable status-select">
+
+                                <option value=""
+                                    <#if !(order?has_content && order.deliveryStatus?has_content)>selected</#if>>
+                                </option>
+
+                                <option value="Pending"
+                                    <#if order?has_content && order.deliveryStatus?has_content && order.deliveryStatus == "Pending">selected</#if>>
+                                    Pending
+                                </option>
+
+                                <option value="Shipped"
+                                    <#if order?has_content && order.deliveryStatus?has_content && order.deliveryStatus == "Shipped">selected</#if>>
+                                    Shipped
+                                </option>
+
+                                <option value="Delivered"
+                                    <#if order?has_content && order.deliveryStatus?has_content && order.deliveryStatus == "Delivered">selected</#if>>
+                                    Delivered
+                                </option>
+
+                            </select>
+                        </td>
+                        <td><button type="submit" class="flip-btn"><i class="fas fa-save"></i> Update</button></td>
+                    </tr>
+                     </form>
+                </#list>
+            </#if>
             </tbody>
         </table>
-    </#if>
-
-    <!-- 2️⃣ Order Only Table -->
-    <#if orderId?? && !requirementId?? && orderItems?size gt 0>
+    <#--  <#if orderId?? && !requirementId?? && orderItems?size gt 0>
         <table class="table">
             <thead>
                 <tr>
@@ -415,10 +415,10 @@ select:focus {
                 </#list>
             </tbody>
         </table>
-    </#if>
+    </#if>  -->
 
    <!-- 3️⃣ Both Requirement + Order Table -->
-<#if requirementId?? && orderId?? && orderItems?size gt 0 && requirements?size gt 0>
+<#--  <#if requirementId?? && orderId?? && orderItems?size gt 0 && requirements?size gt 0>
     <table class="table">
         <thead>
             <tr>
@@ -437,11 +437,9 @@ select:focus {
         </thead>
         <tbody>
             <#list requirements as req>
-                <#-- fetch products for this requirement -->
                 <#assign products = (delegator.findByAnd("RequirementProduct", {"requirementId": req.requirementId}, null, false))![]>
                 <#if products?size gt 0>
                     <#list orderItems as it>
-                        <#-- Only include orderItems matching this requirement, if needed you can add a condition here -->
                         <#list products as prod>
                             <tr>
                                 <form class="goodsForm" method="post" action="<@ofbizUrl>createGoodsScheduleNote</@ofbizUrl>">
@@ -478,158 +476,12 @@ select:focus {
             </#list>
         </tbody>
     </table>
-</#if>
+</#if>  -->
 
 </div>
 
 <script>
-$(document).on('submit', '.goodsForm', function (e) {
-    e.preventDefault(); // 🔥 stop normal submit (NO white screen)
 
-    const $form = $(this);
-
-    // Prevent double submit
-    if ($form.data('submitting')) {
-        return;
-    }
-    $form.data('submitting', true);
-
-    console.log("Submitting goodsForm...");
-    console.log("Action:", $form.attr('action'));
-    console.log("Data:", $form.serialize());
-
-    $.ajax({
-        url: $form.attr('action'),
-        type: 'POST',
-        data: $form.serialize(),
-
-        success: function (response) {
-            console.log("Form submitted successfully", response);
-
-            $('#ajaxMessage').html(
-                '<div class="success-msg">Saved successfully!</div>'
-            );
-
-            // OPTIONAL: reset form after save
-            // $form[0].reset();
-        },
-
-        error: function (xhr, status, error) {
-            console.error("Error submitting form:", error);
-            console.error("Response:", xhr.responseText);
-
-            $('#ajaxMessage').html(
-                '<div class="error-msg">Error while saving</div>'
-            );
-        },
-
-        complete: function () {
-            // allow resubmission
-            $form.data('submitting', false);
-        }
-    });
-});
-
-$(document).ready(function () {
-
-    // ENTER EDIT MODE
-    $('.edit-btn').on('click', function () {
-        const $row = $(this).closest('.gs-row');
-
-        $row.find('.editable').prop('readonly', false);
-        $row.find('.status-select').prop('disabled', false);
-
-        $(this).hide();
-        $row.find('.save-btn').show();
-
-        $row.attr('data-edit', 'true');
-    });
-
-    // AJAX SAVE (NO WHITE SCREEN)
-    $('.goodsForm').on('submit', function (e) {
-        e.preventDefault();
-
-        const $form = $(this);
-        const $row = $form.closest('.gs-row');
-
-        $.ajax({
-            url: $form.attr('action'),
-            type: 'POST',
-            data: $form.serialize(),
-
-            success: function () {
-                $('#ajaxMessage').html(
-                    '<div class="success-msg">Updated successfully</div>'
-                );
-
-                // LOCK AGAIN
-                $row.find('.editable').prop('readonly', true);
-                $row.find('.status-select').prop('disabled', true);
-
-                $row.find('.save-btn').hide();
-                $row.find('.edit-btn').show();
-
-                applyStatusColor($row);
-            },
-
-            error: function () {
-                $('#ajaxMessage').html(
-                    '<div class="error-msg">Update failed</div>'
-                );
-            }
-        });
-    });
-
-    // STATUS COLOR INIT
-    $('.gs-row').each(function () {
-        applyStatusColor($(this));
-    });
-
-    function applyStatusColor($row) {
-        const $select = $row.find('.status-select');
-        const val = $select.val();
-
-        $select.removeClass('pending shipped delivered');
-
-        if (val === 'Pending')   $select.addClass('pending');
-        if (val === 'Shipped')   $select.addClass('shipped');
-        if (val === 'Delivered') $select.addClass('delivered');
-    }
-
-    $('.status-select').on('change', function () {
-        applyStatusColor($(this).closest('.gs-row'));
-    });
-
-});
-$(document).on('submit', '.deleteGSForm', function (e) {
-    e.preventDefault(); // 🚫 stop browser submit
-
-    if (!confirm("Are you sure you want to delete this GSNote?")) return;
-
-    const $form = $(this);
-
-    $.ajax({
-        url: $form.attr('action'),
-        type: 'POST',
-        data: $form.serialize(),
-        dataType: 'json',   // 👈 important
-        success: function () {
-            $('#ajaxMessage').html(
-                '<div class="success-msg">Deleted successfully</div>'
-            );
-
-            // remove only this row
-            $form.closest('tr').fadeOut(300, function () {
-                $(this).remove();
-            });
-        },
-        error: function () {
-            $('#ajaxMessage').html(
-                '<div class="error-msg">Delete failed</div>'
-            );
-        }
-    });
-});
 document.querySelectorAll('.edit-btn').forEach(btn => {
     btn.addEventListener('click', function () {
 
@@ -649,137 +501,8 @@ document.querySelectorAll('.edit-btn').forEach(btn => {
         this.style.display = 'none';
     });
 });
-function goBack() {
-
-    // 1️⃣ Try browser history first
-    if (document.referrer) {
-        window.history.back();
-        return;
-    }
-
-    // 2️⃣ Fallback to OFBiz default page
-    window.location.href =
-        "${request.getContextPath()}/control/main";
-}
 
 </script>
- <div style="margin-bottom:10px;">
-    <button type="button" class="flip-btn back-btn"
-            onclick="goBack()">
-        <i class="fas fa-arrow-left"></i> Back
-    </button>
-</div>
-<h3><i class="fas fa-edit"></i> Saved Goods Schedule Notes</h3>
-
-<#if allGSNotes?size gt 0>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Gen ID</th>
-            <th>Order ID</th>
-            <th>Item Seq</th>
-            <th>Requirement ID</th>
-            <th>Product ID</th>
-            <th>Quantity</th>
-            <th>Actual Delivery</th>
-            <th>Status</th>
-            <th>Update</th>
-            <th>Delete</th>
-        </tr>
-    </thead>
-
-    <tbody>
-    <#list allGSNotes as note>
-    <tr class="gs-row" data-edit="false">
-
-<form method="post"
-      action="<@ofbizUrl>updateGoodsScheduleNote</@ofbizUrl>"
-      class="goodsForm">
-
-    <input type="hidden" name="genId" value="${note.genId!}"/>
-
-    <td>${note.genId!}</td>
-
-    <td>
-        <input type="text" name="orderId"
-               value="${note.orderId!}" readonly class="lock"/>
-    </td>
-
-    <td>
-        <input type="text" name="orderItemSeqId"
-               value="${note.orderItemSeqId!}" readonly class="lock"/>
-    </td>
-
-    <td>
-        <input type="text" name="requirementId"
-               value="${note.requirementId!}" readonly class="lock"/>
-    </td>
-
-    <td>
-        <input type="text" name="productId"
-               value="${note.productId!}" readonly class="lock"/>
-    </td>
-
-  <td class="field-tip" data-tip="Enter Quantity">
-    <input type="text" name="quantity"
-           value="${note.quantity!}"
-           class="editable" readonly/>
-</td>
-
-<td class="field-tip" data-tip="Select Delivery Date">
-    <input type="datetime-local"
-           name="actualDeliveryDate"
-           class="editable"
-           readonly
-           <#if note.actualDeliveryDate??>
-               value="${note.actualDeliveryDate?string("yyyy-MM-dd'T'HH:mm")}"
-           </#if> />
-</td>
-
-<td class="field-tip" data-tip="Choose Status">
-    <select name="statusId"
-            class="editable status-select"
-            disabled>
-        <option value="Pending"   <#if note.statusId=="Pending">selected</#if>>Pending</option>
-        <option value="Shipped"   <#if note.statusId=="Shipped">selected</#if>>Shipped</option>
-        <option value="Delivered" <#if note.statusId=="Delivered">selected</#if>>Delivered</option>
-    </select>
-</td>
 
 
-    <td>
-        <button type="button" class="flip-btn edit-btn">
-            <i class="fas fa-edit"></i> Update
-        </button>
 
-        <button type="submit" class="flip-btn save-btn" style="display:none">
-            <i class="fas fa-save"></i> Save
-        </button>
-    </td>
-
-</form>
-
-
-        <!-- ================= DELETE FORM ================= -->
-        <td>
-            <form method="post" action="<@ofbizUrl>deleteGoodsScheduleNote</@ofbizUrl>"
-                  onsubmit="return confirm('Are you sure you want to delete this GS Note?');">
-
-                <input type="hidden" name="genId" value="${note.genId!}"/>
-
-                <button type="submit"
-                        class="flip-btn"
-                        style="background:#d32f2f">
-                    <i class="fas fa-trash"></i> Delete
-                </button>
-            </form>
-        </td>
-
-        </tr>
-    </#list>
-    </tbody>
-</table>
-
-<#else>
-    <div class="error-msg">No GSNotes found.</div>
-</#if>

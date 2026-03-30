@@ -676,7 +676,7 @@ def createQuoteComparsionFromCustRequest() {
     if (parameters.quoteTypeId) {
         createQuoteInMap.quoteTypeId = parameters.quoteTypeId
     } else if (custRequest.custRequestTypeId == 'RF_QUOTE') {
-        createQuoteInMap.quoteTypeId = 'PRODUCT_QUOTE'
+        createQuoteInMap.quoteTypeId = 'QUOTATION'
     } else {
         createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
     }
@@ -758,11 +758,21 @@ def QuoteFinalService(){
             def finalAmount = quoteCompareList.selectedAmount ? (
                 quoteCompareList.selectedAmount - discountAmount
             ) : null
+    def quoteItem=from('QuoteItem').where(["quoteId":quoteCompareList.quoteId,"productId":quoteCompareList.productId]).queryFirst()
+    // supplier stored
+    quoteItem.configId=quoteCompareList.supplierId
+    // amount for individual item
+    quoteItem.quoteUnitPrice = quoteCompareList.selectedAmount
+    // discount store in this variable only foe the quote compare
+    quoteItem.leadTimeDays = discountPct
+    quoteItem.store()
+    logInfo("It is working" + quoteItem)
     def serviceContext = [
                 productId            : quoteCompareList.productId,
                 partyId              : quoteCompareList.supplierId,
                 currencyUomId        : "INR", // default if null
                 lastPrice            : finalAmount ?: 0,
+                discount             : discountPct ,
                 minimumOrderQuantity : quoteCompareList.quantity ?: 1,
                  userLogin: userLogin,
                  availableFromDate:UtilDateTime.nowTimestamp(),

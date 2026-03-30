@@ -130,6 +130,8 @@ if (parameters.docId && parameters.schedule) {
         context.remark=from('DocumentApprovel').where(remarksCond).queryFirst()
         }
 logInfo("it is working here")
+approvalList=from('DocumentApprovel').where(["docId":parameters.docId,"docType":"schedule"]).queryList()
+    context.approvalList=approvalList
 def viewCond = EntityCondition.makeCondition([
     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
     EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule"),
@@ -148,6 +150,11 @@ def statusCond = EntityCondition.makeCondition([
         shiftCond], EntityOperator.AND)
 approval=from('DocumentApprovel').where(statusCond).queryFirst()
 logInfo("It  working here" + approval)
+ def roleCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule")
+    ], EntityOperator.AND)
+    context.role=from('DocumentRoles').where(roleCond).queryList()
 context.approval=approval
 
 

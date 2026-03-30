@@ -49,7 +49,7 @@ under the License.
                                             <!-- <label>${uiLabelMap[titleProperty]}
                                             [${uiLabelMap.CommonId}:${quote.quoteId}]
                                             ${quote.description}</label> -->
-                                              <label>${uiLabelMap[titleProperty]}
+                                              <label>Work Order
                                                 : ${workorder.workOrderId} </label>
                                         </container>
                                     </widgets>

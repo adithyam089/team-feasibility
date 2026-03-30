@@ -384,12 +384,23 @@ td .cell-editable:focus {
     </section>
     <#if approval?has_content>
         <section class="card">
-        
+            <footer class="footer">
             <form id="actionForm" method="post" action="ViewAuditPlan">
                 <input type="hidden" name="flowId" value="${approval.genId}" />  
                 <input type="hidden" name="docId" value="${docId}" />
                 <input type="hidden" name="printdoc" value="done" />
                 <input type="hidden" name="approved" id="approvedFlag" />
+                <div>
+                        <label>Send Document To</label>
+                        <select name="senderApprover" id="sender">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">
+                                ${login.partyId}
+                            </option>
+                            </#list>
+                        </select>
+                    </div>
                 <div class="grid">
                     <div class="form-group">
                         <label>Remarks</label>
@@ -398,13 +409,14 @@ td .cell-editable:focus {
                     
                 </div>
             </form>
+             </footer>
             <button type="button" id="approveBtn">Approve</button>
             <button type="button" id="rejectBtn">Reject</button>
          </section>
     </#if>
-<#if docSender?has_content && docuData.statusId == "Document Approved By MR" && (docuData.preparedBy!"")?lower_case == (userLogin.userLoginId!"")?lower_case>
+<#if docSender?has_content && docuData.statusId == "Document Approved By MR">
 <section class="card">
-    <h2 class="card-title">Send Approved Document To Process Owners</h2>
+    <h2 class="card-title">Send Document To Process Owners</h2>
     <form method="post" id="sendForm" action="ViewAuditPlan">
         <input type="hidden" name="docId" value="${docId}" />
         <input type="hidden" name="printdoc" value="done" />

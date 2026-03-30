@@ -223,7 +223,7 @@ under the License.
     </fo:table-row>
     <fo:table-row>
       <fo:table-cell border="1pt solid black" padding="4pt">
-        <fo:block font-size="8.5pt" font-weight="bold">Rev No</fo:block>
+        <fo:block font-size="8.5pt" font-weight="bold">Doc Type</fo:block>
       </fo:table-cell>
       <fo:table-cell border="1pt solid black" padding="4pt">
         <fo:block font-size="8.5pt">

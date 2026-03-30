@@ -131,8 +131,8 @@ under the License.
         <field name="orderId"><hidden value="${parameters.orderId}"/></field>
         <field name="termTypeId">
             <drop-down allow-empty="false">
-                <entity-options entity-name="TermType">
-                    <entity-order-by field-name="description"/>
+                 <entity-options entity-name="TermType">
+                    <entity-constraint name="hasTable" value="Y"/>
                 </entity-options>
             </drop-down>
         </field>

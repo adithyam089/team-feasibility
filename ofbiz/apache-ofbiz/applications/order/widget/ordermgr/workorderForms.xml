@@ -270,7 +270,9 @@ under the License.
         <field name="workorderItemSeqId" use-when="workorderItemSeqId!=null"><display/></field>
         <field name="termTypeId" required-field="true">
             <drop-down current-description="">
-                <entity-options entity-name="TermType" key-field-name="termTypeId"/>
+                 <entity-options entity-name="TermType">
+                    <entity-constraint name="hasTable" value="Y"/>
+                </entity-options>
             </drop-down>
         </field>
         <field name="termTypeId" use-when="termTypeId!=null">
@@ -280,7 +282,6 @@ under the License.
         <field name="termDays"><hidden/></field>
         <field name="textValue"><hidden/></field>
         <field name="workorderItemSeqId"><hidden/></field>
-        <field name="workOrderId"><hidden/></field>
         <field name="workOrderId"><hidden/></field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>

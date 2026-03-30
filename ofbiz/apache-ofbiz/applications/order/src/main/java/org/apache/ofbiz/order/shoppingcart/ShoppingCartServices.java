@@ -700,6 +700,7 @@ public class ShoppingCartServices {
 
         GenericValue userLogin = (GenericValue) context.get("userLogin");
         String quoteId = (String) context.get("quoteId");
+        String partyId = (String) context.get("partyId");
         String applyQuoteAdjustmentsString = (String) context.get("applyQuoteAdjustments");
         Locale locale = (Locale) context.get("locale");
 
@@ -750,10 +751,14 @@ public class ShoppingCartServices {
             cart.setBillFromVendorPartyId(quote.getString("partyId"));
         } else if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))) {
             cart.setOrderType("PURCHASE_ORDER");
-            cart.setBillFromVendorPartyId(quote.getString("partyId"));
+            cart.setAttribute("supplierPartyId", partyId);
+            cart.setBillFromVendorPartyId(partyId);
+            cart.setBillToCustomerPartyId("Company");
+            cart.setOrderPartyId(partyId);
         } else {
             cart.setOrderType("SALES_ORDER");
             cart.setBillFromVendorPartyId("Company");
+            cart.setOrderPartyId(quote.getString("partyId"));
             cart.setPoNumber(customerPo.getString("customerPONumber"));
         }
         try {
@@ -782,7 +787,6 @@ public class ShoppingCartServices {
             return ServiceUtil.returnError(e.getMessage());
         }
         // set the role information
-        cart.setOrderPartyId(quote.getString("partyId"));
         if (UtilValidate.isNotEmpty(quoteRoles)) {
             for (GenericValue quoteRole : quoteRoles) {
                 String quoteRoleTypeId = quoteRole.getString("roleTypeId");
@@ -802,26 +806,6 @@ public class ShoppingCartServices {
                 }
             }
         }
-
-        // set the order term
-        if (UtilValidate.isNotEmpty(quoteTerms)) {
-            // create order term from quote term
-            for (GenericValue quoteTerm : quoteTerms) {
-                BigDecimal termValue = BigDecimal.ZERO;
-                if (UtilValidate.isNotEmpty(quoteTerm.getString("termValue"))) {
-                    termValue = new BigDecimal(quoteTerm.getString("termValue"));
-                }
-                long termDays = 0;
-                if (UtilValidate.isNotEmpty(quoteTerm.getString("termDays"))) {
-                    termDays = Long.parseLong(quoteTerm.getString("termDays").trim());
-                }
-                String orderItemSeqId = quoteTerm.getString("quoteItemSeqId");
-                cart.addOrderTerm(quoteTerm.getString("termTypeId"), orderItemSeqId, termValue, termDays, quoteTerm.getString("textValue"),
-                        quoteTerm.getString("description"));
-            }
-        }
-
-        // set the attribute information
         if (UtilValidate.isNotEmpty(quoteAttributes)) {
             for (GenericValue quoteAttribute : quoteAttributes) {
                 cart.setOrderAttribute(quoteAttribute.getString("attrName"), quoteAttribute.getString("attrValue"));
@@ -872,6 +856,13 @@ public class ShoppingCartServices {
             Pattern pattern = Pattern.compile("\\P{Digit}");
             for (GenericValue quoteItem : quoteItems) {
                 // get the next item sequence id
+                String supplierPartyId = quoteItem.getString("configId");
+                if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))
+                        && UtilValidate.isNotEmpty(partyId)) {
+                    if (!partyId.equals(supplierPartyId)) {
+                        continue;
+                    }
+                }
                 String orderItemSeqId = quoteItem.getString("quoteItemSeqId");
                 Matcher pmatcher = pattern.matcher(orderItemSeqId);
                 orderItemSeqId = pmatcher.replaceAll("");
@@ -929,10 +920,10 @@ public class ShoppingCartServices {
                     // product item
                     String productId = quoteItem.getString("productId");
                     ProductConfigWrapper configWrapper = null;
-                    if (UtilValidate.isNotEmpty(quoteItem.getString("configId"))) {
-                        configWrapper = ProductConfigWorker.loadProductConfigWrapper(delegator, dispatcher, quoteItem.getString("configId"),
-                                productId, productStoreId, null, null, currency, locale, userLogin);
-                    }
+                    // if (UtilValidate.isNotEmpty(quoteItem.getString("configId"))) {
+                    //     configWrapper = ProductConfigWorker.loadProductConfigWrapper(delegator, dispatcher, quoteItem.getString("configId"),
+                    //             productId, productStoreId, null, null, currency, locale, userLogin);
+                    // }
                     try {
                         itemIndex = cart.addItemToEnd(productId, amount, quantity, quoteUnitPrice, reservStart, reservLength, reservPersons, null,
                                 null, null, null, null, configWrapper, null, dispatcher, !applyQuoteAdjustments,
@@ -943,7 +934,6 @@ public class ShoppingCartServices {
                         return ServiceUtil.returnError(e.getMessage());
                     }
                 }
-
                 // flag the item w/ the orderItemSeqId so we can reference it
                 ShoppingCartItem cartItem = cart.findCartItem(itemIndex);
                 cartItem.setOrderItemSeqId(orderItemSeqId);
@@ -951,14 +941,17 @@ public class ShoppingCartServices {
                 if (requirementId != null) {
                     cartItem.setRequirementId(requirementId);
                 }
+                if ("QUOTE_COMPARSION".equals(quote.getString("quoteTypeId"))
+                        && UtilValidate.isNotEmpty(partyId)) {
+                    String discount = quoteItem.getString("leadTimeDays");
+                    cartItem.setAttribute("DISCOUNT_PERCENT", discount);
+                }
                 cartItem.setItemComment(quoteItem.getString("comments"));
                 cartItem.setQuoteId(quoteItem.getString("quoteId"));
                 cartItem.setQuoteItemSeqId(quoteItem.getString("quoteItemSeqId"));
                 cartItem.setIsPromo(isPromo);
             }
-
         }
-
         // If applyQuoteAdjustments is set to false then standard cart adjustments are used.
         if (applyQuoteAdjustments) {
             // The cart adjustments, derived from quote adjustments, are added to the cart

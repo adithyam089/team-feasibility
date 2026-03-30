@@ -16,7 +16,16 @@ KIND, either express or implied.  See the License for the
 specific language governing permissions and limitations
 under the License.
 -->
-
+<style>
+  .top-title-container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .top-title-container h1{
+      font-size:25px !important;
+  }
+</style>
 <script type="application/javascript">
     function clearLine(facilityId, orderId, orderItemSeqId, productId, shipGroupSeqId, inventoryItemId, packageSeqId) {
         document.clearPackLineForm.facilityId.value = facilityId;
@@ -38,7 +47,10 @@ under the License.
         <#assign forceComplete = "true">
         <#assign showInput = "Y">
     </#if>
-
+<div class="top-title-container">
+    <h1></h1>
+    <a style="color:white;font-size:1.2rem;" href="EditFacility?facilityId=${facility.facilityId}"><button id="printBtn">Back</button></a> 
+  </div>
     <div class="screenlet">
         <div class="screenlet-title-bar">
             <ul>

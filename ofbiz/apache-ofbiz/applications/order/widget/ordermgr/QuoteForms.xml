@@ -292,7 +292,8 @@ under the License.
         <auto-fields-entity entity-name="QuoteItem" default-field-type="edit"/>
         <field name="quoteId"><hidden/></field>
         <field name="isPromo"><hidden/></field>
-        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}"><display/></field>
+        <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}"><hidden/></field>
+        <field name="custRequestId" title="${uiLabelMap.OrderOrderQuoteItemSeqId}"><hidden/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProductAndPrice"/></field>
         <field name="productFeatureId" title="${uiLabelMap.ProductFeatures}"><hidden/></field>
         <field name="deliverableTypeId" title="${uiLabelMap.OrderOrderQuoteDeliverableTypeId}"><hidden/>
@@ -322,7 +323,7 @@ under the License.
         </field>
         <field name="workEffortId" title="${uiLabelMap.OrderOrderQuoteWorkEffortId}"><hidden/></field>
         <field name="quantity" title="${uiLabelMap.CommonQuantity}" required-field="true"></field>
-        <field name="leadTimeDays" title="Lead Time Days" required-field="true"></field>
+        <field name="leadTimeDays" title="Lead Time Days" ></field>
         <field name="quoteUnitPrice" title="${uiLabelMap.OrderOrderQuoteUnitPrice}"><hidden/></field>
         <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}" required-field="true"></field>
         <field name="comments" title="${uiLabelMap.CommonComments}"><hidden/></field>
@@ -605,7 +606,7 @@ under the License.
         <alt-target use-when="quoteTerm==null" target="createQuoteTerm"/>
         <auto-fields-entity entity-name="QuoteTerm" default-field-type="edit"/>
         <field name="tabButtonItems"><hidden value="${tabButtonItem}"/></field>
-        <field name="quoteItemSeqId" tooltip="${uiLabelMap.OrderQuoteEmpty}">
+        <!-- <field name="quoteItemSeqId" tooltip="${uiLabelMap.OrderQuoteEmpty}">
             <drop-down allow-empty="true">
                 <entity-options description="${quoteItemSeqId}" entity-name="QuoteItem">
                     <entity-constraint name="quoteId" operator="equals" value="${quoteId}"/>
@@ -613,7 +614,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="quoteItemSeqId" use-when="quoteItemSeqId!=null"><display/></field>
+        <field name="quoteItemSeqId" use-when="quoteItemSeqId!=null"><display/></field> -->
         <field name="termTypeId" required-field="true">
             <drop-down current-description="">
                 <!-- <entity-options entity-name="TermType" key-field-name="termTypeId"/> -->
@@ -626,7 +627,10 @@ under the License.
             <display-entity entity-name="TermType" description="${description} [${termTypeId}]" key-field-name="termTypeId"/>
         </field>
         <field name="quoteId"><hidden/></field>
-        
+        <field name="termValue"><hidden/></field>
+        <field name="termDays"><hidden/></field>
+        <field name="textValue"><hidden/></field>
+        <field name="quoteItemSeqId"><hidden/></field>
         <field name="uomId">
             <!-- <drop-down current-description="">
                 <entity-options entity-name="Uom" key-field-name="uomId"/>

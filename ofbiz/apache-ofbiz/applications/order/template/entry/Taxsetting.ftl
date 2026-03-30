@@ -71,6 +71,7 @@
                 <th>Quantity</th>
                 <th>GST Type</th>
                 <th>GST %</th>
+                <th>Discount %</th>
             </tr>
             <#assign idx=0/>
             <#list cart.items() as item>
@@ -92,6 +93,13 @@
                                placeholder="e.g. 18"
                                min="0" max="100" step="0.01"/>
                     </td>
+                     <td>
+                        <input type="number"
+                               name="discountPercent_${idx}"
+                               value="${item.getAttribute('DISCOUNT_PERCENT')!''}"
+                               placeholder="e.g. 30"
+                               min="0" max="100" step="0.01"/>
+                    </td>
                 </tr>
                 <#assign idx=idx+1>
             </#list>
@@ -99,7 +107,7 @@
 
         <div class="tax-actions">
             <button type="submit" class="btn-primary">
-                Continue to Payment
+                Continue
             </button>
         </div>
     </div>

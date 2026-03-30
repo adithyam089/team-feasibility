@@ -58,6 +58,7 @@ under the License.
       <ul>
         <#if security.hasEntityPermission("FACILITY", "_CREATE", session) && (("ORDER_APPROVED" == orderHeader.statusId) || ("ORDER_SENT" == orderHeader.statusId))>
           <#-- Special shipment options -->
+          
           <#if "SALES_ORDER" == orderHeader.orderTypeId && backorderQuantity &lt; 1>
             <li>
             <form name="quickShipOrder" method="post" action="<@ofbizUrl>quickShipOrder</@ofbizUrl>">
@@ -351,6 +352,83 @@ under the License.
          </ul>
          <br class="clear"/>
       </div>
+      <div class="screenlet-body">
+      <#if security.hasEntityPermission("ORDERMGR", "_UPDATE", session) && orderHeader.statusId != "ORDER_COMPLETED" && orderHeader.statusId != "ORDER_CANCELLED" && orderHeader.statusId != "ORDER_REJECTED">
+            <form name="addShippingAdjustmentForm" method="post"
+      action="<@ofbizUrl>createOrderAdjustment</@ofbizUrl>">
+
+    <!-- Hidden Fields -->
+    <input type="hidden" name="orderId" value="${orderId!}"/>
+    <input type="hidden" name="isManual" value="Y"/>
+    <input type="hidden" name="comments" value="Shipping charges added manually by [${userLogin.userLoginId}]"/>
+
+    <table class="basic-table" cellspacing="0" cellpadding="5">
+        <tr>
+            <td colspan="3"><hr/></td>
+        </tr>
+
+        <!-- Adjustment Type (Auto Selected) -->
+        <tr>
+            <td class="label" width="30%">
+                <b>Adjustment Type</b>
+            </td>
+            <td colspan="2">
+                <select name="orderAdjustmentTypeId" id="orderAdjustmentTypeId">
+                        <option value="SHIPPING_CHARGES">Shipping Charges
+                        </option>
+                </select>
+            </td>
+        </tr>
+
+        <!-- Ship Group (Required for Shipping) -->
+        <tr>
+            <td class="label">
+                <b>Ship Group</b>
+            </td>
+            <td colspan="2">
+                <select name="shipGroupSeqId" id="shipGroupSeqId" required>
+                    <#list shipGroups as shipGroup>
+                        <option value="${shipGroup.shipGroupSeqId}"
+                            <#if shipGroups?size == 1>selected</#if>>
+                            ${uiLabelMap.OrderShipGroup} ${shipGroup.shipGroupSeqId}
+                        </option>
+                    </#list>
+                </select>
+            </td>
+        </tr>
+
+        <!-- Description -->
+        <tr>
+            <td class="label">
+                <b>Description</b>
+            </td>
+            <td colspan="2">
+                <input type="text" name="description"
+                       value="Shipping Charges"
+                       size="40" maxlength="100"/>
+            </td>
+        </tr>
+
+        <!-- Amount -->
+        <tr>
+            <td class="label">
+                <b>Amount</b>
+            </td>
+            <td>
+                <input type="text" name="amount"
+                       id="shippingAmount"
+                       size="10"
+                       value="0.00"/>
+            </td>
+            <td>
+                <input type="submit" class="smallSubmit"
+                       value="${uiLabelMap.CommonAdd}"/>
+            </td>
+        </tr>
+    </table>
+</form>
+        </#if>
+        </div>
       <div class="screenlet-body" id="ShipGroupScreenletBody_${shipGroup.shipGroupSeqId}">
           <form name="updateOrderItemShipGroup" method="post" action="<@ofbizUrl>updateShipGroupShipInfo</@ofbizUrl>">
         <input type="hidden" name="orderId" value="${orderId!}"/>

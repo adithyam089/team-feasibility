@@ -301,6 +301,30 @@ under the License.
                 <parameter param-name="orderId" from-field="orderHeader.orderId"/>
             </link>
         </menu-item>
+        <menu-item name="purchaseInvoice" title="Create Purchase Invoice">
+            <condition disabled-style="disabled">
+                <and>
+                    <if-empty field="invoices"/>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link  target="/accounting/control/createInvoiceFromOrder" url-mode="inter-app" >
+                <parameter param-name="orderId" from-field="parameters.orderId"/>
+            </link>
+        </menu-item>
+        <menu-item name="saleInvoice" title="Create Sale Invoice">
+            <condition disabled-style="disabled">
+                <and>
+                    <if-empty field="invoices"/>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="SALES_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link  target="/accounting/control/createInvoiceFromOrder" url-mode="inter-app" >
+                <parameter param-name="orderId" from-field="parameters.orderId"/>
+            </link>
+        </menu-item>
     </menu>
     <menu name="QuoteTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="ViewQuote" title="${uiLabelMap.CommonQuote}">
@@ -459,9 +483,9 @@ under the License.
             </link>
         </menu-item>
         <menu-item name="Amend" title="Amend">
-            <!-- <condition>
-                <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
-            </condition> -->
+            <condition>
+                <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+            </condition>
             <link target="ViewQuote">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="amend" value="edit"/>
@@ -477,6 +501,7 @@ under the License.
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>
+                    
                     <if-compare operator="equals" value="QUO_CREATED" field="quote.statusId"/>
                     
                     <if-has-permission permission="ORDERMGR" action="_ADMIN"/>
@@ -519,10 +544,27 @@ under the License.
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="quote"/></not>
+                    <if-compare operator="not-equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
                     <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
                 </and>
             </condition>
             <link target="loadCartFromQuote">
+                <parameter param-name="quoteId" from-field="quote.quoteId"/>
+                <parameter param-name="finalizeMode" value="customer"/>
+            </link>
+        </menu-item>
+        <menu-item name="createPurchase" title="Create Purchase Order">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="quote"/></not>
+                    <or>
+                        <if-compare operator="equals" value="QUO_APPROVED" field="quote.statusId"/>
+                        <if-compare operator="equals" value="QUO_ORDERED" field="quote.statusId"/>
+                    </or>
+                    <if-compare operator="equals" value="QUOTE_COMPARSION" field="quote.quoteTypeId"/>
+                </and>
+            </condition>
+            <link target="createSupplierForPurchaseOrder">
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
                 <parameter param-name="finalizeMode" value="customer"/>
             </link>
@@ -606,37 +648,7 @@ under the License.
 
     <menu name="RequestSubTabBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
         menu-container-style="button-bar button-style-2">
-        <menu-item name="createQuoteFromRequest" title="${uiLabelMap.OrderCreateQuoteFromRequest}">
-            <condition>
-                <and>
-                    <not><if-empty field="custRequest"/></not>
-                   <or>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PROPOSAL"/>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_SERVICES"/>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_CUSTOMER_ENQUIRY"/>
-                    </or>
-                </and>
-            </condition>
-            <link target="createQuoteFromCustRequest">
-                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
-            </link>
-        </menu-item>
-        <menu-item name="createQuoteComparsionFromRequest" title="Create Quote Camparsion from Request">
-            <condition>
-                <and>
-                    <not><if-empty field="custRequest"/></not>
-                   <or>
-                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
-                    </or>
-                </and>
-            </condition>
-            <link target="createQuoteComparsionFromCustRequest">
-                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
-                <parameter param-name="quoteTypeId" value="QUOTE_COMPARSION"/>
-            </link>
-        </menu-item>
-        <menu-item name="createPoFromRequest" title="${uiLabelMap.createPoFromRequest}">
+        <!-- <menu-item name="createPoFromRequest" title="${uiLabelMap.createPoFromRequest}">
             <condition>
                 <and>
                     <not><if-empty field="custRequest"/></not>
@@ -661,7 +673,7 @@ under the License.
                         shipBeforeDate= &amp;
                         cancelBackOrderDate_i18n=&amp; 
                         cancelBackOrderDate="/>
-             </menu-item>
+             </menu-item> -->
              <menu-item name="requestpdf" title="PDF">
                 <link target="requestPDF">
                     <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
@@ -672,25 +684,64 @@ under the License.
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
                 <parameter param-name="emailType" value="PRDS_QUO_CONFIRM"/>
             </link>
+        </menu-item>
+        <menu-item name="submitRequest" title="Submit Request">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="custRequest"/></not>
+                    <if-compare field="custRequest.statusId" operator="equals" value="CRQ_DRAFT"/>
+                </and>
+            </condition>
+            <link target="updaterequest">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                <parameter param-name="statusId" value="CRQ_SUBMITTED"/>
+            </link>
         </menu-item> 
-          <menu-item name="approveRequest" title="Approve Request">
+        <menu-item name="approveRequest" title="Approve Request">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="custRequest"/></not>
+                    <if-compare field="custRequest.statusId" operator="equals" value="CRQ_SUBMITTED"/>
+                    <if-has-permission permission="ORDERMGR" action="_ADMIN"/>
+                </and>
+            </condition>
+            <link target="updaterequest">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                <parameter param-name="statusId" value="CRQ_ACCEPTED"/>
+            </link>
+        </menu-item> 
+         <menu-item name="createQuoteComparsionFromRequest" title="Create Quote Camparsion from Request">
+            <condition>
+                <and>
+                    <not><if-empty field="custRequest"/></not>
+                    <if-compare field="custRequest.statusId" operator="equals" value="CRQ_ACCEPTED"/>
 
-    <condition disabled-style="disabled">
-        <and>
-            <not><if-empty field="custRequest"/></not>
-            <if-compare field="custRequest.statusId" operator="equals" value="CRQ_SUBMITTED"/>
-        </and>
-    </condition>
-
-    <link target="updaterequest">
-        <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
-        <parameter param-name="statusId" value="CRQ_ACCEPTED"/>
-    </link>
-
-</menu-item>              
+                    <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
+                </and>
+            </condition>
+            <link target="createQuoteComparsionFromCustRequest">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+                <parameter param-name="quoteTypeId" value="QUOTE_COMPARSION"/>
+            </link>
+        </menu-item> 
+        <menu-item name="createQuoteFromRequest" title="${uiLabelMap.OrderCreateQuoteFromRequest}">
+            <condition>
+                <and>
+                    <not><if-empty field="custRequest"/></not>
+                    <if-compare field="custRequest.stauts" operator="equals" value=""/>
+                   <or>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PROPOSAL"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_SERVICES"/>
+                        <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_CUSTOMER_ENQUIRY"/>
+                    </or>
+                </and>
+            </condition>
+            <link target="createQuoteFromCustRequest">
+                <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
+            </link>
+        </menu-item>            
     </menu>
-    
-
     <menu name="RequestScreenletMenu" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml"
         menu-container-style="button-bar button-style-2 no-clear">
         <menu-item name="newRequest" title="${uiLabelMap.OrderNewRequest}">
@@ -863,33 +914,75 @@ under the License.
 
     <menu name="orderTermBar" extends="CommonTabBarMenu" extends-resource="component://common/widget/CommonMenus.xml">
         <menu-item name="forging" title="Add Forging Term">
+             <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="forging"/>
             </link>
         </menu-item>
         <menu-item name="casting_1" title="Add Casting 1 Term">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="casting1"/>
             </link>
         </menu-item>
         <menu-item name="casting_2" title="Add Casting 1 Term">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="casting2"/>
             </link>
         </menu-item>
         <menu-item name="rawMaterial" title="Add Raw Material Term">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="rawMaterial"/>
             </link>
         </menu-item>
         <menu-item name="boItems" title="Add Bo Items Term">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
             <link target="ListOrderTerms" >
                 <parameter param-name="orderId" from-field="parameters.orderId"/>
                 <parameter param-name="termType" value="boItems"/>
+            </link>
+        </menu-item>
+        <menu-item name="saleOrderTerm" title="Add Sale Order Defalut Term">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="SALES_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link target="ListOrderTerms" >
+                <parameter param-name="orderId" from-field="parameters.orderId"/>
+                <parameter param-name="termType" value="saleOrder"/>
             </link>
         </menu-item>
     </menu>
