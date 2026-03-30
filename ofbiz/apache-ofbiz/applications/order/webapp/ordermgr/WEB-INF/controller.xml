@@ -2438,29 +2438,31 @@ under the License.
       <response name="success" type="view" value="printContractReview"/>
       <response name="error" type="view" value="createContractReviewForm"/>
     </request-map>
+<request-map uri="teamFeasibility">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="teamFeasibility"/>
+</request-map>
+<request-map uri="createTeamFeasibility">
+    <security https="true" auth="true"/>
+   <event type="groovy" path="component://order/groovyScripts/teamFeasibility.groovy" invoke="createTeamFeasibility"/>
+    <response name="success" type="view" value="teamFeasibility"/>
+    <response name="error" type="view" value="teamFeasibility"/>
+</request-map>
+<request-map uri="FindTeamFeasibility">
+    <security https="true" auth="true"/>
+    <response name="success" type="view" value="FindTeamFeasibility"/>
+</request-map>
+<request-map uri="ViewTeamFeasibility">
+    <security https="true" auth="true"/>
 
-    <request-map uri="teamFeasibility">
-        <security https="true" auth="true"/>
-        <response name="success" type="view" value="teamFeasibility"/>
-    </request-map>
-    <request-map uri="createTeamFeasibility">
-        <security https="true" auth="true"/>
-        <event type="service" invoke="createTeamFeasibility"/>
-        <response name="success" type="view" value="teamFeasibility"/>
-        <response name="error" type="view" value="teamFeasibility"/>
-    </request-map>
-    <request-map uri="FindTeamFeasibility">
-        <security https="true" auth="true"/>
-        <response name="success" type="view" value="FindTeamFeasibility"/>
-    </request-map>
-    <request-map uri="ViewTeamFeasibility">
-        <security https="true" auth="true"/>
-        <event type="service"
+    <event type="service"
            invoke="getTeamFeasibilityDetail"/>
-        <response name="success"
+
+    <response name="success"
               type="view"
               value="ViewTeamFeasibilityScreen"/>
-        <response name="error"
+
+    <response name="error"
               type="view"
               value="error"/>
 </request-map>
@@ -2471,26 +2473,54 @@ under the License.
     <response name="error" type="none"/>
 </request-map>
 
-    <request-map uri="updateTeamFeasibility">
-        <security https="true" auth="true"/>
-        <event type="service" invoke="updateTeamFeasibility"/>
-        <response name="success" type="none"/>
-        <response name="error" type="none"/>
-    </request-map>
-    <request-map uri="printTeamFeasibility">
-        <security https="true" auth="true"/>
-        <response name="success"
+<request-map uri="printTeamFeasibility">
+    <security https="true" auth="true"/>
+
+    <response name="success"
               type="view"
               value="printTeamFeasibility"/>
-    </request-map>
+</request-map>
+<request-map uri="sendTeamFeasibilityForApproval">
+    <security https="true" auth="true"/>
+
+    <event type="service" invoke="sendTeamFeasibilityForApproval"/>
+
+    <response name="success" type="none"/>
+    <response name="error" type="none"/>
+</request-map>
+<request-map uri="approveTeamFeasibility">
+    <security https="true" auth="true"/>            
+    <event type="service" invoke="approveTeamFeasibility"/>
+    <response name="success" type="none"/>
+    <response name="error" type="none"/>
+</request-map>
+<request-map uri="rejectTeamFeasibility">
+    <security https="true" auth="true"/>            
+    <event type="service" invoke="rejectTeamFeasibility"/>
+    <response name="success" type="none"/>
+    <response name="error" type="none"/>
+</request-map>
+<request-map uri="uploadFeasibilityAttachment">
+    <security https="true" auth="true"/>
+
+    <event type="groovy"
+           path="component://order/groovyScripts/teamFeasibility.groovy"
+           invoke="uploadFeasibilityAttachment"/>
+
+    <response name="success" type="none"/>
+    <response name="error" type="none"/>
+</request-map>
+<request-map uri="downloadFeasibilityAttachment">
+    <event type="groovy" path="component://order/groovyScripts/teamFeasibility.groovy" invoke="downloadFeasibilityAttachment"/>
+    <response name="none" type="none"/>
+    <response name="error" type="view" value="error"/>
+</request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->
-
     <view-map name="teamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#teamFeasibility"/>
     <view-map name="FindTeamFeasibility" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#FindTeamFeasibility"/>
     <view-map name="ViewTeamFeasibilityScreen" type="screen" page="component://order/widget/ordermgr/OrderHeaderScreens.xml#ViewTeamFeasibilityScreen"/>
-    
     <view-map name="printTeamFeasibility"
           type="screenfop"
           page="component://order/widget/ordermgr/OrderHeaderScreens.xml#printTeamFeasibility"

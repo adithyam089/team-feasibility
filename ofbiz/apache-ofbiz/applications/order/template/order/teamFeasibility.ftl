@@ -8,6 +8,7 @@
 
 .approval-card {
     flex: 1;
+    margin-top:3rem;
     min-width: 250px;
     background: #ffffff;
     padding: 20px;
@@ -498,7 +499,19 @@ TEAM FEASIBILITY COMMITMENT
 <td>Rev No</td>
 <td><input type="text" name="revNo"></td>
 </tr>
+<tr>
+<td>Feasibility Type</td>
+<td>
+<select name="feasibilityType" class="form-dropdown">
+<option value="">Select</option>
+<option value="REGULAR">Regular</option>
+<option value="NPD">NPD</option>
+</select>
+</td>
 
+<td></td>
+<td></td>
+</tr>
 </table>
 
 </div>
@@ -1007,50 +1020,6 @@ CFT MOM SIGN OFF
 </div>
 
 
-<!-- ================= REVISION ================= -->
-
-<div class="training-tab" onclick="toggleSection('revisionSection')">
-Revision Details
-</div>
-
-<div id="revisionSection" class="toggle-content">
-
-<table id="revisionTable" class="team-table" width="100%" border="1">
-
-<thead>
-<tr>
-<th>Rev No</th>
-<th>Rev Date</th>
-<th>Reason</th>
-</tr>
-</thead>
-
-<tbody id="revisionBody">
-
-<tr>
-
-<td align="center">
-#01
-<input type="hidden" name="revisionId" value="">
-</td>
-
-<td>
-<input type="date" name="revDate" style="width:100%">
-</td>
-
-<td>
-<textarea name="revReason" rows="2" style="width:100%"></textarea>
-</td>
-</tr>
-
-</tbody>
-
-</table>
-
-<br>
-</div>
-<br>
-
 <!-- ================= APPROVAL ================= -->
 
 
@@ -1061,7 +1030,7 @@ Revision Details
     <input type="text" id="preparedBy" name="preparedBy" placeholder="Enter name">
   </div>
 
-  <div class="approval-card">
+ <!-- <div class="approval-card">
     <h3>Reviewed By</h3>
     <input type="text" id="reviewedBy" name="reviewedBy" placeholder="Enter name">
   </div>
@@ -1069,7 +1038,7 @@ Revision Details
   <div class="approval-card">
     <h3>Approved By</h3>
     <input type="text" id="approvedBy" name="approvedBy" placeholder="Enter name">
-  </div>
+  </div>-->
 
 </div>
 
@@ -1314,40 +1283,6 @@ function updateCftSerial() {
     }
 }
 
-// ADD REVISION ROW
-function addRevisionRow(){
-
-    var tableBody = document.getElementById("revisionBody");
-
-    var rowCount = tableBody.rows.length + 1;
-
-    var revNo = "#0" + rowCount;
-
-    var row = tableBody.insertRow();
-
-    row.innerHTML =
-        '<td align="center">'+ revNo +
-        '<input type="hidden" name="revisionId" value=""></td>' +
-
-        '<td><input type="date" name="revDate" style="width:100%"></td>' +
-
-        '<td><textarea name="revReason" rows="2" style="width:100%"></textarea></td>' +
-
-        '<td align="center">' +
-        '<button type="button" onclick="removeRevisionRow(this)">Remove</button>' +
-        '</td>';
-}
-
-
-// REMOVE ROW
-function removeRevisionRow(btn){
-
-    var row = btn.parentNode.parentNode;
-
-    row.parentNode.removeChild(row);
-
-    updateRevisionSerial();
-}
 
 
 // UPDATE REVISION NUMBER

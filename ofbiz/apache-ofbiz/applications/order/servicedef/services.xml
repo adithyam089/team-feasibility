@@ -1808,6 +1808,7 @@ under the License.
     <attribute name="partNo" type="String" mode="IN"/>
     <attribute name="partName" type="String" mode="IN"/>
     <attribute name="revNo" type="String" mode="IN"/>
+    <attribute name="feasibilityType" type="String" mode="IN"/>
     <attribute name="conclusion" type="String" mode="IN"/>
     <attribute name="targetDate" type="String" mode="IN"/>
     <attribute name="responsibility" type="String" mode="IN"/>
@@ -1899,6 +1900,7 @@ under the License.
     <attribute name="trainingList" type="List" mode="OUT"/>
     <attribute name="cftList" type="List" mode="OUT"/>
     <attribute name="revisionList" type="List" mode="OUT"/>
+      <attribute name="approvalList" type="List" mode="OUT"/>
 
 </service>
 
@@ -1920,6 +1922,7 @@ under the License.
     <attribute name="partNo" type="String" mode="IN" optional="true"/>
     <attribute name="partName" type="String" mode="IN" optional="true"/>
     <attribute name="revNo" type="String" mode="IN" optional="true"/>
+    <attribute name="feasibilityType" type="String" mode="IN" optional="true"/>
     <attribute name="conclusion" type="String" mode="IN" optional="true"/>
     <attribute name="targetDate" type="String" mode="IN" optional="true"/>
     <attribute name="responsibility" type="String" mode="IN" optional="true"/>
@@ -1990,6 +1993,47 @@ under the License.
     <attribute name="revNo" type="List" mode="IN" optional="true"/>
     <attribute name="revDate" type="List" mode="IN" optional="true"/>
     <attribute name="revReason" type="List" mode="IN" optional="true"/>
+
+</service>
+
+<service name="sendTeamFeasibilityForApproval"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="sendTeamFeasibilityForApproval"
+         auth="true"
+         require-new-transaction="true">
+
+    <!-- INPUT -->
+    <attribute name="feasibilityId" type="String" mode="IN" optional="false"/>
+    <attribute name="sendToUserLoginId" type="String" mode="IN" optional="false"/>
+
+    <!-- CONTEXT -->
+    <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN" optional="false"/>
+
+    <!-- OUTPUT -->
+    <attribute name="message" type="String" mode="OUT"/>
+
+</service>
+
+<service name="approveTeamFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="approveTeamFeasibility"
+         auth="true">
+
+    <attribute name="feasibilityId" type="String" mode="IN"/>
+    <attribute name="remarks" type="String" mode="IN"/>
+    <attribute name="nextUserLoginId" type="String" mode="IN" optional="true"/>
+
+</service>
+<service name="rejectTeamFeasibility"
+         engine="groovy"
+         location="component://order/groovyScripts/teamFeasibility.groovy"
+         invoke="rejectTeamFeasibility"
+         auth="true">
+
+    <attribute name="feasibilityId" type="String" mode="IN"/>
+    <attribute name="remarks" type="String" mode="IN"/>
 
 </service>
 
