@@ -312,7 +312,7 @@ td .cell-editable:focus {
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
           <#if role?has_content>
           <#list role as data>
-              <div><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
+              <div class="form-group"><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
           </#list>
         </#if>       
         </div>
