@@ -24,7 +24,7 @@ def createNumberSeries() {
 
     delegator.create("NumberSeries", [
         genId         : genId,
-        series        : context.series,   // ✅ STRING
+        series        : context.series,
         seriesType    : context.seriesType,
         seriesComment : context.seriesComment
     ])

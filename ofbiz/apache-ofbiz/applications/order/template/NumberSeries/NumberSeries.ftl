@@ -119,7 +119,7 @@
                     <td>${s.genId}</td>
 
                     <td>
-                        <span class="badge">
+                        <span class="badge-test">
                             ${SERIES_TYPE_LABELS[s.seriesType]!s.seriesType}
                         </span>
                     </td>
@@ -166,12 +166,6 @@
         --text:#243044;
         --muted:#7c8ca5;
         --radius:14px;
-    }
-
-    body {
-        font-family: Inter, Segoe UI, Roboto, Arial;
-        background: linear-gradient(180deg,#f7f9fe,#eef2f9);
-        color: var(--text);
     }
 
     h2 { font-size:26px; font-weight:700; }
@@ -251,7 +245,7 @@
         font-size:14px;
     }
 
-    .badge {
+    .badge-test {
         background: linear-gradient(135deg,#eef3ff,#dbe6ff);
         color:var(--primary-dark);
         padding:6px 12px;
