@@ -5,11 +5,15 @@ import org.apache.ofbiz.entity.GenericValue
 import org.apache.ofbiz.base.util.Debug
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilDateTime
+import javax.servlet.http.Part
+import org.apache.commons.fileupload.servlet.ServletFileUpload
+import org.apache.commons.fileupload.disk.DiskFileItemFactory
+import org.apache.commons.fileupload.servlet.ServletRequestContext
+import org.apache.ofbiz.base.util.UtilMisc
 
 def createTeamFeasibility() {
 
-    def delegator = dctx.delegator
-    def params = context.parameters
+  def params = parameters
 
     try {
 
@@ -41,6 +45,7 @@ def createTeamFeasibility() {
                 partNo        : params.partNo,
                 partName      : params.partName,
                 revNo         : params.revNo,
+                feasibilityType : params.feasibilityType,
                 conclusion    : params.conclusion,
                 targetDate    : targetDate,
                 responsibility: params.responsibility,
@@ -302,18 +307,15 @@ def getTeamFeasibilityDetail() {
         List dataList = []
 
         // ===============================
-        // MAIN QUESTIONS
+        // MAIN QUESTIONS + SUB QUESTIONS
         // ===============================
         for (int i = 1; i <= 10; i++) {
 
             def record = dataMap[i]
 
             if (record) {
-
                 dataList.add(record)
-
             } else {
-
                 dataList.add([
                         questionNo: i,
                         answer: "N",
@@ -329,11 +331,8 @@ def getTeamFeasibilityDetail() {
                     def r = dataMap[code]
 
                     if (r) {
-
                         dataList.add(r)
-
                     } else {
-
                         dataList.add([
                                 questionNo: 6,
                                 subQuestionCode: code,
@@ -352,11 +351,8 @@ def getTeamFeasibilityDetail() {
                     def r = dataMap[code]
 
                     if (r) {
-
                         dataList.add(r)
-
                     } else {
-
                         dataList.add([
                                 questionNo: 9,
                                 subQuestionCode: code,
@@ -375,11 +371,8 @@ def getTeamFeasibilityDetail() {
                     def r = dataMap[code]
 
                     if (r) {
-
                         dataList.add(r)
-
                     } else {
-
                         dataList.add([
                                 questionNo: 10,
                                 subQuestionCode: code,
@@ -394,15 +387,73 @@ def getTeamFeasibilityDetail() {
         }
 
         // ===============================
+        // FETCH USERS (FOR DROPDOWN)
+        // ===============================
+        List userList = []
+
+        List<GenericValue> userLogins = delegator.findList(
+                "UserLogin",
+                null,
+                null,
+                ["userLoginId"],
+                null,
+                false
+        ) ?: []
+
+        userLogins.each { ul ->
+
+            if (!ul.partyId) return
+
+            GenericValue party = delegator.findOne(
+                    "Party",
+                    [partyId: ul.partyId],
+                    false
+            )
+
+            userList.add([
+                    userLoginId: ul.userLoginId,
+                    partyId: ul.partyId,
+                    partyName: party?.description ?: ul.partyId
+            ])
+        }
+
+        Debug.logInfo("User list count : ${userList.size()}", module)
+// ===============================
+// FETCH APPROVAL FLOW (🔥 FIXED)
+// ===============================
+List<GenericValue> approvalList = delegator.findByAnd(
+        "TeamFeasibilityApproval",
+        [feasibilityId: feasibilityId],
+        ["stepSeq"],   // ascending
+        false
+) ?: []
+
+Debug.logInfo("Approval steps found : ${approvalList.size()}", module)
+
+// 🔥 PRINT EACH STEP
+approvalList.each { flow ->
+
+    Debug.logInfo(
+        "STEP -> Seq: ${flow.stepSeq} | " +
+        "From: ${flow.fromUserLoginId} | " +
+        "To: ${flow.toUserLoginId} | " +
+        "Status: ${flow.statusId}",
+        module
+    )
+}
+        // ===============================
         // RETURN RESULT
         // ===============================
         Map result = ServiceUtil.returnSuccess()
 
-        result.put("header", header)
+      result.put("header", header) 
         result.put("dataList", dataList)
         result.put("trainingList", trainingList)
         result.put("cftList", cftList)
         result.put("revisionList", revisionList)
+result.put("approvalList", approvalList)
+        // 🔥 IMPORTANT
+        result.put("userList", userList)
 
         Debug.logInfo("Team Feasibility Data Loaded Successfully", module)
 
@@ -438,47 +489,47 @@ def updateTeamFeasibility() {
                 params.feasibilityId[0] :
                 params.feasibilityId
 
+/* ===============================
+   UPDATE HEADER
+=============================== */
 
-        /* ===============================
-           UPDATE HEADER
-        =============================== */
+def header = delegator.findOne(
+        "TeamFeasibilityHeader",
+        [feasibilityId: feasibilityId],
+        false
+)
 
-        def header = delegator.findOne(
-                "TeamFeasibilityHeader",
-                [feasibilityId: feasibilityId],
-                false
-        )
+if (header) {
 
-        if (header) {
+    Integer currentRev = 0
 
-            /* ===== REVISION AUTO INCREMENT ===== */
+    if (header.revNo) {
+        currentRev = header.revNo as Integer
+    }
 
-            Integer currentRev = 0
+    currentRev = currentRev + 1
+    header.revNo = currentRev.toString()
 
-            if (header.revNo) {
-                currentRev = header.revNo as Integer
-            }
+    /* ===== SAFE HEADER UPDATE ===== */
 
-            currentRev = currentRev + 1
-            header.revNo = currentRev.toString()
+    header.documentNo = params.documentNo
+    header.date = params.date ? Date.valueOf(params.date) : null
+    header.customer = params.customer
+    header.partNo = params.partNo
+    header.partName = params.partName
 
-            /* ===== UPDATE HEADER FIELDS ===== */
+    // ✅ IMPORTANT FIX
+    header.feasibilityType = params.feasibilityType ?: ""
 
-            header.documentNo = params.documentNo
-            header.date = params.date
-            header.customer = params.customer
-            header.partNo = params.partNo
-            header.partName = params.partName
-            header.conclusion = params.conclusion
-            header.targetDate = params.targetDate
-            header.responsibility = params.responsibility
-            header.preparedBy = params.preparedBy
-            header.reviewedBy = params.reviewedBy
-            header.approvedBy = params.approvedBy
+    header.conclusion = params.conclusion
+    header.targetDate = params.targetDate ? Date.valueOf(params.targetDate) : null
+    header.responsibility = params.responsibility
+    header.preparedBy = params.preparedBy
+    header.reviewedBy = params.reviewedBy
+    header.approvedBy = params.approvedBy
 
-            header.store()
-        }
-
+    header.store()
+}
 
         /* ===============================
            UPDATE QUESTIONS
@@ -725,5 +776,574 @@ Debug.logInfo("===== REVISION SAVE END =====", module)
         Debug.logError(e, "Team Feasibility Update Error", module)
 
         return ServiceUtil.returnError(e.getMessage())
+    }
+}
+
+def sendTeamFeasibilityForApproval() {
+
+    def delegator = dctx.delegator
+    def dispatcher = dctx.dispatcher
+    def userLogin = context.userLogin
+
+    String module = "TEAM_FEASIBILITY"
+
+    try {
+
+        Debug.logInfo("=== SEND FOR APPROVAL START ===", module)
+
+        String feasibilityId = parameters.feasibilityId
+        String sendTo = parameters.sendToUserLoginId
+
+        Debug.logInfo("FeasibilityId: ${feasibilityId}", module)
+        Debug.logInfo("Send To: ${sendTo}", module)
+
+        // ===============================
+        // VALIDATION
+        // ===============================
+        if (!feasibilityId) {
+            return ServiceUtil.returnError("Feasibility ID is missing")
+        }
+
+        if (!sendTo) {
+            return ServiceUtil.returnError("Please select a user")
+        }
+
+        if (sendTo == userLogin.userLoginId) {
+            return ServiceUtil.returnError("You cannot send document to yourself")
+        }
+
+        // ===============================
+        // FETCH HEADER
+        // ===============================
+        def header = delegator.findOne(
+                "TeamFeasibilityHeader",
+                [feasibilityId: feasibilityId],
+                false
+        )
+
+        if (!header) {
+            return ServiceUtil.returnError("Document not found")
+        }
+
+        // ===============================
+        // GET LAST FLOW
+        // ===============================
+        def lastFlow = from("TeamFeasibilityApproval")
+                .where("feasibilityId", feasibilityId)
+                .orderBy("-stepSeq")
+                .queryFirst()
+
+        // ===============================
+        // BUSINESS RULES (FINAL ✅)
+        // ===============================
+
+        // FIRST TIME SEND → allowed
+        if (!lastFlow) {
+            Debug.logInfo("First time send", module)
+        }
+
+       // ✅ Block only if pending with another user
+if (lastFlow && lastFlow.statusId == "PENDING"
+        && lastFlow.toUserLoginId != userLogin.userLoginId) {
+
+    return ServiceUtil.returnError("Document is pending with another user")
+}
+
+      // ✅ Allow resend after rejection (if current user holds it)
+if (lastFlow && lastFlow.statusId == "REJECTED") {
+
+    if (lastFlow.toUserLoginId != userLogin.userLoginId) {
+        return ServiceUtil.returnError("Only assigned user can resend rejected document")
+    }
+
+    Debug.logInfo("Resending after rejection allowed", module)
+}
+
+       // ✅ Allow send if APPROVED or REJECTED
+if (lastFlow 
+        && lastFlow.statusId != "APPROVED" 
+        && lastFlow.statusId != "REJECTED"
+         && lastFlow.statusId != "PENDING") {
+
+    return ServiceUtil.returnError("Document is not ready for sending")
+}
+        // ❌ Only current holder can send next
+        if (lastFlow && lastFlow.toUserLoginId != userLogin.userLoginId) {
+            return ServiceUtil.returnError("Only current assigned user can send this document")
+        }
+
+        // ===============================
+        // CLOSE PREVIOUS STEP
+        // ===============================
+        if (lastFlow && lastFlow.statusId == "APPROVED") {
+            lastFlow.set("statusId", "COMPLETED")
+            lastFlow.store()
+            Debug.logInfo("Previous step marked COMPLETED", module)
+        }
+
+        // ===============================
+        // CALCULATE NEXT STEP
+        // ===============================
+        Long nextSeq = lastFlow ? (lastFlow.stepSeq as Long) + 1 : 1
+
+        Debug.logInfo("Next Step Sequence: ${nextSeq}", module)
+
+        // ===============================
+// CREATE APPROVAL FLOW RECORD
+// ===============================
+def approval = delegator.makeValue("TeamFeasibilityApproval")
+
+// ✅ Generate PK manually
+String approvalId = delegator.getNextSeqId("TeamFeasibilityApproval")
+approval.set("approvalId", approvalId)
+
+approval.set("feasibilityId", feasibilityId)
+approval.set("stepSeq", nextSeq)
+approval.set("fromUserLoginId", userLogin.userLoginId)
+approval.set("toUserLoginId", sendTo)
+approval.set("statusId", "PENDING")
+
+approval.create()
+
+Debug.logInfo("Approval flow record created", module)
+
+        // ===============================
+        // UPDATE HEADER
+        // ===============================
+        header.set("statusId", "TF_PENDING_APPROVAL")
+        header.set("sentToUserLoginId", sendTo)
+        header.set("sentByUserLoginId", userLogin.userLoginId)
+        header.set("sentDate", UtilDateTime.nowTimestamp())
+
+        header.store()
+
+        Debug.logInfo("Header updated successfully", module)
+
+        // ===============================
+        // NOTIFICATION (OPTIONAL)
+        // ===============================
+        try {
+
+            dispatcher.runAsync("createNotification", [
+                    userLogin: userLogin,
+                    userLoginId: sendTo,
+                    notificationTypeId: "INFO",
+                    subject: "Team Feasibility Approval Required",
+                    content: "Document ${feasibilityId} is waiting for your approval."
+            ])
+
+            Debug.logInfo("Notification sent to ${sendTo}", module)
+
+        } catch (Exception ne) {
+            Debug.logWarning("Notification failed: ${ne.getMessage()}", module)
+        }
+
+        // ===============================
+        // SUCCESS
+        // ===============================
+        Map result = ServiceUtil.returnSuccess()
+        result.put("message", "Document sent successfully")
+
+        Debug.logInfo("=== SEND FOR APPROVAL END ===", module)
+
+        return result
+
+    } catch (Exception e) {
+
+        Debug.logError(e, "Error sending for approval", module)
+
+        return ServiceUtil.returnError("Error sending document for approval")
+    }
+}
+def approveTeamFeasibility() {
+
+    def delegator = dctx.delegator
+    def dispatcher = dctx.dispatcher
+    def userLogin = context.userLogin
+
+    String module = "TEAM_FEASIBILITY"
+
+    try {
+
+        Debug.logInfo("=== APPROVE START ===", module)
+
+        String feasibilityId = parameters.feasibilityId
+        String remarks = parameters.remarks
+
+        if (!feasibilityId) {
+            return ServiceUtil.returnError("Feasibility ID missing")
+        }
+
+        // ===============================
+        // GET LAST FLOW
+        // ===============================
+        def lastFlow = from("TeamFeasibilityApproval")
+                .where("feasibilityId", feasibilityId)
+                .orderBy("-stepSeq")
+                .queryFirst()
+
+        if (!lastFlow) {
+            return ServiceUtil.returnError("No approval flow found")
+        }
+
+        // ===============================
+        // VALIDATIONS
+        // ===============================
+        if (lastFlow.statusId != "PENDING") {
+            return ServiceUtil.returnError("This document is not pending approval")
+        }
+
+        if (lastFlow.toUserLoginId != userLogin.userLoginId) {
+            return ServiceUtil.returnError("You are not authorized to approve")
+        }
+
+        // ===============================
+        // UPDATE APPROVAL RECORD
+        // ===============================
+        lastFlow.set("statusId", "APPROVED")
+        lastFlow.set("remarks", remarks) // ✅ store remarks
+        lastFlow.set("actionDate", UtilDateTime.nowTimestamp())
+
+        lastFlow.store()
+
+        Debug.logInfo("Approval updated", module)
+
+        // ===============================
+        // UPDATE HEADER
+        // ===============================
+        def header = delegator.findOne(
+                "TeamFeasibilityHeader",
+                [feasibilityId: feasibilityId],
+                false
+        )
+
+        header.set("statusId", "TF_APPROVED")
+        header.store()
+
+        Debug.logInfo("Header marked APPROVED", module)
+
+        // ===============================
+        // NOTIFICATION (optional)
+        // ===============================
+        try {
+            dispatcher.runAsync("createNotification", [
+                    userLogin: userLogin,
+                    userLoginId: lastFlow.fromUserLoginId,
+                    notificationTypeId: "INFO",
+                    subject: "Feasibility Approved",
+                    content: "Document ${feasibilityId} has been approved."
+            ])
+        } catch (Exception e) {
+            Debug.logWarning("Notification failed", module)
+        }
+
+        return ServiceUtil.returnSuccess("Document approved successfully")
+
+    } catch (Exception e) {
+        Debug.logError(e, "Error in approval", module)
+        return ServiceUtil.returnError("Error approving document")
+    }
+}
+
+def rejectTeamFeasibility() {
+
+    def delegator = dctx.delegator
+    def dispatcher = dctx.dispatcher
+    def userLogin = context.userLogin
+
+    String module = "TEAM_FEASIBILITY"
+
+    try {
+
+        Debug.logInfo("=== REJECT START ===", module)
+
+        String feasibilityId = parameters.feasibilityId
+        String remarks = parameters.remarks
+
+        if (!feasibilityId) {
+            return ServiceUtil.returnError("Feasibility ID missing")
+        }
+
+        if (!remarks) {
+            return ServiceUtil.returnError("Remarks required for rejection")
+        }
+
+        // ===============================
+        // LOG EXISTING FLOW
+        // ===============================
+        List<GenericValue> allSteps = from("TeamFeasibilityApproval")
+                .where("feasibilityId", feasibilityId)
+                .orderBy("stepSeq")
+                .queryList()
+
+        Debug.logInfo("----- EXISTING FLOW -----", module)
+
+        allSteps.each { step ->
+            Debug.logInfo(
+                "STEP -> Seq: ${step.stepSeq} | From: ${step.fromUserLoginId} | To: ${step.toUserLoginId} | Status: ${step.statusId}",
+                module
+            )
+        }
+
+        Debug.logInfo("------------------------", module)
+
+        // ===============================
+        // GET CURRENT STEP
+        // ===============================
+        def lastFlow = allSteps ? allSteps.last() : null
+
+        if (!lastFlow) {
+            return ServiceUtil.returnError("No approval flow found")
+        }
+
+        Debug.logInfo(
+            "Current Step -> Seq: ${lastFlow.stepSeq}, To: ${lastFlow.toUserLoginId}, Status: ${lastFlow.statusId}",
+            module
+        )
+
+        // ===============================
+        // VALIDATION
+        // ===============================
+        if (lastFlow.statusId != "PENDING") {
+            return ServiceUtil.returnError("Only pending step can be rejected")
+        }
+
+        if (lastFlow.toUserLoginId != userLogin.userLoginId) {
+            return ServiceUtil.returnError("You are not authorized to reject")
+        }
+
+        // ===============================
+        // MARK CURRENT AS REJECTED
+        // ===============================
+        lastFlow.set("statusId", "REJECTED")
+        lastFlow.set("remarks", remarks)
+        lastFlow.set("actionDate", UtilDateTime.nowTimestamp())
+        lastFlow.store()
+
+        Debug.logInfo(
+            "REJECT ACTION -> Step ${lastFlow.stepSeq} rejected by ${userLogin.userLoginId} with remarks: ${remarks}",
+            module
+        )
+
+        // ===============================
+        // SEND BACK TO PREVIOUS USER
+        // ===============================
+        String sendBackTo = lastFlow.fromUserLoginId
+        Long nextSeq = (lastFlow.stepSeq as Long) + 1
+
+        Debug.logInfo(
+            "RETURN FLOW -> From ${userLogin.userLoginId} back to ${sendBackTo}",
+            module
+        )
+
+        // ===============================
+        // CREATE NEW STEP
+        // ===============================
+        String approvalId = delegator.getNextSeqId("TeamFeasibilityApproval")
+
+        def newFlow = delegator.makeValue("TeamFeasibilityApproval")
+
+        newFlow.set("approvalId", approvalId)
+        newFlow.set("feasibilityId", feasibilityId)
+        newFlow.set("stepSeq", nextSeq)
+        newFlow.set("fromUserLoginId", userLogin.userLoginId)
+        newFlow.set("toUserLoginId", sendBackTo)
+        newFlow.set("statusId", "PENDING")
+        newFlow.set("remarks", "Returned: " + remarks)
+        newFlow.set("actionDate", UtilDateTime.nowTimestamp())
+
+        newFlow.create()
+
+        Debug.logInfo(
+            "NEW STEP CREATED -> Seq: ${nextSeq} | From: ${userLogin.userLoginId} | To: ${sendBackTo} | Status: PENDING",
+            module
+        )
+
+        // ===============================
+        // UPDATE HEADER
+        // ===============================
+        def header = delegator.findOne(
+                "TeamFeasibilityHeader",
+                [feasibilityId: feasibilityId],
+                false
+        )
+
+        header.set("statusId", "TF_REJECTED")
+        header.set("sentToUserLoginId", sendBackTo)
+        header.set("sentByUserLoginId", userLogin.userLoginId)
+        header.set("sentDate", UtilDateTime.nowTimestamp())
+        header.store()
+
+        Debug.logInfo("Header updated after rejection", module)
+
+        // ===============================
+        // LOG FINAL FLOW
+        // ===============================
+        List<GenericValue> finalSteps = from("TeamFeasibilityApproval")
+                .where("feasibilityId", feasibilityId)
+                .orderBy("stepSeq")
+                .queryList()
+
+        Debug.logInfo("===== FINAL FLOW AFTER REJECT =====", module)
+
+        finalSteps.each { step ->
+            Debug.logInfo(
+                "STEP -> Seq: ${step.stepSeq} | From: ${step.fromUserLoginId} | To: ${step.toUserLoginId} | Status: ${step.statusId}",
+                module
+            )
+        }
+
+        Debug.logInfo("==================================", module)
+
+        // ===============================
+        // NOTIFICATION (OPTIONAL)
+        // ===============================
+        try {
+            dispatcher.runAsync("createNotification", [
+                    userLogin: userLogin,
+                    userLoginId: sendBackTo,
+                    notificationTypeId: "INFO",
+                    subject: "Feasibility Rejected",
+                    content: "Document ${feasibilityId} was rejected and sent back with remarks."
+            ])
+        } catch (Exception ne) {
+            Debug.logWarning("Notification failed: ${ne.getMessage()}", module)
+        }
+
+        Debug.logInfo("=== REJECT END ===", module)
+
+        return ServiceUtil.returnSuccess("Document rejected and sent back successfully")
+
+    } catch (Exception e) {
+
+        Debug.logError(e, "Error rejecting document", module)
+
+        return ServiceUtil.returnError("Error rejecting document")
+    }
+}
+
+def uploadFeasibilityAttachment() {
+
+    println "========= BACKEND HIT ========="
+
+    try {
+
+        def delegator = request.getAttribute("delegator")
+
+        // ✅ Get multipart data from OFBiz
+        def multiPartMap = request.getAttribute("multiPartMap")
+
+        if (!multiPartMap) {
+            request.setAttribute("_ERROR_MESSAGE_", "Multipart data not found")
+            return "error"
+        }
+
+        // ✅ Get form field
+        String feasibilityId = multiPartMap.get("feasibilityId")
+
+        // ✅ Get file as ByteBuffer
+        def fileBuffer = multiPartMap.get("attachmentFile")
+
+        println "FINAL feasibilityId => ${feasibilityId}"
+        println "FILE BUFFER => ${fileBuffer}"
+
+        if (!feasibilityId) {
+            request.setAttribute("_ERROR_MESSAGE_", "Missing feasibilityId")
+            return "error"
+        }
+
+        if (!fileBuffer) {
+            request.setAttribute("_ERROR_MESSAGE_", "No file selected")
+            return "error"
+        }
+
+        // ✅ Convert ByteBuffer → byte[]
+        byte[] fileBytes = new byte[fileBuffer.remaining()]
+        fileBuffer.get(fileBytes)
+
+        // ✅ Get file metadata
+        String fileName = multiPartMap.get("_attachmentFile_fileName")
+        String contentType = multiPartMap.get("_attachmentFile_contentType")
+
+        println "FileName => ${fileName}"
+        println "ContentType => ${contentType}"
+
+        // 🔍 Fetch DB record
+        def header = delegator.findOne(
+                "TeamFeasibilityHeader",
+                UtilMisc.toMap("feasibilityId", feasibilityId),
+                false
+        )
+
+        if (!header) {
+            request.setAttribute("_ERROR_MESSAGE_", "Record not found")
+            return "error"
+        }
+
+        // ✅ Save into DB
+        header.set("attachmentFileName", fileName)
+        header.set("attachmentContentType", contentType)
+        header.set("attachmentData", fileBytes)
+
+        header.store()
+
+        println "✅ FILE SAVED SUCCESSFULLY"
+
+        return "success"
+
+    } catch (Exception e) {
+        e.printStackTrace()
+        request.setAttribute("_ERROR_MESSAGE_", e.getMessage())
+        return "error"
+    }
+}
+def downloadFeasibilityAttachment() {
+
+    try {
+
+        def delegator = request.getAttribute("delegator")
+        def response = response
+
+        String feasibilityId = request.getParameter("feasibilityId")
+
+        if (!feasibilityId) {
+            response.getWriter().write("Missing feasibilityId")
+            return "none"
+        }
+
+        def header = delegator.findOne(
+                "TeamFeasibilityHeader",
+                UtilMisc.toMap("feasibilityId", feasibilityId),
+                false
+        )
+
+        if (!header || !header.get("attachmentData")) {
+            response.setContentType("text/plain")
+            response.getWriter().write("No attachment found for this record")
+            return "none"
+        }
+
+        byte[] fileBytes = header.getBytes("attachmentData")
+        String fileName = header.getString("attachmentFileName")
+        String contentType = header.getString("attachmentContentType")
+
+        response.setContentType(contentType ?: "application/octet-stream")
+        response.setHeader("Content-Disposition", "attachment; filename=\"${fileName}\"")
+        response.setContentLength(fileBytes.length)
+
+        def out = response.getOutputStream()
+        out.write(fileBytes)
+        out.flush()
+        out.close()
+
+        return "none"
+
+    } catch (Exception e) {
+        e.printStackTrace()
+
+        response.setContentType("text/plain")
+        response.getWriter().write("Error while downloading file")
+
+        return "none"
     }
 }

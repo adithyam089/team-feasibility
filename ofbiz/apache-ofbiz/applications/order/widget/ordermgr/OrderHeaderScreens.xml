@@ -138,8 +138,7 @@ under the License.
         </section>
     </screen>
 
-    
-    <screen name="teamFeasibility">
+   <screen name="teamFeasibility">
     <section>
         <actions>
             
@@ -175,9 +174,9 @@ under the License.
 
                         <!-- SEARCH -->
                         <decorator-section name="search-options">
-<container style="button-bar">
-        <link target="teamFeasibility" text="Create Feasibility" style="buttontext"/>
-    </container>
+                        <container style="button-bar">
+                                <link target="teamFeasibility" text="Create Team Feasibility" style="buttontext"/>
+                        </container>
 
                             <include-form name="FindTeamFeasibilityForm"
                                location="component://order/widget/ordermgr/OrderForms.xml"/>
@@ -224,9 +223,16 @@ under the License.
 
             <set field="dataList"
                  from-field="resultMap.dataList"/>
-                   <set field="trainingList" from-field="resultMap.trainingList"/>
-    <set field="cftList" from-field="resultMap.cftList"/>
-    <set field="revisionList" from-field="resultMap.revisionList"/>
+            <set field="trainingList" from-field="resultMap.trainingList"/>
+            <set field="cftList" from-field="resultMap.cftList"/>
+            <set field="revisionList" from-field="resultMap.revisionList"/>
+            <set field="approvalList"
+     from-field="resultMap.approvalList"/>
+            <entity-and entity-name="UserLogin" list="userList">
+    <field-map field-name="enabled" value="Y"/>
+</entity-and>
+
+<entity-and entity-name="PartyNameView" list="partyList"/>
 
         </actions>
 
@@ -249,7 +255,6 @@ under the License.
         </widgets>
     </section>
 </screen>
-
 
 
 <screen name="PreTeamFeasibility">

@@ -3628,8 +3628,7 @@ under the License.
 
   </entity>
 
-  
-  <entity entity-name="TeamFeasibilityHeader"
+ <entity entity-name="TeamFeasibilityHeader"
         package-name="org.apache.ofbiz.order.order"
         title="Team Feasibility Header">
 
@@ -3640,6 +3639,7 @@ under the License.
     <field name="partNo" type="id"/>
     <field name="partName" type="name"/>
     <field name="revNo" type="description"/>
+     <field name="feasibilityType" type="name"/>
     <field name="conclusion" type="description"/>
     <field name="targetDate" type="date"/>
     <field name="responsibility" type="name"/>
@@ -3648,7 +3648,13 @@ under the License.
     <field name="preparedBy" type="name"/>
     <field name="reviewedBy" type="name"/>
     <field name="approvedBy" type="name"/>
-
+<field name="statusId" type="id"/>
+<field name="sentToUserLoginId" type="id"/>
+<field name="sentByUserLoginId" type="id"/>
+<field name="sentDate" type="date-time"/>
+<field name="attachmentFileName" type="name"/>
+<field name="attachmentData" type="byte-array"/>
+<field name="attachmentContentType" type="name"/>
     <prim-key field="feasibilityId"/>
 
 </entity>
@@ -3729,6 +3735,54 @@ under the License.
 
     <relation type="one" rel-entity-name="TeamFeasibilityHeader" fk-name="TF_REV_HDR">
         <key-map field-name="feasibilityId" rel-field-name="feasibilityId"/>
+    </relation>
+
+</entity>
+<entity entity-name="TeamFeasibilityApproval"
+        package-name="org.apache.ofbiz.order.order"
+        title="Team Feasibility Approval Flow">
+
+    <!-- PRIMARY KEY -->
+    <field name="approvalId" type="id"/>
+
+    <!-- DOCUMENT -->
+    <field name="feasibilityId" type="id"/>
+
+    <!-- STEP -->
+    <field name="stepSeq" type="numeric"/>
+
+    <!-- USERS -->
+    <field name="fromUserLoginId" type="id"/>
+    <field name="toUserLoginId" type="id"/>
+
+    <!-- STATUS -->
+    <field name="statusId" type="id"/> <!-- PENDING / APPROVED / REJECTED -->
+
+    <!-- REMARKS -->
+    <field name="remarks" type="description"/>
+
+    <!-- ACTION DATE -->
+    <field name="actionDate" type="date-time"/>
+
+    <!-- PRIMARY KEY -->
+    <prim-key field="approvalId"/>
+
+    <!-- RELATIONSHIP WITH HEADER -->
+    <relation type="one" fk-name="TF_APP_HDR_FK"
+              rel-entity-name="TeamFeasibilityHeader">
+        <key-map field-name="feasibilityId"/>
+    </relation>
+
+    <!-- RELATIONSHIP: FROM USER -->
+    <relation type="one" fk-name="TF_APP_FROM_USER_FK"
+              rel-entity-name="UserLogin">
+        <key-map field-name="fromUserLoginId" rel-field-name="userLoginId"/>
+    </relation>
+
+    <!-- RELATIONSHIP: TO USER -->
+    <relation type="one" fk-name="TF_APP_TO_USER_FK"
+              rel-entity-name="UserLogin">
+        <key-map field-name="toUserLoginId" rel-field-name="userLoginId"/>
     </relation>
 
 </entity>

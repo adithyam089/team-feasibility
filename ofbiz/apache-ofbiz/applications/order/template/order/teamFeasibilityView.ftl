@@ -1,6 +1,147 @@
 <style>
-/* ================= APPROVAL CARD ================= */
+/* ================= MAIN CONTENT FIX (PREVENT IMAGE OVERLAP) ================= */
+.main-content {
+    position: relative;
+    z-index: 10;
+    background: #ffffff;
+    padding: 20px;
+}
 
+/* ================= FLOW CONTAINER ================= */
+.flow-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;              /* 🔥 force horizontal */
+    overflow-x: auto;
+}
+
+/* ================= FLOW BOX ================= */
+.flow-box {
+    width: 200px;
+    min-height: 150px;
+    flex-shrink: 0;
+
+    border: 2px solid #000;
+    border-radius: 12px;
+    background: #f5f5f5;
+
+    padding: 12px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ================= TITLES ================= */
+.flow-title {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* ================= USERS ================= */
+.flow-users {
+    font-weight: bold;
+    font-size: 14px;
+    margin: 3px 0;
+}
+
+/* ================= INNER ARROW ================= */
+.flow-mid {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+/* ================= STATUS ================= */
+.flow-status {
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* ================= BETWEEN ARROW ================= */
+.flow-arrow {
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ================= REMARK BOX ================= */
+.remark-box {
+    margin-top: 10px;
+    padding: 8px;
+    background: #e9ecef;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 12px;
+}
+
+/* REMOVE BLUE BAR */
+.remark-box::before {
+    display: none;
+}
+
+.remark-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.remark-text {
+    font-size: 12px;
+}
+
+/* ================= SCROLLBAR ================= */
+.flow-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.flow-container::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+/* ================= APPROVAL CARD ================= */
+.flow-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    gap: 20px;
+}
+
+.flow-box {
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 180px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.prepared {
+    background:#fff ;
+    border: 2px solid #000000;
+}
+
+.sent {
+    background: #fff;
+    border: 2px solid #000000;
+}
+
+.flow-title {
+    font-size: 13px;
+    color: #555;
+}
+
+.flow-name {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.flow-arrow {
+    font-size: 24px;
+    font-weight: bold;
+}
 .approval-card {
     background: #ffffff;
     padding: 22px;
@@ -480,7 +621,89 @@ font-weight:600;
 <div class="team-title">
 TEAM FEASIBILITY DETAILS
 </div>
+<div class="ofbiz-section">
 
+    <div class="ofbiz-section-title">
+        Upload Attachment
+    </div>
+
+    <form id="attachmentForm" enctype="multipart/form-data">
+
+        <!-- Hidden Feasibility ID -->
+        <input type="hidden"
+               name="feasibilityId"
+               value="${(header.feasibilityId)!''}">
+
+        <table class="ofbiz-form-table">
+
+            <!-- File Upload -->
+            <tr>
+                <td class="label">Select File</td>
+                <td>
+                    <input type="file"
+                           name="attachmentFile"
+                           id="attachmentFile"
+                           class="ofbiz-input">
+                </td>
+            </tr>
+
+            <!-- Show Uploaded File -->
+            <tr>
+                <td class="label">Uploaded File</td>
+                <td>
+                    <#if header.attachmentFileName?has_content>
+
+                        <!-- File Type Icon -->
+                        <#if header.attachmentContentType?starts_with("image/")>
+                            
+                        <#elseif header.attachmentContentType == "application/pdf">
+                            
+                        <#else>
+                            
+                        </#if>
+
+                        <!-- Clickable File Name -->
+                        <a href="<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>"
+                           style="color:blue; text-decoration:underline;">
+                            ${header.attachmentFileName}
+                        </a>
+
+                    <#else>
+                        <span style="color:red;">
+                            No file uploaded
+                        </span>
+                    </#if>
+                </td>
+            </tr>
+
+            <!-- Buttons -->
+            <tr>
+                <td></td>
+                <td>
+
+                    <!-- Upload Button -->
+                    <button type="button"
+                            class="ofbiz-btn primary"
+                            onclick="uploadAttachment()">
+                        Upload File
+                    </button>
+
+                    <!-- Download Button -->
+                    <button type="button"
+                            class="ofbiz-btn secondary"
+                            <#if !header.attachmentFileName?has_content>disabled</#if>
+                            onclick="window.location.href='<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>'">
+                        View / Download
+                    </button>
+
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</div>
 <form id="feasibilityForm" method="post">
 
 <#-- ================= HEADER ================= -->
@@ -526,7 +749,28 @@ TEAM FEASIBILITY DETAILS
 <input type="text" name="revNo" value="${header.revNo!}" readonly>
 </td>
 </tr>
+<tr>
+<td>Feasibility Type</td>
+<td>
 
+<select name="feasibilityType" class="form-dropdown">
+
+<option value="">Select</option>
+
+<option value="REGULAR"
+<#if (header.feasibilityType!"") == "REGULAR">selected</#if>>
+Regular
+</option>
+
+<option value="NPD"
+<#if (header.feasibilityType!"") == "NPD">selected</#if>>
+NPD
+</option>
+
+</select>
+
+</td>
+</tr>
 </table>
 
 <#else>
@@ -813,91 +1057,9 @@ CFT MOM SIGN OFF
 </div>
 
 <br>
-<table id="revisionTable" class="team-table">
 
-<thead>
 
-<tr>
-<th colspan="4" style="text-align:center;font-size:16px;background:#173384;color:white;">
-REVISION DETAILS
-</th>
-</tr>
 
-<tr>
-<th>S.No</th>
-<th>Rev No</th>
-<th>Rev Date</th>
-<th>Reason</th>
-</tr>
-
-</thead>
-
-<tbody id="revisionBody">
-
-<#assign revisionData = revisionList![]>
-<#assign sno = 1>
-
-<#-- EXISTING DATA -->
-
-<#if revisionData?has_content>
-
-<#list revisionData as r>
-
-<tr>
-
-<td>${sno}</td>
-
-<td align="center">
-<input type="text" name="revNo"
-value="${r.revNo!}"
-style="width:100%;text-align:center">
-
-<input type="hidden" name="revisionId" value="${r.revisionId!}">
-</td>
-
-<td>
-<input type="date"
-name="revDate"
-value="${(r.revDate?string('yyyy-MM-dd'))!''}"
-style="width:100%">
-</td>
-
-<td>
-<textarea name="revReason" rows="2" style="width:100%">${r.reason!}</textarea>
-</td>
-
-</tr>
-
-<#assign sno++>
-
-</#list>
-
-</#if>
-
-<#-- ALWAYS ONE EMPTY ROW -->
-
-<tr>
-
-<td>${sno}</td>
-
-<td>
-<input type="text" name="revNo" style="width:100%;text-align:center">
-<input type="hidden" name="revisionId" value="">
-</td>
-
-<td>
-<input type="date" name="revDate" style="width:100%">
-</td>
-
-<td>
-<textarea name="revReason" rows="2" style="width:100%"></textarea>
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
 <!-- ================= APPROVAL ================= -->
 
 <div class="approval-card">
@@ -916,7 +1078,7 @@ style="width:100%">
                    placeholder="Enter Prepared By">
         </div>
 
-        <!-- REVIEWED BY -->
+        <!-- REVIEWED BY 
         <div class="form-group">
             <label>Reviewed By</label>
             <input type="text"
@@ -925,17 +1087,165 @@ style="width:100%">
                    placeholder="Enter Reviewer Name">
         </div>
 
-        <!-- APPROVED BY -->
+  
         <div class="form-group">
             <label>Approved By</label>
             <input type="text"
                    name="approvedBy"
                    value="${header.approvedBy!}"
                    placeholder="Enter Approver Name">
-        </div>
+        </div>-->
 
     </div>
+<!-- ================= SEND TO ================= -->
 
+<#assign userList = context.userList![]>
+
+<div class="team-info-table" style="margin-top:20px;">
+
+<table>
+
+<tr>
+<td style="width:20%">Send Document To</td>
+
+<td style="width:80%">
+<select name="sendToUserLoginId" id="sendToUserLoginId" class="form-dropdown">
+    <option value="">-- Select User --</option>
+    <#list userList as u>
+        <option value="${u.userLoginId!}">
+            ${u.userLoginId!}
+        </option>
+    </#list>
+</select>
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<button type="button" class="submit-btn" onclick="sendForApproval()">
+Send for Approval
+</button>
+</td>
+</tr>
+
+</table>
+</div>
+
+ <#-- ================= APPROVAL FLOW ================= -->
+
+<#assign approvalList = approvalList![]>
+
+<div class="main-content">
+
+<div class="flow-container">
+
+    <!-- PREPARED -->
+    <div class="flow-box prepared">
+        <div class="flow-title">Prepared By</div>
+        <div class="flow-users">
+            ${(header.get("preparedBy"))!userLogin.userLoginId}
+        </div>
+    </div>
+
+    <div class="flow-arrow">&#8594;</div>
+
+    <#if approvalList?has_content>
+
+        <#list approvalList as flow>
+
+            <#-- Previous step -->
+            <#assign prev = approvalList[flow_index-1]!>
+
+            <#-- Detect reverse -->
+            <#assign isReverse = false>
+            <#if flow_index gt 0>
+                <#if flow.toUserLoginId == prev.fromUserLoginId>
+                    <#assign isReverse = true>
+                </#if>
+            </#if>
+
+            <!-- STEP BOX -->
+            <div class="flow-box ${flow.statusId!''}">
+
+                <div class="flow-title">
+                    Step ${flow.stepSeq}
+                </div>
+
+                <!-- FROM -->
+                <div class="flow-users">
+                    ${flow.fromUserLoginId}
+                </div>
+
+                <!-- ARROW -->
+                <div class="flow-mid">
+                    <#if isReverse>
+                        &#8617;   <!-- ↩ -->
+                    <#else>
+                        &#8595;   <!-- ↓ -->
+                    </#if>
+                </div>
+
+                <!-- TO -->
+                <div class="flow-users">
+                    ${flow.toUserLoginId}
+                </div>
+
+                <!-- STATUS -->
+                <div class="flow-status">
+                    ${flow.statusId}
+                </div>
+
+                <!-- REMARK BOX -->
+                <#if flow.remarks?? && flow.remarks?has_content>
+                    <div class="remark-box">
+                        <div class="remark-title">Remarks:</div>
+                        <div class="remark-text">
+                            ${flow.remarks}
+                        </div>
+                    </div>
+                </#if>
+
+            </div>
+
+            <!-- BETWEEN ARROW -->
+            <#if flow_has_next>
+                <div class="flow-arrow">
+                    <#if isReverse>
+                        &#8617;
+                    <#else>
+                        &#8594;
+                    </#if>
+                </div>
+            </#if>
+
+        </#list>
+
+    <#else>
+
+        <div class="flow-box">
+            No Approval Flow Found
+        </div>
+
+    </#if>
+
+</div>
+
+</div>
+<div style="margin-top:20px;">
+
+    <textarea id="approvalRemarks"
+              placeholder="Enter remarks..."
+              style="width:300px;height:80px;"></textarea>
+
+    <br><br>
+
+    <button type="button" class="submit-btn" onclick="approveDoc()">
+        Approve
+    </button>
+<button type="button" class="submit-btn" onclick="rejectDoc()">
+    Reject
+</button>
 </div>
 <#-- ================= BUTTONS ================= -->
 
@@ -955,7 +1265,64 @@ Back
 
 </div>
 </form>
+
 <script>
+function approveDoc() {
+
+    const remarks = document.getElementById("approvalRemarks").value;
+
+    if (!remarks) {
+        alert("Please enter remarks");
+        return;
+    }
+
+    fetch("approveTeamFeasibility", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            feasibilityId: "${feasibilityId}",
+            remarks: remarks
+        })
+    })
+    .then(() => {
+        // ✅ no JSON parsing
+        alert("Approved successfully");
+        location.reload();
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error approving document");
+    });
+}
+function rejectDoc() {
+
+    let remarks = document.getElementById("approvalRemarks").value;
+
+    if (!remarks) {
+        alert("Please enter remarks");
+        return;
+    }
+
+    let formData = {
+        feasibilityId: "${parameters.feasibilityId!}",
+        remarks: remarks
+    };
+
+    $.ajax({
+        url: "rejectTeamFeasibility",
+        type: "POST",
+        data: formData,
+        success: function () {
+            alert("Rejected and sent back");
+            location.reload();
+        },
+        error: function () {
+            alert("Error rejecting document");
+        }
+    });
+}
 function removeEmptyTrainingRows(){
 
     var tableBody = document.getElementById("trainingBody");
@@ -1006,32 +1373,11 @@ function removeEmptyCFTRows(){
     }
 
 }
-function removeEmptyRevisionRows(){
 
-    var tableBody = document.getElementById("revisionBody");
-    var rows = tableBody.rows;
-
-    for(var i = rows.length - 1; i >= 0; i--){
-
-        var revNo = rows[i].querySelector("input[name='revNo']").value.trim();
-        var revDate = rows[i].querySelector("input[name='revDate']").value;
-        var reason = rows[i].querySelector("textarea[name='revReason']").value.trim();
-
-        if(
-            revNo === "" &&
-            revDate === "" &&
-            reason === ""
-        ){
-            tableBody.removeChild(rows[i]);
-        }
-
-    }
-
-}
 function submitFeasibilityUpdate() {
         removeEmptyTrainingRows(); 
  removeEmptyCFTRows(); 
-  removeEmptyRevisionRows(); 
+
     console.log("=== submitFeasibilityUpdate START ===");
 
     const form = document.getElementById("feasibilityForm");
@@ -1255,5 +1601,117 @@ function deleteRow(btn, tableBodyId){
         rows[i].cells[0].innerHTML = i + 1;
     }
 }
+
+function sendForApproval() {
+
+    const form = document.getElementById("feasibilityForm");
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+
+    // Convert form data
+    for (let [key, value] of formData.entries()) {
+        params.append(key, value);
+    }
+
+    let selectedUser = formData.get("sendToUserLoginId");
+
+    if (!selectedUser) {
+        alert("Please select a user to send document");
+        return;
+    }
+
+    let confirmSend = confirm(
+        "Send this document to " + selectedUser + " for approval?"
+    );
+
+    if (!confirmSend) return;
+
+    console.log("Sending to:", selectedUser);
+
+    fetch("<@ofbizUrl>sendTeamFeasibilityForApproval</@ofbizUrl>", {
+        method: "POST",
+        body: params,
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        }
+    })
+    .then(res => res.text())
+    .then(data => {
+
+        console.log("Response:", data);
+
+        alert("Document sent for approval successfully");
+
+        // Optional redirect
+        window.location.href = "<@ofbizUrl>FindTeamFeasibility</@ofbizUrl>";
+
+    })
+    .catch(err => {
+        console.error("Error:", err);
+        alert("Failed to send document");
+    });
+
+}
+document.addEventListener("DOMContentLoaded", function(){
+
+    const dropdown = document.querySelector("select[name='sendToUserLoginId']");
+    const flowText = document.getElementById("flowSendTo");
+
+    dropdown.addEventListener("change", function(){
+
+        let selected = dropdown.value;
+
+        if(selected){
+            flowText.innerText = selected;
+        } else {
+            flowText.innerText = "Select User";
+        }
+
+    });
+
+});
+
+function uploadAttachment() {
+
+    const form = document.getElementById("attachmentForm");
+    const formData = new FormData(form);
+
+    const fileInput = document.getElementById("attachmentFile");
+
+    console.log("========== FORM DEBUG ==========");
+
+    // ✅ Print ALL form data
+    for (let pair of formData.entries()) {
+        console.log(pair[0] + " => ", pair[1]);
+    }
+
+    console.log("Feasibility ID (direct):", formData.get("feasibilityId"));
+    console.log("File object:", fileInput.files[0]);
+
+    if (!fileInput.files.length) {
+        alert("Please select a file");
+        return;
+    }
+
+    if (!formData.get("feasibilityId")) {
+        alert("Feasibility ID missing!");
+        return;
+    }
+
+    fetch("<@ofbizUrl>uploadFeasibilityAttachment</@ofbizUrl>", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        console.log("SERVER RESPONSE:", data);
+        alert("Upload done");
+    })
+    .catch(err => {
+        console.error("ERROR:", err);
+    });
+}
+
+
 
 </script>
