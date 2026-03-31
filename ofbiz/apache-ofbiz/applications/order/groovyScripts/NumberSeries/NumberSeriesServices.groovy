@@ -16,10 +16,19 @@ def createNumberSeries() {
     if (UtilValidate.isEmpty(context.seriesType)) {
         return ServiceUtil.returnError("Series Type is mandatory")
     }
-    number=from('NumberSeries').where([seriesType:parameters.seriesType,seriesComment:parameters.seriesComment]).queryFirst()
-    if(number){
-        return ServiceUtil.returnError("Already found for this Series Catergory!") 
+
+    // ✅ FIXED HERE
+    def number = from('NumberSeries')
+        .where([
+            seriesType: context.seriesType,
+            seriesComment: context.seriesComment
+        ])
+        .queryFirst()
+
+    if (number) {
+        return ServiceUtil.returnError("Already found for this Series Category!")
     }
+
     String genId = delegator.getNextSeqId("NumberSeries")
 
     delegator.create("NumberSeries", [
@@ -33,22 +42,52 @@ def createNumberSeries() {
 
     return ServiceUtil.returnSuccess("Number Series created successfully")
 }
+
 def getNumberSeriesList() {
+
+    Debug.logError("🔥 SERVICE HIT: getNumberSeriesList", "NumberSeries")
 
     def delegator = DelegatorFactory.getDelegator("default")
     List seriesList = []
+    List resultList = []
 
     try {
-        // Fetch all NumberSeries records
-        seriesList = delegator.findList("NumberSeries", null, null, ["seriesType","series"], null, false)
-        Debug.logInfo("Fetched ${seriesList.size()} NumberSeries", "NumberSeries")
+
+        seriesList = from("NumberSeries")
+                        .orderBy("seriesType", "series", "seriesComment")
+                        .queryList()
+
+        Debug.logError("🔥 TOTAL RECORDS: ${seriesList.size()}", "NumberSeries")
+
+        // 🔥 CONVERT GenericValue → MAP (VERY IMPORTANT FIX)
+        seriesList.eachWithIndex { rec, i ->
+
+            def map = [
+                genId        : rec.getString("genId"),
+                seriesType   : rec.getString("seriesType"),
+                series       : rec.getString("series"),
+                seriesComment: rec.getString("seriesComment")
+            ]
+
+            resultList.add(map)
+
+            Debug.logError(
+                "Record ${i+1} => genId=${map.genId}, seriesType=${map.seriesType}, series=${map.series}, comment=${map.seriesComment}",
+                "NumberSeries"
+            )
+        }
+
     } catch (Exception e) {
-        Debug.logError("Error fetching NumberSeries: " + e.getMessage(), "NumberSeries", e)
-        return ServiceUtil.returnError("Error fetching Number Series: ${e.getMessage()}")
+        Debug.logError("❌ ERROR: " + e.getMessage(), "NumberSeries", e)
+        return ServiceUtil.returnError("Error fetching Number Series")
     }
 
-    // Return as context map
-    return ServiceUtil.returnSuccess([seriesList: seriesList])
+    def result = ServiceUtil.returnSuccess()
+
+    // 🔥 IMPORTANT: SEND CLEAN MAP LIST
+    result.put("seriesList", resultList)
+
+    return result
 }
 def updateNumberSeries() {
 

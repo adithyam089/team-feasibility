@@ -117,81 +117,149 @@ def quoteSequenceEnforced() {
 /**
  * Create a new Quote.
  */
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
+
 def createQuote() {
+
     if (parameters.partyId
             && parameters.partyId != userLogin.partyId
             && !security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuote', locale))
     }
 
-    // Create new entity and create all the fields.
-    GenericValue newEntity = makeValue('Quote', parameters)
-    newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
+    // Validate
     if (!parameters.seriesComment) {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    String seriesComment = parameters.seriesComment
+    String inputId = parameters.seriesComment?.toString()?.trim()
+    logInfo("INPUT genId = '${inputId}'")
+
+    GenericValue newEntity = makeValue('Quote', parameters)
+    newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
+
+    /* --------------------------------------------------
+     * FETCH NumberSeries USING genId
+     * -------------------------------------------------- */
     GenericValue numberSeries = from("NumberSeries")
-                .where(
-                        "seriesType", "QUO",
-                        "seriesComment", seriesComment
-                )
-                .queryFirst()
+            .where("genId", inputId)
+            .queryFirst()
 
     if (!numberSeries) {
-        return error("Number Series not configured for QUO - ${seriesComment}")
+        return error("Invalid Series selection: ${inputId}")
     }
-    String baseSeries = numberSeries.series      
-    String nsComment  = numberSeries.seriesComment 
-     if (nsComment != seriesComment) {
-        return error("Series Comment mismatch between Quote and NumberSeries")
+
+    if (!"QUO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
+        return error("Selected Series is not valid for Quote")
     }
-    // Create a non existing ID; if we have a productStoreId do it for the payToPartyId of that ProductStore
-    // according to PartyAcctgPreferences, otherwise get from standard sequence.
-    GenericValue productStore
-    if (parameters.productStoreId) {
-        productStore = from('ProductStore').where('productStoreId', parameters.productStoreId).queryOne()
-    }
-    if (productStore?.payToPartyId) {
-        Map serviceResult = run service: 'getNextQuoteId', with: [partyId: productStore.payToPartyId]
-        if(parameters.quoteTypeId == "QUOTE_COMPARSION"){
-            nextSeq = serviceResult.quoteId
-        }else{
-        nextSeq = serviceResult.quoteId
+
+    /* --------------------------------------------------
+     * FINANCIAL YEAR (APR → MAR)
+     * -------------------------------------------------- */
+    Calendar cal = Calendar.getInstance()
+    int year = cal.get(Calendar.YEAR)
+    int month = cal.get(Calendar.MONTH) + 1
+
+    int startYear = (month >= 4) ? year : year - 1
+    int endYear   = (month >= 4) ? year + 1 : year
+
+    String fy = String.format("%02d%02d", startYear % 100, endYear % 100)
+
+    /* --------------------------------------------------
+     * BUILD PREFIX
+     * -------------------------------------------------- */
+    String baseSeries = numberSeries.series ?: "QUO"
+    String nsComment  = numberSeries.seriesComment?.toString()?.trim()
+
+    String prefix = baseSeries + "/" + nsComment + "/"
+    String suffix = "/" + fy
+
+    /* --------------------------------------------------
+     * CUSTOM SEQUENCE (PER SERIES + FY)
+     * -------------------------------------------------- */
+    def condition = EntityCondition.makeCondition(
+            "quoteId",
+            EntityOperator.LIKE,
+            prefix + "%" + suffix
+    )
+
+    def lastQuote = from("Quote")
+            .where(condition)
+            .orderBy("-quoteId")
+            .queryFirst()
+
+    int nextNumber = 1
+
+    if (lastQuote && lastQuote.quoteId) {
+        try {
+            String lastId = lastQuote.quoteId
+            def parts = lastId.split("/")
+
+            if (parts.size() >= 4) {
+                String lastSeq = parts[2]
+
+                // ✅ Only allow 1–2 digit sequence
+                if (lastSeq ==~ /\d{1,2}/) {
+                    nextNumber = Integer.parseInt(lastSeq) + 1
+                } else {
+                    logInfo("Old large sequence detected (${lastSeq}), resetting to 01")
+                    nextNumber = 1
+                }
+            }
+        } catch (Exception e) {
+            logInfo("Sequence parse error, defaulting to 1")
+            nextNumber = 1
         }
-    } else {
-        nextSeq = delegator.getNextSeqId("Quote")
     }
-    newEntity.quoteId = baseSeries + "/" + nsComment + "/" + nextSeq + "/2627"
-    newEntity.seriesComment=parameters.seriesComment 
-    // Finally create the record (should not exist already).
+
+    // ✅ Format → 01, 02, 03
+    String nextSeq = String.format("%02d", nextNumber)
+
+    /* --------------------------------------------------
+     * FINAL QUOTE ID
+     * -------------------------------------------------- */
+    newEntity.quoteId = prefix + nextSeq + suffix
+    newEntity.seriesComment = parameters.seriesComment
+
+    logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
+
+    // Save
     newEntity.create()
 
-    // If the logged in partyId that is creating the quote is not equal to the partyId
-    // then we associate it to the quote as the request taker.
-    // This is not done if they are the same e.g. a logged in customer that is
-    // creating a quote for its own sake.
+    /* --------------------------------------------------
+     * ROLES (unchanged logic)
+     * -------------------------------------------------- */
     if (parameters.partyId != userLogin.partyId) {
-        Map serviceResult = run service: 'createQuoteRole', with: [
+        run service: 'createQuoteRole', with: [
             quoteId: newEntity.quoteId,
             partyId: userLogin.partyId,
             roleTypeId: 'REQ_TAKER'
         ]
     }
 
-    // Set ProductStore's payToPartyId as internal organisation for quote.
+    GenericValue productStore
+    if (parameters.productStoreId) {
+        productStore = from('ProductStore')
+                .where('productStoreId', parameters.productStoreId)
+                .queryOne()
+    }
+
     if (productStore?.payToPartyId) {
-        Map serviceResult = run service: 'createQuoteRole', with: [
+        run service: 'createQuoteRole', with: [
             quoteId: newEntity.quoteId,
             partyId: productStore.payToPartyId,
             roleTypeId: 'INTERNAL_ORGANIZATIO'
         ]
     }
-    def msg = UtilProperties.getMessage('OrderUiLabels', 'OrderOrderQuoteCreatedSuccessfully', locale)
-    return [successMessage: msg, quoteId: newEntity.quoteId]
-}
 
+    def msg = UtilProperties.getMessage('OrderUiLabels', 'OrderOrderQuoteCreatedSuccessfully', locale)
+
+    return [
+        successMessage: msg,
+        quoteId: newEntity.quoteId
+    ]
+}
 /**
  * Update an existing quote.
  * @return quoteId
