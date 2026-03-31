@@ -295,6 +295,15 @@
         auth="true">
         <attribute name="auditScheduleList" type="java.util.List" mode="IN"/>   
     </service>
+        <service name="updateAuditSchedule"
+        engine="groovy"
+        location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"
+        invoke="updateAuditSchedule"
+        auth="true">
+
+    <attribute name="auditScheduleList" type="java.lang.String" mode="IN"/>
+
+</service>
 <service name="createAuditObservation"
         engine="groovy"
         location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/createAuditObservationReport.groovy"

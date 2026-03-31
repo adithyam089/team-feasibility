@@ -681,7 +681,11 @@ under the License.
         <response name="success" type="view" value="AuditScheduleReport"/>
         <response name="error" type="view" value="AuditScheduleReport"/>
     </request-map>
-
+<request-map uri="updateAuditSchedule">
+    <event type="service" invoke="updateAuditSchedule"/>
+    <response name="success" type="view" value="AuditScheduleSearch"/>
+    <response name="error" type="view" value="AuditSchedule"/>
+</request-map>
     <request-map uri="AuditPlanSearch">
         <security https="true" auth="true"/>
         <response name="success" type="view" value="AuditPlanSearch"/>
