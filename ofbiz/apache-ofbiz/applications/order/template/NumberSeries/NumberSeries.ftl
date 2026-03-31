@@ -415,19 +415,19 @@ function filterComments() {
 
         if (option.value === "") return;
 
-        // ✅ CASE 1: Nothing selected → show all
+        // Nothing selected → show all
         if (!selectedType) {
             option.style.display = "block";
             return;
         }
 
-        // ✅ CASE 2: RFQ → SHOW ALL OPTIONS 🔥
-        if (selectedType === "RFQ") {
+        //  RFQ + QUO → SHOW ALL 
+        if (selectedType === "RFQ" || selectedType === "QUO") {
             option.style.display = "block";
             return;
         }
 
-        // ✅ CASE 3: LEAD → only lead comments
+        //  LEAD → only lead comments
         if (selectedType === "LEAD") {
             option.style.display = option.classList.contains("lead-comment")
                 ? "block"
@@ -435,15 +435,7 @@ function filterComments() {
             return;
         }
 
-        // ✅ CASE 4: QUO → only normal comments (optional, adjust if needed)
-        if (selectedType === "QUO") {
-            option.style.display = option.classList.contains("normal-comment")
-                ? "block"
-                : "none";
-            return;
-        }
-
-        // ✅ CASE 5: Others → normal comments
+        //  Others → normal comments
         option.style.display = option.classList.contains("normal-comment")
             ? "block"
             : "none";
@@ -460,7 +452,6 @@ function filterComments() {
         seriesCommentSelect.value = "";
     }
 }
-
 /* ================= EVENTS ================= */
 seriesTypeSelect.addEventListener("change", () => {
     console.log("===== SERIES TYPE CHANGED =====");
