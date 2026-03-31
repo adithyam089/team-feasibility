@@ -137,7 +137,7 @@ under the License.
             <service service-name="performFind" result-map="result" result-map-list="listIt">
                 <field-map field-name="inputFields" from-field="parameters"/>
                 <field-map field-name="entityName" from-field="entityName"/>
-                <field-map field-name="orderBy" from-field="-createdStamp"/>
+                <field-map field-name="orderBy" value="-createdStamp"/>>
                 <field-map field-name="viewIndex" from-field="viewIndex"/>
                 <field-map field-name="viewSize" from-field="viewSize"/>
             </service>
@@ -190,7 +190,14 @@ under the License.
             <display/>
         </field>
         <field name="quantity"><display/></field>
+<<<<<<< HEAD
         <field name="description"><display/></field>
+=======
+        
+        <field name="rpnNumber" use-when="headerCheaker == Y"><display/></field>
+        <field name="rpnCommand" use-when="headerCheaker == Y" title="Feasibility Status"><display/></field>
+        <field name="description"><hidden/></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="custRequestId"><hidden/></field>
         <field name="reservLength"><hidden/></field>
         <field name="reservStart"><hidden/></field>
@@ -232,8 +239,22 @@ under the License.
                 <parameter param-name="custRequestItemSeqId"/>
             </hyperlink>
         </field>
+        
+        <field name="createLink"   use-when="headerCheaker == Y">
+            <hyperlink 
+                description="${feasibilityChecker == 'Y' ? 'View Pre Feasibility' : 'Create Pre Feasibility'}"
+                target="${feasibilityChecker == 'Y' ? 'ViewPreFeasibility' : 'EditPreFeasibility'}">
+                <parameter param-name="preFeasibilityId" from-field="feasibilityId"/>
+                <parameter param-name="custRequestId"/>
+                <parameter param-name="productId"/>
+                <parameter param-name="partyId" from-field="custRequest.fromPartyId"/>
+            </hyperlink>
+        </field>
     </form>
     <form name="OverviewRequestItems" extends="ListRequestItems">
+        <field name="rpnNumber"  use-when="headerCheaker == N"><ignored/></field>
+        <field name="rpnCommand"  use-when="headerCheaker == N"><ignored/></field>
+        <field name="createLink"  use-when="headerCheaker == N"><ignored/></field>
         <field name="priority"><ignored/></field>
         <field name="sequenceNum"><ignored/></field>
         <field name="sequenceNumber"><ignored/></field>
@@ -385,7 +406,11 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
+<<<<<<< HEAD
         <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
+=======
+        <field name="reason" required-field="true" title="Detailed Description" ><textarea cols="30" rows="8" /></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="maximumAmountUomId">
             
             <hidden />
@@ -415,7 +440,7 @@ under the License.
         <field name="custSequenceNum">
              <hidden/>
         </field>
-        <field name="reason">
+        <field name="story">
              <hidden/>
         </field>
         <field name="billed">
@@ -424,8 +449,8 @@ under the License.
         <field name="webSiteId">
              <hidden/>
         </field>
-        <field name="currencyUomId" required-field="true" title="${uiLabelMap.CommonCurrency}">
-           <hidden/>
+        <field name="currencyUomId"  title="${uiLabelMap.CommonCurrency}">
+           <hidden value="INR"/>
         </field>
 
         <field name="parentCustRequestId"><hidden/></field>
@@ -460,11 +485,10 @@ under the License.
         <field name="maximumAmountUomId"><ignored/></field>
         <field name="productStoreId"><ignored/></field>
         <field name="fulfillContactMechId"><ignored/></field>
-        <field name="currencyUomId"><ignored/></field>
+        <field name="currencyUomId"><hidden/></field>
         <field name="openDateTime"><ignored/></field>
         <field name="closedDateTime"><ignored/></field>
         <field name="internalComment"><ignored/></field>
-        <field name="reason"><ignored/></field>
     </form>
     <form name="EditCustRequestItem" type="single" target="updaterequestitem" title="" default-map-name="custRequestItem"
         header-row-style="header-row" default-table-style="basic-table">
@@ -476,20 +500,10 @@ under the License.
         <field name="supplierId"><hidden/></field>
         <field name="maximumAmount"><hidden/></field>
         <field use-when="custRequestItem==null" name="statusId" required-field="true">
-            <drop-down allow-empty="false" current="first-in-list">
-                <entity-options entity-name="StatusItem">
-                    <entity-constraint name="statusTypeId" value="CUSTREQ_STTS"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
+           <hidden />
         </field>
         <field use-when="custRequestItem!=null" name="statusId" required-field="true">
-            <drop-down allow-empty="false" current="first-in-list" current-description="${currentStatus.description}">
-                <entity-options entity-name="StatusValidChangeToDetail" key-field-name="statusIdTo" description="${transitionName} (${description})">
-                    <entity-constraint name="statusId" value="${custRequestItem.statusId}"/>
-                    <entity-order-by field-name="sequenceId"/>
-                </entity-options>
-            </drop-down>
+           <hidden />
         </field>
         <field use-when="custRequestItem==null" name="sequenceNum" entry-name="nextSequenceNum" required-field="true"><text/></field>
         <field use-when="custRequestItem!=null" name="sequenceNum" required-field="true"><text/></field>
@@ -522,10 +536,37 @@ under the License.
         </field>
       <field name="reservStart"><hidden/></field>
       <field name="reservLength"><hidden/></field>
-      <field name="reservPersons"><hidden/></field>        
+      <field name="reservPersons"><hidden/></field> 
+      <field name="feasibilityId"><hidden/></field>
+      <field name="rpnNumber"><hidden/></field>
+      <field name="rpnChecker" use-when="custRequestItem == null ||custRequestItem.rpnNumber == null"><hidden/></field>
+      <field name="rpnChecker"  title="Create Quote Without Feasibility" use-when="(custRequest.custRequestCategoryId != null)&amp;&amp;(custRequestItem.rpnNumber != null)">
+        <drop-down allow-empty="false">
+             <option key=" " description=" "/>
+            <option key="Y" description="Y"/>
+            <option key="N" description="N"/>
+        </drop-down>
+      </field>         
+      <field name="rpnCommand"><hidden/></field>
+      <field name="feasibilityChecker"><hidden value="N"/></field>             
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
+<<<<<<< HEAD
+=======
+        <sort-order>
+                <sort-field name="sequenceNum" />
+                <sort-field name="productId" />
+                <sort-field name="quantity" />
+                <sort-field name="statusId" />
+                <sort-field name="priority" />
+                <sort-field name="requiredByDate" />
+                <sort-field name="story" />
+                <sort-field name="selectedAmount" />
+                <sort-field name="configId" />
+                <sort-field name="rpnChecker" />
+        </sort-order>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
     </form>
 
      <form name="EditCustRequest_enquiry" type="single" target="updaterequest" title="Request" default-map-name="custRequest"
@@ -589,7 +630,7 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
-        <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="7" default-value="${communicationEvent.content}"/></field>
+        <field name="reason" required-field="true" title="Detailed Description"><textarea cols="30" rows="7" /></field>
         <field name="maximumAmountUomId">
             <!-- <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
                 <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
@@ -624,7 +665,7 @@ under the License.
         <field name="custSequenceNum">
              <hidden/>
         </field>
-        <field name="reason">
+        <field name="story">
              <hidden/>
         </field>
         <field name="billed">
@@ -634,15 +675,16 @@ under the License.
              <hidden/>
         </field>
         <field name="currencyUomId" required-field="true" title="${uiLabelMap.CommonCurrency}">
-            <drop-down allow-empty="true" no-current-selected-key="${defaultOrganizationPartyCurrencyUomId}">
-                <entity-options key-field-name="uomId" description="${description} - ${abbreviation}" entity-name="Uom">
-                    <entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>
-                    <entity-order-by field-name="description"/>
-                </entity-options>
-            </drop-down>
+            <hidden value="INR"/>
         </field>
 
+<<<<<<< HEAD
         <field name="parentCustRequestId"><lookup target-form-name="LookupCustRequest"/></field>
+=======
+        <field name="openDateTime" title="Bid open date"></field>
+        <field name="closedDateTime" title="Bid closed date"></field>
+        <field name="parentCustRequestId"><hidden/></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
@@ -680,10 +722,7 @@ under the License.
         <field name="productStoreId"><ignored/></field>
         <field name="fulfillContactMechId"><ignored/></field>
         <field name="currencyUomId"><ignored/></field>
-        <field name="openDateTime"><ignored/></field>
-        <field name="closedDateTime"><ignored/></field>
         <field name="internalComment"><ignored/></field>
-        <field name="reason"><ignored/></field>
     </form>
 
     <form name="EditQuoteItemForRequest" type="single" target="updateQuoteItemForRequest" title="" default-map-name="quoteItem"
@@ -870,7 +909,7 @@ under the License.
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="productStoreId" title="${uiLabelMap.ProductProductStore}"><display-entity entity-name="ProductStore" description="${storeName}"/></field>
         <field name="internalComment" title="${uiLabelMap.CommonInternalComment}"><display/></field>
-        <field name="reason" title="${uiLabelMap.CommonReason}"><display/></field>
+        <field name="reason" title="Detailed Description"><display/></field>
         <field name="custRequestDate" title="${uiLabelMap.OrderRequestDate}"><display/></field>
         <field name="createdDate" title="${uiLabelMap.OrderRequestCreatedDate}"><display/></field>
         <field name="lastModifiedDate" title="${uiLabelMap.OrderRequestLastModifiedDate}"><display/></field>

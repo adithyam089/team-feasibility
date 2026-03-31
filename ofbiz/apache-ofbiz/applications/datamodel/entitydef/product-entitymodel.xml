@@ -2804,10 +2804,10 @@ under the License.
     <entity entity-name="Product"
             package-name="org.apache.ofbiz.product.product"
             title="Product">
-      <field name="productId" type="id"></field>
-      <field name="productTypeId" type="id"></field>
+      <field name="productId" type="id-long"></field>
+      <field name="productTypeId" type="id-long"></field>
       <field name="primaryProductCategoryId" type="id"><description>The primary category ; it should be one of the productCategoryId already setup in ProductCategoryMember</description></field>
-      <field name="facilityId" type="id"></field>
+      <field name="facilityId" type="id-long"></field>
       <field name="partDescription" type="description"></field>
       <field name="introductionDate" type="date-time"></field>
       <field name="releaseDate" type="date-time"></field>
@@ -2815,9 +2815,9 @@ under the License.
       <field name="salesDiscontinuationDate" type="date-time"></field>
       <field name="salesDiscWhenNotAvail" type="indicator"></field>
       <field name="internalName" type="description"></field>
-      <field name="brandName" type="name"></field>
+      <field name="brandName" type="description"></field>
       <field name="comments" type="comment"></field>
-      <field name="productName" type="name"></field>
+      <field name="productName" type="description"></field>
       <field name="description" type="description"></field>
       <field name="longDescription" type="very-long"></field>
       <field name="priceDetailText" type="description"></field>
@@ -4896,6 +4896,7 @@ under the License.
         <key-map field-name="agreementItemSeqId"/>
       </relation>
     </entity>
+    
     <view-entity entity-name="SupplierProductAndProduct"
       package-name="org.apache.ofbiz.product.supplier"
       title="Supplier-product and product antityview for purchase order entry">

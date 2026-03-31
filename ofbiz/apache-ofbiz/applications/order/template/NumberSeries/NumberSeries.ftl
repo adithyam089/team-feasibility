@@ -128,7 +128,7 @@
 
             <!-- Series Type -->
             <td>
-                <span class="badge">
+                <span class="badge-test">
                     ${SERIES_TYPE_LABELS[type]?if_exists!type!"N/A"}
                 </span>
             </td>
@@ -270,7 +270,7 @@
         font-size:14px;
     }
 
-    .badge {
+    .badge-test {
         background: linear-gradient(135deg,#eef3ff,#dbe6ff);
         color:var(--primary-dark);
         padding:6px 12px;

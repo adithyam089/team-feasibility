@@ -471,22 +471,22 @@ font-weight:bold;
 <tr>
 <td class="label">Enquiry Ref No</td>
 <td>
-<input type="text" id="enquiryRefNo" class="header-input">
+<input type="text" id="enquiryRefNo"  <#if custRequestId?has_content>value="${custRequestId}"</#if> class="header-input">
 </td>
 
 <td class="label">Customer Name</td>
 <td>
-<input type="text" id="customerName" class="header-input">
+<input type="text" id="customerName"  <#if partyId?has_content>value="${partyId}"</#if>class="header-input">
 </td>
 </tr>
 
 <tr>
 <td class="label">Part Number</td>
 <td>
-<input type="text" id="partNumber" class="header-input">
+<input type="text" id="partNumber" <#if productId?has_content>value="${productId}"</#if> class="header-input">
 </td>
 
-<td class="label">Drg Rev No / Date</td>
+<td class="label">Drg Rev No</td>
 <td>
 <input type="text" id="drgRevNo" class="header-input">
 </td>
@@ -495,7 +495,7 @@ font-weight:bold;
 <tr>
 <td class="label">Part Name</td>
 <td>
-<input type="text" id="partName" class="header-input">
+<input type="text" id="partName" <#if productName?has_content>value="${productName.productName!""}"</#if> class="header-input">
 </td>
 
 <td class="label">Date</td>
@@ -553,14 +553,16 @@ font-weight:bold;
                 </select></td>
              <td><div class="rpn1 risk-sum" ></div></td>
              <td><div class="cell-editable criteria" contenteditable="true"></div></td>
-            <td><div class="cell-editable" contenteditable="true"></div></td>
+            <td><div class="cell-editable" class="resbisible" contenteditable="true"></div></td>
         </tr>
         </#list>
+        <tr><td colspan="6" style="text-align:right;background-color:grey;color:white">PRE FEASIBILITY STATUS</td>
+        <td colspan="5" id="totalRpn"></td></tr>
       </tbody>
     </table>
   </div>
 
-   <footer class="footer">
+   <footer class="footer" >
       <div>
       <label for="preparer">Conclusion</label>
       <select id="conclusion">
@@ -830,11 +832,12 @@ function setupRiskCalculations(row) {
       criteria = "High";
       rpn1.classList.add("risk-high");
     }
-
+    updateTotalRPN();
     // Update the TD cell
     if (criteriaTd) {
       criteriaTd.textContent = criteria; // Put the criteria text into the cell
     }
+  
   }
 
   // Attach listeners
@@ -842,16 +845,42 @@ function setupRiskCalculations(row) {
     o1.addEventListener("change", updateRPN1);
     c1.addEventListener("change", updateRPN1);
     updateRPN1(); // Initial calculation
+    
   }
 
+}
+function updateTotalRPN() {
+    let total = 0;
+
+    document.querySelectorAll(".rpn1").forEach(el => {
+        let val = parseInt(el.innerText) || 0;
+        total += val;
+    });
+    console.log(total)
+    const totalEl = document.getElementById("totalRpn");
+    if (totalEl) {
+        totalEl.innerText = total;
+
+        // Optional color
+        if (total > 200) {
+            totalEl.style.color = "red";
+        } else {
+            totalEl.style.color = "green";
+        }
+    }
 }
 document.addEventListener("DOMContentLoaded", () => {
 document.querySelectorAll(".scroll-wrapper tbody tr").forEach(row => {
     setupRiskCalculations(row);
 });
+
 document.getElementById("SaveBtn").addEventListener("click", function () {
   let result = {};
-
+    checker=document.getElementById("docId").value
+    if(!checker){
+      alert("enter the Doc Number")
+      return;
+    }
     // HEADER VALUES
     result.header = {
         docId: document.getElementById("docId").value,
@@ -878,7 +907,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
             consequence: row.querySelector(".c1")?.value,
             rpn: row.querySelector(".risk-sum")?.innerText,
             criteria: row.querySelector(".criteria")?.innerText,
-            responsibility: row.cells[7].innerText.trim()
+            responsibility: row.querySelector(".resbisible")?.innerText.trim()
         };
 
         result.points.push(rowData);

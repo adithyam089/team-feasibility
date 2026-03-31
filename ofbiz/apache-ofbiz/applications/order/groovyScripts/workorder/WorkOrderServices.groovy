@@ -60,16 +60,16 @@ def createWorkOrder() {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    String inputId = parameters.seriesComment?.toString()?.trim()
-    logInfo("INPUT genId = '${inputId}'")
-
     GenericValue newEntity = makeValue('WorkOrderHeader', parameters)
     newEntity.statusId = parameters.statusId ?: 'WO_CREATED'
 
-    /* FETCH NumberSeries */
+    String seriesComment = parameters.seriesComment
     GenericValue numberSeries = from("NumberSeries")
-            .where("genId", inputId)
-            .queryFirst()
+                .where(
+                        "seriesType", "WO",
+                        "seriesComment", seriesComment
+                )
+                .queryFirst()
 
     if (!numberSeries) {
         return error("Invalid Series selection: ${inputId}")
@@ -79,15 +79,8 @@ def createWorkOrder() {
         return error("Selected Series is not valid for Work Order")
     }
 
-    /* FINANCIAL YEAR */
-    Calendar cal = Calendar.getInstance()
-    int year = cal.get(Calendar.YEAR)
-    int month = cal.get(Calendar.MONTH) + 1
-
-    int startYear = (month >= 4) ? year : year - 1
-    int endYear   = (month >= 4) ? year + 1 : year
-
-    String fy = String.format("%02d%02d", startYear % 100, endYear % 100)
+    
+    fy = numberSeries.seriesSequenceYear
 
     /* PREFIX */
     String baseSeries = numberSeries.series ?: "WO"
@@ -95,47 +88,14 @@ def createWorkOrder() {
 
     String prefix = baseSeries + "/" + nsComment + "/"
     String suffix = "/" + fy
+    nextSeq = numberSeries.seriesSequence
 
-    /* CUSTOM SEQUENCE */
-    def condition = EntityCondition.makeCondition(
-            "workOrderId",
-            EntityOperator.LIKE,
-            prefix + "%" + suffix
-    )
+    newEntity.seriesComment = parameters.seriesComment
 
-    def lastOrder = from("WorkOrderHeader")
-            .where(condition)
-            .orderBy("-workOrderId")
-            .queryFirst()
-
-    int nextNumber = 1
-
-    if (lastOrder && lastOrder.workOrderId) {
-        try {
-            String lastId = lastOrder.workOrderId
-            def parts = lastId.split("/")
-
-            if (parts.size() >= 4) {
-                String lastSeq = parts[2]
-
-                // ✅ ONLY allow 1–2 digit numbers (ignore 10007 etc.)
-                if (lastSeq ==~ /\d{1,2}/) {
-                    nextNumber = Integer.parseInt(lastSeq) + 1
-                } else {
-                    logInfo("Old large sequence detected (${lastSeq}), resetting to 01")
-                    nextNumber = 1
-                }
-            }
-        } catch (Exception e) {
-            logInfo("Sequence parse error, defaulting to 1")
-            nextNumber = 1
-        }
-    }
-
-    // ✅ FORMAT: 01, 02, 03...
-    String nextSeq = String.format("%02d", nextNumber)
-
-    /* FINAL ID */
+    logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
+    numberSeries.seriesSequence = nextSeq + 1
+    numberSeries.store()
+    
     newEntity.workOrderId = prefix + nextSeq + suffix
 
     logInfo("GENERATED WORK ORDER ID = " + newEntity.workOrderId)

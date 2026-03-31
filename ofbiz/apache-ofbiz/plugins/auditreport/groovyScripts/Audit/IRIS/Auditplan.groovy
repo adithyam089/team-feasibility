@@ -36,14 +36,13 @@ if (parameters.docId && parameters.printdoc) {
                 // Guard: only the preparer can send, and only if document is approved
                 def auditDoc = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
                 logInfo("Inside if condition Document: " + auditDoc)
-                if (auditDoc && auditDoc.statusId == "Document Approved By MR"
-                        && auditDoc.preparedBy?.equalsIgnoreCase(userLogin.userLoginId)) {
-
+                if (auditDoc && auditDoc.statusId == "Document Approved By MR") {
+							logInfo("Audit Document running: " + fematitle)
                         // Normalize — multi-select sends a list; single select sends a string
                         def senderList = parameters.senderApprover instanceof List
                                         ? parameters.senderApprover
                                         : [parameters.senderApprover]
-
+logInfo("Audit Document running: " + senderList)
                         senderList.each { recipientId ->
                                 // Avoid duplicate sends
                                 def alreadySent = from('DocumentApprovel').where(
