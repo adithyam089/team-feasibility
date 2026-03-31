@@ -208,7 +208,11 @@ under the License.
                 <entity-and entity-name="CustRequestItem" list="custRequestItems">
                     <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
                 </entity-and>
-
+                <if-compare field="parameters.statusId" operator="equals" value="CRQ_ACCEPTED">
+                    <set field="rpnCheck.custRequestId" from-field="custRequest.custRequestId"/>
+                    <set field="rpnCheck.statusId" from-field="parameters.statusId"/>
+                    <call-service service-name="rpnChecker" in-map-name="rpnCheck"/>
+            </if-compare>
                 <if-not-empty field="custRequestItems">
                     <iterate list="custRequestItems" entry="item">
                         <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>

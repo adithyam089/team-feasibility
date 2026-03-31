@@ -84,7 +84,7 @@ under the License.
                   <field-map field-name="entityName" value="Quote"/>
                   <field-map field-name="viewIndex" from-field="viewIndex"/>
                   <field-map field-name="viewSize" from-field="viewSize"/>
-                  <field-map field-name="orderBy" from-field="-createdStamp"/>
+                  <field-map field-name="orderBy" value="-createdStamp"/>
               </service>
           </actions>
         <auto-fields-entity entity-name="Quote" default-field-type="display"/>
@@ -332,6 +332,8 @@ under the License.
         <field name="reservLength"><hidden/></field>
         <field name="reservPersons"><hidden/></field>
         <field name="configId"><hidden/></field>
+        <field name="RpnComments"><hidden/></field>
+        <field name="rpnNumber"><hidden/></field>
         <!--
         <field name="isPromo" title="${uiLabelMap.OrderOrderIsPromo}">
             <drop-down allow-empty="true">

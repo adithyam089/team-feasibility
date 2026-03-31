@@ -8,8 +8,7 @@
     <screen name="main">
         <section>
             <actions>
-                <set field="headerItem" value="main"/><!-- this highlights the selected
-                menu-item with name "main" -->
+                <set field="headerItem" value="main"/>
             </actions>
             <widgets>
                 <decorator-screen name="PanguAiCommonDecorator" location="${parameters.mainDecoratorLocation}">

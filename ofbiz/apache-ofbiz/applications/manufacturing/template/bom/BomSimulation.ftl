@@ -105,6 +105,7 @@ under the License.
     <td width="25%">${uiLabelMap.ProductProductName}</td>
     <td width="8%" align="right">${uiLabelMap.CommonQuantity}</td>
     <td width="10%" align="right">Available Stock</td>
+    <td width="10%" align="right">Required Stock</td>
     <td width="6%" align="right">${uiLabelMap.ProductWeight}</td>
     <td width="6%" align="right">${uiLabelMap.FormFieldTitle_cost}</td>
     <td width="10%" align="right">${uiLabelMap.CommonTotalCost}</td>
@@ -139,6 +140,7 @@ under the License.
           </#if>
         </td>
 
+        <td align="right">${node.quantity!"" - productData.qoh!""}</td>
         <td align="right">${node.product.productWeight!}</td>
 
         <#if productData.unitCost?? && (productData.unitCost > 0)>

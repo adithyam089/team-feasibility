@@ -505,18 +505,7 @@ under the License.
                                 <include-form name="EditQuoteItem" location="component://order/widget/ordermgr/QuoteForms.xml"/>
                             </screenlet>
                         </container>
-                        <container style="righthalf">
-                            <section>
-                                <condition>
-                                    <not><if-empty field="quoteItemSeqId"/></not>
-                                </condition>
-                                <widgets>
-                                    <screenlet title="${uiLabelMap.OrderOrderQuoteTermList}">
-                                        <include-form name="ListQuoteTermItem" location="component://order/widget/ordermgr/QuoteForms.xml"/>
-                                    </screenlet>
-                                </widgets>
-                            </section>
-                        </container>
+                       
                     </decorator-section>
                 </decorator-screen>
             </widgets>

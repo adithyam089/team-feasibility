@@ -122,7 +122,7 @@ under the License.
               <#if orderItemAdjustment.orderAdjustmentTypeId == "SGST" || orderItemAdjustment.orderAdjustmentTypeId == "CGST" ||orderItemAdjustment.orderAdjustmentTypeId == "IGST">
 
                 <td align="right">
-                  <div style="font-size: xx-small;">
+                  <div style="font-size: 1.1rem;">
                       <#if orderItemAdjustment.orderAdjustmentTypeId??><b>Tax:</b> ${orderItemAdjustment.orderAdjustmentTypeId}%</#if>
                       <#if orderItemAdjustment.sourcePercentage??><b>${uiLabelMap.OrderRate}:</b> ${orderItemAdjustment.sourcePercentage}%</#if>
                    
@@ -131,7 +131,7 @@ under the License.
                 <td>&nbsp;</td>
                 <td>&nbsp;</td>
                 <td align="right">
-                  <div style="font-size: xx-small;">
+                  <div style="font-size: 1.1rem;">
                     <#if orderItemAdjustment.amountAlreadyIncluded?has_content>
                    
 
@@ -146,7 +146,7 @@ under the License.
                 <#if maySelectItems?default(false)><td>&nbsp;</td></#if>
                 <#else>
                 <td align="right">
-                  <div style="font-size: xx-small;">
+                  <div style="font-size: font-size: 1.1rem;">
                       <#if orderItemAdjustment.orderAdjustmentTypeId??><b>Discount:</b></#if>
                       <#if orderItemAdjustment.sourcePercentage??> ${orderItemAdjustment.sourcePercentage}%</#if>
                    
@@ -155,7 +155,7 @@ under the License.
                 <td>&nbsp;</td>
                 <td>&nbsp;</td>
                 <td align="right">
-                  <div style="font-size: xx-small;">
+                  <div style="font-size:font-size: 1.1rem;">
                     <#if orderItemAdjustment.amountAlreadyIncluded?has_content>
                       <@ofbizCurrency amount=orderItemAdjustment.amountAlreadyIncluded isoCode=currencyUomId/>
                     <#else>

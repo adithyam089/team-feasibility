@@ -96,6 +96,23 @@
         <value xml:lang="zh">账单记入客户会员标识</value>
         <value xml:lang="zh-TW">帳單記入客戶團體識別</value>
     </property>
+    <property key="HighRpnError">
+        <value xml:lang="ar">دليل طرف فوترة إلى العميل</value>
+        <value xml:lang="de">Rechnung an Kunde Akteur ID</value>
+        <value xml:lang="en">RPN value is greater than 200. Need Management Approval.</value>
+        <value xml:lang="es">Facturar a cliente con código</value>
+        <value xml:lang="fr">Réf. de facture client</value>
+        <value xml:lang="it">Fattura Al Cliente</value>
+        <value xml:lang="ja">請求先顧客取引先ID</value>
+        <value xml:lang="nl">Rekening naar relatie ID</value>
+        <value xml:lang="pt-BR">Fazer fatura para cliente com ID</value>
+        <value xml:lang="ro">Factura la Client</value>
+        <value xml:lang="ru">Счет на контрагента</value>
+        <value xml:lang="th">ใบเสร็จถึงรหัสกลุ่มลูกค้า</value>
+        <value xml:lang="vi">Thanh toán đến nhân viên bên khách hàng</value>
+        <value xml:lang="zh">账单记入客户会员标识</value>
+        <value xml:lang="zh-TW">帳單記入客戶團體識別</value>
+    </property>
     <property key="FormFieldTitle_cancelBackOrderDate">
         <value xml:lang="ar">إلغاء تاريخ أمر البيع/الشراء الخلفي</value>
         <value xml:lang="de">Datum des Lieferrücksstands annullieren</value>

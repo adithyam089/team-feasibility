@@ -374,5 +374,20 @@ under the License.
         <attribute name="subject" type="String" mode="OUT" optional="true"/>
         <attribute name="messageWrapper" type="org.apache.ofbiz.service.mail.MimeMessageWrapper" mode="OUT" optional="true"/>
         <attribute name="communicationEventId" type="String" mode="OUT" optional="true"/>
-    </service>   
+    </service> 
+        <service name="deleteCustRequest" engine="simple" default-entity-name="CustRequest"
+            location="component://order/minilang/request/CustRequestServices.xml" invoke="deleteCustRequest" auth="true">
+        <description>Delete a custRequest record in draft status</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+    <service name="rpnChecker"
+         engine="groovy"
+         location="component://order/groovyScripts/request/RpnChecker.groovy"
+         invoke="tester"
+         auth="true">
+
+    <attribute name="custRequestId" type="String" mode="IN" optional="false"/>
+    <attribute name="statusId" type="String" mode="IN" optional="false"/>
+
+</service>  
 </services>

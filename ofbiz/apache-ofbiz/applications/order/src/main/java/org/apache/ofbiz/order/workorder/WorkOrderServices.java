@@ -86,7 +86,7 @@ public class WorkOrderServices {
 
         sendMap.put("contentType", null);
         sendMap.put("sendFrom", "contact@pangun.tech");
-        sendMap.put("sendCc", null);
+        sendMap.put("sendCc", sendCc);
         sendMap.put("sendBcc", null);
         sendMap.put("sendTo", sendTo);
 

@@ -268,3 +268,11 @@ context.pointsList.each { data ->
 logInfo("point" + totalRpn)
 context.totalRpn = totalRpn
 }
+
+
+if(parameters.productId){
+    context.productId=parameters.productId
+    context.custRequestId=parameters.custRequestId
+    context.partyId=parameters.partyId
+    context.productName=from('Product').where('productId',parameters.productId).queryFirst()
+}

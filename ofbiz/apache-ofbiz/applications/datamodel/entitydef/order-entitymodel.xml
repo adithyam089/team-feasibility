@@ -1543,6 +1543,8 @@ under the License.
     <field name="uomId" type="id"></field>
     <field name="workEffortId" type="id"></field>
     <field name="custRequestId" type="id-long"></field>
+    <field name="rpnNumber" type="id-long"></field>
+    <field name="RpnComments" type="id-long"></field>
     <field name="custRequestItemSeqId" type="id"></field>
     <field name="quantity" type="fixed-point"></field>
     <field name="selectedAmount" type="fixed-point"></field>
@@ -2025,6 +2027,11 @@ under the License.
     <field name="reservLength" type="fixed-point"></field>
     <field name="reservPersons" type="fixed-point"></field>
     <field name="configId" type="id-long"></field>
+    <field name="feasibilityId" type="id-long"></field>
+    <field name="rpnNumber" type="id-long"></field>
+    <field name="rpnChecker" type="id-long"></field>
+     <field name="rpnCommand" type="id-long"></field>
+    <field name="feasibilityChecker" type="id-long"></field>
     <field name="description" type="description"></field>
     <field name="story" type="very-long"></field>
     <prim-key field="custRequestId" />

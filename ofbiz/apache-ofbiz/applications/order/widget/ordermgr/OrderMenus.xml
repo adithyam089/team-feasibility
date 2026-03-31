@@ -603,7 +603,7 @@ under the License.
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
             </link>
         </menu-item>
-        <!--<menu-item name="requestroles" title="${uiLabelMap.OrderRequestRoles}">
+        <menu-item name="requestroles" title="${uiLabelMap.OrderRequestRoles}">
             <condition>
                 <and>
                     <not><if-empty field="custRequest"/></not>
@@ -614,7 +614,7 @@ under the License.
             <link target="requestroles">
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
             </link>
-        </menu-item>-->
+        </menu-item>
         <menu-item name="requestitems" title="${uiLabelMap.OrderRequestItems}">
             <condition>
                 <and>
@@ -689,6 +689,7 @@ under the License.
             <condition disabled-style="disabled">
                 <and>
                     <not><if-empty field="custRequest"/></not>
+                    <if-compare field="checker" operator="equals" value="Y"/>
                     <if-compare field="custRequest.statusId" operator="equals" value="CRQ_DRAFT"/>
                 </and>
             </condition>
@@ -715,7 +716,6 @@ under the License.
                 <and>
                     <not><if-empty field="custRequest"/></not>
                     <if-compare field="custRequest.statusId" operator="equals" value="CRQ_ACCEPTED"/>
-
                     <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_PUR_QUOTE"/>
                 </and>
             </condition>
@@ -728,6 +728,7 @@ under the License.
             <condition>
                 <and>
                     <not><if-empty field="custRequest"/></not>
+                    <if-compare field="custRequest.statusId" operator="equals" value="CRQ_ACCEPTED"/>
                     <if-compare field="custRequest.stauts" operator="equals" value=""/>
                    <or>
                         <if-compare field="custRequest.custRequestTypeId" operator="equals" value="RF_QUOTE"/>

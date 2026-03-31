@@ -631,8 +631,25 @@ def createQuoteFromCustRequest() {
     List custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
 
     custRequestItems.each { GenericValue custRequestItem ->
+
+    BigDecimal rpn = custRequestItem.rpnNumber ? 
+        new BigDecimal(custRequestItem.rpnNumber.toString()) : null
+
+    String checker = custRequestItem.rpnChecker
+    if (rpn != null && rpn > 200) {
+
+        if (checker == "Y") {
+         
+            Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
+        } else {
+           
+            Debug.logInfo("Skipping QuoteItem for product ${custRequestItem.productId} due to high RPN and no approval", "QUOTE_CREATE")
+        }
+
+    } else {
         Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
     }
+}
 
     // Roles
     custRequest.getRelated('CustRequestParty', null, null, false)?.each { GenericValue custRequestParty ->
@@ -643,7 +660,7 @@ def createQuoteFromCustRequest() {
         ]
     }
 
-    return [successMessage: null, quoteId: quoteId]
+    return [successMessage: "Quote Is Created Successfuly ", quoteId: quoteId]
 }
 
 

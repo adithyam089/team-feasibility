@@ -521,7 +521,7 @@ font-weight:bold;
       <input type="text" id="drgRevNo" value="${feasibility.drgRevDate!""}" class="header-input" readonly>
     </td>
 
-    <td class="label">Drg Rev Date</td>
+    <td class="label">Date</td>
     <td>
       <input type="date" id="feasibilityDate" value="${feasibility.description!""}" class="header-input" readonly>
     </td>
@@ -578,6 +578,9 @@ font-weight:bold;
   </label></td>
         </tr>
         </#list>
+        <tr><td colspan="6" style="text-align:right;background-color:grey;color:white">PRE FEASIBILITY STATUS</td>
+        <td colspan="5">${totalRpn}</td></tr>
+       
       </tbody>
     </table>
   </div>
@@ -653,20 +656,16 @@ font-weight:bold;
           </#list>
         </#if>
       </footer>
-<div id="toast" class="toast"></div>
-    <button ><a style="color:white; font-size:1.2rem;" href="PreFeasibilityReport?preFeasibilityId=${feasibility.preFeasibilityId!""}">Print Document</a></button>
-  <button id="SaveBtn" style="color:white; font-size:1.4rem;">Update</button>
-  <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
-</div>
-<#if approver?has_content>
+      
+      <#if approver?has_content>
 <#else>
-    <section class="card">
         <form method="post" id="sendForm" action="ViewPreFeasibility">
             <input type="hidden" name="preFeasibilityId" value="${feasibility.preFeasibilityId!""}" />
             <input type="hidden" name="approver" value="done" />
             <input type="hidden" name="createApprover" value="done" />
-            <div class="grid">
-                <div class="form-group">
+            <footer> 
+            <div >
+                <div >
                 <label for="preparer">Submit for review/ approval</label>
                 <select name="senderApprover">
                     <#list userLoginList as login>
@@ -675,49 +674,14 @@ font-weight:bold;
                 </select>
                 </div>   
             </div>
+            </footer> 
             <button type="submit" >Send</button>
         </form>
-    </section>
 </#if>
 <#if docStatus?has_content>
     <#if docStatus == "Open">
         <#if approvalBox?has_content>
-            <form id="actionForm"
-                    method="post"
-                    action="ViewPreFeasibility">
-                <input type="hidden" name="flowId" value="${approvalBox.genId}" />  
-               <input type="hidden" name="preFeasibilityId" value="${feasibility.preFeasibilityId!""}" />
-               <input type="hidden" name="approver" value="done" />
-                <input type="hidden" name="approved" id="approvedFlag" />
-                <input type="hidden" name="open" value="done" />
-                <footer class="footer">
-                    <div>
-                        <label>Submit for review/ approval</label>
-                        <select name="senderApprover" id="sender">
-                            <option value=""></option>
-                            <#list userLoginList as login>
-                                <option value="${login.userLoginId}">
-                                    ${login.partyId}
-                                </option>
-                            </#list>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Remarks</label>
-                        <input type="text" name="remarks" required />
-                    </div>
-                    <div>
-                        <label>Clearence/Closed</label>
-                        <input type="text" name="role" required placeholder="Enter the Role"/>
-                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
-                    </div>
-                    <div>
-                        <input type="hidden" name="status"  required id="statusNew"/>
-                    </div>
-                </footer>
-                <button type="button" id="approveBtn">Clearence</button>
-                <button type="button" id="rejectBtn">Reject</button>
-            </form>
+            
         <#else>
         <#if approvals?has_content>
             <form id="actionForm"
@@ -756,42 +720,15 @@ font-weight:bold;
                 <button type="button" id="rejectBtn">Reject</button>
             </form>
         </#if>
-        <#if closedRequest?has_content>
-            <form id="actionForm"
-                method="post"
-                action="ViewPreFeasibility">
-                <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
-                <input type="hidden" name="preFeasibilityId"  value="${feasibility.preFeasibilityId!""}" />
-                <input type="hidden" name="closedDoc" value="done" />
-                <input type="hidden" name="approver" value="done" />
-                <input type="hidden" name="approved" id="approvedFlag" />
-                <footer class="footer">
-                    <div>
-                        <label>Submit for Close Request</label>
-                        <select name="senderApprover" id="sender">
-                            <option value=""></option>
-                            <#list userLoginList as login>
-                            <option value="${login.userLoginId}">
-                                ${login.partyId}
-                            </option>
-                            </#list>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Remarks</label>
-                        <input type="text" name="remarks" required />
-                    </div>
-                    <div>
-                        <input type="hidden" name="status"  required id="statusNew"/>
-                    </div>
-                </footer>
-                <button type="button" id="approveBtn"> Send</button>
-                <button type="button" id="rejectBtn" style="display:none">Reject</button>
-            </form>
-        </#if>
         </#if>
     </#if>
 </#if>
+<div id="toast" class="toast"></div>
+    <button ><a style="color:white; font-size:1.2rem;" href="PreFeasibilityReport?preFeasibilityId=${feasibility.preFeasibilityId!""}">Print Document</a></button>
+  <button id="SaveBtn" style="color:white; font-size:1.4rem;">Update</button>
+  <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
+</div>
+
 
 
 <div class="flow-container">

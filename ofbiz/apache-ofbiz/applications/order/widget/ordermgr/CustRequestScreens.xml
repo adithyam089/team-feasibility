@@ -132,6 +132,7 @@ under the License.
                 <entity-and entity-name="CustRequestItemNoteView" list="notes">
                     <field-map field-name="custRequestId" from-field="custRequestId"/>
                 </entity-and>
+                <script location="component://order/groovyScripts/quote/QuoteFeasibilityLink.groovy"/>
             </actions>
             <widgets>
                 <include-menu name="RequestSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
@@ -212,7 +213,6 @@ under the License.
                                     <if-has-permission permission="ORDERMGR" action="_PURCHASE_CREATE"/>
                                 </condition>
                                 <widgets>
-                                   
                                             <screenlet title="Purchase Request">
                                                 <include-form name="EditCustRequest" location="component://order/widget/ordermgr/CustRequestForms.xml"/> 
                                             </screenlet>
@@ -387,7 +387,7 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">
                     <decorator-section name="body">
-                        <screenlet title="${uiLabelMap.CommonId}:${custRequestItem.custRequestItemSeqId} ${custRequestItem.description}">
+                        <screenlet title="Item">
                             <container>
                                 <link target="requestitem" text="${uiLabelMap.OrderNewRequestItem}" style="buttontext">
                                     <parameter param-name="custRequestId"/>

@@ -70,41 +70,45 @@ def sendNotification() {
     logInfo("SendTo Email: " + sendTo)
 
     // ---------------- FROM EMAIL ----------------
-    def fromEmail = from("SystemProperty")
-            .where("systemPropertyId", "mail.smtp.auth.user")
-            .queryFirst()
-
-    def sendFromEmail = fromEmail?.systemPropertyValue ?: "noreply@company.com"
-
-    logInfo("From Email: " + sendFromEmail)
+    def fromEmailProp = from('SystemProperty')
+        .where('systemPropertyId', 'mail.smtp.auth.user').queryFirst()
+        logInfo("tested from upload" + fromEmailProp)
+    def sendFrom = fromEmailProp?.systemPropertyValue
 
     // ---------------- EMAIL CONTEXT ----------------
-    Map mailCtx = [
-            sendFrom: sendFromEmail,
-            sendTo: sendTo,
-            subject: "Audit Document Approval",
-            bodyScreenUri: "component://AuditReport/widget/AuditReportScreens.xml#defaultEmailTemplate",
-            contentType: "text/html",
-            userLogin: userLogin,
-            bodyParameters: [
-                    user: user.partyId,
-                    docId: docId,
-                    docType: docType
-            ]
+  
+    Map<String, Object> bodyParameters = [
+        docId     : docId,
+        docType   : docType,
+        user   : user.partyId,
+        userLogin : userLogin,
+        locale    : context.locale,
     ]
-
+    Map<String, Object> sendMap = [:]
+    sendMap.put("bodyScreenUri",
+        "component://AuditReport/widget/AuditReportScreens.xml#defaultEmailTemplate")
+    sendMap.put("bodyParameters", bodyParameters)
+    sendMap.put("userLogin",      userLogin)
+    sendMap.put("subject",        "Audit Document Approval")
+    sendMap.put("sendFrom",       sendFrom)
+    sendMap.put("sendTo",         sendTo)
+    sendMap.put("sendCc",         null)
+    sendMap.put("sendBcc",        null)
+    sendMap.put("contentType",    null)
+    logInfo("tested" + sendFrom)
+    // ---------- SEND EMAIL ----------
     try {
+        Map<String, Object> sendResp = dispatcher.runSync("sendMailFromScreen", sendMap)
+        logInfo("Mail Result: " + sendResp)
 
-        Map result = dispatcher.runSync("sendMailFromScreen", mailCtx)
-
-        logInfo("Mail Result: " + result)
-
-        if (ServiceUtil.isError(result)) {
-            return ServiceUtil.returnError(ServiceUtil.getErrorMessage(result))
+        if (ServiceUtil.isError(sendResp)) {
+            return ServiceUtil.returnError(ServiceUtil.getErrorMessage(sendResp))
         }
 
+        return ServiceUtil.returnSuccess("Email with PDF sent successfully to: " + sendTo)
+
     } catch (Exception e) {
-        logError("Mail Sending Error: " + e.getMessage())
+        logError("Failed to send email: " + e.getMessage())
         return ServiceUtil.returnError(e.getMessage())
     }
 
@@ -140,6 +144,7 @@ if (!sendTo) {
 // ---------- FETCH FROM EMAIL ----------
 def fromEmailProp = from('SystemProperty')
     .where('systemPropertyId', 'mail.smtp.auth.user').queryFirst()
+    logInfo("tested from upload" + fromEmailProp)
 def sendFrom = fromEmailProp?.systemPropertyValue
 
 // ---------- BUILD BODY PARAMETERS ----------
