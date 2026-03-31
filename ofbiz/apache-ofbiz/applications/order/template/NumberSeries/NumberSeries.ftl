@@ -95,64 +95,83 @@
         </div>
     </form>
     </div>
+<#-- ================================================= -->
+<#-- List -->
+<#-- ================================================= -->
+<h3>List of Number Series</h3>
 
-    <!-- ================================================= -->
-    <!-- List -->
-    <!-- ================================================= -->
-    <h3>List of Number Series</h3>
+<div class="card table-wrapper">
+<table>
+    <thead>
+        <tr>
+            <th>Gen ID</th>
+            <th>Series Type</th>
+            <th>Series</th>
+            <th>Comment</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
-    <div class="card table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>Gen ID</th>
-                <th>Series Type</th>
-                <th>Series</th>
-                <th>Comment</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        <#if seriesList?has_content>
-            <#list seriesList as s>
-                <tr>
-                    <td>${s.genId}</td>
+<tbody>
+<#if seriesList?has_content>
 
-                    <td>
-                        <span class="badge-test">
-                            ${SERIES_TYPE_LABELS[s.seriesType]!s.seriesType}
-                        </span>
-                    </td>
+    <#list seriesList as s>
 
-                    <td>${s.series}</td>
+        <#-- CLEAN VALUES -->
+        <#assign type = (s.seriesType!)?string?trim>
+        <#assign comment = (s.seriesComment!)?string?trim>
 
-                    <td>
-                        ${COMMENT_LABELS[s.seriesComment]!s.seriesComment}
-                    </td>
+        <tr>
 
-                    <td>
-                        <button class="edit-btn"
-                            data-id="${s.genId}"
-                            data-type="${s.seriesType}"
-                            data-series="${s.series}"
-                            data-comment="${s.seriesComment!""}">
-                            Edit
-                        </button>
-                        <button class="delete-btn"
-            data-id="${s.genId}">
-            Delete
-        </button>
-                    </td>
-                </tr>
-            </#list>
-        <#else>
-            <tr>
-                <td colspan="5" class="empty-row">No Number Series Found</td>
-            </tr>
-        </#if>
-        </tbody>
-    </table>
-    </div>
+            <!-- Gen ID -->
+            <td>${s.genId}</td>
+
+            <!-- Series Type -->
+            <td>
+                <span class="badge">
+                    ${SERIES_TYPE_LABELS[type]?if_exists!type!"N/A"}
+                </span>
+            </td>
+
+            <!-- Series -->
+            <td>${s.series!""}</td>
+
+            <!-- Comment -->
+            <td>
+                ${COMMENT_LABELS[comment]?if_exists!comment!"-"}
+            </td>
+
+            <!-- Actions -->
+            <td>
+                <button class="edit-btn"
+                    data-id="${s.genId}"
+                    data-type="${type}"
+                    data-series="${s.series!""}"
+                    data-comment="${comment!""}">
+                    Edit
+                </button>
+
+                <button class="delete-btn"
+                    data-id="${s.genId}">
+                    Delete
+                </button>
+            </td>
+
+        </tr>
+
+    </#list>
+
+<#else>
+
+    <tr>
+        <td colspan="5" class="empty-row">No Number Series Found</td>
+    </tr>
+
+</#if>
+</tbody>
+
+</table>
+</div>
 
     <!-- ================================================= -->
     <!-- Styles -->
@@ -166,6 +185,12 @@
         --text:#243044;
         --muted:#7c8ca5;
         --radius:14px;
+    }
+
+    body {
+        font-family: Inter, Segoe UI, Roboto, Arial;
+        background: linear-gradient(180deg,#f7f9fe,#eef2f9);
+        color: var(--text);
     }
 
     h2 { font-size:26px; font-weight:700; }
@@ -245,7 +270,7 @@
         font-size:14px;
     }
 
-    .badge-test {
+    .badge {
         background: linear-gradient(135deg,#eef3ff,#dbe6ff);
         color:var(--primary-dark);
         padding:6px 12px;
@@ -281,91 +306,162 @@
     }
 
     </style>
-
-    <!-- ================================================= -->
-    <!-- JavaScript -->
-    <!-- ================================================= -->
     <script>
-    const form = document.getElementById("numberSeriesForm");
-    const genId = document.getElementById("genId");
-    const submitBtn = document.getElementById("submitBtn");
-    const cancelBtn = document.getElementById("cancelBtn");
+const form = document.getElementById("numberSeriesForm");
+const genId = document.getElementById("genId");
+const submitBtn = document.getElementById("submitBtn");
+const cancelBtn = document.getElementById("cancelBtn");
 
-    document.querySelectorAll(".edit-btn").forEach(btn => {
-        btn.onclick = () => {
-            genId.value = btn.dataset.id;
-            seriesType.value = btn.dataset.type;
-            series.value = btn.dataset.series;
-            seriesComment.value = btn.dataset.comment;
+const seriesType = document.getElementById("seriesType");
+const series = document.getElementById("series");
+const seriesComment = document.getElementById("seriesComment");
 
-            submitBtn.textContent = "Update Number Series";
-            form.action = "<@ofbizUrl>updateNumberSeries</@ofbizUrl>";
-            cancelBtn.style.display = "inline-block";
-            window.scrollTo({ top:0, behavior:"smooth" });
-        };
-    });
+/* ================= EDIT ================= */
+document.querySelectorAll(".edit-btn").forEach(btn => {
+    btn.onclick = () => {
 
-    cancelBtn.onclick = () => {
-        form.reset();
-        genId.value = "";
-        submitBtn.textContent = "Save Number Series";
-        form.action = "<@ofbizUrl>createNumberSeries</@ofbizUrl>";
-        cancelBtn.style.display = "none";
+        console.log("===== EDIT CLICKED =====");
+        console.log("Dataset:", btn.dataset);
+
+        genId.value = btn.dataset.id;
+        seriesType.value = btn.dataset.type;
+        series.value = btn.dataset.series;
+        seriesComment.value = btn.dataset.comment;
+
+        // IMPORTANT: Apply filter AFTER setting value
+        filterComments();
+
+        submitBtn.textContent = "Update Number Series";
+        form.action = "<@ofbizUrl>updateNumberSeries</@ofbizUrl>";
+        cancelBtn.style.display = "inline-block";
+
+        window.scrollTo({ top:0, behavior:"smooth" });
     };
-    document.querySelectorAll(".delete-btn").forEach(btn => {
-        btn.onclick = () => {
-            const id = btn.dataset.id;
+});
 
-            if (confirm("Are you sure you want to delete this Number Series?")) {
-                window.location.href =
-                    "<@ofbizUrl>deleteNumberSeries</@ofbizUrl>?genId=" + id;
-            }
-        };
-    });
-    const seriesTypeSelect = document.getElementById("seriesType");
-    const seriesCommentSelect = document.getElementById("seriesComment");
+/* ================= CANCEL ================= */
+cancelBtn.onclick = () => {
+    console.log("===== CANCEL CLICKED =====");
 
-    function filterComments() {
+    form.reset();
+    genId.value = "";
 
-        const selectedType = seriesTypeSelect.value;
+    submitBtn.textContent = "Save Number Series";
+    form.action = "<@ofbizUrl>createNumberSeries</@ofbizUrl>";
+    cancelBtn.style.display = "none";
 
-        // Reset selection
-        seriesCommentSelect.value = "";
+    // Reset filter UI
+    filterComments();
+};
 
-        document.querySelectorAll("#seriesComment option").forEach(option => {
+/* ================= DELETE ================= */
+document.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.onclick = () => {
+        const id = btn.dataset.id;
 
-            if (option.value === "") return; // Skip placeholder
+        console.log("===== DELETE CLICKED =====");
+        console.log("Deleting ID:", id);
 
-            if (selectedType === "LEAD" || selectedType === "QUO") {
-                // Show only lead comments
-                option.style.display = option.classList.contains("lead-comment")
-                    ? "block"
-                    : "none";
-            } else {
-                // Show only normal comments
-                option.style.display = option.classList.contains("normal-comment")
-                    ? "block"
-                    : "none";
-            }
-        });
+        if (confirm("Are you sure you want to delete this Number Series?")) {
+            window.location.href =
+                "<@ofbizUrl>deleteNumberSeries</@ofbizUrl>?genId=" + id;
+        }
+    };
+});
+
+/* ================= FORM SUBMIT DEBUG ================= */
+form.addEventListener("submit", function(e) {
+
+    console.log("===== FORM SUBMIT =====");
+
+    console.log("Gen ID:", genId.value);
+    console.log("Series Type:", seriesType.value);
+    console.log("Series:", series.value);
+    console.log("Series Comment:", seriesComment.value);
+    console.log("Form Action:", form.action);
+
+    //  Ensure value is correctly picked
+    const selectedOption = seriesType.options[seriesType.selectedIndex];
+    console.log("Selected Option Object:", selectedOption);
+
+    if (!seriesType.value) {
+        console.error(" ERROR: Series Type is EMPTY. Form may not submit correctly.");
     }
 
-    // Run when dropdown changes
-    seriesTypeSelect.addEventListener("change", filterComments);
+    //  Full payload check
+    const formData = new FormData(form);
 
-    // Run once on page load (important for edit mode)
-    window.addEventListener("load", filterComments);
+    console.log("===== FULL FORM DATA =====");
+    formData.forEach((value, key) => {
+        console.log(key + ":", value);
+    });
 
-    </script>
+    //  Uncomment for debugging (stops backend)
+    // e.preventDefault();
+});
 
-    <!-- ================================================= -->
-    <!-- Alerts -->
-    <!-- ================================================= -->
-    <script>
-    <#if requestAttributes._EVENT_MESSAGE_??>
-    alert("${requestAttributes._EVENT_MESSAGE_}");
-    </#if>
-    <#if requestAttributes._ERROR_MESSAGE_??>
-    alert("${requestAttributes._ERROR_MESSAGE_}");
-    </#if>
-    </script>
+/* ================= FILTER COMMENTS ================= */
+const seriesTypeSelect = document.getElementById("seriesType");
+const seriesCommentSelect = document.getElementById("seriesComment");
+
+function filterComments() {
+
+    const selectedType = seriesTypeSelect.value;
+
+    console.log("===== FILTER COMMENTS =====");
+    console.log("Selected Type:", selectedType);
+
+    document.querySelectorAll("#seriesComment option").forEach(option => {
+
+        if (option.value === "") return;
+
+        // Nothing selected → show all
+        if (!selectedType) {
+            option.style.display = "block";
+            return;
+        }
+
+        //  RFQ + QUO → SHOW ALL 
+        if (selectedType === "RFQ" || selectedType === "QUO") {
+            option.style.display = "block";
+            return;
+        }
+
+        //  LEAD → only lead comments
+        if (selectedType === "LEAD") {
+            option.style.display = option.classList.contains("lead-comment")
+                ? "block"
+                : "none";
+            return;
+        }
+
+        //  Others → normal comments
+        option.style.display = option.classList.contains("normal-comment")
+            ? "block"
+            : "none";
+    });
+
+    // Ensure selected value is still valid
+    const selectedComment = seriesCommentSelect.value;
+
+    const visibleOption = Array.from(seriesCommentSelect.options).find(
+        opt => opt.value === selectedComment && opt.style.display !== "none"
+    );
+
+    if (!visibleOption) {
+        seriesCommentSelect.value = "";
+    }
+}
+/* ================= EVENTS ================= */
+seriesTypeSelect.addEventListener("change", () => {
+    console.log("===== SERIES TYPE CHANGED =====");
+    filterComments();
+});
+
+window.addEventListener("load", () => {
+    console.log("===== PAGE LOADED =====");
+
+    // Initial filter
+    filterComments();
+});
+</script>

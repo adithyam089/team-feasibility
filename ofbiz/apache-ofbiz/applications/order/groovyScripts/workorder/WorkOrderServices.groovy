@@ -47,124 +47,106 @@ def checkUpdateWorkOrderStatus() {
 /**
  * Create a new Quote.
  */
+
 def createWorkOrder() {
+
     if (parameters.partyId
             && parameters.partyId != userLogin.partyId
             && !security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuote', locale))
     }
 
-    // Create new entity and create all the fields.
-    GenericValue newEntity = makeValue('WorkOrderHeader', parameters)
-    newEntity.statusId = parameters.statusId ?: 'WO_CREATED'
-
-    // Create a non existing ID; if we have a productStoreId do it for the payToPartyId of that ProductStore
-    // according to PartyAcctgPreferences, otherwise get from standard sequence.
     if (!parameters.seriesComment) {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    String seriesComment = parameters.seriesComment
+    String inputId = parameters.seriesComment?.toString()?.trim()
+    logInfo("INPUT genId = '${inputId}'")
+
+    GenericValue newEntity = makeValue('WorkOrderHeader', parameters)
+    newEntity.statusId = parameters.statusId ?: 'WO_CREATED'
+
+    /* FETCH NumberSeries */
     GenericValue numberSeries = from("NumberSeries")
-                .where(
-                        "seriesType", "WO",
-                        "seriesComment", seriesComment
-                )
-                .queryFirst()
+            .where("genId", inputId)
+            .queryFirst()
 
     if (!numberSeries) {
-        return error("Number Series not configured for QUO - ${seriesComment}")
+        return error("Invalid Series selection: ${inputId}")
     }
 
-    /* --------------------------------------------------
-     * BASE SERIES
-     * -------------------------------------------------- */
-    String baseSeries = numberSeries.series        // IY/QUO
-    String nsComment  = numberSeries.seriesComment // MS
-     if (nsComment != seriesComment) {
-        return error("Series Comment mismatch between Quote and NumberSeries")
+    if (!"WO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
+        return error("Selected Series is not valid for Work Order")
     }
-    nextSeq = delegator.getNextSeqId("WorkOrderHeader")
-    newEntity.workOrderId = baseSeries + "/" + nsComment + "/" + nextSeq + "/2627"
 
-    // Finally create the record (should not exist already).
+    /* FINANCIAL YEAR */
+    Calendar cal = Calendar.getInstance()
+    int year = cal.get(Calendar.YEAR)
+    int month = cal.get(Calendar.MONTH) + 1
+
+    int startYear = (month >= 4) ? year : year - 1
+    int endYear   = (month >= 4) ? year + 1 : year
+
+    String fy = String.format("%02d%02d", startYear % 100, endYear % 100)
+
+    /* PREFIX */
+    String baseSeries = numberSeries.series ?: "WO"
+    String nsComment  = numberSeries.seriesComment?.toString()?.trim()
+
+    String prefix = baseSeries + "/" + nsComment + "/"
+    String suffix = "/" + fy
+
+    /* CUSTOM SEQUENCE */
+    def condition = EntityCondition.makeCondition(
+            "workOrderId",
+            EntityOperator.LIKE,
+            prefix + "%" + suffix
+    )
+
+    def lastOrder = from("WorkOrderHeader")
+            .where(condition)
+            .orderBy("-workOrderId")
+            .queryFirst()
+
+    int nextNumber = 1
+
+    if (lastOrder && lastOrder.workOrderId) {
+        try {
+            String lastId = lastOrder.workOrderId
+            def parts = lastId.split("/")
+
+            if (parts.size() >= 4) {
+                String lastSeq = parts[2]
+
+                // ✅ ONLY allow 1–2 digit numbers (ignore 10007 etc.)
+                if (lastSeq ==~ /\d{1,2}/) {
+                    nextNumber = Integer.parseInt(lastSeq) + 1
+                } else {
+                    logInfo("Old large sequence detected (${lastSeq}), resetting to 01")
+                    nextNumber = 1
+                }
+            }
+        } catch (Exception e) {
+            logInfo("Sequence parse error, defaulting to 1")
+            nextNumber = 1
+        }
+    }
+
+    // ✅ FORMAT: 01, 02, 03...
+    String nextSeq = String.format("%02d", nextNumber)
+
+    /* FINAL ID */
+    newEntity.workOrderId = prefix + nextSeq + suffix
+
+    logInfo("GENERATED WORK ORDER ID = " + newEntity.workOrderId)
+
     newEntity.create()
 
-    // If the logged in partyId that is creating the quote is not equal to the partyId
-    // then we associate it to the quote as the request taker.
-    // This is not done if they are the same e.g. a logged in customer that is
-    // creating a quote for its own sake.
-
-    // Set ProductStore's payToPartyId as internal organisation for quote.
-   
     def msg = UtilProperties.getMessage('OrderUiLabels', 'Work Order Created Successfully', locale)
-    return [successMessage: msg, workOrderId: newEntity.workOrderId]
-}
 
-/**
- * Update an existing quote.
- * @return quoteId
- */
-def updateWorkOrder() {
-    if (!security.hasEntityPermission('ORDERMGR', '_UPDATE', userLogin)) {
-        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunUpdateQuote', locale))
-    }
-    workOrderId = parameters.workOrderId
-    GenericValue workOrder = from('WorkOrderHeader').where('workOrderId', workOrderId).queryOne()
-   
-    workOrder.setNonPKFields(parameters)
-    workOrder.approver=userLogin.userLoginId
-    logInfo("Approver"+workOrder)
-    workOrder.store()
-
-    return success(UtilProperties.getMessage('OrderUiLabels', 'Work Order Updated Successfully', locale))
-}
-
-
-/**
- * Create a new QuoteItem, calculate the quoteUnitPrice from config or productPrice if not given.
- */
-
-def createWorkOrderItem() {
-    // Fetch WorkOrderHeader
-    GenericValue workOrder = from('WorkOrderHeader')
-            .where('workOrderId', parameters.workOrderId)
-            .queryOne()
-
-    if (!workOrder) {
-        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'Work Order Details Not Exist', locale))
-    }
-
-    // Security check
-    if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
-        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
-    }
-
-    // Fetch QuoteId from WorkOrderHeader
-    String quoteId = workOrder.getString("quoteId")
-
-    // Create WorkOrderItem
-    GenericValue workOrderItem = delegator.makeValidValue('WorkOrderItem', parameters)
-
-    // Set sequence ID if not present
-    if (!workOrderItem.workorderItemSeqId) {
-        delegator.setNextSubSeqId(workOrderItem, 'workorderItemSeqId', 5, 1)
-    }
-
-    // (Optional) store quoteId in WorkOrderItem if field exists
-    if (quoteId) {
-        workOrderItem.set("quoteId", quoteId)
-    }
-
-    // Create record
-    workOrderItem.create()
-
-    // Return response
     return [
-        successMessage: "Work Order Item created successfully",
-        workOrderId: workOrderItem.workOrderId,
-        workorderItemSeqId: workOrderItem.workorderItemSeqId,
-        quoteId: quoteId
+        successMessage: msg,
+        workOrderId   : newEntity.workOrderId
     ]
 }
 
