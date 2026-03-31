@@ -305,7 +305,8 @@
         background: #ffd4d4;
     }
 
-    </style><script>
+    </style>
+    <script>
 const form = document.getElementById("numberSeriesForm");
 const genId = document.getElementById("genId");
 const submitBtn = document.getElementById("submitBtn");
@@ -414,25 +415,43 @@ function filterComments() {
 
         if (option.value === "") return;
 
-        // If nothing selected → show all
+        // ✅ CASE 1: Nothing selected → show all
         if (!selectedType) {
             option.style.display = "block";
             return;
         }
 
-        if (selectedType === "LEAD" || selectedType === "QUO") {
+        // ✅ CASE 2: RFQ → SHOW ALL OPTIONS 🔥
+        if (selectedType === "RFQ") {
+            option.style.display = "block";
+            return;
+        }
+
+        // ✅ CASE 3: LEAD → only lead comments
+        if (selectedType === "LEAD") {
             option.style.display = option.classList.contains("lead-comment")
                 ? "block"
                 : "none";
-        } else {
+            return;
+        }
+
+        // ✅ CASE 4: QUO → only normal comments (optional, adjust if needed)
+        if (selectedType === "QUO") {
             option.style.display = option.classList.contains("normal-comment")
                 ? "block"
                 : "none";
+            return;
         }
+
+        // ✅ CASE 5: Others → normal comments
+        option.style.display = option.classList.contains("normal-comment")
+            ? "block"
+            : "none";
     });
 
-    //  Ensure selected comment is valid
+    // Ensure selected value is still valid
     const selectedComment = seriesCommentSelect.value;
+
     const visibleOption = Array.from(seriesCommentSelect.options).find(
         opt => opt.value === selectedComment && opt.style.display !== "none"
     );

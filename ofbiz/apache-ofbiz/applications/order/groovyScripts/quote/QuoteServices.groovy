@@ -116,11 +116,7 @@ def quoteSequenceEnforced() {
 
 /**
  * Create a new Quote.
- */
-import org.apache.ofbiz.entity.condition.EntityCondition
-import org.apache.ofbiz.entity.condition.EntityOperator
-
-def createQuote() {
+ */def createQuote() {
 
     if (parameters.partyId
             && parameters.partyId != userLogin.partyId
@@ -128,7 +124,9 @@ def createQuote() {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuote', locale))
     }
 
-    // Validate
+    // ===============================
+    // VALIDATION
+    // ===============================
     if (!parameters.seriesComment) {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
@@ -139,9 +137,9 @@ def createQuote() {
     GenericValue newEntity = makeValue('Quote', parameters)
     newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
 
-    /* --------------------------------------------------
-     * FETCH NumberSeries USING genId
-     * -------------------------------------------------- */
+    // ===============================
+    // FETCH NUMBER SERIES
+    // ===============================
     GenericValue numberSeries = from("NumberSeries")
             .where("genId", inputId)
             .queryFirst()
@@ -154,9 +152,9 @@ def createQuote() {
         return error("Selected Series is not valid for Quote")
     }
 
-    /* --------------------------------------------------
-     * FINANCIAL YEAR (APR → MAR)
-     * -------------------------------------------------- */
+    // ===============================
+    // FINANCIAL YEAR (APR → MAR)
+    // ===============================
     Calendar cal = Calendar.getInstance()
     int year = cal.get(Calendar.YEAR)
     int month = cal.get(Calendar.MONTH) + 1
@@ -166,75 +164,96 @@ def createQuote() {
 
     String fy = String.format("%02d%02d", startYear % 100, endYear % 100)
 
-    /* --------------------------------------------------
-     * BUILD PREFIX
-     * -------------------------------------------------- */
+    // ===============================
+    // BUILD PREFIX / SUFFIX
+    // ===============================
     String baseSeries = numberSeries.series ?: "QUO"
     String nsComment  = numberSeries.seriesComment?.toString()?.trim()
 
     String prefix = baseSeries + "/" + nsComment + "/"
     String suffix = "/" + fy
 
-    /* --------------------------------------------------
-     * CUSTOM SEQUENCE (PER SERIES + FY)
-     * -------------------------------------------------- */
+    logInfo("PREFIX = " + prefix)
+    logInfo("SUFFIX = " + suffix)
+
+    // ===============================
+    // FETCH ALL MATCHING QUOTES
+    // ===============================
     def condition = EntityCondition.makeCondition(
             "quoteId",
             EntityOperator.LIKE,
             prefix + "%" + suffix
     )
 
-    def lastQuote = from("Quote")
+    def quoteList = from("Quote")
             .where(condition)
-            .orderBy("-quoteId")
-            .queryFirst()
+            .queryList()
 
-    int nextNumber = 1
+    // ===============================
+    // FIND MAX SEQUENCE SAFELY
+    // ===============================
+    int maxSeq = 0
 
-    if (lastQuote && lastQuote.quoteId) {
+    quoteList.each { q ->
         try {
-            String lastId = lastQuote.quoteId
-            def parts = lastId.split("/")
+            if (q.quoteId) {
+                def parts = q.quoteId.split("/")
 
-            if (parts.size() >= 4) {
-                String lastSeq = parts[2]
+                if (parts.size() >= 4) {
+                    String seq = parts[2]
 
-                // ✅ Only allow 1–2 digit sequence
-                if (lastSeq ==~ /\d{1,2}/) {
-                    nextNumber = Integer.parseInt(lastSeq) + 1
-                } else {
-                    logInfo("Old large sequence detected (${lastSeq}), resetting to 01")
-                    nextNumber = 1
+                    // Allow only numeric sequence
+                    if (seq ==~ /\d{1,3}/) {
+                        int num = Integer.parseInt(seq)
+                        if (num > maxSeq) {
+                            maxSeq = num
+                        }
+                    } else {
+                        logInfo("Skipping invalid sequence: ${q.quoteId}")
+                    }
                 }
             }
         } catch (Exception e) {
-            logInfo("Sequence parse error, defaulting to 1")
-            nextNumber = 1
+            logInfo("Error parsing quoteId: ${q.quoteId}")
         }
     }
 
-    // ✅ Format → 01, 02, 03
-    String nextSeq = String.format("%02d", nextNumber)
+    int nextNumber = maxSeq + 1
 
-    /* --------------------------------------------------
-     * FINAL QUOTE ID
-     * -------------------------------------------------- */
+    // ===============================
+    // FORMAT SEQUENCE (01, 02, 100)
+    // ===============================
+    String nextSeq = (nextNumber < 10) ? "0" + nextNumber : String.valueOf(nextNumber)
+
+    logInfo("MAX SEQ = " + maxSeq)
+    logInfo("NEXT SEQ = " + nextSeq)
+
+    // ===============================
+    // FINAL QUOTE ID
+    // ===============================
     newEntity.quoteId = prefix + nextSeq + suffix
     newEntity.seriesComment = parameters.seriesComment
 
     logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
 
-    // Save
-    newEntity.create()
+    // ===============================
+    // SAVE
+    // ===============================
+    try {
+        newEntity.create()
+    } catch (Exception e) {
+        logError("QUOTE CREATION FAILED: " + e.getMessage())
+        return error("Unable to create Quote. Possible duplicate or DB issue.")
+    }
 
-    /* --------------------------------------------------
-     * ROLES (unchanged logic)
-     * -------------------------------------------------- */
+    // ===============================
+    // ROLES (UNCHANGED)
+    // ===============================
     if (parameters.partyId != userLogin.partyId) {
         run service: 'createQuoteRole', with: [
-            quoteId: newEntity.quoteId,
-            partyId: userLogin.partyId,
-            roleTypeId: 'REQ_TAKER'
+                quoteId   : newEntity.quoteId,
+                partyId   : userLogin.partyId,
+                roleTypeId: 'REQ_TAKER'
         ]
     }
 
@@ -247,17 +266,17 @@ def createQuote() {
 
     if (productStore?.payToPartyId) {
         run service: 'createQuoteRole', with: [
-            quoteId: newEntity.quoteId,
-            partyId: productStore.payToPartyId,
-            roleTypeId: 'INTERNAL_ORGANIZATIO'
+                quoteId   : newEntity.quoteId,
+                partyId   : productStore.payToPartyId,
+                roleTypeId: 'INTERNAL_ORGANIZATIO'
         ]
     }
 
     def msg = UtilProperties.getMessage('OrderUiLabels', 'OrderOrderQuoteCreatedSuccessfully', locale)
 
     return [
-        successMessage: msg,
-        quoteId: newEntity.quoteId
+            successMessage: msg,
+            quoteId      : newEntity.quoteId
     ]
 }
 /**
