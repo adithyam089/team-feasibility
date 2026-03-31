@@ -131,19 +131,19 @@ def quoteSequenceEnforced() {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    String inputId = parameters.seriesComment?.toString()?.trim()
+    String inputId = parameters.seriesComment
     logInfo("INPUT genId = '${inputId}'")
 
     GenericValue newEntity = makeValue('Quote', parameters)
     newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
 
-    // ===============================
-    // FETCH NUMBER SERIES
-    // ===============================
     GenericValue numberSeries = from("NumberSeries")
-            .where("genId", inputId)
+            .where(
+                        "seriesType", "QUO",
+                        "seriesComment", seriesComment
+                )
             .queryFirst()
-
+    logInfo("tested" + numberSeries)
     if (!numberSeries) {
         return error("Invalid Series selection: ${inputId}")
     }
@@ -151,91 +151,19 @@ def quoteSequenceEnforced() {
     if (!"QUO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
         return error("Selected Series is not valid for Quote")
     }
-
-    // ===============================
-    // FINANCIAL YEAR (APR → MAR)
-    // ===============================
-    Calendar cal = Calendar.getInstance()
-    int year = cal.get(Calendar.YEAR)
-    int month = cal.get(Calendar.MONTH) + 1
-
-    int startYear = (month >= 4) ? year : year - 1
-    int endYear   = (month >= 4) ? year + 1 : year
-
-    String fy = String.format("%02d%02d", startYear % 100, endYear % 100)
-
-    // ===============================
-    // BUILD PREFIX / SUFFIX
-    // ===============================
+    fy = numberSeries.seriesSequenceYear
     String baseSeries = numberSeries.series ?: "QUO"
     String nsComment  = numberSeries.seriesComment?.toString()?.trim()
 
     String prefix = baseSeries + "/" + nsComment + "/"
     String suffix = "/" + fy
-
-    logInfo("PREFIX = " + prefix)
-    logInfo("SUFFIX = " + suffix)
-
-    // ===============================
-    // FETCH ALL MATCHING QUOTES
-    // ===============================
-    def condition = EntityCondition.makeCondition(
-            "quoteId",
-            EntityOperator.LIKE,
-            prefix + "%" + suffix
-    )
-
-    def quoteList = from("Quote")
-            .where(condition)
-            .queryList()
-
-    // ===============================
-    // FIND MAX SEQUENCE SAFELY
-    // ===============================
-    int maxSeq = 0
-
-    quoteList.each { q ->
-        try {
-            if (q.quoteId) {
-                def parts = q.quoteId.split("/")
-
-                if (parts.size() >= 4) {
-                    String seq = parts[2]
-
-                    // Allow only numeric sequence
-                    if (seq ==~ /\d{1,3}/) {
-                        int num = Integer.parseInt(seq)
-                        if (num > maxSeq) {
-                            maxSeq = num
-                        }
-                    } else {
-                        logInfo("Skipping invalid sequence: ${q.quoteId}")
-                    }
-                }
-            }
-        } catch (Exception e) {
-            logInfo("Error parsing quoteId: ${q.quoteId}")
-        }
-    }
-
-    int nextNumber = maxSeq + 1
-
-    // ===============================
-    // FORMAT SEQUENCE (01, 02, 100)
-    // ===============================
-    String nextSeq = (nextNumber < 10) ? "0" + nextNumber : String.valueOf(nextNumber)
-
-    logInfo("MAX SEQ = " + maxSeq)
-    logInfo("NEXT SEQ = " + nextSeq)
-
-    // ===============================
-    // FINAL QUOTE ID
-    // ===============================
-    newEntity.quoteId = prefix + nextSeq + suffix
+    nextSeq = numberSeries.seriesSequence
+    newEntity.quoteId = prefix + "0" +nextSeq + suffix
     newEntity.seriesComment = parameters.seriesComment
 
     logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
-
+    numberSeries.seriesSequence = nextSeq + 1
+    numberSeries.store()
     // ===============================
     // SAVE
     // ===============================
@@ -730,7 +658,7 @@ def createQuoteFromCustRequest() {
             Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
         } else {
            
-            Debug.logInfo("Skipping QuoteItem for product ${custRequestItem.productId} due to high RPN and no approval", "QUOTE_CREATE")
+            logInfo("Skipping QuoteItem for product ${custRequestItem.productId} due to high RPN and no approval", "QUOTE_CREATE")
         }
 
     } else {

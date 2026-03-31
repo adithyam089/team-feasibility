@@ -3508,6 +3508,8 @@ under the License.
     title="Number Series Master">
     <field name="genId" type="id" />
     <field name="seriesNumber" type="integer" ></field>
+    <field name="seriesSequence" type="integer" ></field>
+    <field name="seriesSequenceYear" type="integer" ></field>
     <field name="series" type="long-varchar" />
     <field name="seriesType" type="long-varchar" />
     <field name="seriesComment" type="long-varchar" />
