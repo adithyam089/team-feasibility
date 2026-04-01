@@ -1,9 +1,10 @@
 import org.apache.ofbiz.service.ServiceUtil
 import groovy.json.JsonOutput
 def productId = parameters.productId
-
+def orderType = parameters.orderType
 def result = dispatcher.runSync("findOrders", [
     userLogin: userLogin,
+        orderTypeId : parameters.orderType,
         productId: productId,
         viewSize: 50
 ])
@@ -21,11 +22,15 @@ orderList.each { order ->
             .queryList()
 
     items.each { item ->
-
+        if(orderType == "SALES_ORDER"){
+            roleType="BILL_TO_CUSTOMER"
+        } else {
+            roleType = "BILL_FROM_VENDOR"
+        }
         // ✅ Get customer
         def role = from("OrderRole")
                 .where("orderId", order.orderId,
-                       "roleTypeId", "BILL_TO_CUSTOMER")
+                       "roleTypeId", roleType)
                 .queryFirst()
 
         def partyName = ""

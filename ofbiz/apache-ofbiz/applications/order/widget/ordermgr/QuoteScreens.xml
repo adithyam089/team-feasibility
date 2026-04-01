@@ -427,7 +427,7 @@ under the License.
                 <set field="titleProperty" value="OrderOrderQuoteListItems"/>
                 <set field="tabButtonItem" value="QuoteComparsionItem"/>
                 <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/quotecompare.js" global="true"/>
-                
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/purchasePriceHistory.js" global="true"/>
                 <set field="layoutSettings.styleSheets[]" value="/ordermgr/static/order.css" global="true"/>
                 <entity-one entity-name="Quote" value-field="quote" auto-field-map="true"/>
                 <entity-condition entity-name="PartyRoleAndPartyDetail" list="supplierList" >

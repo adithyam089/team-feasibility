@@ -8,7 +8,7 @@ function showPriceHistory(productId) {
         headers: {
             "Content-Type": "application/x-www-form-urlencoded"
         },
-        body: "productId=" + productId
+        body: "productId=" + productId+ "&orderType=" + "SALES_ORDER"
     })
     .then(res => res.json())
     .then(data => {
