@@ -524,14 +524,19 @@ under the License.
       <field name="reservPersons"><hidden/></field> 
       <field name="feasibilityId"><hidden/></field>
       <field name="rpnNumber"><hidden/></field>
-      <field name="rpnChecker" use-when="custRequestItem == null ||custRequestItem.rpnNumber == null"><hidden/></field>
-      <field name="rpnChecker"  title="Create Quote Without Feasibility" use-when="(custRequest.custRequestCategoryId != null)&amp;&amp;(custRequestItem.rpnNumber != null)">
-        <drop-down allow-empty="false">
-             <option key=" " description=" "/>
-            <option key="Y" description="Y"/>
-            <option key="N" description="N"/>
-        </drop-down>
-      </field>         
+<field name="rpnChecker"
+       use-when="custRequestItem == null || !custRequestItem.rpnNumber">
+    <hidden/>
+</field>
+<field name="rpnChecker"
+       title="Create Quote Without consider the RPN Number"
+       use-when="custRequestItem != null &amp;&amp; custRequestItem.rpnNumber != null">
+    <drop-down allow-empty="false">
+        <option key=" " description=" "/>
+        <option key="Y" description="Y"/>
+        <option key="N" description="N"/>
+    </drop-down>
+</field>        
       <field name="rpnCommand"><hidden/></field>
       <field name="feasibilityChecker"><hidden value="N"/></field>             
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">

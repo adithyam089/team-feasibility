@@ -395,7 +395,7 @@ under the License.
             <actions>
                 <set field="titleProperty" value="OrderOrderQuoteListItems"/>
                 <set field="tabButtonItem" value="ListQuoteItems"/>
-
+                <set field="layoutSettings.javaScripts[]" value="/ordermgr/static/priceHistory.js" global="true"/>
                 <set field="viewIndex" from-field="parameters.VIEW_INDEX" type="Integer"/>
                 <set field="viewSizeDefaultValue" value="${groovy: modelTheme.getDefaultViewSize()}" type="Integer"/>
                 <set field="viewSize" from-field="parameters.VIEW_SIZE" type="Integer" default-value="${viewSizeDefaultValue}"/>
@@ -411,7 +411,10 @@ under the License.
                     <decorator-section name="body">
                         <include-menu name="QuoteItemSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="${uiLabelMap.OrderOrderQuoteListItems}">
-                            <include-form name="ListQuoteItems" location="component://order/widget/ordermgr/QuoteForms.xml"/>
+                            <!-- <include-form name="ListQuoteItems" location="component://order/widget/ordermgr/QuoteForms.xml"/> -->
+                              <platform-specific>
+                                <html><html-template location="component://order/template/quote/QuoteListItem.ftl"/></html>
+                            </platform-specific>
                         </screenlet>
                     </decorator-section>
                 </decorator-screen>

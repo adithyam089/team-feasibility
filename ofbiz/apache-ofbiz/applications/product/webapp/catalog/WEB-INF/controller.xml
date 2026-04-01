@@ -2496,6 +2496,28 @@ under the License.
         <response name="success" type="view" value="EditSupplierProduct"/>
         <response name="error" type="view" value="EditSupplierProduct"/>
     </request-map>
+    <request-map uri="EditProductCustomers">
+        <security https="true" auth="true"/>
+        <response name="success" type="view" value="EditCustomerProduct"/>
+    </request-map>
+    <request-map uri="createCustomerProduct">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="createCustomerProduct"/>
+        <response name="success" type="view" value="EditCustomerProduct"/>
+        <response name="error" type="view" value="EditCustomerProduct"/>
+    </request-map>
+    <request-map uri="updateCustomerProduct">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="updateCustomerProduct"/>
+        <response name="success" type="view" value="EditCustomerProduct"/>
+        <response name="error" type="view" value="EditCustomerProduct"/>
+    </request-map>
+    <request-map uri="removeCustomerProduct">
+        <security https="true" auth="true"/>
+        <event type="service" path="" invoke="removeCustomerProduct"/>
+        <response name="success" type="view" value="EditCustomerProduct"/>
+        <response name="error" type="view" value="EditCustomerProduct"/>
+    </request-map>
     <request-map uri="createSupplierProductFeature">
         <security https="true" auth="true"/>
         <event type="service" path="" invoke="createSupplierProductFeature"/>
@@ -3215,6 +3237,7 @@ under the License.
     <view-map name="EditProductPaymentMethodTypes" type="screen" page="component://product/widget/catalog/ProductScreens.xml#EditProductPaymentMethodTypes"/>
     <view-map name="EditProductContentContent" type="screen" page="component://product/widget/catalog/ProductScreens.xml#EditProductContentContent"/>
     <view-map name="EditSupplierProduct" type="screen" page="component://product/widget/catalog/ProductScreens.xml#EditSupplierProduct"/>
+    <view-map name="EditCustomerProduct" type="screen" page="component://product/widget/catalog/ProductScreens.xml#EditCustomerProduct"/>
     <view-map name="EditProductConfigs" type="screen" page="component://product/widget/catalog/ProductScreens.xml#EditProductConfigs"/>
 
 
