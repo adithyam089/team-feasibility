@@ -139,11 +139,11 @@ under the License.
         <field name="workOrderDate" required-field="true"></field>
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
-     <field name="seriesComment" title="Numbering Series" required-field="false">
+   <field name="seriesComment" title="Numbering Series" required-field="false">
     <drop-down allow-empty="true">
         <entity-options 
             entity-name="NumberSeries" 
-            key-field-name="genId"
+          key-field-name="seriesComment"
             description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
                           seriesComment == 'BO' ? 'BroughtOut Items' :
                           seriesComment == 'RM' ? 'Raw Material' :

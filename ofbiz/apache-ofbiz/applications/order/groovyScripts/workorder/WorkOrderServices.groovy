@@ -50,66 +50,151 @@ def checkUpdateWorkOrderStatus() {
 
 def createWorkOrder() {
 
+    // ===============================
+    // SECURITY CHECK
+    // ===============================
     if (parameters.partyId
             && parameters.partyId != userLogin.partyId
             && !security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuote', locale))
     }
 
+    // ===============================
+    // VALIDATION
+    // ===============================
     if (!parameters.seriesComment) {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    GenericValue newEntity = makeValue('WorkOrderHeader', parameters)
-    newEntity.statusId = parameters.statusId ?: 'WO_CREATED'
-
     String seriesComment = parameters.seriesComment
+    logInfo("INPUT seriesComment = '${seriesComment}'")
+
+    // ===============================
+    // FETCH NUMBER SERIES
+    // ===============================
     GenericValue numberSeries = from("NumberSeries")
-                .where(
-                        "seriesType", "WO",
-                        "seriesComment", seriesComment
-                )
-                .queryFirst()
+            .where(
+                "seriesType", "WO",
+                "seriesComment", seriesComment
+            )
+            .queryFirst()
+
+    logInfo("Fetched NumberSeries = " + numberSeries)
 
     if (!numberSeries) {
-        return error("Invalid Series selection: ${inputId}")
+        return error("Invalid Series selection: ${seriesComment}")
     }
 
     if (!"WO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
         return error("Selected Series is not valid for Work Order")
     }
 
-    
-    fy = numberSeries.seriesSequenceYear
+    // ===============================
+    // DYNAMIC FINANCIAL YEAR
+    // ===============================
+    Calendar cal = Calendar.getInstance()
+    int year = cal.get(Calendar.YEAR)
+    int month = cal.get(Calendar.MONTH) + 1
 
-    /* PREFIX */
+    int startYear
+    int endYear
+
+    if (month >= 4) {
+        startYear = year % 100
+        endYear = (year + 1) % 100
+    } else {
+        startYear = (year - 1) % 100
+        endYear = year % 100
+    }
+
+    String fy = String.format("%02d%02d", startYear, endYear)
+
+    // ===============================
+    // PREFIX / SUFFIX
+    // ===============================
     String baseSeries = numberSeries.series ?: "WO"
     String nsComment  = numberSeries.seriesComment?.toString()?.trim()
 
     String prefix = baseSeries + "/" + nsComment + "/"
     String suffix = "/" + fy
-    nextSeq = numberSeries.seriesSequence
 
-    newEntity.seriesComment = parameters.seriesComment
+    // ===============================
+    // SEQUENCE (NULL SAFE)
+    // ===============================
+    Integer nextSeq = numberSeries.seriesSequence ?: 1
 
-    logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
-    numberSeries.seriesSequence = nextSeq + 1
-    numberSeries.store()
-    
-    newEntity.workOrderId = prefix + nextSeq + suffix
+    // ===============================
+    // CREATE ENTITY
+    // ===============================
+    GenericValue newEntity = makeValue('WorkOrderHeader', parameters)
+    newEntity.statusId = parameters.statusId ?: 'WO_CREATED'
+    newEntity.seriesComment = seriesComment
+
+    // ✅ 2-digit sequence
+    newEntity.workOrderId = prefix + String.format("%02d", nextSeq) + suffix
 
     logInfo("GENERATED WORK ORDER ID = " + newEntity.workOrderId)
 
-    newEntity.create()
+    // ===============================
+    // SAVE WORK ORDER
+    // ===============================
+    try {
+        newEntity.create()
+    } catch (Exception e) {
+        logError("WORK ORDER CREATION FAILED: " + e.getMessage())
+        return error("Unable to create Work Order.")
+    }
 
-    def msg = UtilProperties.getMessage('OrderUiLabels', 'Work Order Created Successfully', locale)
+    // ===============================
+    // UPDATE SEQUENCE
+    // ===============================
+    try {
+        numberSeries.seriesSequence = nextSeq + 1
+        numberSeries.store()
+    } catch (Exception e) {
+        logError("SEQUENCE UPDATE FAILED: " + e.getMessage())
+        return error("Work Order created but sequence update failed.")
+    }
+
+    // ===============================
+    // SUCCESS RESPONSE
+    // ===============================
+    def msg = "Work Order Created Successfully"
 
     return [
         successMessage: msg,
         workOrderId   : newEntity.workOrderId
     ]
 }
+def updateWorkOrder() {
+    if (!security.hasEntityPermission('ORDERMGR', '_UPDATE', userLogin)) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunUpdateQuote', locale))
+    }
+    workOrderId = parameters.workOrderId
+    GenericValue workOrder = from('WorkOrderHeader').where('workOrderId', workOrderId).queryOne()
+   
+    workOrder.setNonPKFields(parameters)
+    workOrder.approver=userLogin.userLoginId
+    logInfo("Approver"+workOrder)
+    workOrder.store()
 
+    return success(UtilProperties.getMessage('OrderUiLabels', 'Work Order Updated Successfully', locale))
+}
+def createWorkOrderItem() {
+    GenericValue workOrder = from('WorkOrderHeader').where(parameters).queryOne()
+    if (!workOrder) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'Work Order Details Not Exist', locale))
+    }
+    if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
+        return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
+    }
+    GenericValue workOrderItem = delegator.makeValidValue('WorkOrderItem', parameters)
+    if (!workOrderItem.workorderItemSeqId) {
+        delegator.setNextSubSeqId(workOrderItem, 'workorderItemSeqId', 5, 1)
+    }
+    workOrderItem.create()
+    return [successMessage: null, workOrderId: workOrderItem.workOrderId, workorderItemSeqId: workOrderItem.workorderItemSeqId]
+}
 /**
  * Update an existing QuoteItem.
  */
