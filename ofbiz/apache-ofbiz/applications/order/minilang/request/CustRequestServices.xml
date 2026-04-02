@@ -71,26 +71,15 @@ under the License.
     <set field="newEntity.custRequestId"
          from-field="parameters.custRequestId"/>
 
-    <else>
-        <!-- Get NumberSeries -->
-        <set from-field="parameters.seriesComment" field="findMapm.seriesComment"/>
-<set value="RFQ" field="findMapm.seriesType"/>
+<else>
 
-<find-by-and entity-name="NumberSeries" map="findMapm" list="assocs"/>
+    <!-- Call Groovy -->
+    <script location="component://order/groovyScripts/request/generateCustRequestId.groovy"/>
 
+    <!-- Use generated value -->
+    <set field="newEntity.custRequestId" from-field="generatedId"/>
 
-
-<first-from-list list="assocs" entry="numberSeries"/>
-
-<log level="info" message="NumberSeries FOUND = ${numberSeries}"/>
-
-<sequenced-id sequence-name="CustRequest" field="rawSeqId"/>
-
-<!-- Build final ID -->
-<set field="newEntity.custRequestId"
-     value="${numberSeries.series}${numberSeries.seriesComment}/${rawSeqId}/2627"/>
-
-    </else>
+</else>
 </if-not-empty>
 
         <create-value value-field="newEntity"/>
@@ -107,7 +96,7 @@ under the License.
         </if-not-empty>
         
         <!-- create also the item if key fields are provided -->
-        <!-- <if>
+        <if>
             <condition>
                 <or>
                     <not><if-empty field="parameters.productId"/></not>
@@ -121,7 +110,7 @@ under the License.
                 <set field="createItem.custRequestId" from-field="newEntity.custRequestId"/>
                 <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
             </then>
-        </if> -->
+        </if>
         <if>
             <condition>
                 <or>
@@ -204,6 +193,8 @@ under the License.
                     <set field="setStat.webSiteId" from-field="parameters.webSiteId"/>
                 </if-not-empty>
                 <call-service service-name="setCustRequestStatus" in-map-name="setStat"/>
+<<<<<<< HEAD
+=======
                 <!-- Update all CustRequestItems status same as CustRequest -->
                 <entity-and entity-name="CustRequestItem" list="custRequestItems">
                     <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
@@ -220,6 +211,7 @@ under the License.
                         <call-service service-name="updateCustRequestItem" in-map-name="updItem"/>
                     </iterate>
                 </if-not-empty>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
                 <if-not-empty field="isShowEvent">
                     <clear-field field="successMessage"/>
                 </if-not-empty>

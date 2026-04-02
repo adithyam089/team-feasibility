@@ -106,6 +106,127 @@ Timestamp toTimestampSafe(String dateStr) {
 
     context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
 
+
+
+def updateAuditSchedule() {
+
+    def userLogin = context.userLogin
+    def params = context.parameters
+
+    try {
+
+        if (!params.auditScheduleList) {
+            return ServiceUtil.returnError("No data received")
+        }
+
+        // ===============================
+        // ✅ FIX: PARSE JSON STRING
+        // ===============================
+        def jsonString = params.auditScheduleList
+        logInfo("RAW JSON: " + jsonString)
+
+        def auditScheduleDatas = new JsonSlurper().parseText(jsonString)
+
+        // ===============================
+        // NOW YOUR OLD CODE WORKS ✅
+        // ===============================
+
+        String docId = auditScheduleDatas.document[0].docId
+        logInfo("=== UPDATE START for DocId: " + docId)
+
+        /* ===============================
+           UPDATE HEADER
+        =============================== */
+
+        GenericValue header = from("InternalAuditScheduleHeader")
+                .where("docId", docId)
+                .queryOne()
+
+        if (!header) {
+            return ServiceUtil.returnError("Record not found")
+        }
+
+        header.set("iqaNo", auditScheduleDatas.document[0].iqa)
+        header.set("scheduleDate", auditScheduleDatas.document[0].date)
+        header.set("preparedBy",
+                auditScheduleDatas.document[0].prepare ?: userLogin.userLoginId)
+
+        header.set("addtionalDetail", auditScheduleDatas.document[0].management)
+        header.set("additionalPreviewer", auditScheduleDatas.document[0].acknowledge)
+
+        delegator.store(header)
+
+        /* ===============================
+           DELETE OLD NOTES
+        =============================== */
+
+        List<GenericValue> oldNotes = from("InternalAuditScheduleNotes")
+                .where("docId", docId)
+                .queryList()
+
+        oldNotes.each { note ->
+            delegator.removeValue(note)
+        }
+
+        /* ===============================
+           INSERT UPDATED NOTES
+        =============================== */
+
+        auditScheduleDatas.versionControl.each { data ->
+
+            def process = data.process
+            def auditDate = data.auditDate
+            def auditTime = data.auditTime
+            def auditName = data.auditName
+            def auditeeName = data.auditeeName
+            def scope = data.scope
+
+            for (int i = 0; i < process.size(); i++) {
+
+                String timeStr = auditTime[i]
+                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm")
+                java.util.Date dateObj = sdf.parse(timeStr)
+                Time sqlTime = new Time(dateObj.getTime())
+
+                GenericValue newNote = delegator.makeValue("InternalAuditScheduleNotes")
+                newNote.noteId = delegator.getNextSeqId("InternalAuditScheduleNotes")
+                newNote.docId = docId
+                newNote.department = process[i]
+                newNote.auditDate = auditDate[i]
+                newNote.time = sqlTime
+                newNote.auditeeName = auditName[i]
+                newNote.auditorName = auditeeName[i]
+                newNote.scopeAudit = scope[i]
+
+                delegator.create(newNote)
+            }
+        }
+
+        /* ===============================
+           UPDATE APPROVAL
+        =============================== */
+
+        GenericValue approval = from("DocumentApprovel")
+                .where("docId", docId)
+                .queryFirst()
+
+        if (approval) {
+            approval.set("partyId", auditScheduleDatas.document[0].senderApprover)
+            approval.set("statusId", "Send Acknowledgement to Auditor")
+            delegator.store(approval)
+        }
+
+        logInfo("=== UPDATE SUCCESS ===")
+
+        return ServiceUtil.returnSuccess("Audit Schedule Updated Successfully")
+
+    } catch (Exception e) {
+
+        Debug.logError(e, "Error in updateAuditSchedule", "AuditModule")
+        return ServiceUtil.returnError(e.getMessage())
+    }
+}
+
 def createAuditPlan() {
     def inputJson = parameters.auditPayload
     def delegator = delegator

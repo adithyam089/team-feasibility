@@ -144,7 +144,7 @@ under the License.
         </actions>
     </form>
 
-  <form name="ListRequestList" type="list" use-row-submit="true" list-name="custRequests" title="List of customer requests" sort-field-parameter-name="custRequestSortField"
+    <form name="ListRequestList" type="list" use-row-submit="true" list-name="custRequests" title="List of customer requests" sort-field-parameter-name="custRequestSortField"
         odd-row-style="alternate-row" header-row-style="header-row-2" default-table-style="basic-table hover-bar">
         <field name="custRequestId" sort-field="true">
             <hyperlink description="${custRequestId}" target="ViewRequest">
@@ -186,23 +186,22 @@ under the License.
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="RequestItems">
         <!--<auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>-->
      <!--  <field name="sequenceNum" required-field="true"></field>-->
-       <actions>
-        <script location="component://order/groovyScripts/request/RequestNewService.groovy" />
-       </actions>
-        <field name="reservPersons" title="S.No">
-            <display />
-        </field>
-        <field name="productId" title="Part No">
-            <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
+      <field name="serialNumber" title="S.No">
+            <display/>
         </field>
         <field name="quantity"><display/></field>
+<<<<<<< HEAD
+        <field name="description"><display/></field>
+=======
         
         <field name="rpnNumber" use-when="headerCheaker == Y"><display/></field>
         <field name="rpnCommand" use-when="headerCheaker == Y" title="Feasibility Status"><display/></field>
         <field name="description"><hidden/></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="custRequestId"><hidden/></field>
         <field name="reservLength"><hidden/></field>
         <field name="reservStart"><hidden/></field>
+        <field name="reservPersons"><hidden/></field>
         <field name="configId"><hidden/></field>
         <field name="maximumAmount"><hidden/></field>
         <field name="custRequestItemSeqId" widget-style="buttontext">
@@ -213,7 +212,10 @@ under the License.
         </field>
           <!-- <field name="supplierId"><display description="${groovy: supplierId?.replace('[','')?.replace(']','')}"/></field> -->
            <field name="supplierId"><hidden/></field>
-        
+        <field name="story" title="Detailed Description"><textarea read-only="true"/></field>
+        <field name="productId" title="${uiLabelMap.ProductProductId}">
+            <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
+        </field>
         <field name="custRequestResolutionId"><hidden/></field>
         <field name="statusId">
             <display-entity also-hidden="false" entity-name="StatusItem"/>
@@ -261,6 +263,7 @@ under the License.
         <field name="maximumAmount"><ignored/></field>
         <field name="reservStart"><ignored/></field>
         <field name="reservLength"><ignored/></field>
+        <field name="reservPersons"><ignored/></field>
         <field name="configId"><ignored/></field>
     </form>
 
@@ -403,7 +406,11 @@ under the License.
                 <option key="9" description="${uiLabelMap.WorkEffortPriorityNine}"/>
             </drop-down>
         </field>
+<<<<<<< HEAD
+        <field name="story" required-field="true" title="Detailed Description" use-when="custRequest==null"><textarea cols="30" rows="8" default-value="${communicationEvent.content}"/></field>
+=======
         <field name="reason" required-field="true" title="Detailed Description" ><textarea cols="30" rows="8" /></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="maximumAmountUomId">
             
             <hidden />
@@ -422,7 +429,7 @@ under the License.
             <!-- <lookup target-form-name="LookupPreferredContactMech" target-parameter="fromPartyId"/> -->
              <hidden/>
         </field>
-        <field name="requirementId" ><lookup target-form-name="LookupRequirement"/></field>
+        <field name="requirementId" required-field="true"><lookup target-form-name="LookupRequirement"/></field>
         <field name="requirementDate" required-field="true"></field>         
         <field name="referenceId"><hidden/></field>
         <field name="referenceDate"><hidden/></field>
@@ -451,13 +458,25 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-        <field name="seriesComment" title="Numbering Series" required-field="true">
-            <drop-down allow-empty="true" >
-                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
-                   
-                </entity-options>
-            </drop-down>
-        </field>
+        <field name="seriesComment" title="Numbering Series" required-field="false">
+    <drop-down allow-empty="true">
+        <entity-options 
+            entity-name="NumberSeries" 
+            key-field-name="genId"
+            description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
+                          seriesComment == 'BO' ? 'BroughtOut Items' :
+                          seriesComment == 'RM' ? 'Raw Material' :
+                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
+                          seriesComment == 'SUB' ? 'Subcontract' :
+                          seriesComment} (${seriesComment})">
+
+            <!--FILTER ADDED HERE -->
+            <entity-constraint name="seriesType" value="RFQ"/>
+                <entity-constraint name="series" value="RFQ"/>
+
+        </entity-options>
+    </drop-down>
+</field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="EditSmallCustRequest" extends="EditCustRequest">
@@ -480,8 +499,6 @@ under the License.
         <field name="custRequestResolutionId"><hidden/></field>
         <field name="supplierId"><hidden/></field>
         <field name="maximumAmount"><hidden/></field>
-        <field name="productId" required-field="true" title="Part No"><lookup target-form-name="LookupProduct"/></field>
-        <field name="quantity" required-field="true"><text/></field>
         <field use-when="custRequestItem==null" name="statusId" required-field="true">
            <hidden />
         </field>
@@ -503,12 +520,11 @@ under the License.
                 <option key="1"/>
             </drop-down>
         </field>
-        
-        <field name="description" ><hidden/></field>
-        <field use-when="custRequest.custRequestCategoryId == null" name="selectedAmount"><text/></field>
-        <field use-when="custRequest.custRequestCategoryId != null" name="selectedAmount"><hidden/></field>
-        <field name="story" required-field="true" title="Detailed Description"><text/></field>
-        <field use-when="custRequest.custRequestCategoryId == null" name="configId" title="${uiLabelMap.OrderSelectSupplier}">
+        <field name="productId" required-field="true"><lookup target-form-name="LookupProduct"/></field>
+        <field name="quantity" required-field="true"><text/></field>
+        <field name="description" required-field="true"><text/></field>
+        <field name="story" required-field="true" title="Detailed Description"><textarea cols="40" rows="6"/></field>
+        <field name="configId"  title="${uiLabelMap.OrderSelectSupplier}" >
             <drop-down allow-empty="false" >
                 <option key="" description="${uiLabelMap.OrderSelectSupplier}"/>
                 <entity-options entity-name="PartyRoleAndPartyDetail" key-field-name="partyId" description="${partyId}">
@@ -518,7 +534,6 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field use-when="custRequest.custRequestCategoryId != null" name="configId"><hidden/></field>
       <field name="reservStart"><hidden/></field>
       <field name="reservLength"><hidden/></field>
       <field name="reservPersons"><hidden/></field> 
@@ -542,6 +557,8 @@ under the License.
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit">
             <submit button-type="button"/>
         </field>
+<<<<<<< HEAD
+=======
         <sort-order>
                 <sort-field name="sequenceNum" />
                 <sort-field name="productId" />
@@ -554,6 +571,7 @@ under the License.
                 <sort-field name="configId" />
                 <sort-field name="rpnChecker" />
         </sort-order>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
     </form>
 
      <form name="EditCustRequest_enquiry" type="single" target="updaterequest" title="Request" default-map-name="custRequest"
@@ -588,7 +606,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
-        <field name="custRequestCategoryId"  required-field="true">
+        <field name="custRequestCategoryId"  required-field="false">
             <drop-down allow-empty="true">
                 <entity-options entity-name="CustRequestCategory"/>
             </drop-down>
@@ -665,20 +683,41 @@ under the License.
             <hidden value="INR"/>
         </field>
 
+<<<<<<< HEAD
+        <field name="parentCustRequestId"><lookup target-form-name="LookupCustRequest"/></field>
+=======
         <field name="openDateTime" title="Bid open date"></field>
         <field name="closedDateTime" title="Bid closed date"></field>
         <field name="parentCustRequestId"><hidden/></field>
+>>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-        <field name="seriesComment" title="Numbering Series" required-field="true">
-           <drop-down allow-empty="true" >
-                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
-                   
-                </entity-options>
-            </drop-down>
-        </field>
+       <field name="seriesComment" title="Numbering Series" required-field="false">
+    <drop-down allow-empty="true">
+        <entity-options 
+            entity-name="NumberSeries" 
+            key-field-name="genId"
+            description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
+                          seriesComment == 'BO' ? 'BroughtOut Items' :
+                          seriesComment == 'RM' ? 'Raw Material' :
+                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
+                          seriesComment == 'W' ? 'Marketing wandfluh' :
+                          seriesComment == 'SUB' ? 'Subcontract' :
+                          seriesComment == 'S' ? 'Servicing' :
+                          seriesComment == 'R' ? 'Regular' :
+                          seriesComment == 'N' ? 'New Product Development' :
+                          seriesComment == 'BUD' ? 'Budgetory' :
+                          seriesComment} (${seriesComment})">
+
+            <!--FILTER ADDED HERE -->
+             <entity-constraint name="seriesType" value="RFQ"/>
+            <entity-constraint name="series" value="ENQ"/>
+
+        </entity-options>
+    </drop-down>
+</field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="EditSmallCustRequest_enquiry" extends="EditCustRequest_enquiry">
@@ -719,7 +758,7 @@ under the License.
         <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <drop-down allow-empty="true">
                 <entity-options description="${uomId} - ${description}" entity-name="Uom" key-field-name="uomId">
-                    <entity-constraint name="numericCode" operator="equals" value="141"/>
+                    <!--<entity-constraint name="uomTypeId" operator="equals" value="CURRENCY_MEASURE"/>-->
                     <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>
@@ -864,19 +903,7 @@ under the License.
         </actions>
         <field name="custRequestId"><hidden/></field>
         <field name="custRequestTypeId" title="${uiLabelMap.CommonType}"><display-entity entity-name="CustRequestType"/></field>
-<field name="statusId" title="${uiLabelMap.CommonStatus}">
-    <display-entity 
-        entity-name="StatusItem"
-        description="${groovy:
-            'CRQ_ACCEPTED'.equals(statusId)
-                ? 'Approve'
-                : org.apache.ofbiz.entity.util.EntityUtilProperties.getPropertyValue(
-                    'general.properties',
-                    'status.' + statusId,
-                    delegator
-                  ) ?: delegator.findOne('StatusItem', ['statusId': statusId], true)?.description
-        }"/>
-</field>
+        <field name="statusId" title="${uiLabelMap.CommonStatus}"><display-entity entity-name="StatusItem"/></field>
         <field name="fromPartyId" title="${uiLabelMap.PartyPartyId}">
             <hyperlink description="${partyNameResultTo.fullName} [${custRequest.fromPartyId}]" target="/partymgr/control/viewprofile" target-type="inter-app">
                 <parameter param-name="partyId" from-field="custRequest.fromPartyId"/>
@@ -1027,7 +1054,7 @@ under the License.
         <field name="actualHours" map-name="taskResult.taskInfo"><display/></field>
     </form>
     <form name="EditRequestCustomer" extends="EditSmallCustRequest">
-        <field name="story" title="Detailed Description"><textarea cols="30" rows="10"/></field>
+        <field name="story" title="${uiLabelMap.CommonContent}"><textarea cols="30" rows="10"/></field>
         <field name="custRequestDate"><ignored/></field>
         <field name="description"><ignored/></field>
         <field name="custRequestName"><ignored/></field>

@@ -1,66 +1,5 @@
 <style>
 
- .flow-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 2rem 0;
-  }
-
-  .flow-item {
-      display: flex;
-      align-items: center;
-  }
-
-  .flow-circle {
-      width: 120px;
-      height: 120px;
-      border: 3px solid #000;
-      border-radius: 5%;
-      display: flex;
-      padding:10px;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      text-align: center;
-      background: #fff;
-  }
-  .flex{
-    flex-direction:column;
-  }
-  .flow-line {
-      width: 120px;
-      height: 3px;
-      background: #000;
-      position: relative;
-      margin: 0 10px;
-  }
-
-  .flow-text {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 13px;
-      font-weight: 600;
-      background: #fff;
-      padding: 0 6px;
-  }
-
-  .remarks-box {
-    margin-top: 8px
-    width: 220px;
-    padding: 8px;
-    border-radius: 6px;
-    background-color: #f1f3f8;
-    border-left: 4px solid #0c2d7c;
-    font-size: 1.2rem;
-  }
-
-  .remarks-text {
-    margin-top: 4px;
-    color: #333;
-  }
 
     .app-container {
     max-width: 1200px;
@@ -243,6 +182,9 @@ td .cell-editable:focus {
 }
 
 </style>
+<form id="updateForm" method="post" action="updateAuditSchedule">
+  <!-- ================= HIDDEN JSON ================= -->
+<input type="hidden" name="auditScheduleList" id="auditScheduleList">
 <div class="app-container">
     <header class="app-header" >
       <h1 style="color:white">Internal Audit Schedule</h1>
@@ -254,11 +196,13 @@ td .cell-editable:focus {
         <div class="grid">
           <div class="form-group"><label>Record No:</label><input type="text" id="formateId" value="${auditSchedule.docId!""}"></div>
           <div class="form-group"><label>IQA No:</label><input type="text" id="iqa" value="${auditSchedule.iqaNo!""}"></div> 
-          <div class="form-group"><label>Schedule Date</label><input type="text" id="date" value="${auditSchedule.scheduleDate!""}"></div>          
+          <div class="form-group"><label>Schedule Date</label><input type="date" id="date"
+value="${auditSchedule.scheduleDate?string('yyyy-MM-dd')!""}"></div>          
         </div>
       </section>
       <#--  <section class="card">
         <h2 class="card-title">Add Audit Information</h2>
+        
         <div class="grid">
             <div class="form-group full"><label>Process/Department</label><input type="text" name="docId"></div>
             <div class="form-group full"><label>Audit Date</label><input type="date" name="docVersion"></div>
@@ -271,6 +215,9 @@ td .cell-editable:focus {
       </section>  -->
       <section class="card">
         <h2 class="card-title">Audit Information</h2>
+        <button type="button" onclick="addRow()" class="btn btn-primary" style="margin-bottom:10px;">
+    + Add Row
+</button>
         <div >
             <div class="section-card">
                 <div class="section-title" onclick="toggleSection(this)">
@@ -285,20 +232,30 @@ td .cell-editable:focus {
                         <th>Auditee Name</th>
                         <th>Auditor Name</th>
                         <th>Scope Of Audit</th>
+                        
                     </tr>
                     </thead>
-                    <tbody>
-                        <#list auditScheduleNotes as note>
-                            <tr>
-                                <td>${note.department!""}</td>
-                                <td>${note.auditDate!""}</td>
-                                <td>${note.time!""}</td>
-                                <td>${note.auditeeName!""}</td>
-                                <td>${note.auditorName!""}</td>
-                                <td>${note.scopeAudit!""}</td>
-                            </tr>
-                        </#list>
-                    </tbody>
+                 <tbody id="auditTable">
+<#list auditScheduleNotes as note>
+<tr>
+    <td><input type="text" value="${note.department!""}"></td>
+    
+    <td>
+        <input type="date" 
+        value="${note.auditDate?string('yyyy-MM-dd')!""}">
+    </td>
+
+    <td>
+        <input type="time" 
+        value="${note.time?string('HH:mm')!""}">
+    </td>
+
+    <td><input type="text" value="${note.auditeeName!""}"></td>
+    <td><input type="text" value="${note.auditorName!""}"></td>
+    <td><input type="text" value="${note.scopeAudit!""}"></td>
+</tr>
+</#list>
+</tbody>
                 </table>
                 </div>
             </div>
@@ -310,11 +267,12 @@ td .cell-editable:focus {
         <div class="form-group full"><label></label><textarea rows="2" id="acknowledge" style="display:none">${auditSchedule.addtionalDetail!""}</textarea></div>
          <div class="form-group full"><label></label><input type="text" id="management" style="display:none" value="${auditSchedule.additionalPreviewer!""}"></div>
           <div class="form-group"><label>Prepared By</label><input type="text" id="prepare" value="${auditSchedule.preparedBy!""}"></div>
-          <#if role?has_content>
-          <#list role as data>
-              <div class="form-group"><label>${data.roleType!""}</label><input type="text" readonly value="${data.userLogin!""}"/></div>   
-          </#list>
-        </#if>       
+          <#if auditSchedule.approveBy?has_content>
+            <div class="form-group"><label>Acknowledged by</label><input type="text" id="approve" value="${auditSchedule.approveBy!""}"></div>  
+          </#if>
+          <#if remark?has_content>
+            <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
+          </#if>           
         </div>
       </section>
       <#if approval?has_content>
@@ -328,41 +286,29 @@ td .cell-editable:focus {
     <input type="hidden" name="approved" id="approvedFlag" />
 
     <div class="grid">
-         
-        <div>
-                        <label>Send Document To</label>
-                        <select name="senderApprover" id="sender">
-                            <option value=""></option>
-                            <#list userLoginList as login>
-                            <option value="${login.userLoginId}">
-                                ${login.partyId}
-                            </option>
-                            </#list>
-                        </select>
-                    </div>
-                    <div>
-                        <label>Remarks</label>
-                        <input type="text" name="remarks" required />
-                    </div>
-                    <div>
-                        <label>Approver/Reviewer/Acknowledged</label>
-                        <input type="text" name="role" required placeholder="Enter the Role"/>
-                        <input type="text" name="roleName" placeholder="Enter the Name" required/>
-                    </div>
+        <div class="form-group">
+        <label>Remarks</label>
+        <input type="text" name="remarks" required />
+        </div> 
+         <div class="form-group">
+        <label>Acknowledged by</label>
+        <input type="text" name="acknowldge" required />
+        </div> 
     </div>
     </form>
-      <button type="button" id="approveBtn">Accept</button>
+      <button type="button" id="approveBtn">Acknowledged</button>
       <button type="button" id="rejectBtn">Reject</button>
        </section>
 </#if>
-<#--  <#if docSender?has_content>
+<#if docSender?has_content>
+    
     <section class="card">
             <form method="post" id="sendForm" action="ViewAuditSchedule">
                 <input type="hidden" name="docId" value="${docId}" />
                 <input type="hidden" name="schedule" value="done" />
                 <div class="grid">
                     <div class="form-group">
-                        <label for="preparer">Share Document for Viewing</label>
+                        <label for="preparer">Send Document To</label>
                         <select name="senderApprover">
                             <#list userLoginList as login>
                             <option value="${login.userLoginId}">${login.partyId}</option>
@@ -374,9 +320,9 @@ td .cell-editable:focus {
             </form>
            
          </section>
-    </#if>  -->
+    </#if>
   
-    <#--  <#if listOfView?has_content>
+    <#if listOfView?has_content>
        <section class="card">
      <h2 class="card-title">Document Shared  Details</h2>
     <table class=" sender-table">
@@ -395,76 +341,144 @@ td .cell-editable:focus {
             </#list>
         </table>
          </section>
-    </#if>  -->
+    </#if>
        
       <div class="form-actions">
       <button type="button" id="emailBtn" class="btn btn-primary">
 Send Email
 </button>
+<button type="button" id="updateBtn">Update</button>
         <button ><a style="color:white; font-size:1.2rem;" href="AuditScheduleReport?printDoc=done&docId=${auditSchedule.docId}">Print Document</a></button>
       </div>
     </main>
   </div>
-  <div class="flow-container">
-    <#if auditSchedule.preparedBy?has_content>
-      <div class="flow-item">
-          <div class="flow-circle">Prepared By    ${auditSchedule.preparedBy!""}</div>
-      </div>
-    </#if>
-    <#if approvalList?has_content>
-  <#list approvalList as approval>
 
-    <div class="flow-line">
-      <span class="flow-text">Send To -</span>
-    </div>
 
-    <div class="flow-item">
-      <div class="flow-circle flex">
-        <p>
-        ${approval.partyId}
-        <br/>
-        <#if approval.shiftStatusId?has_content>
-          Approved
-        <#else>
-          ${approval.statusId}
-        </#if>
-        </p>
-        
-      
-      <#if approval.remarksContent?has_content>
-        <div class="remarks-box">
-          <strong>Remarks:</strong>
-          <div class="remarks-text">
-            ${approval.remarksContent!""}
-          </div>
-        </div>
-      </#if>
-      </div>
-    </div>
+</form><script>
 
-  </#list>
-    </#if>
-</div>
-<script>
+// ================= SEND =================
 document.getElementById("SendBtn")?.addEventListener("click", function () {
-            document.getElementById("sendForm").submit();
-    });
-    document.getElementById("approveBtn")?.addEventListener("click", function () {
-            document.getElementById("approvedFlag").value = "ti";
-            console.log("work here")
-            document.getElementById("actionForm").submit();
-        });
-        document.getElementById("rejectBtn")?.addEventListener("click", function () {
-            document.getElementById("approvedFlag").value = "re"; // reject
-            document.getElementById("actionForm").submit();
-        });
-        document.getElementById("emailBtn").addEventListener("click", function () {
+    document.getElementById("sendForm").submit();
+});
+
+// ================= APPROVE =================
+document.getElementById("approveBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "ti";
+    document.getElementById("actionForm").submit();
+});
+
+// ================= REJECT =================
+document.getElementById("rejectBtn")?.addEventListener("click", function () {
+    document.getElementById("approvedFlag").value = "re";
+    document.getElementById("actionForm").submit();
+});
+
+// ================= EMAIL POPUP =================
+document.getElementById("emailBtn")?.addEventListener("click", function () {
     document.getElementById("emailPopup").style.display = "block";
 });
 
 function closeEmail(){
     document.getElementById("emailPopup").style.display = "none";
 }
+
+// ================= UPDATE =================
+document.getElementById("updateBtn").addEventListener("click", function () {
+
+    try {
+
+        // ================= HEADER =================
+        let documentData = {
+            docId: document.getElementById("formateId").value.trim(),
+            iqa: document.getElementById("iqa").value.trim(),
+            date: document.getElementById("date").value, // yyyy-MM-dd
+            prepare: document.getElementById("prepare").value.trim(),
+            management: document.getElementById("management")?.value || "",
+            acknowledge: document.getElementById("acknowledge")?.value || ""
+        };
+
+        // ================= TABLE =================
+        let process = [], auditDate = [], auditTime = [],
+            auditName = [], auditeeName = [], scope = [];
+
+        document.querySelectorAll("#auditTable tr").forEach(row => {
+
+            let inputs = row.querySelectorAll("input");
+
+            // ensure valid row
+            if (inputs.length >= 6) {
+
+                let p  = inputs[0].value.trim();
+                let ad = inputs[1].value;
+                let at = inputs[2].value;
+                let an = inputs[3].value.trim();
+                let ae = inputs[4].value.trim();
+                let sc = inputs[5].value.trim();
+
+                // skip empty rows
+                if (!p && !ad && !at && !an && !ae && !sc) return;
+
+                process.push(p);
+                auditDate.push(ad);
+                auditTime.push(at);
+                auditName.push(an);
+                auditeeName.push(ae);
+                scope.push(sc);
+            }
+        });
+
+        // ================= VALIDATION =================
+        if (process.length === 0) {
+            alert("Please add at least one audit row");
+            return;
+        }
+
+        // ================= FINAL JSON =================
+        let finalData = {
+            document: [documentData],
+            versionControl: [{
+                process: process,
+                auditDate: auditDate,
+                auditTime: auditTime,
+                auditName: auditName,
+                auditeeName: auditeeName,
+                scope: scope
+            }]
+        };
+
+        let jsonString = JSON.stringify(finalData);
+
+        console.log("FINAL JSON:", jsonString);
+
+        document.getElementById("auditScheduleList").value = jsonString;
+
+        // ================= SUBMIT =================
+        document.getElementById("updateForm").submit();
+
+    } catch (e) {
+        console.error("ERROR:", e);
+        alert("JS Error: " + e.message);
+    }
+
+});
+
+// ================= ADD ROW =================
+function addRow() {
+
+    let row = `
+    <tr>
+        <td><input type="text" placeholder="Department"></td>
+        <td><input type="date"></td>
+        <td><input type="time"></td>
+        <td><input type="text" placeholder="Auditee"></td>
+        <td><input type="text" placeholder="Auditor"></td>
+        <td><input type="text" placeholder="Scope"></td>
+    </tr>
+    `;
+
+    document.getElementById("auditTable").insertAdjacentHTML("beforeend", row);
+}
+
 </script>
 
 
