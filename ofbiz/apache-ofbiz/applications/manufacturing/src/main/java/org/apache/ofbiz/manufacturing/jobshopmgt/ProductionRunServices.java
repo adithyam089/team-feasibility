@@ -4272,13 +4272,13 @@ public class ProductionRunServices {
             if ("PRUN_CLOSED".equals(statusId)) {
                 // Put in warehouse the products manufactured
                 serviceContext.clear();
-                serviceContext.put("workEffortId", productionRunId);
-                serviceContext.put("userLogin", userLogin);
-                serviceResult = dispatcher.runSync("productionRunProduce", serviceContext);
-                if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
-                }
-                serviceContext.clear();
+                // serviceContext.put("workEffortId", productionRunId);
+                // serviceContext.put("userLogin", userLogin);
+                // serviceResult = dispatcher.runSync("productionRunProduce", serviceContext);
+                // if (ServiceUtil.isError(serviceResult)) {
+                //     return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                // }
+                // serviceContext.clear();
                 serviceContext.put("productionRunId", productionRunId);
                 serviceContext.put("statusId", "PRUN_CLOSED");
                 serviceContext.put("userLogin", userLogin);

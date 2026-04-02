@@ -90,26 +90,8 @@
         <#list orderItems as orderItem>
         
         <#assign product = orderItem.getRelatedOne("Product", false)>
-        <#assign productCategoryMemberList = delegator.findByAnd("ProductCategoryMember",{"productId": orderItem.productId},null,false) />
-            <#if productCategoryMemberList?has_content>
-                <#assign pcm = productCategoryMemberList[0]>
-                <#assign categoryId = pcm.productCategoryId>
-            <#else>
-                <#assign categoryId = "">
-            </#if>
 
-            <#if categoryId?has_content>
-                <#assign taxsDetils = delegator.findByAnd("TaxAuthorityRateProduct", {"productCategoryId": categoryId,"taxAuthorityRateTypeId": "SALES_TAX"},null,false) /> 
-
-                    <#if taxsDetils?has_content>
-                        <#assign tax = taxsDetils[0]>
-                        ${tax.taxAuthorityRateSeqId} : ${tax.taxPercentage!""}%
-                        <#else>
-                        (No Sales Tax Found)
-                    </#if>
-            <#else>
-                (No Category Found)
-            </#if>
+           
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
@@ -184,14 +166,14 @@
     
     </fo:block>
     <fo:block >
-            <fo:table table-layout="fixed" width="100%" font-size="9pt" >
+            <fo:table table-layout="fixed" width="100%" font-size="8pt" >
                 <fo:table-column column-width="20%"/>
-                <fo:table-column column-width="40%"/>
-                <fo:table-column column-width="40%"/>
+                <fo:table-column column-width="60%"/>
+                <fo:table-column column-width="20%"/>
                 <fo:table-body>   
                     <fo:table-row >
                             <fo:table-cell  padding="5pt" text-align="right"  number-columns-spanned="2">
-                                <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal}</fo:block>
+                                <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal} :</fo:block>
                             </fo:table-cell>
                             <fo:table-cell padding="5pt" text-align="right">
                             
@@ -206,7 +188,7 @@
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
                         <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalShippingAndHandling}</fo:block>
+                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalShippingAndHandling} :</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
                             <fo:block font-family="NotoSans"><@ofbizCurrency amount=shippingAmount isoCode=currencyUomId/></fo:block>
@@ -279,7 +261,7 @@
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
                         <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">Discount</fo:block>
+                            <fo:block font-weight="bold">Discount :</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
                             <fo:block font-family="NotoSans"><@ofbizCurrency amount=discountTotalAmount isoCode=currencyUomId/></fo:block>
@@ -289,7 +271,7 @@
                 <#if grandTotal != 0>
                     <fo:table-row>
                         <fo:table-cell number-columns-spanned="2" padding="5pt" text-align="right">
-                            <fo:block font-weight="bold">Total Amount:</fo:block>
+                            <fo:block font-weight="bold">Total Amount :</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right">
                             <fo:block font-family="NotoSans"><@ofbizCurrency amount=orderSubTotal+taxAmountPurchase+shippingAmount isoCode=currencyUomId/></fo:block>

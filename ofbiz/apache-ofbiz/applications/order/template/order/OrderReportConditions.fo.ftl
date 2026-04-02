@@ -20,16 +20,16 @@ under the License.
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
  <!-- Terms, conditions, signature and footer -->
     <fo:block space-before="10pt">
-      <fo:block font-weight="bold" font-size="9pt">Terms and Conditions:</fo:block>
+      <fo:block font-weight="bold" font-size="8pt">Terms and Conditions:</fo:block>
       <#if orderTerms?has_content && orderTerms.size() gt 0>
         <#list orderTerms as orderTerm>
-            <fo:block text-indent="0.2in"  padding="2pt">
-              ${orderTerm_index + 1} .${orderTerm.getRelatedOne("TermType", false).get("description",locale)} : ${orderTerm.description?default("")} 
+            <fo:block text-indent="0.2in"  font-size="8pt"  padding="2pt">
+              ${orderTerm_index + 1} .<fo:inline font-weight="bold">${orderTerm.getRelatedOne("TermType", false).get("description",locale)}</fo:inline> : ${orderTerm.description?default("")} 
             </fo:block>
         </#list>
     </#if>
       <fo:block space-before="15pt">
-        <fo:table table-layout="fixed" width="100%" font-size="9pt">
+        <fo:table table-layout="fixed" width="100%" font-size="8pt">
           <fo:table-column column-width="50%"/>
           <fo:table-column column-width="50%"/>
           <fo:table-body>

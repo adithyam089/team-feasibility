@@ -56,7 +56,7 @@ under the License.
                         DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL ESTATE, AMBATTUR
                     </fo:block>
                     <fo:block text-align="right" font-size="9pt" line-height="12pt">
-                        CHENNAI, Tamil Nadu, 600 098
+                        CHENNAI, TAMIL NADU, 600 098
                     </fo:block>
                     <fo:block text-align="right" font-size="9pt" line-height="12pt" >
                         GSTIN : 33AAACI0926J1ZV. Phone : +91-44-26252073 / 26252173.
@@ -67,7 +67,7 @@ under the License.
             </fo:table-cell>
         </fo:table-row>
         <#else>
-            <fo:table-row height="60pt">
+            <fo:table-row height="60pt" border="0.7pt solid lightgrey">
                 
                 <!-- Left Column (Company Logo) -->
                 <fo:table-cell padding="4pt" display-align="center">
@@ -75,55 +75,45 @@ under the License.
                         <fo:external-graphic 
                             src="<@ofbizContentUrl>/helveticus/images/companyLogo.png</@ofbizContentUrl>" 
                             content-width="<#if delivery?has_content>0.8in
-                <#else>0.6in</#if>" 
+                <#else>0.9in</#if>" 
                             content-height="scale-to-fit" 
                             scaling="uniform"/>
                     </fo:block>
                 </fo:table-cell>
                 <#if delivery?has_content>
-                    <fo:table-cell padding="4pt" display-align="center">
+                    <fo:table-cell padding="4pt" display-align="center" number-columns-spanned="2">
                         <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
                             
                         </fo:block>
                     </fo:table-cell>
                 <#elseif payment?has_content>
-                    <fo:table-cell padding="4pt" display-align="center">
+                    <fo:table-cell padding="4pt" display-align="center" number-columns-spanned="2">
                         <fo:block text-align="center" font-weight="bold"  font-size="12pt" >
                             IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
                         </fo:block>
                     </fo:table-cell>
                 <#else>
-                    <fo:table-cell padding="4pt" display-align="center" font-family="NotoSans">
-                        <fo:block text-align="center" font-weight="bold" font-family="Helvetica" line-height="13pt"  font-size="13pt" >
+                    <fo:table-cell padding="4pt" display-align="center" font-family="NotoSans" number-columns-spanned="2">
+                        <fo:block text-align="center" font-weight="bold" font-family="Helvetica" line-height="13pt"  font-size="11pt" >
                             IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED
                         </fo:block>
                         <fo:block text-align="center" font-size="9pt" line-height="13pt" >
-                            DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL ESTATE, AMBATTUR, CHENNAI, Tamil Nadu - 600 098
+                            DEV. PLOT NO. 107/A, SIDCO INDUSTRIAL ESTATE, AMBATTUR, CHENNAI.
                         </fo:block>
-                        <fo:block text-align="center" font-size="9pt" line-height="13pt" >
-                            GSTIN : 33AAACI0926J1ZV. Phone : +91-44-26252073 / 26252173.
+                        <fo:block text-align="center" font-size="8pt" line-height="13pt" >
+                             Pincode: 600 098, TAMIL NADU.
                         </fo:block>
-                        <fo:block text-align="center" font-size="9pt" line-height="13pt">
-                            Email : sales-comm@iyappanengg.com 
+                        <fo:block text-align="center" font-size="8pt" line-height="13pt" >
+                             Phone : +91-44-26252073 / 26252173. Email : sales-comm@iyappanengg.com 
                         </fo:block>
-                        <fo:block text-align="center" font-size="9pt" line-height="13pt">
+                        <fo:block text-align="center" font-size="8pt" line-height="13pt">
                             Url : www.iyappanengg.com 
                         </fo:block>
                 </fo:table-cell>
                 </#if>
                 
                 
-                <!-- Right Column (ISO Certification Logo) -->
-                <fo:table-cell padding="4pt" display-align="center"  >
-                    <fo:block text-align="right">
-                        <fo:external-graphic 
-                            src="<@ofbizContentUrl>/helveticus/images/isoCertification.png</@ofbizContentUrl>" 
-                            content-width="<#if delivery?has_content>1in
-                <#else>0.9in</#if>" 
-                            content-height="scale-to-fit" 
-                            scaling="uniform"/>
-                    </fo:block>
-                </fo:table-cell>
+                
                 
             </fo:table-row>
         </#if>

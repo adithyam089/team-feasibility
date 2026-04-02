@@ -39,12 +39,12 @@ under the License.
           <fo:table-body>
             <fo:table-row>
               <fo:table-cell padding="4pt">
-                <fo:block text-align="center" font-weight="bold" font-size="10pt">
+                <fo:block text-align="center" font-weight="bold" font-size="8pt" letter-spacing="0.4pt">
                   PURCHASE ORDER
                 </fo:block>
               </fo:table-cell>
-               <fo:table-cell padding="4pt" border="0.7pt solid lightgrey">
-                <fo:block text-align="center"   font-size="9pt">
+               <fo:table-cell padding="4pt" >
+                <fo:block text-align="center" font-weight="bold"  font-size="7.4pt">
                   IY/PUR/01
                 </fo:block>
               </fo:table-cell>
@@ -66,21 +66,21 @@ under the License.
                   <fo:table-row>
                 
                   <fo:table-cell padding="6pt">
-                    <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Number:</fo:inline>
-                    <fo:inline font-size="9pt">${orderId!""}</fo:inline>
+                    <fo:block font-size="8pt"><fo:inline font-weight="bold">PO Number:</fo:inline>
+                    <fo:inline font-size="8pt">${orderId!""}</fo:inline>
                     </fo:block>
                   </fo:table-cell>
 
                 
                   <fo:table-cell padding="6pt">
-                    <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Date:</fo:inline>
-                    <fo:inline font-size="9pt">${(orderHeader.get("orderDate")?string("dd/MM/yyyy"))!" "}</fo:inline></fo:block>
+                    <fo:block font-size="8pt"><fo:inline font-weight="bold">PO Date:</fo:inline>
+                    <fo:inline font-size="8pt">${(orderHeader.get("orderDate")?string("dd/MM/yyyy"))!" "}</fo:inline></fo:block>
                   </fo:table-cell>
 
                   <!-- PO Status -->
                   <fo:table-cell padding="6pt">
-                    <fo:block font-size="9pt"><fo:inline font-weight="bold">PO Status:</fo:inline>
-                    <fo:inline font-size="9pt">${currentStatus.get("description",locale)}</fo:inline></fo:block>
+                    <fo:block font-size="8pt"><fo:inline font-weight="bold">PO Status:</fo:inline>
+                    <fo:inline font-size="8pt">${currentStatus.get("description",locale)}</fo:inline></fo:block>
                   </fo:table-cell>
 
                   <!-- GSTIN No -->
