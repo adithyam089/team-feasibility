@@ -296,8 +296,6 @@ public class ProductionRunServices {
                     : routing.getString("workEffortId");
             workEffortName = prdName + "-" + wefName;
         }
-        
-
         serviceContext.clear();
         serviceContext.put("workEffortTypeId", "PROD_ORDER_HEADER");
         serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
@@ -309,7 +307,7 @@ public class ProductionRunServices {
         serviceContext.put("quantityToProduce", pRQuantity);
         serviceContext.put("userLogin", userLogin);
         if (UtilValidate.isNotEmpty(workOrderId)) {
-            serviceContext.put("workOrderId", workOrderId); 
+            serviceContext.put("workOrderId", workOrderId);
         }
         try {
             serviceResult = dispatcher.runSync("createWorkEffort", serviceContext);
