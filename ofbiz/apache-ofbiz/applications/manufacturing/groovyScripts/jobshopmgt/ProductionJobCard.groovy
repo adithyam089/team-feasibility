@@ -23,6 +23,7 @@ if (productionRunId) {
         rework = productionRun.getGenericValue().rework ?: 0.0
         // Prepare production run header data
         productionRunData = [:]
+        productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
         productionRunData.productionRunId = productionRunId
         productionRunData.productId = productionRun.getProductProduced().productId
         productionRunData.currentStatusId = productionRun.getGenericValue().currentStatusId

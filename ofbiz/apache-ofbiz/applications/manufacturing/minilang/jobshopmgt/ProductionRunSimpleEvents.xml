@@ -186,6 +186,19 @@ under the License.
     </simple-method>
     <simple-method method-name="createProductionRun"
         short-description="Based on selected options, calls one of the specialized services to create a production run.">
+        <if-not-empty field="parameters.workOrderId">
+            <entity-and entity-name="WorkEffort" list="existingWE">
+                <field-map field-name="workOrderId" from-field="parameters.workOrderId"/>
+            </entity-and>
+
+            <if-not-empty field="existingWE">
+                <add-error>
+                    <fail-property resource="WorkEffortUiLabels" property="WorkOrderIdAlreadyExists"/>
+                </add-error>
+                <log level="error" message="WorkOrderId already exists: ${parameters.workOrderId}"/>
+                <check-errors/>
+            </if-not-empty>
+        </if-not-empty>
         <if-not-empty field="parameters.subContractData">
         <if-compare field="parameters.subContractData" operator="not-equals" value="[]">
                 <log level="info" message="subContractData: ${parameters.subContractData}"/>

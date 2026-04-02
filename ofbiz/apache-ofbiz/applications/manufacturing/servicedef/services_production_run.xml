@@ -35,6 +35,7 @@ under the License.
         <attribute name="facilityId" type="String" mode="IN" optional="false"/>
         <attribute name="routingId" type="String" mode="IN" optional="true"/>
         <attribute name="workEffortName" type="String" mode="IN" optional="true"/>
+        <attribute name="workOrderId" type="String" mode="IN" optional="true"/>
         <attribute name="description" type="String" mode="IN" optional="true"/>
         <attribute name="userConfirmed" type="Boolean" mode="IN" optional="true"/>
         <attribute name="userSubContractConfirmed" type="BigDecimal" mode="IN" optional="true"/>
@@ -79,6 +80,7 @@ under the License.
         <attribute name="quantity" optional="true" mode="IN" type="BigDecimal"/>
         <attribute name="startDate" type="java.sql.Timestamp" mode="IN" optional="false"/>
         <attribute name="facilityId" type="String" mode="IN" optional="false"/>
+        <attribute name="workOrderId" type="String" mode="IN" optional="true"/>
         <attribute name="userConfirmed" type="Boolean" mode="IN" optional="true"/>
         <attribute name="userSubContractConfirmed" type="BigDecimal" mode="IN" optional="true"/>
         <attribute name="userChoiceConfirmed" type="String" mode="IN" optional="true"/>

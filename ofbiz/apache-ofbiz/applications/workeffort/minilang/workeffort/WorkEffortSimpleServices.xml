@@ -146,7 +146,7 @@ under the License.
         <clone-value value-field="lookedUpValue" new-value-field="savedValue"/>
 
         <now-timestamp field="nowTimestamp"/>
-
+        <log level="error" message="workOrderId param = ${parameters.workOrderId}"/>
         <!-- if necessary create new status entry, and set lastStatusUpdate date -->
         <if>
             <condition>
@@ -177,6 +177,7 @@ under the License.
                 <set from-field="lookedUpValue.workEffortId" field="newWorkEffortStatus.workEffortId"/>
                 <set from-field="parameters.currentStatusId" field="newWorkEffortStatus.statusId"/>
                 <set from-field="parameters.reason" field="newWorkEffortStatus.reason"/>
+                <set from-field="lookedUpValue.workOrderId" field="newWorkEffortStatus.workOrderId"/>
                 <set from-field="nowTimestamp" field="newWorkEffortStatus.statusDatetime"/>
                 <set from-field="userLogin.userLoginId" field="newWorkEffortStatus.setByUserLogin"/>
                 <create-value value-field="newWorkEffortStatus"/>
