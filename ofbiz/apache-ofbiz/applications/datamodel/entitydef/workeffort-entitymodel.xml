@@ -185,6 +185,7 @@ under the License.
             package-name="org.apache.ofbiz.workeffort.workeffort"
             title="Work Effort">
       <field name="workEffortId" type="id"></field>
+      <field name="workOrderId" type="id"></field>
       <field name="workEffortTypeId" type="id"></field>
       <field name="currentStatusId" type="id"></field>
       <field name="lastStatusUpdate" type="date-time"></field>
