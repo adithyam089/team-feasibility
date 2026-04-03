@@ -958,14 +958,20 @@ def createQuoteComparsionFromCustRequest() {
     List custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
 
     custRequestItems.each { GenericValue custRequestItem ->
+    if (custRequestItem.productId != null) {
+
         Map createItem = dispatcher.getDispatchContext()
-        .makeValidContext("createQuoteItem", "IN", custRequestItem)
+                .makeValidContext("createQuoteItem", "IN", [:])
 
-createItem.quoteId = quoteId
-createItem.userLogin = userLogin
+        createItem.quoteId = quoteId
+        createItem.productId = custRequestItem.productId
+        createItem.quantity = custRequestItem.quantity
+        createItem.custRequestId = custRequestItem.custRequestId
+        createItem.userLogin = userLogin
 
-Map serviceCQIResult = run service: 'createQuoteItem', with: createItem
+        run service: 'createQuoteItem', with: createItem
     }
+}
 
     // Roles
     custRequest.getRelated('CustRequestParty', null, null, false)?.each { GenericValue custRequestParty ->
