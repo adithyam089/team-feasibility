@@ -666,7 +666,7 @@ public class CheckOutHelper {
         this.cart.removeEmptyCartItems();
 
         BigDecimal grandTotal = this.cart.getGrandTotal();
-        String seriescomment = (String)  this.cart.getAttribute("seriesComment");
+        String seriescomment = (String) this.cart.getAttribute("seriesComment");
         Debug.logInfo("find the fixedAsset" + seriescomment, MODULE);
         // store the order - build the context
         Map<String, Object> context = this.cart.makeCartMap(this.dispatcher, areOrderItemsExploded);

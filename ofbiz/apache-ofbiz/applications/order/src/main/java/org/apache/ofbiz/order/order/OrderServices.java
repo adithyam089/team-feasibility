@@ -196,9 +196,7 @@ public class OrderServices {
         Map<String, Object> successResult = ServiceUtil.returnSuccess();
 
         GenericValue userLogin = (GenericValue) context.get("userLogin");
-        // get the order type
         String seriescomment = (String) context.get("seriesComment");
-        Debug.logInfo("find the fixedAsset" + seriescomment, MODULE);
         String orderTypeId = (String) context.get("orderTypeId");
         String partyId = (String) context.get("partyId");
         String billFromVendorPartyId = (String) context.get("billFromVendorPartyId");
@@ -217,8 +215,6 @@ public class OrderServices {
                 return resultSecurity;
             }
         }
-
-        // get the product store for the order, but it is required only for sales orders
         String productStoreId = (String) context.get("productStoreId");
         GenericValue productStore = null;
         if (("SALES_ORDER".equals(orderTypeId)) && (UtilValidate.isNotEmpty(productStoreId))) {
@@ -229,8 +225,6 @@ public class OrderServices {
                         "OrderErrorCouldNotFindProductStoreWithID", UtilMisc.toMap("productStoreId", productStoreId), locale) + e.toString());
             }
         }
-
-        // figure out if the order is immediately fulfilled based on product store settings
         boolean isImmediatelyFulfilled = false;
         if (productStore != null) {
             isImmediatelyFulfilled = "Y".equals(productStore.getString("isImmediatelyFulfilled"));
@@ -399,7 +393,6 @@ public class OrderServices {
                 // check to see if workefforts are available for this order type.
                 if (UtilValidate.isEmpty(workEfforts)) {
                     String errMsg = "Work Efforts missing for ordertype RENTAL_ORDER_ITEM " + "Product: " + orderItem.getString("productId");
-                    Debug.logError(errMsg, MODULE);
                     errorMessages.add(errMsg);
                     return ServiceUtil.returnError(UtilProperties.getMessage(RES_ERROR,
                             "OrderRentalOrderItems", locale));
@@ -415,7 +408,6 @@ public class OrderServices {
                                     "thruDate").queryList();
                         } catch (GenericEntityException e) {
                             String excMsg = "Could not find related Fixed Asset for the product: " + orderItem.getString("productId");
-                            Debug.logError(excMsg, MODULE);
                             errorMessages.add(excMsg);
                             return ServiceUtil.returnError(UtilProperties.getMessage(RES_ERROR,
                                     "OrderCouldNotFindRelatedFixedAssetForTheProduct", UtilMisc.toMap("productId",
@@ -460,7 +452,7 @@ public class OrderServices {
             getNextOrderIdContext.putAll(context);
             getNextOrderIdContext.put("partyId", orgPartyId);
             getNextOrderIdContext.put("userLogin", userLogin);
-            if(UtilValidate.isNotEmpty(seriescomment)) {
+            if (UtilValidate.isNotEmpty(seriescomment)) {
                 getNextOrderIdContext.put("seriesComment", seriescomment);
             }
 
@@ -700,7 +692,6 @@ public class OrderServices {
                 GenericValue workOrderItemFulfillment = delegator.makeValue("WorkOrderItemFulfillment");
                 // find fixed asset supplied on the workeffort map
                 GenericValue fixedAsset = null;
-                Debug.logInfo("find the fixedAsset", MODULE);
                 try {
                     fixedAsset = EntityQuery.use(delegator).from("FixedAsset").where("fixedAssetId", workEffort.get("fixedAssetId")).queryOne();
                 } catch (GenericEntityException e) {
@@ -713,8 +704,6 @@ public class OrderServices {
                             "OrderFixedAssetNotFoundFixedAssetId",
                             UtilMisc.toMap("fixedAssetId", workEffort.get("fixedAssetId")), locale));
                 }
-                // see if this fixed asset has a calendar, when no create one and attach to fixed asset
-                Debug.logInfo("find the techdatacalendar", MODULE);
                 GenericValue techDataCalendar = null;
                 try {
                     techDataCalendar = fixedAsset.getRelatedOne("TechDataCalendar", false);

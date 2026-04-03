@@ -4390,6 +4390,7 @@ public class ShoppingCart implements Iterable<ShoppingCartItem>, Serializable {
 
                 orderItem.set("itemDescription", item.getName(dispatcher));
                 orderItem.set("comments", item.getItemComment());
+                Debug.logInfo("find the fixedAsset" + item.getDesiredDeliveryDate(), MODULE);
                 orderItem.set("estimatedDeliveryDate", item.getDesiredDeliveryDate());
                 orderItem.set("correspondingPoId", this.getPoNumber());
                 orderItem.set("quoteId", item.getQuoteId());
