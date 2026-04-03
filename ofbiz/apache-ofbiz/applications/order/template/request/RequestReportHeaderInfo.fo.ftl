@@ -40,6 +40,8 @@ under the License.
             <fo:block  <#if custom.createdDate?has_content>padding="6.3pt" border-bottom="0pt"<#else>padding="6.3pt" padding-bottom="16.3pt" border-bottom="0pt"</#if>>${(custom.createdDate?string("dd/MM/yyyy"))!}</fo:block>
         </fo:list-item-body>
     </fo:list-item>
+    
+       <#if custom.custRequestCategoryId?has_content>
     <fo:list-item>
         <fo:list-item-label>
             <fo:block  padding="6.3pt" font-weight="bold" border-bottom="0pt">Reference No </fo:block>
@@ -57,5 +59,6 @@ under the License.
             <fo:block  <#if custom.referenceDate?has_content>padding="6.3pt" border-bottom="0pt"<#else>padding="6.3pt" padding-bottom="16.3pt" border-bottom="0pt"</#if>>${(custom.referenceDate)!}</fo:block>
         </fo:list-item-body>
     </fo:list-item>
+    </#if>
 </fo:list-block>
 </#escape>

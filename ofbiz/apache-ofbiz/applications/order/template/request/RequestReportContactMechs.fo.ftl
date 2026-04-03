@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 <#escape x as x?xml>
-       
+       <#if custom.custRequestCategoryId?has_content>
         <#if categoryDes?has_content><fo:block font-weight="bold"   text-decoration="underline" font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${categoryDes.description!""}</fo:block></#if>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
@@ -75,6 +75,7 @@ under the License.
                 </fo:table-row> 
             </fo:table-body>
         </fo:table>  -->
+        </#if>
         <fo:table table-layout="fixed"  space-before="0.3in"   space-after="0.3in" font-size="9pt">
             
             <fo:table-column column-width="7.10in"/>

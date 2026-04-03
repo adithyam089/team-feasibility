@@ -118,9 +118,6 @@ def quoteSequenceEnforced() {
  * Create a new Quote.
  */def createQuote() {
 
-    // ===============================
-    // SECURITY CHECK
-    // ===============================
     if (parameters.partyId
             && parameters.partyId != userLogin.partyId
             && !security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
@@ -134,32 +131,26 @@ def quoteSequenceEnforced() {
         return error("Series Comment is required (RM / BO / MS / ASSET / MW / SUB)")
     }
 
-    String seriesComment = parameters.seriesComment
-    logInfo("INPUT seriesComment = '${seriesComment}'")
+    String inputId = parameters.seriesComment
+    logInfo("INPUT genId = '${inputId}'")
 
-    // ===============================
-    // FETCH NUMBER SERIES
-    // ===============================
+    GenericValue newEntity = makeValue('Quote', parameters)
+    newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
+
     GenericValue numberSeries = from("NumberSeries")
             .where(
-                "seriesType", "QUO",
-                "seriesComment", seriesComment
-            )
+                        "seriesType", "QUO",
+                        "seriesComment", seriesComment
+                )
             .queryFirst()
-
-    logInfo("Fetched NumberSeries = " + numberSeries)
-
+    logInfo("tested" + numberSeries)
     if (!numberSeries) {
-        return error("Invalid Series selection: ${seriesComment}")
+        return error("Invalid Series selection: ${inputId}")
     }
 
     if (!"QUO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
         return error("Selected Series is not valid for Quote")
     }
-
-    // ===============================
-    // DYNAMIC FINANCIAL YEAR (India)
-    // ===============================
     Calendar cal = Calendar.getInstance()
     int year = cal.get(Calendar.YEAR)
     int month = cal.get(Calendar.MONTH) + 1
@@ -174,36 +165,21 @@ def quoteSequenceEnforced() {
         startYear = (year - 1) % 100
         endYear = year % 100
     }
-
-    String fy = String.format("%02d%02d", startYear, endYear)
-
-    // ===============================
-    // PREPARE PREFIX/SUFFIX
-    // ===============================
     String baseSeries = numberSeries.series ?: "QUO"
     String nsComment  = numberSeries.seriesComment?.toString()?.trim()
 
     String prefix = baseSeries + "/" + nsComment + "/"
     String suffix = "/" + fy
-
-    // ===============================
-    // SEQUENCE (NULL SAFE)
-    // ===============================
-    Integer nextSeq = numberSeries.seriesSequence ?: 1
-
-    // ===============================
-    // CREATE QUOTE
-    // ===============================
-    GenericValue newEntity = makeValue('Quote', parameters)
-    newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
-
-    newEntity.quoteId = prefix + String.format("%04d", nextSeq) + suffix
-    newEntity.seriesComment = seriesComment
+    nextSeq = numberSeries.seriesSequence
+    logInfo("Tested" + numberSeries.seriesSequence)
+    newEntity.quoteId = prefix + "0" +nextSeq + suffix
+    newEntity.seriesComment = parameters.seriesComment
 
     logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
-
+    numberSeries.seriesSequence = nextSeq + 1
+    numberSeries.store()
     // ===============================
-    // SAVE QUOTE
+    // SAVE
     // ===============================
     try {
         newEntity.create()
@@ -213,18 +189,7 @@ def quoteSequenceEnforced() {
     }
 
     // ===============================
-    // UPDATE SEQUENCE
-    // ===============================
-    try {
-        numberSeries.seriesSequence = nextSeq + 1
-        numberSeries.store()
-    } catch (Exception e) {
-        logError("SEQUENCE UPDATE FAILED: " + e.getMessage())
-        return error("Quote created but failed to update sequence.")
-    }
-
-    // ===============================
-    // ROLES
+    // ROLES (UNCHANGED)
     // ===============================
     if (parameters.partyId != userLogin.partyId) {
         run service: 'createQuoteRole', with: [
@@ -249,185 +214,12 @@ def quoteSequenceEnforced() {
         ]
     }
 
-    // ===============================
-    // SUCCESS RESPONSE
-    // ===============================
     def msg = UtilProperties.getMessage('OrderUiLabels', 'OrderOrderQuoteCreatedSuccessfully', locale)
 
     return [
             successMessage: msg,
             quoteId      : newEntity.quoteId
     ]
-    
-}
-def amendQuote() {
-
-    String inputQuoteId = parameters.quoteId
-
-    // ===============================
-    // GET ROOT QUOTE ID
-    // ===============================
-    String rootQuoteId
-    if (inputQuoteId && inputQuoteId.contains("_")) {
-        rootQuoteId = inputQuoteId.substring(0, inputQuoteId.indexOf("_"))
-    } else {
-        rootQuoteId = inputQuoteId
-    }
-
-    // ===============================
-    // VALIDATION
-    // ===============================
-    if (!rootQuoteId) {
-        return error("Invalid Quote ID")
-    }
-
-    // ===============================
-    // GET ROOT QUOTE
-    // ===============================
-    GenericValue rootQuote = from("Quote")
-            .where("quoteId", rootQuoteId)
-            .queryOne()
-
-    if (!rootQuote) {
-        return error("Original Quote not found")
-    }
-
-    // ===============================
-    // FIND NEXT VERSION NUMBER
-    // ===============================
-    List amends = from("QuoteAmendment")
-            .where("quoteId", rootQuoteId)
-            .queryList()
-
-    int maxVersion = 0
-
-    amends.each { a ->
-        if (a.amendedQuoteId && a.amendedQuoteId.contains("_")) {
-            String versionPart = a.amendedQuoteId.substring(a.amendedQuoteId.lastIndexOf("_") + 1)
-            try {
-                int v = Integer.parseInt(versionPart)
-                if (v > maxVersion) {
-                    maxVersion = v
-                }
-            } catch (Exception e) {
-                // ignore invalid values
-            }
-        }
-    }
-
-    int nextVersion = maxVersion + 1
-    String newQuoteId = rootQuoteId + "_" + nextVersion
-
-    logInfo("Creating amendment version: " + newQuoteId)
-
-    // ===============================
-    // GET CURRENT QUOTE (TO COPY DATA)
-    // ===============================
-    GenericValue currentQuote = from("Quote")
-            .where("quoteId", inputQuoteId)
-            .queryOne()
-
-    if (!currentQuote) {
-        return error("Current Quote not found")
-    }
-
-    // ===============================
-    // CLONE QUOTE HEADER
-    // ===============================
-    GenericValue newQuote = delegator.makeValue("Quote")
-    newQuote.putAll(currentQuote)
-
-    newQuote.quoteId = newQuoteId
-    newQuote.statusId = "QUO_CREATED"
-    newQuote.issueDate = UtilDateTime.nowTimestamp()
-
-    try {
-        newQuote.create()
-    } catch (Exception e) {
-        logError("QUOTE CREATE FAILED: " + e.getMessage())
-        return error("Failed to create amended quote")
-    }
-
-    // ===============================
-    // COPY QUOTE ITEMS
-    // ===============================
-    List items = from("QuoteItem")
-            .where("quoteId", inputQuoteId)
-            .queryList()
-
-    items.each { item ->
-        GenericValue newItem = delegator.makeValue("QuoteItem")
-        newItem.putAll(item)
-
-        newItem.quoteId = newQuoteId
-        newItem.quoteItemSeqId = delegator.getNextSeqId("QuoteItem")
-
-        newItem.create()
-    }
-
-    // ===============================
-    // COPY QUOTE ADJUSTMENTS
-    // ===============================
-    List adjustments = from("QuoteAdjustment")
-            .where("quoteId", inputQuoteId)
-            .queryList()
-
-    adjustments.each { adj ->
-        GenericValue newAdj = delegator.makeValue("QuoteAdjustment")
-        newAdj.putAll(adj)
-
-        newAdj.quoteId = newQuoteId
-        newAdj.quoteAdjustmentId = delegator.getNextSeqId("QuoteAdjustment")
-
-        newAdj.create()
-    }
-
-    // ===============================
-    // COPY QUOTE ROLES
-    // ===============================
-    List roles = from("QuoteRole")
-            .where("quoteId", inputQuoteId)
-            .queryList()
-
-    roles.each { role ->
-        GenericValue newRole = delegator.makeValue("QuoteRole")
-        newRole.putAll(role)
-
-        newRole.quoteId = newQuoteId
-        newRole.create()
-    }
-
-    // ===============================
-    // UPDATE CURRENT QUOTE STATUS
-    // ===============================
-    try {
-        currentQuote.statusId = "QUO_AMENDED"
-        currentQuote.store()
-    } catch (Exception e) {
-        logError("FAILED TO UPDATE CURRENT STATUS: " + e.getMessage())
-    }
-
-    // ===============================
-    // STORE AMENDMENT HISTORY
-    // ===============================
-    GenericValue amend = delegator.makeValue("QuoteAmendment", [
-            amendmentId    : delegator.getNextSeqId("QuoteAmendment"),
-            quoteId        : rootQuoteId,   // ALWAYS ROOT
-            amendedQuoteId : newQuoteId,
-            remarks        : parameters.remarks,
-            author         : userLogin.userLoginId,
-            createdDate    : UtilDateTime.nowTimestamp()
-    ])
-
-    amend.create()
-
-    // ===============================
-    // SUCCESS RESPONSE
-    // ===============================
-    return success([
-            newQuoteId: newQuoteId,
-            successMessage: "Quote amended successfully"
-    ])
 }
 /**
  * Update an existing quote.
@@ -584,10 +376,6 @@ def createQuoteItem() {
     if (!security.hasEntityPermission('ORDERMGR', '_CREATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
     }
-    quoteItem = from('QuoteItem').where('productId',parameters.productId).queryOne()
-     if (quoteItem) {
-        return error("Already Item Present")
-    }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
     if (!quoteItem.quoteItemSeqId) {
         delegator.setNextSubSeqId(quoteItem, 'quoteItemSeqId', 5, 1)
@@ -618,7 +406,7 @@ def createQuoteItem() {
 /**
  * Update an existing QuoteItem.
  */
- def updateQuoteItem() {
+def updateQuoteItem() {
     if (!security.hasEntityPermission('ORDERMGR', '_UPDATE', userLogin)) {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunUpdateQuoteItem', locale))
     }
@@ -860,10 +648,7 @@ def createQuoteFromCustRequest() {
     } else {
         createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
     }
-    quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
-    if(quoteItem){
-        return error("Already Quote create Against this Customer Enquiry")
-    }
+
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 
@@ -941,10 +726,7 @@ def createQuoteComparsionFromCustRequest() {
     } else {
         createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
     }
-    quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
-    if(quoteItem){
-        return error("Already Quote compare created Against this Request for Product Purchase")
-    }
+
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 
@@ -958,22 +740,10 @@ def createQuoteComparsionFromCustRequest() {
     List custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
 
     custRequestItems.each { GenericValue custRequestItem ->
-    if (custRequestItem.productId != null) {
-
-        // Create new clean GenericValue (NOT copying full object)
-        GenericValue quoteItemGV = delegator.makeValue("QuoteItem")
-
-        // Set only required fields
-        quoteItemGV.set("quoteId", quoteId)
-        quoteItemGV.set("productId", custRequestItem.productId)
-        quoteItemGV.set("quantity", custRequestItem.quantity)
-        quoteItemGV.set("custRequestId", custRequestItem.custRequestId)
-        quoteItemGV.set("custRequestItemSeqId", custRequestItem.custRequestItemSeqId)
-
-        // Create in DB
-        delegator.create(quoteItemGV)
+        if(custRequestItem.productId != null){
+            Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
+        }
     }
-}
 
     // Roles
     custRequest.getRelated('CustRequestParty', null, null, false)?.each { GenericValue custRequestParty ->
