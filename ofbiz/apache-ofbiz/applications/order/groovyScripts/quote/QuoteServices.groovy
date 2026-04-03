@@ -960,16 +960,18 @@ def createQuoteComparsionFromCustRequest() {
     custRequestItems.each { GenericValue custRequestItem ->
     if (custRequestItem.productId != null) {
 
-        Map createItem = dispatcher.getDispatchContext()
-                .makeValidContext("createQuoteItem", "IN", [:])
+        // Create new clean GenericValue (NOT copying full object)
+        GenericValue quoteItemGV = delegator.makeValue("QuoteItem")
 
-        createItem.quoteId = quoteId
-        createItem.productId = custRequestItem.productId
-        createItem.quantity = custRequestItem.quantity
-        createItem.custRequestId = custRequestItem.custRequestId
-        createItem.userLogin = userLogin
+        // Set only required fields
+        quoteItemGV.set("quoteId", quoteId)
+        quoteItemGV.set("productId", custRequestItem.productId)
+        quoteItemGV.set("quantity", custRequestItem.quantity)
+        quoteItemGV.set("custRequestId", custRequestItem.custRequestId)
+        quoteItemGV.set("custRequestItemSeqId", custRequestItem.custRequestItemSeqId)
 
-        run service: 'createQuoteItem', with: createItem
+        // Create in DB
+        delegator.create(quoteItemGV)
     }
 }
 
