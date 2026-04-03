@@ -273,8 +273,9 @@
                         <fo:table-cell number-columns-spanned="2" padding="5pt" text-align="right">
                             <fo:block font-weight="bold">Total Amount :</fo:block>
                         </fo:table-cell>
+                        <#assign steer=orderSubTotal+taxAmountPurchase+shippingAmount>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=orderSubTotal+taxAmountPurchase+shippingAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=steer?string["0"] isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
@@ -510,8 +511,9 @@
                         <fo:table-cell number-columns-spanned="1" padding="5pt" >
                             <fo:block font-weight="bold">Total Amount:</fo:block>
                         </fo:table-cell>
+                        <#assign value=productTotalAmount+totalTaxAmount+shippingAmount>
                         <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=productTotalAmount+totalTaxAmount+shippingAmount isoCode=currencyUomId/></fo:block>
+                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=value?string["0"] isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
