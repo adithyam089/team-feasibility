@@ -4896,7 +4896,39 @@ under the License.
         <key-map field-name="agreementItemSeqId"/>
       </relation>
     </entity>
-    
+    <entity entity-name="CustomerProduct"
+            package-name="org.apache.ofbiz.product.supplier"
+            title="Supplier Product">
+      <field name="productId" type="id"></field>
+      <field name="partyId" type="id"></field>
+      <field name="availableFromDate" type="date-time"></field>
+      <field name="standardLeadTimeDays" type="fixed-point"></field>
+      <field name="minimumOrderQuantity" type="fixed-point"></field>
+      <field name="unitsIncluded" type="fixed-point"></field>
+      <field name="quantityUomId" type="id"></field>
+      <field name="lastPrice" type="currency-precise"></field>
+      <field name="discount" type="id"></field>
+      <field name="shippingPrice" type="currency-precise"></field>
+      <field name="currencyUomId" type="id"></field>
+      <field name="customerProductName" type="name"></field>
+      <field name="customerProductId" type="id-long"></field>
+      <!-- field name="supplierCommissionPerc" type="fixed-point"><description>Unused field, better use commission run using agreements in accounting</description></field-->
+      <field name="comments" type="comment"></field>
+      <prim-key field="productId"/>
+      <prim-key field="partyId"/>
+      <prim-key field="currencyUomId"/>
+      <prim-key field="minimumOrderQuantity"/>
+      <prim-key field="availableFromDate"/>
+      <relation type="one" fk-name="SUPPL_PROD_PROD" rel-entity-name="Product">
+        <key-map field-name="productId"/>
+      </relation>
+      <relation type="one" fk-name="SUPPL_PROD_PARTY" rel-entity-name="Party">
+        <key-map field-name="partyId"/>
+      </relation>
+      <relation type="one" fk-name="SUPPL_PROD_QUOM" title="Quantity" rel-entity-name="Uom">
+        <key-map field-name="quantityUomId" rel-field-name="uomId"/>
+      </relation>
+    </entity>
     <view-entity entity-name="SupplierProductAndProduct"
       package-name="org.apache.ofbiz.product.supplier"
       title="Supplier-product and product antityview for purchase order entry">

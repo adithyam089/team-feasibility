@@ -450,6 +450,7 @@ font-weight:bold;
 <div class="top-title-container">
     <h1></h1>
     <a style="color:white;font-size:1.2rem;" href="PreFeasibilitySearch"><button id="printBtn">Back</button></a> 
+   <#if custRequestId?has_content> <a style="color:white;font-size:1.2rem;" href="ViewRequest?custRequestId=${custRequestId}"><button id="printBtn">View Request</button></a> </#if>
   </div>
 <div class="container">
   <header class="header">

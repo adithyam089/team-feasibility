@@ -484,6 +484,11 @@ under the License.
                 <parameter param-name="productId"/>
             </link>
         </menu-item>
+        <menu-item name="EditCustomerProduct" title="Price History">
+            <link target="EditProductCustomers">
+                <parameter param-name="productId"/>
+            </link>
+        </menu-item>
         <menu-item name="ViewProductAgreements" title="${uiLabelMap.ProductAgreements}">
             <link target="ViewProductAgreements">
                 <parameter param-name="productId"/>

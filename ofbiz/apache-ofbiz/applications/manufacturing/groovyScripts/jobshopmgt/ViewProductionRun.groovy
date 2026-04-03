@@ -35,6 +35,7 @@ if (productionRunId) {
         productionRunData.productId = productionRun.getProductProduced().productId
         productionRunData.currentStatusId = productionRun.getGenericValue().currentStatusId
         productionRunData.facilityId = productionRun.getGenericValue().facilityId
+        productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
         productionRunData.workEffortName = productionRun.getProductionRunName()
         productionRunData.description = productionRun.getDescription()
         productionRunData.quantity = productionRun.getQuantity()

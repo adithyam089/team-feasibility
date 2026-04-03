@@ -34,6 +34,7 @@ document.getElementById("freezeBtn").addEventListener("click", () => {
                         if (xhr.status === 200) {
                             console.log("Success:", xhr.responseText);
                             alert("Data Stored successfully.");
+                            window.location.href = "/ordermgr/control/QuoteCompareItemList?quoteId=" + encodeURIComponent(quoteId.value);
                         } else {
                             console.error("Error:", xhr.status, xhr.statusText);
                             alert("Failed to submit data.");
