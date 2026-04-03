@@ -854,14 +854,14 @@ under the License.
                     <td>&nbsp;</td>
                 </tr>
                 <tr>
-  
+                <#assign orderTotal = itemTotal+totalDisAmount+totalTaxAmount+shippingAmount>
                 <#-- grand total -->
                 <tr>
                     <td align="right" colspan="5">
                         <span class="label">Total Amount</span>
                     </td>
                     <td align="right" nowrap="nowrap">
-                        <@ofbizCurrency amount=itemTotal+totalDisAmount+totalTaxAmount+shippingAmount isoCode=currencyUomId/>
+                        <@ofbizCurrency amount=orderTotal?round isoCode=currencyUomId/>
                     </td>
                     <td>&nbsp;</td>
                 </tr>
