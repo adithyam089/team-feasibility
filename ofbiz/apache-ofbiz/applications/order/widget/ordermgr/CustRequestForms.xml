@@ -450,7 +450,7 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-   <field name="seriesComment" title="Numbering Series" required-field="false">
+ <field name="seriesComment" title="Numbering Series" required-field="false">
     <drop-down allow-empty="true">
         <entity-options 
             entity-name="NumberSeries" 
@@ -679,7 +679,7 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-   <field name="seriesComment" title="Numbering Series" required-field="false">
+<field name="seriesComment" title="Numbering Series" required-field="false">
     <drop-down allow-empty="true">
         <entity-options 
             entity-name="NumberSeries" 

@@ -48,7 +48,8 @@ under the License.
         <field-to-result field="hasPermission"/>
     </simple-method>
 
-  <simple-method method-name="createCustRequest" short-description="Create Customer Request">
+ 
+<simple-method method-name="createCustRequest" short-description="Create Customer Request">
 
     <!-- CREATE ENTITY -->
     <make-value entity-name="CustRequest" value-field="newEntity"/>
@@ -69,7 +70,7 @@ under the License.
     <!-- STATUS -->
     <set value="CRQ_DRAFT" field="newEntity.statusId"/>
 
-    <!-- IMPORTANT: STORE SERIES -->
+    <!--  IMPORTANT: STORE SERIES -->
     <set field="newEntity.seriesComment" from-field="parameters.seriesComment"/>
 
     <!-- =============================== -->
