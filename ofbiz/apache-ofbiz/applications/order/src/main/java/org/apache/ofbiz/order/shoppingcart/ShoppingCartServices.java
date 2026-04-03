@@ -770,6 +770,7 @@ public class ShoppingCartServices {
 
         cart.setQuoteId(quoteId);
         cart.setOrderName(quote.getString("quoteName"));
+        cart.setAttribute("seriesComment", quote.getString("seriesComment"));
         cart.setChannelType(quote.getString("salesChannelEnumId"));
         List<GenericValue> quoteItems = null;
         List<GenericValue> quoteAdjs = null;
@@ -946,6 +947,7 @@ public class ShoppingCartServices {
                     String discount = quoteItem.getString("leadTimeDays");
                     cartItem.setAttribute("DISCOUNT_PERCENT", discount);
                 }
+                cartItem.setDesiredDeliveryDate(quoteItem.getTimestamp("estimatedDeliveryDate"));
                 cartItem.setItemComment(quoteItem.getString("comments"));
                 cartItem.setQuoteId(quoteItem.getString("quoteId"));
                 cartItem.setQuoteItemSeqId(quoteItem.getString("quoteItemSeqId"));

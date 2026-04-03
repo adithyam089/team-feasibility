@@ -197,8 +197,7 @@ def quoteSequenceEnforced() {
     GenericValue newEntity = makeValue('Quote', parameters)
     newEntity.statusId = parameters.statusId ?: 'QUO_CREATED'
 
-    // ✅ 2-digit format
-    newEntity.quoteId = prefix + String.format("%02d", nextSeq) + suffix
+    newEntity.quoteId = prefix + String.format("%04d", nextSeq) + suffix
     newEntity.seriesComment = seriesComment
 
     logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)

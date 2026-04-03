@@ -134,6 +134,7 @@ under the License.
         <attribute name="agreementId" type="String" mode="IN" optional="true"/>
         <attribute name="distributorId" type="String" mode="IN" optional="true"/>
         <attribute name="orderTypeId" type="String" mode="INOUT" optional="false"/>
+        <attribute name="seriesComment" type="String" mode="IN" optional="true"/>
         <attribute name="salesChannelEnumId" type="String" mode="IN" optional="true"/>
         <attribute name="orderItemGroups" type="List" mode="IN" optional="true"/>
         <attribute name="orderItems" type="List" mode="IN" optional="false">

@@ -26,10 +26,6 @@
     } />
 
     <h2>Create Number Series</h2>
-
-    <!-- ================================================= -->
-    <!-- Create / Update Form -->
-    <!-- ================================================= -->
     <div class="card">
     <form id="numberSeriesForm"
         method="post"
@@ -188,7 +184,6 @@
     }
 
     body {
-        font-family: Inter, Segoe UI, Roboto, Arial;
         background: linear-gradient(180deg,#f7f9fe,#eef2f9);
         color: var(--text);
     }
@@ -454,14 +449,12 @@ function filterComments() {
 }
 /* ================= EVENTS ================= */
 seriesTypeSelect.addEventListener("change", () => {
-    console.log("===== SERIES TYPE CHANGED =====");
-    filterComments();
+    
 });
 
 window.addEventListener("load", () => {
     console.log("===== PAGE LOADED =====");
 
-    // Initial filter
-    filterComments();
+   
 });
 </script>

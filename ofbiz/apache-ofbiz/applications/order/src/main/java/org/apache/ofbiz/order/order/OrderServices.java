@@ -197,6 +197,8 @@ public class OrderServices {
 
         GenericValue userLogin = (GenericValue) context.get("userLogin");
         // get the order type
+        String seriescomment = (String) context.get("seriesComment");
+        Debug.logInfo("find the fixedAsset" + seriescomment, MODULE);
         String orderTypeId = (String) context.get("orderTypeId");
         String partyId = (String) context.get("partyId");
         String billFromVendorPartyId = (String) context.get("billFromVendorPartyId");
@@ -458,6 +460,9 @@ public class OrderServices {
             getNextOrderIdContext.putAll(context);
             getNextOrderIdContext.put("partyId", orgPartyId);
             getNextOrderIdContext.put("userLogin", userLogin);
+            if(UtilValidate.isNotEmpty(seriescomment)) {
+                getNextOrderIdContext.put("seriesComment", seriescomment);
+            }
 
             if (("SALES_ORDER".equals(orderTypeId)) || (productStoreId != null)) {
                 getNextOrderIdContext.put("productStoreId", productStoreId);

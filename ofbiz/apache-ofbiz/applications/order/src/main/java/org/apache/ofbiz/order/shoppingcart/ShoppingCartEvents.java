@@ -1512,6 +1512,9 @@ public class ShoppingCartEvents {
         cart.setReadOnlyCart(true);
 
         session.setAttribute("shoppingCart", cart);
+        if (UtilValidate.isNotEmpty(quote.getString("seriesComment"))) {
+           session.setAttribute("seriesComment", quote.getString("seriesComment"));
+        }
         session.setAttribute("productStoreId", cart.getProductStoreId());
         session.setAttribute("orderMode", cart.getOrderType());
         session.setAttribute("orderPartyId", cart.getOrderPartyId());

@@ -68,6 +68,102 @@ import java.sql.Timestamp
     /* --------------------------------------------------
      * DETERMINE SERIES TYPE
      * -------------------------------------------------- */
+    
+    String prefix
+    String suffix
+    String nextSeq
+    if(parameters.seriesComment){
+    if (parameters.orderTypeId == "SALES_ORDER") {
+        seriesType = "SO"
+        logInfo("Series" + parameters.seriesComment)
+    String seriesComment = parameters.seriesComment
+      GenericValue numberSeries = from("NumberSeries")
+            .where(
+                        "seriesType", "SO",
+                        "seriesComment", seriesComment
+                )
+            .queryFirst()
+    logInfo("tested" + numberSeries)
+    
+
+    if (!"SO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
+        return error("Selected Series is not valid for Quote")
+    }
+     Calendar cal = Calendar.getInstance()
+    int year = cal.get(Calendar.YEAR)
+    int month = cal.get(Calendar.MONTH) + 1
+
+    int startYear
+    int endYear
+
+    if (month >= 4) {
+        startYear = year % 100
+        endYear = (year + 1) % 100
+    } else {
+        startYear = (year - 1) % 100
+        endYear = year % 100
+    }
+
+    String fy = String.format("%02d%02d", startYear, endYear)
+    String baseSeries = numberSeries.series ?: "PO"
+    String nsComment  = numberSeries.seriesComment?.toString()?.trim()
+
+     prefix = baseSeries + "/" + nsComment + "/"
+     suffix = "/" + fy
+    nextSeq = numberSeries.seriesSequence
+ numberSeries.seriesSequence = nextSeq + 1
+    } else if (parameters.orderTypeId == "PURCHASE_ORDER") {
+        logInfo("Series" + parameters.seriesComment)
+    String seriesComment = parameters.seriesComment
+      GenericValue numberSeries = from("NumberSeries")
+            .where(
+                        "seriesType", "PO",
+                        "seriesComment", seriesComment
+                )
+            .queryFirst()
+    logInfo("tested" + numberSeries)
+    
+
+    if (!"PO".equalsIgnoreCase(numberSeries.seriesType?.toString()?.trim())) {
+        return error("Selected Series is not valid for Quote")
+    }
+     Calendar cal = Calendar.getInstance()
+    int year = cal.get(Calendar.YEAR)
+    int month = cal.get(Calendar.MONTH) + 1
+
+    int startYear
+    int endYear
+
+    if (month >= 4) {
+        startYear = year % 100
+        endYear = (year + 1) % 100
+    } else {
+        startYear = (year - 1) % 100
+        endYear = year % 100
+    }
+
+    String fy = String.format("%02d%02d", startYear, endYear)
+    String baseSeries = numberSeries.series ?: "PO"
+    String nsComment  = numberSeries.seriesComment?.toString()?.trim()
+
+     prefix = baseSeries + "/" + nsComment + "/"
+     suffix = "/" + fy
+    nextSeq = numberSeries.seriesSequence
+ numberSeries.seriesSequence = nextSeq + 1
+
+    
+    } else {
+        return error("Unsupported Order Type: ${parameters.orderTypeId}")
+    }
+
+    
+    // Example: IY/PO or IY/SO
+
+    /* --------------------------------------------------
+     * FINAL ORDER ID
+     * -------------------------------------------------- */
+     orderId =  prefix + "0" +nextSeq + suffix
+ } else {
     String seriesType
 
     if (parameters.orderTypeId == "SALES_ORDER") {
@@ -97,6 +193,8 @@ import java.sql.Timestamp
      * FINAL ORDER ID
      * -------------------------------------------------- */
     String orderId = seriesPrefix + "/" + orderSeq
+ }
+    
     // Example Output: IY/PO/10011
 
     return success([
