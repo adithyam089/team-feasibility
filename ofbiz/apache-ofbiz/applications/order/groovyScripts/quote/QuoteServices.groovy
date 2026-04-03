@@ -165,6 +165,7 @@ def quoteSequenceEnforced() {
         startYear = (year - 1) % 100
         endYear = year % 100
     }
+    String fy = String.format("%02d%02d", startYear, endYear)
     String baseSeries = numberSeries.series ?: "QUO"
     String nsComment  = numberSeries.seriesComment?.toString()?.trim()
 
