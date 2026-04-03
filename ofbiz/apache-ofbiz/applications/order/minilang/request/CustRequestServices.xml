@@ -48,8 +48,7 @@ under the License.
         <field-to-result field="hasPermission"/>
     </simple-method>
 
- 
-<simple-method method-name="createCustRequest" short-description="Create Customer Request">
+   <simple-method method-name="createCustRequest" short-description="Create Customer Request">
 
     <!-- CREATE ENTITY -->
     <make-value entity-name="CustRequest" value-field="newEntity"/>
@@ -92,7 +91,6 @@ under the License.
 
     </else>
     </if-not-empty>
-
         <create-value value-field="newEntity"/>
         <field-to-result field="newEntity.custRequestId" result-name="custRequestId"/>
 
@@ -204,17 +202,11 @@ under the License.
                     <set field="setStat.webSiteId" from-field="parameters.webSiteId"/>
                 </if-not-empty>
                 <call-service service-name="setCustRequestStatus" in-map-name="setStat"/>
-<<<<<<< HEAD
-=======
                 <!-- Update all CustRequestItems status same as CustRequest -->
                 <entity-and entity-name="CustRequestItem" list="custRequestItems">
                     <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
                 </entity-and>
-                <if-compare field="parameters.statusId" operator="equals" value="CRQ_ACCEPTED">
-                    <set field="rpnCheck.custRequestId" from-field="custRequest.custRequestId"/>
-                    <set field="rpnCheck.statusId" from-field="parameters.statusId"/>
-                    <call-service service-name="rpnChecker" in-map-name="rpnCheck"/>
-            </if-compare>
+
                 <if-not-empty field="custRequestItems">
                     <iterate list="custRequestItems" entry="item">
                         <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>
@@ -222,7 +214,6 @@ under the License.
                         <call-service service-name="updateCustRequestItem" in-map-name="updItem"/>
                     </iterate>
                 </if-not-empty>
->>>>>>> 49d1a26ca735b5e0bf57e799bfcb69f08e39f203
                 <if-not-empty field="isShowEvent">
                     <clear-field field="successMessage"/>
                 </if-not-empty>
