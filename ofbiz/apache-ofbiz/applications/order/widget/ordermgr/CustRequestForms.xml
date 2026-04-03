@@ -458,11 +458,11 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-        <field name="seriesComment" title="Numbering Series" required-field="false">
+   <field name="seriesComment" title="Numbering Series" required-field="false">
     <drop-down allow-empty="true">
         <entity-options 
             entity-name="NumberSeries" 
-            key-field-name="genId"
+            key-field-name="seriesComment"
             description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
                           seriesComment == 'BO' ? 'BroughtOut Items' :
                           seriesComment == 'RM' ? 'Raw Material' :
@@ -689,11 +689,11 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-       <field name="seriesComment" title="Numbering Series" required-field="false">
+   <field name="seriesComment" title="Numbering Series" required-field="false">
     <drop-down allow-empty="true">
         <entity-options 
             entity-name="NumberSeries" 
-            key-field-name="genId"
+            key-field-name="seriesComment"
             description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
                           seriesComment == 'BO' ? 'BroughtOut Items' :
                           seriesComment == 'RM' ? 'Raw Material' :

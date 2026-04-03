@@ -48,39 +48,49 @@ under the License.
         <field-to-result field="hasPermission"/>
     </simple-method>
 
-    <simple-method method-name="createCustRequest" short-description="Create Customer Request">
-        <make-value entity-name="CustRequest" value-field="newEntity"/>
-        <set-nonpk-fields map="parameters" value-field="newEntity"/>
-        <now-timestamp field="newEntity.lastModifiedDate"/>
+  <simple-method method-name="createCustRequest" short-description="Create Customer Request">
 
-        <now-timestamp field="nowTimestamp"/>
-        <set from-field="nowTimestamp" field="newEntity.lastModifiedDate"/>
-        <set from-field="nowTimestamp" field="newEntity.createdDate"/>
-        <set from-field="userLogin.userLoginId" field="newEntity.lastModifiedByUserLogin"/>
-        <set from-field="userLogin.userLoginId" field="newEntity.createdByUserLogin"/>
+    <!-- CREATE ENTITY -->
+    <make-value entity-name="CustRequest" value-field="newEntity"/>
+    <set-nonpk-fields map="parameters" value-field="newEntity"/>
 
-        <if-empty field="parameters.custRequestDate">
-            <set field="newEntity.custRequestDate" from-field="nowTimestamp"/>
-        </if-empty>
+    <!-- TIMESTAMPS -->
+    <now-timestamp field="nowTimestamp"/>
+    <set from-field="nowTimestamp" field="newEntity.lastModifiedDate"/>
+    <set from-field="nowTimestamp" field="newEntity.createdDate"/>
+    <set from-field="userLogin.userLoginId" field="newEntity.lastModifiedByUserLogin"/>
+    <set from-field="userLogin.userLoginId" field="newEntity.createdByUserLogin"/>
 
-        <!-- always start with draft -->
-        <set value="CRQ_DRAFT" field="newEntity.statusId"/>
-        
-        <if-not-empty field="parameters.custRequestId">
-    <!-- Use provided CustRequestId -->
-    <set field="newEntity.custRequestId"
-         from-field="parameters.custRequestId"/>
+    <!-- DEFAULT DATE -->
+    <if-empty field="parameters.custRequestDate">
+        <set field="newEntity.custRequestDate" from-field="nowTimestamp"/>
+    </if-empty>
 
-<else>
+    <!-- STATUS -->
+    <set value="CRQ_DRAFT" field="newEntity.statusId"/>
 
-    <!-- Call Groovy -->
-    <script location="component://order/groovyScripts/request/generateCustRequestId.groovy"/>
+    <!-- IMPORTANT: STORE SERIES -->
+    <set field="newEntity.seriesComment" from-field="parameters.seriesComment"/>
 
-    <!-- Use generated value -->
-    <set field="newEntity.custRequestId" from-field="generatedId"/>
+    <!-- =============================== -->
+    <!-- ID GENERATION -->
+    <!-- =============================== -->
+    <if-not-empty field="parameters.custRequestId">
 
-</else>
-</if-not-empty>
+        <!-- Use manual ID -->
+        <set field="newEntity.custRequestId"
+             from-field="parameters.custRequestId"/>
+
+    <else>
+
+        <!-- Call Groovy -->
+        <script location="component://order/groovyScripts/request/generateCustRequestId.groovy"/>
+
+        <!-- Use generated ID -->
+        <set field="newEntity.custRequestId" from-field="generatedId"/>
+
+    </else>
+    </if-not-empty>
 
         <create-value value-field="newEntity"/>
         <field-to-result field="newEntity.custRequestId" result-name="custRequestId"/>
