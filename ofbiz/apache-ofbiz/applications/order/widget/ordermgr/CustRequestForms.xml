@@ -450,25 +450,13 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
- <field name="seriesComment" title="Numbering Series" required-field="false">
-    <drop-down allow-empty="true">
-        <entity-options 
-            entity-name="NumberSeries" 
-            key-field-name="seriesComment"
-            description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
-                          seriesComment == 'BO' ? 'BroughtOut Items' :
-                          seriesComment == 'RM' ? 'Raw Material' :
-                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
-                          seriesComment == 'SUB' ? 'Subcontract' :
-                          seriesComment} (${seriesComment})">
-
-            <!--FILTER ADDED HERE -->
-            <entity-constraint name="seriesType" value="RFQ"/>
-                <entity-constraint name="series" value="RFQ"/>
-
-        </entity-options>
-    </drop-down>
-</field>
+  <field name="seriesComment" title="Numbering Series" required-field="true">
+            <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                   
+                </entity-options>
+            </drop-down>
+        </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="EditSmallCustRequest" extends="EditCustRequest">
@@ -679,28 +667,13 @@ under the License.
         <field name="createdByUserLogin"><hidden/></field>
         <field name="lastModifiedDate"><hidden/></field>
         <field name="lastModifiedByUserLogin"><hidden/></field>
-<field name="seriesComment" title="Numbering Series" required-field="false">
-    <drop-down allow-empty="true">
-        <entity-options 
-            entity-name="NumberSeries" 
-            key-field-name="seriesComment"
-            description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
-                          seriesComment == 'BO' ? 'BroughtOut Items' :
-                          seriesComment == 'RM' ? 'Raw Material' :
-                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
-                          seriesComment == 'W' ? 'Marketing wandfluh' :
-                          seriesComment == 'SUB' ? 'Subcontract' :
-                          seriesComment == 'S' ? 'Servicing' :
-                          seriesComment == 'R' ? 'Regular' :
-                          seriesComment == 'N' ? 'New Product Development' :
-                          seriesComment == 'BUD' ? 'Budgetory' :
-                          seriesComment} (${seriesComment})">
-
-            <!--FILTER ADDED HERE -->
-             <entity-constraint name="seriesType" value="RFQ"/>
-            <entity-constraint name="series" value="ENQ"/>
-
-        </entity-options>
+<field name="seriesComment" title="Numbering Series" required-field="true">
+            <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                   
+                </entity-options>
+            </drop-down>
+        </field>
     </drop-down>
 </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
