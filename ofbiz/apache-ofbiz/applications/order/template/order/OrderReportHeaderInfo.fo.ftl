@@ -1,26 +1,9 @@
-<#--
-Licensed to the Apache Software Foundation (ASF) under one
-or more contributor license agreements.  See the NOTICE file
-distributed with this work for additional information
-regarding copyright ownership.  The ASF licenses this file
-to you under the Apache License, Version 2.0 (the
-"License"); you may not use this file except in compliance
-with the License.  You may obtain a copy of the License at
 
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing,
-software distributed under the License is distributed on an
-"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, either express or implied.  See the License for the
-specific language governing permissions and limitations
-under the License.
--->
 <#escape x as x?xml>
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
  <!-- Supplier (Purchased From) | Buyer (Deliver To) | Our Bankers -->
 <fo:block>
-  <fo:table table-layout="fixed" width="100%" font-size="9pt" border-top="1pt solid lightgrey" border-left="1pt solid lightgrey" space-after="4pt">
+  <fo:table table-layout="fixed" width="100%" font-size="8pt" border-top="1pt solid lightgrey" border-left="1pt solid lightgrey" space-after="4pt">
     <fo:table-column column-width="33.5%"/>
     <fo:table-column column-width="33%"/>
     <fo:table-column column-width="33.5%"/>
@@ -94,8 +77,8 @@ under the License.
                             <fo:block >Ph: 
                                 <#if phoneNumbers?has_content>
                                     <#list phoneNumbers as phone>
-                                   
-                                        +${phone.countryCode}-${phone.areaCode}${phone.contactNumber}<#if phone_has_next>, </#if>
+
+                                        ${phone.countryCode!""}${phone.areaCode!""}${phone.contactNumber!""}<#if phone_has_next>, </#if>
                                      
                                     </#list>
                                 </#if>

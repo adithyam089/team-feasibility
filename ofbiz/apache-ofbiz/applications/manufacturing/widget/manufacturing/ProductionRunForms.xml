@@ -55,13 +55,11 @@ under the License.
        <field name="facilityId">
     <drop-down allow-empty="false">
             <entity-options entity-name="Facility" description="${facilityName} [${facilityId}]">
-                <entity-condition>
-                    <condition field-name="closedDate" operator="equals" value=""/>
-                </entity-condition>
+                
             </entity-options>
         </drop-down>
     </field>
-        <field name="workOrderNumber" title="Work Order Number"><lookup target-form-name="lookupWorkOrderTask" size="16"/></field>
+        <field name="workOrderId" title="Work Order Number"><lookup target-form-name="lookupWorkOrderTask" size="16"/></field>
         <field name="routingId" title="${uiLabelMap.ManufacturingRoutingId}"><lookup target-form-name="LookupRouting" size="16"/></field>
         <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><text size="30"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><text size="50"/></field>
@@ -96,6 +94,7 @@ under the License.
                 </entity-options>
             </drop-down>
         </field>
+        <field name="workOrderId" title="Work Order Number"><lookup target-form-name="lookupWorkOrderTask" size="16"/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}"><lookup target-form-name="LookupProduct"/></field>
         <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><text-find/></field>
         <field name="estimatedStartDate" title="${uiLabelMap.ManufacturingStartDate}"><date-find/></field>
@@ -132,6 +131,7 @@ under the License.
             </hyperlink>
         </field>
         <field name="workEffortName" title="${uiLabelMap.ManufacturingProductionRunName}"><display/></field>
+        <field name="workOrderId" ><display/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}"><display/></field>
         <field name="estimatedQuantity" title="${uiLabelMap.ManufacturingQuantity}"><display /></field>
         <field name="QuantityUom" title="${uiLabelMap.ProductQuantityUom}"><display description="${uom.abbreviation}"></display></field>
@@ -142,6 +142,7 @@ under the License.
         <field name="rework" title="Rework" widget-style="${rework?has_content?then('blue-text', '')}">
             <display description="${rework}"/>
         </field>
+
         <field name="createdDate" title="Create Date"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy HH:mm').format(createdDate)}"/></field>
         <field name="description" title="${uiLabelMap.CommonDescription}"><display/></field>
         <field name="facilityId" title="${uiLabelMap.ProductFacilityId}"><display/></field>
@@ -156,7 +157,7 @@ under the License.
         <field name="currentStatusId">
             <display-entity entity-name="StatusItem" key-field-name="statusId"/>
         </field>
-        <field name="workOrderNumber"><display description="${partyDetail.workOrderId}"></display></field>
+        <field name="workOrderId" title="Work Order Id"><display/></field>
         <field name="CustomerName"><display description="${partyDetail.customerName}"></display></field>
       
         <field name="manufacturerId">
@@ -315,6 +316,7 @@ under the License.
         <field name="quantityToProduce" title="${uiLabelMap.ManufacturingQuantityToProduce}">
             <display/>
         </field>
+        <field name="workOrderId" title="Work Order Number"><display/></field>
         <field name="estimatedStartDate" title="${uiLabelMap.ManufacturingEstimatedStartDate}"><display/></field>
         <field name="actualStartDate" title="${uiLabelMap.CommonActualStartDate}"><display/></field>
         <field name="estimatedCompletionDate" title="${uiLabelMap.ManufacturingEstimatedCompletionDate}"><display/></field>

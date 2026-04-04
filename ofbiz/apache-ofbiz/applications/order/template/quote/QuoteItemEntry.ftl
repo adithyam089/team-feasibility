@@ -38,6 +38,7 @@
     <div class="form-group"><input type="text" class="price"></div>
     <div class="form-group"><input type="text" class="discount"></div>
     <div class="form-group"><input type="text" class="final-amount" readonly></div>
+   
   </div>
   </#list>
 </section>

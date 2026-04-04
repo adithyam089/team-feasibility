@@ -107,6 +107,7 @@ if (productionRunId) {
         logInfo("test" + maxQuantity)
         productionRunData = [:]
         productionRunData.workEffortId = productionRunId
+        productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
         productionRunData.productId = productionRun.getProductProduced().productId
         
         productionRunData.product = productionRun.getProductProduced()

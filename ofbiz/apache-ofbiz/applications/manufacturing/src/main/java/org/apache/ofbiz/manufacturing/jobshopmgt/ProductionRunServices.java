@@ -214,6 +214,7 @@ public class ProductionRunServices {
         // Optional input fields
         String workEffortId = (String) context.get("routingId");
         String workEffortName = (String) context.get("workEffortName");
+        String workOrderId = (String) context.get("workOrderId");
         String subContractOption = (String) context.get("userChoiceConfirmed");
         String description = (String) context.get("description");
         Boolean userConfirmed = (Boolean) context.get("userConfirmed");
@@ -295,7 +296,6 @@ public class ProductionRunServices {
                     : routing.getString("workEffortId");
             workEffortName = prdName + "-" + wefName;
         }
-
         serviceContext.clear();
         serviceContext.put("workEffortTypeId", "PROD_ORDER_HEADER");
         serviceContext.put("workEffortPurposeTypeId", "WEPT_PRODUCTION_RUN");
@@ -306,6 +306,9 @@ public class ProductionRunServices {
         serviceContext.put("estimatedStartDate", startDate);
         serviceContext.put("quantityToProduce", pRQuantity);
         serviceContext.put("userLogin", userLogin);
+        if (UtilValidate.isNotEmpty(workOrderId)) {
+            serviceContext.put("workOrderId", workOrderId);
+        }
         try {
             serviceResult = dispatcher.runSync("createWorkEffort", serviceContext);
             if (ServiceUtil.isError(serviceResult)) {
@@ -729,6 +732,7 @@ public class ProductionRunServices {
         result.put(ModelService.SUCCESS_MESSAGE,
                 UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunCreated", UtilMisc.toMap(
                         "productionRunId", productionRunId), locale));
+        userConfirmed = false;
         return result;
     }
     /**
@@ -3919,7 +3923,7 @@ public class ProductionRunServices {
                 tree.setRootAmount(amount);
                 tree.print(components);
                 productionRuns.add(tree.createManufacturingOrders(null, fromDate, null, null, null, null, null, null,
-                        orderId, orderItem.getString("orderItemSeqId"),
+                        null, orderId, orderItem.getString("orderItemSeqId"),
                         shipGroupSeqId, shipmentId, userLogin));
             } catch (GenericEntityException gee) {
                 return ServiceUtil.returnError(
@@ -3945,6 +3949,7 @@ public class ProductionRunServices {
         String workEffortName = (String) context.get("workEffortName");
         String description = (String) context.get("description");
         String routingId = (String) context.get("routingId");
+        String workOrderId = (String) context.get("workOrderId");
         String workEffortId = null;
         Boolean userConfirmed = (Boolean) context.get("userConfirmed");
         String subContractOption = (String) context.get("userChoiceConfirmed");
@@ -3965,7 +3970,7 @@ public class ProductionRunServices {
             tree.setRootAmount(BigDecimal.ZERO);
             tree.print(components);
             workEffortId = tree.createManufacturingOrders(facilityId, startDate, workEffortName, description, routingId,
-                    userConfirmed, thresHoldDays, subContractOption, null, null, null, null,
+                    userConfirmed, thresHoldDays, subContractOption, workOrderId, null, null, null, null,
                     userLogin);
             List<String> errors = UtilGenerics.cast(result.get("errorMsg"));
             Debug.logInfo("Manufaturing error" + errors, MODULE);
@@ -4265,13 +4270,13 @@ public class ProductionRunServices {
             if ("PRUN_CLOSED".equals(statusId)) {
                 // Put in warehouse the products manufactured
                 serviceContext.clear();
-                serviceContext.put("workEffortId", productionRunId);
-                serviceContext.put("userLogin", userLogin);
-                serviceResult = dispatcher.runSync("productionRunProduce", serviceContext);
-                if (ServiceUtil.isError(serviceResult)) {
-                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
-                }
-                serviceContext.clear();
+                // serviceContext.put("workEffortId", productionRunId);
+                // serviceContext.put("userLogin", userLogin);
+                // serviceResult = dispatcher.runSync("productionRunProduce", serviceContext);
+                // if (ServiceUtil.isError(serviceResult)) {
+                //     return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                // }
+                // serviceContext.clear();
                 serviceContext.put("productionRunId", productionRunId);
                 serviceContext.put("statusId", "PRUN_CLOSED");
                 serviceContext.put("userLogin", userLogin);

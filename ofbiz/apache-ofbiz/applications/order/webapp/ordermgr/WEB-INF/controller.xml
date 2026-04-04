@@ -1453,6 +1453,10 @@ under the License.
         <response name="success" type="view" value="ViewRequest"/>
         <response name="error" type="view" value="ViewRequest"/>
     </request-map>
+    <request-map uri="getPriceHistory">
+        <event type="groovy" path="component://order/groovyScripts/quote/GetPriceHistory.groovy"/>
+        <response name="none" type="none"/>
+    </request-map>
     <request-map uri="setCustRequestStatus">
         <security https="true" auth="true"/>
         <event type="service" invoke="setCustRequestStatus"/>
