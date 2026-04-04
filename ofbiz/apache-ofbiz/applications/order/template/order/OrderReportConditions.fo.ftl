@@ -91,31 +91,43 @@ under the License.
 
   <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
 
-    <fo:block font-weight="bold" font-size="11pt"  padding="2pt">TERMS AND CONDITIONS:</fo:block>
-    <#if orderTerms?has_content>
-    <fo:list-block provisional-distance-between-starts="20pt"
-                   provisional-label-separation="5pt"
-                   font-size="10pt">
+    <fo:block font-weight="bold" font-size="8pt">
+        Terms and Conditions:
+    </fo:block>
 
+    <#if orderTerms?has_content && orderTerms?size gt 0>
         <#list orderTerms as orderTerm>
+
             <#assign termType = orderTerm.getRelatedOne("TermType", false)!>
 
-            <fo:list-item>
-                <fo:list-item-label end-indent="label-end()">
-                    <fo:block>${orderTerm_index + 1}.</fo:block>
-                </fo:list-item-label>
+            <fo:block 
+                font-size="8pt"
+                start-indent="0.2in"
+                text-indent="-0.2in"
+                space-after="2pt">
 
-                <fo:list-item-body start-indent="body-start()">
-                    <fo:block>
-                        ${termType.get("description", locale)!} :
-                        ${orderTerm.description!}
-                    </fo:block>
-                </fo:list-item-body>
-            </fo:list-item>
+                <!-- Number -->
+                <fo:inline font-weight="bold">
+                    ${orderTerm_index + 1}.
+                </fo:inline>
+
+                <!-- Title -->
+                <fo:inline font-weight="bold">
+                    ${termType.description!""}
+                </fo:inline>
+
+                <!-- Separator -->
+                <fo:inline> : </fo:inline>
+
+                <!-- Description -->
+                <fo:inline>
+                    ${orderTerm.description!""}
+                </fo:inline>
+
+            </fo:block>
 
         </#list>
-    </fo:list-block>
-</#if>
+    </#if>
     <#if orderHeader.createdBy?has_content>
         <fo:block  font-weight="bold" text-align="right" font-size="11pt" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
     </#if>
