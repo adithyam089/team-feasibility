@@ -36,6 +36,11 @@
             </#if>
         </fo:table-cell>
         <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
+                    <#if custQuote?has_content>
+                        <fo:block line-height="12pt" padding="4pt">Your Ref : </fo:block>
+                        <fo:block>YOUR EMAIL QUOTE REF NO: ${custQuote!""} - DT:${custQuoteDate?string("dd/MM/yyyy")!""}</fo:block>
+                    </#if>
+        
         <#if orderNotes?has_content>
             <#list orderNotes as note>
                             <#if (note.internalNote?has_content) && (note.internalNote != "Y") >

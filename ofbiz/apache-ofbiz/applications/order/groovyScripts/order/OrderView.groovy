@@ -82,6 +82,49 @@ if (orderHeader) {
     context.backorderQuantity = backorderQuantity
     context.comments = comments
     context.orderReadHelper = orderReadHelper
+    custQuote=null
+    custQuoteDate = null
+    orderItems.each { orderItem ->
+    compareQuote=null
+        if(orderItem.quoteId){
+            if(orderHeader.orderTypeId == "PURCHASE_ORDER"){
+                logInfo("tested in frst1")
+                compareQuote = from('QuoteComparisionItemNew')
+        .where([
+            productId      : orderItem.productId,
+            quoteId        : orderItem.quoteId,
+            custRequestItemSeqId : "Y",
+        ])
+        .queryFirst()
+        logInfo("tested in frs4t" + compareQuote)
+                if(compareQuote){
+                    logInfo("tested in frs4t")
+                    custQuote=compareQuote.customerQuote
+                    custQuoteDate=compareQuote.quoteReceiveDateDate
+                }
+            }
+            logInfo("tested in frst")
+            if(orderItem.estimatedDeliveryDate){
+logInfo("tested" + orderItem)
+            }else{
+                logInfo("tested in second")
+                quoteItem=from("QuoteItem").where(["productId":orderItem.productId,"quoteId":orderItem.quoteId]).queryFirst()
+                logInfo("tested" + quoteItem)
+                if(compareQuote.estimatedDeliveryDate){
+                    logInfo("tested in third")
+                    orderItem.estimatedDeliveryDate = compareQuote.estimatedDeliveryDate
+                    orderItem.store()
+                    logInfo("tested" + orderItem.estimatedDeliveryDate)
+                }
+            }
+        }
+        customerPoNumber = orderItem.correspondingPoId
+    }
+    context.custQuote=custQuote
+    context.custQuoteDate=custQuoteDate
+
+    logInfo("tested" + orderItems)
+    context.customerPoNumber = customerPoNumber
     context.orderItems = orderItems
     context.orderAdjustments = orderAdjustments
     context.orderHeaderAdjustments = orderHeaderAdjustments
@@ -191,7 +234,8 @@ if (orderHeader) {
     // ship groups
     shipGroups = from("OrderItemShipGroup").where("orderId", orderId).orderBy("shipGroupSeqId").queryList()
     context.shipGroups = shipGroups
-
+    customerPoNumber = null
+    
 
     orderItemDatas = []
     orderItemList.each { orderItem ->
@@ -260,11 +304,7 @@ if (orderHeader) {
             .queryList()
     context.orderShipmentInfoSummaryList = orderShipmentInfoSummaryList
 
-    customerPoNumber = null
-    orderItemList.each { orderItem ->
-        customerPoNumber = orderItem.correspondingPoId
-    }
-    context.customerPoNumber = customerPoNumber
+    
 
     statusChange = from("StatusValidChange").where("statusId", orderHeader.statusId).queryList()
     context.statusChange = statusChange
@@ -537,6 +577,7 @@ if (workEffortId && assignPartyId && assignRoleTypeId && fromDate) {
 
 if (orderItems) {
     orderItem = EntityUtil.getFirst(orderItems)
+
     context.orderItem = orderItem
 }
 

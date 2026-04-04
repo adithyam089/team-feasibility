@@ -111,7 +111,8 @@ import java.sql.Timestamp
      prefix = baseSeries + "/" + nsComment + "/"
      suffix = "/" + fy
     nextSeq = numberSeries.seriesSequence
- numberSeries.seriesSequence = nextSeq + 1
+    numberSeries.seriesSequence = nextSeq + 1
+    numberSeries.store()
     } else if (parameters.orderTypeId == "PURCHASE_ORDER") {
         logInfo("Series" + parameters.seriesComment)
     String seriesComment = parameters.seriesComment
@@ -151,7 +152,7 @@ import java.sql.Timestamp
     nextSeq = numberSeries.seriesSequence
  numberSeries.seriesSequence = nextSeq + 1
 
-    
+    numberSeries.store()
     } else {
         return error("Unsupported Order Type: ${parameters.orderTypeId}")
     }

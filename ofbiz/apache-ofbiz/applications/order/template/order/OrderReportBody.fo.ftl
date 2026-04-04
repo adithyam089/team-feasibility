@@ -62,25 +62,28 @@
     <fo:table table-layout="fixed" width="100%" font-size="8pt" >
         <!-- Adjusted column widths to sum 100% -->
         <fo:table-column column-width="6%"/>   <!-- S.NO -->
-        <fo:table-column column-width="25%"/>  <!-- Item Description -->
+        <fo:table-column column-width="10%"/>
+        <fo:table-column column-width="15%"/>  <!-- Item Description -->
         <fo:table-column column-width="12%"/>   <!-- HSN Code -->
         <fo:table-column column-width="11%"/>    <!-- UOM -->
         <fo:table-column column-width="10%"/>   <!-- Qty -->
           <!-- Delivery Date -->
+          <fo:table-column column-width="12%"/> 
         <fo:table-column column-width="12%"/>   <!-- Unit Rate -->
         <fo:table-column column-width="12%"/>   <!-- Value/Item -->
-        <fo:table-column column-width="12%"/> 
+        
         <fo:table-header>
             <fo:table-row font-weight="bold" >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>S.NO</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Make Part / Drawing No</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Item Description</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>HSN Code</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Tax</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Qty</fo:block></fo:table-cell>
-                
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
+
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Unit Rate</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Value/Item</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
             </fo:table-row>
         </fo:table-header>
 
@@ -95,7 +98,8 @@
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${orderItem.productId!""} - ${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.productId!""} /${product.internalName!""} </fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.partDescription!""}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                         ${product.hsnCode!""}
@@ -128,14 +132,14 @@
                             </#list>
                     </fo:block>
                 </fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} NOS</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} ${product.quantityUomId!""}</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block font-family="NotoSans"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
                 <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block>
                 <#assign itemValue = (orderItem.unitPrice?number * (orderItem.quantity?number))>
                 <fo:block><fo:block font-family="NotoSans"><@ofbizCurrency amount=itemValue isoCode=currencyUomId/></fo:block></fo:block>           
                 </fo:block></fo:table-cell>
                 <#assign productTotalAmount = productTotalAmount+itemValue>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
 
             </fo:table-row>
             </#list>

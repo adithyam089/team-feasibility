@@ -301,6 +301,11 @@ under the License.
                 <parameter param-name="orderId" from-field="orderHeader.orderId"/>
             </link>
         </menu-item>
+        <menu-item name="orderRemarks" title="Order Remarks">
+            <link target="createnewnote" >
+                <parameter param-name="orderId" from-field="orderHeader.orderId"/>
+            </link>
+        </menu-item>
         <menu-item name="purchaseInvoice" title="Create Purchase Invoice">
             <condition disabled-style="disabled">
                 <and>

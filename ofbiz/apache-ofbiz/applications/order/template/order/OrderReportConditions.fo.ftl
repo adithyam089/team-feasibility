@@ -20,12 +20,42 @@ under the License.
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
  <!-- Terms, conditions, signature and footer -->
     <fo:block space-before="10pt">
-      <fo:block font-weight="bold" font-size="8pt">Terms and Conditions:</fo:block>
-      <#if orderTerms?has_content && orderTerms.size() gt 0>
+    
+    <fo:block font-weight="bold" font-size="8pt">
+        Terms and Conditions:
+    </fo:block>
+
+    <#if orderTerms?has_content && orderTerms?size gt 0>
         <#list orderTerms as orderTerm>
-            <fo:block text-indent="0.2in"  font-size="8pt"  padding="2pt">
-              ${orderTerm_index + 1} .<fo:inline font-weight="bold">${orderTerm.getRelatedOne("TermType", false).get("description",locale)}</fo:inline> : ${orderTerm.description?default("")} 
+
+            <#assign termType = orderTerm.getRelatedOne("TermType", false)!>
+
+            <fo:block 
+                font-size="8pt"
+                start-indent="0.2in"
+                text-indent="-0.2in"
+                space-after="2pt">
+
+                <!-- Number -->
+                <fo:inline font-weight="bold">
+                    ${orderTerm_index + 1}.
+                </fo:inline>
+
+                <!-- Title -->
+                <fo:inline font-weight="bold">
+                    ${termType.description!""}
+                </fo:inline>
+
+                <!-- Separator -->
+                <fo:inline> : </fo:inline>
+
+                <!-- Description -->
+                <fo:inline>
+                    ${orderTerm.description!""}
+                </fo:inline>
+
             </fo:block>
+
         </#list>
     </#if>
       <fo:block space-before="15pt">
@@ -40,7 +70,7 @@ under the License.
         <fo:block>Customer/Accounts/Purchase/Stores</fo:block>
               </fo:table-cell>         
 
-              <fo:table-cell padding="6pt" vertical-align="bottom" text-align="left">
+              <fo:table-cell padding="6pt" vertical-align="bottom" text-align="right">
                 <fo:block>For <fo:inline font-weight="bold">IYAPPAN ENGINEERING INDUSTRIES PRIVATE LIMITED</fo:inline></fo:block>
                 <fo:block space-before="40pt" text-align="right">Authorized Signatory</fo:block>
               </fo:table-cell>

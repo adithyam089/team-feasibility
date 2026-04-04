@@ -269,7 +269,7 @@ under the License.
 
     <form name="OrderNewNote" target="createordernote" type="single">
         <field name="orderId"><hidden/></field>
-        <field name="noteName" title="Title"><textarea rows="1" cols="20"/></field>
+        <field name="noteName" title="Title"><hidden value="Remarks"/></field>
         <field name="note" title="${uiLabelMap.OrderNote}"><textarea rows="5" cols="70"/></field>
         <field name="internalNote" title="${uiLabelMap.OrderInternalNote}" tooltip="${uiLabelMap.OrderInternalNoteMessage}">
             <drop-down allow-empty="true" no-current-selected-key="Y">

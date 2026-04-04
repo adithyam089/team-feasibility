@@ -139,6 +139,12 @@ under the License.
                 
                     <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
                 </iterate>
+                <set field="updateReqMap.requirementId" from-field="parameters.requirementId"/>
+                <set field="updateReqMap.statusId" value="REQ_APPROVED"/>
+                <set field="updateReqMap.userLogin" from-field="userLogin"/>
+                <set field="updateReqMap.quantity" from-field="product.quantity"/>
+
+                <call-service service-name="updateRequirement" in-map-name="updateReqMap"/>
             </then>
         </if>
         
@@ -207,13 +213,13 @@ under the License.
                     <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
                 </entity-and>
 
-                <if-not-empty field="custRequestItems">
+                <!-- <if-not-empty field="custRequestItems">
                     <iterate list="custRequestItems" entry="item">
                         <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>
                         <set field="updItem.statusId" from-field="parameters.statusId"/>
                         <call-service service-name="updateCustRequestItem" in-map-name="updItem"/>
                     </iterate>
-                </if-not-empty>
+                </if-not-empty> -->
                 <if-not-empty field="isShowEvent">
                     <clear-field field="successMessage"/>
                 </if-not-empty>
