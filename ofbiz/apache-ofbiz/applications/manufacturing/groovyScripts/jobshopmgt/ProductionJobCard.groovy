@@ -23,7 +23,6 @@ if (productionRunId) {
         rework = productionRun.getGenericValue().rework ?: 0.0
         // Prepare production run header data
         productionRunData = [:]
-        productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
         productionRunData.productionRunId = productionRunId
         productionRunData.productId = productionRun.getProductProduced().productId
         productionRunData.currentStatusId = productionRun.getGenericValue().currentStatusId
@@ -70,8 +69,13 @@ if (productionRunId) {
        logInfo("material"+ context.productionRunComponents)
     }
     workorder=from("partyOrder").where('productionRunId',productionRunId).queryOne()
-   
+    if(workorder){
+    partyDetail=from("WorkOrder").where('workOrderNumber',workorder.poNumber).queryOne()
+    if(partyDetail.createdStamp){
+        context.workDate=UtilDateTime.toDateString(partyDetail.createdStamp , "MM/dd/yyyy")
+    }else{
         context.workDate=null
+    }
         context.customer=partyDetail.customerName
         context.order=partyDetail.orderNumber
         context.workOrderNumber=partyDetail.workOrderNumber

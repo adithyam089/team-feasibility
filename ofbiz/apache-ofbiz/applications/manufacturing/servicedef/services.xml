@@ -43,30 +43,10 @@ under the License.
         <override name="fromDate" optional="true"/>
     </service>
     <service name="uploadExcelRouting" engine="groovy"
-        location="component://manufacturing/groovyScripts/importRouting/importRouting.groovy" invoke="uploadRouting" auth="true">
-        <description>Upload Routing</description>
-        <attribute name="uploadFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
-         <attribute name="availableProduct" mode="OUT" type="List" optional="true"/>
-
-    </service>
-    <service name="uploadExcelRoutingTask" engine="groovy"
         location="component://manufacturing/groovyScripts/importRouting/importRouting.groovy" invoke="uploadRoutingTask" auth="true">
-        <description>Upload Routing Task</description>
+        <description>Delete Product Content Relationship Entity</description>
         <attribute name="uploadFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
          <attribute name="availableProduct" mode="OUT" type="List" optional="true"/>
 
-    </service>
-    <service name="uploadExcelRoutingAndTask" engine="groovy"
-        location="component://manufacturing/groovyScripts/importRouting/importRouting.groovy" invoke="uploadRoutingAndTask" auth="true">
-        <description>Upload Routing And Routing Task</description>
-        <attribute name="uploadFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
-         <attribute name="availableProduct" mode="OUT" type="List" optional="true"/>
-
-    </service>
-    <service name="uploadExcelRoutingAndProduct" engine="groovy"
-        location="component://manufacturing/groovyScripts/importRouting/importRouting.groovy" invoke="uploadRoutingProduct" auth="true">
-        <description>Upload Routing Product</description>
-        <attribute name="uploadFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
-         <attribute name="availableProduct" mode="OUT" type="List" optional="true"/>
     </service>
 </services>

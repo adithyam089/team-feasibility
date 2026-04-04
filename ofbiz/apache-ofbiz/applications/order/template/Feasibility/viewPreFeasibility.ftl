@@ -473,7 +473,6 @@ font-weight:bold;
 <div class="top-title-container">
     <h1></h1>
     <a style="color:white;font-size:1.2rem;" href="PreFeasibilitySearch"><button id="printBtn">Back</button></a> 
-    <a style="color:white;font-size:1.2rem;" href="ViewRequest?custRequestId=${feasibility.enquiryRefNo}"><button id="printBtn">View Request</button></a> 
   </div>
 <div class="container">
   <header class="header">

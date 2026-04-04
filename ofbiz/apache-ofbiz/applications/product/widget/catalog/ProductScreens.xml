@@ -893,51 +893,13 @@ under the License.
                         <section>
                             <condition><not><if-empty field="supplierProduct"/></not></condition>
                             <widgets>
-                                <link target="EditProductCustomers" style="buttontext" text="${uiLabelMap.ProductNewProductSupplier}">
-                                    <parameter param-name="productId"/>
-                                </link>
-                            </widgets>
-                        </section>
-                        <screenlet title="Add Customer Price">
-                            <include-form name="AddSupplierProduct" location="component://product/widget/catalog/ProductForms.xml"/>
-                        </screenlet>
-                    </decorator-section>
-                </decorator-screen>
-            </widgets>
-        </section>
-    </screen>
-    <screen name="EditCustomerProduct">
-        <section>
-            <actions>
-                <set field="titleProperty" value="PageTitleEditSupplierProduct"/>
-                <set field="tabButtonItem" value="EditCustomerProduct"/>
-                <set field="labelTitleProperty" value="ProductSuppliers"/>
-
-                <!-- default currency in framework/common/config/general.properties -->
-                <property-to-field field="defaultCurrencyUomId" resource="general" property="currency.uom.id.default" default="INR"/>
-                <set field="orderBy" from-field="parameters.sortField" default-value="partyId"/>
-                <entity-and entity-name="CustomerProduct" list="productSuppliers">
-                    <field-map field-name="productId" from-field="parameters.productId"/>
-                    <order-by field-name="${orderBy}"/>
-                </entity-and>
-                <entity-one entity-name="CustomerProduct" value-field="supplierProduct" auto-field-map="true"/>
-            </actions>
-            <widgets>
-                <decorator-screen name="CommonProductDecorator" location="${parameters.productDecoratorLocation}">
-                    <decorator-section name="body">
-                        <screenlet title="Edit Customer Product Price">
-                            <include-grid name="ListCustomerProducts" location="component://product/widget/catalog/ProductForms.xml"/>
-                        </screenlet>
-                        <section>
-                            <condition><not><if-empty field="supplierProduct"/></not></condition>
-                            <widgets>
-                                <link target="EditCustomerSuppliers" style="buttontext" text="${uiLabelMap.ProductNewProductSupplier}">
+                                <link target="EditProductSuppliers" style="buttontext" text="${uiLabelMap.ProductNewProductSupplier}">
                                     <parameter param-name="productId"/>
                                 </link>
                             </widgets>
                         </section>
                         <screenlet title="${uiLabelMap.PageTitleAddProductSupplier}">
-                            <include-form name="AddCustomerProduct" location="component://product/widget/catalog/ProductForms.xml"/>
+                            <include-form name="AddSupplierProduct" location="component://product/widget/catalog/ProductForms.xml"/>
                         </screenlet>
                     </decorator-section>
                 </decorator-screen>

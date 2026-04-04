@@ -555,7 +555,7 @@ public class BOMNode {
      * @throws GenericEntityException the generic entity exception
      */
     public Map<String, Object> createManufacturingOrder(String facilityId, Date date, String workEffortName, String description, String routingId,
-            String orderId, Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String workOrderId, String orderItemSeqId,
+            String orderId, Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String orderItemSeqId,
             String shipGroupSeqId, String shipmentId, boolean useSubstitute,
             boolean ignoreSupplierProducts)throws GenericEntityException {
         String productionRunId = null;
@@ -571,8 +571,7 @@ public class BOMNode {
                     Debug.logInfo("thresHoldDays created: " + thresHoldDays, MODULE);
                     Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
                     Map<String, Object> tmpResult = oneChildNode.createManufacturingOrder(facilityId, date, null, null, null,
-                            null, userConfirmed, thresHoldDays, subContractOption, workOrderId, null, shipGroupSeqId,
-                            shipmentId, false, false);
+                            null, userConfirmed, thresHoldDays, subContractOption, null, shipGroupSeqId, shipmentId, false, false);
                     String childProductionRunId = (String) tmpResult.get("productionRunId");
                     Timestamp childEndDate = (Timestamp) tmpResult.get("endDate");
                     Debug.logInfo("end date created: " + childEndDate, MODULE);
@@ -618,9 +617,6 @@ public class BOMNode {
             }
             if (UtilValidate.isNotEmpty(subContractOption)) {
                 serviceContext.put("userChoiceConfirmed", subContractOption);
-            }
-            if (UtilValidate.isNotEmpty(workOrderId)) {
-                serviceContext.put("workOrderId", workOrderId);
             }
             if (UtilValidate.isNotEmpty(shipmentId) && UtilValidate.isEmpty(workEffortName)) {
                 serviceContext.put("workEffortName", "SP_" + shipmentId + "_" + serviceContext.get("productId"));

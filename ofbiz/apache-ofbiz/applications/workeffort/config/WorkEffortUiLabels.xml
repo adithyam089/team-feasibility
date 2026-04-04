@@ -28,15 +28,6 @@
         <value xml:lang="zh">接待地图标识</value>
         <value xml:lang="zh-TW">接待地圖示識別</value>
     </property>
-    <property key="WorkOrderIdAlreadyExists">
-        <value xml:lang="en">Already this Work Order Number Have a Production</value>
-        <value xml:lang="fr">Réf. de plan de logement</value>
-        <value xml:lang="it">Mappa alloggio</value>
-        <value xml:lang="ja">設備配置ID</value>
-        <value xml:lang="vi">Id địa điểm trên bản đồ</value>
-        <value xml:lang="zh">接待地图标识</value>
-        <value xml:lang="zh-TW">接待地圖示識別</value>
-    </property>
     <property key="FormFieldTitle_accommodationSpotId">
         <value xml:lang="en">Accommodation Spot ID</value>
         <value xml:lang="fr">Réf. de lieu de logement</value>

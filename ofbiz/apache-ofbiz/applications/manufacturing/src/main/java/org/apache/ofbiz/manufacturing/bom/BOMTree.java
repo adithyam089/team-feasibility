@@ -337,8 +337,8 @@ public class BOMTree {
      * @throws GenericEntityException If a db problem occurs.
      */
     public String createManufacturingOrders(String facilityId, Date date, String workEffortName, String description, String routingId,
-            Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String workOrderId, String orderId,
-            String orderItemSeqId, String shipGroupSeqId, String shipmentId, GenericValue userLogin) throws GenericEntityException {
+            Boolean userConfirmed, BigDecimal thresHoldDays, String subContractOption, String orderId, String orderItemSeqId,
+            String shipGroupSeqId, String shipmentId, GenericValue userLogin) throws GenericEntityException {
         String workEffortId = null;
         if (root != null) {
             if (UtilValidate.isEmpty(facilityId)) {
@@ -361,7 +361,7 @@ public class BOMTree {
             Debug.logInfo("ProductionRun created: " + thresHoldDays, MODULE);
             Debug.logInfo("ProductionRun created: " + subContractOption, MODULE);
             Map<String, Object> tmpMap = root.createManufacturingOrder(facilityId, date, workEffortName, description, routingId, orderId,
-                    userConfirmed, thresHoldDays, subContractOption, workOrderId, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
+                    userConfirmed, thresHoldDays, subContractOption, orderItemSeqId, shipGroupSeqId, shipmentId, true, true);
             workEffortId = (String) tmpMap.get("productionRunId");
             List<String> errors = UtilGenerics.cast(tmpMap.get("errors"));
             if (UtilValidate.isNotEmpty(errors)) {
