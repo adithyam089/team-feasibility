@@ -860,7 +860,6 @@ public class CheckOutEvents {
             if (!"Y".equals(cart.getAttribute("taxEntryDone"))) {
                 return "taxEntry";
             }
-            return "payment";
         }
 
         // ====================================================================================
@@ -1092,8 +1091,8 @@ public class CheckOutEvents {
 
         String customerPartyId = cart.getPartyId();
 
-        String[] processOrder = {"customer", "shipping", "shipGroups", "options", "payment",
-                "taxEntry", "paysplit"};
+        String[] processOrder = {"customer", "shipping", "shipGroups", "options",
+                "taxEntry", "payment", "paysplit"};
         if ("PURCHASE_ORDER".equals(cart.getOrderType())) {
             // Force checks for the following
             requireCustomer = true;

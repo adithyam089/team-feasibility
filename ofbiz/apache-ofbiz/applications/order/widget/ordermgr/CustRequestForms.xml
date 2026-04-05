@@ -186,6 +186,7 @@ under the License.
         odd-row-style="alternate-row" default-table-style="basic-table hover-bar" paginate-target="RequestItems">
         <actions>
         <script location="component://order/groovyScripts/request/RequestNewService.groovy" />
+        
        </actions>
         <!--<auto-fields-entity entity-name="CustRequestItem" default-field-type="display"/>-->
      <!--  <field name="sequenceNum" required-field="true"></field>-->

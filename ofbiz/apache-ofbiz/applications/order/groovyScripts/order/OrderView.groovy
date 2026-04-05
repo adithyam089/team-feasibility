@@ -105,17 +105,17 @@ if (orderHeader) {
             }
             logInfo("tested in frst")
             if(orderItem.estimatedDeliveryDate){
-logInfo("tested" + orderItem)
+            logInfo("tested" + orderItem)
             }else{
                 logInfo("tested in second")
                 quoteItem=from("QuoteItem").where(["productId":orderItem.productId,"quoteId":orderItem.quoteId]).queryFirst()
                 logInfo("tested" + quoteItem)
+                if(compareQuote){
                 if(compareQuote.estimatedDeliveryDate){
-                    logInfo("tested in third")
                     orderItem.estimatedDeliveryDate = compareQuote.estimatedDeliveryDate
                     orderItem.store()
                     logInfo("tested" + orderItem.estimatedDeliveryDate)
-                }
+                }}
             }
         }
         customerPoNumber = orderItem.correspondingPoId

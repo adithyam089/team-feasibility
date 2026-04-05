@@ -649,9 +649,9 @@ def createQuoteFromCustRequest() {
     if (parameters.quoteTypeId) {
         createQuoteInMap.quoteTypeId = parameters.quoteTypeId
     } else if (custRequest.custRequestTypeId == 'RF_QUOTE') {
-        createQuoteInMap.quoteTypeId = 'PRODUCT_QUOTE'
+        createQuoteInMap.quoteTypeId = 'QUOTATION'
     } else {
-        createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
+        createQuoteInMap.quoteTypeId = 'QUOTATION'
     }
     quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
     if(quoteItem){

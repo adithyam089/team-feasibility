@@ -159,9 +159,8 @@ def createWorkOrder() {
     // ===============================
     // SUCCESS RESPONSE
     // ===============================
-    def msg = "Work Order Created Successfully"
-
-    return ServiceUtil.returnSuccess("Work Order Created Successfully")
+def msg = UtilProperties.getMessage('OrderUiLabels', 'OrderWorkOrderSuccess', locale)
+    return [successMessage: msg, workOrderId: newEntity.workOrderId]
 }
 def updateWorkOrder() {
     if (!security.hasEntityPermission('ORDERMGR', '_UPDATE', userLogin)) {
@@ -298,7 +297,7 @@ def createWorkOrderFromQuote() {
 
     Map serviceResult = run service: 'createWorkOrder', with: createWorkOrderInMap
     String workOrderId = serviceResult.workOrderId
-
+    logInfo("workOrder" + workOrderId)
     exprdCond = [
             EntityCondition.makeCondition('quoteId', quote.quoteId),
     ]

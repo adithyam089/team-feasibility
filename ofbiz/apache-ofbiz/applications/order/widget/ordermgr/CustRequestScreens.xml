@@ -347,6 +347,7 @@ under the License.
                     <order-by field-name="custRequestItemSeqId"/>
                 </entity-and>
                 <script location="component://order/groovyScripts/entry/setterRequired.groovy"/>
+                <script location="component://order/groovyScripts/quote/quoteTester.groovy"/>
             </actions>
             <widgets>
                 <decorator-screen name="CommonRequestDecorator" location="${parameters.mainDecoratorLocation}">

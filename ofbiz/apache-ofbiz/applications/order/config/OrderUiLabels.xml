@@ -8366,6 +8366,10 @@
         <value xml:lang="en">Quote Created Successfully</value>
         <value xml:lang="nl">Quote aangemaakt</value>
     </property>
+     <property key="OrderWorkOrderSuccess">
+        <value xml:lang="en">Work Order Created Successfully</value>
+        <value xml:lang="nl">Quote aangemaakt</value>
+    </property>
     <property key="OrderOrderQuoteDefaultUnitPrice">
         <value xml:lang="ar">سعر الوحدة الإفتراضي</value>
         <value xml:lang="de">Standard Stückpreis</value>
