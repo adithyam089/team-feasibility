@@ -3,5 +3,6 @@ if(custRequestItems){
 custRequestItems?.each { item ->
     item.reservPersons = counter++;
 }
+logInfo("it is working")
 context.custRequestItems = custRequestItems;
 }

@@ -378,8 +378,8 @@ def createQuoteItem() {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
     }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
-    quoteItem = from('QuoteItem').where('productId',parameters.productId).queryOne()
-     if (quoteItem) {
+    quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"custRequestId":parameters.custRequestId]).queryFirst()
+     if (quoteItemTester) {
         return error("Already Item Present")
     }
     if (!quoteItem.quoteItemSeqId) {
@@ -665,7 +665,7 @@ def createQuoteFromCustRequest() {
             EntityCondition.makeCondition('statusId', EntityOperator.NOT_EQUAL, 'CRQ_CANCELLED'),
             EntityCondition.makeCondition('statusId', EntityOperator.NOT_EQUAL, 'CRQ_REJECTED')
     ]
-    List custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
+    custRequestItems = from('CustRequestItem').where(exprdCond).queryList()
 
     custRequestItems.each { GenericValue custRequestItem ->
 
@@ -674,12 +674,10 @@ def createQuoteFromCustRequest() {
 
     String checker = custRequestItem.rpnChecker
     if (rpn != null && rpn > 200) {
-
         if (checker == "Y") {
-         
-            Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
+            logInfo("work Here" + custRequestItem)
+             Map serviceCQIResult = run service: 'createQuoteItem', with: [*:custRequestItem, quoteId: quoteId]
         } else {
-           
             logInfo("Skipping QuoteItem for product ${custRequestItem.productId} due to high RPN and no approval", "QUOTE_CREATE")
         }
 

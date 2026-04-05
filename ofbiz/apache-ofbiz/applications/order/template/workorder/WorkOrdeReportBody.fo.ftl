@@ -18,7 +18,7 @@ under the License.
 -->
 <#escape x as x?xml>
 <fo:block space-after="0.3in">
-            <fo:table table-layout="fixed" font-size="9pt" >
+            <fo:table table-layout="fixed" font-size="8pt" >
                 <fo:table-column column-width="40pt"/>
                 <fo:table-column column-width="230pt"/>
                 <fo:table-column column-width="78pt"/>
@@ -53,7 +53,7 @@ under the License.
                             </fo:table-cell>
                             
                             <fo:table-cell padding="6pt"  border="1pt solid black">
-                                <fo:block text-align="right">NOS</fo:block>
+                                <fo:block text-align="right">${workOrderItem.uomId!""}</fo:block>
                             </fo:table-cell>
                            
                             <fo:table-cell padding="6pt"  border="1pt solid black">

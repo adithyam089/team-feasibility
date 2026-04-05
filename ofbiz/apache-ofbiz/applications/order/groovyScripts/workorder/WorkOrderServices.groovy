@@ -161,10 +161,7 @@ def createWorkOrder() {
     // ===============================
     def msg = "Work Order Created Successfully"
 
-    return [
-        successMessage: msg,
-        workOrderId   : newEntity.workOrderId
-    ]
+    return ServiceUtil.returnSuccess("Work Order Created Successfully")
 }
 def updateWorkOrder() {
     if (!security.hasEntityPermission('ORDERMGR', '_UPDATE', userLogin)) {

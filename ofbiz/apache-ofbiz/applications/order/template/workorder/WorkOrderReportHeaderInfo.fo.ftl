@@ -1,7 +1,7 @@
 <#escape x as x?xml>
  <fo:block font-family="Arial Black" text-decoration="underline" font-size="17pt" space-before="0.2in" text-align="center">WORK ORDER</fo:block>
         <fo:block font-weight="bold" text-decoration="underline" font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${(workOrderType.get("description",locale))?default(workorder.workOrderTypeId!)}</fo:block>
-<fo:table table-layout="fixed" width="100%" font-size="9.5pt" border-collapse="collapse" space-after="0.2in">
+<fo:table table-layout="fixed" width="100%" font-size="8pt" border-collapse="collapse" space-after="0.2in">
     <fo:table-column column-width="50%"/>
     <fo:table-column column-width="50%"/>
  

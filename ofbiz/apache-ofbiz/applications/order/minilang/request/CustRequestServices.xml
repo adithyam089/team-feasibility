@@ -140,7 +140,7 @@ under the License.
                     <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
                 </iterate>
                 <set field="updateReqMap.requirementId" from-field="parameters.requirementId"/>
-                <set field="updateReqMap.statusId" value="REQ_APPROVED"/>
+                <set field="updateReqMap.statusId" value="CRQ_DRAFT"/>
                 <set field="updateReqMap.userLogin" from-field="userLogin"/>
                 <set field="updateReqMap.quantity" from-field="product.quantity"/>
 
@@ -212,7 +212,11 @@ under the License.
                 <entity-and entity-name="CustRequestItem" list="custRequestItems">
                     <field-map field-name="custRequestId" from-field="custRequest.custRequestId"/>
                 </entity-and>
-
+                <if-compare field="parameters.statusId" operator="equals" value="CRQ_ACCEPTED">
+                    <set field="rpnCheck.custRequestId" from-field="custRequest.custRequestId"/>
+                    <set field="rpnCheck.statusId" from-field="parameters.statusId"/>
+                    <call-service service-name="rpnChecker" in-map-name="rpnCheck"/>
+                </if-compare>
                 <!-- <if-not-empty field="custRequestItems">
                     <iterate list="custRequestItems" entry="item">
                         <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>

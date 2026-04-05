@@ -166,6 +166,7 @@ under the License.
                 <parameter param-name="workorderItemSeqId"/>
             </hyperlink>
         </field>
+        <field name="quoteId"><hidden /></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}">
             <display-entity entity-name="Product" key-field-name="productId" description="${productId} - ${internalName}"/>
         </field>
@@ -175,7 +176,7 @@ under the License.
         <field name="quoteItemSeqId" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><hidden /></field>        
         <field name="quantity" title="${uiLabelMap.CommonQuantity}"></field>
         <field name="estimatedDeliveryDate" title="${uiLabelMap.OrderOrderQuoteEstimatedDeliveryDate}"><display description="${groovy: new java.text.SimpleDateFormat('dd-MM-yyyy').format(estimatedDeliveryDate)}"/></field>        
-        <field name="uomId"><display-entity entity-name="Uom" key-field-name="uomId"></display-entity></field>
+        <field name="uomId" title="Unit Of Measure"><display-entity entity-name="Uom" key-field-name="uomId"></display-entity></field>
         <field name="deleteLink" title=" " widget-style="buttontext">
             <hyperlink description="${uiLabelMap.CommonRemove}" target="removeWorkOrderItem" also-hidden="false">
                 <parameter param-name="workorderItemSeqId"/>
@@ -192,7 +193,7 @@ under the License.
           <field name="reservStart"><hidden/></field>
            <field name="reservLength"><hidden/></field>
         <field name="productId" title="${uiLabelMap.ProductProductId}" required-field="true"><lookup target-form-name="LookupProductAndPrice"/></field>
-        <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
+        <field name="uomId" title="Unit Of Measure">
             <drop-down allow-empty="true">
                 <entity-options description="${uomId} - ${description}" entity-name="Uom" key-field-name="uomId">
                    <entity-constraint name="numericCode" operator="equals" value="141"/>
