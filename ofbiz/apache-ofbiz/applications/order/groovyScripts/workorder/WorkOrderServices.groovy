@@ -283,7 +283,6 @@ def createWorkOrderFromQuote() {
         return error("Customer Purchase order details not found")
     }
 
-    if()
     // Error if request type not equals to RF_QUOTE or RF_PUR_QUOTE
     
     Timestamp nowTimestamp = UtilDateTime.nowTimestamp()

@@ -180,7 +180,6 @@ under the License.
             description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
                           seriesComment == 'BO' ? 'BroughtOut Items' :
                           seriesComment == 'RM' ? 'Raw Material' :
-                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
                           seriesComment == 'W' ? 'Marketing wandfluh' :
                           seriesComment == 'SUB' ? 'Subcontract' :
                           seriesComment == 'S' ? 'Servicing' :
@@ -188,9 +187,7 @@ under the License.
                           seriesComment == 'N' ? 'New Product Development' :
                           seriesComment == 'BUD' ? 'Budgetory' :
                           seriesComment} (${seriesComment})">
-
             <entity-constraint name="seriesType" value="QUO"/>
-
         </entity-options>
     </drop-down>
 </field>
@@ -459,6 +456,13 @@ under the License.
         <field name="customerReferenceId"><hidden/></field>
         <field name="overrideGlAccountId"><hidden/></field>
         <field name="productFeatureId"><hidden/></field>
+         <field name="sourcePercentage"><hidden/></field>
+        <field name="exemptAmount"><hidden/></field>
+        <field name="productPromoId"><hidden/></field>
+         <field name="productPromoRuleId"><hidden/></field>
+        <field name="productPromoActionSeqId"><hidden/></field>
+         <field name="includeInTax"><hidden/></field>
+        <field name="includeInShipping"><hidden/></field>
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
         <field name="quoteAdjustmentId" title="${uiLabelMap.OrderOrderQuoteAdjustmentId}" widget-style="buttontext" use-when="${groovy:productPromoId==null}">
@@ -498,7 +502,24 @@ under the License.
         <field name="productFeatureId"><hidden/></field>
         <field name="createdDate"><hidden/></field>
         <field name="createdByUserLogin"><hidden/></field>
-
+         <field name="sourcePercentage"><hidden/></field>
+        <field name="exemptAmount"><hidden/></field>
+         <field name="includeInTax"><hidden/></field>
+        <field name="includeInShipping"><hidden/></field>
+        <field name="quoteItemSeqId" title="Quote Item" use-when="quoteAdjustment!=null">
+            <display></display>
+        </field>
+       <field name="quoteItemSeqId" title="Quote Item" use-when="quoteAdjustment==null">
+            <drop-down allow-empty="false">
+                <entity-options entity-name="QuoteItem"
+                                key-field-name="quoteItemSeqId"
+                                description="${productId} - ${quoteItemSeqId}">
+                    
+                    <entity-constraint name="quoteId" value="${quoteId}"/>
+                    <entity-order-by field-name="quoteItemSeqId"/>
+                </entity-options>
+            </drop-down>
+        </field>
         <field name="quoteAdjustmentTypeId" title="${uiLabelMap.OrderOrderQuoteAdjustmentType}">
             <drop-down allow-empty="false">
                 <entity-options entity-name="OrderAdjustmentType" key-field-name="orderAdjustmentTypeId"/>

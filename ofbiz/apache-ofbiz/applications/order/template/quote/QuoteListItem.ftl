@@ -4,13 +4,13 @@
     <thead>
         <tr>
             <th>S.No</th>
+            <th>Part No</th>
+            <th>Part Name</th>
             <th>Quantity</th>
             <th>Estimated Delivery Date</th>
             <th>Lead Time (Days)</th>
             <th>Request</th>
-            <th>Product</th>
             <th>Unit Price</th>
-            <th>Comments</th>
             <th>Edit</th>
             <th>Remove</th>
         </tr>
@@ -23,8 +23,12 @@
                 
                 <!-- S.No -->
                 <td>${item_index + 1}</td>
-
+                 <#assign product = item.getRelatedOne("Product", false)>
+                <td>
+                    ${product.productId!""}
+                </td>
                 <!-- Quantity -->
+                <td>${product.internalName!""}</td>
                 <td>${item.quantity!""}</td>
 
                 <!-- Estimated Delivery Date -->
@@ -46,9 +50,7 @@
                 </td>
 
                 <!-- Product -->
-                <td>
-                    ${item.productId!""}
-                </td>
+                
 
                 <!-- Unit Price -->
                 <td>
@@ -56,14 +58,7 @@
                         ${item.quoteUnitPrice}
                     </#if>
                 </td>
-
-                <!-- Comments -->
-                <td>${item.comments!""}</td>
-                <td>
-                    <button onclick="showPriceHistory('${item.productId}', '${quote.partyId!""}')">
-                        Price History
-                    </button>
-                </td>
+                
                 <!-- Edit -->
                 <td>
                     <a href="EditQuoteItem?quoteId=${item.quoteId}&quoteItemSeqId=${item.quoteItemSeqId}">
@@ -77,6 +72,11 @@
                        onclick="return confirm('Are you sure?')">
                         Remove
                     </a>
+                </td>
+                <td>
+                    <button onclick="showPriceHistory('${item.productId}', '${quote.partyId!""}')">
+                        Price History
+                    </button>
                 </td>
 
             </tr>

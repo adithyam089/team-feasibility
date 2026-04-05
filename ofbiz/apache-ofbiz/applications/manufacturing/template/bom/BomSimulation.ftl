@@ -140,7 +140,7 @@ under the License.
           </#if>
         </td>
 
-        <td align="right">${node.quantity!"" - productData.qoh!""}</td>
+        <td align="right">${(node.quantity?default(0)) - (productData.qoh?default(0))}</td>
         <td align="right">${node.product.productWeight!}</td>
 
         <#if productData.unitCost?? && (productData.unitCost > 0)>
@@ -189,7 +189,7 @@ under the License.
 
 <div align="right">
   <input type="submit" class="submitButton" value="Send Stock Request"/>
-  <input type="hidden" name="bomId" value="${bomId}"/>
+  <input type="hidden" name="bomId" value="${bomId!""}"/>
 </div>
 <input type="hidden" name="requestData" id="requestData"/>
 </form>

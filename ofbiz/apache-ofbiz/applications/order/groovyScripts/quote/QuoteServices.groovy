@@ -173,7 +173,7 @@ def quoteSequenceEnforced() {
     String suffix = "/" + fy
     nextSeq = numberSeries.seriesSequence
     logInfo("Tested" + numberSeries.seriesSequence)
-    newEntity.quoteId = prefix + "0" +nextSeq + suffix
+    newEntity.quoteId = prefix +"0"+nextSeq + suffix
     newEntity.seriesComment = parameters.seriesComment
 
     logInfo("GENERATED QUOTE ID = " + newEntity.quoteId)
@@ -378,6 +378,10 @@ def createQuoteItem() {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
     }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
+    quoteItem = from('QuoteItem').where('productId',parameters.productId).queryOne()
+     if (quoteItem) {
+        return error("Already Item Present")
+    }
     if (!quoteItem.quoteItemSeqId) {
         delegator.setNextSubSeqId(quoteItem, 'quoteItemSeqId', 5, 1)
     }
@@ -649,7 +653,10 @@ def createQuoteFromCustRequest() {
     } else {
         createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
     }
-
+    quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
+    if(quoteItem){
+        return error("Already Quote create Against this Customer Enquiry")
+    }
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 
@@ -727,7 +734,10 @@ def createQuoteComparsionFromCustRequest() {
     } else {
         createQuoteInMap.quoteTypeId = 'PURCHASE_QUOTE'
     }
-
+    quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
+    if(quoteItem){
+        return error("Already Quote compare created Against this Request for Product Purchase")
+    }
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 

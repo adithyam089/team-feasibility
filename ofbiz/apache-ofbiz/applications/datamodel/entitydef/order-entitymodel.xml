@@ -3519,6 +3519,7 @@ under the License.
     package-name="org.apache.ofbiz.order.order"
     title="Number Series Master">
     <field name="genId" type="id" />
+    <field name="seriesType" type="id" />
     <field name="seriesComment" type="long-varchar" />
     <prim-key field="genId" />
   </entity>

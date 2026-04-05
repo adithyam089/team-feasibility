@@ -453,7 +453,7 @@ under the License.
   <field name="seriesComment" title="Numbering Series" required-field="true">
             <drop-down allow-empty="true" >
                 <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
-                   
+                   <entity-constraint name="seriesType" operator="equals" value="MARKET"/>
                 </entity-options>
             </drop-down>
         </field>
@@ -670,7 +670,7 @@ under the License.
          <field name="seriesComment" title="Numbering Series" required-field="true">
             <drop-down allow-empty="true" >
                 <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
-                   
+                   <entity-constraint name="seriesType" operator="equals" value="SALE"/>
                 </entity-options>
             </drop-down>
         </field>

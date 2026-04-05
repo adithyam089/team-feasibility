@@ -139,29 +139,13 @@ under the License.
         <field name="workOrderDate" required-field="true"></field>
         <field name="workOrderName" title="Work Order Name"></field>
         <field name="description" title="${uiLabelMap.CommonDescription}" required-field="true"></field>
-   <field name="seriesComment" title="Numbering Series" required-field="false">
-    <drop-down allow-empty="true">
-        <entity-options 
-            entity-name="NumberSeries" 
-          key-field-name="seriesComment"
-            description="${seriesComment == 'MS' ? 'Material Store / Consumable' :
-                          seriesComment == 'BO' ? 'BroughtOut Items' :
-                          seriesComment == 'RM' ? 'Raw Material' :
-                          seriesComment == 'ASSET' ? 'Iyyapan Engineering Industries / Asset' :
-                          seriesComment == 'W' ? 'Marketing wandfluh' :
-                          seriesComment == 'SUB' ? 'Subcontract' :
-                          seriesComment == 'S' ? 'Servicing' :
-                          seriesComment == 'R' ? 'Regular' :
-                          seriesComment == 'N' ? 'New Product Development' :
-                          seriesComment == 'BUD' ? 'Budgetory' :
-                          seriesComment} (${seriesComment})">
-
-            <!-- FILTER ADDED HERE -->
-            <entity-constraint name="seriesType" value="WO"/>
-
-        </entity-options>
-    </drop-down>
-</field>
+    <field name="seriesComment" title="Numbering Series" required-field="true">
+            <drop-down allow-empty="true" >
+                <entity-options description="${seriesComment}" entity-name="NumberSeriesComment" key-field-name="genId">
+                   <entity-constraint name="seriesType" operator="equals" value="SALE"/>
+                </entity-options>
+            </drop-down>
+        </field>
         <field name="submitButton" title="${uiLabelMap.CommonSubmit}" widget-style="smallSubmit"><submit button-type="button"/></field>
     </form>
     <form name="ListWorkOrderItems" list-name="workorderItems" target="" title="" type="list"

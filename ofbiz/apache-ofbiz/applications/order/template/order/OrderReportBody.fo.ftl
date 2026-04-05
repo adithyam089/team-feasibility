@@ -506,7 +506,6 @@
                         </fo:table-cell>
                     </fo:table-row>
                 </#if>
-                <#if grandTotal != 0>
                     <fo:table-row>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
@@ -520,7 +519,6 @@
                             <fo:block font-family="NotoSans"><@ofbizCurrency amount=value?string["0"] isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                     </fo:table-row>
-                </#if>
             </fo:table-body>
         </fo:table>
     </#if>
