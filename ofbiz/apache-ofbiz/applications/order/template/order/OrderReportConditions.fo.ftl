@@ -21,7 +21,7 @@ under the License.
  <!-- Terms, conditions, signature and footer -->
     <fo:block space-before="10pt">
     
-    <fo:block font-weight="bold" font-size="8pt">
+    <fo:block font-weight="bold" space-after="10pt" font-size="9pt">
         Terms and Conditions:
     </fo:block>
 
@@ -34,7 +34,7 @@ under the License.
                 font-size="9pt"
                 start-indent="0.2in"
                 text-indent="-0.2in"
-                space-after="2pt">
+                space-after="5pt">
 
                 <!-- Number -->
                 <fo:inline font-weight="bold">

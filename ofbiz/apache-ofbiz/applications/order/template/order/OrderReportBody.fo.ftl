@@ -61,29 +61,25 @@
     <#assign productTotalAmount = 0>
     <fo:table table-layout="fixed" width="100%" font-size="8pt" >
         <!-- Adjusted column widths to sum 100% -->
-        <fo:table-column column-width="6%"/>   <!-- S.NO -->
-        <fo:table-column column-width="10%"/>
-        <fo:table-column column-width="15%"/>  <!-- Item Description -->
-        <fo:table-column column-width="12%"/>   <!-- HSN Code -->
-        <fo:table-column column-width="11%"/>    <!-- UOM -->
+        <fo:table-column column-width="6%"/> 
+        <fo:table-column column-width="25%"/>  <!-- Item Description -->
+        <fo:table-column column-width="12%"/>   <!-- HSN Code -->    <!-- UOM -->
         <fo:table-column column-width="10%"/>   <!-- Qty -->
           <!-- Delivery Date -->
-          <fo:table-column column-width="12%"/> 
-        <fo:table-column column-width="12%"/>   <!-- Unit Rate -->
-        <fo:table-column column-width="12%"/>   <!-- Value/Item -->
-        
+          <fo:table-column column-width="11%"/> 
+        <fo:table-column column-width="13%"/>   <!-- Unit Rate -->
+        <fo:table-column column-width="13%"/>   <!-- Value/Item -->
+        <fo:table-column column-width="10%"/> 
         <fo:table-header>
             <fo:table-row font-weight="bold" >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>S.NO</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Make Part / Drawing No</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Item Description</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>HSN Code</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Tax</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Qty</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
-
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Discount</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Unit Rate</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Value/Item</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Delivery Date</fo:block></fo:table-cell>
             </fo:table-row>
         </fo:table-header>
 
@@ -98,13 +94,14 @@
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.productId!""} /${product.internalName!""} </fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.partDescription!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.productId!""} /${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                         ${product.hsnCode!""}
                     </fo:block>
                 </fo:table-cell>
+                
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} ${product.quantityUomId!""}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                          <#list orderAdjustments as adj>
@@ -113,32 +110,21 @@
 
                                     <#assign percent = adj.sourcePercentage!0>
                                     <#assign discountTotalAmount = discountTotalAmount+adj.amount>
-                                    
-
-                                </#if>
-                                <#if adj.orderItemSeqId?? && adj.orderItemSeqId == orderItem.orderItemSeqId
-                                    && (adj.orderAdjustmentTypeId == "IGST"
-                                    || adj.orderAdjustmentTypeId == "CGST"
-                                    || adj.orderAdjustmentTypeId == "SGST")>
-
-                                    <#assign percent = adj.sourcePercentage!0>
                                     <fo:block font-family="NotoSans">
-                                        GST ${percent}% (
-                                        <@ofbizCurrency amount=adj.amount isoCode=currencyUomId/>
-                                        )
+                                         ${percent}% 
                                     </fo:block>
 
                                 </#if>
                             </#list>
                     </fo:block>
                 </fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} ${product.quantityUomId!""}</fo:block></fo:table-cell>
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block font-family="NotoSans"><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block></fo:table-cell>
-                <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt"><fo:block>
-                <#assign itemValue = (orderItem.unitPrice?number * (orderItem.quantity?number))>
-                <fo:block><fo:block font-family="NotoSans"><@ofbizCurrency amount=itemValue isoCode=currencyUomId/></fo:block></fo:block>           
-                </fo:block></fo:table-cell>
+                <fo:table-cell text-align="right" border="0.8pt solid lightgrey" padding="6pt">
+                <#assign itemValue = Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemSubTotal(orderItem, orderAdjustments)>
+                <fo:block font-family="NotoSans"><@ofbizCurrency amount=Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemSubTotal(orderItem, orderAdjustments) isoCode=currencyUomId/>
+</fo:block>      </fo:table-cell>
+                
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block> ${(orderItem.get("estimatedDeliveryDate")?string("dd/MM/yyyy"))!" "}</fo:block></fo:table-cell>
                 <#assign productTotalAmount = productTotalAmount+itemValue>
 
             </fo:table-row>
@@ -174,7 +160,9 @@
                 <fo:table-column column-width="20%"/>
                 <fo:table-column column-width="60%"/>
                 <fo:table-column column-width="20%"/>
-                <fo:table-body>   
+                <fo:table-body>
+                
+                           
                     <fo:table-row >
                             <fo:table-cell  padding="5pt" text-align="right"  number-columns-spanned="2">
                                 <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal} :</fo:block>
@@ -208,12 +196,13 @@
                 <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
                     <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                        <fo:block font-weight="bold">IGST @ ${p}%</fo:block>
+                        <fo:block font-weight="bold">Input IGST @ ${p}% :</fo:block>
                     </fo:table-cell>
 
                     <fo:table-cell padding="5pt" text-align="right">
                         <fo:block font-family="NotoSans">
                             <@ofbizCurrency amount=igstMap[p] isoCode=currencyUomId/>
+                            
                         </fo:block>
                     </fo:table-cell>
                     <#assign taxAmountPurchase = taxAmountPurchase+igstMap[p]>
@@ -228,7 +217,7 @@
                     <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
                         <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">CGST @ ${p}%</fo:block>
+                            <fo:block font-weight="bold">Input CGST @ ${p}% :</fo:block>
                         </fo:table-cell>
 
                         <fo:table-cell padding="5pt" text-align="right">
@@ -245,33 +234,20 @@
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
                         <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
                         <fo:table-cell padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">SGST @ ${p}%</fo:block>
+                            <fo:block font-weight="bold">Input SGST @ ${p}% :</fo:block>
                         </fo:table-cell>
 
-                        <fo:table-cell >
-                            <fo:block font-family="NotoSans" text-align="right">
+                        <fo:table-cell  padding="5pt" text-align="right">
+                            <fo:block font-family="NotoSans">
                                 <@ofbizCurrency amount=sgstMap[p] isoCode=currencyUomId/>
-                                <#assign taxAmountPurchase = taxAmountPurchase+sgstMap[p]>
                             </fo:block>
+                            
+                                <#assign taxAmountPurchase = taxAmountPurchase+sgstMap[p]>
                         </fo:table-cell>
                     </fo:table-row>
 
                     </#list>
                 
-                <#if discountTotalAmount != 0>
-                    <fo:table-row>
-                        <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
-                        <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">Discount :</fo:block>
-                        </fo:table-cell>
-                        <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=discountTotalAmount isoCode=currencyUomId/></fo:block>
-                        </fo:table-cell>
-                    </fo:table-row>
-                </#if>
                 <#if grandTotal != 0>
                     <fo:table-row>
                         <fo:table-cell number-columns-spanned="2" padding="5pt" text-align="right">
