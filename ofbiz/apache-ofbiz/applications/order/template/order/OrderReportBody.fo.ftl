@@ -94,7 +94,7 @@
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">${product.productId!""} /${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Part No:${product.productId!""} / Part Name :${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                         ${product.hsnCode!""}
@@ -133,134 +133,135 @@
     </fo:table>
 
     <fo:block space-before="8pt"/>
-        <#--  <fo:table table-layout="fixed" width="100%" font-size="9pt">
-            <fo:table-column column-width="70%"/>
-            <fo:table-column column-width="30%"/>
-            <fo:table-body>
-                <fo:table-row>
-                <fo:table-cell padding="6pt" vertical-align="top" font-weight="bold">  
-                    <fo:block font-size="9pt">Amount in words : <fo:inline font-weight="bold">${amountInWords} INR</fo:inline></fo:block>
-                </fo:table-cell>
-                <fo:table-cell padding-right="6pt" vertical-align="bottom" text-align="right"> 
-                    <fo:block font-family="NotoSans">
-                        <#if orderItem.statusId != "ITEM_CANCELLED">
-                            <@ofbizCurrency amount=orderSubTotal isoCode=currencyUomId/>
-                        <#else>
-                            <@ofbizCurrency amount=0.00 isoCode=currencyUomId/>
-                        </#if>
-                    </fo:block>
-                </fo:table-cell>
-                </fo:table-row>
-            </fo:table-body>
-        </fo:table>   -->
-    
     </fo:block>
     <fo:block >
-            <fo:table table-layout="fixed" width="100%" font-size="8pt" >
-                <fo:table-column column-width="20%"/>
-                <fo:table-column column-width="60%"/>
-                <fo:table-column column-width="20%"/>
+    <fo:table table-layout="fixed" width="100%" font-size="8pt" >
+                <fo:table-column column-width="50%"/>
+                <fo:table-column column-width="50%"/>
                 <fo:table-body>
-                
-                           
                     <fo:table-row >
-                            <fo:table-cell  padding="5pt" text-align="right"  number-columns-spanned="2">
-                                <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal} :</fo:block>
-                            </fo:table-cell>
-                            <fo:table-cell padding="5pt" text-align="right">
-                            
-                                <fo:block font-family="NotoSans"><@ofbizCurrency amount=productTotalAmount isoCode=currencyUomId/></fo:block>
-                            </fo:table-cell>
-                        </fo:table-row>
-                        
-                <#if shippingAmount != 0>
-                    <fo:table-row>
-                        <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
-                        <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">${uiLabelMap.OrderTotalShippingAndHandling} :</fo:block>
-                        </fo:table-cell>
-                        <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=shippingAmount isoCode=currencyUomId/></fo:block>
-                        </fo:table-cell>
-                    </fo:table-row>
-                </#if>
-                <#assign taxAmountPurchase = 0>
-                <#list igstMap?keys as p>
+                        <#assign taxAmountlodPurchase = 0>
+                            <#list igstMap?keys as p>
+                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+igstMap[p]>
+                            </#list>
+                            <#list cgstMap?keys as p>
+                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+cgstMap[p]>
+                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+sgstMap[p]>
+                            </#list>
+                            <fo:table-cell  padding="5pt" text-align="left" border-right="1pt solid lightgrey" border-bottom="1pt solid lightgrey">
+                            <#assign steer1=orderSubTotal+taxAmountlodPurchase+shippingAmount?string["0"]>
+                            <#assign roundedTotal = steer1?round>
+                            <#assign amountInWords = Static["org.apache.ofbiz.base.util.UtilNumber"].formatRuleBasedNumber(roundedTotal, "en", "spellout")>
+                                <fo:block ><fo:inline font-weight="bold">Amount in Words: </fo:inline>${amountInWords} </fo:block>
 
-                <fo:table-row>
-                <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
-                    <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                        <fo:block font-weight="bold">Input IGST @ ${p}% :</fo:block>
-                    </fo:table-cell>
+                            </fo:table-cell>
+                            <fo:table-cell padding="5pt" text-align="right" border-bottom="1pt solid lightgrey">
+                                <fo:table table-layout="fixed" width="100%" font-size="8pt" >
+                                    <fo:table-column column-width="60%"/>
+                                    <fo:table-column column-width="40%"/>
+                                    <fo:table-body>
+                                        <fo:table-row >
+                                                <fo:table-cell  padding="5pt" text-align="right"  >
+                                                    <fo:block font-weight="bold">${uiLabelMap.OrderItemsSubTotal} :</fo:block>
+                                                </fo:table-cell>
+                                                <fo:table-cell padding="5pt" text-align="right">
+                                                
+                                                    <fo:block font-family="NotoSans"><@ofbizCurrency amount=productTotalAmount isoCode=currencyUomId/></fo:block>
+                                                </fo:table-cell>
+                                            </fo:table-row>
+                                            
+                                    <#if shippingAmount != 0>
+                                        <fo:table-row>
+                                            <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
+                                            <fo:table-cell  padding="5pt"  text-align="right">
+                                                <fo:block font-weight="bold">${uiLabelMap.OrderTotalShippingAndHandling} :</fo:block>
+                                            </fo:table-cell>
+                                            <fo:table-cell padding="5pt" text-align="right">
+                                                <fo:block font-family="NotoSans"><@ofbizCurrency amount=shippingAmount isoCode=currencyUomId/></fo:block>
+                                            </fo:table-cell>
+                                        </fo:table-row>
+                                    </#if>
+                                    <#assign taxAmountPurchase = 0>
+                                    <#list igstMap?keys as p>
 
-                    <fo:table-cell padding="5pt" text-align="right">
-                        <fo:block font-family="NotoSans">
-                            <@ofbizCurrency amount=igstMap[p] isoCode=currencyUomId/>
-                            
-                        </fo:block>
+                                    <fo:table-row>
+                                    <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                    <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                    <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
+                                        <fo:table-cell  padding="5pt" text-align="right">
+                                            <fo:block font-weight="bold">Input IGST @ ${p}% :</fo:block>
+                                        </fo:table-cell>
+
+                                        <fo:table-cell padding="5pt" text-align="right">
+                                            <fo:block font-family="NotoSans">
+                                                <@ofbizCurrency amount=igstMap[p] isoCode=currencyUomId/>
+                                                
+                                            </fo:block>
+                                        </fo:table-cell>
+                                        <#assign taxAmountPurchase = taxAmountPurchase+igstMap[p]>
+                                    </fo:table-row>
+
+                                    </#list>
+                                    <#list cgstMap?keys as p>
+
+                                        <fo:table-row>
+                                        <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
+                                            <fo:table-cell  padding="5pt"  text-align="right">
+                                                <fo:block font-weight="bold">Input CGST @ ${p}% :</fo:block>
+                                            </fo:table-cell>
+
+                                            <fo:table-cell padding="5pt" text-align="right">
+                                                <fo:block font-family="NotoSans">
+                                                    <@ofbizCurrency amount=cgstMap[p] isoCode=currencyUomId/>
+                                                </fo:block>
+                                                <#assign taxAmountPurchase = taxAmountPurchase+cgstMap[p]>
+                                            </fo:table-cell>
+                                        </fo:table-row>
+
+                                        <fo:table-row>
+                                        <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
+                                            <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
+                                            <fo:table-cell padding="5pt"  text-align="right">
+                                                <fo:block font-weight="bold">Input SGST @ ${p}% :</fo:block>
+                                            </fo:table-cell>
+
+                                            <fo:table-cell  padding="5pt" text-align="right">
+                                                <fo:block font-family="NotoSans">
+                                                    <@ofbizCurrency amount=sgstMap[p] isoCode=currencyUomId/>
+                                                </fo:block>
+                                                
+                                                    <#assign taxAmountPurchase = taxAmountPurchase+sgstMap[p]>
+                                            </fo:table-cell>
+                                        </fo:table-row>
+
+                                        </#list>
+                                    
+                                    <#if grandTotal != 0>
+                                        <fo:table-row >
+                                            <fo:table-cell padding="5pt" text-align="right">
+                                                <fo:block font-weight="bold">Total Amount :</fo:block>
+                                            </fo:table-cell>
+                                            <#assign steer=orderSubTotal+taxAmountPurchase+shippingAmount>
+                                            <fo:table-cell padding="5pt" text-align="right">
+                                                <fo:block font-family="NotoSans"><@ofbizCurrency amount=steer?string["0"] isoCode=currencyUomId/></fo:block>
+                                            </fo:table-cell>
+                                        </fo:table-row>
+                                    </#if>
+                            </fo:table-body>
+                        </fo:table>
                     </fo:table-cell>
-                    <#assign taxAmountPurchase = taxAmountPurchase+igstMap[p]>
                 </fo:table-row>
-
-                </#list>
-                <#list cgstMap?keys as p>
-
-                    <fo:table-row>
-                    <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                    <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                    <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>  -->
-                        <fo:table-cell  padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">Input CGST @ ${p}% :</fo:block>
-                        </fo:table-cell>
-
-                        <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans">
-                                <@ofbizCurrency amount=cgstMap[p] isoCode=currencyUomId/>
-                            </fo:block>
-                            <#assign taxAmountPurchase = taxAmountPurchase+cgstMap[p]>
-                        </fo:table-cell>
-                    </fo:table-row>
-
-                    <fo:table-row>
-                    <#--  <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="5pt"><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>
-                        <fo:table-cell padding="10pt" ><fo:block></fo:block></fo:table-cell>  -->
-                        <fo:table-cell padding="5pt" number-columns-spanned="2" text-align="right">
-                            <fo:block font-weight="bold">Input SGST @ ${p}% :</fo:block>
-                        </fo:table-cell>
-
-                        <fo:table-cell  padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans">
-                                <@ofbizCurrency amount=sgstMap[p] isoCode=currencyUomId/>
-                            </fo:block>
-                            
-                                <#assign taxAmountPurchase = taxAmountPurchase+sgstMap[p]>
-                        </fo:table-cell>
-                    </fo:table-row>
-
-                    </#list>
-                
-                <#if grandTotal != 0>
-                    <fo:table-row>
-                        <fo:table-cell number-columns-spanned="2" padding="5pt" text-align="right">
-                            <fo:block font-weight="bold">Total Amount :</fo:block>
-                        </fo:table-cell>
-                        <#assign steer=orderSubTotal+taxAmountPurchase+shippingAmount>
-                        <fo:table-cell padding="5pt" text-align="right">
-                            <fo:block font-family="NotoSans"><@ofbizCurrency amount=steer?string["0"] isoCode=currencyUomId/></fo:block>
-                        </fo:table-cell>
-                    </fo:table-row>
-                </#if>
-        </fo:table-body>
-    </fo:table>
+            </fo:table-body>
+        </fo:table>
     </fo:block>
     <#else>
     <#if orderHeader?has_content>
