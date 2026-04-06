@@ -93,16 +93,21 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
             statusId        : cr.statusId,
             statusDesc      : getStatusDesc(cr)
         ]
-        if(cr.requirementId){
-            def pr = fetchRequirement(cr.requirementId)
-            traceResult.requirement = [
-                requirementId   : pr.requirementId,
-                requirementStartDate : pr.createdDate,
-                statusId        : pr.statusId,
-                statusDesc      : getStatusDesc(pr)
-            ]
-            logInfo("requirement" +traceResult.requirement )
-        }
+       if (cr?.requirementId) {
+    def pr = fetchRequirement(cr.requirementId)
+
+    if (pr) {
+        traceResult.requirement = [
+            requirementId         : pr.requirementId,
+            requirementStartDate  : pr.createdDate,
+            statusId              : pr.statusId,
+            statusDesc            : getStatusDesc(pr)
+        ]
+        logInfo("requirement " + traceResult.requirement)
+    } else {
+        logWarning("Requirement not found for ID: " + cr.requirementId)
+    }
+}
         // CustRequest → QuoteItem → Quote
         def quoteItems = from("QuoteItem").where("custRequestId", custRequestId).queryList()
         def quoteIds = quoteItems.collect { it.quoteId }.unique()
