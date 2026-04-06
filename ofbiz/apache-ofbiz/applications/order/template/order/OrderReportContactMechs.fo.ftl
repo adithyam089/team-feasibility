@@ -144,7 +144,7 @@ under the License.
                         </fo:table-cell>
                         <fo:table-cell padding="6pt">
                           <fo:block font-size="9pt"><fo:inline font-weight="bold">Customer Po Date:</fo:inline>
-                          <fo:inline font-size="9pt"><#if quoteIdDate.poReceiveDate?has_content>${quoteIdDate.poReceiveDate?string("dd/MM/yyyy")!""}</#if></fo:inline></fo:block>
+                          <fo:inline font-size="9pt"><#if quoteIdDate?has_content><#if quoteIdDate.poReceiveDate?has_content>${quoteIdDate.poReceiveDate?string("dd/MM/yyyy")!""}</#if></#if></fo:inline></fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="6pt">
                           <fo:block font-size="9pt"><fo:inline font-weight="bold">Ref QTN no:</fo:inline>

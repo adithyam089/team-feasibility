@@ -91,7 +91,7 @@ under the License.
 
   <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
 
-    <fo:block font-weight="bold" font-size="8pt">
+    <fo:block font-weight="bold" font-size="9pt">
         Terms and Conditions:
     </fo:block>
 
@@ -129,11 +129,11 @@ under the License.
         </#list>
     </#if>
     <#if orderHeader.createdBy?has_content>
-        <fo:block  font-weight="bold" text-align="right" font-size="11pt" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
+        <fo:block  font-weight="bold" text-align="right" font-size="9t" space-before="0.09in">Prepared By:<fo:inline >${orderHeader.createdBy}</fo:inline></fo:block>           
     </#if>
     <fo:block space-after="40pt"/>
     <#if "SALES_ORDER" == orderHeader.getString("orderTypeId")>
-        <fo:block font-size="11pt" font-weight="bold" text-align="center">THANK YOU FOR YOUR PATRONAGE!</fo:block>
+        <fo:block font-size="9pt" font-weight="bold" text-align="center">THANK YOU FOR YOUR PATRONAGE!</fo:block>
         <fo:block font-size="8pt">
           <#--    Here is a good place to put policies and return information. -->
         </fo:block>
