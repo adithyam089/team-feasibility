@@ -296,7 +296,7 @@
             <fo:table-column column-width="20%"/>
             <fo:table-column column-width="20%"/>
             <fo:table-header>
-                <fo:table-row border="0.5pt solid black" background-color="#D3D3D3">
+                <fo:table-row border="0.5pt solid black" >
                     <fo:table-cell padding="5pt" border="0.5pt solid black" font-weight="bold">
                         <fo:block>${uiLabelMap.OrderProduct}</fo:block>
                     </fo:table-cell>
@@ -324,31 +324,25 @@
                 <#list orderItemList as orderItem>
                     <#assign orderItemType = orderItem.getRelatedOne("OrderItemType", false)!>
                     <#assign productId = orderItem.productId!>
+                    <#assign product = orderItem.getRelatedOne("Product", false)>
                     <#assign remainingQuantity = (orderItem.quantity?default(0) - orderItem.cancelQuantity?default(0))>
                     <#assign itemAdjustment = Static["org.apache.ofbiz.order.order.OrderReadHelper"].getOrderItemAdjustmentsTotal(orderItem, orderAdjustments, true, false, false)>
                     <#assign internalImageUrl = Static["org.apache.ofbiz.product.imagemanagement.ImageManagementHelper"].getInternalImageUrl(request, productId!)!>
                     <fo:table-row border="0.5pt solid black">
                         <fo:table-cell padding="5pt" border="0.5pt solid black">
                             <fo:block>
-                                <#if orderItem.supplierProductId?has_content>
-                                    ${orderItem.supplierProductId} - ${orderItem.itemDescription!}
-                                <#elseif productId??>
-                                    ${orderItem.productId?default("N/A")} - ${orderItem.itemDescription!}
-                                <#elseif orderItemType??>
-                                    ${orderItemType.get("description",locale)} - ${orderItem.itemDescription!}
-                                <#else>
-                                    ${orderItem.itemDescription!}
-                                </#if>
+                                ${product.productId!""} /${product.internalName!""} 
                             </fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black">
-                            <fo:block>${remainingQuantity}</fo:block>
+                            <fo:block>${remainingQuantity} ${product.quantityUomId!""}</fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
                             <fo:block><@ofbizCurrency amount=orderItem.unitPrice isoCode=currencyUomId/></fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="5pt" text-align="right" border="0.5pt solid black" font-family="NotoSans">
-                            <fo:block><#list orderAdjustments as adj>
+                            <fo:block>
+                            <#list orderAdjustments as adj>
                                <#if adj.orderItemSeqId?? && adj.orderItemSeqId == orderItem.orderItemSeqId
                                      && adj.orderAdjustmentTypeId == "DISCOUNT_ADJUSTMENT">
 

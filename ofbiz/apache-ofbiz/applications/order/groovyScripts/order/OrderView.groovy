@@ -326,7 +326,28 @@ if (orderHeader) {
         showNoteHeadingOnPDF = true
     }
     context.showNoteHeadingOnPDF = showNoteHeadingOnPDF
+    // Check if billing already exists
+existingBilling = from("OrderContactMech")
+    .where("orderId", orderId,
+           "contactMechPurposeTypeId", "BILLING_LOCATION")
+    .queryFirst()
 
+if (!existingBilling) {
+    logInfo("Not working")
+    // Get first billing address of party
+    billing = from("PartyContactMechPurpose")
+        .where("partyId", partyId,
+               "contactMechPurposeTypeId", "BILLING_LOCATION")
+        .queryFirst()
+    if (billing) {
+        dispatcher.runSync("createOrderContactMech", [
+            orderId: orderId,
+            contactMechId: billing.contactMechId,
+            contactMechPurposeTypeId: "BILLING_LOCATION",
+            userLogin: userLogin
+        ])
+    }
+}
     cmvm = ContactMechWorker.getOrderContactMechValueMaps(delegator, orderId)
     context.orderContactMechValueMaps = cmvm
 
@@ -338,6 +359,31 @@ if (orderHeader) {
         supplier = orderReadHelper.getBillFromParty()
         if (supplier) {
             supplierContactMechValueMaps = ContactMechWorker.getPartyContactMechValueMaps(delegator, supplier.partyId, false, "POSTAL_ADDRESS")
+            context.supplierContactMechValueMaps = supplierContactMechValueMaps
+            supplierContactMechValueMaps.each { supplierContactMechValueMap ->
+                contactMechPurposes = supplierContactMechValueMap.partyContactMechPurposes
+                contactMechPurposes.each { contactMechPurpose ->
+                    if ("GENERAL_LOCATION".equals(contactMechPurpose.contactMechPurposeTypeId)) {
+                        context.supplierGeneralContactMechValueMap = supplierContactMechValueMap
+                    } else if ("SHIPPING_LOCATION".equals(contactMechPurpose.contactMechPurposeTypeId)) {
+                        context.supplierShippingContactMechValueMap = supplierContactMechValueMap
+                    } else if ("BILLING_LOCATION".equals(contactMechPurpose.contactMechPurposeTypeId)) {
+                        context.supplierBillingContactMechValueMap = supplierContactMechValueMap
+                    } else if ("PAYMENT_LOCATION".equals(contactMechPurpose.contactMechPurposeTypeId)) {
+                        context.supplierPaymentContactMechValueMap = supplierContactMechValueMap
+                    }
+                }
+            }
+        }
+        // get purchase order item types
+        purchaseOrderItemTypeList = from("OrderItemType").where("parentTypeId", "PURCHASE_SPECIFIC").cache(true).queryList()
+        context.purchaseOrderItemTypeList = purchaseOrderItemTypeList
+    }
+    if ("SALES_ORDER".equals(orderType)) {
+        // for purchase orders, we need also the supplier's postal address
+        supplier = orderReadHelper.getBillFromParty()
+        if (supplier) {
+            supplierContactMechValueMaps = ContactMechWorker.getPartyContactMechValueMaps(delegator, partyId, false, "POSTAL_ADDRESS")
             context.supplierContactMechValueMaps = supplierContactMechValueMaps
             supplierContactMechValueMaps.each { supplierContactMechValueMap ->
                 contactMechPurposes = supplierContactMechValueMap.partyContactMechPurposes
@@ -455,6 +501,31 @@ if (orderHeader) {
                 context.needsInventoryReceive = "Y"
             }
         }
+        def postParty = delegator.findOne("Party", [partyId: partyId], false)
+             def phoneNumbers = []
+            def emailAddresses = []
+
+            // Phones
+            def phoneList = ContactHelper.getContactMechByType(postParty, "TELECOM_NUMBER", false)
+            phoneList.each { phoneContact ->
+                def phoneNumber = phoneContact.getRelatedOne("TelecomNumber", false)
+                if (phoneNumber) {
+                    phoneNumbers.add(phoneNumber)
+                }
+            }
+
+            // Emails
+            def emailList = ContactHelper.getContactMechByType(postParty, "EMAIL_ADDRESS", false)
+            emailList.each { emailContact ->
+                if (emailContact.infoString) {
+                    emailAddresses.add(emailContact.infoString)
+                }
+            }
+            logInfo("phone"+ phoneNumbers)
+            // Pass to screen
+            context.phoneNumbers = phoneNumbers
+            context.emailAddresses = emailAddresses
+
     } else {
         context.returnHeaderTypeId = "VENDOR_RETURN"
     }

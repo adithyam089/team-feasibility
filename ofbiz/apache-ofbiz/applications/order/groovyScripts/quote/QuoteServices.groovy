@@ -378,7 +378,7 @@ def createQuoteItem() {
         return error(UtilProperties.getMessage('OrderErrorUiLabels', 'OrderSecurityErrorToRunCreateQuoteItem', locale))
     }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
-    quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"custRequestId":parameters.custRequestId]).queryFirst()
+    quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"quoteId":parameters.quoteId]).queryFirst()
      if (quoteItemTester) {
         return error("Already Item Present")
     }
@@ -654,9 +654,9 @@ def createQuoteFromCustRequest() {
         createQuoteInMap.quoteTypeId = 'QUOTATION'
     }
     quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
-    if(quoteItem){
-        return error("Already Quote create Against this Customer Enquiry")
-    }
+    // if(quoteItem){
+    //     return error("Already Quote create Against this Customer Enquiry")
+    // }
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 

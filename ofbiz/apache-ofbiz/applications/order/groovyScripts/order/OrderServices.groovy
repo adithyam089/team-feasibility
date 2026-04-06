@@ -71,7 +71,7 @@ import java.sql.Timestamp
     
     String prefix
     String suffix
-    String nextSeq
+    Integer nextSeq
     if(parameters.seriesComment){
     if (parameters.orderTypeId == "SALES_ORDER") {
         seriesType = "SO"

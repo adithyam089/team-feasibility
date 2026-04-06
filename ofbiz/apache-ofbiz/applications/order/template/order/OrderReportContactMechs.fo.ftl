@@ -17,20 +17,7 @@ specific language governing permissions and limitations
 under the License. 
 -->
 <#escape x as x?xml>
-<#assign billingContactMech = delegator.findOne("OrderContactMech", 
-    {"orderId": orderId, "contactMechPurposeTypeId": "BILLING_LOCATION"}, false)!>
 
-<#if billingContactMech?has_content>
-    <#assign billingAddress = delegator.findOne("PostalAddress",
-        {"contactMechId": billingContactMech.contactMechId}, false)!>
-</#if>
-<#assign shippingContactMech = delegator.findOne("OrderContactMech",
-    {"orderId": orderId, "contactMechPurposeTypeId": "SHIPPING_LOCATION"}, false)!>
-
-<#if shippingContactMech?has_content>
-    <#assign shippingAddress = delegator.findOne("PostalAddress",
-        {"contactMechId": shippingContactMech.contactMechId}, false)!>
-</#if>
 <#if "PURCHASE_ORDER" == orderHeader.getString("orderTypeId")>
   <fo:block>
     <fo:table table-layout="fixed" width="100%" border="0.7pt solid lightgrey">
@@ -157,7 +144,7 @@ under the License.
                         </fo:table-cell>
                         <fo:table-cell padding="6pt">
                           <fo:block font-size="9pt"><fo:inline font-weight="bold">Customer Po Date:</fo:inline>
-                          <fo:inline font-size="9pt"><#if customerDate?has_content>${customerDate!""}</#if></fo:inline></fo:block>
+                          <fo:inline font-size="9pt"><#if quoteIdDate.poReceiveDate?has_content>${quoteIdDate.poReceiveDate?string("dd/MM/yyyy")!""}</#if></fo:inline></fo:block>
                         </fo:table-cell>
                         <fo:table-cell padding="6pt">
                           <fo:block font-size="9pt"><fo:inline font-weight="bold">Ref QTN no:</fo:inline>
@@ -166,7 +153,7 @@ under the License.
                         </fo:table-cell>
                         <fo:table-cell padding="6pt">
                           <fo:block font-size="9pt"><fo:inline font-weight="bold">QTN Date:</fo:inline>
-                              <fo:inline font-size="9pt"><#if quoteIdDate?has_content>${quoteIdDate.createdStamp!""}</#if></fo:inline>
+                              <fo:inline font-size="9pt"><#if quoteIdDate?has_content>${quoteIdDate.createdStamp?string("dd/MM/yyyy")!""}</#if></fo:inline>
                             </fo:block>
                         </fo:table-cell>
                       </fo:table-row>
@@ -199,6 +186,32 @@ under the License.
                             - ${billingAddress.postalCode}
                         </#if>
                     </fo:block>
+                    <#if supplierGeneralContactMechValueMap??>
+                    <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
+                    <#assign postalAddress = supplierGeneralContactMechValueMap.postalAddress>
+                    <#if postalAddress?has_content>
+                        <fo:block line-height="12pt" font-size="9pt">GSTIN No.: <#if taxDetails?has_content>${taxDetails.partyTaxId!""}</#if></fo:block>
+                        <fo:block font-weight="bold" font-size="9pt" line-height="12pt">Kind Attn: ${postalAddress.attnName!}</fo:block>
+                            <fo:block font-size="9pt">Email ID: 
+                                <#if emailAddresses?has_content> 
+                                    <#list emailAddresses as email>
+                                   
+                                        ${email}<#if email_has_next>, </#if>
+                                      
+                                    </#list>
+                                </#if>
+                            </fo:block>
+                            <fo:block font-size="9pt">Ph: 
+                                <#if phoneNumbers?has_content>
+                                    <#list phoneNumbers as phone>
+                                   
+                                        +${phone.countryCode}-${phone.areaCode}${phone.contactNumber}<#if phone_has_next>, </#if>
+                                     
+                                    </#list>
+                                </#if>
+                            </fo:block>
+                    </#if>
+                    </#if>       
                 <#else>
                     <fo:block font-size="9pt">No Billing Address Found</fo:block>
                 </#if>

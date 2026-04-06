@@ -69,28 +69,6 @@ under the License.
                 <script location="component://order/groovyScripts/order/OrderViewWebSecure.groovy"/>
                 <script location="component://order/groovyScripts/trace/TraceDataFetch.groovy"/>
                 <entity-one entity-name="OrderHeader" value-field="order"/>
-                
-                              <!-- Get BILL TO contact -->
-                <entity-condition entity-name="OrderContactMech" list="billContactList">
-                    <condition field-name="orderId" from-field="orderId"/>
-                    <condition field-name="contactMechPurposeTypeId" value="BILLING_LOCATION"/>
-                </entity-condition>
-
-                <!-- Get SHIPPING contact -->
-                <entity-condition entity-name="OrderContactMech" list="shipContactList">
-                    <condition field-name="orderId" from-field="orderId"/>
-                    <condition field-name="contactMechPurposeTypeId" value="SHIPPING_LOCATION"/>
-                </entity-condition>
-
-                    <!-- Fetch Bill Address -->
-                    <entity-one entity-name="PostalAddress" value-field="billToAddress">
-                        <field-map field-name="contactMechId" from-field="billContactList[0].contactMechId"/>
-                    </entity-one>
-
-                    <!-- Fetch Ship Address -->
-                    <entity-one entity-name="PostalAddress" value-field="shipToAddress">
-                        <field-map field-name="contactMechId" from-field="shipContactList[0].contactMechId"/>
-                    </entity-one>
             </actions>
             <widgets>
                 <decorator-screen name="CommonOrderViewDecorator">

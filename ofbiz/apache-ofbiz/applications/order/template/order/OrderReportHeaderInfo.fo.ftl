@@ -107,53 +107,14 @@
 </fo:block>
 <#else>
     <fo:block>
-  <fo:table table-layout="fixed" width="100%" font-size="9pt" border-top="1pt solid lightgrey" border-left="1pt solid lightgrey" space-after="4pt">
+  <fo:table table-layout="fixed" width="100%" font-size="9pt" border="1pt solid lightgrey"  space-after="4pt">
     <fo:table-column column-width="33.5%"/>
     <fo:table-column column-width="33%"/>
     <fo:table-column column-width="33.5%"/>
     <fo:table-body>
       <fo:table-row>
-        <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
-            <#if supplierGeneralContactMechValueMap??>
-                <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
-                <#assign postalAddress = supplierGeneralContactMechValueMap.postalAddress>
-                <#if postalAddress?has_content>
-                    <fo:block padding="2pt">
-                        <#if postalAddress.toName?has_content><fo:block font-weight="bold" line-height="12pt">${postalAddress.toName}</fo:block></#if>
-                        <fo:block line-height="12pt">${postalAddress.address1!}</fo:block>
-                        <#if postalAddress.address2?has_content><fo:block line-height="12pt">${postalAddress.address2!}</fo:block></#if>
-                        <fo:block line-height="12pt">
-                            <#assign stateGeo = (delegator.findOne("Geo", {"geoId", postalAddress.stateProvinceGeoId!}, false))! />
-                            ${postalAddress.city}<#if stateGeo?has_content>, ${stateGeo.geoName!}</#if> ${postalAddress.postalCode!}
-                        </fo:block>
-                        <fo:block line-height="12pt">
-                            <#assign countryGeo = (delegator.findOne("Geo", {"geoId", postalAddress.countryGeoId!}, false))! />
-                            <#if countryGeo?has_content>${countryGeo.geoName!}</#if>
-                        </fo:block>
-                    </fo:block>                
-                </#if>
-            <#else>
-                <#assign vendorParty = orderReadHelper.getBillFromParty()>
-                <fo:block padding="2pt" >
-                    <fo:inline font-weight="bold">${uiLabelMap.OrderPurchasedFrom}:</fo:inline> 
-                </fo:block>
-                <fo:block>
-                ${Static['org.apache.ofbiz.party.party.PartyHelper'].getPartyName(vendorParty)}</fo:block>
-            </#if>
-        </fo:table-cell>
-        <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
-        <#if orderNotes?has_content>
-            <#list orderNotes as note>
-                <#if (note.internalNote?has_content) && (note.internalNote != "Y") && (note.noteName == 'Ref')>
-                    <fo:block font-weight="bold"> ${note.noteName!""}</fo:block>
-                    <fo:block>${note.noteInfo!}</fo:block>
-                </#if>
-            </#list>
-         <#else>
-            <fo:block>Remark:</fo:block>
-         </#if>
-        </fo:table-cell>
-        <fo:table-cell padding="4pt" border-right="0.5pt solid lightgrey">
+        
+        <fo:table-cell padding="4pt" number-columns-spanned="2" >
             <#if orderPaymentPreferences?has_content>
                 <fo:block space-after="0.1in">
                     <fo:block font-weight="bold" padding="2pt">
@@ -181,56 +142,7 @@
             </#if>
         </fo:table-cell>
         </fo:table-row>
-        <fo:table-row>
-            <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
-                <fo:block padding="2pt">
-                    <#if supplierGeneralContactMechValueMap??>
-                    <#assign contactMech = supplierGeneralContactMechValueMap.contactMech>
-                    <#assign postalAddress = supplierGeneralContactMechValueMap.postalAddress>
-                    <#if postalAddress?has_content>
-                        <fo:block line-height="12pt">GSTIN No.: <#if taxDetails?has_content>${taxDetails.partyTaxId!""}</#if></fo:block>
-                        <fo:block font-weight="bold" line-height="12pt">Kind Attn: ${postalAddress.attnName!}</fo:block>
-                            <fo:block >Email ID: 
-                                <#if emailAddresses?has_content> 
-                                    <#list emailAddresses as email>
-                                   
-                                        ${email}<#if email_has_next>, </#if>
-                                      
-                                    </#list>
-                                </#if>
-                            </fo:block>
-                            <fo:block >Ph: 
-                                <#if phoneNumbers?has_content>
-                                    <#list phoneNumbers as phone>
-                                   
-                                        +${phone.countryCode}-${phone.areaCode}${phone.contactNumber}<#if phone_has_next>, </#if>
-                                     
-                                    </#list>
-                                </#if>
-                            </fo:block>
-                    </#if>
-                    </#if>       
-                </fo:block>
-            </fo:table-cell>
-
-        <fo:table-cell padding="4pt" border-right="1pt solid lightgrey">
-         <#if orderNotes?has_content>
-            <#list orderNotes as note>
-                            <#if (note.internalNote?has_content) && (note.internalNote != "Y") && (note.noteName == 'Remarks')>
-                            <fo:block font-weight="bold"> ${note.noteName!""}</fo:block>
-                            <fo:block>${note.noteInfo!}</fo:block>
-                            </#if>
-            </#list>
-         <#else>
-            <fo:block></fo:block>
-         </#if>
-        </fo:table-cell>
-
-        <fo:table-cell padding="4pt" border-right="0.5pt solid lightgrey">
-           <fo:block></fo:block>
-        </fo:table-cell>
-
-      </fo:table-row>
+        
     </fo:table-body>
   </fo:table>
 </fo:block>

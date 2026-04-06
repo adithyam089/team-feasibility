@@ -31,7 +31,7 @@ under the License.
             <#assign termType = orderTerm.getRelatedOne("TermType", false)!>
 
             <fo:block 
-                font-size="8pt"
+                font-size="9pt"
                 start-indent="0.2in"
                 text-indent="-0.2in"
                 space-after="2pt">
