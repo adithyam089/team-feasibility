@@ -63,12 +63,14 @@
         <!-- Adjusted column widths to sum 100% -->
         <fo:table-column column-width="6%"/> 
         <fo:table-column column-width="25%"/>  <!-- Item Description -->
-        <fo:table-column column-width="12%"/>   <!-- HSN Code -->    <!-- UOM -->
-        <fo:table-column column-width="10%"/>   <!-- Qty -->
+        <fo:table-column column-width="11%"/>   <!-- HSN Code -->    <!-- UOM -->
+        <fo:table-column column-width="8%"/>   <!-- Qty -->
           <!-- Delivery Date -->
-          <fo:table-column column-width="11%"/> 
-        <fo:table-column column-width="13%"/>   <!-- Unit Rate -->
-        <fo:table-column column-width="13%"/>   <!-- Value/Item -->
+           <fo:table-column column-width="8%"/>
+          <fo:table-column column-width="8%"/> 
+          
+        <fo:table-column column-width="12%"/>   <!-- Unit Rate -->
+        <fo:table-column column-width="12%"/>   <!-- Value/Item -->
         <fo:table-column column-width="10%"/> 
         <fo:table-header>
             <fo:table-row font-weight="bold" >
@@ -76,6 +78,7 @@
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Item Description</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>HSN Code</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Qty</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>UOM</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Discount</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Unit Rate</fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>Value/Item</fo:block></fo:table-cell>
@@ -94,14 +97,16 @@
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Part No:${product.productId!""} / Part Name :${product.internalName!""} : ${product.partDescription!""}</fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Part No:${product.productId!""} / Part Name: ${product.internalName!""} : ${product.partDescription!""}<#if product.productName?has_content>Drg No:${product.productName}</#if></fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                         ${product.hsnCode!""}
                     </fo:block>
                 </fo:table-cell>
                 
-                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} ${product.quantityUomId!""}</fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${orderItem.quantity!""} </fo:block></fo:table-cell>
+                <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${product.quantityUomId!""}</fo:block></fo:table-cell>
+
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                          <#list orderAdjustments as adj>
@@ -140,14 +145,20 @@
                 <fo:table-column column-width="50%"/>
                 <fo:table-body>
                     <fo:table-row >
-                        <#assign taxAmountlodPurchase = 0>
-                            <#list igstMap?keys as p>
-                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+igstMap[p]>
-                            </#list>
-                            <#list cgstMap?keys as p>
-                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+cgstMap[p]>
-                                <#assign taxAmountlodPurchase = taxAmountlodPurchase+sgstMap[p]>
-                            </#list>
+                    <#assign taxAmountlodPurchase = 0>
+                                    <#list igstMap?keys as p>
+
+                                    
+
+                                       
+                                        <#assign taxAmountlodPurchase = taxAmountlodPurchase+igstMap[p]>
+                                   
+
+                                    </#list>
+                                    <#list cgstMap?keys as p>
+                                        <#assign taxAmountlodPurchase = taxAmountlodPurchase+cgstMap[p]>
+                                        <#assign taxAmountlodPurchase = taxAmountlodPurchase+sgstMap[p]>
+                                    </#list>
                             <fo:table-cell  padding="5pt" text-align="left" border-right="1pt solid lightgrey" border-bottom="1pt solid lightgrey">
                             <#assign steer1=orderSubTotal+taxAmountlodPurchase+shippingAmount?string["0"]>
                             <#assign roundedTotal = steer1?round>
