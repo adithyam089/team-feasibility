@@ -739,7 +739,6 @@ under the License.
                 </and>
             </condition>
             <link target="updaterequest">
-                <parameter param-name="requirementId" from-field="custRequest.requirementId"/>
                 <parameter param-name="custRequestId" from-field="custRequest.custRequestId"/>
                 <parameter param-name="statusId" value="CRQ_ACCEPTED"/>
             </link>

@@ -93,21 +93,16 @@ if (UtilValidate.isNotEmpty(custRequestId)) {
             statusId        : cr.statusId,
             statusDesc      : getStatusDesc(cr)
         ]
-       if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+        if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         // CustRequest → QuoteItem → Quote
         def quoteItems = from("QuoteItem").where("custRequestId", custRequestId).queryList()
         def quoteIds = quoteItems.collect { it.quoteId }.unique()
@@ -222,21 +217,16 @@ if (order && order.invoiceId) {
                 statusDesc      : getStatusDesc(cr)
             ]
             if(cr){
-                 if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+                if(cr.requirementId){
+                    def pr = fetchRequirement(cr.requirementId)
+                    traceResult.requirement = [
+                        requirementId   : pr.requirementId,
+                        requirementStartDate : pr.createdDate,
+                        statusId        : pr.statusId,
+                        statusDesc      : getStatusDesc(pr)
+                    ]
+                    logInfo("requirement" +traceResult.requirement )
+                }
             }
         }
 
@@ -350,21 +340,16 @@ if (order && order.invoiceId) {
                     statusId        : cr.statusId,
                     statusDesc      : getStatusDesc(cr)
                 ]
-                 if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+                if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
             }
 
             // Quote → Orders
@@ -508,21 +493,16 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
-             if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Order → Shipment
@@ -600,21 +580,16 @@ if (order && order.invoiceId) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
-             if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Order → Shipment
@@ -696,21 +671,16 @@ else if (UtilValidate.isNotEmpty(paymentId)) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
-             if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Order → Shipment
@@ -801,21 +771,16 @@ else if (UtilValidate.isNotEmpty(shipmentId)) {
                 statusId        : cr.statusId,
                 statusDesc      : getStatusDesc(cr)
             ]
-             if (cr?.requirementId) {
-    def pr = fetchRequirement(cr.requirementId)
-
-    if (pr) {
-        traceResult.requirement = [
-            requirementId         : pr.requirementId,
-            requirementStartDate  : pr.createdDate,
-            statusId              : pr.statusId,
-            statusDesc            : getStatusDesc(pr)
-        ]
-        logInfo("requirement " + traceResult.requirement)
-    } else {
-        logWarning("Requirement not found for ID: " + cr.requirementId)
-    }
-}
+            if(cr.requirementId){
+            def pr = fetchRequirement(cr.requirementId)
+            traceResult.requirement = [
+                requirementId   : pr.requirementId,
+                requirementStartDate : pr.createdDate,
+                statusId        : pr.statusId,
+                statusDesc      : getStatusDesc(pr)
+            ]
+            logInfo("requirement" +traceResult.requirement )
+        }
         }
 
         // Quote → WorkOrders
