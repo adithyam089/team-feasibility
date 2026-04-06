@@ -139,12 +139,7 @@ under the License.
                 
                     <call-service service-name="createCustRequestItem" in-map-name="createItem"/>
                 </iterate>
-                <set field="updateReqMap.requirementId" from-field="parameters.requirementId"/>
-                <set field="updateReqMap.statusId" value="CRQ_DRAFT"/>
-                <set field="updateReqMap.userLogin" from-field="userLogin"/>
-                <set field="updateReqMap.quantity" from-field="product.quantity"/>
-
-                <call-service service-name="updateRequirement" in-map-name="updateReqMap"/>
+               
             </then>
         </if>
         
@@ -217,6 +212,12 @@ under the License.
                     <set field="rpnCheck.statusId" from-field="parameters.statusId"/>
                     <call-service service-name="rpnChecker" in-map-name="rpnCheck"/>
                 </if-compare>
+                 <if-not-empty field="parameters.requirementId">
+                        <set field="updateReqMap.requirementId" from-field="parameters.requirementId"/>
+                        <set field="updateReqMap.statusId" value="REQ_APPROVED"/>
+                        <set field="updateReqMap.userLogin" from-field="userLogin"/>
+                        <call-service service-name="updateRequirement" in-map-name="updateReqMap"/>
+                </if-not-empty>
                 <!-- <if-not-empty field="custRequestItems">
                     <iterate list="custRequestItems" entry="item">
                         <set-service-fields service-name="updateCustRequestItem" map="item" to-map="updItem"/>
