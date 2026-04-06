@@ -97,7 +97,7 @@
             <#assign lineNo = lineNo + 1>
             <fo:table-row >
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt"><fo:block>${lineNo}</fo:block></fo:table-cell>
-                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Part No:${product.productId!""} / Part Name: ${product.internalName!""} : ${product.partDescription!""}<#if product.productName?has_content>Drg No:${product.productName}</#if></fo:block></fo:table-cell>
+                <fo:table-cell border="0.8pt solid lightgrey" padding="6pt"><fo:block wrap-option="wrap">Part No:${product.productId!""} / Part Name: ${product.internalName!""} : ${product.partDescription!""}<#if dg?has_content && dg =="Y"><#if product.productName?has_content>Drg No:${product.productName}</#if></#if></fo:block></fo:table-cell>
                 <fo:table-cell text-align="center" border="0.8pt solid lightgrey" padding="6pt">
                     <fo:block>
                         ${product.hsnCode!""}

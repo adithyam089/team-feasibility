@@ -306,6 +306,42 @@ under the License.
                 <parameter param-name="orderId" from-field="orderHeader.orderId"/>
             </link>
         </menu-item>
+        <menu-item name="orderPdfdg" title="Pdf With Drawing Number">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link target="order.pdf" >
+                <parameter param-name="orderId" from-field="orderHeader.orderId"/>
+                <parameter param-name="orderdg" value="Y"/>
+            </link>
+        </menu-item>
+        <menu-item name="orderPdfNondg" title="Pdf Without Drawing Number">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="PURCHASE_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link target="order.pdf" >
+                <parameter param-name="orderId" from-field="orderHeader.orderId"/>
+                <parameter param-name="orderdg" value="Y"/>
+            </link>
+        </menu-item>
+        <menu-item name="orderPdf" title="Pdf">
+            <condition disabled-style="disabled">
+                <and>
+                    <not><if-empty field="order"/></not>
+                    <if-compare operator="equals" value="SALES_ORDER" field="order.orderTypeId"/>
+                </and>
+            </condition>
+            <link target="order.pdf" >
+                <parameter param-name="orderId" from-field="orderHeader.orderId"/>
+                <parameter param-name="orderdg" value="Y"/>
+            </link>
+        </menu-item>
         <menu-item name="purchaseInvoice" title="Create Purchase Invoice">
             <condition disabled-style="disabled">
                 <and>

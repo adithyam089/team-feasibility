@@ -8,6 +8,17 @@ import groovy.json.JsonSlurper
 logInfo("It is working")
 if(parameters.orderId){
     logInfo("It is working")
+    if(parameters.orderdg){
+        if(parameters.orderdg == "Y"){
+            dg="Y"
+        } else{
+            dg="N"
+        }
+    } else{
+        dg = null
+    }
+    context.dg=dg
+    logInfo("dg" + dg )
     context.orderItems=from('OrderItem').where('orderId',parameters.orderId).queryList()
     context.orderItemQuote=from('OrderItem').where('orderId',parameters.orderId).queryFirst()
     context.orderDetails=from('OrderItem').where('orderId',parameters.orderId).queryList()
