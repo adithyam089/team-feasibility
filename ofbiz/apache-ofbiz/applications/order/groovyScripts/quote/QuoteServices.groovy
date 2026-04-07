@@ -379,7 +379,7 @@ def createQuoteItem() {
     }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
     quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"quoteId":parameters.quoteId]).queryFirst()
-     if (quoteItemTester) {
+     if (!quoteItemTester) {
         return error("Already Item Present")
     }
     if (!quoteItem.quoteItemSeqId) {
@@ -654,9 +654,9 @@ def createQuoteFromCustRequest() {
         createQuoteInMap.quoteTypeId = 'QUOTATION'
     }
     quoteItem = from("QuoteItem").where('custRequestId',custRequest.custRequestId).queryList()
-    // if(quoteItem){
-    //     return error("Already Quote create Against this Customer Enquiry")
-    // }
+    if(quoteItem){
+        return error("Already Quote create Against this Customer Enquiry")
+    }
     Map serviceResult = run service: 'createQuote', with: createQuoteInMap
     String quoteId = serviceResult.quoteId
 
