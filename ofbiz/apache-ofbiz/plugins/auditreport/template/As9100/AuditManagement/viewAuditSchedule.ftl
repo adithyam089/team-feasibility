@@ -344,6 +344,28 @@ td .cell-editable:focus {
         </#if>       
         </div>
       </section>
+      <#if docSender?has_content>
+      <#else>
+            <section class="card">
+                <form method="post" action="ViewAuditSchedule">
+                     <input type="hidden" name="docId" value="${docId}" />
+                    <input type="hidden" name="schedule" value="done" />
+                    <input type="hidden" name="viewer" value="done" />
+                    <div class="grid">
+                        <div class="form-group">
+                        <label for="preparer">Send the Document To View</label>
+                        <select name="senderApprover">
+                            <option value=""></option>
+                            <#list userLoginList as login>
+                            <option value="${login.userLoginId}">${login.partyId}</option>
+                            </#list>
+                        </select>
+                        </div>   
+                    </div>
+                    <button type="submit" >Send</button>
+                </form>
+            </section>
+        </#if>
       <#if approval?has_content>
     <section class="card">
     <form id="actionForm"

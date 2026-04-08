@@ -40,29 +40,29 @@ def createAuditSchedule(){
         newEntityHeader.addtionalDetail = auditScheduleDatas.document[0].management
         newEntityHeader.additionalPreviewer = auditScheduleDatas.document[0].acknowledge
         newEntityHeader.create()
-        Map<String,Object> newApproval =[
-            genId : delegator.getNextSeqId("DocumentApprovel"),
-            docType:"schedule",
-            docId:docId,
-            statusId     : "Send Acknowledgement to Auditor",
-            partyId:auditScheduleDatas.document[0].senderApprover,
-        ]
-        delegator.create("DocumentApprovel",newApproval)
-         user=from("UserLogin").where('userLoginId',auditScheduleDatas.document[0].senderApprover).queryFirst()
-    logInfo("tested email" + user)
-    emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
-    emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
-    def sendTo = emailDetail.infoString
+    //     Map<String,Object> newApproval =[
+    //         genId : delegator.getNextSeqId("DocumentApprovel"),
+    //         docType:"schedule",
+    //         docId:docId,
+    //         statusId     : "Send Acknowledgement to Auditor",
+    //         partyId:auditScheduleDatas.document[0].senderApprover,
+    //     ]
+    //     delegator.create("DocumentApprovel",newApproval)
+    //      user=from("UserLogin").where('userLoginId',auditScheduleDatas.document[0].senderApprover).queryFirst()
+    // logInfo("tested email" + user)
+    // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
+    // emailDetail=from("PartyAndContactMech").where('contactMechId',emailpurpose.contactMechId).queryFirst()
+    // def sendTo = emailDetail.infoString
    
-    if (!sendTo) {
-        return ServiceUtil.returnError("Email address missing")
-    }
-    dispatcher.runAsync("sendEmailNotification", [
-        userLogin : userLogin,
-        docId     : docId,
-        docType   : "schedule",
-        partyId   : auditScheduleDatas.document[0].senderApprover
-    ])
+    // if (!sendTo) {
+    //     return ServiceUtil.returnError("Email address missing")
+    // }
+    // dispatcher.runAsync("sendEmailNotification", [
+    //     userLogin : userLogin,
+    //     docId     : docId,
+    //     docType   : "schedule",
+    //     partyId   : auditScheduleDatas.document[0].senderApprover
+    // ])
         auditScheduleDatas.versionControl.each{data ->
             def process = data.process
             def auditDate = data.auditDate

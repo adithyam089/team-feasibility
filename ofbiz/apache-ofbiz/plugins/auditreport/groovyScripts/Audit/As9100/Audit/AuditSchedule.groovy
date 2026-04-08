@@ -39,7 +39,15 @@ if (parameters.docId ) {
         context.sender=from('DocumentRoles').where(["docId":parameters.docId,"docType":"schedule"])
     
 }
-
+ if(parameters.viewer){
+        Map<String,Object> newApproval =[
+                genId : delegator.getNextSeqId("DocumentApprovel"),
+                docType:"schedule",
+                docId:parameters.docId,
+                statusId     : "Send For View",
+                partyId:parameters.senderApprover,
+            ]
+        delegator.create("DocumentApprovel",newApproval)}
 
 
 if (parameters.docId && parameters.schedule) {
@@ -195,3 +203,8 @@ def viewCond = EntityCondition.makeCondition([
 context.listOfView=from('DocumentApprovel').where(viewCond).queryList()
 
 logInfo("list" + context.listOfView)
+def completeCond = EntityCondition.makeCondition([
+                    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule"),
+                ], EntityOperator.AND)
+    context.docSender=from('DocumentApprovel').where(completeCond).queryFirst()

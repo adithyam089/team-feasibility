@@ -14,37 +14,83 @@ import java.text.SimpleDateFormat
     def ncReportId = parameters.ncReportId
     def delegator = delegator
 
-    def shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, ""),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Rejected"),
-        ], EntityOperator.OR)
-    def statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-    approval=from('DocumentApprovel').where(statusCond).queryFirst()
-    logInfo("It is working here" + approval)
-    context.ncReportId=ncReportId
-    context.approval=approval
+   
      
 
  if (parameters.ncReportId && parameters.auditNcReport) {
         logInfo("It is working here" + parameters.ncReportId)
+        stuatsDoc=""
         def fematitle = from("InternalAuditNCReport").where("ncReportId", parameters.ncReportId).queryOne()
-        
+        if(parameters.open && parameters.approved == "Approve"){
+            fematitle.statusId="closed"
+            stuatsDoc="closed"
+            fematitle.store()
+            logInfo("update the main closed")
+        }
         if(parameters.approved == "Approve"){
                 logInfo("It is working approve condition" + parameters.flowId)
                 documentFlow=from('DocumentApprovel').where('genId',parameters.flowId).queryFirst()
                 if(documentFlow){
-                documentFlow.shiftStatusId="Document Approved By MR"
+                    level="N"
+                    if(!parameters.senderApprover){
+                        if(!stuatsDoc){
+                            status="Approved"
+                            level="Y"
+                        } else {
+                            status="Closed"
+                            level="N"
+                        }
+                    } else {
+                        if(!parameters.role){
+                            status="Request For Clearence"
+                            level="Y"
+                        } else {
+                            status="Document Approved"
+                        } 
+                    }
+                    if(parameters.closedDoc){
+                        def completeCond = EntityCondition.makeCondition([
+                            EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+                            EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "NC"),
+                            EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+                            EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+                        ], EntityOperator.AND)
+                        endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+                        endFinder.levelOfEdit = "N"
+                        endFinder.store()
+                        level="Y"
+                    }
+                documentFlow.levelOfEdit = level
+                documentFlow.shiftStatusId = status
                 documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
-                fematitle.statusId="Document Approved By MR"
-                fematitle.approveBy=userLogin.userLoginId
-                fematitle.store()
+                if(!parameters.role){
+
+                }else{
+                        Map<String,Object> newDocRole =[
+                        genId : delegator.getNextSeqId("DocumentRoles"),
+                        docId:parameters.ncReportId,
+                        docType   : "NC",
+                        roleType:parameters.role,
+                        userLogin:parameters.roleName,
+                    ]
+                    delegator.create("DocumentRoles",newDocRole)  
+                }
+                logInfo("It is working approve condition" + parameters.senderApprover)
+                if(parameters.senderApprover){
+                    logInfo("inside approval")
+                    Map<String,Object> newApproval =[
+                        genId : delegator.getNextSeqId("DocumentApprovel"),
+                        docType:"NC",
+                        levelOfEdit :level,
+                        docId:parameters.ncReportId,
+                        statusId     : "Send to"+ parameters.senderApprover,
+                        partyId:parameters.senderApprover,
+                    ]
+                    delegator.create("DocumentApprovel",newApproval)
+                    user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
+                }
                 }
         }
         if(parameters.approved == "reject"){
@@ -54,9 +100,7 @@ import java.text.SimpleDateFormat
                 documentFlow.dateOfApproval=UtilDateTime.nowTimestamp()
                 documentFlow.remarksContent=parameters.remarks
                 documentFlow.store()
-                fematitle.statusId="Rejected"
-                fematitle.approveBy=userLogin.userLoginId
-                fematitle.store()
+               
                 if(!parameters.senderApprover){
                     
                 } else {
@@ -65,7 +109,7 @@ import java.text.SimpleDateFormat
                     Map<String,Object> newApproval =[
                         genId : delegator.getNextSeqId("DocumentApprovel"),
                         docType:"NC",
-                        docId:parameters.docId,
+                        docId:parameters.ncReportId,
                         statusId     : "Rejected",
                         partyId:parameters.senderApprover,
                     ]
@@ -515,4 +559,41 @@ if (parameters.docId && parameters.create) {
 
     logInfo("Loaded Observation Rows for PRINT: ${detailRaw}")
 }
-
+ def shiftCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, ""),
+        ], EntityOperator.OR)
+    def statusCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "NC"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        shiftCond
+        ], EntityOperator.AND)
+    approval=from('DocumentApprovel').where(statusCond).queryFirst()
+    logInfo("It is working here" + approval)
+    context.ncReportId=ncReportId
+    context.approval=approval
+    def completeCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "NC"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Approved"),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    endFinder=from('DocumentApprovel').where(completeCond).queryFirst()
+    closedRequest=null
+    if(endFinder){
+        closedRequest=endFinder
+    }
+     def approvalCond = EntityCondition.makeCondition([
+        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.ncReportId),
+        EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "NC"),
+        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+        EntityCondition.makeCondition("levelOfEdit", EntityOperator.EQUALS, "Y"),
+    ], EntityOperator.AND)
+    // logInfo("tested")
+    approvalBox=from('DocumentApprovel').where(approvalCond).queryFirst()
+    logInfo("Approve for view box" + approvalBox)
+    context.approvalBox=approvalBox
+    context.closedRequest=closedRequest

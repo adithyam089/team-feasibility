@@ -244,7 +244,7 @@ td .cell-editable:focus {
         </div>
       </section>
       
-    <section class="card">
+    <section class="card" style="display:none">
     <div class="grid">
         <label for="preparer">Send This Document To</label>
         <select id="senderApprover">

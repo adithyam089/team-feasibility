@@ -554,7 +554,46 @@
     <div class="section-title">Verification of Effectiveness</div>
     <div class="form-group"><textarea id="verification" readonly>${ncReportHeader.verification!}</textarea></div>
         </section>
-
+<#if approvalBox?has_content>
+  <form id="actionForm"
+          method="post"
+          action="ViewAuditNcReport">
+       <input type="hidden" name="flowId" value="${approval.genId}" />  
+        <input type="hidden" name="recNo" value="${ncReportHeader.recNo}" />
+        <input type="hidden" name="auditNcReport" value="done" />
+        <input type="hidden" name="printDoc" value="done" />
+        <input type="hidden" name="approved" id="approvedFlag" />
+        <input type="hidden" name="ncReportId" value="${ncReportHeader.ncReportId}" />
+      <input type="hidden" name="open" value="done" />
+      <footer class="footer">
+      <div>
+          <label>Submit for review/ approval</label>
+          <select name="senderApprover" id="sender">
+            <option value=""></option>
+            <#list userLoginList as login>
+              <option value="${login.userLoginId}">
+                ${login.partyId}
+              </option>
+            </#list>
+          </select>
+        </div>
+        <div>
+          <label>Remarks</label>
+          <input type="text" name="remarks" required />
+        </div>
+        <div>
+          <label>Approve/Closed</label>
+          <input type="text" name="role" required placeholder="Enter the Role"/>
+          <input type="text" name="roleName" placeholder="Enter the Name" required/>
+        </div>
+        <div>
+          <input type="hidden" name="status"  required id="statusNew"/>
+        </div>
+      </footer>
+    </form>
+          <button type="button" id="approveBtn"> Closed</button>
+          <button type="button" id="rejectBtn">Reject</button>
+<#else>
 <#if approval?has_content>
     <section class="card">
         <form id="actionForm"
@@ -570,7 +609,8 @@
             <div class="section-title">Approval Section</div>
             <div class="form-group">
         <label for="preparer">Send This Document To</label>
-        <select id="sendToApprover">
+        <select name="senderApprover">
+            <option value=""></option>
             <#list userLoginList as login>
             <option value="${login.userLoginId}">${login.partyId}</option>
             </#list>
@@ -581,14 +621,56 @@
             <label>Remarks</label>
             <input type="text" name="remarks" required />
             </div> 
+            <div class="form-group">
+            <label>Approver/Reviewer</label>
+            <input type="text" name="role" required placeholder="Enter the Role"/>
+            <input type="text" name="roleName" placeholder="Enter the Name" required/>
+            </div>
         </div>
         </form>
 
-      <button type="button" id="approveBtn">Approve</button>
+      <button type="button" id="approveBtn">Accept</button>
 
     
       <button type="button" id="rejectBtn">Reject</button>
        </section>
+</#if>
+ <#if closedRequest?has_content>
+ <form id="actionForm"
+      method="post"
+      action="ViewAuditNcReport">
+   <input type="hidden" name="flowId" value="${closedRequest.genId}" />  
+        <input type="hidden" name="recNo" value="${ncReportHeader.recNo}" />
+        <input type="hidden" name="auditNcReport" value="done" />
+        <input type="hidden" name="printDoc" value="done" />
+        <input type="hidden" name="closedDoc" value="done" />
+        <input type="hidden" name="ncReportId" value="${ncReportHeader.ncReportId}" />
+        <input type="hidden" name="approved" id="approvedFlag" />
+  <footer class="footer">
+   <div>
+      <label>Submit for Close Request</label>
+      <select name="senderApprover" id="sender">
+        <option value=""></option>
+        <#list userLoginList as login>
+          <option value="${login.userLoginId}">
+            ${login.partyId}
+          </option>
+        </#list>
+      </select>
+    </div>
+    <div>
+      <label>Remarks</label>
+      <input type="text" name="remarks" required />
+    </div>
+    <div>
+      <input type="hidden" name="status"  required id="statusNew"/>
+    </div>
+     
+  </footer>
+</form>
+      <button type="button" id="approveBtn"> Send</button>
+      <button type="button" id="rejectBtn" style="display:none">Reject</button>
+</#if>
 </#if>
             <button type="button" class="btn-submit" id="saveBtn" style="display:none;">Update Report</button>
                 <button type="button" class="btn-submit" id="editBtn">Edit Report</button>
