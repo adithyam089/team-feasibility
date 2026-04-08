@@ -46,7 +46,7 @@ under the License.
               </li>
             </#if>
 
-            <#if ("ORDER_CREATED" == currentStatus.statusId || "ORDER_PROCESSING" == currentStatus.statusId) && "admin" == userLogin.userLoginId>
+            <#if ("ORDER_CREATED" == currentStatus.statusId || "ORDER_PROCESSING" == currentStatus.statusId) >
               <li><a href="javascript:document.OrderApproveOrder.submit()">${uiLabelMap.OrderApproveOrder}</a>
               <form class ="basic-form" name="OrderApproveOrder" method="post" action="<@ofbizUrl>changeOrderStatus/orderview</@ofbizUrl>">
                 <input type="hidden" name="statusId" value="ORDER_APPROVED"/>

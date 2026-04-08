@@ -1,7 +1,8 @@
 import org.apache.ofbiz.service.ServiceUtil
 import org.apache.ofbiz.base.util.UtilMisc
 import org.apache.ofbiz.base.util.Debug
-
+import org.apache.ofbiz.entity.condition.EntityCondition
+import org.apache.ofbiz.entity.condition.EntityOperator
 def uploadDoumnents() {
     documentDetails=parameters.documentDetails
     if (documentDetails?.file?.base64) {
@@ -146,7 +147,7 @@ def fromEmailProp = from('SystemProperty')
     .where('systemPropertyId', 'mail.smtp.auth.user').queryFirst()
     logInfo("tested from upload" + fromEmailProp)
 def sendFrom = fromEmailProp?.systemPropertyValue
-
+logInfo("tested email" + sendFrom)
 // ---------- BUILD BODY PARAMETERS ----------
 // These are passed into both the email body screen and the .fo.ftl screen
 Map<String, Object> bodyParameters = [
@@ -156,22 +157,45 @@ Map<String, Object> bodyParameters = [
     userLogin : userLogin,
     locale    : context.locale,
 ]
-
-// ---------- BUILD SEND MAP (same pattern as Java sendWorkOrderReportMail) ----------
+def viewCond = EntityCondition.makeCondition([
+                EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                EntityCondition.makeCondition("docType", EntityOperator.EQUALS, docType),
+                EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For Email"),
+                EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, partyId)]
+                , EntityOperator.AND)
+listOfView=from('DocumentApprovel').where(viewCond).queryFirst()
+logInfo("Tested for "+listOfView)
+if(listOfView){
+    return
+}
+delegator.create("DocumentApprovel", [
+            genId    : delegator.getNextSeqId("DocumentApprovel"),
+            docType  : docType,
+            docId    : docId,
+            statusId : "Send For Email",
+            partyId  : partyId,
+        ])
 Map<String, Object> sendMap = [:]
-
-// Email body screen — the HTML body of the email
+if(docType == "plan"){
 sendMap.put("bodyScreenUri",
     "component://AuditReport/widget/AuditReportScreens.xml#auditPlanEmailTemplate")
 
-// *** KEY: This is how the PDF attachment works ***
-// OFBiz renders this screen as XSL-FO → PDF and attaches it automatically
+sendMap.put("subject",        "Audit Plan Document - " + docId)
 sendMap.put("xslfoAttachScreenLocation",
     "component://AuditReport/widget/AuditReportScreens.xml#AuditPlanReport")
+} else {
+    sendMap.put("bodyScreenUri",
+    "component://AuditReport/widget/AuditReportScreens.xml#auditScheduleEmailTemplate")
+
+    sendMap.put("xslfoAttachScreenLocation",
+        "component://AuditReport/widget/AuditReportScreens.xml#AuditScheduleReport")
+        sendMap.put("subject",        "Audit Schedule Document - " + docId)
+}
+
 
 sendMap.put("bodyParameters", bodyParameters)
 sendMap.put("userLogin",      userLogin)
-sendMap.put("subject",        "Audit Plan Document - " + docId)
+
 sendMap.put("sendFrom",       sendFrom)
 sendMap.put("sendTo",         sendTo)
 sendMap.put("sendCc",         null)

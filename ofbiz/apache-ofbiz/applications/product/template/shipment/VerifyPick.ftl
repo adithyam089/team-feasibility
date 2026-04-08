@@ -370,10 +370,10 @@ under the License.
             </div>  -->
           </div>
         </div>
-        <div class="top-title-container">
+        <#--  <div class="top-title-container">
           <h1></h1>
           <a style="color:white;font-size:1.2rem;" href="PackOrder?facilityId=${facility.facilityId!""}&amp;orderId=${orderId!""}"><button id="printBtn">Create Packing</button></a> 
-        </div>
+        </div>  -->
       </#if>
     </form>
   </#if>

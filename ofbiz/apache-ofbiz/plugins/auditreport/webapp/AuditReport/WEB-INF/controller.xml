@@ -899,7 +899,11 @@ under the License.
     <response name="success" type="request" value="ViewAuditSchedule"/>
     <response name="error" type="request" value="ViewAuditSchedule"/>
 </request-map>
-
+    <request-map uri="updateAuditScheduleNotes">
+          <security https="true" auth="true"/>
+        <event type="service" invoke="updateAuditScheduleNotes"/>        
+        <response name="none" type="view" value="createAuditSchedule"/>
+    </request-map>
     <!-- <request-map uri="ProductionPlan"><security https="true" auth="true"/><response name="success" type="view" value="ProductionPlan"/></request-map> -->
     <!-- View Mappings -->
      <view-map name="LookupProduct" type="screen" page="component://product/widget/catalog/LookupScreens.xml#LookupProduct"/>

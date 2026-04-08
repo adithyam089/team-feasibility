@@ -482,5 +482,11 @@
         auth="true">
         <attribute name="updateSkillMatrixList" type="java.util.List" mode="IN"/>   
     </service>
-    
+    <service name="updateAuditScheduleNotes"
+         engine="groovy"
+         location="component://AuditReport/groovyScripts/Audit/As9100/changeManagemant/AuditMangementRegister.groovy"
+         invoke="updateAuditNotes"
+         auth="true">
+    <attribute name="auditNote" type="List" mode="IN"/>
+</service>
 </services>

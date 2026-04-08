@@ -1,6 +1,153 @@
 <style>
 
+/* ===== APPROVAL FLOW WRAPPER ===== */
+.approval-flow-wrapper {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e3e6ee;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
 
+/* Header */
+.approval-flow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.approval-flow-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+
+ .top-title-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .flow-container {
+     display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 20px 10px;
+  gap: 0;
+  }
+.flow-item {
+    display: flex;
+    align-items: center;
+}
+
+.flow-card {
+    min-width: 160px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #dbe2ef;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.flow-card:hover {
+    transform: scale(1.05);
+}
+
+/* Status colors */
+.flow-approved {
+    border-left: 5px solid #28a745;
+}
+
+.flow-pending {
+    border-left: 5px solid #ffc107;
+}
+
+.flow-rejected {
+    border-left: 5px solid #dc3545;
+}
+
+/* line */
+.flow-line {
+    width: 80px;
+    height: 2px;
+    background: #cbd5e1;
+    margin: 0 10px;
+    position: relative;
+}
+
+.flow-text {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    background: #f9fafc;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+  .flow-circle {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #000;
+      border-radius: 5%;
+      display: flex;
+      padding:10px;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      background: #fff;
+  }
+
+  .flow-line {
+      width: 120px;
+      height: 3px;
+      background: #000;
+      position: relative;
+      margin: 0 10px;
+  }
+
+  .flow-text {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      padding: 0 6px;
+  }
+
+  .remarks-box {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #f1f5ff;
+    border-left: 4px solid #0078d7;
+    font-size: 12px;
+}
+
+  .remarks-text {
+    margin-top: 4px;
+    color: #333;
+  }
+
+  .flex{
+    flex-direction:column;
+  }
+  .top-title-container{
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .top-title-container h1{
+        font-size:25px !important;
+    }
     .app-container {
     max-width: 1200px;
     margin: auto;
@@ -24,18 +171,27 @@
 
     .card {
     margin-bottom: 25px;
-    padding: 20px;
-    background: #f7f9fc;
-    border-radius: 6px;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.08);
-    }
+    padding: 22px 24px;
+    background: #f9f9f9;
+    border-radius: 14px;
+    border: 1px solid #e4e8f0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
 
-    .card-title {
-    margin-bottom: 15px;
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+.card-title {
     font-size: 18px;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 5px;
-    }
+    font-weight: 600;
+    color: #0c2d7c;
+    margin-bottom: 16px;
+    border-left: 4px solid #0078d7;
+    padding-left: 10px;
+}
 
     .grid {
     display: grid;
@@ -52,13 +208,25 @@
     grid-column: span 2;
     }
 
-    .form-group input, select, textarea {
-    padding: 1rem;
-    font-size: 14px;
-    border: 1px solid #aaa;
-    border-radius: 4px;
+    .form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    font-size: 13px;
+    border: 1px solid #d0d7e2;
+    border-radius: 8px;
+    background-color: #f9fbff;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0078d7;
     background-color: #fff;
-    }
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,120,215,0.1);
+}
 
     textarea {
     resize: vertical;
@@ -237,7 +405,23 @@ td .cell-editable:focus {
     font-weight: 500;
     color: #1f2937;
 }
+.flow-scroll-box {
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 10px;
+    border: 1px solid #e3e6ee;
+    border-radius: 10px;
+    background: #f9fafc;
+}
 
+/* smooth scroll */
+.flow-scroll-box::-webkit-scrollbar {
+    height: 6px;
+}
+.flow-scroll-box::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
 </style>
 
 <#function safeDate list index field>
@@ -260,10 +444,7 @@ td .cell-editable:focus {
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
             <div class="form-group"><label>Record No:</label><input type="text" value=${docId} id="formateId" ></div> 
-            <#--  <div class="form-group"><label>Status:</label><input type="text" value="${docuData.statusId!""}"  ></div>          -->
-            <#if remark?has_content>
-                <div class="form-group"><label>Remarks</label><input type="text" id="approve" value="${remark.remarksContent!""}"></div>
-            </#if>      
+                 
         </div>
       </section>
       <section class="card">
@@ -414,7 +595,7 @@ td .cell-editable:focus {
             <button type="button" id="rejectBtn">Reject</button>
          </section>
     </#if>
-<#if docSender?has_content && docuData.statusId == "Document Approved By MR">
+<#if docSender?has_content && docuData.statusId == "Document Approved By MR" && userList?has_content>
 <section class="card">
     <h2 class="card-title">Send Document To Process Owners</h2>
     <form method="post" id="sendForm" action="ViewAuditPlan">
@@ -425,7 +606,7 @@ td .cell-editable:focus {
                 <label for="senderApprover">Select Process Owners</label>
                 <select name="senderApprover" id="senderApprover" multiple size="6"
                     style="width:100%; padding:6px; border:1px solid #aaa; border-radius:4px; font-size:13px;">
-                    <#list userLoginList as login>
+                    <#list userList as login>
                         <option value="${login.userLoginId}">${login.userLoginId} - ${login.partyId!""}</option>
                     </#list>
                 </select>
@@ -439,7 +620,7 @@ td .cell-editable:focus {
 
      <section class="card">
     <#if listOfView?has_content>
-     <h2 class="card-title">Document Shared Details</h2>
+     <h2 class="card-title">Document Shared Email Details</h2>
     <table class=" sender-table">
             <#list listOfView as data>
                 <tr>
@@ -460,7 +641,55 @@ td .cell-editable:focus {
         
     </main>
   </div>
+  <section class="card">
+    <h2 class="card-title">Approval Flow</h2>
 
+    <div class="flow-scroll-box">
+  <div class="flow-container">
+    <#if docuData.preparedBy?has_content>
+      <div class="flow-item">
+          <div class="flow-circle">Prepared By    ${docuData.preparedBy!""}</div>
+      </div>
+    </#if>
+    <#if approvalList?has_content>
+  <#list approvalList as approval>
+
+    <div class="flow-line">
+      <span class="flow-text">Send To -</span>
+    </div>
+
+    <div class="flow-item">
+      <div class="flow-circle flex">
+        <p>
+        ${approval.partyId}
+        <br/>
+        <#if approval.shiftStatusId?has_content>
+          Approved
+        <#else>
+          ${approval.statusId}
+        </#if>
+        </p>
+        
+      
+      <#if approval.remarksContent?has_content>
+        <div class="remarks-box">
+          <strong>Remarks:</strong>
+          <div class="remarks-text">
+            ${approval.remarksContent!""}
+          </div>
+        </div>
+      </#if>
+      </div>
+    </div>
+
+  </#list>
+    </#if>
+</div>
+ </div>
+</section>
+
+
+  
 
 <script>
     document.getElementById("SendBtn")?.addEventListener("click", function () {

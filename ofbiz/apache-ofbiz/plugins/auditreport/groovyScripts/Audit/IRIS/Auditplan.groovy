@@ -8,7 +8,27 @@ import org.apache.ofbiz.security.Security
 import org.apache.ofbiz.base.util.UtilDateTime
 
 def userLogin = context.userLogin
+def viewcontrollCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+    EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+    EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For Email")
+], EntityOperator.AND)
+
+def existingApprovals = from('DocumentApprovel')
+                        .where(viewcontrollCond)
+                        .queryList()
+
+def usedPartyIds = existingApprovals*.partyId  // collect all partyIds
+def userCond = EntityCondition.makeCondition([
+    EntityCondition.makeCondition("enabled", EntityOperator.EQUALS, "Y"),
+    EntityCondition.makeCondition("partyId", EntityOperator.NOT_IN, usedPartyIds ?: ["_NA_"])
+], EntityOperator.AND)
+
+context.userList = from("UserLogin")
+                        .where(userCond)
+                        .queryList()
 context.userLoginList=from("UserLogin").where('enabled','Y').queryList()
+
 if (parameters.docId ) {
          def shiftCond = EntityCondition.makeCondition([
                 EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "Document Approved By MR")
@@ -31,29 +51,22 @@ if (parameters.docId ) {
 
 if (parameters.docId && parameters.printdoc) {
         def fematitle = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
-        logInfo("Audit Document: " + fematitle)
         if (parameters.senderApprover) {
-                // Guard: only the preparer can send, and only if document is approved
                 def auditDoc = from("InternalAuditHeader").where("docId", parameters.docId).queryOne()
-                logInfo("Inside if condition Document: " + auditDoc)
-                if (auditDoc && auditDoc.statusId == "Document Approved By MR") {
-							logInfo("Audit Document running: " + fematitle)
-                        // Normalize — multi-select sends a list; single select sends a string
+                if (auditDoc && auditDoc.statusId == "Document Approved By MR") {				
                         def senderList = parameters.senderApprover instanceof List
                                         ? parameters.senderApprover
                                         : [parameters.senderApprover]
-logInfo("Audit Document running: " + senderList)
+
                         senderList.each { recipientId ->
-                                // Avoid duplicate sends
                                 def alreadySent = from('DocumentApprovel').where(
                                         EntityCondition.makeCondition([
                                         EntityCondition.makeCondition("docId",    EntityOperator.EQUALS, parameters.docId),
                                         EntityCondition.makeCondition("docType",  EntityOperator.EQUALS, "plan"),
-                                        EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View"),
+                                        EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For Email"),
                                         EntityCondition.makeCondition("partyId",  EntityOperator.EQUALS, recipientId),
                                 ], EntityOperator.AND)
                                 ).queryFirst()
-
                         //if (!alreadySent) {
                                 // Record the send
                                 // delegator.create("DocumentApprovel", [
@@ -136,48 +149,53 @@ logInfo("Audit Document running: " + senderList)
                     delegator.create("DocumentApprovel",newApproval)
                 }}
         }
-        def viewCond = EntityCondition.makeCondition([
-            EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-            EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
-            EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For View")
-        ], EntityOperator.AND)
-        context.listOfView=from('DocumentApprovel').where(viewCond).queryList()
-        logInfo("It is working here" + parameters.docId)
+
+       
         shiftCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
-        ], EntityOperator.OR)
+                EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
+                EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+                ], EntityOperator.OR)
 
         statusCond = EntityCondition.makeCondition([
-        EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
-        EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
-        shiftCond
-        ], EntityOperator.AND)
-        approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + approval)
+                EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                EntityCondition.makeCondition("statusId", EntityOperator.NOT_EQUAL, "Send For Email"),
+                EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
+                shiftCond
+                ], EntityOperator.AND)
+                approval=from('DocumentApprovel').where(statusCond).queryFirst()
                 context.approval=approval
-        approvalList=from('DocumentApprovel').where("docId",parameters.docId).queryList()
-        logInfo("It is working here" + parameters.docId)
-                context.approvalList=approvalList
-        
         }
         
         def tempdocId = parameters.docId
         def delegator = delegator
         def security = context.security
-        
+          viewsensCond = EntityCondition.makeCondition([
+                EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+                EntityCondition.makeCondition("statusId", EntityOperator.NOT_EQUAL, "Send For Email")]
+                , EntityOperator.AND)
+                approvalList=from('DocumentApprovel').where(viewsensCond).queryList()
+                context.approvalList=approvalList
         def shiftCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
-        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")
+        EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, ""),
+        
         ], EntityOperator.OR)
         def statusCond = EntityCondition.makeCondition([
         EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+        EntityCondition.makeCondition("statusId", EntityOperator.NOT_EQUAL, "Send For Email"),
         EntityCondition.makeCondition("partyId", EntityOperator.EQUALS, userLogin.userLoginId),
         shiftCond
         ], EntityOperator.AND)
         approval=from('DocumentApprovel').where(statusCond).queryFirst()
-        logInfo("It is working here" + tempdocId)
-        logInfo("It is working here" + approval)
+         def viewCond = EntityCondition.makeCondition([
+                EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),
+                EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "plan"),
+                EntityCondition.makeCondition("statusId", EntityOperator.EQUALS, "Send For Email")]
+                , EntityOperator.AND)
+                context.listOfView=from('DocumentApprovel').where(viewCond).queryList()
+                listOfView=from('DocumentApprovel').where(viewCond).queryList()
+        
                 context.approval=approval
 // Fetch departments for this document
         

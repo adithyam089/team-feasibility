@@ -14,6 +14,7 @@ import java.util.List
 import java.sql.Time
 import java.text.SimpleDateFormat
 import java.sql.Date
+import groovy.json.JsonSlurper
 
 
 
@@ -125,7 +126,7 @@ def updateAuditSchedule() {
         def jsonString = params.auditScheduleList
         logInfo("RAW JSON: " + jsonString)
 
-        def auditScheduleDatas = new JsonSlurper().parseText(jsonString)
+        auditScheduleDatas = new JsonSlurper().parseText(jsonString)
 
         // ===============================
         // NOW YOUR OLD CODE WORKS ✅
@@ -365,4 +366,35 @@ def updateInternalAuditPlan() {
     }
 
     return success("Internal Audit Plan fully replaced successfully", [docId: docId])
+}
+
+
+def updateAuditNotes(){
+    List<Map<String, Object>> data = parameters.auditNote
+    logInfo("tested" + data)
+    
+   
+        data.each {note ->
+
+        GenericValue record
+    
+     
+            //
+            record = from("InternalAuditScheduleNotes").where("noteId",note.noteId).queryFirst()
+            logInfo("tested" + record)       
+
+        if (record) {
+            record.set("department", note.department)
+            record.set("auditDate", note.auditDate )
+            record.set("time", note.time ? java.sql.Time.valueOf(note.time + ":00") : null)
+            record.set("auditeeName", note.auditeeName)
+            record.set("auditorName", note.auditorName)
+            record.set("scopeAudit", note.scopeAudit)
+            record.store()
+ logInfo("tested" + record) 
+        }
+         logInfo("tested" + record) 
+    }
+
+    return success()
 }
