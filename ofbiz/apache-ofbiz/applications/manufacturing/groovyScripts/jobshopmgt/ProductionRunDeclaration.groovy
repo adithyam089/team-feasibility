@@ -159,6 +159,9 @@ if (productionRunId) {
             context.routingTaskId=parameters.routingTaskId
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             routingTask.percentComplete = 75
+            if("EditRoutingTask".equals(actionForm)){
+                routingTask.currentStatusId="PRUN_RUN_QC"
+            }
             if(routingTask.actualQualityStartDate == null) {
                 routingTask.actualQualityStartDate =UtilDateTime.nowTimestamp()
             }
@@ -195,18 +198,20 @@ if (productionRunId) {
         String issueTaskId = null // which production run task is ready to have products issued with [Issue Components] button
         String completeTaskId = null // which task has the [Complete] button next to it
         String endTaskId = null
+        String declareTaskId =null
         productionRunRoutingTasks.each { task ->
             // only PRUN_RUNNING tasks can have items issued or production run completed
-            if (("PRUN_RUNNING".equals(task.currentStatusId) || "PRUN_RUN_END".equals(task.currentStatusId))) {
-                // Use WorkEffortGoodStandard to figure out if there are products which are needed for this task (PRUNT_PRODNEEDED) and which have not been issued (ie, WEGS_CREATED).
-                // If so this task should have products issued
+            if ("PRUN_RUNNING".equals(task.currentStatusId) ){
                 components = from("WorkEffortGoodStandard").where("workEffortId", task.workEffortId, "workEffortGoodStdTypeId", "PRUNT_PROD_NEEDED", "statusId", "WEGS_CREATED").queryList()
                 if (components) {
                     issueTaskId = task.workEffortId
                 }
-                if (!issueTaskId) {
-                    completeTaskId = task.workEffortId
-                }
+            } 
+            if (("PRUN_RUN_END".equals(task.currentStatusId))) {
+                declareTaskId = task.workEffortId
+            }
+            if (("PRUN_RUN_QC".equals(task.currentStatusId))) {
+                completeTaskId = task.workEffortId
             }
 
             // the first CREATED and SCHEDULED task will be the startTaskId.  As the issue and complete tasks are filled out this condition will no longer be true
@@ -218,7 +223,7 @@ if (productionRunId) {
                    "PRUN_DOC_PRINTED".equals(task.currentStatusId))) {
                 startTaskId = task.workEffortId
             }
-            if("PRUN_RUNNING".equals(task.currentStatusId)){
+            if("PRUN_RUNNING".equals(task.currentStatusId) && !issueTaskId){
                 endTaskId = task.workEffortId
             }
         }

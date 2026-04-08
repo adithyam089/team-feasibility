@@ -456,7 +456,7 @@ under the License.
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>
         </field>
-        <field name="reworkLink" title=" " widget-style="smallSubmit" use-when="(&quot;PRUN_RUN_END&quot;.equals(&quot;${currentStatusId}&quot;)) &amp;&amp; (rework != null &amp;&amp; rework > 0 )">
+        <field name="reworkLink" title=" " widget-style="smallSubmit" use-when="(&quot;PRUN_RUN_QC&quot;.equals(&quot;${currentStatusId}&quot;)) &amp;&amp; (rework != null &amp;&amp; rework > 0 )">
             <hyperlink description="Rework"  target="createProductionRunReworkTaskEvent" also-hidden="false">
                 <parameter param-name="actionForm" value="EditRoutingTask"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>

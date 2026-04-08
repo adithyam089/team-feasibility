@@ -1305,7 +1305,7 @@ public class ProductionRunServices {
 
         // PRUN_RUNNING --> PRUN_COMPLETED
         // this should be called only when the last task is completed
-        if ("PRUN_RUN_END".equals(currentStatusId) && (statusId == null || "PRUN_COMPLETED".equals(statusId))) {
+        if ("PRUN_RUN_QC".equals(currentStatusId) && (statusId == null || "PRUN_COMPLETED".equals(statusId))) {
             Map<String, Object> serviceContext = new HashMap<>();
             if (issueAllComponents) {
                 // Issue all the components, if this task needs components and they still need
@@ -3030,7 +3030,7 @@ public class ProductionRunServices {
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotExists", locale));
         }
         String currentStatusId = theTask.getString("currentStatusId");
-        if (!"PRUN_RUN_END".equals(currentStatusId)) {
+        if (!"PRUN_RUN_QC".equals(currentStatusId)) {
             return ServiceUtil.returnError(
                     UtilProperties.getMessage(RESOURCE, "ManufacturingProductionRunTaskNotRunning", locale));
         }
