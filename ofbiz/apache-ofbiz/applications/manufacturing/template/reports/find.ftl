@@ -125,14 +125,14 @@ under the License.
             <td class="bolder">Part ID:</td>
             <td colspan="3">${productionRunData.productId} </td>
             <td class="bolder">WO No:</td>
-             <#if workOrderNumber?has_content>
-                <td >${workOrderNumber}</td>
+             <#if productionRunData.workOrderId?has_content>
+                <td >${productionRunData.workOrderId}</td>
             <#else>
                 <td ></td>
             </#if>
             <td class="bolder">Date:</td>
-            <#if workDate?has_content>
-                <td >${workDate}</td>
+            <#if workOrderDate?has_content>
+                <td >${workOrderDate?string("yyyy-MM-dd")}</td>
             <#else>
                 <td ></td>
             </#if>
@@ -165,11 +165,11 @@ under the License.
             <td class="bolder">Expected Completion/Delivery Date:</td>
             <td colspan="3">${productionRunData.estimatedCompletionDate}</td>
             <td class="bolder">Product Type:</td>
-            <#if productType?has_content>
-                <td colspan="3">${productType}</td>
-            <#else>
+            <#--  <#if product.productType?has_content>
+                <td colspan="3">${product.productType}</td>
+            <#else>  -->
                 <td colspan="3"></td>
-            </#if>
+            <#--  </#if>  -->
         </tr>
 
     </table>
@@ -238,7 +238,7 @@ under the License.
                 <td>${taskDetail.quantityProduced!0}</td>
                 <td>${taskDetail.quantityRejected!0}</td>
                 <td>${taskDetail.rework!0}</td>
-                <td><div style="font-weight:bold;text-align:center;">Test${taskDetail.inspection!""}</div>
+                <td><div style="font-weight:bold;text-align:center;">${taskDetail.inspection!""}</div>
                     <ol>
                         <li><span style="font-weight:bold">Start :</span> ${taskDetail.actualQualityStartDate!""}</li>
                         <li><span  style="font-weight:bold">End :</span> ${taskDetail.actualQualityCompletionDate!""}</li>
@@ -395,7 +395,7 @@ under the License.
         <li>
             <b>${node.workEffortId}</b> - ${node.description!""}
             <a href="productionCard?workEffort=${node.workEffortId}">
-                <button style="background:${node.color}; color:${node.textcolor}">Open - ${node.workEffortId}</button>
+                <button style="background:${node.color}; color:${node.textcolor}">Open - ${node.workEffortId} Status - ${node.status}</button>
             </a>
             <#if node.children?has_content>
                 <ul>

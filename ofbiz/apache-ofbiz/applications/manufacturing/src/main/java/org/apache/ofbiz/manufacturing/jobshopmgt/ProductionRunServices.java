@@ -1088,7 +1088,6 @@ public class ProductionRunServices {
             serviceContext.clear();
             serviceContext.put("workEffortId", productionRunId);
             serviceContext.put("currentStatusId", "PRUN_COMPLETED");
-            serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
             serviceContext.put("userLogin", userLogin);
             try {
                 serviceResult = dispatcher.runSync("updateWorkEffort", serviceContext);
@@ -1335,7 +1334,6 @@ public class ProductionRunServices {
             serviceContext.put("workEffortId", taskId);
             serviceContext.put("currentStatusId", "PRUN_COMPLETED");
             serviceContext.put("percentComplete", 100);
-            serviceContext.put("actualCompletionDate", UtilDateTime.nowTimestamp());
             String newTaskId = String.valueOf(Long.parseLong(taskId) + 1);
             String description = theTask.getString("description");
             String preTaskId = null;

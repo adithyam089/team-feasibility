@@ -69,16 +69,12 @@ if (productionRunId) {
        logInfo("task"+ context.productionRunRoutingTasks.estimatedMilliSeconds)
        logInfo("material"+ context.productionRunComponents)
     }
-    workorder=from("partyOrder").where('productionRunId',productionRunId).queryOne()
-   
-        context.workDate=null
-        context.customer=partyDetail.customerName
-        context.order=partyDetail.orderNumber
-        context.workOrderNumber=partyDetail.workOrderNumber
-        context.orderDate=UtilDateTime.toDateString(partyDetail.orderDate, "MM/dd/yyyy")
-        context.productType=partyDetail.productType
-        logInfo('party changes'+ partyDetail)
-        context.partyDetail=partyDetail
+        productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
+        workorder=from("WorkOrderHeader").where('workOrderId',productionRunData.workOrderId).queryOne()
+        if(workorder) {
+            context.workOrderDate=workorder.createdStamp
+        }
+        logInfo("worked" + workorder)
     }
     String masterProductionId = productionRunId
 logInfo("Master production: " + masterProductionId)
@@ -194,13 +190,13 @@ if (roots.isEmpty() && !allParents.isEmpty()) {
 // Step 5️⃣: Define color logic for statuses
 def getStatusColors = { statusId ->
     switch (statusId) {
-        case "PRUN_CREATED":     return [color: "#add8e6", text: "#000"] // light blue
-        case "PRUN_CLOSED":      return [color: "#001f3f", text: "#fff"] // navy blue
-        case "PRUN_SCHEDULED":   return [color: "#007bff", text: "#fff"] // blue
-        case "PRUN_DOC_PRINTED": return [color: "#00ffff", text: "#000"] // cyan
-        case "PRUN_RUNNING":     return [color: "#ff9800", text: "#000"] // orange
-        case "PRUN_COMPLETED":   return [color: "#4caf50", text: "#fff"] // green
-        default:                 return [color: "#2f3e46", text: "#fff"] // dark gray
+        case "PRUN_CREATED":     return [color: "#add8e6", text: "#000" , status : "Created"] // light blue
+        case "PRUN_CLOSED":      return [color: "#001f3f", text: "#fff", status : "Closed"] // navy blue
+        case "PRUN_SCHEDULED":   return [color: "#007bff", text: "#fff",status : "Scheduled"] // blue
+        case "PRUN_DOC_PRINTED": return [color: "#00ffff", text: "#000",status : "Confirmed "] // cyan
+        case "PRUN_RUNNING":     return [color: "#ff9800", text: "#000",status : "Running"] // orange
+        case "PRUN_COMPLETED":   return [color: "#4caf50", text: "#fff",status : "completed"] // green
+        default:                 return [color: "#2f3e46", text: "#fff",status : "Not Started"] // dark gray
     }
 }
 
@@ -222,6 +218,7 @@ buildTree = { String parentId, Set visited = [] ->
         workEffortId: parentId,
         description : we?.workEffortName ?: (we?.description ?: ""),
         color       : colors.color,
+        status      :  colors.status,
         textcolor   : colors.text,
         children    : []
     ]
@@ -242,7 +239,6 @@ def trees = roots.collect { buildTree(it) }.findAll { it != null }
 context.productionTree = trees
 logInfo("✅ Final Production Tree (Parent=To, Child=From): " + trees)
 
-}
 
 logInfo('Uploaded file found; processing sub-content'+ productionRunId)
 
