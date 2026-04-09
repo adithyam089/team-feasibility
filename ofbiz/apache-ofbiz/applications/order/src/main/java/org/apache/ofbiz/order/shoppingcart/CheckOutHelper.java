@@ -1371,20 +1371,20 @@ public class CheckOutHelper {
                 //if there are Check type, approve the order only if it is face to face
                 List<GenericValue> checkPreferences = EntityUtil.filterByAnd(cashCodPcBaPaymentPreferences,
                         UtilMisc.toMap("paymentMethodTypeId", "PERSONAL_CHECK"));
-                if (UtilValidate.isNotEmpty(checkPreferences)) {
-                    if (faceToFace) {
-                        boolean ok = OrderChangeHelper.approveOrder(dispatcher, userLogin, orderId, manualHold);
-                        if (!ok) {
-                            throw new GeneralException("Problem with order change; see above error");
-                        }
-                    }
+                // if (UtilValidate.isNotEmpty(checkPreferences)) {
+                //     if (faceToFace) {
+                //         boolean ok = OrderChangeHelper.approveOrder(dispatcher, userLogin, orderId, manualHold);
+                //         if (!ok) {
+                //             throw new GeneralException("Problem with order change; see above error");
+                //         }
+                //     }
                 // approve this as long as there are only CASH, COD and Billing Account types
-                } else {
-                    boolean ok = OrderChangeHelper.approveOrder(dispatcher, userLogin, orderId, manualHold);
-                    if (!ok) {
-                        throw new GeneralException("Problem with order change; see above error");
-                    }
-                }
+                // } else {
+                //     boolean ok = OrderChangeHelper.approveOrder(dispatcher, userLogin, orderId, manualHold);
+                //     if (!ok) {
+                //         throw new GeneralException("Problem with order change; see above error");
+                //     }
+                // }
 
             }
         }
