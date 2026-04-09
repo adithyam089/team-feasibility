@@ -898,7 +898,9 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     // TABLE ROW DATA
     result.points = [];
 
-    document.querySelectorAll(".scroll-wrapper tbody tr").forEach((row, index) => {
+    Array.from(document.querySelectorAll(".scroll-wrapper tbody tr"))
+    .slice(0, -1)   // ✅ skip last row
+    .forEach((row, index) => {
 
         let rowData = {
             slNo: row.cells[0].innerText.trim(),
@@ -912,7 +914,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
         };
 
         result.points.push(rowData);
-    });
+});
 
     // FOOTER VALUES
     result.footer = {

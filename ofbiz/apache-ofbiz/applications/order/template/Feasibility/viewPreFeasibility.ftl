@@ -468,6 +468,193 @@ background:#ff0000;
 color:white;
 font-weight:bold;
 }
+/* ===== APPROVAL CARD ===== */
+.approval-card {
+  margin-top: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e3ebf6;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Title */
+.approval-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0c2d7c;
+  margin-bottom: 15px;
+}
+
+/* Grid Layout */
+.approval-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* Fields */
+.approval-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.approval-field label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.approval-field input,
+.approval-field select {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #dcdfe6;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.approval-field input:focus,
+.approval-field select:focus {
+  border-color: #0c2d7c;
+  box-shadow: 0 0 0 2px rgba(12,45,124,0.1);
+  outline: none;
+}
+
+/* Buttons */
+.approval-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-reject {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-approve:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-reject:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+/* ===== FLOW CONTAINER ===== */
+.flow-container {
+  margin-top: 30px;
+  max-height: 350px;              /* 🔥 SCROLL LIMIT */
+  overflow-y: auto;
+  padding: 15px 10px 15px 25px;
+  border-left: 3px solid #dcdfe6;
+  background: #fafbff;
+  border-radius: 10px;
+}
+
+/* Scrollbar */
+.flow-container::-webkit-scrollbar {
+  width: 6px;
+}
+.flow-container::-webkit-scrollbar-thumb {
+  background: #0c2d7c;
+  border-radius: 10px;
+}
+
+/* ===== FLOW ITEM ===== */
+.flow-item {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+/* Circle marker */
+.flow-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  background: #0c2d7c;
+  border-radius: 50%;
+}
+
+/* ===== FLOW CARD ===== */
+.flow-circle {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid #e3ebf6;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* Hover effect */
+.flow-circle:hover {
+  transform: translateX(4px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.1);
+}
+
+/* Text inside */
+.flow-circle p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== STATUS COLORS ===== */
+.flow-circle.approved {
+  border-left: 5px solid #28a745;
+}
+
+.flow-circle.pending {
+  border-left: 5px solid #ffc107;
+}
+
+.flow-circle.rejected {
+  border-left: 5px solid #dc3545;
+}
+
+/* ===== FLOW LINE TEXT ===== */
+.flow-line {
+  margin: 10px 0;
+  font-size: 13px;
+  color: #777;
+  padding-left: 5px;
+}
+
+/* ===== REMARKS ===== */
+.remarks-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #f4f7ff;
+  border-left: 3px solid #0c2d7c;
+  border-radius: 6px;
+}
+
+.remarks-text {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #333;
+}
 </style>
 
 <div class="top-title-container">
@@ -657,16 +844,21 @@ font-weight:bold;
           </#list>
         </#if>
       </footer>
-      
+      <div id="toast" class="toast"></div>
+    <button ><a style="color:white; font-size:1.2rem;" href="PreFeasibilityReport?preFeasibilityId=${feasibility.preFeasibilityId!""}">Print Document</a></button>
+  <button id="SaveBtn" style="color:white; font-size:1.4rem;">Update</button>
+  <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
+</div>
       <#if approver?has_content>
-<#else>
+<#else><div class="approval-card">
+            <h3 class="approval-title">Approval Action</h3>
         <form method="post" id="sendForm" action="ViewPreFeasibility">
             <input type="hidden" name="preFeasibilityId" value="${feasibility.preFeasibilityId!""}" />
             <input type="hidden" name="approver" value="done" />
             <input type="hidden" name="createApprover" value="done" />
-            <footer> 
-            <div >
-                <div >
+            
+            <div class="approval-grid">
+                <div class="approval-field">
                 <label for="preparer">Submit for review/ approval</label>
                 <select name="senderApprover">
                     <#list userLoginList as login>
@@ -675,9 +867,9 @@ font-weight:bold;
                 </select>
                 </div>   
             </div>
-            </footer> 
             <button type="submit" >Send</button>
         </form>
+        </div>
 </#if>
 <#if docStatus?has_content>
     <#if docStatus == "Open">
@@ -685,6 +877,8 @@ font-weight:bold;
             
         <#else>
         <#if approvals?has_content>
+        <div class="approval-card">
+            <h3 class="approval-title">Approval Action</h3>
             <form id="actionForm"
                 method="post"
                 action="ViewPreFeasibility">
@@ -692,8 +886,8 @@ font-weight:bold;
                 <input type="hidden" name="preFeasibilityId"  value="${feasibility.preFeasibilityId!""}" />
                 <input type="hidden" name="approver" value="done" />
                 <input type="hidden" name="approved" id="approvedFlag" />
-                <footer class="footer">
-                    <div>
+                <div class="approval-grid">
+                    <div  class="approval-field">
                         <label>Send Document To</label>
                         <select name="senderApprover" id="sender">
                             <option value=""></option>
@@ -704,11 +898,11 @@ font-weight:bold;
                             </#list>
                         </select>
                     </div>
-                    <div>
+                    <div  class="approval-field">
                         <label>Remarks</label>
                         <input type="text" name="remarks" required />
                     </div>
-                    <div>
+                    <div  class="approval-field">
                         <label>Approver/Reviewer</label>
                         <input type="text" name="role" required placeholder="Enter the Role"/>
                         <input type="text" name="roleName" placeholder="Enter the Name" required/>
@@ -716,19 +910,16 @@ font-weight:bold;
                     <div>
                         <input type="hidden" name="status"  required id="statusNew"/>
                     </div>
-                </footer>
+                </div>
                 <button type="button" id="approveBtn"> Accept</button>
                 <button type="button" id="rejectBtn">Reject</button>
             </form>
+        </div>
         </#if>
         </#if>
     </#if>
 </#if>
-<div id="toast" class="toast"></div>
-    <button ><a style="color:white; font-size:1.2rem;" href="PreFeasibilityReport?preFeasibilityId=${feasibility.preFeasibilityId!""}">Print Document</a></button>
-  <button id="SaveBtn" style="color:white; font-size:1.4rem;">Update</button>
-  <button id="submitForApproval" style="color:white; font-size:1.4rem; display:none">Submit For Approval</button>
-</div>
+
 
 
 

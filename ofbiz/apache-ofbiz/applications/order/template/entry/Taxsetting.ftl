@@ -53,9 +53,6 @@
     cursor: pointer;
 }
 
-.btn-primary:hover {
-    background: #081f5c;
-}
 </style>
 
 <#if cart?? && cart.size() gt 0>
@@ -85,6 +82,7 @@
                                name="discountPercent_${idx}"
                                value="${item.getAttribute('DISCOUNT_PERCENT')!''}"
                                placeholder="e.g. 30"
+                               
                                min="0" max="100" step="0.01"/>
                     </td>
                     <td>
