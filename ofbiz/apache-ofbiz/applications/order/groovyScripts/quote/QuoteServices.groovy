@@ -379,7 +379,9 @@ def createQuoteItem() {
     }
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
     quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"quoteId":parameters.quoteId]).queryFirst()
-     
+     if (quoteItemTester) {
+        return error("Already Item Present")
+    }
     if (!quoteItem.quoteItemSeqId) {
         delegator.setNextSubSeqId(quoteItem, 'quoteItemSeqId', 5, 1)
     }
@@ -778,7 +780,7 @@ def extractQuoteData(){
         productId          : item.productId,
         quantity           : item.quantity,
         discount            :item.discount,
-        estimatedDeliveryDate:quoteItemData.deliveryDate,
+        estimatedDeliveryDate:item.deliveryDate,
         selectedAmount              : item.price
     ]
 

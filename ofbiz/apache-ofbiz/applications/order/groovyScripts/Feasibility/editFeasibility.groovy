@@ -108,9 +108,7 @@ if (parameters.approver){
             documentFlow.store()
             logInfo("it is working inside")
            
-            if(!parameters.senderApprover){
-                
-            } else {
+            if(parameters.senderApprover){
                 Map<String,Object> newApproval =[
                 genId : delegator.getNextSeqId("DocumentApprovel"),
                 docType:"preFeasibility",
@@ -120,6 +118,7 @@ if (parameters.approver){
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
+            
                     // user=from("UserLogin").where('userLoginId',parameters.senderApprover).queryFirst()
                     // logInfo("tested email" + user)
                     // emailpurpose=from("PartyContactMechPurpose").where(['partyId':user.partyId,contactMechPurposeTypeId:"PRIMARY_EMAIL"]).queryFirst()
@@ -135,6 +134,18 @@ if (parameters.approver){
                     //     docType   : "config",
                     //     partyId   : parameters.senderApprover
                     // ])
+                }
+                if(!parameters.role){
+
+                }else{
+                    Map<String,Object> newDocRole =[
+                    genId : delegator.getNextSeqId("DocumentRoles"),
+                    docId:parameters.preFeasibilityId,
+                    docType   : "preFeasibility",
+                    roleType:parameters.role,
+                    userLogin:parameters.roleName,
+                ]
+                delegator.create("DocumentRoles",newDocRole)  
                 }
             }
 
@@ -222,7 +233,7 @@ if (parameters.approver){
     context.genId=parameters.genId}
 if(parameters.preFeasibilityId){
     tempformateId=parameters.preFeasibilityId
- 
+    logInfo("tested id" + tempformateId)
     shiftCond = EntityCondition.makeCondition([
             EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, null),
             EntityCondition.makeCondition("shiftStatusId", EntityOperator.EQUALS, "")

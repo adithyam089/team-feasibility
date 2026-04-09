@@ -9,11 +9,24 @@ document.addEventListener("DOMContentLoaded", function() {
                 const items = [];
                 document.querySelectorAll('.item-list').forEach(row => {
                     const inputs = row.querySelectorAll('input');
+                     const price = inputs[2].value;
+                    let discount = inputs[3].value;
+                    let deliveryDateIndividual = inputs[4].value;
+                    if (!price || price.trim() === "") {
+                        return;
+                    }
+                    if (!discount || discount.trim() === "") {
+                        discount = "0";
+                    }
+                    if (!deliveryDateIndividual || deliveryDateIndividual.trim() === "") {
+                        deliveryDateIndividual = deliveryDate;
+                    }
                     items.push({
                     productId: inputs[0].value,
                     quantity: inputs[1].value,
                     price: inputs[2].value,
-                    discount:inputs[3].value,
+                    discount: discount,
+                    deliveryDate:deliveryDateIndividual,
                     });
                 });
 
