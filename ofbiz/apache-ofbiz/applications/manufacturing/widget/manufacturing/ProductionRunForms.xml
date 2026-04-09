@@ -218,7 +218,7 @@ under the License.
     </form>
 
      <form name="ViewListProductionRunRoutingTasks" type="list" title="" list-name="productionRunRoutingTasks"
-          odd-row-style="${groovy: (fixedAssetId == 'SubContract') ? 'highlight-subcontract' : '' }" default-table-style="basic-table hover-bar">
+           default-table-style="basic-table hover-bar">
          <row-actions>
              <set field="estimatedTotalMilliSeconds" value="${groovy:estimatedMilliSeconds * quantity}"  type="BigDecimal"/>
          </row-actions>
@@ -399,7 +399,7 @@ under the License.
     </form>
 
     <form name="ListProductionRunDeclRoutingTasks" type="list" target="ProductionRunDeclaration" title="" list-name="productionRunRoutingTasks"
-         default-table-style="basic-table hover-bar" even-row-style="${groovy: (fixedAssetId != null &amp;&amp; fixedAssetId == 'Sub_Contract') ? 'highlight-subcontract' : '' }" odd-row-style="${groovy: (fixedAssetId != null &amp;&amp; fixedAssetId == 'Sub_Contract') ? 'highlight-subcontract' : 'alternate-row' }">
+         default-table-style="basic-table hover-bar" >
         <field name="actionForm"><hidden value="EditRoutingTask"/></field>
         <field name="productionRunId"><hidden value="${workEffortParentId}"/></field>
         <field name="routingTaskId"><hidden value="${workEffortId}"/></field>
@@ -452,6 +452,7 @@ under the License.
         <field name="declareLink" title=" " widget-style="smallSubmit" use-when="&quot;PRUN_RUN_END&quot;.equals(&quot;${currentStatusId}&quot;)">
             <hyperlink description="${uiLabelMap.ManufacturingDeclareProductionRunTask}"  target="ProductionRunDeclaration" also-hidden="false">
                 <parameter param-name="actionForm" value="EditRoutingTask"/>
+                <parameter param-name="updateForm" value="ChnagerRoutingTask"/>
                 <parameter param-name="routingTaskId" from-field="workEffortId"/>
                 <parameter param-name="productionRunId" from-field="workEffortParentId"/>
             </hyperlink>

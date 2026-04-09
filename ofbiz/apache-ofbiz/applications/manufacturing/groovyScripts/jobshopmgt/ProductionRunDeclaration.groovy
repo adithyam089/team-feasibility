@@ -109,17 +109,17 @@ if (productionRunId) {
         productionRunData.workEffortId = productionRunId
         productionRunData.workOrderId = productionRun.getGenericValue().workOrderId
         productionRunData.productId = productionRun.getProductProduced().productId
-        
+        productionRunData.rework=rework
         productionRunData.product = productionRun.getProductProduced()
         if (maxQuantity > 0 && !"WIP".equals(productionRun.getProductProduced().productTypeId)
-                &&(quantityToProduced >  quantityProduced)) {
+                &&(rework)) {
             productionRunData.quantity = maxQuantity
             context.canProduce = "Y"
         }
         productionRunData.quantityToProduce = quantityToProduce
         productionRunData.quantityProduced = quantityProduced
         productionRunData.quantityRejected = quantityRejected
-        productionRunData.rework=rework
+        
         productionRunData.quantityRemaining = quantityToProduce - quantityProduced
         productionRunData.estimatedCompletionDate = productionRun.getEstimatedCompletionDate()
         productionRunData.productionRunName = productionRun.getProductionRunName()
@@ -135,7 +135,7 @@ if (productionRunId) {
             productionRunData.manufacturerId = manufacturer.partyId
         }
         context.productionRunData = productionRunData
-
+        updateForm =parameters.updateForm
         actionForm = parameters.actionForm ?: "beforeActionProductionRun"
         context.actionForm = actionForm
         logInfo("productionrun data" + productionRunData)
@@ -160,7 +160,7 @@ if (productionRunId) {
             logInfo("start button" + context.routingTaskId)
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             routingTask.percentComplete = 75
-            if("EditRoutingTask".equals(actionForm)){
+            if("ChnagerRoutingTask".equals(updateForm)){
                 routingTask.currentStatusId="PRUN_RUN_QC"
             }
             if(routingTask.actualQualityStartDate == null) {
@@ -200,6 +200,7 @@ if (productionRunId) {
         String completeTaskId = null // which task has the [Complete] button next to it
         String endTaskId = null
         String declareTaskId =null
+        String reworkButton = null
         productionRunRoutingTasks.each { task ->
             // only PRUN_RUNNING tasks can have items issued or production run completed
             if ("PRUN_RUNNING".equals(task.currentStatusId) ){
@@ -214,19 +215,21 @@ if (productionRunId) {
             if (("PRUN_RUN_QC".equals(task.currentStatusId))) {
                 completeTaskId = task.workEffortId
             }
-
+            if("PRUN_RUNNING".equals(task.currentStatusId) && !issueTaskId){
+                endTaskId = task.workEffortId
+            }
             // the first CREATED and SCHEDULED task will be the startTaskId.  As the issue and complete tasks are filled out this condition will no longer be true
             if (!startTaskId &&
                   !issueTaskId &&
                   !completeTaskId &&
+                  !endTaskId &&
+                  !declareTaskId &&
                   ("PRUN_CREATED".equals(task.currentStatusId) ||
                    "PRUN_SCHEDULED".equals(task.currentStatusId) ||
                    "PRUN_DOC_PRINTED".equals(task.currentStatusId))) {
                 startTaskId = task.workEffortId
             }
-            if("PRUN_RUNNING".equals(task.currentStatusId) && !issueTaskId){
-                endTaskId = task.workEffortId
-            }
+            
         }
         context.productionRunRoutingTasks = productionRunRoutingTasks
         context.startTaskId = (startTaskId ? startTaskId: "null")
@@ -242,7 +245,7 @@ if (productionRunId) {
             routingTask.store()
             startTaskId=rendoutingTaskId
         }
-      
+      logInfo('workEffort End' + startTaskId)
        if(parameters.end){
         context.endTaskId=null
        }

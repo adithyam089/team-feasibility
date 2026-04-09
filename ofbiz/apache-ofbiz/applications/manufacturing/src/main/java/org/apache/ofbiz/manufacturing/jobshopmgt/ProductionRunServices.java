@@ -1226,9 +1226,12 @@ public class ProductionRunServices {
                 && (statusId == null || "PRUN_RUNNING".equals(statusId))) {
             // change the production run task status to PRUN_RUNNING
             // if necessary change the production run (header) status to PRUN_RUNNING
-            if (!allPrecTaskCompletedOrRunning) {
-                return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
-                        "ManufacturingProductionRunTaskCannotStartPrevTasksNotCompleted", locale));
+            String reworkTester = theTask.getString("reWorkCapture");
+            if (reworkTester == null) {
+                if (!allPrecTaskCompletedOrRunning) {
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RESOURCE,
+                            "ManufacturingProductionRunTaskCannotStartPrevTasksNotCompleted", locale));
+                }
             }
             if ("PRUN_CREATED".equals(productionRun.getGenericValue().getString("currentStatusId"))) {
                 return ServiceUtil.returnError(
@@ -3057,7 +3060,7 @@ public class ProductionRunServices {
         if (totalQuantityRejected != null) {
             totalQuantityProduced = totalQuantityProduced.subtract(totalQuantityRejected);
         }
-        if (issueRequiredComponents && addQuantityProduced.compareTo(ZERO) > 0) {
+        if (totalQuantityProduced.compareTo(ZERO) > 0) {
             BigDecimal quantityToProduce = theTask.getBigDecimal("quantityToProduce");
             if (quantityToProduce == null) {
                 quantityToProduce = BigDecimal.ZERO;
@@ -3085,23 +3088,9 @@ public class ProductionRunServices {
                 } catch (GenericEntityException ex) {
                     return ServiceUtil.returnError(ex.getMessage());
                 }
-                Debug.logInfo("Previous task found: " + workEffortParent, MODULE);
-                if (workEffortParent != null) {
-                    BigDecimal parrentquantityRejected = workEffortParent.getBigDecimal("quantityRejected");
-                    if (parrentquantityRejected == null) {
-                        parrentquantityRejected = BigDecimal.ZERO;
-                    }
-                    BigDecimal totalQuantityReject = parrentquantityRejected.add(addQuantityRejected);
-                    workEffortParent.set("quantityRejected", totalQuantityReject);
-                }
-                try {
-                    workEffortParent.store();
-                } catch (GenericEntityException e) {
-                    return ServiceUtil.returnError(e.getMessage());
-                }
                 Debug.logInfo("Previous task found: " + workEffortPrevoius, MODULE);
                 if (workEffortPrevoius != null) {
-                    workEffortPrevoius.set("quantityToProduce", quantityToProduce);
+                    workEffortPrevoius.set("quantityToProduce", totalQuantityProduced);
                     try {
                         workEffortPrevoius.store();
                     } catch (GenericEntityException e) {
@@ -3111,53 +3100,55 @@ public class ProductionRunServices {
                     Debug.logInfo("No previous task found for ID: " + newTaskId, MODULE);
                 }
                 Debug.logInfo("Current task quantityProduced: " + quantityProduced, MODULE);
-                try {
-                    List<GenericValue> components = theTask.getRelated("WorkEffortGoodStandard", null, null, false);
-                    for (GenericValue component : components) {
-                        BigDecimal totalRequiredMaterialQuantity = component.getBigDecimal("estimatedQuantity")
-                                .multiply(totalQuantityProduced).divide(quantityToProduce, ROUNDING);
-                        // now get the units that have been already issued and subtract them
-                        List<GenericValue> issuances = EntityQuery.use(delegator).from("WorkEffortAndInventoryAssign")
-                                .where("workEffortId", workEffortId,
-                                        "productId", component.get("productId"))
-                                .queryList();
-                        BigDecimal totalIssued = BigDecimal.ZERO;
-                        for (GenericValue issuance : issuances) {
-                            BigDecimal issued = issuance.getBigDecimal("quantity");
-                            if (issued != null) {
-                                totalIssued = totalIssued.add(issued);
+                if (issueRequiredComponents) {
+                    try {
+                        List<GenericValue> components = theTask.getRelated("WorkEffortGoodStandard", null, null, false);
+                        for (GenericValue component : components) {
+                            BigDecimal totalRequiredMaterialQuantity = component.getBigDecimal("estimatedQuantity")
+                                    .multiply(totalQuantityProduced).divide(quantityToProduce, ROUNDING);
+                            // now get the units that have been already issued and subtract them
+                            List<GenericValue> issuances = EntityQuery.use(delegator).from("WorkEffortAndInventoryAssign")
+                                    .where("workEffortId", workEffortId,
+                                            "productId", component.get("productId"))
+                                    .queryList();
+                            BigDecimal totalIssued = BigDecimal.ZERO;
+                            for (GenericValue issuance : issuances) {
+                                BigDecimal issued = issuance.getBigDecimal("quantity");
+                                if (issued != null) {
+                                    totalIssued = totalIssued.add(issued);
+                                }
+                            }
+                            BigDecimal requiredQuantity = totalRequiredMaterialQuantity.subtract(totalIssued);
+                            if (requiredQuantity.compareTo(ZERO) > 0) {
+                                GenericPK key = component.getPrimaryKey();
+                                Map<String, Object> componentsLocation = null;
+                                if (componentsLocationMap != null) {
+                                    componentsLocation = UtilGenerics.cast(componentsLocationMap.get(key));
+                                }
+                                Map<String, Object> serviceContext = UtilMisc.toMap("workEffortId", workEffortId,
+                                        "productId", component.getString("productId"),
+                                        "fromDate", component.getTimestamp("fromDate"));
+                                serviceContext.put("quantity", requiredQuantity);
+                                if (componentsLocation != null) {
+                                    serviceContext.put("locationSeqId", componentsLocation.get("locationSeqId"));
+                                    serviceContext.put("secondaryLocationSeqId",
+                                            componentsLocation.get("secondaryLocationSeqId"));
+                                    serviceContext.put("failIfItemsAreNotAvailable",
+                                            componentsLocation.get("failIfItemsAreNotAvailable"));
+                                }
+                                serviceContext.put("userLogin", userLogin);
+                                Map<String, Object> serviceResult = dispatcher.runSync("issueProductionRunTaskComponent",
+                                        serviceContext);
+                                if (ServiceUtil.isError(serviceResult)) {
+                                    return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
+                                }
                             }
                         }
-                        BigDecimal requiredQuantity = totalRequiredMaterialQuantity.subtract(totalIssued);
-                        if (requiredQuantity.compareTo(ZERO) > 0) {
-                            GenericPK key = component.getPrimaryKey();
-                            Map<String, Object> componentsLocation = null;
-                            if (componentsLocationMap != null) {
-                                componentsLocation = UtilGenerics.cast(componentsLocationMap.get(key));
-                            }
-                            Map<String, Object> serviceContext = UtilMisc.toMap("workEffortId", workEffortId,
-                                    "productId", component.getString("productId"),
-                                    "fromDate", component.getTimestamp("fromDate"));
-                            serviceContext.put("quantity", requiredQuantity);
-                            if (componentsLocation != null) {
-                                serviceContext.put("locationSeqId", componentsLocation.get("locationSeqId"));
-                                serviceContext.put("secondaryLocationSeqId",
-                                        componentsLocation.get("secondaryLocationSeqId"));
-                                serviceContext.put("failIfItemsAreNotAvailable",
-                                        componentsLocation.get("failIfItemsAreNotAvailable"));
-                            }
-                            serviceContext.put("userLogin", userLogin);
-                            Map<String, Object> serviceResult = dispatcher.runSync("issueProductionRunTaskComponent",
-                                    serviceContext);
-                            if (ServiceUtil.isError(serviceResult)) {
-                                return ServiceUtil.returnError(ServiceUtil.getErrorMessage(serviceResult));
-                            }
-                        }
+                    } catch (GenericEntityException | GenericServiceException e) {
+                        String errMsg = "Problem calling the updateProductionRunTaskStatus service";
+                        Debug.logError(e, errMsg, MODULE);
+                        return ServiceUtil.returnError(errMsg);
                     }
-                } catch (GenericEntityException | GenericServiceException e) {
-                    String errMsg = "Problem calling the updateProductionRunTaskStatus service";
-                    Debug.logError(e, errMsg, MODULE);
-                    return ServiceUtil.returnError(errMsg);
                 }
             }
         }
