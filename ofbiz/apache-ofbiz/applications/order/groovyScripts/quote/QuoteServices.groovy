@@ -380,7 +380,7 @@ def createQuoteItem() {
     GenericValue quoteItem = delegator.makeValidValue('QuoteItem', parameters)
     quoteItemTester = from('QuoteItem').where(['productId':parameters.productId,"quoteId":parameters.quoteId]).queryFirst()
      if (quoteItemTester) {
-        return error("Already Item Present")
+        return
     }
     if (!quoteItem.quoteItemSeqId) {
         delegator.setNextSubSeqId(quoteItem, 'quoteItemSeqId', 5, 1)
@@ -1028,3 +1028,169 @@ def sendReminderNotification() {
     return ServiceUtil.returnSuccess("Email sent successfully")
 }
 
+def amendQuote() {
+
+    String inputQuoteId = parameters.quoteId
+
+    // ===============================
+    // GET ROOT QUOTE ID
+    // ===============================
+    String rootQuoteId
+    if (inputQuoteId && inputQuoteId.contains("_")) {
+        rootQuoteId = inputQuoteId.substring(0, inputQuoteId.indexOf("_"))
+    } else {
+        rootQuoteId = inputQuoteId
+    }
+
+    // ===============================
+    // VALIDATION
+    // ===============================
+    if (!rootQuoteId) {
+        return error("Invalid Quote ID")
+    }
+
+    // ===============================
+    // GET ROOT QUOTE
+    // ===============================
+    GenericValue rootQuote = from("Quote")
+            .where("quoteId", rootQuoteId)
+            .queryOne()
+
+    if (!rootQuote) {
+        return error("Original Quote not found")
+    }
+
+    // ===============================
+    // FIND NEXT VERSION NUMBER
+    // ===============================
+    List amends = from("QuoteAmendment")
+            .where("quoteId", rootQuoteId)
+            .queryList()
+
+    int maxVersion = 0
+
+    amends.each { a ->
+        if (a.amendedQuoteId && a.amendedQuoteId.contains("_")) {
+            String versionPart = a.amendedQuoteId.substring(a.amendedQuoteId.lastIndexOf("_") + 1)
+            try {
+                int v = Integer.parseInt(versionPart)
+                if (v > maxVersion) {
+                    maxVersion = v
+                }
+            } catch (Exception e) {
+                // ignore invalid values
+            }
+        }
+    }
+
+    int nextVersion = maxVersion + 1
+    String newQuoteId = rootQuoteId + "_" + nextVersion
+
+    logInfo("Creating amendment version: " + newQuoteId)
+
+    // ===============================
+    // GET CURRENT QUOTE (TO COPY DATA)
+    // ===============================
+    GenericValue currentQuote = from("Quote")
+            .where("quoteId", inputQuoteId)
+            .queryOne()
+
+    if (!currentQuote) {
+        return error("Current Quote not found")
+    }
+
+    // ===============================
+    // CLONE QUOTE HEADER
+    // ===============================
+    GenericValue newQuote = delegator.makeValue("Quote")
+    newQuote.putAll(currentQuote)
+
+    newQuote.quoteId = newQuoteId
+    newQuote.statusId = "QUO_CREATED"
+    newQuote.issueDate = UtilDateTime.nowTimestamp()
+
+    try {
+        newQuote.create()
+    } catch (Exception e) {
+        logError("QUOTE CREATE FAILED: " + e.getMessage())
+        return error("Failed to create amended quote")
+    }
+
+    // ===============================
+    // COPY QUOTE ITEMS
+    // ===============================
+    List items = from("QuoteItem")
+            .where("quoteId", inputQuoteId)
+            .queryList()
+
+    items.each { item ->
+        GenericValue newItem = delegator.makeValue("QuoteItem")
+        newItem.putAll(item)
+
+        newItem.quoteId = newQuoteId
+        newItem.quoteItemSeqId = delegator.getNextSeqId("QuoteItem")
+
+        newItem.create()
+    }
+
+    // ===============================
+    // COPY QUOTE ADJUSTMENTS
+    // ===============================
+    List adjustments = from("QuoteAdjustment")
+            .where("quoteId", inputQuoteId)
+            .queryList()
+
+    adjustments.each { adj ->
+        GenericValue newAdj = delegator.makeValue("QuoteAdjustment")
+        newAdj.putAll(adj)
+
+        newAdj.quoteId = newQuoteId
+        newAdj.quoteAdjustmentId = delegator.getNextSeqId("QuoteAdjustment")
+
+        newAdj.create()
+    }
+
+    // ===============================
+    // COPY QUOTE ROLES
+    // ===============================
+    List roles = from("QuoteRole")
+            .where("quoteId", inputQuoteId)
+            .queryList()
+
+    roles.each { role ->
+        GenericValue newRole = delegator.makeValue("QuoteRole")
+        newRole.putAll(role)
+
+        newRole.quoteId = newQuoteId
+        newRole.create()
+    }
+
+    // ===============================
+    // UPDATE CURRENT QUOTE STATUS
+    // ===============================
+    try {
+        currentQuote.statusId = "QUO_AMENDED"
+        currentQuote.store()
+    } catch (Exception e) {
+        logError("FAILED TO UPDATE CURRENT STATUS: " + e.getMessage())
+    }
+
+    // ===============================
+    // STORE AMENDMENT HISTORY
+    // ===============================
+    GenericValue amend = delegator.makeValue("QuoteAmendment", [
+            amendmentId    : delegator.getNextSeqId("QuoteAmendment"),
+            quoteId        : rootQuoteId,   // ALWAYS ROOT
+            amendedQuoteId : newQuoteId,
+            remarks        : parameters.remarks,
+            author         : userLogin.userLoginId,
+            createdDate    : UtilDateTime.nowTimestamp()
+    ])
+
+    amend.create()
+
+    return success([
+            newQuoteId: newQuoteId,
+            successMessage: "Quote amended successfully"
+    ])
+}

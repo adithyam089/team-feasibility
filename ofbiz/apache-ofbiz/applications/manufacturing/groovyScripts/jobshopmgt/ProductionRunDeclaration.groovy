@@ -157,6 +157,7 @@ if (productionRunId) {
 
         if (routingTaskId && ("UpdateRoutingTask".equals(actionForm) || "EditRoutingTask".equals(actionForm))) {
             context.routingTaskId=parameters.routingTaskId
+            logInfo("start button" + context.routingTaskId)
             routingTask = from("WorkEffort").where("workEffortId", routingTaskId).queryOne()
             routingTask.percentComplete = 75
             if("EditRoutingTask".equals(actionForm)){

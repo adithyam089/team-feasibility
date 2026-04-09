@@ -3874,4 +3874,21 @@ under the License.
     <field name="reason" type="description"></field>
     <prim-key field="preFeasibilityFooterId" />
   </entity>
+  <entity entity-name="QuoteAmendment"
+        package-name="org.apache.ofbiz.order.quote"
+        title="Quote Amendment">
+
+    <field name="amendmentId" type="id"></field>
+    <field name="quoteId" type="id"></field> <!-- parent -->
+    <field name="amendedQuoteId" type="id"></field> <!-- new version -->
+    <field name="remarks" type="description"></field>
+    <field name="author" type="id"></field>
+    <field name="createdDate" type="date-time"></field>
+
+    <prim-key field="amendmentId"/>
+
+    <relation type="one" rel-entity-name="Quote">
+        <key-map field-name="quoteId"/>
+    </relation>
+</entity>
 </entitymodel>

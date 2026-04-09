@@ -2482,6 +2482,13 @@ under the License.
         <response name="success" type="view" value="supplierQuote"/>
         <response name="error" type="view" value="EditQuote"/>
     </request-map>
+    <!-- Amend Quote -->
+     <request-map uri="amendQuote">
+        <security https="true" auth="true"/>
+        <event type="service" invoke="amendQuote"/>
+        <response name="success" type="view" value="ViewQuote"/>
+        <response name="error" type="view" value="ViewQuote"/>
+    </request-map>
     <!-- end of request mappings -->
 
     <!-- View Mappings -->

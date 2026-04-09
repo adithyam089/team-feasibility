@@ -790,6 +790,7 @@
         package-name="org.apache.ofbiz.AuditReport"
         title="Internal Audit Department">
         <field name="docId" type="id-long" />
+        <field name="recordId" type="id-long" />
         <field name="statusId" type="id-vlong" />
         <field name="parentDocId" type="id" />
         <field name="doctype" type="id" />
@@ -847,6 +848,7 @@
         title="Internal Audit Department">
         <field name="noteId" type="id" />
         <field name="docId" type="id-long" />
+        <field name="ncStatus" type="id-long" />
         <field name="clause" type="short-varchar" />
         <field name="observation" type="very-long" />
         <field name="category" type="very-long"></field>
@@ -860,6 +862,7 @@
         title="Internal Audit Department">
         <field name="noteId" type="id" />
         <field name="docId" type="id-long" />
+        <field name="ncStatus" type="id-long" />
         <field name="clause" type="short-varchar" />
         <field name="observation" type="very-long" />
         <field name="category" type="very-long"></field>
