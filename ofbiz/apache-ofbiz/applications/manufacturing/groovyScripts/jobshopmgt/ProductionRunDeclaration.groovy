@@ -111,8 +111,7 @@ if (productionRunId) {
         productionRunData.productId = productionRun.getProductProduced().productId
         productionRunData.rework=rework
         productionRunData.product = productionRun.getProductProduced()
-        if (maxQuantity > 0 && !"WIP".equals(productionRun.getProductProduced().productTypeId)
-                &&(rework)) {
+        if (maxQuantity > 0 && !"WIP".equals(productionRun.getProductProduced().productTypeId)) {
             productionRunData.quantity = maxQuantity
             context.canProduce = "Y"
         }
