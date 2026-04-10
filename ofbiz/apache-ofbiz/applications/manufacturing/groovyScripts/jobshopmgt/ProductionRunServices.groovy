@@ -82,6 +82,7 @@ def createProductionRunAssoc() {
  */
 def issueProductionRunTask() {
     GenericValue workEffort = from("WorkEffort").where(parameters).queryOne()
+    if(workEffort.reWorkCapture == null) {
     parameters.failIfItemsAreNotAvailable = parameters.failIfItemsAreNotAvailable ?: "Y"
     parameters.failIfItemsAreNotOnHand = parameters.failIfItemsAreNotOnHand ?: "Y"
     if (workEffort && "PRUN_CANCELLED" != workEffort.currentStatusId) {
@@ -119,6 +120,7 @@ def issueProductionRunTask() {
                     }
                     logInfo("Issued inventory for workEffortId ${workEffort.workEffortId}")
                 }
+    }
     }
     return success()
 }
