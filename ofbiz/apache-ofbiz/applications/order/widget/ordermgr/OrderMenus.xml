@@ -528,11 +528,11 @@ under the License.
                 <parameter param-name="quoteId" from-field="quote.quoteId"/>
             </link>
         </menu-item>
-         <menu-item name="amend" title="Amend">
+         <!-- <menu-item name="amend" title="Amend">
             <link target="javascript:void(0);"  id="test"  style="buttonchange new">
                 <parameter param-name="onclick" value="openAmendPopup();"/>
             </link>
-        </menu-item>
+        </menu-item> -->
         <menu-item name="approveOrder" title="Approve Quote">
 
             <condition disabled-style="disabled">
