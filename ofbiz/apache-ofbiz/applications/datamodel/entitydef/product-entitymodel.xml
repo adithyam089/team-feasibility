@@ -4854,6 +4854,7 @@ under the License.
       <field name="supplierRatingTypeId" type="id"></field>
       <field name="standardLeadTimeDays" type="fixed-point"></field>
       <field name="minimumOrderQuantity" type="fixed-point"></field>
+      <field name="lastOrderQuantity" type="fixed-point"></field>
       <field name="orderQtyIncrements" type="fixed-point"></field>
       <field name="unitsIncluded" type="fixed-point"></field>
       <field name="quantityUomId" type="id"></field>

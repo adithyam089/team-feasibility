@@ -828,7 +828,7 @@ def QuoteFinalService(){
                 currencyUomId        : "INR", // default if null
                 lastPrice            : finalAmount ?: 0,
                 discount             : discountPct ,
-                minimumOrderQuantity : quoteCompareList.quantity ?: 1,
+                lastOrderQuantity : quoteCompareList.quantity ?: 1,
                  userLogin: userLogin,
                  availableFromDate:UtilDateTime.nowTimestamp(),
                  supplierProductId:quoteCompareList.productId,
