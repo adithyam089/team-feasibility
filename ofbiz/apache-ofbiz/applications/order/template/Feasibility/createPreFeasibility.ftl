@@ -877,6 +877,12 @@ document.querySelectorAll(".scroll-wrapper tbody tr").forEach(row => {
 
 document.getElementById("SaveBtn").addEventListener("click", function () {
   let result = {};
+    totalRpn = document.getElementById("totalRpn");
+    console.log(totalRpn.innerText)
+    if(totalRpn.innerText == 0){
+      alert("Total RPN value is 0. Enter Occurrence and Consequence for each row!")
+      return;
+    }
     checker=document.getElementById("docId").value
     if(!checker){
       alert("enter the Doc Number")
@@ -899,7 +905,7 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
     result.points = [];
 
     Array.from(document.querySelectorAll(".scroll-wrapper tbody tr"))
-    .slice(0, -1)   // ✅ skip last row
+    .slice(0, -1) 
     .forEach((row, index) => {
 
         let rowData = {
