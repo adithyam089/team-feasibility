@@ -695,6 +695,9 @@ public class TaxAuthorityServices {
                 }
                 taxRate = taxRate.multiply(weight);
                 BigDecimal taxable = ZERO_BASE;
+                if (taxAmountUpdate.compareTo(ZERO_BASE) == 0) {
+                    taxAmountUpdate = itemAmount;
+                }
                 if (product != null && (product.get("taxable") == null || (product.get("taxable") != null && product
                         .getBoolean("taxable")))) {
                     taxable = taxable.add(taxAmountUpdate);
