@@ -821,27 +821,27 @@ def QuoteFinalService(){
     // discount store in this variable only foe the quote compare
     quoteItem.leadTimeDays = discountPct
     quoteItem.store()
-    logInfo("It is working" + quoteItem)
-    def serviceContext = [
-                productId            : quoteCompareList.productId,
-                partyId              : quoteCompareList.supplierId,
-                currencyUomId        : "INR", // default if null
-                lastPrice            : finalAmount ?: 0,
-                discount             : discountPct ,
-                lastOrderQuantity : quoteCompareList.quantity ?: 1,
-                 userLogin: userLogin,
-                 availableFromDate:UtilDateTime.nowTimestamp(),
-                 supplierProductId:quoteCompareList.productId,
-            ]
-    logInfo("It is working" + serviceContext)
+    // logInfo("It is working" + quoteItem)
+    // def serviceContext = [
+    //             productId            : quoteCompareList.productId,
+    //             partyId              : quoteCompareList.supplierId,
+    //             currencyUomId        : "INR", // default if null
+    //             lastPrice            : finalAmount ?: 0,
+    //             discount             : discountPct ,
+    //             lastOrderQuantity : quoteCompareList.quantity ?: 1,
+    //              userLogin: userLogin,
+    //              availableFromDate:UtilDateTime.nowTimestamp(),
+    //              supplierProductId:quoteCompareList.productId,
+    //         ]
+    // logInfo("It is working" + serviceContext)
             // Call the createSupplierProduct service
-            Map serviceResult = dispatcher.runSync("createSupplierProduct", serviceContext)
+    //         Map serviceResult = dispatcher.runSync("createSupplierProduct", serviceContext)
 
-            if (ServiceUtil.isError(serviceResult)) {
-                logError("Failed to create SupplierProduct for compItemId  ${serviceResult}")
-            } else {
-                logInfo("SupplierProduct created successfully for compItemId ")
-            }
+    //         if (ServiceUtil.isError(serviceResult)) {
+    //             logError("Failed to create SupplierProduct for compItemId  ${serviceResult}")
+    //         } else {
+    //             logInfo("SupplierProduct created successfully for compItemId ")
+    //         }
     }
     context.quoteId=listOfItemIds[-1]
 }
