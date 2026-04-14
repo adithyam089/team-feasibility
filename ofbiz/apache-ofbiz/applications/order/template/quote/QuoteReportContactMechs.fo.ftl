@@ -19,7 +19,7 @@ under the License.
 <#escape x as x?xml>
 <fo:block >
         <fo:block  font-weight="bold"  font-size="17pt"  text-align="center">QUOTATION </fo:block>
-        <fo:block  font-weight="bold"  font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center">${reportType!""}</fo:block>
+        <fo:block  font-weight="bold"  font-size="12pt" space-before="0.1in" space-after="0.2in" text-align="center"><#if reportType == "QUOTATION"><#else>${reportType!""}</#if></fo:block>
         <fo:table table-layout="fixed" width="80%"   >
             <fo:table-column column-width="3.75in"/>
             <fo:table-column column-width="3.83in"/>
