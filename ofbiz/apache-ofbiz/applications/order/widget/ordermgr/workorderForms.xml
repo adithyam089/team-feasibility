@@ -229,6 +229,7 @@ under the License.
         <field name="termTypeId" title="Term Type">
             <display-entity entity-name="TermType" key-field-name="termTypeId"/>
         </field>
+        
         <!-- <field name="uomId" title="${uiLabelMap.OrderOrderQuoteUomId}">
             <display-entity entity-name="Uom" key-field-name="uomId"/>
         </field> -->
@@ -241,6 +242,7 @@ under the License.
             <hyperlink description="${uiLabelMap.CommonEdit}" target="EditWorkOrderTerm" also-hidden="false">
                 <parameter param-name="termTypeId"/>
                 <parameter param-name="workOrderId"/>
+                <parameter param-name="description"/>
                 <parameter param-name="target" value="updateWorkOrderTerm"/>
                 <parameter param-name="tabButtonItems" value="WorkOrderTerms"/>
             </hyperlink>
@@ -279,6 +281,9 @@ under the License.
         </field>
         <field name="termTypeId" use-when="termTypeId!=null">
             <display-entity entity-name="TermType" description="${description} [${termTypeId}]" key-field-name="termTypeId"/>
+        </field>
+        <field name="description" >
+            <textarea rows="4" cols="80"/>
         </field>
         <field name="termValue"><hidden/></field>
         <field name="termDays"><hidden/></field>

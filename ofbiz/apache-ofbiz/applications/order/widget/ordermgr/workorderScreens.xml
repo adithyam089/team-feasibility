@@ -314,12 +314,19 @@ under the License.
             <widgets>
                 <decorator-screen name="CommonWorkOrderDecorator">
                     <decorator-section name="body">
-                         <container style="button-bar button-style-1">
-                            <link target="ListWorkOrderTerms" text="Add Default Terms">
-                                <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
-                                <parameter param-name="sender" value="it is work"/>
-                            </link>
-                        </container>
+                         <section>
+                        <condition>
+                            <if-empty field="workorderTerms"/>
+                        </condition>
+                        <widgets>
+                            <container style="button-bar button-style-1">
+                                <link target="ListWorkOrderTerms" text="Add Default Terms">
+                                    <parameter param-name="workOrderId" from-field="parameters.workOrderId"/>
+                                    <parameter param-name="sender" value="it is work"/>
+                                </link>
+                            </container>
+                        </widgets>
+                         </section>
                         <include-menu name="WorkOrderTermSubTabBar" location="component://order/widget/ordermgr/OrderMenus.xml"/>
                         <screenlet title="Edit Work Order Term List">
                             <include-form name="ListWorkOrderTerms" location="component://order/widget/ordermgr/workorderForms.xml"/>
