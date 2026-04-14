@@ -375,8 +375,15 @@ under the License.
             <drop-down allow-empty="false">
                 <entity-options entity-name="Facility" description="${description} [${facilityId}]"/>
             </drop-down>
+        </field> 
+        <field name="statusId">
+            <drop-down allow-empty="false" no-current-selected-key="REQ_CREATED">
+                <entity-options entity-name="StatusItem">
+                    <entity-constraint name="statusTypeId" value="REQUIREMENT_STATUS"/>
+                    <entity-order-by field-name="sequenceId"/>
+                </entity-options>
+            </drop-down>
         </field>
-        <field name="statusId"><hidden/></field>
         <field name="fixedAssetId"><hidden/></field>
         <field name="deliverableId"><hidden/></field>
         <field name="quantity"><hidden/></field>
