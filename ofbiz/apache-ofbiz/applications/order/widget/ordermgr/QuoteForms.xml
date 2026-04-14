@@ -122,6 +122,7 @@ under the License.
         <field name="quoteTypeId" title="${uiLabelMap.OrderOrderQuoteTypeId}" required-field="true">
             <drop-down allow-empty="true">
                 <entity-options entity-name="QuoteType" key-field-name="quoteTypeId">
+                    <entity-constraint name="hasTable" operator="equals" value="Y"/>
                     <entity-order-by field-name="description"/>
                 </entity-options>
             </drop-down>
