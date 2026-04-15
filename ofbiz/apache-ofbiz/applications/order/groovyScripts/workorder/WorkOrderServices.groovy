@@ -168,7 +168,37 @@ def updateWorkOrder() {
     }
     workOrderId = parameters.workOrderId
     GenericValue workOrder = from('WorkOrderHeader').where('workOrderId', workOrderId).queryOne()
-   
+   if(parameters.statusId == "WO_SUBMITTED"){
+        String workOrderLabel = workOrder.workOrderId ? "${workOrder.workOrderName} [${workOrderId}]" : "Work Order [${workOrderId}]"
+        String actionUrl = "/ordermgr/control/ViewWorkOrder?workOrderId=${workOrderId}"
+        Map notificationContext = [
+                sourceType      : "OrderWorkOrder",
+                sourceId        : workOrderId,
+                notificationType: "workorder",
+                eventType       : "WORKORDER_SUBMITTED",
+                title           : "Work Order is Submitted for Approval",
+                message         : "Approval required: ${workOrderLabel}",
+                actionUrl       : actionUrl,
+                actorUserLoginId: userLogin?.userLoginId
+        ]
+        def notificationResult = dispatcher.runSync("createAppNotification", [
+                *: notificationContext,
+                userLogin: userLogin
+        ])
+        if ("error".equals(notificationResult.responseMessage)) {
+            request.setAttribute("_ERROR_MESSAGE_", notificationResult.errorMessage ?: "Unable to send work order notification.")
+            context.responseMessage = "error"
+            return "error"
+        }
+        logInfo("Sending centralized work order notification for workOrderId=${workOrderId}")
+    }
+    if(parameters.statusId == "WO_APPROVED") {
+        notification=from('AppNotification').where(["sourceType":"OrderWorkOrder","sourceId":workOrderId]).queryFirst()
+        if(notification){
+            notification.statusId="Approved"
+            notification.store()
+        }
+    }
     workOrder.setNonPKFields(parameters)
     workOrder.approver=userLogin.userLoginId
     logInfo("Approver"+workOrder)

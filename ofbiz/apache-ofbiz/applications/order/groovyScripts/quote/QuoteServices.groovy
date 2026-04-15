@@ -236,7 +236,68 @@ def updateQuote() {
     if (!parameters.statusId) {
         parameters.statusId = quote.statusId
     }
-
+    if(parameters.statusId == "QUO_SUBMITTED" && quote.quoteTypeId == "QUOTE_COMPARSION"){
+        String workOrderLabel = quote.quoteName ? "${quote.quoteName} [${quoteId}]" : "Quotation [${quoteId}]"
+        String actionUrl = "/ordermgr/control/ViewQuote?quoteId=${quoteId}"
+        Map notificationContext = [
+                sourceType      : "OrderPurchaseQuote",
+                sourceId        : quoteId,
+                notificationType: "quote",
+                eventType       : "QUOTE_SUBMITTED",
+                title           : "Quote is Submitted for Approval",
+                message         : "Approval required: ${workOrderLabel}",
+                actionUrl       : actionUrl,
+                actorUserLoginId: userLogin?.userLoginId
+        ]
+        def notificationResult = dispatcher.runSync("createAppNotification", [
+                *: notificationContext,
+                userLogin: userLogin
+        ])
+        if ("error".equals(notificationResult.responseMessage)) {
+            request.setAttribute("_ERROR_MESSAGE_", notificationResult.errorMessage ?: "Unable to send work order notification.")
+            context.responseMessage = "error"
+            return "error"
+        }
+        logInfo("Sending centralized work order notification for workOrderId=${quoteId}")
+    }
+    if(parameters.statusId == "QUO_APPROVED" && quote.quoteTypeId == "QUOTE_COMPARSION") {
+        notification=from('AppNotification').where(["sourceType":"OrderPurchaseQuote","sourceId":quoteId]).queryFirst()
+        if(notification){
+            notification.statusId="Approved"
+            notification.store()
+        }
+    }
+    if(parameters.statusId == "QUO_SUBMITTED" && quote.quoteTypeId != "QUOTE_COMPARSION"){
+        String workOrderLabel = quote.quoteName ? "${quote.quoteName} [${quoteId}]" : "Quotation [${quoteId}]"
+        String actionUrl = "/ordermgr/control/ViewQuote?quoteId=${quoteId}"
+        Map notificationContext = [
+                sourceType      : "OrderSaleQuote",
+                sourceId        : quoteId,
+                notificationType: "quote",
+                eventType       : "QUOTE_SUBMITTED",
+                title           : "Quote is Submitted for Approval",
+                message         : "Approval required: ${workOrderLabel}",
+                actionUrl       : actionUrl,
+                actorUserLoginId: userLogin?.userLoginId
+        ]
+        def notificationResult = dispatcher.runSync("createAppNotification", [
+                *: notificationContext,
+                userLogin: userLogin
+        ])
+        if ("error".equals(notificationResult.responseMessage)) {
+            request.setAttribute("_ERROR_MESSAGE_", notificationResult.errorMessage ?: "Unable to send work order notification.")
+            context.responseMessage = "error"
+            return "error"
+        }
+        logInfo("Sending centralized work order notification for workOrderId=${quoteId}")
+    }
+    if(parameters.statusId == "QUO_APPROVED" && quote.quoteTypeId != "QUOTE_COMPARSION") {
+        notification=from('AppNotification').where(["sourceType":"OrderSaleQuote","sourceId":quoteId]).queryFirst()
+        if(notification){
+            notification.statusId="Approved"
+            notification.store()
+        }
+    }
     if (parameters.statusId != quote.statusId) {
         // Check if the status change is a valid change.
         GenericValue validChange = from("StatusValidChange").where('statusId', quote.statusId, 'statusIdTo', parameters.statusId).queryOne()

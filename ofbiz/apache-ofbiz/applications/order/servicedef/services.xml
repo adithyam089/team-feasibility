@@ -2098,4 +2098,38 @@ under the License.
 
     <attribute name="PreFeasibility" type="List" mode="IN" optional="false"/>
 </service>
+
+<service name="createAppNotification" engine="java"
+            location="org.apache.ofbiz.order.AppNotificationServices"
+            invoke="createAppNotification" auth="true">
+        <description>Create a centralized application notification and optionally push it live.</description>
+        <attribute name="sourceType" type="String" mode="IN" optional="false"/>
+        <attribute name="sourceId" type="String" mode="IN" optional="false"/>
+        <attribute name="notificationType" type="String" mode="IN" optional="true"/>
+        <attribute name="eventType" type="String" mode="IN" optional="true"/>
+        <attribute name="title" type="String" mode="IN" optional="false"/>
+        <attribute name="message" type="String" mode="IN" optional="false"/>
+        <attribute name="actionUrl" type="String" mode="IN" optional="true"/>
+        <attribute name="actorUserLoginId" type="String" mode="IN" optional="true"/>
+        <attribute name="recipientUserLoginId" type="String" mode="IN" optional="true"/>
+        <attribute name="recipientPartyId" type="String" mode="IN" optional="true"/>
+        <attribute name="recipientUserLoginIds" type="java.util.List" mode="IN" optional="true"/>
+    </service>
+    <service name="createAppNotificationRoute" engine="entity-auto"
+            default-entity-name="AppNotificationRoute" invoke="create" auth="true">
+        <description>Create a centralized notification route row.</description>
+        <auto-attributes mode="IN" include="pk" optional="false"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+    <service name="updateAppNotificationRoute" engine="entity-auto"
+            default-entity-name="AppNotificationRoute" invoke="update" auth="true">
+        <description>Update a centralized notification route row.</description>
+        <auto-attributes mode="IN" include="pk" optional="false"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+    <service name="deleteAppNotificationRoute" engine="entity-auto"
+            default-entity-name="AppNotificationRoute" invoke="delete" auth="true">
+        <description>Delete a centralized notification route row.</description>
+        <auto-attributes mode="IN" include="pk" optional="false"/>
+    </service>
 </services>

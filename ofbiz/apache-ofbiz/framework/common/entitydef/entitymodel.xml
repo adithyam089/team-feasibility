@@ -927,4 +927,54 @@ under the License.
         <field name="notifyPushed" type="numeric"></field>
         <prim-key field="notificationId"/>
     </entity>
+    <entity entity-name="AppNotification"
+        package-name="org.apache.ofbiz.common.notification"
+        title="Application Notification">
+        <field name="notificationId" type="id"/>
+        <field name="sourceType" type="id-vlong"/>
+        <field name="sourceId" type="id-long"/>
+        <field name="notificationType" type="id-vlong"/>
+        <field name="eventType" type="id-vlong"/>
+        <field name="title" type="name"/>
+        <field name="message" type="long-varchar"/>
+        <field name="actionUrl" type="long-varchar"/>
+        <field name="recipientUserLoginId" type="id-vlong"/>
+        <field name="recipientPartyId" type="id"/>
+        <field name="statusId" type="id"/>
+        <field name="createdDate" type="date-time"/>
+        <field name="lastUpdatedDate" type="date-time"/>
+        <field name="createdByUserLogin" type="id-vlong"/>
+        <prim-key field="notificationId"/>
+        <relation type="one-nofk" rel-entity-name="UserLogin">
+            <key-map field-name="recipientUserLoginId" rel-field-name="userLoginId"/>
+        </relation>
+        <relation type="one-nofk" rel-entity-name="Party">
+            <key-map field-name="recipientPartyId" rel-field-name="partyId"/>
+        </relation>
+    </entity>
+
+    <entity entity-name="AppNotificationRoute"
+        package-name="org.apache.ofbiz.common.notification"
+        title="Application Notification Route">
+        <field name="routeId" type="id"/>
+        <field name="sourceType" type="id-vlong"/>
+        <field name="eventType" type="id-vlong"/>
+        <field name="roleTypeId" type="id"/>
+        <field name="partyId" type="id"/>
+        <field name="emailAddress" type="long-varchar"/>
+        <field name="userLoginId" type="id-vlong"/>
+        <field name="isActive" type="indicator"/>
+        <field name="isDefault" type="indicator"/>
+        <field name="description" type="long-varchar"/>
+        <prim-key field="routeId"/>
+        <relation type="one-nofk" rel-entity-name="RoleType">
+            <key-map field-name="roleTypeId" rel-field-name="roleTypeId"/>
+        </relation>
+        <relation type="one-nofk" rel-entity-name="Party">
+            <key-map field-name="partyId" rel-field-name="partyId"/>
+        </relation>
+        <relation type="one-nofk" rel-entity-name="UserLogin">
+            <key-map field-name="userLoginId" rel-field-name="userLoginId"/>
+        </relation>
+    </entity>
 </entitymodel>
