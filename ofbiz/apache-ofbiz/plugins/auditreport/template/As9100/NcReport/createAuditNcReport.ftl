@@ -328,8 +328,10 @@ button, .btn-submit {
             <div class="form-group">
                 <label for="criticality">Criticality of NC</label>
                 <select id="criticality" name="criticality">
-                    <option value="Major">Major</option>
-                    <option value="Minor">Minor</option>
+                    <option value="Non Confirmity">Non Confirmity</option>
+                    <option value="Confirmity">Confirmity</option>
+                    <option value="NC Major">NC Major</option>
+                    <option value="NC minor">NC minor</option>
                 </select>
             </div>
         </div>
@@ -351,7 +353,8 @@ button, .btn-submit {
             <div class="form-group">
                 <label style="width:auto; min-width:var(--label-w);">&nbsp;</label>
                 <#if auditData?has_content>
-                <textarea name="audit_finding"
+                <textarea name="audit_finding" 
+                        disabled
                         id="audit_finding"
                         rows="10"
                         style="width:100%;">
