@@ -120,9 +120,8 @@ if (parameters.docId && parameters.schedule) {
                 partyId:parameters.senderApprover,
             ]
             delegator.create("DocumentApprovel",newApproval)
-            if(!parameters.role){
-
-            }else{
+            logInfo("It is working here" + parameters.role)
+            if(parameters.role){
                 Map<String,Object> newDocRole =[
                 genId : delegator.getNextSeqId("DocumentRoles"),
                 docId:parameters.docId,
@@ -193,6 +192,7 @@ logInfo("It  working here" + approval)
         EntityCondition.makeCondition("docType", EntityOperator.EQUALS, "schedule")
     ], EntityOperator.AND)
     context.role=from('DocumentRoles').where(roleCond).queryList()
+    logInfo("it is working" + context.role)
 context.approval=approval
 def viewCond = EntityCondition.makeCondition([
     EntityCondition.makeCondition("docId", EntityOperator.EQUALS, parameters.docId),

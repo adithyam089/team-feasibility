@@ -161,7 +161,14 @@
              <fo:table-row >
                 <fo:table-cell  padding="4pt"><fo:block text-align="left" >${auditSchedule.preparedBy!""}</fo:block></fo:table-cell>
                 <fo:table-cell  padding="4pt"><fo:block text-align="center" visibility="hidden">${auditSchedule.reviewBy!""}</fo:block></fo:table-cell>
-                 <fo:table-cell  padding="4pt"><fo:block text-align="center">${auditSchedule.approveBy!""}</fo:block></fo:table-cell>
+                 <fo:table-cell  padding="4pt"><fo:block text-align="center"> <#if role?has_content>
+            <#list role as data>
+            <#if data.roleType == "Approved by">
+            ${data.userLogin!""}
+            </#if >
+            </#list>
+            </#if>       
+        </fo:block></fo:table-cell>
             </fo:table-row>
             <fo:table-row>
                 <fo:table-cell border-bottom="0.5pt solid black" padding="4pt"><fo:block text-align="left" >Prepared By</fo:block></fo:table-cell>

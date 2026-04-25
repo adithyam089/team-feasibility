@@ -331,6 +331,7 @@ td .cell-editable:focus {
             </div>
             </div>
         </section>
+        <#assign approvalRoleList = EntityQuery.use(delegator).from("DocumentApprovalFlowList").cache().queryList()!/>
     <section class="card">
         <h2 class="card-title">Document Details</h2>
         <div class="grid">
@@ -353,7 +354,7 @@ td .cell-editable:focus {
                     <input type="hidden" name="viewer" value="done" />
                     <div class="grid">
                         <div class="form-group">
-                        <label for="preparer">Send the Document To View</label>
+                        <label for="preparer">Send the Document</label>
                         <select name="senderApprover">
                             <option value=""></option>
                             <#list userLoginList as login>
@@ -378,7 +379,7 @@ td .cell-editable:focus {
 
     <div class="grid">
          
-        <div>
+        <div class="form-group">
                         <label>Send Document To</label>
                         <select name="senderApprover" id="sender">
                             <option value=""></option>
@@ -389,13 +390,23 @@ td .cell-editable:focus {
                             </#list>
                         </select>
                     </div>
-                    <div>
+                    <div class="form-group">
                         <label>Remarks</label>
                         <input type="text" name="remarks" required />
                     </div>
-                    <div>
+                    <div class="form-group">
                         <label>Approver/Reviewer/Acknowledged</label>
-                        <input type="text" name="role" required placeholder="Enter the Role"/>
+                        <#if approvalRoleList?has_content> 
+                
+                            <select name="role" >
+                                <option value="">Select the Option</option>
+                                <#list approvalRoleList as login>
+                                <option value="${login.typerName}">
+                                    ${login.typerName}
+                                </option>
+                                </#list>
+                            </select>
+                        </#if>
                         <input type="text" name="roleName" placeholder="Enter the Name" required/>
                     </div>
     </div>

@@ -1148,4 +1148,10 @@
         <field name="fileData" type="byte-array" />
         <prim-key field="genId" />
     </entity>
+    <entity entity-name="DocumentApprovalFlowList" package-name="org.apache.ofbiz.AuditReport"
+        title="Audit Management">
+        <field name="genId" type="id" />
+        <field name="typerName" type="long-varchar" />
+        <prim-key field="genId" />
+    </entity>
 </entitymodel>

@@ -1,3 +1,4 @@
+<#assign approvalRoleList = EntityQuery.use(delegator).from("DocumentApprovalFlowList").cache().queryList()!/>
 <style>
     /* Root Variables */
     :root {
@@ -583,7 +584,17 @@
         </div>
         <div>
           <label>Approve/Closed</label>
-          <input type="text" name="role" required placeholder="Enter the Role"/>
+          <#if approvalRoleList?has_content> 
+                
+                 <select name="role" style="width:17rem !important;height:4rem">
+                    <option value="">Select the Option</option>
+                    <#list approvalRoleList as login>
+                    <option value="${login.typerName}">
+                        ${login.typerName}
+                    </option>
+                    </#list>
+                </select>
+            </#if>
           <input type="text" name="roleName" placeholder="Enter the Name" required/>
         </div>
         <div>
@@ -622,9 +633,22 @@
             <input type="text" name="remarks" required />
             </div> 
             <div class="form-group">
+                
+
             <label>Approver/Reviewer</label>
-            <input type="text" name="role" required placeholder="Enter the Role"/>
-            <input type="text" name="roleName" placeholder="Enter the Name" required/>
+            <#if approvalRoleList?has_content> 
+                
+                 <select name="role" style="width:17rem !important;height:4rem">
+                    <option value="">Select the Option</option>
+                    <#list approvalRoleList as login>
+                    <option value="${login.typerName}">
+                        ${login.typerName}
+                    </option>
+                    </#list>
+                </select>
+            </#if>
+           
+            <input type="text" name="roleName" style="width:17rem !important" placeholder="Enter the Name" required/>
             </div>
         </div>
         </form>

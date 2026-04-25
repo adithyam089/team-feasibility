@@ -317,7 +317,7 @@ document.getElementById("submitbtn").addEventListener('click',(event) =>{
             console.log("Success:", xhr.responseText);
 
             alert("Data Stored successfully.");
-            window.location.href = "/AuditReport/control/ViewAuditSchedule?docId=" + encodeURIComponent(formateId);
+           
         } else {
             console.error("Error:", xhr.status, xhr.statusText);
             alert("Failed to submit data.");

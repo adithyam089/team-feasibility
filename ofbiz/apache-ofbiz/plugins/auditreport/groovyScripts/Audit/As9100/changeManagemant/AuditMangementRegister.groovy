@@ -26,9 +26,10 @@ def createAuditSchedule(){
     logInfo("Data" + auditScheduleDatas)
     if(auditScheduleDatas){
 
-       docId= auditScheduleDatas.document[0].docId
+        docId= delegator.getNextSeqId("InternalAuditScheduleHeader")
         GenericValue newEntityHeader = makeValue("InternalAuditScheduleHeader", parameters)
-        newEntityHeader.docId= auditScheduleDatas.document[0].docId
+        newEntityHeader.recordId= auditScheduleDatas.document[0].docId
+        newEntityHeader.docId = docId
         if(auditScheduleDatas.document[0].prepare){
             newEntityHeader.preparedBy= auditScheduleDatas.document[0].prepare
         } else{
