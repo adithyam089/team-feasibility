@@ -59,49 +59,158 @@
 body{
     font-size:17px;
 }
-.training-tab{
-    background:#2f6fad;
-    color:#fff;
-    padding:10px;
-    cursor:pointer;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-.toggle-content{
-    display:none;
-    padding:10px;
-    border:1px solid #ccc;
-    background:#f9f9f9;
-}
-
-.toggle-content.open{
-    display:block;
-}
-.training-tab{
-    background:#173384;
+/* ===== UNIFIED RETRACTABLE SECTION ===== */
+.retractable-tab{
+    background:linear-gradient(90deg,#173384,#2a56c6);
     color:white;
-    padding:12px 18px;
-    font-weight:bold;
-    border-radius:10px;
+    padding:14px 18px;
+    font-weight:600;
+    font-size:15px;
+    border-radius:8px;
     cursor:pointer;
     width:100%;
-    margin-top:15px;
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:background 0.25s ease, box-shadow 0.25s ease;
+    box-shadow:0 3px 8px rgba(23,51,132,0.2);
+    user-select:none;
 }
 
-.training-tab:hover{
-    background:#155fa0;
+.retractable-tab:hover{
+    background:linear-gradient(90deg,#1e4aa8,#3b6ed4);
+    box-shadow:0 5px 14px rgba(23,51,132,0.35);
 }
 
-.training-content{
+.retractable-tab .chevron{
+    font-size:13px;
+    transition:transform 0.35s ease;
+    display:inline-block;
+}
+
+.retractable-tab.open .chevron{
+    transform:rotate(180deg);
+}
+
+.retractable-content{
     max-height:0;
     overflow:hidden;
-    transition:max-height 0.5s ease;
+    transition:max-height 0.45s ease, padding 0.3s ease;
+    padding:0 2px;
+    border:1px solid #d6dce5;
+    border-top:none;
+    border-radius:0 0 8px 8px;
+    background:#f8faff;
 }
 
-.training-content.open{
-    max-height:500px;
-    margin-top:10px;
+.retractable-content.open{
+    max-height:2000px;
+    padding:16px;
+}
+
+/* Keep old classes working for toggle-content (CFT uses it) */
+.toggle-content{ display:none; }
+.toggle-content.open{ display:block; }
+
+/* ===== UPLOAD ATTACHMENT PANEL ===== */
+.upload-area{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.upload-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.upload-label{
+    font-weight:600;
+    color:#173384;
+    min-width:130px;
+    font-size:14px;
+}
+
+.upload-file-input{
+    flex:1;
+    min-width:220px;
+    padding:8px 10px;
+    border:2px dashed #3b6ed4;
+    border-radius:6px;
+    background:#f0f4ff;
+    font-size:14px;
+    cursor:pointer;
+    transition:border-color 0.2s, background 0.2s;
+}
+
+.upload-file-input:hover{
+    border-color:#173384;
+    background:#e4eaff;
+}
+
+.upload-btn-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.upload-btn{
+    padding:9px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s, transform 0.15s;
+}
+
+.upload-btn.primary{
+    background:linear-gradient(90deg,#173384,#3b6ed4);
+    color:white;
+}
+
+.upload-btn.primary:hover{
+    background:linear-gradient(90deg,#1e4aa8,#4a7ee8);
+    transform:translateY(-1px);
+}
+
+.upload-btn.secondary{
+    background:#e8edf8;
+    color:#173384;
+    border:1px solid #b0bcdf;
+}
+
+.upload-btn.secondary:hover{
+    background:#d4dcf5;
+    transform:translateY(-1px);
+}
+
+.upload-btn:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.upload-status{
+    font-size:13px;
+    color:#444;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.upload-status a{
+    color:#173384;
+    font-weight:600;
+    text-decoration:underline;
+}
+
+.upload-status .no-file{
+    color:#c0392b;
+    font-style:italic;
 }
 /* ===== GLOBAL FIX ===== */
 *{
@@ -129,7 +238,7 @@ body{
     transition:0.3s ease;
 }
 
-/* 🔥 CARD HOVER */
+/*  CARD HOVER */
 .team-info-card:hover{
     transform:translateY(-4px);
     box-shadow:0 12px 30px rgba(0,0,0,0.15);
@@ -146,7 +255,7 @@ body{
     transition:0.3s ease;
 }
 
-/* 🔥 HEADER HOVER */
+/*  HEADER HOVER */
 .team-title:hover{
     background:#1e4aa8;
 }
@@ -907,14 +1016,14 @@ Not Feasible - Design revision required to produce product within the specified 
 
 <!-- ================= TRAINING ================= -->
 
-<div class="training-tab" onclick="toggleTraining()">
-New Training Requirement
+<div class="retractable-tab" id="trainingTab" onclick="toggleRetractable('trainingFormSection','trainingTab')">
+  <span>&#128203; New Training Requirement</span>
+  <span class="chevron">&#9660;</span>
 </div>
 
-<div id="trainingFormSection" class="training-content">
+<div id="trainingFormSection" class="retractable-content">
 
-<table id="trainingTable" class="team-table" width="100%" border="1">
-
+<table id="trainingTable" class="team-table" width="100%" border="1" style="margin-top:8px;">
 <thead>
 <tr>
 <th>S.No</th>
@@ -927,99 +1036,108 @@ New Training Requirement
 <th>Action</th>
 </tr>
 </thead>
-
 <tbody id="trainingBody">
-
 <tr>
-
 <td align="center">1</td>
-
-<td>
-<textarea id="trainingPurpose1" name="trainingPurpose" rows="2" style="width:100%"></textarea>
-</td>
-
-<td>
-<input id="trainingDate1" type="date" name="trainingDate" style="width:100%">
-</td>
-
-<td>
-<textarea id="trainee1" name="trainee" rows="2" style="width:100%"></textarea>
-</td>
-
-<td>
-<textarea id="trainingManual1" name="trainingManual" rows="2" style="width:100%"></textarea>
-</td>
-
-<td>
-<input id="completionDate1" type="date" name="completionDate" style="width:100%">
-</td>
-
-<td>
-<textarea id="signature1" name="signature" rows="2" style="width:100%"></textarea>
-</td>
-
-<td align="center">
-<button type="button" onclick="deleteRow(this)">Delete</button>
-</td>
-
+<td><textarea id="trainingPurpose1" name="trainingPurpose" rows="2" style="width:100%"></textarea></td>
+<td><input id="trainingDate1" type="date" name="trainingDate" style="width:100%"></td>
+<td><textarea id="trainee1" name="trainee" rows="2" style="width:100%"></textarea></td>
+<td><textarea id="trainingManual1" name="trainingManual" rows="2" style="width:100%"></textarea></td>
+<td><input id="completionDate1" type="date" name="completionDate" style="width:100%"></td>
+<td><textarea id="signature1" name="signature" rows="2" style="width:100%"></textarea></td>
+<td align="center"><button type="button" onclick="deleteRow(this)">Delete</button></td>
 </tr>
-
 </tbody>
-
 </table>
 
 <br>
-
 <button type="button" onclick="addRow()">+ Add Row</button>
 
 </div>
 
 <!-- ================= CFT ================= -->
 
-<div class="training-tab" onclick="toggleSection('cftSection')">
-CFT MOM SIGN OFF
+<div class="retractable-tab" id="cftTab" onclick="toggleRetractable('cftSection','cftTab')">
+  <span>&#9998; CFT MOM Sign Off</span>
+  <span class="chevron">&#9660;</span>
 </div>
 
-<div id="cftSection" class="toggle-content">
+<div id="cftSection" class="retractable-content">
 
-<table id="cftTable" class="team-table" width="100%" border="1">
-
+<table id="cftTable" class="team-table" width="100%" border="1" style="margin-top:8px;">
 <thead>
 <tr>
 <th>S.No</th>
-<th>CFT MOM SIGN OFF</th>
+<th>CFT MOM Sign Off</th>
 <th>Action</th>
 </tr>
 </thead>
-
 <tbody id="cftBody">
-
 <tr>
-<td align="center">
-1
-<input type="hidden" name="cftSignOffId" value="">
+<td align="center">1
+  <input type="hidden" name="cftSignOffId" value="">
 </td>
-
-<td>
-<textarea name="cftSignOff" rows="3" style="width:100%"></textarea>
-</td>
-
-<td align="center">
-<button type="button" onclick="removeCftRow(this)">Remove</button>
-</td>
+<td><textarea name="cftSignOff" rows="3" style="width:100%"></textarea></td>
+<td align="center"><button type="button" onclick="removeCftRow(this)">Remove</button></td>
 </tr>
-
 </tbody>
-
 </table>
 
 <br>
-
 <button type="button" onclick="addCftRow()">+ Add Row</button>
 
 </div>
 
+<!-- ================= UPLOAD ATTACHMENT ================= -->
 
+<div class="retractable-tab" id="uploadTab" onclick="toggleRetractable('uploadSection','uploadTab')">
+  <span>&#128206; Upload Attachment</span>
+  <span class="chevron">&#9660;</span>
+</div>
+
+<div id="uploadSection" class="retractable-content">
+  <div class="upload-area">
+
+    <div class="upload-row">
+      <span class="upload-label">Select File</span>
+      <input type="file"
+             name="attachmentFile"
+             id="attachmentFile"
+             class="upload-file-input"
+             accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+             onchange="handleFileSelection(this)">
+    </div>
+
+    <div class="upload-row">
+      <span class="upload-label">Current File</span>
+      <span class="upload-status">
+        <#if header?? && header.attachmentFileName?has_content>
+          <a href="<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>">
+            &#128196; ${header.attachmentFileName}
+          </a>
+        <#else>
+          <span class="no-file">&#10060; No file uploaded yet</span>
+        </#if>
+      </span>
+    </div>
+
+    <div class="upload-btn-row">
+      <button type="button" class="upload-btn primary" onclick="handleUploadClick()" style="background-color: #28a745; color: white;">
+        &#8679; Upload File
+      </button>
+      <button type="button"
+              class="upload-btn secondary"
+              id="viewDownloadBtn"
+              <#if !(header?? && header.attachmentFileName?has_content)>disabled</#if>
+              onclick="window.location.href='<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${(header?? && header.feasibilityId??)?then(header.feasibilityId, '')}</@ofbizUrl>'">
+        &#128065; View / Download
+      </button>
+    </div>
+
+    <div id="uploadMsg" style="font-size:14px; font-weight: bold; display:none; margin-left: 120px;"></div>
+
+  </div>
+</div>
 <!-- ================= APPROVAL ================= -->
 
 
@@ -1145,39 +1263,68 @@ function submitFeasibility() {
         console.log(key + " = " + value);
     }
 
-    // Convert FormData to URLSearchParams for proper POST request (optional but safer for OFBiz)
-    const params = new URLSearchParams();
-    for (let [key, value] of formData.entries()) {
-        params.append(key, value);
-    }
-
     fetch("<@ofbizUrl>createTeamFeasibility</@ofbizUrl>", {
         method: "POST",
-        body: params,
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-        }
+        body: formData
     })
     .then(response => response.text())
     .then(data => {
         console.log("Backend Response:", data);
-        alert("Feasibility Saved Successfully");
+        alert("Feasibility & File Saved Successfully");
+        window.location.href = "<@ofbizUrl>FindTeamFeasibility</@ofbizUrl>";
     })
     .catch(error => {
         console.error("Error:", error);
         alert("Error saving data");
     });
 }
-function toggleTraining(){
 
-var section = document.getElementById("trainingFormSection");
-
-if(section.classList.contains("open")){
-section.classList.remove("open");
-}else{
-section.classList.add("open");
+function handleUploadClick() {
+    const fileInput = document.getElementById('attachmentFile');
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert("Please select a file to upload.");
+        return;
+    }
+    // Since we are creating a new record, we must submit the whole form to generate a feasibilityId
+    submitFeasibility();
 }
 
+let currentPreviewUrl = null;
+
+function handleFileSelection(input) {
+    const viewBtn = document.getElementById('viewDownloadBtn');
+    
+    if (input.files && input.files.length > 0) {
+        const file = input.files[0];
+        
+        if (currentPreviewUrl) {
+            URL.revokeObjectURL(currentPreviewUrl);
+        }
+        
+        currentPreviewUrl = URL.createObjectURL(file);
+        
+        viewBtn.disabled = false;
+        viewBtn.onclick = function() {
+            window.open(currentPreviewUrl, '_blank');
+        };
+        
+        const statusSpan = document.querySelector('.upload-status');
+        if (statusSpan) {
+            statusSpan.innerHTML = '<span style="color: #0c2d7c; font-weight: 500;">&#128196; ' + file.name + ' (Ready to upload)</span>';
+        }
+    }
+}
+// Unified retractable toggle — works for all three panels
+function toggleRetractable(sectionId, tabId) {
+    var section = document.getElementById(sectionId);
+    var tab = document.getElementById(tabId);
+    if (section.classList.contains('open')) {
+        section.classList.remove('open');
+        tab.classList.remove('open');
+    } else {
+        section.classList.add('open');
+        tab.classList.add('open');
+    }
 }
 
 function addRow(){
@@ -1313,5 +1460,46 @@ function toggleSection(sectionId){
 
 }
 
-</script>
+function uploadAttachment() {
+    const form = document.getElementById('attachmentForm');
+    const formData = new FormData(form);
+    const fileInput = document.getElementById('attachmentFile');
+    const msgEl = document.getElementById('uploadMsg');
 
+    if (!fileInput.files.length) {
+        alert('Please select a file first.');
+        return;
+    }
+
+    const feasibilityId = formData.get('feasibilityId');
+    if (!feasibilityId) {
+        // Warn but still allow upload (create flow may not have ID yet)
+        console.warn('No feasibilityId set — file will upload without linking.');
+    }
+
+    // Show in-progress message
+    msgEl.style.display = 'block';
+    msgEl.textContent = '\u23F3 Uploading, please wait...';
+
+    fetch('<@ofbizUrl>uploadFeasibilityAttachment</@ofbizUrl>', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => {
+        if (!res.ok) throw new Error('Server returned ' + res.status);
+        return res.text();
+    })
+    .then(data => {
+        msgEl.style.color = '#1a7f37';
+        msgEl.textContent = '\u2705 File uploaded successfully!';
+        // Refresh the page after short delay so the file link appears
+        setTimeout(() => location.reload(), 1500);
+    })
+    .catch(err => {
+        msgEl.style.color = '#c0392b';
+        msgEl.textContent = '\u274C Upload failed: ' + err.message;
+        console.error('Upload error:', err);
+    });
+}
+
+</script>

@@ -37,7 +37,7 @@ under the License.
             </condition>
             <link target="FindQuote"/>
         </menu-item>
-        <menu-item name="feasibility" title="Feasibility">
+        <menu-item name="Pre-feasibility" title="Pre-Feasibility">
             <link target="PreFeasibilitySearch"/>
         </menu-item>
         <menu-item name="workOrder" title="Work Order">

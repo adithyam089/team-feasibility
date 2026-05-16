@@ -517,6 +517,8 @@ font-weight:bold;
 <th rowspan="2" style="width:5%">Status (Y/N)</th>
 <th colspan="4" >Feasibility Risk Factor</th>
 <th rowspan="2" >Responsibility</th>
+<th rowspan="2" >Clarification Req</th>
+<th rowspan="2" >Remarks</th>
 </tr>
 
 <tr>
@@ -527,36 +529,58 @@ font-weight:bold;
 </tr>
 </thead>
       <tbody>
-      <#list points as data>
-         <tr>
-            <td>${data_index + 1}</td>
-            <td><div class="cell-editable" contenteditable="true">${data.points}</div></td>
-             <td><select class="select-risk">
-                    <option value=" "></option>
-                    <option value="Y">Yes</option>
-                    <option value="N">No</option>
-                </select></td>
-            <td><select class="select-risk o1">
-                    <option value=" "></option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select></td>
-            <td><select class="select-risk c1">
-                    <option value=" "></option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select></td>
-             <td><div class="rpn1 risk-sum" ></div></td>
-             <td><div class="cell-editable criteria" contenteditable="true"></div></td>
-            <td><div class="cell-editable" class="resbisible" contenteditable="true"></div></td>
-        </tr>
-        </#list>
+      <#list pointGroups![] as pointGroup>
+         <#assign displayIndex = pointGroup_index + 1>
+         <#assign groupPoints = pointGroup.points![]>
+         <#if !(groupPoints?has_content) && pointGroup.firstPoint?has_content>
+            <#assign groupPoints = [pointGroup.firstPoint]>
+         </#if>
+         <#assign groupSize = groupPoints?size>
+         <#list groupPoints as point>
+            <tr data-sl-no="${displayIndex}">
+               <#if point_index == 0>
+                  <#if groupSize gt 1>
+                     <td rowspan="${groupSize}">${displayIndex}</td>
+                  <#else>
+                     <td>${displayIndex}</td>
+                  </#if>
+               </#if>
+               <td><div class="cell-editable checkpoint-text" contenteditable="true">${point.points!}</div></td>
+               <td>
+                  <select class="select-risk">
+                     <option value=" "></option>
+                     <option value="Y">Yes</option>
+                     <option value="N">No</option>
+                  </select>
+               </td>
+               <td>
+                  <select class="select-risk o1">
+                     <option value=" "></option>
+                     <option value="1">1</option>
+                     <option value="2">2</option>
+                     <option value="3">3</option>
+                     <option value="4">4</option>
+                     <option value="5">5</option>
+                  </select>
+               </td>
+               <td>
+                  <select class="select-risk c1">
+                     <option value=" "></option>
+                     <option value="1">1</option>
+                     <option value="2">2</option>
+                     <option value="3">3</option>
+                     <option value="4">4</option>
+                     <option value="5">5</option>
+                  </select>
+               </td>
+               <td><div class="rpn1 risk-sum"></div></td>
+               <td><div class="cell-editable criteria" contenteditable="true"></div></td>
+               <td><div class="cell-editable resbisible" contenteditable="true"></div></td>
+               <td><div class="cell-editable clarification" contenteditable="true"></div></td>
+               <td><div class="cell-editable remarks" contenteditable="true"></div></td>
+            </tr>
+         </#list>
+      </#list>
         <tr><td colspan="6" style="text-align:right;background-color:grey;color:white">PRE FEASIBILITY STATUS</td>
         <td colspan="5" id="totalRpn"></td></tr>
       </tbody>
@@ -753,11 +777,14 @@ document.getElementById("addRowBtn").addEventListener("click", function () {
   rpn2Td.appendChild(rpn2Div);
   newRow.appendChild(rpn2Td);
 
-  // 6 more editable divs
+  // 8 more editable divs (Responsibility, Clarification, Remarks)
   for (let i = 0; i < 3; i++) {
     const td = document.createElement("td");
     const div = document.createElement("div");
     div.className = "cell-editable";
+    if (i === 1) div.classList.add("clarification");
+    if (i === 2) div.classList.add("remarks");
+    if (i === 0) div.classList.add("resbisible");
     div.contentEditable = "true";
     div.style.padding = "0.7rem";
     div.addEventListener("click", () => openEditor(div));
@@ -901,26 +928,22 @@ document.getElementById("SaveBtn").addEventListener("click", function () {
         preparedBy:document.getElementById("preparer").value,
     };
 
-    // TABLE ROW DATA
     result.points = [];
-
-    Array.from(document.querySelectorAll(".scroll-wrapper tbody tr"))
-    .slice(0, -1) 
-    .forEach((row, index) => {
-
-        let rowData = {
-            slNo: row.cells[0].innerText.trim(),
-            checkPoint: row.cells[1].innerText.trim(),
-            status: row.querySelector(".select-risk")?.value,
-            occurrence: row.querySelector(".o1")?.value,
-            consequence: row.querySelector(".c1")?.value,
-            rpn: row.querySelector(".risk-sum")?.innerText,
-            criteria: row.querySelector(".criteria")?.innerText,
-            responsibility: row.querySelector(".resbisible")?.innerText.trim()
+    Array.from(document.querySelectorAll(".scroll-wrapper tbody tr[data-sl-no]")).forEach((row) => {
+        const rowData = {
+            slNo: row.dataset.slNo || "",
+            checkPoint: row.querySelector(".checkpoint-text")?.innerText.trim() || "",
+            status: row.querySelector(".select-risk")?.value || "",
+            occurrence: row.querySelector(".o1")?.value || "",
+            consequence: row.querySelector(".c1")?.value || "",
+            rpn: row.querySelector(".risk-sum")?.innerText || "",
+            criteria: row.querySelector(".criteria")?.innerText || "",
+            responsibility: row.querySelector(".resbisible")?.innerText.trim() || "",
+            clarification: row.querySelector(".clarification")?.innerText.trim() || "",
+            remark: row.querySelector(".remarks")?.innerText.trim() || ""
         };
-
         result.points.push(rowData);
-});
+    });
 
     // FOOTER VALUES
     result.footer = {

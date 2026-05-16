@@ -621,89 +621,7 @@ font-weight:600;
 <div class="team-title">
 TEAM FEASIBILITY DETAILS
 </div>
-<div class="ofbiz-section">
 
-    <div class="ofbiz-section-title">
-        Upload Attachment
-    </div>
-
-    <form id="attachmentForm" enctype="multipart/form-data">
-
-        <!-- Hidden Feasibility ID -->
-        <input type="hidden"
-               name="feasibilityId"
-               value="${(header.feasibilityId)!''}">
-
-        <table class="ofbiz-form-table">
-
-            <!-- File Upload -->
-            <tr>
-                <td class="label">Select File</td>
-                <td>
-                    <input type="file"
-                           name="attachmentFile"
-                           id="attachmentFile"
-                           class="ofbiz-input">
-                </td>
-            </tr>
-
-            <!-- Show Uploaded File -->
-            <tr>
-                <td class="label">Uploaded File</td>
-                <td>
-                    <#if header.attachmentFileName?has_content>
-
-                        <!-- File Type Icon -->
-                        <#if header.attachmentContentType?starts_with("image/")>
-                            
-                        <#elseif header.attachmentContentType == "application/pdf">
-                            
-                        <#else>
-                            
-                        </#if>
-
-                        <!-- Clickable File Name -->
-                        <a href="<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>"
-                           style="color:blue; text-decoration:underline;">
-                            ${header.attachmentFileName}
-                        </a>
-
-                    <#else>
-                        <span style="color:red;">
-                            No file uploaded
-                        </span>
-                    </#if>
-                </td>
-            </tr>
-
-            <!-- Buttons -->
-            <tr>
-                <td></td>
-                <td>
-
-                    <!-- Upload Button -->
-                    <button type="button"
-                            class="ofbiz-btn primary"
-                            onclick="uploadAttachment()">
-                        Upload File
-                    </button>
-
-                    <!-- Download Button -->
-                    <button type="button"
-                            class="ofbiz-btn secondary"
-                            <#if !header.attachmentFileName?has_content>disabled</#if>
-                            onclick="window.location.href='<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>'">
-                        View / Download
-                    </button>
-
-                </td>
-            </tr>
-
-        </table>
-
-    </form>
-
-</div>
 <form id="feasibilityForm" method="post">
 
 <#-- ================= HEADER ================= -->
@@ -1058,6 +976,61 @@ CFT MOM SIGN OFF
 
 <br>
 
+<!-- ================= UPLOAD ATTACHMENT ================= -->
+
+<div class="section-bar" onclick="toggleSection('uploadSection')">
+Upload Attachment
+</div>
+
+<div id="uploadSection" style="padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9;">
+
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <span style="font-weight: bold; width: 100px;">Select File</span>
+        <input type="file"
+               name="attachmentFile"
+               id="attachmentFile"
+               style="padding: 8px; border: 1px dashed #0c2d7c; border-radius: 4px; flex: 1; max-width: 400px;"
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+               onchange="handleFileSelection(this)">
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <span style="font-weight: bold; width: 100px;">Current File</span>
+        <span style="flex: 1;" id="uploadStatus">
+          <#if header?? && header.attachmentFileName?has_content>
+            <a href="<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${header.feasibilityId}</@ofbizUrl>" style="color: #0c2d7c; text-decoration: underline; font-weight: 500;">
+              &#128196; ${header.attachmentFileName}
+            </a>
+          <#else>
+            <span style="color: #666; font-style: italic;">No file uploaded</span>
+          </#if>
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 20px; margin-top: 10px;">
+        <span style="width: 100px;"></span>
+        <button type="button" class="submit-btn" onclick="uploadAttachment()" style="background-color: #28a745; color: white;">
+          &#8679; Upload File
+        </button>
+        <button type="button"
+                class="submit-btn"
+                id="viewDownloadBtn"
+                <#if !(header?? && header.attachmentFileName?has_content)>disabled style="background-color: #ccc; cursor: not-allowed;"<#else>style="background-color: #17a2b8; color: white;"</#if>
+                onclick="window.location.href='<@ofbizUrl>downloadFeasibilityAttachment?feasibilityId=${(header?? && header.feasibilityId??)?then(header.feasibilityId, '')}</@ofbizUrl>'">
+          &#128065; View / Download
+        </button>
+      </div>
+
+      <div id="uploadMsg" style="font-size:14px; font-weight: bold; display:none; margin-left: 120px;"></div>
+
+    </div>
+
+</div>
+
+<br>
+
 
 
 <!-- ================= APPROVAL ================= -->
@@ -1382,17 +1355,12 @@ function submitFeasibilityUpdate() {
 
     const form = document.getElementById("feasibilityForm");
     const formData = new FormData(form);
-    const params = new URLSearchParams();
 
     console.log("FormData values:");
 
     for (let [key, value] of formData.entries()) {
         console.log(key + " : " + value);   // DEBUG
-        params.append(key, value);
     }
-
-    console.log("URL Params created:");
-    console.log(params.toString());
 
     /* ===== FIRST CONFIRM ===== */
 
@@ -1421,10 +1389,7 @@ function submitFeasibilityUpdate() {
 
         fetch("<@ofbizUrl>updateTeamFeasibility</@ofbizUrl>", {
             method: "POST",
-            body: params,
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            }
+            body: formData
         })
         .then(res => {
             console.log("Update response received");
@@ -1465,18 +1430,15 @@ function submitFeasibilityUpdate() {
 
         /* ===== RESET REVISION NUMBER ===== */
 
-        params.set("revNo", "1");
+        formData.set("revNo", "1");
 
-        console.log("Revision reset to:", params.get("revNo"));
+        console.log("Revision reset to:", formData.get("revNo"));
 
         console.log("Calling createTeamFeasibility service");
 
         fetch("<@ofbizUrl>createTeamFeasibility</@ofbizUrl>", {
             method: "POST",
-            body: params,
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            }
+            body: formData
         })
         .then(res => {
             console.log("Create response received");
@@ -1672,46 +1634,77 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 function uploadAttachment() {
-
-    const form = document.getElementById("attachmentForm");
+    const form = document.getElementById('feasibilityForm');
     const formData = new FormData(form);
 
-    const fileInput = document.getElementById("attachmentFile");
-
-    console.log("========== FORM DEBUG ==========");
-
-    // ✅ Print ALL form data
-    for (let pair of formData.entries()) {
-        console.log(pair[0] + " => ", pair[1]);
-    }
-
-    console.log("Feasibility ID (direct):", formData.get("feasibilityId"));
-    console.log("File object:", fileInput.files[0]);
-
-    if (!fileInput.files.length) {
-        alert("Please select a file");
+    const fileInput = document.getElementById('attachmentFile');
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert("Please select a file to upload.");
         return;
     }
 
-    if (!formData.get("feasibilityId")) {
-        alert("Feasibility ID missing!");
+    const feasibilityId = formData.get('feasibilityId');
+    if (!feasibilityId) {
+        alert("Feasibility ID is missing. Please save the document first.");
         return;
     }
 
-    fetch("<@ofbizUrl>uploadFeasibilityAttachment</@ofbizUrl>", {
-        method: "POST",
+    const msgDiv = document.getElementById('uploadMsg');
+    msgDiv.style.display = 'block';
+    msgDiv.style.color = '#173384';
+    msgDiv.innerHTML = '&#9203; Uploading file...';
+
+    fetch('<@ofbizUrl>uploadFeasibilityAttachment</@ofbizUrl>', {
+        method: 'POST',
         body: formData
     })
-    .then(res => res.text())
-    .then(data => {
-        console.log("SERVER RESPONSE:", data);
-        alert("Upload done");
+    .then(response => response.text())
+    .then(text => {
+        console.log("Upload Response:", text);
+        if (text.includes("error") && !text.includes("success")) {
+            msgDiv.style.color = 'red';
+            msgDiv.innerHTML = '&#10060; Upload failed. ' + text;
+        } else {
+            msgDiv.style.color = 'green';
+            msgDiv.innerHTML = '&#10004; File uploaded successfully!';
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
     })
-    .catch(err => {
-        console.error("ERROR:", err);
+    .catch(error => {
+        console.error("Upload error:", error);
+        msgDiv.style.color = 'red';
+        msgDiv.innerHTML = '&#10060; Upload failed. See console for details.';
     });
 }
 
+let currentPreviewUrl = null;
 
+function handleFileSelection(input) {
+    const viewBtn = document.getElementById('viewDownloadBtn');
+    
+    if (input.files && input.files.length > 0) {
+        const file = input.files[0];
+        
+        if (currentPreviewUrl) {
+            URL.revokeObjectURL(currentPreviewUrl);
+        }
+        
+        currentPreviewUrl = URL.createObjectURL(file);
+        
+        viewBtn.disabled = false;
+        viewBtn.style.backgroundColor = '#17a2b8';
+        viewBtn.style.cursor = 'pointer';
+        viewBtn.onclick = function() {
+            window.open(currentPreviewUrl, '_blank');
+        };
+        
+        const statusSpan = document.getElementById('uploadStatus');
+        if (statusSpan) {
+            statusSpan.innerHTML = '<span style="color: #0c2d7c; font-weight: bold;">&#128196; ' + file.name + ' (Ready to upload)</span>';
+        }
+    }
+}
 
 </script>

@@ -34,24 +34,45 @@ def createTeamFeasibility() {
         logInfo("Target Date : ${targetDate}")
 
         // -------------------------
+        // HANDLE ATTACHMENT
+        // -------------------------
+        byte[] fileBytes = null
+        String fileName = null
+        String contentType = null
+
+        if (params.attachmentFile != null && params.attachmentFile instanceof java.nio.ByteBuffer) {
+            def fileBuffer = params.attachmentFile
+            fileBytes = new byte[fileBuffer.remaining()]
+            fileBuffer.get(fileBytes)
+
+            fileName = params._attachmentFile_fileName
+            contentType = params._attachmentFile_contentType
+
+            logInfo("Processed uploaded file during create: " + fileName)
+        }
+
+        // -------------------------
         // CREATE HEADER
         // -------------------------
 
         delegator.create("TeamFeasibilityHeader", [
-                feasibilityId : feasibilityId,
-                documentNo    : params.documentNo,
-                date          : headerDate,
-                customer      : params.customer,
-                partNo        : params.partNo,
-                partName      : params.partName,
-                revNo         : params.revNo,
-                feasibilityType : params.feasibilityType,
-                conclusion    : params.conclusion,
-                targetDate    : targetDate,
-                responsibility: params.responsibility,
-                preparedBy    : params.preparedBy,
-                reviewedBy    : params.reviewedBy,
-                approvedBy    : params.approvedBy
+                feasibilityId         : feasibilityId,
+                documentNo            : params.documentNo,
+                date                  : headerDate,
+                customer              : params.customer,
+                partNo                : params.partNo,
+                partName              : params.partName,
+                revNo                 : params.revNo,
+                feasibilityType       : params.feasibilityType,
+                conclusion            : params.conclusion,
+                targetDate            : targetDate,
+                responsibility        : params.responsibility,
+                preparedBy            : params.preparedBy,
+                reviewedBy            : params.reviewedBy,
+                approvedBy            : params.approvedBy,
+                attachmentData        : fileBytes,
+                attachmentFileName    : fileName,
+                attachmentContentType : contentType
         ])
 
         logInfo("Header Saved Successfully")
@@ -527,6 +548,21 @@ if (header) {
     header.preparedBy = params.preparedBy
     header.reviewedBy = params.reviewedBy
     header.approvedBy = params.approvedBy
+
+    // -------------------------
+    // HANDLE ATTACHMENT
+    // -------------------------
+    if (params.attachmentFile != null && params.attachmentFile instanceof java.nio.ByteBuffer) {
+        def fileBuffer = params.attachmentFile
+        byte[] fileBytes = new byte[fileBuffer.remaining()]
+        fileBuffer.get(fileBytes)
+
+        header.attachmentData = fileBytes
+        header.attachmentFileName = params._attachmentFile_fileName
+        header.attachmentContentType = params._attachmentFile_contentType
+
+        Debug.logInfo("Processed uploaded file during update: " + header.attachmentFileName, module)
+    }
 
     header.store()
 }

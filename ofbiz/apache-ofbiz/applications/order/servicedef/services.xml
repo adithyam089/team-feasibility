@@ -1814,6 +1814,11 @@ under the License.
     <attribute name="targetDate" type="String" mode="IN"/>
     <attribute name="responsibility" type="String" mode="IN"/>
 
+    <!-- ATTACHMENT FIELD -->
+    <attribute name="attachmentFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
+    <attribute name="_attachmentFile_fileName" type="String" mode="IN" optional="true"/>
+    <attribute name="_attachmentFile_contentType" type="String" mode="IN" optional="true"/>
+
     <!-- APPROVAL -->
     <attribute name="preparedBy" type="String" mode="IN" optional="true"/>
     <attribute name="reviewedBy" type="String" mode="IN" optional="true"/>
@@ -1927,6 +1932,11 @@ under the License.
     <attribute name="conclusion" type="String" mode="IN" optional="true"/>
     <attribute name="targetDate" type="String" mode="IN" optional="true"/>
     <attribute name="responsibility" type="String" mode="IN" optional="true"/>
+
+    <!-- ATTACHMENT FIELD -->
+    <attribute name="attachmentFile" type="java.nio.ByteBuffer" mode="IN" optional="true"/>
+    <attribute name="_attachmentFile_fileName" type="String" mode="IN" optional="true"/>
+    <attribute name="_attachmentFile_contentType" type="String" mode="IN" optional="true"/>
 
     <!-- APPROVAL -->
     <attribute name="preparedBy" type="String" mode="IN" optional="true"/>
